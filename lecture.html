@@ -73,17 +73,46 @@ textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;bor
   var qs = new URLSearchParams(location.search);
   var subj = qs.get('subject') || 'programming2';
   var TOPICS = {
+    programming2: {
+      1:['How the Web Works & Your First HTML Page','إزاي الويب شغال وأول صفحة HTML'],
+      2:['Links, Images & Lists','اللينكات والصور والقوائم'],
+      3:['Tables and Forms','الجداول والفورمات'],
+      4:['Introduction to CSS','مقدمة CSS'],
+      5:['Page Structure, the Box Model and Basic Layout','بناء الصفحة والـ box model'],
+      6:['Float, Positioning and CSS Tables','float والـ position وتنسيق الجداول'],
+    },
+    database: {
+      1:['Entity Relationship Modeling','تصميم قواعد البيانات بالـ ERD'],
+      2:['ER to Relational Mapping','تحويل الـ ERD لجداول'],
+    },
     network: {
       1:['Networks, Types and Topologies','الشبكات وأنواعها وطوبولوجياتها'],
       2:['Network Devices','أجهزة الشبكة'],
       3:['Cables and Interfaces','الكابلات والوصلات'],
       4:['OSI and TCP/IP Models','موديل OSI و TCP/IP'],
       5:['IP Addresses','عناوين IP'],
-      6:['Subnetting (Part 1)','التقسيم الفرعي (١)'],
-      7:['Subnetting (Part 2)','التقسيم الفرعي (٢)'],
+      6:['Subnetting (Part 1)','التقسيم الفرعي (1)'],
+      7:['Subnetting (Part 2)','التقسيم الفرعي (2)'],
       8:['IP Address Allocation','توزيع عناوين IP'],
-      9:['Routing and TCP/UDP','التوجيه و TCP/UDP']
-    }
+      9:['Routing and TCP/UDP','التوجيه و TCP/UDP'],
+    },
+    os: {
+      1:['Introduction to Operating Systems','مقدمة نظم التشغيل'],
+      2:['System Types, Services, Modes and Structure','أنواع الأنظمة والخدمات والـ mode bit وبنية النظام'],
+      5:['Threads','الـ Threads'],
+      6:['Lecture 5/6: CPU Scheduling','المحاضرة 5/6: جدولة المعالج'],
+    },
+    oop: {
+      1:['Structures','الـ Structures'],
+      2:['Objects, Classes and Encapsulation','الكائنات والكلاسات والـ encapsulation'],
+      3:['Class and Object Examples','أمثلة على الكلاس والكائن'],
+      4:['Constructors','الـ Constructors'],
+      5:['Types of Constructors','أنواع الـ Constructors'],
+    },
+    discrete: {
+      1:['Logic and Proofs','الفصل الأول: المنطق والإثبات'],
+      2:['Basic Structures','الفصل الثاني: المجموعات والدوال والمتتابعات والمصفوفات'],
+    },
   };
   var lec = parseInt(qs.get('lecture') || '3', 10);
   var MAP = {
