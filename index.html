@@ -46,7 +46,8 @@
     <p class="hint" id="hint">Try “inheritance” or “inner join”. <span lang="ar" dir="rtl">جرّب «الوراثة» أو «inner join».</span></p>
   </section>
 
-  <div class="head" style="margin-top:22px">
+    <div class="sec" id="sec-home" data-sec="home">
+<div class="head" style="margin-top:22px">
     <h2 class="bi"><span class="en">Continue where you stopped</span><span class="ar" lang="ar" dir="rtl">كمّل من حيث وقفت</span></h2>
     <span class="count">2 of 9</span>
   </div>
@@ -78,6 +79,21 @@
   </div>
 
   <div class="head">
+    <h2 class="bi"><span class="en">This week</span><span class="ar" lang="ar" dir="rtl">الأسبوع ده</span></h2>
+    <span class="count">2 of 5</span>
+  </div>
+  <div class="continue">
+    <div class="bi">
+      <span class="en" style="font-size:13.5px">Two lectures down this week. Three to go, and you are on track.</span>
+      <span class="ar" lang="ar" dir="rtl" style="font-size:12.5px;color:var(--ink-2);margin-top:2px">محاضرتين خلصت الأسبوع ده. فاضل تلاتة، وإنت ماشي صح.</span>
+    </div>
+    <div class="progressline"><i style="width:40%"></i></div>
+  </div>
+
+  </div>
+
+  <div class="sec" id="sec-exams" data-sec="exams">
+<div class="head">
     <h2 class="bi"><span class="en">Next exam</span><span class="ar" lang="ar" dir="rtl">أقرب امتحان</span></h2>
     <span class="count">countdown</span>
   </div>
@@ -113,19 +129,6 @@
 
 
   <div class="head">
-    <h2 class="bi"><span class="en">Ask</span><span class="ar" lang="ar" dir="rtl">اسأل</span></h2>
-    <span class="count">answers from the library only</span>
-  </div>
-  <div class="ask" id="ask" style="background:var(--surface);border:1px solid var(--line-soft);border-radius:16px;padding:16px">
-    <label for="askq" style="display:block;font-size:13px;line-height:24px">Ask about a lecture or a file<span lang="ar" dir="rtl" style="display:block;color:var(--ink-2)">اسأل عن محاضرة أو ملف</span></label>
-    <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
-      <input id="askq" type="text" autocomplete="off" placeholder="e.g. where is inheritance explained? · فين شرح الوراثة؟" style="flex:1 1 240px;height:40px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:14px">
-      <button id="askgo" class="btn btn-p" type="button" style="height:40px">Ask<span class="ar" lang="ar" dir="rtl">اسأل</span></button>
-    </div>
-    <div id="askout" role="status" aria-live="polite" style="margin-top:12px;font-size:13.5px;line-height:24px;color:var(--ink)"></div>
-    <p style="margin:8px 0 0;font-size:12.5px;line-height:24px;color:var(--ink-2)">Only your question is sent. 20 questions a day. It links only to files that exist in the library.<span lang="ar" dir="rtl" style="display:block">بيتبعت سؤالك بس، ٢٠ سؤال في اليوم، وبيوصل بس للملفات الموجودة فعلاً.</span></p>
-  </div>
-  <div class="head">
     <h2 class="bi"><span class="en">Your plan</span><span class="ar" lang="ar" dir="rtl">خطتك</span></h2>
     <span class="count">from the schedule</span>
   </div>
@@ -147,7 +150,10 @@
   </ul>
   <p class="mock-note">Built from the real exam dates and the lecture counts in the library, not from what you have finished. <span lang="ar" dir="rtl">محسوبة من مواعيد الامتحانات الرسمية وعدد محاضرات كل مادة، مش من اللي خلّصته.</span></p>
 
-  <div class="head">
+    </div>
+
+  <div class="sec" id="sec-subjects" data-sec="subjects">
+<div class="head">
     <h2 class="bi"><span class="en">Subjects</span><span class="ar" lang="ar" dir="rtl">المواد</span></h2>
     <span class="count">6</span>
   </div>
@@ -160,18 +166,30 @@
     <div class="submini" style="--tone:var(--db)"><span class="dot"></span><span><span class="t">Database Management</span><span class="s" lang="ar" dir="rtl">قواعد البيانات · ٨ ملفات</span></span></div>
   </div>
 
-  <div class="head">
-    <h2 class="bi"><span class="en">This week</span><span class="ar" lang="ar" dir="rtl">الأسبوع ده</span></h2>
-    <span class="count">2 of 5</span>
-  </div>
-  <div class="continue">
-    <div class="bi">
-      <span class="en" style="font-size:13.5px">Two lectures down this week. Three to go, and you are on track.</span>
-      <span class="ar" lang="ar" dir="rtl" style="font-size:12.5px;color:var(--ink-2);margin-top:2px">محاضرتين خلصت الأسبوع ده. فاضل تلاتة، وإنت ماشي صح.</span>
     </div>
-    <div class="progressline"><i style="width:40%"></i></div>
-  </div>
 
+  <div class="sec" id="sec-assistant" data-sec="assistant">
+<div class="head">
+    <h2 class="bi"><span class="en">Ask</span><span class="ar" lang="ar" dir="rtl">اسأل</span></h2>
+    <span class="count">answers from the library only</span>
+  </div>
+  <div class="ask" id="ask" style="background:var(--surface);border:1px solid var(--line-soft);border-radius:16px;padding:16px">
+    <label for="askq" style="display:block;font-size:13px;line-height:24px">Ask about a lecture or a file<span lang="ar" dir="rtl" style="display:block;color:var(--ink-2)">اسأل عن محاضرة أو ملف</span></label>
+    <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
+      <input id="askq" type="text" autocomplete="off" placeholder="e.g. where is inheritance explained? · فين شرح الوراثة؟" style="flex:1 1 240px;height:40px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:14px">
+      <button id="askgo" class="btn btn-p" type="button" style="height:40px">Ask<span class="ar" lang="ar" dir="rtl">اسأل</span></button>
+    </div>
+    <div id="askout" role="status" aria-live="polite" style="margin-top:12px;font-size:13.5px;line-height:24px;color:var(--ink)"></div>
+    <p style="margin:8px 0 0;font-size:12.5px;line-height:24px;color:var(--ink-2)">Only your question is sent. 20 questions a day. It links only to files that exist in the library.<span lang="ar" dir="rtl" style="display:block">بيتبعت سؤالك بس، ٢٠ سؤال في اليوم، وبيوصل بس للملفات الموجودة فعلاً.</span></p>
+  </div>
+    </div>
+
+  <nav class="tabbar" aria-label="Sections">
+    <button class="tab" type="button" data-go="home" aria-current="page"><span class="ico" aria-hidden="true">◆</span><span class="lbl">Continue</span><span class="ar" lang="ar" dir="rtl">كمّل</span></button>
+    <button class="tab" type="button" data-go="exams"><span class="ico" aria-hidden="true">◷</span><span class="lbl">Exams</span><span class="ar" lang="ar" dir="rtl">الامتحانات</span></button>
+    <button class="tab" type="button" data-go="subjects"><span class="ico" aria-hidden="true">▤</span><span class="lbl">Subjects</span><span class="ar" lang="ar" dir="rtl">المواد</span></button>
+    <button class="tab" type="button" data-go="assistant"><span class="ico" aria-hidden="true">✎</span><span class="lbl">Ask</span><span class="ar" lang="ar" dir="rtl">اسأل</span></button>
+  </nav>
   <footer>
     <span>Files open to anyone with the link · sign in only to save progress.</span>
     <span lang="ar" dir="rtl">معاينة خاصة، مش منشورة.</span>
@@ -393,12 +411,21 @@
     var n=document.getElementById('cont-n'), na=document.getElementById('cont-na');
     var bar=document.getElementById('cont-bar');
     if(bar){ bar.setAttribute('aria-label', done.length+' of '+TOTAL+' lectures done'); bar.firstElementChild.style.width=Math.round(done.length/TOTAL*100)+'%'; }
-    if(!done.length){ if(n) n.textContent='Nothing marked complete yet. Start with the first lecture.'; if(na) na.textContent='لسه مفيش محاضرة معلّمة خلصت. ابدأ بالأولى.'; return; }
-    if(t) t.textContent='Programming 2 · Lecture '+last+', JavaScript';
-    var go=document.getElementById('cont-go'); if(go) go.href='lecture.html?subject='+SUBJ+'&lecture='+last;
-    if(ta) ta.textContent='برمجة ٢ · المحاضرة '+last+'، JavaScript';
-    if(n) n.textContent='You marked lecture '+last+' complete. '+done.length+' of '+TOTAL+' done.';
-    if(na) na.textContent='علّمت المحاضرة '+last+' خلصت. '+done.length+' من '+TOTAL+' خلصوا.';
+    var go=document.getElementById('cont-go');
+    if(!done.length){
+      if(t) t.textContent='Start with the first lecture';
+      if(ta) ta.textContent='ابدأ بالمحاضرة الأولى';
+      if(n) n.textContent='Nothing marked complete yet. The first lecture is open when you are ready.';
+      if(na) na.textContent='لسه مفيش محاضرة معلّمة خلصت. الأولى مستنياك لما تكون جاهز.';
+      if(go) go.href='lecture.html?subject='+SUBJ+'&lecture=1';
+      return;
+    }
+    var where = (last !== null) ? last : done[done.length-1];
+    if(t) t.textContent='Programming 2 · Lecture '+where;
+    if(ta) ta.textContent='برمجة ٢ · المحاضرة '+where;
+    if(go) go.href='lecture.html?subject='+SUBJ+'&lecture='+where;
+    if(n) n.textContent='You stopped at lecture '+where+'. '+done.length+' of '+TOTAL+' done.';
+    if(na) na.textContent='وقفت عند المحاضرة '+where+'. خلّصت '+done.length+' من '+TOTAL+'.';
   }).catch(function(){});
 })();
 </script>
@@ -420,6 +447,36 @@
       el.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' ') go(); });
     })(sid, el);
   }
+})();
+</script>
+<script>
+(function(){
+  var secs = Array.prototype.slice.call(document.querySelectorAll('.sec'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  if (!secs.length || !tabs.length) return;
+  var mq = window.matchMedia('(max-width: 639px)');
+  var cur = 'home';
+  function apply(){
+    if (mq.matches) {
+      secs.forEach(function(s){ s.classList.toggle('on', s.getAttribute('data-sec') === cur); });
+    } else {
+      secs.forEach(function(s){ s.classList.add('on'); });
+    }
+    tabs.forEach(function(t){
+      if (t.getAttribute('data-go') === cur) t.setAttribute('aria-current', 'page');
+      else t.removeAttribute('aria-current');
+    });
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      cur = t.getAttribute('data-go');
+      apply();
+      var target = document.getElementById('sec-' + cur);
+      if (target && mq.matches) window.scrollTo(0, 0);
+    });
+  });
+  if (mq.addEventListener) mq.addEventListener('change', apply);
+  apply();
 })();
 </script>
 </body>
