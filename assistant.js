@@ -62,12 +62,12 @@
 
   async function ask() {
     var q = (input.value || '').trim();
-    if (q.length < 3) { out.textContent = 'Type a question first · اكتب سؤالك الأول'; return; }
+    if (q.length < 3) { SHL.set(out, 'Type a question first', 'اكتب سؤالك الأول'); return; }
     if (usedToday() >= CAP) {
-      out.textContent = 'That is 20 questions today. The limit resets tomorrow · وصلت حد ٢٠ سؤال في اليوم، بيتجدد بكره';
+      SHL.set(out, 'That is 20 questions today. The limit resets tomorrow.', 'وصلت حد ٢٠ سؤال في اليوم، بيتجدد بكره.');
       return;
     }
-    btn.disabled = true; out.textContent = 'Thinking… · بيفكر';
+    btn.disabled = true; SHL.set(out, 'Thinking…', 'بيفكر…');
     try {
       var f = window.SH && window.SH.firebase && window.SH.firebase();
       if (!f || !f.app) throw new Error('firebase not ready');
@@ -75,14 +75,14 @@
       var ai = aiMod.getAI(f.app, { backend: new aiMod.GoogleAIBackend() });
       var model = aiMod.getGenerativeModel(ai, {
         model: 'gemini-3.8-flash',
-        systemInstruction: 'You are the study assistant inside a class study hub. Answer in English first, then the same answer in Arabic on the next lines, clearly separated. Use ONLY the resources in the list below; never invent a file, lecture or link. When you mention a resource, put its exact URL on its own line so the page can link it. If the list has nothing that fits, say so plainly and suggest the closest entry. Keep it under 120 words per language.\n\nRESOURCES:\n' + catalogLines()
+        systemInstruction: 'You are the study assistant inside a class study hub. Answer in ' + (window.SHL && SHL.lang() === 'ar' ? 'Arabic (Egyptian, plain and short)' : 'English') + ' only. Use ONLY the resources in the list below; never invent a file, lecture or link. When you mention a resource, put its exact URL on its own line so the page can link it. If the list has nothing that fits, say so plainly and suggest the closest entry. Keep it under 120 words.\n\nRESOURCES:\n' + catalogLines()
       });
       var res = await model.generateContent(q);
       render(res.response.text());
       bump();
     } catch (e) {
       try { console.warn('[assistant]', e); } catch (x) {}
-      out.textContent = 'The assistant is not available right now. Everything else on the page still works · المساعد مش متاح دلوقتي، وباقي الموقع شغال عادي';
+      SHL.set(out, 'The assistant is not available right now. Everything else on the page still works.', 'المساعد مش متاح دلوقتي، وباقي الموقع شغال عادي.');
     }
     btn.disabled = false;
   }

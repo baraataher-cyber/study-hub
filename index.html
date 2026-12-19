@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl" data-lang="ar">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#F3F0E9">
-<title>Study Hub · Batch edition</title>
+<title data-en="Study Hub · Batch edition" data-ar="Study Hub · نسخة الدفعة">Study Hub · Batch edition</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261219h">
+<link rel="stylesheet" href="styles.css?v=20261219i">
+<script src="lang.js?v=20261219i"></script>
 </head>
 <body>
 
@@ -17,15 +18,16 @@
 <div class="wrap">
   <header class="top">
     <div class="brand">
-      <span class="brand-mark">SH</span>
+      <span class="brand-mark"><span class="nt">SH</span></span>
       <span class="brand-t">
-        <span class="brand-n">Study Hub</span>
-        <span class="brand-s">Batch edition · open to everyone</span>
+        <span class="brand-n"><span class="nt">Study Hub</span></span>
+        <span class="brand-s"><span class="en">Batch edition · open to everyone</span><span class="ar" lang="ar" dir="rtl">نسخة الدفعة · مفتوحة للكل</span></span>
       </span>
     </div>
     <div class="tools">
-      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Dark mode">☾</button>
-      <button class="login" type="button" data-login data-label="Sign in">Sign in</button>
+      <button class="langbtn" type="button" aria-label="Switch to English">English</button>
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" data-al-en="Toggle dark mode" data-al-ar="الوضع الليلي" title="Dark mode" data-ti-en="Dark mode" data-ti-ar="الوضع الليلي"><span class="nt">☾</span></button>
+      <button class="login" type="button" data-login data-label="Sign in" data-label-en="Sign in" data-label-ar="تسجيل الدخول"><span class="en">Sign in</span><span class="ar" lang="ar" dir="rtl">تسجيل الدخول</span></button>
     </div>
   </header>
 
@@ -41,25 +43,24 @@
       <span class="ar" lang="ar" dir="rtl" id="hero-ar">ست مواد وبداية واضحة. القراية مفتوحة لأي حد، والحساب بيحفظ تقدّمك بس.</span>
     </p>
     <div class="search" style="margin-top:14px">
-      <span class="ico">⌕</span>
-      <input id="q" type="search" placeholder="Search a subject, a lecture or a file…" autocomplete="off">
+      <span class="ico"><span class="nt">⌕</span></span>
+      <input id="q" type="search" placeholder="Search a subject, a lecture or a file…" data-ph-en="Search a subject, a lecture or a file…" data-ph-ar="دوّر على مادة أو محاضرة أو ملف…" autocomplete="off">
     </div>
     <div id="res" class="res" hidden></div>
-    <p class="hint" id="hint">Try “inheritance” or “inner join”. <span lang="ar" dir="rtl">جرّب «الوراثة» أو «inner join».</span></p>
+    <p class="hint" id="hint"><span class="en">Try “inheritance” or “inner join”.</span> <span lang="ar" dir="rtl">جرّب «الوراثة» أو «inner join».</span></p>
   </section>
 <div class="head" style="margin-top:22px">
     <h2 class="bi"><span class="en">Continue where you stopped</span><span class="ar" lang="ar" dir="rtl">كمّل من حيث وقفت</span></h2>
-    <span class="count">2 of 9</span>
+    <span class="count"><span class="en">2 of 9</span><span class="ar" lang="ar" dir="rtl">٢ من ٩</span></span>
   </div>
   <div class="cont-card" id="cont">
     <div class="cont-sub">
       <span class="en" id="cont-sub">Programming 2</span>
       <span class="ar" lang="ar" dir="rtl" id="cont-sub-ar">برمجة ٢</span>
     </div>
-    <h3 class="cont-t" id="cont-t">Start with the first lecture</h3>
-    <p class="cont-ta" id="cont-ta" lang="ar" dir="rtl">ابدأ بالمحاضرة الأولى</p>
+    <h3 class="cont-t" id="cont-t"><span class="en">Start with the first lecture</span><span class="ar" lang="ar" dir="rtl">ابدأ بالمحاضرة الأولى</span></h3>
     <div class="cont-prog">
-      <div class="progressline" id="cont-bar" role="img" aria-label="progress"><i style="width:0%"></i></div>
+      <div class="progressline" id="cont-bar" role="img" aria-label="progress" data-al-en="progress" data-al-ar="التقدم"><i style="width:0%"></i></div>
       <span class="cont-pct" id="cont-pct">0%</span>
     </div>
     <a class="btn btn-p cont-go" id="cont-go" href="lecture.html?subject=programming2&lecture=1">
@@ -69,17 +70,17 @@
 
   <div class="head">
     <h2 class="bi"><span class="en">Still open</span><span class="ar" lang="ar" dir="rtl">لسه فاضل عليك</span></h2>
-    <span class="count">3 items</span>
+    <span class="count"><span class="en">3 items</span><span class="ar" lang="ar" dir="rtl">٣ عناصر</span></span>
   </div>
   <div class="tasks">
-    <div class="task"><span class="tt"><span class="en">JavaScript lecture summary</span><span class="ar" lang="ar" dir="rtl">ملخص محاضرة JavaScript</span></span><span class="st"><span aria-hidden="true">○</span> Not opened<span class="ar" lang="ar" dir="rtl">لسه</span></span></div>
-    <div class="task"><span class="tt"><span class="en">Practice set: counter exercise</span><span class="ar" lang="ar" dir="rtl">تدريب: تمرين العدّاد</span></span><span class="st"><span aria-hidden="true">✎</span> Practice<span class="ar" lang="ar" dir="rtl">تدريب</span></span></div>
-    <div class="task"><span class="tt"><span class="en">Network practical sheet, sections 1–4</span><span class="ar" lang="ar" dir="rtl">شيت العملي للشبكات، السكاشن ١–٤</span></span><span class="st"><span aria-hidden="true">▤</span> PDF<span class="ar" lang="ar" dir="rtl">PDF</span></span></div>
+    <div class="task"><span class="tt"><span class="en">JavaScript lecture summary</span><span class="ar" lang="ar" dir="rtl">ملخص محاضرة JavaScript</span></span><span class="st"><span aria-hidden="true">○</span> <span class="en">Not opened</span><span class="ar" lang="ar" dir="rtl">لسه</span></span></div>
+    <div class="task"><span class="tt"><span class="en">Practice set: counter exercise</span><span class="ar" lang="ar" dir="rtl">تدريب: تمرين العدّاد</span></span><span class="st"><span aria-hidden="true">✎</span> <span class="en">Practice</span><span class="ar" lang="ar" dir="rtl">تدريب</span></span></div>
+    <div class="task"><span class="tt"><span class="en">Network practical sheet, sections 1–4</span><span class="ar" lang="ar" dir="rtl">شيت العملي للشبكات، السكاشن ١–٤</span></span><span class="st"><span aria-hidden="true">▤</span> <span class="en">PDF</span><span class="ar" lang="ar" dir="rtl">PDF</span></span></div>
   </div>
 
   <div class="head">
     <h2 class="bi"><span class="en">This week</span><span class="ar" lang="ar" dir="rtl">الأسبوع ده</span></h2>
-    <span class="count">2 of 5</span>
+    <span class="count"><span class="en">2 of 5</span><span class="ar" lang="ar" dir="rtl">٢ من ٥</span></span>
   </div>
   <div class="continue">
     <div class="bi">
@@ -94,50 +95,51 @@
   <div class="sec" id="sec-exams" data-sec="exams">
 <div class="head">
     <h2 class="bi"><span class="en">Next exam</span><span class="ar" lang="ar" dir="rtl">أقرب امتحان</span></h2>
-    <span class="count">countdown</span>
+    <span class="count" id="cd-count"><span class="en">time left</span><span class="ar" lang="ar" dir="rtl">الوقت الباقي</span></span>
   </div>
   <div class="timer">
-    <div class="exam-sub">Computer Network<span class="ar" lang="ar" dir="rtl">شبكات الحاسب</span></div>
-    <div class="exam-when">Practical · Monday 21 December<span lang="ar" dir="rtl"> · عملي · الاثنين ٢١ ديسمبر</span></div>
-    <div class="lbl" id="cd-date">Your time is not set yet</div>
+    <div class="exam-sub"><span class="en">Computer Network</span><span class="ar" lang="ar" dir="rtl">شبكات الحاسب</span></div>
+    <div class="exam-when"><span class="en">Practical · Monday 21 December</span><span class="ar" lang="ar" dir="rtl">عملي · الاثنين ٢١ ديسمبر</span></div>
+    <div class="lbl" id="cd-date"><span class="en">Your exam time is not set yet.</span><span class="ar" lang="ar" dir="rtl">ميعاد امتحانك لسه متسجلش.</span></div>
+    <p class="cd-next" id="cd-next"><span class="en">Add it in the field below and the countdown starts.</span><span class="ar" lang="ar" dir="rtl">ضيفه في الخانة اللي تحت والعدّاد هيبدأ.</span></p>
     <div class="nums" id="cd-nums">
-      <div class="unit"><b id="d">1</b><span>days · أيام</span></div>
-      <div class="unit"><b id="h">05</b><span>hours · ساعات</span></div>
-      <div class="unit"><b id="m">30</b><span>minutes · دقايق</span></div>
+      <div class="unit"><b id="d">1</b><span><span class="en">days</span><span class="ar" lang="ar" dir="rtl">أيام</span></span></div>
+      <div class="unit"><b id="h">05</b><span><span class="en">hours</span><span class="ar" lang="ar" dir="rtl">ساعات</span></span></div>
+      <div class="unit"><b id="m">30</b><span><span class="en">minutes</span><span class="ar" lang="ar" dir="rtl">دقايق</span></span></div>
     </div>
     <div class="prep" id="prep">
       <div class="prep-row">
-        <span id="prep-done">0 of 9 lectures done</span>
-        <span id="prep-target" class="muted">one lecture a day</span>
+        <span id="prep-done"><span class="en">0 of 9 lectures done</span><span class="ar" lang="ar" dir="rtl">٠ من ٩ محاضرات</span></span>
+        <span id="prep-target" class="muted"><span class="en">one lecture a day</span><span class="ar" lang="ar" dir="rtl">محاضرة كل يوم</span></span>
       </div>
       <div class="progressline"><i id="prep-bar" style="width:0%"></i></div>
     </div>
     <div class="settime" id="settime" style="margin-top:16px;display:none">
-      <label for="cd-time" style="display:block;font-size:13px;line-height:24px">Your exam time<span lang="ar" dir="rtl" style="display:block;color:var(--ink-2)">ميعاد امتحانك انت</span></label>
+      <label for="cd-time" style="display:block;font-size:13px;line-height:24px"><span class="en">Your exam time</span><span lang="ar" dir="rtl" style="display:block;color:var(--ink-2)">ميعاد امتحانك انت</span></label>
       <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
         <input id="cd-time" type="time" style="height:40px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:14px">
-        <button id="cd-save" class="btn btn-p" type="button" style="height:40px">Save my time<span class="ar" lang="ar" dir="rtl">احفظ ميعادي</span></button>
+        <button id="cd-save" class="btn btn-p" type="button" style="height:40px"><span class="en">Save my time</span><span class="ar" lang="ar" dir="rtl">احفظ ميعادي</span></button>
         <span id="cd-stat" role="status" aria-live="polite" style="font-size:13px;color:var(--ink-2)"></span>
       </div>
-      <p style="margin:8px 0 0;font-size:12.5px;line-height:24px;color:var(--ink-2)">Your committee may not start at the same hour as another. Set yours once and it follows your account. <span lang="ar" dir="rtl">لجنتك ممكن تبدأ في ساعة غير غيرك. حدّد ميعادك مرة واحدة وهيتحفظ على حسابك.</span></p>
+      <p style="margin:8px 0 0;font-size:12.5px;line-height:24px;color:var(--ink-2)"><span class="en">Your committee may not start at the same hour as another. Set yours once and it follows your account.</span> <span lang="ar" dir="rtl">لجنتك ممكن تبدأ في ساعة غير غيرك. حدّد ميعادك مرة واحدة وهيتحفظ على حسابك.</span></p>
     </div>
     <div class="findme" id="findme" style="margin-top:24px;padding-top:16px;border-top:1px solid var(--line-soft)">
-      <label for="fname" style="display:block;font-size:13px;line-height:24px">Find your place on the list<span lang="ar" dir="rtl" style="display:block;color:var(--ink-2)">دوّر على اسمك في الكشف</span></label>
+      <label for="fname" style="display:block;font-size:13px;line-height:24px"><span class="en">Find your place on the list</span><span lang="ar" dir="rtl" style="display:block;color:var(--ink-2)">دوّر على اسمك في الكشف</span></label>
       <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
-        <input id="fname" type="text" autocomplete="off" placeholder="Your full name as printed · اسمك زي ما هو مكتوب" style="flex:1 1 240px;height:40px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:14px">
-        <button id="fgo" class="btn" type="button" style="height:40px">Find<span class="ar" lang="ar" dir="rtl">دوّر</span></button>
+        <input id="fname" type="text" autocomplete="off" placeholder="Your full name as printed" data-ph-en="Your full name as printed" data-ph-ar="اسمك زي ما هو مكتوب في الكشف" style="flex:1 1 240px;height:40px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:14px">
+        <button id="fgo" class="btn" type="button" style="height:40px"><span class="en">Find</span><span class="ar" lang="ar" dir="rtl">دوّر</span></button>
       </div>
       <div id="fout" role="status" aria-live="polite" style="margin-top:12px;font-size:13.5px;line-height:24px;color:var(--ink-2)"></div>
-      <p style="margin:8px 0 0;font-size:12.5px;line-height:24px;color:var(--ink-2)">If your name is not found, ask your section rep rather than guessing.<span lang="ar" dir="rtl" style="display:block">لو اسمك مش موجود، اسأل ممثل السكشن بدل ما تخمّن.</span></p>
+      <p style="margin:8px 0 0;font-size:12.5px;line-height:24px;color:var(--ink-2)"><span class="en">If your name is not found, ask your section rep rather than guessing.</span><span lang="ar" dir="rtl" style="display:block">لو اسمك مش موجود، اسأل ممثل السكشن بدل ما تخمّن.</span></p>
     </div>
-    <div class="fine">The plan under it spreads the lectures over the days left. <span lang="ar" dir="rtl">الخطة تحت بتوزّع المحاضرات على الأيام الباقية.</span></div>
+    <div class="fine"><span class="en">The plan under it spreads the lectures over the days left.</span> <span lang="ar" dir="rtl">الخطة تحت بتوزّع المحاضرات على الأيام الباقية.</span></div>
   </div>
 
 
 
   <div class="head">
     <h2 class="bi"><span class="en">Your plan</span><span class="ar" lang="ar" dir="rtl">خطتك</span></h2>
-    <span class="count">from the schedule</span>
+    <span class="count"><span class="en">from the schedule</span><span class="ar" lang="ar" dir="rtl">من الجدول</span></span>
   </div>
   <div class="continue" id="plan">
     <p class="bi" style="margin:0;font-size:13px;color:var(--ink-2)"><span class="en">Working it out…</span><span class="ar" lang="ar" dir="rtl">بيتحسب…</span></p>
@@ -145,17 +147,17 @@
 
   <div class="head">
     <h2 class="bi"><span class="en">Practical formats</span><span class="ar" lang="ar" dir="rtl">شكل العملي</span></h2>
-    <span class="count">from the doctors</span>
+    <span class="count"><span class="en">from the doctors</span><span class="ar" lang="ar" dir="rtl">من الدكاترة</span></span>
   </div>
   <ul class="fmt" style="list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:13.5px;line-height:24px">
-    <li><b>Database</b> · five true/false questions<span lang="ar" dir="rtl"> · خمسة صح وغلط</span></li>
-    <li><b>OS</b> · last three lectures, likely a problem, a diagram or MCQ<span lang="ar" dir="rtl"> · آخر ٣ محاضرات، غالباً مسألة أو رسمة أو اختياري</span></li>
-    <li><b>Web</b> · MCQ, number of questions not fixed<span lang="ar" dir="rtl"> · اختياري، عدد الأسئلة غير محدد</span></li>
-    <li><b>OOP</b> · an output question or MCQ, not confirmed yet<span lang="ar" dir="rtl"> · سؤال ناتج أو اختياري، لسه مش مؤكد</span></li>
-    <li><b>Networks</b> · the doctor would not specify; possibly a 20-mark practical question or oral<span lang="ar" dir="rtl"> · الدكتور ما حددش، ممكن سؤال عملي بـ٢٠ أو شفوي</span></li>
-    <li><b>Total</b> · 100 marks across the practicals<span lang="ar" dir="rtl"> · ١٠٠ درجة للعملي كله</span></li>
+    <li><b><span class="en">Database</span><span class="ar" lang="ar" dir="rtl">قواعد البيانات</span></b> <span class="en">· five true/false questions</span><span lang="ar" dir="rtl"> · خمسة صح وغلط</span></li>
+    <li><b><span class="nt">OS</span></b> <span class="en">· last three lectures, likely a problem, a diagram or MCQ</span><span lang="ar" dir="rtl"> · آخر ٣ محاضرات، غالباً مسألة أو رسمة أو اختياري</span></li>
+    <li><b><span class="nt">Web</span></b> <span class="en">· MCQ, number of questions not fixed</span><span lang="ar" dir="rtl"> · اختياري، عدد الأسئلة غير محدد</span></li>
+    <li><b><span class="nt">OOP</span></b> <span class="en">· an output question or MCQ, not confirmed yet</span><span lang="ar" dir="rtl"> · سؤال ناتج أو اختياري، لسه مش مؤكد</span></li>
+    <li><b><span class="nt">Networks</span></b> <span class="en">· the doctor would not specify; possibly a 20-mark practical question or oral</span><span lang="ar" dir="rtl"> · الدكتور ما حددش، ممكن سؤال عملي بـ٢٠ أو شفوي</span></li>
+    <li><b><span class="en">Total</span><span class="ar" lang="ar" dir="rtl">الإجمالي</span></b> <span class="en">· 100 marks across the practicals</span><span lang="ar" dir="rtl"> · ١٠٠ درجة للعملي كله</span></li>
   </ul>
-  <p class="mock-note">Built from the real exam dates and the lecture counts in the library, not from what you have finished. <span lang="ar" dir="rtl">محسوبة من مواعيد الامتحانات الرسمية وعدد محاضرات كل مادة، مش من اللي خلّصته.</span></p>
+  <p class="mock-note"><span class="en">Built from the real exam dates and the lecture counts in the library, not from what you have finished.</span> <span lang="ar" dir="rtl">محسوبة من مواعيد الامتحانات الرسمية وعدد محاضرات كل مادة، مش من اللي خلّصته.</span></p>
 
     </div>
 
@@ -165,12 +167,12 @@
     <span class="count">6</span>
   </div>
   <div class="subgrid">
-    <div class="submini wide" style="--tone:var(--web)"><span class="dot"></span><span><span class="t">Programming 2</span><span class="s" lang="ar" dir="rtl">برمجة ٢ (ويب) · ٢٩ ملف</span></span><span class="now">In progress<span class="ar" lang="ar" dir="rtl">شغال عليه</span></span></div>
-    <div class="submini" style="--tone:var(--net)"><span class="dot"></span><span><span class="t">Computer Network</span><span class="s" lang="ar" dir="rtl">شبكات الحاسب · ٣٧ ملف</span></span></div>
-    <div class="submini" style="--tone:var(--os)"><span class="dot"></span><span><span class="t">Operating System</span><span class="s" lang="ar" dir="rtl">نظم التشغيل · ٢٢ ملف</span></span></div>
-    <div class="submini" style="--tone:var(--oop)"><span class="dot"></span><span><span class="t">OOP (C++)</span><span class="s" lang="ar" dir="rtl">البرمجة الكائنية · ١٦ ملف</span></span></div>
-    <div class="submini" style="--tone:var(--disc)"><span class="dot"></span><span><span class="t">Discrete Structure</span><span class="s" lang="ar" dir="rtl">الرياضيات المنفصلة · ١١ ملف</span></span></div>
-    <div class="submini" style="--tone:var(--db)"><span class="dot"></span><span><span class="t">Database Management</span><span class="s" lang="ar" dir="rtl">قواعد البيانات · ٨ ملفات</span></span></div>
+    <div class="submini wide" style="--tone:var(--web)"><span><span class="t"><span class="en">Programming 2</span></span><span class="s" lang="ar" dir="rtl">برمجة ٢ (ويب) · ٢٩ ملف</span></span><span class="now"><span class="en">In progress</span><span class="ar" lang="ar" dir="rtl">شغال عليه</span></span></div>
+    <div class="submini" style="--tone:var(--net)"><span><span class="t"><span class="en">Computer Network</span></span><span class="s" lang="ar" dir="rtl">شبكات الحاسب · ٣٧ ملف</span></span></div>
+    <div class="submini" style="--tone:var(--os)"><span><span class="t"><span class="en">Operating System</span></span><span class="s" lang="ar" dir="rtl">نظم التشغيل · ٢٢ ملف</span></span></div>
+    <div class="submini" style="--tone:var(--oop)"><span><span class="t"><span class="en">OOP (C++)</span></span><span class="s" lang="ar" dir="rtl">البرمجة الكائنية · ١٦ ملف</span></span></div>
+    <div class="submini" style="--tone:var(--disc)"><span><span class="t"><span class="en">Discrete Structure</span></span><span class="s" lang="ar" dir="rtl">الرياضيات المنفصلة · ١١ ملف</span></span></div>
+    <div class="submini" style="--tone:var(--db)"><span><span class="t"><span class="en">Database Management</span></span><span class="s" lang="ar" dir="rtl">قواعد البيانات · ٨ ملفات</span></span></div>
   </div>
 
     </div>
@@ -178,37 +180,37 @@
   <div class="sec" id="sec-assistant" data-sec="assistant">
 <div class="head">
     <h2 class="bi"><span class="en">Ask</span><span class="ar" lang="ar" dir="rtl">اسأل</span></h2>
-    <span class="count">answers from the library only</span>
+    <span class="count"><span class="en">answers from the library only</span><span class="ar" lang="ar" dir="rtl">الإجابات من المكتبة بس</span></span>
   </div>
   <div class="ask" id="ask">
-    <label for="askq" class="ask-label">Ask about a lecture or a file<span lang="ar" dir="rtl">اسأل عن محاضرة أو ملف</span></label>
+    <label for="askq" class="ask-label"><span class="en">Ask about a lecture or a file</span><span lang="ar" dir="rtl">اسأل عن محاضرة أو ملف</span></label>
     <div class="ask-row">
-      <input id="askq" type="search" autocomplete="off" placeholder="e.g. where is inheritance explained? · فين شرح الوراثة؟">
-      <button id="askgo" class="btn btn-p" type="button">Ask<span class="ar" lang="ar" dir="rtl">اسأل</span></button>
+      <input id="askq" type="search" autocomplete="off" placeholder="e.g. where is inheritance explained?" data-ph-en="e.g. where is inheritance explained?" data-ph-ar="مثلاً: فين شرح الوراثة؟">
+      <button id="askgo" class="btn btn-p" type="button"><span class="en">Ask</span><span class="ar" lang="ar" dir="rtl">اسأل</span></button>
     </div>
     <div class="chips" id="ask-examples">
-      <button class="chip" type="button" data-q="Where is the ARP practical?">Where is the ARP practical?</button>
-      <button class="chip" type="button" data-q="Which file explains normalisation?">Which file explains normalisation?</button>
-      <button class="chip" type="button" data-q="What is in the OS practical?">What is in the OS practical?</button>
+      <button class="chip" type="button" data-q="Where is the ARP practical?"><span class="en">Where is the ARP practical?</span><span class="ar" lang="ar" dir="rtl">فين عملي الـ ARP؟</span></button>
+      <button class="chip" type="button" data-q="Which file explains normalisation?"><span class="en">Which file explains normalisation?</span><span class="ar" lang="ar" dir="rtl">أنهي ملف بيشرح التطبيع؟</span></button>
+      <button class="chip" type="button" data-q="What is in the OS practical?"><span class="en">What is in the OS practical?</span><span class="ar" lang="ar" dir="rtl">العملي في نظم التشغيل فيه إيه؟</span></button>
     </div>
     <details class="ask-terms">
-      <summary>Before you ask<span lang="ar" dir="rtl">قبل ما تسأل</span></summary>
-      <p>Only your question is sent. 20 questions a day. It links only to files that exist in the library.<span lang="ar" dir="rtl" style="display:block">بيتبعت سؤالك بس، ٢٠ سؤال في اليوم، وبيوصل بس للملفات الموجودة فعلاً.</span></p>
+      <summary><span class="en">Before you ask</span><span lang="ar" dir="rtl">قبل ما تسأل</span></summary>
+      <p><span class="en">Only your question is sent. 20 questions a day. It links only to files that exist in the library.</span><span lang="ar" dir="rtl" style="display:block">بيتبعت سؤالك بس، ٢٠ سؤال في اليوم، وبيوصل بس للملفات الموجودة فعلاً.</span></p>
     </details>
     <div id="askout" role="status" aria-live="polite"></div>
   </div>
     </div>
 
-  <nav class="tabbar" aria-label="Sections">
-    <button class="tab" type="button" data-go="home" aria-current="page"><span class="ico" aria-hidden="true">◆</span><span class="lbl">Continue</span><span class="ar" lang="ar" dir="rtl">كمّل</span></button>
-    <button class="tab" type="button" data-go="exams"><span class="ico" aria-hidden="true">◷</span><span class="lbl">Exams</span><span class="ar" lang="ar" dir="rtl">الامتحانات</span></button>
-    <button class="tab" type="button" data-go="subjects"><span class="ico" aria-hidden="true">▤</span><span class="lbl">Subjects</span><span class="ar" lang="ar" dir="rtl">المواد</span></button>
-    <button class="tab" type="button" data-go="assistant"><span class="ico" aria-hidden="true">✎</span><span class="lbl">Ask</span><span class="ar" lang="ar" dir="rtl">اسأل</span></button>
+  <nav class="tabbar" aria-label="Sections" data-al-en="Sections" data-al-ar="الأقسام">
+    <button class="tab" type="button" data-go="home" aria-current="page"><span class="ico" aria-hidden="true">◆</span><span class="lbl"><span class="en">Continue</span></span><span class="ar" lang="ar" dir="rtl">كمّل</span></button>
+    <button class="tab" type="button" data-go="exams"><span class="ico" aria-hidden="true">◷</span><span class="lbl"><span class="en">Exams</span></span><span class="ar" lang="ar" dir="rtl">الامتحانات</span></button>
+    <button class="tab" type="button" data-go="subjects"><span class="ico" aria-hidden="true">▤</span><span class="lbl"><span class="en">Subjects</span></span><span class="ar" lang="ar" dir="rtl">المواد</span></button>
+    <button class="tab" type="button" data-go="assistant"><span class="ico" aria-hidden="true">✎</span><span class="lbl"><span class="en">Ask</span></span><span class="ar" lang="ar" dir="rtl">اسأل</span></button>
   </nav>
   <footer>
-    <span>Files open to anyone with the link · sign in only to save progress.</span>
+    <span><span class="en">Files open to anyone with the link · sign in only to save progress.</span></span>
     <span lang="ar" dir="rtl">معاينة خاصة، مش منشورة.</span>
-    <span style="flex-basis:100%;margin-top:2px"><span>Made by Baraa Taher</span><span lang="ar" dir="rtl" style="display:block">من عمل براء طاهر</span></span>
+    <span style="flex-basis:100%;margin-top:2px"><span><span class="en">Made by Baraa Taher</span></span><span lang="ar" dir="rtl" style="display:block">من عمل براء طاهر</span></span>
   </footer>
 </div>
 
@@ -228,11 +230,11 @@
       return terms.every(function(t){return hay.indexOf(t)>=0;});
     }).slice(0,5);
     hint.hidden=true;res.hidden=false;
-    if(!hits.length){res.innerHTML='<div class="empty">No match. Try a subject name or a shorter word.</div>';return;}
+    if(!hits.length){res.innerHTML='<div class="empty"><span class="en">No match. Try a subject name or a shorter word.</span><span class="ar" lang="ar" dir="rtl">مفيش نتيجة. جرّب اسم مادة أو كلمة أقصر.</span></div>';return;}
     res.innerHTML=hits.map(function(e){
       return '<div class="r"><div class="rb"><div class="rt">'+e.tEn+'</div>'+
-        '<div class="rp">'+e.sEn+' → '+e.lEn+' · <span lang="ar" dir="rtl">'+e.sAr+' ← '+e.lAr+'</span></div></div>'+
-        '<a class="ro" href="'+e.u+'" target="_blank" rel="noopener">Open</a></div>';
+        '<div class="rp"><span class="en">'+e.sEn+' → '+e.lEn+'</span><span class="ar" lang="ar" dir="rtl">'+e.sAr+' ← '+e.lAr+'</span></div></div>'+
+        '<a class="ro" href="'+e.u+'" target="_blank" rel="noopener"><span class="en">Open</span><span class="ar" lang="ar" dir="rtl">افتح</span></a></div>';
     }).join('');
   }
   q.addEventListener('input',render);
@@ -255,19 +257,26 @@
     var ms=target-new Date(); if(ms<0)ms=0; var m=Math.floor(ms/60000);
     dEl.textContent=Math.floor(m/1440); hEl.textContent=pad(Math.floor((m%1440)/60)); mEl.textContent=pad(m%60);
   }
+  var nextTip=document.getElementById('cd-next'), countLbl=document.getElementById('cd-count');
+  function niceAr(t){ var p=t.split(':'); var H=+p[0]; var ampm=H<12?'ص':'م'; var h12=H%12; if(h12===0)h12=12; return SHL.num(h12)+':'+SHL.num(p[1])+' '+ampm; }
   function apply(time){
     if(!time){
       nums.style.display='none';
       box.style.display='block';
-      if(stat) stat.textContent='No time set yet · لسه مفيش ميعاد';
+      if(lbl) SHL.set(lbl,'Your exam time is not set yet.','ميعاد امتحانك لسه متسجلش.');
+      if(nextTip) nextTip.hidden=false;
+      if(countLbl) countLbl.hidden=true;
+      if(stat) SHL.set(stat,'','');
       return;
     }
     target=new Date(EXAM_DATE+'T'+time+':00'+SLOT);
     nums.style.display='flex';
     box.style.display='block';
     input.value=time;
-    lbl.textContent='Computer Network · Monday 21 December, '+nice(time);
-    if(stat) stat.textContent='Your time · ميعادك';
+    if(lbl) SHL.set(lbl,'Computer Network · Monday 21 December, '+nice(time),'شبكات الحاسب · الاثنين ٢١ ديسمبر، '+niceAr(time));
+    if(nextTip) nextTip.hidden=true;
+    if(countLbl) countLbl.hidden=false;
+    if(stat) SHL.set(stat,'Your time','ميعادك');
     tick(); if(timer) clearInterval(timer); timer=setInterval(tick,30000);
   }
   function load(){
@@ -279,14 +288,14 @@
   }
   save.addEventListener('click', function(){
     var v=input.value;
-    if(!v){ stat.textContent='Pick a time first · اختار ميعاد الأول'; return; }
-    stat.textContent='Saving… · بيتحفظ';
-    if(!window.SH){ stat.textContent='Saved on this device only · اتحفظ على الجهاز بس'; apply(v); return; }
+    if(!v){ SHL.set(stat,'Pick a time first','اختار ميعاد الأول'); return; }
+    SHL.set(stat,'Saving…','بيتحفظ');
+    if(!window.SH){ SHL.set(stat,'Saved on this device only','اتحفظ على الجهاز بس'); apply(v); return; }
     window.SH.getProgress().then(function(p){
       var all=(p&&p.examTimes)||{}; all[EXAM_KEY]=v;
       return window.SH.setProgress('examTimes', all);
     }).then(function(){ apply(v); })
-      .catch(function(){ stat.textContent='Could not save. Try again · معرفش يتحفظ، جرّب تاني'; });
+      .catch(function(){ SHL.set(stat,'Could not save. Try again','معرفش يتحفظ، جرّب تاني'); });
   });
   load();
 
@@ -298,13 +307,18 @@
     var lbl = document.getElementById('prep-done');
     var tgt = document.getElementById('prep-target');
     if (bar) bar.style.width = pct + '%';
-    if (lbl) lbl.textContent = done + ' of ' + TOTAL + ' lectures done · ' + pct + '%';
+    if (lbl) SHL.set(lbl, done + ' of ' + TOTAL + ' lectures done · ' + pct + '%',
+      SHL.num(done) + ' من ' + SHL.num(TOTAL) + ' محاضرات · ' + SHL.num(pct) + '٪');
     if (tgt) {
       var need = Math.max(0, TOTAL - done);
       var per = daysLeft > 0 ? Math.ceil(need / daysLeft) : need;
-      tgt.textContent = need === 0
+      var enT = need === 0
         ? 'all lectures done'
         : (per <= 1 ? 'one lecture a day' : per + ' lectures a day') + ' · ' + daysLeft + ' days left';
+      var arT = need === 0
+        ? 'كل المحاضرات خلصت'
+        : (per <= 1 ? 'محاضرة كل يوم' : SHL.num(per) + ' محاضرات كل يوم') + ' · فاضل ' + SHL.num(daysLeft) + ' يوم';
+      SHL.set(tgt, enT, arT);
     }
   }
   var examDate = new Date('2026-12-21T00:00:00+02:00');
@@ -397,8 +411,10 @@
     x=x.replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647');
     return x.replace(/\s+/g,' ').trim();
   }
-  function line(label, d){
-    return '<div style="margin-bottom:8px"><b>'+label+'</b> · Lab '+d.lab+' · '+d.time+' · No. '+d.number+
+  function line(en, ar, d){
+    return '<div style="margin-bottom:8px"><b><span class="en">'+en+'</span><span class="ar" lang="ar" dir="rtl">'+ar+'</span></b>'+
+      ' · <span class="en">Lab '+d.lab+' · '+d.time+' · No. '+d.number+'</span>'+
+      '<span class="ar" lang="ar" dir="rtl">معمل '+SHL.num(d.lab)+' · '+d.time+' · رقم '+SHL.num(d.number)+'</span>'+
       '<div style="color:var(--ink-2)">'+d.name+'</div></div>';
   }
   async function get(key){
@@ -411,8 +427,8 @@
   }
   btn.addEventListener('click', async function(){
     var name=norm(input.value);
-    if(name.length<6||name.split(' ').length<2){ out.textContent='Type at least two names from your full name · اكتب اسمين على الأقل من اسمك'; return; }
-    btn.disabled=true; out.textContent='Looking… · بيدوّر';
+    if(name.length<6||name.split(' ').length<2){ SHL.set(out,'Type at least two names from your full name','اكتب اسمين على الأقل من اسمك'); return; }
+    btn.disabled=true; SHL.set(out,'Looking…','بيدوّر');
     try{
       var net=await get(name+'__network'), db=await get(name+'__database');
       var amb=[];
@@ -420,12 +436,12 @@
       if(db && db.matches>1){ amb.push('Database'); db=null; }
       if(!net && !db){
         out.innerHTML = amb.length
-          ? '<b>More than one student has that name.</b> Type your full name as it is printed. · <span lang="ar" dir="rtl">أكتر من طالب ليه نفس الاسم، اكتب اسمك كامل زي الكشف.</span>'
-          : '<b>Not found.</b> Check the spelling. · <span lang="ar" dir="rtl">مش لاقيين الاسم، راجع الكتابة.</span>';
+          ? '<span class="en"><b>More than one student has that name.</b> Type your full name as it is printed.</span><span class="ar" lang="ar" dir="rtl">أكتر من طالب ليه نفس الاسم، اكتب اسمك كامل زي الكشف.</span>'
+          : '<span class="en"><b>Not found.</b> Check the spelling.</span><span class="ar" lang="ar" dir="rtl">مش لاقيين الاسم، راجع الكتابة.</span>';
       } else {
-        out.innerHTML=(net?line('Computer Network · 21 Dec', net):'')+(db?line('Database · 22 Dec', db):'');
+        out.innerHTML=(net?line('Computer Network · 21 Dec','شبكات الحاسب · ٢١ ديسمبر', net):'')+(db?line('Database · 22 Dec','قواعد البيانات · ٢٢ ديسمبر', db):'');
         if(amb.length){
-          out.innerHTML += '<div style="margin-top:6px;color:var(--ink-2)">Your '+amb.join(' and ')+' row needs your full name · <span lang="ar" dir="rtl">صف '+amb.join(' و')+' محتاج اسمك كامل</span></div>';
+          out.innerHTML += '<div style="margin-top:6px;color:var(--ink-2)"><span class="en">Your '+amb.join(' and ')+' row needs your full name.</span><span class="ar" lang="ar" dir="rtl">صف '+amb.join(' و')+' محتاج اسمك كامل.</span></div>';
         }
         if(window.SH){
           window.SH.getProgress().then(function(p){
@@ -436,7 +452,7 @@
           }).catch(function(){});
         }
       }
-    }catch(e){ out.textContent='Lookup failed, try again · البحث فشل، جرّب تاني'; }
+    }catch(e){ SHL.set(out,'Lookup failed, try again','البحث فشل، جرّب تاني'); }
     btn.disabled=false;
   });
 })();
@@ -455,7 +471,7 @@
     });
     done.sort(function(a,b){return a-b;});
     var last=(p.lastLecture&&p.lastLecture.subject===SUBJ)?p.lastLecture.lecture:(done.length?done[done.length-1]:null);
-    var t=document.getElementById('cont-t'), ta=document.getElementById('cont-ta');
+    var t=document.getElementById('cont-t');
     var n=document.getElementById('cont-n'), na=document.getElementById('cont-na');
     var bar=document.getElementById('cont-bar');
     if(bar){ bar.setAttribute('aria-label', done.length+' of '+TOTAL+' lectures done'); bar.firstElementChild.style.width=Math.round(done.length/TOTAL*100)+'%'; }
@@ -465,16 +481,14 @@
     var pct = document.getElementById('cont-pct');
     if(pct) pct.textContent = Math.round(done.length/TOTAL*100) + '%';
     if(!done.length){
-      if(t) t.textContent='Start with the first lecture';
-      if(ta) ta.textContent='ابدأ بالمحاضرة الأولى';
+      if(t) SHL.set(t,'Start with the first lecture','ابدأ بالمحاضرة الأولى');
       if(n) n.textContent='Nothing marked complete yet. The first lecture is open when you are ready.';
       if(na) na.textContent='لسه مفيش محاضرة معلّمة خلصت. الأولى مستنياك لما تكون جاهز.';
       if(go) go.href='lecture.html?subject='+SUBJ+'&lecture=1';
       return;
     }
     var where = (last !== null) ? last : done[done.length-1];
-    if(t) t.textContent='Lecture '+where;
-    if(ta) ta.textContent='المحاضرة '+where;
+    if(t) SHL.set(t,'Lecture '+where,'المحاضرة '+SHL.num(where));
     if(go) go.href='lecture.html?subject='+SUBJ+'&lecture='+where;
     if(n) n.textContent='You stopped at lecture '+where+'. '+done.length+' of '+TOTAL+' done.';
     if(na) na.textContent='وقفت عند المحاضرة '+where+'. خلّصت '+done.length+' من '+TOTAL+'.';

@@ -23,21 +23,22 @@
     try { localStorage.setItem(LS_PROGRESS, JSON.stringify(obj)); } catch (e) {}
   }
 
-  function dialog(title, body) {
+  function dialog(titleEn, titleAr, bodyEn, bodyAr) {
     var el = document.getElementById('sh-dialog');
     if (!el) {
       el = document.createElement('div');
       el.id = 'sh-dialog';
-      el.style.cssText = 'position:fixed;inset:0;background:rgba(20,22,20,.45);display:grid;place-items:center;padding:20px;z-index:99';
-      el.innerHTML = '<div style="background:#FFFEFA;color:#242923;border:1px solid #E1DACB;border-radius:14px;max-width:420px;padding:18px;font-family:inherit">' +
-        '<h3 id="sh-d-title" style="margin:0 0 8px;font-size:15px"></h3>' +
-        '<p id="sh-d-body" style="margin:0 0 14px;font-size:13px;line-height:21px;color:#6B6D66"></p>' +
-        '<button id="sh-d-close" type="button" style="height:38px;padding:0 14px;border-radius:9px;border:1px solid #CFC7B6;background:#FFFEFA;font:inherit;font-size:13px;font-weight:600;cursor:pointer">تمام</button></div>';
+      el.className = 'sh-dlg';
+      el.innerHTML = '<div class="sh-dlg-card" role="dialog" aria-modal="true">' +
+        '<h3 id="sh-d-title"></h3><p id="sh-d-body"></p>' +
+        '<button id="sh-d-close" type="button"></button></div>';
       document.body.appendChild(el);
       el.addEventListener('click', function (e) { if (e.target === el || e.target.id === 'sh-d-close') el.remove(); });
     }
-    document.getElementById('sh-d-title').textContent = title;
-    document.getElementById('sh-d-body').textContent = body;
+    var tEl = document.getElementById('sh-d-title'), bEl = document.getElementById('sh-d-body'), cEl = document.getElementById('sh-d-close');
+    if (window.SHL) { SHL.set(tEl, titleEn, titleAr); SHL.set(bEl, bodyEn, bodyAr); SHL.set(cEl, 'OK', 'تمام'); }
+    else { tEl.textContent = titleEn; bEl.textContent = bodyEn; cEl.textContent = 'OK'; }
+    try { cEl.focus(); } catch (e) {}
   }
 
   function paint() {
@@ -45,11 +46,16 @@
     for (var i = 0; i < btns.length; i++) {
       var b = btns[i];
       if (state.user) {
-        var name = (state.user.displayName || '').split(' ')[0] || 'حسابك';
-        b.textContent = name;
-        b.setAttribute('aria-label', 'حسابك');
+        var name = (state.user.displayName || '').split(' ')[0];
+        if (window.SHL) {
+          b.innerHTML = '<span class="nt"></span>';
+          b.firstChild.textContent = name || SHL.t('Your account', 'حسابك');
+          b.setAttribute('aria-label', SHL.t('Your account', 'حسابك'));
+        } else { b.textContent = name || 'Account'; }
+      } else if (window.SHL) {
+        SHL.set(b, b.getAttribute('data-label-en') || 'Sign in', b.getAttribute('data-label-ar') || 'تسجيل الدخول');
       } else {
-        b.textContent = b.getAttribute('data-label') || 'دخول';
+        b.textContent = b.getAttribute('data-label') || 'Sign in';
       }
     }
   }
@@ -90,7 +96,8 @@
 
   async function signIn() {
     if (!cfg) {
-      dialog('الحساب مش متوصّل لسه',
+      dialog('Account not connected yet', 'الحساب مش متوصّل لسه',
+        'Signing in needs a Firebase project (free, no card). Until it is set up, your progress stays on this device only.',
         'تسجيل الدخول محتاج مشروع فايربيز (مجاني، من غير بطاقة). لحد ما يتعمل، تقدّمك بيتحفظ على الجهاز ده بس.');
       return null;
     }

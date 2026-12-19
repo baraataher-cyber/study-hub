@@ -1,0 +1,60 @@
+/* One language at a time. Arabic is the default; the choice is remembered. */
+(function () {
+  'use strict';
+  var KEY = 'studyhub.lang.v1';
+  function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function lang() { return document.documentElement.getAttribute('data-lang') || 'ar'; }
+  function num(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+  function t(en, ar) { return lang() === 'ar' ? ar : en; }
+  function set(el, en, ar) {
+    if (!el) return;
+    el.innerHTML = '<span class="en"></span><span class="ar" lang="ar" dir="rtl"></span>';
+    el.firstChild.textContent = en;
+    el.lastChild.textContent = ar;
+  }
+  function each(sel, attr, prefix, l) {
+    var els = document.querySelectorAll(sel);
+    for (var i = 0; i < els.length; i++) {
+      var v = els[i].getAttribute(prefix + l);
+      if (v) els[i].setAttribute(attr, v);
+    }
+  }
+  function apply(l) {
+    var h = document.documentElement;
+    h.setAttribute('data-lang', l);
+    h.setAttribute('lang', l);
+    h.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+    if (document.body) {
+      document.body.setAttribute('lang', l);
+      document.body.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+    }
+    var ti = document.querySelector('title');
+    if (ti) {
+      var v = ti.getAttribute(l === 'ar' ? 'data-ar' : 'data-en');
+      if (v) ti.textContent = v;
+    }
+    each('[data-ph-en]', 'placeholder', 'data-ph-', l);
+    each('[data-al-en]', 'aria-label', 'data-al-', l);
+    each('[data-ti-en]', 'title', 'data-ti-', l);
+    var btns = document.querySelectorAll('.langbtn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].textContent = l === 'ar' ? 'English' : 'العربية';
+      btns[i].setAttribute('lang', l === 'ar' ? 'en' : 'ar');
+      btns[i].setAttribute('aria-label', l === 'ar' ? 'Switch to English' : 'التبديل للعربية');
+    }
+    try { document.dispatchEvent(new CustomEvent('sh:lang', { detail: { lang: l } })); } catch (e) {}
+  }
+  window.SHL = { lang: lang, num: num, t: t, set: set, apply: apply };
+  apply(read() || 'ar');
+  document.addEventListener('DOMContentLoaded', function () {
+    apply(read() || 'ar');
+    var btns = document.querySelectorAll('.langbtn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function () {
+        var next = lang() === 'ar' ? 'en' : 'ar';
+        try { localStorage.setItem(KEY, next); } catch (e) {}
+        apply(next);
+      });
+    }
+  });
+})();
