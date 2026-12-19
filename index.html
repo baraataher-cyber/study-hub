@@ -50,16 +50,16 @@
     <h2 class="bi"><span class="en">Continue where you stopped</span><span class="ar" lang="ar" dir="rtl">كمّل من حيث وقفت</span></h2>
     <span class="count">2 of 9</span>
   </div>
-  <div class="continue">
+  <div class="continue" id="cont">
     <div class="bi">
-      <span class="en" style="font-size:15px;font-weight:600">Programming 2 · Lecture 9, JavaScript</span>
-      <span class="ar" lang="ar" dir="rtl" style="font-size:13px;color:var(--ink-2);margin-top:2px">برمجة ٢ · المحاضرة ٩، JavaScript</span>
+      <span class="en" id="cont-t" style="font-size:15px;font-weight:600">Programming 2 · Lecture 9, JavaScript</span>
+      <span class="ar" lang="ar" dir="rtl" id="cont-ta" style="font-size:13px;color:var(--ink-2);margin-top:2px">برمجة ٢ · المحاضرة ٩، JavaScript</span>
     </div>
-    <div class="progressline" role="img" aria-label="2 of 9 lectures done"><i style="width:22%"></i></div>
+    <div class="progressline" id="cont-bar" role="img" aria-label="progress"><i style="width:22%"></i></div>
     <div class="row">
       <span class="bi" style="font-size:12px;color:var(--ink-2)">
-        <span class="en">You finished the Flexbox and Grid lectures.</span>
-        <span class="ar" lang="ar" dir="rtl">خلّصت محاضرة الـ Flexbox والـ Grid.</span>
+        <span class="en" id="cont-n">You finished the Flexbox and Grid lectures.</span>
+        <span class="ar" lang="ar" dir="rtl" id="cont-na">خلّصت محاضرة الـ Flexbox والـ Grid.</span>
       </span>
       <a class="btn btn-p" href="subject.html">
         <span class="bi" style="align-items:center"><span class="en">Continue</span><span class="ar" lang="ar" dir="rtl">كمّل</span></span>
@@ -348,7 +348,7 @@
     try{
       var net=await get(name+'__network'), db=await get(name+'__database');
       if(!net && !db){
-        out.innerHTML='<b>Not found.</b> Check the spelling, or ask your section rep · <span lang="ar" dir="rtl">مش لاقيين الاسم، راجع الكتابة أو اسأل ممثل السكشن.</span>';
+        out.innerHTML='<b>Not found.</b> Check the spelling. · <span lang="ar" dir="rtl">مش لاقيين الاسم، راجع الكتابة.</span>';
       } else {
         out.innerHTML=(net?line('Computer Network · 21 Dec', net):'')+(db?line('Database · 22 Dec', db):'');
         if(window.SH){
@@ -363,6 +363,32 @@
     }catch(e){ out.textContent='Lookup failed, try again · البحث فشل، جرّب تاني'; }
     btn.disabled=false;
   });
+})();
+</script>
+
+<script>
+(function(){
+  // Continue reflects what this student actually saved, not a fixed card.
+  if(!window.SH) return;
+  var TOTAL=9, SUBJ='programming2';
+  window.SH.getProgress().then(function(p){
+    if(!p) return;
+    var done=[];
+    Object.keys(p).forEach(function(k){
+      if(k.indexOf('prog.'+SUBJ+'.lecture')===0 && p[k]) done.push(parseInt(k.split('.').pop(),10));
+    });
+    done.sort(function(a,b){return a-b;});
+    var last=(p.lastLecture&&p.lastLecture.subject===SUBJ)?p.lastLecture.lecture:(done.length?done[done.length-1]:null);
+    var t=document.getElementById('cont-t'), ta=document.getElementById('cont-ta');
+    var n=document.getElementById('cont-n'), na=document.getElementById('cont-na');
+    var bar=document.getElementById('cont-bar');
+    if(bar){ bar.setAttribute('aria-label', done.length+' of '+TOTAL+' lectures done'); bar.firstElementChild.style.width=Math.round(done.length/TOTAL*100)+'%'; }
+    if(!done.length){ if(n) n.textContent='Nothing marked complete yet. Start with the first lecture.'; if(na) na.textContent='لسه مفيش محاضرة معلّمة خلصت. ابدأ بالأولى.'; return; }
+    if(t) t.textContent='Programming 2 · Lecture '+last+', JavaScript';
+    if(ta) ta.textContent='برمجة ٢ · المحاضرة '+last+'، JavaScript';
+    if(n) n.textContent='You marked lecture '+last+' complete. '+done.length+' of '+TOTAL+' done.';
+    if(na) na.textContent='علّمت المحاضرة '+last+' خلصت. '+done.length+' من '+TOTAL+' خلصوا.';
+  }).catch(function(){});
 })();
 </script>
 </body>
