@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261219b">
+<link rel="stylesheet" href="styles.css?v=20261219c">
 </head>
 <body>
 
@@ -51,31 +51,31 @@
     <h2 class="bi"><span class="en">Continue where you stopped</span><span class="ar" lang="ar" dir="rtl">كمّل من حيث وقفت</span></h2>
     <span class="count">2 of 9</span>
   </div>
-  <div class="continue" id="cont">
-    <div class="bi">
-      <span class="en" id="cont-t" style="font-size:15px;font-weight:600">Programming 2 · Lecture 9, JavaScript</span>
-      <span class="ar" lang="ar" dir="rtl" id="cont-ta" style="font-size:13px;color:var(--ink-2);margin-top:2px">برمجة ٢ · المحاضرة ٩، JavaScript</span>
+  <div class="cont-card" id="cont">
+    <div class="cont-sub">
+      <span class="en" id="cont-sub">Programming 2</span>
+      <span class="ar" lang="ar" dir="rtl" id="cont-sub-ar">برمجة ٢</span>
     </div>
-    <div class="progressline" id="cont-bar" role="img" aria-label="progress"><i style="width:22%"></i></div>
-    <div class="row">
-      <span class="bi" style="font-size:12px;color:var(--ink-2)">
-        <span class="en" id="cont-n">You finished the Flexbox and Grid lectures.</span>
-        <span class="ar" lang="ar" dir="rtl" id="cont-na">خلّصت محاضرة الـ Flexbox والـ Grid.</span>
-      </span>
-      <a class="btn btn-p" id="cont-go" href="lecture.html?subject=programming2&lecture=3">
-        <span class="bi" style="align-items:center"><span class="en">Continue</span><span class="ar" lang="ar" dir="rtl">كمّل</span></span>
-      </a>
+    <h3 class="cont-t" id="cont-t">Start with the first lecture</h3>
+    <p class="cont-ta" id="cont-ta" lang="ar" dir="rtl">ابدأ بالمحاضرة الأولى</p>
+    <div class="cont-prog">
+      <div class="progressline" id="cont-bar" role="img" aria-label="progress"><i style="width:0%"></i></div>
+      <span class="cont-pct" id="cont-pct">0%</span>
     </div>
+    <a class="btn btn-p cont-go" id="cont-go" href="lecture.html?subject=programming2&lecture=1">
+      <span class="en">Continue</span><span class="ar" lang="ar" dir="rtl">كمّل</span>
+    </a>
   </div>
 
   <div class="head">
     <h2 class="bi"><span class="en">Still open</span><span class="ar" lang="ar" dir="rtl">لسه فاضل عليك</span></h2>
     <span class="count">3 items</span>
   </div>
-  <div class="list">
-    <div class="li" style="--tone:var(--web)"><span class="bar"></span><div class="bi"><span class="en" style="font-size:13px">JavaScript lecture summary, not opened yet</span><span class="ar" lang="ar" dir="rtl">ملخص محاضرة JavaScript، لسه مفتحتهوش</span></div><span class="k">Lecture</span></div>
-    <div class="li" style="--tone:var(--web)"><span class="bar"></span><div class="bi"><span class="en" style="font-size:13px">Practice set: counter exercise</span><span class="ar" lang="ar" dir="rtl">تدريب: تمرين العدّاد</span></div><span class="k">Practice</span></div>
-    <div class="li" style="--tone:var(--net)"><span class="bar"></span><div class="bi"><span class="en" style="font-size:13px">Network practical sheet, sections 1–4</span><span class="ar" lang="ar" dir="rtl">شيت العملي للشبكات، السكاشن ١–٤</span></div><span class="k">PDF</span></div>
+  <div class="tasks">
+    <div class="task"><span class="tt"><span class="en">JavaScript lecture summary</span><span class="ar" lang="ar" dir="rtl">ملخص محاضرة JavaScript</span></span><span class="st"><span aria-hidden="true">○</span> Not opened<span class="ar" lang="ar" dir="rtl">لسه</span></span></div>
+    <div class="task"><span class="tt"><span class="en">Practice set: counter exercise</span><span class="ar" lang="ar" dir="rtl">تدريب: تمرين العدّاد</span></span><span class="st"><span aria-hidden="true">✎</span> Practice<span class="ar" lang="ar" dir="rtl">تدريب</span></span></div>
+    <div class="task"><span class="tt"><span class="en">Network practical sheet, sections 1–4</span><span class="ar" lang="ar" dir="rtl">شيت العملي للشبكات، السكاشن ١–٤</span></span><span class="st"><span aria-hidden="true">▤</span> PDF<span class="ar" lang="ar" dir="rtl">PDF</span></span></div>
+  </div>
   </div>
 
   <div class="head">
@@ -411,7 +411,11 @@
     var n=document.getElementById('cont-n'), na=document.getElementById('cont-na');
     var bar=document.getElementById('cont-bar');
     if(bar){ bar.setAttribute('aria-label', done.length+' of '+TOTAL+' lectures done'); bar.firstElementChild.style.width=Math.round(done.length/TOTAL*100)+'%'; }
+    var pctEl = document.getElementById('cont-pct');
+    if(pctEl) pctEl.textContent = Math.round(done.length/TOTAL*100) + '%';
     var go=document.getElementById('cont-go');
+    var pct = document.getElementById('cont-pct');
+    if(pct) pct.textContent = Math.round(done.length/TOTAL*100) + '%';
     if(!done.length){
       if(t) t.textContent='Start with the first lecture';
       if(ta) ta.textContent='ابدأ بالمحاضرة الأولى';
@@ -421,8 +425,8 @@
       return;
     }
     var where = (last !== null) ? last : done[done.length-1];
-    if(t) t.textContent='Programming 2 · Lecture '+where;
-    if(ta) ta.textContent='برمجة ٢ · المحاضرة '+where;
+    if(t) t.textContent='Lecture '+where;
+    if(ta) ta.textContent='المحاضرة '+where;
     if(go) go.href='lecture.html?subject='+SUBJ+'&lecture='+where;
     if(n) n.textContent='You stopped at lecture '+where+'. '+done.length+' of '+TOTAL+' done.';
     if(na) na.textContent='وقفت عند المحاضرة '+where+'. خلّصت '+done.length+' من '+TOTAL+'.';
