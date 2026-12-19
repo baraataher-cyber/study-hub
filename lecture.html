@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261219v">
-<script src="lang.js?v=20261219v"></script>
+<link rel="stylesheet" href="styles.css?v=20261219w">
+<script src="lang.js?v=20261219w"></script>
 <style>
 textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;border-bottom:1px solid var(--line-soft);padding:11px 13px;
   font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:18px;color:var(--ink);direction:ltr;text-align:left;resize:vertical}
@@ -97,9 +97,14 @@ textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;bor
   var hits = cat.filter(function(x){ return x.sid === subj && String(x.ln) === String(lec); });
   hits.sort(function(a,b){ return (a.tEn === 'Summary' ? 0 : 1) - (b.tEn === 'Summary' ? 0 : 1); });
   var box = document.getElementById('files');
-  SHL.set(document.getElementById('lec-count'), hits.length + ' files', SHL.num(hits.length) + ' ملف');
+  var cEl = document.getElementById('lec-count');
+  if (cEl) {
+    if (!hits.length) SHL.set(cEl, 'No files yet', 'مفيش ملفات');
+    else SHL.set(cEl, hits.length + (hits.length === 1 ? ' file' : ' files'), SHL.num(hits.length) + ' ملف');
+  }
   if (!hits.length) {
-    box.innerHTML = '<p class="bi" style="margin:0;font-size:13px;color:var(--ink-2)"><span class="en">No files are linked for this lecture yet.</span><span class="ar" lang="ar" dir="rtl">مفيش ملفات مربوطة بالمحاضرة دي لسه.</span></p>';
+    box.innerHTML = '<p class="bi" style="margin:0;font-size:13px;color:var(--ink-2)"><span class="en">No files are linked for this lecture yet.</span><span class="ar" lang="ar" dir="rtl">مفيش ملفات مربوطة بالمحاضرة دي لسه.</span></p>' +
+      '<p style="margin:8px 0 0"><a class="qlink" href="' + m.file + '#' + subj + '"><span class="en">See the other lectures in this subject</span><span class="ar" lang="ar" dir="rtl">شوف باقي محاضرات المادة</span></a></p>';
   } else {
     box.innerHTML = hits.map(function(x){
       return '<a href="' + x.u + '" target="_blank" rel="noopener" style="display:block;padding:8px;border-bottom:1px solid var(--line-soft);text-decoration:none">' +
@@ -130,6 +135,7 @@ textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;bor
   btn.addEventListener('click', function(){
     btn.disabled = true; st.textContent = 'Saving… · بيتحفظ';
     if (!window.SH) { paint(true); st.textContent = 'Saved on this device · اتحفظ على الجهاز'; return; }
+    if (window.SH.markDay) window.SH.markDay();
     window.SH.setProgress(KEY, true)
       .then(function(){ return window.SH.setProgress('lastLecture', {subject: subj, lecture: lec}); })
       .then(function(){ paint(true); })

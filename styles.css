@@ -9,7 +9,7 @@
   --tag-bg:#B07A33; --tag-ink:#FFFFFF; --mock-line:#E6D2B3; --mock-ink:#9C8E79; --sample-bg:#FCFAF4;
   --r-card:14px; --r-input:12px; --r-btn:10px;
   /* subject tones: backgrounds and identity marks only, never text */
-  --net:#DCE8F4; --web:#DCEDE9; --os:#F2E4E8; --oop:#E8E1F2; --disc:#E9E9D9; --db:#F3E5D8;
+  --net:#D6E3F2; --web:#DDE8F4; --os:#E4ECF6; --oop:#CFDEED; --disc:#E9EFF7; --db:#DBE6F2;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -252,7 +252,7 @@ html[data-theme="dark"]{
   --ink:#E7EDF5; --ink-2:#A9B7C9;
   --accent:#8DB8E8; --on-accent:#111820; --warn:#D8A05C;
   --note-head:#D8A05C; --tag-bg:#8A5A22; --tag-ink:var(--inset);
-  --net:#263D55; --web:#24453F; --os:#50323F; --oop:#3B304F; --disc:#45452F; --db:#513A2D;
+  --net:#22364B; --web:#253A51; --os:#2A3D55; --oop:#1E3145; --disc:#2C4159; --db:#24384D;
 }
 html[data-theme="dark"] html[data-theme="dark"] html[data-theme="dark"] .brand-mark{background:var(--surface);border-color:var(--line);color:var(--accent)}
 html[data-theme="dark"] .lang{background:var(--surface);border-color:var(--line)}
@@ -312,7 +312,7 @@ html:not([data-theme="light"]){
   --line:#2A3A4D; --line-soft:#22303F;
   --ink:#E7EDF5; --ink-2:#A9B7C9;
   --accent:#8DB8E8; --on-accent:#111820; --warn:#D8A05C;
-  --net:#263D55; --web:#24453F; --os:#50323F; --oop:#3B304F; --disc:#45452F; --db:#513A2D;
+  --net:#22364B; --web:#253A51; --os:#2A3D55; --oop:#1E3145; --disc:#2C4159; --db:#24384D;
 }
 html:not([data-theme="light"]) html:not([data-theme="light"]) html:not([data-theme="light"]) .brand-mark{background:var(--surface);border-color:var(--line);color:var(--accent)}
 html:not([data-theme="light"]) .lang{background:var(--surface);border-color:var(--line)}
@@ -400,7 +400,27 @@ html:not([data-theme="light"]) .theme-btn{border-color:var(--line);background:va
 
 /* motion: only where it earns it, and none when the reader asks for less */
 @media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+  /* one action per screen: quiet row links */
+.qlink{font-size:12px;line-height:20px;color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
+.qlink:hover{color:var(--ink)}
+.qsep{color:var(--line);margin:0 6px}
+/* the countdown shows its own arithmetic */
+.cd-math{font-size:12px;line-height:18px;color:var(--ink-2);margin-top:6px}
+.timer .cd-math{color:var(--line)}
+/* the run of study days, with one free miss */
+.run{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.run .dots{display:flex;gap:6px}
+.run .d{width:10px;height:10px;border-radius:50%;background:var(--line-soft);border:1px solid var(--line)}
+.run .d.on{background:var(--accent);border-color:var(--accent)}
+.run .d.today{border-color:var(--ink);border-width:2px}
+.run .lbl2{font-size:12px;line-height:18px;color:var(--ink-2)}
+/* motion only when a state changes */
+.progressline i{transition:width .28s cubic-bezier(.2,.7,.3,1)}
+.node::before{transition:background .2s ease,border-color .2s ease,box-shadow .2s ease}
+/* one face for every lecture title */
+html[data-lang="ar"] .path .node .t,html[data-lang="ar"] .path .node .t .nt{font-family:"IBM Plex Sans Arabic","Noto Sans Arabic",system-ui,sans-serif}
+html[data-lang="en"] .path .node .t,html[data-lang="en"] .path .node .t .nt{font-family:Inter,system-ui,-apple-system,sans-serif}
+*,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
 }
 /* keyboard focus stays visible on every interactive element */
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{
@@ -447,8 +467,8 @@ h1{font-size:30px;line-height:38px}
 @media (min-width:640px){ h1{font-size:32px;line-height:40px} }
 
 /* exams: the exam leads, the countdown follows it */
-.exam-sub{font-size:19px;line-height:26px;font-weight:600}
-.exam-sub .ar{display:block;font-size:16px;line-height:24px;font-weight:400;color:var(--ink-2);margin-top:2px}
+.exam-sub{font-size:22px;line-height:28px;font-weight:600}
+.exam-sub .ar{display:block;font-size:19px;line-height:28px;font-weight:400;color:var(--ink-2);margin-top:2px}
 .exam-when{margin-top:4px;font-size:13.5px;line-height:22px;color:var(--ink)}
 .timer .lbl{margin-top:10px;font-size:12.5px;line-height:20px;color:var(--ink-2)}
 .timer .nums{margin-top:6px;gap:14px}

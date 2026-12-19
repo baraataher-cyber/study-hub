@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261219u">
-<script src="lang.js?v=20261219u"></script>
+<link rel="stylesheet" href="styles.css?v=20261219w">
+<script src="lang.js?v=20261219w"></script>
 </head>
 <body>
 <div class="wrap">
@@ -141,7 +141,7 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
     var title = g.n > 1 ? ('Lectures ' + g.label) : ('Lecture ' + g.label);
     var titleAr = g.n > 1 ? ('المحاضرات ' + toArabicNumStr(g.a) + '–' + toArabicNumStr(g.b)) : ('المحاضرة ' + toArabicNumStr(g.a));
     n.innerHTML = '<div class="t">' + title + ' <span style="color:var(--ink-2);font-weight:400">· ' + titleAr + '</span></div>' +
-      '<div class="s"><span class="badge">Not started · لسه</span></div>' +
+      '<div class="s"><span class="badge"><span class="en">Not started</span><span class="ar" lang="ar" dir="rtl">لسه</span></span></div>' +
       '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">' + chips + '</div>';
     path.appendChild(n);
     nodes.push(n);
@@ -219,17 +219,17 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
       var g = groups[i];
       n.classList.remove('done', 'here');
       var badge = n.querySelector('.badge');
-      if (i + 1 === target) { n.classList.add('here'); if (badge) { badge.className = 'badge'; badge.textContent = 'You are here · إنت هنا'; } }
-      else if (d[g.a]) { n.classList.add('done'); if (badge) { badge.className = 'badge ok'; badge.textContent = 'Done · خلّصت'; } }
-      else if (badge) { badge.className = 'badge'; badge.textContent = 'Not started · لسه'; }
+      if (i + 1 === target) { n.classList.add('here'); if (badge) { badge.className = 'badge'; SHL.set(badge, 'You are here', 'إنت هنا'); } }
+      else if (d[g.a]) { n.classList.add('done'); if (badge) { badge.className = 'badge ok'; SHL.set(badge, 'Done', 'خلّصت'); } }
+      else if (badge) { badge.className = 'badge'; SHL.set(badge, 'Not started', 'لسه'); }
     });
     var host = nodes[target - 1];
     if (host && mk) { host.appendChild(mk); mk.hidden = false; }
     var g = groups[target - 1];
     var isDone = !!(g && d[g.a]);
     btn.disabled = isDone;
-    btn.innerHTML = isDone ? 'Completed · خلّصت' : 'Mark complete<span class="ar" lang="ar" dir="rtl">علّمها كخلّصت</span>';
-    st.textContent = isDone ? 'Saved to your account · اتحفظ على حسابك' : '';
+    SHL.set(btn, isDone ? 'Completed' : 'Mark complete', isDone ? 'خلّصت' : 'علّمها خلّصت');
+    if (isDone) SHL.set(st, 'Saved to your account', 'اتحفظ على حسابك'); else st.textContent = '';
 
     var doneLectures = 0;
     groups.forEach(function(gg){ if (d[gg.a]) doneLectures += gg.n; });

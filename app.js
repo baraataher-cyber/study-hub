@@ -177,8 +177,34 @@
     if (state.user) { signOut(); } else { location.href = 'signin.html'; }
   });
 
+  // A study day is a day with at least one lecture marked. Kept on this device only.
+  function dayKey(d){
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function markDay(){
+    try {
+      var k = 'studyhub.days.v1';
+      var arr = JSON.parse(localStorage.getItem(k) || '[]');
+      var t = dayKey(new Date());
+      if (arr.indexOf(t) < 0) { arr.push(t); arr = arr.slice(-120); localStorage.setItem(k, JSON.stringify(arr)); }
+    } catch (e) {}
+  }
+  function studyRun(n){
+    n = n || 7;
+    var arr = [];
+    try { arr = JSON.parse(localStorage.getItem('studyhub.days.v1') || '[]'); } catch (e) {}
+    var out = [];
+    for (var i = n - 1; i >= 0; i--) {
+      var d = new Date(); d.setDate(d.getDate() - i);
+      var k = dayKey(d);
+      out.push({ key: k, on: arr.indexOf(k) >= 0, today: i === 0 });
+    }
+    return out;
+  }
+
   window.SH = {
     init: init,
+    markDay: markDay, studyRun: studyRun,
     firebase: function(){ return { app: state.app, auth: state.auth }; },
     appCheck: function(){ return state.appCheck || null; }, signIn: signIn, signOut: signOut,
     setProgress: setProgress, getProgress: getProgress,

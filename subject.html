@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261219v">
-<script src="lang.js?v=20261219v"></script>
+<link rel="stylesheet" href="styles.css?v=20261219w">
+<script src="lang.js?v=20261219w"></script>
 <style>
 textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;border-bottom:1px solid var(--line-soft);padding:11px 13px;
   font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:18px;color:var(--ink);direction:ltr;text-align:left;resize:vertical}
@@ -62,15 +62,15 @@ textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;bor
   <div class="path">
     <div class="node">
       <div class="t"><span class="nt">Flexbox</span></div>
-      <div class="s"><span class="badge"><span class="en">Not started</span><span class="ar" lang="ar" dir="rtl">لسه</span></span> <span class="en">Summary ·</span> <span class="ar" lang="ar" dir="rtl">ملخص</span> · PDF</div>
+      <div class="s"><span class="badge"><span class="en">Not started</span><span class="ar" lang="ar" dir="rtl">لسه</span></span></div>
     </div>
     <div class="node">
       <div class="t"><span class="nt">CSS Grid</span></div>
-      <div class="s"><span class="badge"><span class="en">Not started</span><span class="ar" lang="ar" dir="rtl">لسه</span></span> <span class="en">Summary ·</span> <span class="ar" lang="ar" dir="rtl">ملخص</span> · PDF</div>
+      <div class="s"><span class="badge"><span class="en">Not started</span><span class="ar" lang="ar" dir="rtl">لسه</span></span></div>
     </div>
     <div class="node">
       <div class="t"><span class="nt">JavaScript</span></div>
-      <div class="s"><span class="badge"><span class="en">Not started</span><span class="ar" lang="ar" dir="rtl">لسه</span></span> <span class="en">Summary ·</span> <span class="ar" lang="ar" dir="rtl">ملخص</span> · PDF</div>
+      <div class="s"><span class="badge"><span class="en">Not started</span><span class="ar" lang="ar" dir="rtl">لسه</span></span></div>
     </div>
     <div class="node">
       <div class="t"><span class="en">Lecture 4</span><span class="ar" lang="ar" dir="rtl">المحاضرة ٤</span></div>
@@ -238,6 +238,7 @@ console.log(next());</textarea>
     if (cur === null) return;
     var L = cur, KEY = 'prog.' + SUBJ + '.lecture' + L;
     btn.disabled = true; SHL.set(st,'Saving…','بيتحفظ');
+    if (window.SH && window.SH.markDay) window.SH.markDay();
     if (!window.SH) { paint(progress); SHL.set(st,'Saved on this device','اتحفظ على الجهاز'); return; }
     window.SH.setProgress(KEY, true)
       .then(function(){
@@ -295,12 +296,12 @@ console.log(next());</textarea>
     var hits=(window.CATALOG||[]).filter(function(x){ return x.sid===SID && String(x.ln)===lec; });
     if(!hits.length) return;
     var wrap=document.createElement('div');
-    wrap.style.cssText='margin-top:8px;display:flex;gap:8px;flex-wrap:wrap';
+    wrap.style.cssText='margin-top:6px;display:flex;gap:10px;flex-wrap:wrap';
     hits.forEach(function(x){
       var a=document.createElement('a');
       a.href=x.u; a.target='_blank'; a.rel='noopener';
       if(x.tEn==='Summary'){SHL.set(a,'Summary','ملخص')}else{a.textContent='PDF'}
-      a.style.cssText='font-size:12px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink)';
+      a.className='qlink';
       a.addEventListener('click',function(e){ e.stopPropagation(); });
       wrap.appendChild(a);
     });

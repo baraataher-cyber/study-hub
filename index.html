@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261219u">
-<script src="lang.js?v=20261219u"></script>
+<link rel="stylesheet" href="styles.css?v=20261219w">
+<script src="lang.js?v=20261219w"></script>
 </head>
 <body>
 
@@ -114,6 +114,7 @@
       </div>
       <div class="progressline"><i id="prep-bar" style="width:0%"></i></div>
     </div>
+    <div class="cd-math" id="cd-math"></div>
     <div class="settime" id="settime" style="margin-top:16px;display:none">
       <label for="cd-time" style="display:block;font-size:13px;line-height:24px"><span class="en">Your exam time</span><span class="ar" lang="ar" dir="rtl" style="display:block">ميعاد امتحانك انت</span></label>
       <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
@@ -144,6 +145,11 @@
   </div>
   <div class="continue" id="plan">
     <p class="bi" style="margin:0;font-size:13px;color:var(--ink-2)"><span class="en">Working it out…</span><span class="ar" lang="ar" dir="rtl">بيتحسب…</span></p>
+  </div>
+
+  <div class="run" id="run" hidden>
+    <span class="dots" id="run-dots" aria-hidden="true"></span>
+    <span class="lbl2" id="run-txt" role="status" aria-live="polite"></span>
   </div>
 
   <div class="head">
@@ -325,7 +331,17 @@
       SHL.set(tgt, enT, arT);
     }
   }
-  document.addEventListener('sh:lang', function(){ if(window.__lastPrep) paintPrep(window.__lastPrep[0], window.__lastPrep[1]); });
+  function paintMath(daysLeft){
+    var el = document.getElementById('cd-math');
+    if (!el) return;
+    var nowD = new Date(), exD = new Date('2026-12-21T00:00:00+02:00');
+    var AR_M = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    var EN_M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var en = 'From ' + nowD.getDate() + ' ' + EN_M[nowD.getMonth()] + ' to ' + exD.getDate() + ' ' + EN_M[exD.getMonth()] + ' = ' + daysLeft + (daysLeft === 1 ? ' day' : ' days');
+    var ar = 'من ' + SHL.num(nowD.getDate()) + ' ' + AR_M[nowD.getMonth()] + ' لـ ' + SHL.num(exD.getDate()) + ' ' + AR_M[exD.getMonth()] + ' = ' + SHL.num(daysLeft) + (daysLeft === 1 ? ' يوم' : ' أيام');
+    SHL.set(el, en, ar);
+  }
+  document.addEventListener('sh:lang', function(){ if(window.__lastPrep){ paintPrep(window.__lastPrep[0], window.__lastPrep[1]); paintMath(window.__lastPrep[1]); } });
   var examDate = new Date('2026-12-21T00:00:00+02:00');
   var daysLeft = Math.max(1, Math.ceil((examDate - Date.now()) / 86400000));
   if (window.SH) {
@@ -334,9 +350,9 @@
       Object.keys(p || {}).forEach(function(k){
         if (k.indexOf('prog.' + SUBJ + '.lecture') === 0 && p[k]) done++;
       });
-      paintPrep(done, daysLeft);
-    }).catch(function(){ paintPrep(0, daysLeft); });
-  } else { paintPrep(0, daysLeft); }
+      paintPrep(done, daysLeft); paintMath(daysLeft);
+    }).catch(function(){ paintPrep(0, daysLeft); paintMath(daysLeft); });
+  } else { paintPrep(0, daysLeft); paintMath(daysLeft); }
 })();
 </script>
 <script>
@@ -353,6 +369,23 @@
     try { localStorage.setItem(KEY, next); } catch(e){}
     apply(next);
   });
+})();
+</script>
+<script>
+(function(){
+  var host = document.getElementById('run');
+  if (!host || !window.SH || !window.SH.studyRun) return;
+  function paint(){
+    var days = window.SH.studyRun(7), on = 0, dots = '';
+    days.forEach(function(d){ if (d.on) on++; dots += '<span class="d' + (d.on ? ' on' : '') + (d.today ? ' today' : '') + '"></span>'; });
+    document.getElementById('run-dots').innerHTML = dots;
+    SHL.set(document.getElementById('run-txt'),
+      on + ' of 7 days studied · one miss allowed',
+      SHL.num(on) + ' من ٧ أيام دراسة · غياب يوم مسموح');
+    host.hidden = false;
+  }
+  paint();
+  document.addEventListener('sh:lang', paint);
 })();
 </script>
 <script>
