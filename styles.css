@@ -522,5 +522,5 @@ html[data-lang="en"] .exam-sub,html[data-lang="en"] .submini .t{
 @media (max-width:520px){#askgo{flex:1 1 100%}}
 
 /* secondary text on a tinted or dark ground needs the darker step to stay legible */
-.timer #settime label .ar,.timer #settime p{color:var(--line)}
+.timer #settime label .ar,.timer #settime p,.timer #findme label .ar,.timer #findme p,.timer #fout{color:var(--line)}
 .submini.wide .s,.submini .now{color:var(--ink-3)}
