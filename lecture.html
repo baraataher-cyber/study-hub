@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261219t">
-<script src="lang.js?v=20261219t"></script>
+<link rel="stylesheet" href="styles.css?v=20261219u">
+<script src="lang.js?v=20261219u"></script>
 <style>
 textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;border-bottom:1px solid var(--line-soft);padding:11px 13px;
   font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:18px;color:var(--ink);direction:ltr;text-align:left;resize:vertical}
@@ -90,7 +90,7 @@ textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;bor
   document.getElementById('back').href = m.file + '#' + subj;
   document.getElementById('lec-t').textContent = 'Lecture ' + lec;
   if(document.getElementById('lec-ta')) document.getElementById('lec-ta').textContent = 'المحاضرة ' + SHL.num(lec);
-  SHL.set(document.getElementById('lec-meta'), m.en + ' · ' + (m.mark) + ' track', m.ar + ' · ' + (m.mark) + ' track');
+  SHL.set(document.getElementById('lec-meta'), m.en + ' · ' + (m.mark) + ' track', m.ar + ' · مسار ' + (m.mark));
 
   // files for this lecture, from the real catalog only
   var cat = window.CATALOG || [];
