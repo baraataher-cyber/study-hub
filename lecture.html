@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261219s">
-<script src="lang.js?v=20261219s"></script>
+<link rel="stylesheet" href="styles.css?v=20261219t">
+<script src="lang.js?v=20261219t"></script>
 <style>
 textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;border-bottom:1px solid var(--line-soft);padding:11px 13px;
   font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:18px;color:var(--ink);direction:ltr;text-align:left;resize:vertical}
@@ -86,18 +86,18 @@ textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;bor
   document.getElementById('shead').style.setProperty('--tone', 'var(' + m.tone + ')');
   document.getElementById('mark').textContent = m.mark;
   document.getElementById('crumb-s').textContent = m.en;
-  document.getElementById('crumb-l').textContent = 'Lecture ' + lec;
+  SHL.set(document.getElementById('crumb-l'),'Lecture ' + lec,'المحاضرة ' + SHL.num(lec));
   document.getElementById('back').href = m.file + '#' + subj;
   document.getElementById('lec-t').textContent = 'Lecture ' + lec;
-  document.getElementById('lec-ta').textContent = 'المحاضرة ' + lec;
-  document.getElementById('lec-meta').textContent = m.en + ' · ' + m.ar + ' · ' + (m.mark) + ' track';
+  if(document.getElementById('lec-ta')) document.getElementById('lec-ta').textContent = 'المحاضرة ' + SHL.num(lec);
+  SHL.set(document.getElementById('lec-meta'), m.en + ' · ' + (m.mark) + ' track', m.ar + ' · ' + (m.mark) + ' track');
 
   // files for this lecture, from the real catalog only
   var cat = window.CATALOG || [];
   var hits = cat.filter(function(x){ return x.sid === subj && String(x.ln) === String(lec); });
   hits.sort(function(a,b){ return (a.tEn === 'Summary' ? 0 : 1) - (b.tEn === 'Summary' ? 0 : 1); });
   var box = document.getElementById('files');
-  document.getElementById('lec-count').textContent = hits.length + ' files';
+  SHL.set(document.getElementById('lec-count'), hits.length + ' files', SHL.num(hits.length) + ' ملف');
   if (!hits.length) {
     box.innerHTML = '<p class="bi" style="margin:0;font-size:13px;color:var(--ink-2)"><span class="en">No files are linked for this lecture yet.</span><span class="ar" lang="ar" dir="rtl">مفيش ملفات مربوطة بالمحاضرة دي لسه.</span></p>';
   } else {
