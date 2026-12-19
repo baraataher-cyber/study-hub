@@ -375,7 +375,7 @@
     if(!p) return;
     var done=[];
     Object.keys(p).forEach(function(k){
-      if(k.indexOf('prog.'+SUBJ+'.lecture')===0 && p[k]) done.push(parseInt(k.split('.').pop(),10));
+      if(k.indexOf('prog.'+SUBJ+'.lecture')===0 && p[k]) done.push(parseInt(k.split('lecture').pop(),10));
     });
     done.sort(function(a,b){return a-b;});
     var last=(p.lastLecture&&p.lastLecture.subject===SUBJ)?p.lastLecture.lecture:(done.length?done[done.length-1]:null);
