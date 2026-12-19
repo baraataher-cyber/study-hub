@@ -80,8 +80,8 @@ apply(localStorage.getItem(KEY));
 if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';localStorage.setItem(KEY,n);apply(n);});})();
 </script>
 <script src="catalog.js?v=20261220h"></script>
-<script src="firebase-config.js?v=20261219y"></script>
-<script src="app.js?v=20261219y"></script>
+<script src="firebase-config.js?v=20261220d"></script>
+<script src="app.js?v=20261220d"></script>
 <script>
 (function(){
   var SID = (new URLSearchParams(location.search).get('sid') || 'web');
@@ -122,25 +122,28 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
   groups.forEach(function(g){ totalLectures += g.n; });
 
   document.title = sEn + ' · Study Hub';
-  document.getElementById('crumb-name').textContent = sEn;
+  document.getElementById('crumb-name').innerHTML = '<span class="en">' + sEn + '</span><span class="ar" lang="ar" dir="rtl">' + sAr + '</span>';
   document.getElementById('s-en').textContent = sEn;
   document.getElementById('s-ar').textContent = sAr;
   document.getElementById('s-mark').textContent = meta.mark;
   document.querySelector('.shead').style.setProperty('--tone', meta.tone);
-  document.getElementById('s-files').textContent = rows.length + ' files';
-  document.getElementById('s-lects').textContent = totalLectures + ' lectures';
+  document.getElementById('s-files').innerHTML = '<span class="en">' + rows.length + ' files</span><span class="ar" lang="ar" dir="rtl">' + toArabicNumStr(rows.length) + ' ملف</span>';
+  document.getElementById('s-lects').innerHTML = '<span class="en">' + totalLectures + ' lectures</span><span class="ar" lang="ar" dir="rtl">' + toArabicNumStr(totalLectures) + ' محاضرات</span>';
 
   var path = document.getElementById('path'), nodes = [];
   groups.forEach(function(g, idx){
     var n = document.createElement('div');
     n.className = 'node';
     var chips = g.files.map(function(x){
-      var t = (x.tEn === 'Summary') ? 'Summary · ملخص' : (x.tEn === 'PDF' ? 'PDF' : 'File');
-      return '<a href="' + x.u + '" target="_blank" rel="noopener" title="' + (x.tEn || '') + '" style="font-size:12px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink)">' + t + '</a>';
+      var t = (x.tEn === 'Summary') ? '<span class="en">Summary</span><span class="ar" lang="ar" dir="rtl">ملخص</span>'
+            : (x.tEn === 'PDF') ? 'PDF'
+            : '<span class="en">File</span><span class="ar" lang="ar" dir="rtl">ملف</span>';
+      var label = (x.tEn === 'Summary' || x.tEn === 'PDF') ? t : (t + ' <span style="color:var(--ink-2);font-size:11.5px">' + decodeName(x.tAr || x.tEn || '') + '</span>');
+      return '<a href="' + x.u + '" target="_blank" rel="noopener" title="' + (x.tEn || '') + '" style="font-size:12px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink)">' + label + '</a>';
     }).join('');
     var title = g.n > 1 ? ('Lectures ' + g.label) : ('Lecture ' + g.label);
     var titleAr = g.n > 1 ? ('المحاضرات ' + toArabicNumStr(g.a) + '–' + toArabicNumStr(g.b)) : ('المحاضرة ' + toArabicNumStr(g.a));
-    n.innerHTML = '<div class="t">' + title + ' <span style="color:var(--ink-2);font-weight:400">· ' + titleAr + '</span></div>' +
+    n.innerHTML = '<div class="t"><span class="en">' + title + '</span><span class="ar" lang="ar" dir="rtl">' + titleAr + '</span></div>' +
       '<div class="s"><span class="badge"><span class="en">Not started</span><span class="ar" lang="ar" dir="rtl">لسه</span></span></div>' +
       '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">' + chips + '</div>';
     path.appendChild(n);
@@ -158,17 +161,19 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
   // practical and section files that carry no lecture number
   if (extras.length) {
     var box = document.getElementById('extras'), list = document.getElementById('extras-list');
-    document.getElementById('extras-count').textContent = extras.length + ' files';
+    document.getElementById('extras-count').innerHTML = '<span class="en">' + extras.length + ' files</span><span class="ar" lang="ar" dir="rtl">' + toArabicNumStr(extras.length) + ' ملف</span>';
     list.innerHTML = extras.map(function(x){
-      var u = String(x.u || '').toLowerCase(), kind = 'File';
-      if (u.indexOf('practical') > -1) kind = 'Practical';
-      else if (u.indexOf('lab') > -1) kind = 'Lab sheet';
-      else if (u.indexOf('review') > -1) kind = 'Review';
-      else if (u.indexOf('sheet') > -1) kind = 'Sheet';
-      else if (u.indexOf('quiz') > -1) kind = 'Quiz';
-      var file = String(x.u || '').split('/').pop();
+      var u = String(x.u || '').toLowerCase(), kEn = 'File', kAr = 'ملف';
+      if (u.indexOf('practical') > -1) { kEn = 'Practical'; kAr = 'عملي'; }
+      else if (u.indexOf('lab') > -1) { kEn = 'Lab sheet'; kAr = 'شيت معمل'; }
+      else if (u.indexOf('review') > -1) { kEn = 'Review'; kAr = 'مراجعة'; }
+      else if (u.indexOf('sheet') > -1) { kEn = 'Sheet'; kAr = 'شيت'; }
+      else if (u.indexOf('quiz') > -1) { kEn = 'Quiz'; kAr = 'كويز'; }
+      var kind = '<span class="en">' + kEn + '</span><span class="ar" lang="ar" dir="rtl">' + kAr + '</span>';
+      var file = decodeName(String(x.u || '').split('/').pop());
+      var nm = '<span class="en">' + (x.tEn || file) + '</span><span class="ar" lang="ar" dir="rtl">' + (x.tAr || x.tEn || file) + '</span>';
       return '<a href="' + x.u + '" target="_blank" rel="noopener" style="display:block;padding:9px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);font-size:13px">' +
-        '<b>' + kind + '</b><div style="margin-top:2px">' + (x.tEn || file) + '</div>' +
+        '<b>' + kind + '</b><div style="margin-top:2px">' + nm + '</div>' +
         '<div style="color:var(--ink-2);font-size:11.5px;margin-top:3px">' + file + '</div></a>';
     }).join('');
     box.hidden = false;
@@ -191,6 +196,9 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
   var progress = {}, cur = null;
   if (mk) mk.addEventListener('click', function(e){ e.stopPropagation(); });
 
+  function decodeName(v){
+    try { return decodeURIComponent(String(v).replace(/\+/g, ' ')); } catch(e){ return String(v); }
+  }
   function toArabicNumStr(n){
     var map = ['\u0660','\u0661','\u0662','\u0663','\u0664','\u0665','\u0666','\u0667','\u0668','\u0669'];
     return String(n).split('').map(function(c){ return map[+c] || c; }).join('');
