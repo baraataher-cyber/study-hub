@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261219u">
-<script src="lang.js?v=20261219u"></script>
+<link rel="stylesheet" href="styles.css?v=20261219v">
+<script src="lang.js?v=20261219v"></script>
 <style>
 textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;border-bottom:1px solid var(--line-soft);padding:11px 13px;
   font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:18px;color:var(--ink);direction:ltr;text-align:left;resize:vertical}
@@ -85,7 +85,7 @@ textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;bor
   document.documentElement.style.setProperty('--tone', 'var(' + m.tone + ')');
   document.getElementById('shead').style.setProperty('--tone', 'var(' + m.tone + ')');
   document.getElementById('mark').textContent = m.mark;
-  document.getElementById('crumb-s').textContent = m.en;
+  SHL.set(document.getElementById('crumb-s'), m.en, m.ar);
   SHL.set(document.getElementById('crumb-l'),'Lecture ' + lec,'المحاضرة ' + SHL.num(lec));
   document.getElementById('back').href = m.file + '#' + subj;
   document.getElementById('lec-t').textContent = 'Lecture ' + lec;
