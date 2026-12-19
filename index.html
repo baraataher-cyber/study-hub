@@ -98,6 +98,15 @@
       </div>
       <p style="margin:8px 0 0;font-size:12.5px;line-height:24px;color:var(--ink-2)">Your committee may not start at the same hour as another. Set yours once and it follows your account. <span lang="ar" dir="rtl">لجنتك ممكن تبدأ في ساعة غير غيرك. حدّد ميعادك مرة واحدة وهيتحفظ على حسابك.</span></p>
     </div>
+    <div class="findme" id="findme" style="margin-top:24px;padding-top:16px;border-top:1px solid var(--line-soft)">
+      <label for="fname" style="display:block;font-size:13px;line-height:24px">Find your place on the list<span lang="ar" dir="rtl" style="display:block;color:var(--ink-2)">دوّر على اسمك في الكشف</span></label>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
+        <input id="fname" type="text" autocomplete="off" placeholder="Your full name as printed · اسمك زي ما هو مكتوب" style="flex:1 1 240px;height:40px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:14px">
+        <button id="fgo" class="btn" type="button" style="height:40px">Find<span class="ar" lang="ar" dir="rtl">دوّر</span></button>
+      </div>
+      <div id="fout" role="status" aria-live="polite" style="margin-top:12px;font-size:13.5px;line-height:24px;color:var(--ink-2)"></div>
+      <p style="margin:8px 0 0;font-size:12.5px;line-height:24px;color:var(--ink-2)">If your name is not found, ask your section rep rather than guessing.<span lang="ar" dir="rtl" style="display:block">لو اسمك مش موجود، اسأل ممثل السكشن بدل ما تخمّن.</span></p>
+    </div>
     <div class="fine">The plan under it spreads the lectures over the days left. <span lang="ar" dir="rtl">الخطة تحت بتوزّع المحاضرات على الأيام الباقية.</span></div>
   </div>
 
@@ -109,6 +118,19 @@
   <div class="continue" id="plan">
     <p class="bi" style="margin:0;font-size:13px;color:var(--ink-2)"><span class="en">Working it out…</span><span class="ar" lang="ar" dir="rtl">بيتحسب…</span></p>
   </div>
+
+  <div class="head">
+    <h2 class="bi"><span class="en">Practical formats</span><span class="ar" lang="ar" dir="rtl">شكل العملي</span></h2>
+    <span class="count">from the doctors</span>
+  </div>
+  <ul class="fmt" style="list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:13.5px;line-height:24px">
+    <li><b>Database</b> · five true/false questions<span lang="ar" dir="rtl"> · خمسة صح وغلط</span></li>
+    <li><b>OS</b> · last three lectures, likely a problem, a diagram or MCQ<span lang="ar" dir="rtl"> · آخر ٣ محاضرات، غالباً مسألة أو رسمة أو اختياري</span></li>
+    <li><b>Web</b> · MCQ, number of questions not fixed<span lang="ar" dir="rtl"> · اختياري، عدد الأسئلة غير محدد</span></li>
+    <li><b>OOP</b> · an output question or MCQ, not confirmed yet<span lang="ar" dir="rtl"> · سؤال ناتج أو اختياري، لسه مش مؤكد</span></li>
+    <li><b>Networks</b> · the doctor would not specify; possibly a 20-mark practical question or oral<span lang="ar" dir="rtl"> · الدكتور ما حددش، ممكن سؤال عملي بـ٢٠ أو شفوي</span></li>
+    <li><b>Total</b> · 100 marks across the practicals<span lang="ar" dir="rtl"> · ١٠٠ درجة للعملي كله</span></li>
+  </ul>
   <p class="mock-note">Built from the real exam dates and the lecture counts in the library, not from what you have finished. <span lang="ar" dir="rtl">محسوبة من مواعيد الامتحانات الرسمية وعدد محاضرات كل مادة، مش من اللي خلّصته.</span></p>
 
   <div class="head">
@@ -282,5 +304,51 @@
 </script>
 <script src="firebase-config.js"></script>
 <script src="app.js"></script>
+
+<script>
+(function(){
+  var input=document.getElementById('fname'), btn=document.getElementById('fgo'), out=document.getElementById('fout');
+  if(!input) return;
+  var API='https://firestore.googleapis.com/v1/projects/study-hub-batch/databases/%28default%29/documents/roster/';
+  function norm(x){
+    x=x.replace(/[\u064B-\u0652\u0640]/g,'');
+    x=x.replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647');
+    return x.replace(/\s+/g,' ').trim();
+  }
+  function line(label, d){
+    return '<div style="margin-bottom:8px"><b>'+label+'</b> · Lab '+d.lab+' · '+d.time+' · No. '+d.number+
+      '<div style="color:var(--ink-2)">'+d.name+'</div></div>';
+  }
+  async function get(key){
+    var r=await fetch(API+encodeURIComponent(key)+'?key=AIzaSyBy6JVRSMCg57Ir1Ldl6Q4cK6WFDfTjXYs');
+    if(r.status===404) return null;
+    if(!r.ok) throw new Error('http '+r.status);
+    var j=await r.json(), f=j.fields;
+    return {name:f.name.stringValue,lab:f.lab.stringValue||'',time:f.time.stringValue||'',number:f.number.integerValue};
+  }
+  btn.addEventListener('click', async function(){
+    var name=norm(input.value);
+    if(name.length<8){ out.textContent='Type your full name as it is printed · اكتب اسمك كامل زي الكشف'; return; }
+    btn.disabled=true; out.textContent='Looking… · بيدوّر';
+    try{
+      var net=await get(name+'__network'), db=await get(name+'__database');
+      if(!net && !db){
+        out.innerHTML='<b>Not found.</b> Check the spelling, or ask your section rep · <span lang="ar" dir="rtl">مش لاقيين الاسم، راجع الكتابة أو اسأل ممثل السكشن.</span>';
+      } else {
+        out.innerHTML=(net?line('Computer Network · 21 Dec', net):'')+(db?line('Database · 22 Dec', db):'');
+        if(window.SH){
+          window.SH.getProgress().then(function(p){
+            var all=(p&&p.examPlace)||{};
+            if(net) all.network={lab:net.lab,time:net.time,number:net.number};
+            if(db) all.database={lab:db.lab,time:db.time,number:db.number};
+            return window.SH.setProgress('examPlace', all);
+          }).catch(function(){});
+        }
+      }
+    }catch(e){ out.textContent='Lookup failed, try again · البحث فشل، جرّب تاني'; }
+    btn.disabled=false;
+  });
+})();
+</script>
 </body>
 </html>
