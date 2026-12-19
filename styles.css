@@ -400,3 +400,18 @@ html:not([data-theme="light"]) .theme-btn{border-color:var(--line);background:va
 .submini .t,.submini .s{display:block}
 .submini>span:last-child{min-width:0}
 .btn .bi{gap:1px}
+
+/* primary-action + save status (subject page) */
+.mk{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.mkstat{font-size:13px;line-height:1.5;color:var(--ink-2)}
+.mkstat:empty{display:none}
+.btn[disabled]{opacity:.55;cursor:default}
+
+/* motion: only where it earns it, and none when the reader asks for less */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+}
+/* keyboard focus stays visible on every interactive element */
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--ink);outline-offset:2px;border-radius:4px
+}
