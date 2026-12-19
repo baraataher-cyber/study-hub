@@ -19,6 +19,42 @@ textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;bor
 .out2 .ok{color:#3C5B3B}
 .out2 .err{color:#8E3B2E}
 </style>
+<script>
+(function(){
+  var KEY='studyhub.lang.v1';
+  var lang='ar';
+  try { lang = localStorage.getItem(KEY) || 'ar'; } catch(e) {}
+  function apply(l){
+    var root=document.documentElement;
+    root.setAttribute('data-lang', l);
+    root.setAttribute('lang', l);
+    root.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+    var btns=document.querySelectorAll('[data-lang-btn]');
+    for (var i=0;i<btns.length;i++){
+      btns[i].textContent = l === 'ar' ? 'EN' : 'ع';
+      btns[i].setAttribute('aria-label', l === 'ar' ? 'Switch to English' : 'التبديل للعربية');
+    }
+  }
+  apply(lang);
+  window.SH_LANG = { get: function(){ return lang; }, set: function(l){ lang=l; try{ localStorage.setItem(KEY,l); }catch(e){} apply(l); } };
+  document.addEventListener('DOMContentLoaded', function(){
+    var tools = document.querySelector('header.top .tools');
+    if (tools && !tools.querySelector('[data-lang-btn]')) {
+      var b = document.createElement('button');
+      b.type='button'; b.className='lang-btn'; b.setAttribute('data-lang-btn','');
+      tools.insertBefore(b, tools.firstChild);
+    }
+    apply(lang);
+  });
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    while (t && t !== document) {
+      if (t.hasAttribute && t.hasAttribute('data-lang-btn')) { window.SH_LANG.set(lang === 'ar' ? 'en' : 'ar'); return; }
+      t = t.parentNode;
+    }
+  });
+})();
+</script>
 </head>
 <body>
 

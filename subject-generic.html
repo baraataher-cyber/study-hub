@@ -10,6 +10,42 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="styles.css?v=20261219c">
+<script>
+(function(){
+  var KEY='studyhub.lang.v1';
+  var lang='ar';
+  try { lang = localStorage.getItem(KEY) || 'ar'; } catch(e) {}
+  function apply(l){
+    var root=document.documentElement;
+    root.setAttribute('data-lang', l);
+    root.setAttribute('lang', l);
+    root.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+    var btns=document.querySelectorAll('[data-lang-btn]');
+    for (var i=0;i<btns.length;i++){
+      btns[i].textContent = l === 'ar' ? 'EN' : 'ع';
+      btns[i].setAttribute('aria-label', l === 'ar' ? 'Switch to English' : 'التبديل للعربية');
+    }
+  }
+  apply(lang);
+  window.SH_LANG = { get: function(){ return lang; }, set: function(l){ lang=l; try{ localStorage.setItem(KEY,l); }catch(e){} apply(l); } };
+  document.addEventListener('DOMContentLoaded', function(){
+    var tools = document.querySelector('header.top .tools');
+    if (tools && !tools.querySelector('[data-lang-btn]')) {
+      var b = document.createElement('button');
+      b.type='button'; b.className='lang-btn'; b.setAttribute('data-lang-btn','');
+      tools.insertBefore(b, tools.firstChild);
+    }
+    apply(lang);
+  });
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    while (t && t !== document) {
+      if (t.hasAttribute && t.hasAttribute('data-lang-btn')) { window.SH_LANG.set(lang === 'ar' ? 'en' : 'ar'); return; }
+      t = t.parentNode;
+    }
+  });
+})();
+</script>
 </head>
 <body>
 <div class="wrap">
