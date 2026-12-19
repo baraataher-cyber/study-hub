@@ -89,8 +89,8 @@ textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;bor
 
   // files for this lecture, from the real catalog only
   var cat = window.CATALOG || [];
-  var hits = cat.filter(function(x){ return (x.sEn||'').toLowerCase().indexOf(m.en.split(' ')[0].toLowerCase()) === 0 && String(x.lEn||'').indexOf('Lecture ' + lec) === 0; });
-  if (!hits.length) hits = cat.filter(function(x){ return String(x.lEn||'') === 'Lecture ' + lec; }).slice(0,3);
+  var hits = cat.filter(function(x){ return x.sid === subj && String(x.ln) === String(lec); });
+  hits.sort(function(a,b){ return (a.tEn === 'Summary' ? 0 : 1) - (b.tEn === 'Summary' ? 0 : 1); });
   var box = document.getElementById('files');
   document.getElementById('lec-count').textContent = hits.length + ' files';
   if (!hits.length) {
@@ -98,7 +98,7 @@ textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;bor
   } else {
     box.innerHTML = hits.map(function(x){
       return '<a href="' + x.u + '" target="_blank" rel="noopener" style="display:block;padding:8px;border-bottom:1px solid var(--line-soft);text-decoration:none">' +
-        '<b>' + (x.tEn || 'File') + '</b><div style="color:var(--ink-2);font-size:13px">' + (x.sEn||'') + ' · ' + (x.lEn||'') + '</div></a>';
+        '<b>' + (x.tEn === 'Summary' ? 'Summary · ملخص' : 'PDF') + '</b><div style="color:var(--ink-2);font-size:13px">' + (x.sEn||'') + ' · ' + (x.lEn||'') + '</div></a>';
     }).join('');
   }
 
