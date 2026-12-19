@@ -65,7 +65,7 @@
       var aiMod = await import('https://www.gstatic.com/firebasejs/11.8.0/firebase-ai.js');
       var ai = aiMod.getAI(f.app, { backend: new aiMod.GoogleAIBackend() });
       var model = aiMod.getGenerativeModel(ai, {
-        model: 'gemini-2.0-flash',
+        model: 'gemini-3.8-flash',
         systemInstruction: 'You are the study assistant inside a class study hub. Answer in English first, then the same answer in Arabic on the next lines, clearly separated. Use ONLY the resources in the list below; never invent a file, lecture or link. When you mention a resource, put its exact URL on its own line so the page can link it. If the list has nothing that fits, say so plainly and suggest the closest entry. Keep it under 120 words per language.\n\nRESOURCES:\n' + catalogLines()
       });
       var res = await model.generateContent(q);
