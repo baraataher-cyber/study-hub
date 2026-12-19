@@ -82,27 +82,39 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
   var SID = (new URLSearchParams(location.search).get('sid') || 'web');
   var CAT = window.CATALOG || [];
   var META = {
-    web:      { mark: 'WEB', tone: 'var(--web)',  total: 9 },
-    network:  { mark: 'NET', tone: 'var(--net)',  total: 9 },
-    os:       { mark: 'OS',  tone: 'var(--os)',   total: 9 },
-    db:       { mark: 'DB',  tone: 'var(--db)',   total: 9 },
-    oop:      { mark: 'OOP', tone: 'var(--oop)',  total: 9 },
-    discrete: { mark: 'DISC',tone: 'var(--disc)', total: 9 }
+    web:      { mark: 'WEB',  tone: 'var(--web)' },
+    network:  { mark: 'NET',  tone: 'var(--net)' },
+    os:       { mark: 'OS',   tone: 'var(--os)' },
+    db:       { mark: 'DB',   tone: 'var(--db)' },
+    oop:      { mark: 'OOP',  tone: 'var(--oop)' },
+    discrete: { mark: 'DISC', tone: 'var(--disc)' }
   };
   var rows = CAT.filter(function(x){ return x.sid === SID; });
   if (!rows.length) { document.getElementById('path').innerHTML = '<p style="font-size:13px;color:var(--ink-2)">No files for this subject yet.</p>'; return; }
 
-  var meta = META[SID] || { mark: SID.toUpperCase(), tone: 'var(--web)', total: 9 };
+  var meta = META[SID] || { mark: SID.toUpperCase(), tone: 'var(--web)' };
   var sEn = rows[0].sEn, sAr = rows[0].sAr;
-  var byLec = {}, nums = [];
+
+  function span(ln){
+    var m = String(ln).match(/^\s*(\d+)\s*(?:[-\u2013]\s*(\d+))?\s*$/);
+    if (!m) return null;
+    var a = parseInt(m[1], 10), b = m[2] ? parseInt(m[2], 10) : a;
+    return { a: a, b: b, n: b - a + 1, label: m[2] ? (a + '\u2013' + b) : String(a) };
+  }
+
+  var extras = rows.filter(function(x){ return !span(x.ln); });
+  var groups = [], seen = {};
   rows.forEach(function(x){
-    var n = parseInt(x.ln, 10);
-    if (isNaN(n)) return;
-    (byLec[n] = byLec[n] || []).push(x);
-    if (nums.indexOf(n) < 0) nums.push(n);
+    var sp = span(x.ln);
+    if (!sp) return;
+    var key = sp.a + '-' + sp.b;
+    if (!seen[key]) { seen[key] = { a: sp.a, b: sp.b, n: sp.n, label: sp.label, files: [] }; groups.push(seen[key]); }
+    seen[key].files.push(x);
   });
-  nums.sort(function(a,b){ return a-b; });
-  var maxLec = Math.max.apply(null, nums);
+  groups.sort(function(x, y){ return x.a - y.a; });
+
+  var totalLectures = 0;
+  groups.forEach(function(g){ totalLectures += g.n; });
 
   document.title = sEn + ' · Study Hub';
   document.getElementById('crumb-name').textContent = sEn;
@@ -111,33 +123,34 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
   document.getElementById('s-mark').textContent = meta.mark;
   document.querySelector('.shead').style.setProperty('--tone', meta.tone);
   document.getElementById('s-files').textContent = rows.length + ' files';
-  document.getElementById('s-lects').textContent = maxLec + ' lectures';
+  document.getElementById('s-lects').textContent = totalLectures + ' lectures';
 
-  var path = document.getElementById('path');
-  var nodes = [];
-  for (var L = 1; L <= maxLec; L++) {
+  var path = document.getElementById('path'), nodes = [];
+  groups.forEach(function(g, idx){
     var n = document.createElement('div');
     n.className = 'node';
-    var files = byLec[L] || [];
-    var chips = files.map(function(x){
-      return '<a href="' + x.u + '" target="_blank" rel="noopener" style="font-size:12px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink)">' +
-        (x.tEn === 'Summary' ? 'Summary · ملخص' : 'PDF') + '</a>';
+    var chips = g.files.map(function(x){
+      var t = (x.tEn === 'Summary') ? 'Summary · ملخص' : (x.tEn === 'PDF' ? 'PDF' : 'File');
+      return '<a href="' + x.u + '" target="_blank" rel="noopener" title="' + (x.tEn || '') + '" style="font-size:12px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink)">' + t + '</a>';
     }).join('');
-    n.innerHTML = '<div class="t">Lecture ' + L + ' <span style="color:var(--ink-2);font-weight:400">· المحاضرة ' + L + '</span></div>' +
-      '<div class="s"><span class="badge">Not started · لسه</span>' + (files.length ? '' : ' &nbsp;No files yet · مفيش ملفات لسه') + '</div>' +
-      (chips ? '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">' + chips + '</div>' : '');
+    var title = g.n > 1 ? ('Lectures ' + g.label) : ('Lecture ' + g.label);
+    var titleAr = g.n > 1 ? ('المحاضرات ' + toArabicNumStr(g.a) + '–' + toArabicNumStr(g.b)) : ('المحاضرة ' + toArabicNumStr(g.a));
+    n.innerHTML = '<div class="t">' + title + ' <span style="color:var(--ink-2);font-weight:400">· ' + titleAr + '</span></div>' +
+      '<div class="s"><span class="badge">Not started · لسه</span></div>' +
+      '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">' + chips + '</div>';
     path.appendChild(n);
     nodes.push(n);
-    (function(node, lec){
+    (function(node, key){
       node.style.cursor = 'pointer';
       node.setAttribute('role', 'link');
       node.setAttribute('tabindex', '0');
-      node.addEventListener('click', function(){ location.href = 'lecture.html?subject=' + SID + '&lecture=' + lec; });
-      node.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') location.href = 'lecture.html?subject=' + SID + '&lecture=' + lec; });
-    })(n, L);
-  }
+      var go = function(){ location.href = 'lecture.html?subject=' + SID + '&lecture=' + key; };
+      node.addEventListener('click', go);
+      node.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') go(); });
+    })(n, g.label.replace('\u2013', '-'));
+  });
 
-  var extras = rows.filter(function(x){ return isNaN(parseInt(x.ln, 10)); });
+  // practical and section files that carry no lecture number
   if (extras.length) {
     var box = document.getElementById('extras'), list = document.getElementById('extras-list');
     document.getElementById('extras-count').textContent = extras.length + ' files';
@@ -148,66 +161,81 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
     box.hidden = false;
   }
 
+  // lectures with no file anywhere
+  var covered = {};
+  groups.forEach(function(g){ for (var i = g.a; i <= g.b; i++) covered[i] = true; });
+  var maxLecture = 0;
+  for (var k in covered) maxLecture = Math.max(maxLecture, +k);
   var missing = [];
-  for (var L2 = 1; L2 <= maxLec; L2++) if (!byLec[L2]) missing.push(L2);
+  for (var L = 1; L <= maxLecture; L++) if (!covered[L]) missing.push(L);
   var note = document.getElementById('gapnote');
   note.innerHTML = missing.length
-    ? '<span class="en">No files yet for lecture ' + missing.join(', ') + ' of ' + maxLec + '.</span><span class="ar" lang="ar" dir="rtl">مفيش ملفات لسه للمحاضرات ' + missing.join('، ') + ' من ' + maxLec + '.</span>'
+    ? '<span class="en">No files yet for lecture ' + missing.join(', ') + '.</span><span class="ar" lang="ar" dir="rtl">مفيش ملفات لسه للمحاضرة ' + missing.join('، ') + '.</span>'
     : '<span class="en">Every lecture of this subject has at least one file.</span><span class="ar" lang="ar" dir="rtl">كل محاضرات المادة فيها ملف واحد على الأقل.</span>';
 
-  var TOTAL = maxLec, mk = document.getElementById('mk');
+  var mk = document.getElementById('mk');
   var btn = document.getElementById('mkdone'), st = document.getElementById('mkstat');
   var progress = {}, cur = null;
   if (mk) mk.addEventListener('click', function(e){ e.stopPropagation(); });
 
-  function toArabicNum(n){
-    var map = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function toArabicNumStr(n){
+    var map = ['\u0660','\u0661','\u0662','\u0663','\u0664','\u0665','\u0666','\u0667','\u0668','\u0669'];
     return String(n).split('').map(function(c){ return map[+c] || c; }).join('');
   }
-  function doneSet(p){
+  function doneIdx(p){
     var d = {};
     Object.keys(p || {}).forEach(function(k){
       if (k.indexOf('prog.' + SID + '.lecture') === 0 && p[k]) d[parseInt(k.split('lecture').pop(), 10)] = true;
     });
     return d;
   }
+  function idxOf(label){ // label may be "3-4"
+    var parts = String(label).split('-');
+    return parseInt(parts[0], 10);
+  }
   function paint(p){
     if (p) progress = p;
-    var d = doneSet(progress);
+    var d = doneIdx(progress);
     var here = (progress.lastLecture && progress.lastLecture.subject === SID) ? progress.lastLecture.lecture : null;
-    var target = here || (function(){ for (var i = 1; i <= nodes.length; i++) if (!d[i]) return i; return 1; })();
-    if (!nodes[target - 1]) target = 1;
+    var target = null;
+    if (here !== null) { for (var i = 0; i < groups.length; i++) if (groups[i].a === here) target = i + 1; }
+    if (!target) { for (var j = 0; j < groups.length; j++) if (!d[groups[j].a]) { target = j + 1; break; } }
+    if (!target) target = 1;
     cur = target;
     nodes.forEach(function(n, i){
-      var L = i + 1;
+      var g = groups[i];
       n.classList.remove('done', 'here');
       var badge = n.querySelector('.badge');
-      if (L === target) { n.classList.add('here'); if (badge) { badge.className = 'badge'; badge.textContent = 'You are here · إنت هنا'; } }
-      else if (d[L]) { n.classList.add('done'); if (badge) { badge.className = 'badge ok'; badge.textContent = 'Done · خلّصت'; } }
+      if (i + 1 === target) { n.classList.add('here'); if (badge) { badge.className = 'badge'; badge.textContent = 'You are here · إنت هنا'; } }
+      else if (d[g.a]) { n.classList.add('done'); if (badge) { badge.className = 'badge ok'; badge.textContent = 'Done · خلّصت'; } }
       else if (badge) { badge.className = 'badge'; badge.textContent = 'Not started · لسه'; }
     });
     var host = nodes[target - 1];
     if (host && mk) { host.appendChild(mk); mk.hidden = false; }
-    var isDone = !!d[target];
+    var g = groups[target - 1];
+    var isDone = !!(g && d[g.a]);
     btn.disabled = isDone;
     btn.innerHTML = isDone ? 'Completed · خلّصت' : 'Mark complete<span class="ar" lang="ar" dir="rtl">علّمها كخلّصت</span>';
     st.textContent = isDone ? 'Saved to your account · اتحفظ على حسابك' : '';
-    var doneCount = 0;
-    for (var k = 1; k <= TOTAL; k++) if (d[k]) doneCount++;
-    document.getElementById('progbar').style.width = Math.round(doneCount / TOTAL * 100) + '%';
-    document.getElementById('progtxt').textContent = doneCount + ' of ' + TOTAL + ' lectures done';
-    document.getElementById('progtxt-ar').textContent = toArabicNum(doneCount) + ' من ' + toArabicNum(TOTAL) + ' محاضرات خلصت';
+
+    var doneLectures = 0;
+    groups.forEach(function(gg){ if (d[gg.a]) doneLectures += gg.n; });
+    document.getElementById('progbar').style.width = Math.round(doneLectures / totalLectures * 100) + '%';
+    document.getElementById('progtxt').textContent = doneLectures + ' of ' + totalLectures + ' lectures done';
+    document.getElementById('progtxt-ar').textContent = toArabicNumStr(doneLectures) + ' من ' + toArabicNumStr(totalLectures) + ' محاضرات خلصت';
   }
 
   btn.addEventListener('click', function(){
-    if (cur === null) return;
-    var L = cur, KEY = 'prog.' + SID + '.lecture' + L;
+    if (!cur) return;
+    var g = groups[cur - 1];
+    if (!g) return;
+    var KEY = 'prog.' + SID + '.lecture' + g.a;
     btn.disabled = true; st.textContent = 'Saving… · بيتحفظ';
     if (!window.SH) { paint(progress); return; }
     window.SH.setProgress(KEY, true)
       .then(function(){
-        var next = L < nodes.length ? L + 1 : L;
-        return window.SH.setProgress('lastLecture', { subject: SID, lecture: next });
+        var nextA = (cur < groups.length) ? groups[cur].a : g.a;
+        return window.SH.setProgress('lastLecture', { subject: SID, lecture: nextA });
       })
       .then(function(){ return window.SH.getProgress(); })
       .then(function(p2){ paint(p2); })

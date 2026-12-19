@@ -33,12 +33,21 @@
     return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; });
   }
 
+  function clean(t) {
+    return String(t)
+      .replace(/^\s*([-*_])\1{2,}\s*$/gm, '')      // markdown rules like *** or ---
+      .replace(/https?:\/\/[^\s)]+/g, '')          // raw links, shown as cards instead
+      .replace(/[ \t]+$/gm, '')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+  }
+
   function render(text) {
     var urls = (text.match(/https?:\/\/[^\s)]+/g) || []);
     var known = {};
     (window.CATALOG || []).forEach(function (x) { known[x.u] = x; });
     var links = urls.filter(function (u, i) { return urls.indexOf(u) === i && known[u]; });
-    var html = '<div style="white-space:pre-wrap">' + esc(text.replace(/https?:\/\/[^\s)]+/g, '').trim()) + '</div>';
+    var html = '<div style="white-space:pre-wrap">' + esc(clean(text)) + '</div>';
     if (links.length) {
       html += '<div style="margin-top:12px;display:grid;gap:8px">';
       links.forEach(function (u) {
