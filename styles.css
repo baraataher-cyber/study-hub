@@ -3,7 +3,7 @@
   /* Archive Blue palette: the only place the site's colours are set */
   --bg:#EEF3F8; --surface:#FFFFFF; --inset:#E4EBF3;
   --line:#CFDBE8; --line-soft:#DFE7F1;
-  --ink:#202B3A; --ink-2:#5E6C7D; --ink-3:#495868;
+  --ink:#202B3A; --ink-2:#5E6C7D; --ink-3:#495868; --track-dark:#33415A;
   --accent:#355F91; --on-accent:#FFFFFF; --warn:#9A6A2A;
   --note-bg:#FBF3E4; --note-line:#D9B37C; --note-ink:#544634; --note-head:#7A5423;
   --tag-bg:#B07A33; --tag-ink:#FFFFFF; --mock-line:#E6D2B3; --mock-ink:#9C8E79; --sample-bg:#FCFAF4;
@@ -522,8 +522,16 @@ html[data-lang="en"] .exam-sub,html[data-lang="en"] .submini .t{
 @media (max-width:520px){#askgo{flex:1 1 100%}}
 
 /* secondary text on a tinted or dark ground needs the darker step to stay legible */
-.timer #settime label .ar,.timer #settime p,.timer #findme label .ar,.timer #findme p,.timer #fout{color:var(--line)}
+.timer #settime label .ar,.timer #settime p{color:var(--line)}
 .submini.wide .s,.submini .now{color:var(--ink-3)}
 
 /* a language span inside a button keeps the button's own text colour */
 .btn .en,.btn .ar,.btn .nt{color:inherit}
+
+/* counters stay on one line */
+.head .count{white-space:nowrap}
+/* progress on the dark exam card: a track you can see and a fill that reads against it */
+.timer .progressline{background:var(--track-dark)}
+.timer .progressline i{background:var(--line)}
+/* the name finder is its own light card under the exam card, not part of the dark one */
+.findme{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:16px 16px 14px;margin-top:16px}

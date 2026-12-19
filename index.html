@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261219n">
-<script src="lang.js?v=20261219n"></script>
+<link rel="stylesheet" href="styles.css?v=20261219p">
+<script src="lang.js?v=20261219p"></script>
 </head>
 <body>
 
@@ -51,7 +51,7 @@
   </section>
 <div class="head" style="margin-top:22px">
     <h2 class="bi"><span class="en">Continue where you stopped</span><span class="ar" lang="ar" dir="rtl">كمّل من حيث وقفت</span></h2>
-    <span class="count" id="cont-count"><span class="en">0 of 9</span><span class="ar" lang="ar" dir="rtl">٠ من ٩</span></span>
+    <span class="count" id="cont-count"><span class="en">0 of 9</span><span class="ar" lang="ar" dir="rtl">٠ من ٩</span></span>
   </div>
   <div class="cont-card" id="cont">
     <div class="cont-sub">
@@ -70,7 +70,7 @@
 
   <div class="head">
     <h2 class="bi"><span class="en">Still open</span><span class="ar" lang="ar" dir="rtl">لسه فاضل عليك</span></h2>
-    <span class="count"><span class="en">3 items</span><span class="ar" lang="ar" dir="rtl">٣ عناصر</span></span>
+    <span class="count"><span class="en">3 items</span><span class="ar" lang="ar" dir="rtl">٣ عناصر</span></span>
   </div>
   <div class="tasks">
     <div class="task"><span class="tt"><span class="en">JavaScript lecture summary</span><span class="ar" lang="ar" dir="rtl">ملخص محاضرة JavaScript</span></span><span class="st"><span aria-hidden="true">○</span> <span class="en">Not opened</span><span class="ar" lang="ar" dir="rtl">لسه</span></span></div>
@@ -80,7 +80,7 @@
 
   <div class="head">
     <h2 class="bi"><span class="en">This week</span><span class="ar" lang="ar" dir="rtl">الأسبوع ده</span></h2>
-    <span class="count"><span class="en">2 of 5</span><span class="ar" lang="ar" dir="rtl">٢ من ٥</span></span>
+    <span class="count"><span class="en">2 of 5</span><span class="ar" lang="ar" dir="rtl">٢ من 5</span></span>
   </div>
   <div class="continue">
     <div class="bi">
@@ -121,9 +121,12 @@
         <button id="cd-save" class="btn btn-p" type="button" style="height:40px"><span class="en">Save my time</span><span class="ar" lang="ar" dir="rtl">احفظ ميعادي</span></button>
         <span id="cd-stat" role="status" aria-live="polite" style="font-size:13px;color:var(--ink-2)"></span>
       </div>
-      <p style="margin:8px 0 0;font-size:12.5px;line-height:24px"><span class="en">Your committee may not start at the same hour as another. Set yours once and it follows your account.</span> <span class="ar" lang="ar" dir="rtl">لجنتك ممكن تبدأ في ساعة غير غيرك. حدّد ميعادك مرة واحدة وهيتحفظ على حسابك.</span></p>
+      <p style="margin:8px 0 0;font-size:12.5px;line-height:24px"><span class="en">Committees start at different hours. Set yours once; it follows your account.</span> <span class="ar" lang="ar" dir="rtl">اللجان بتبدأ في ساعات مختلفة. حدّد ميعادك مرة وهيتحفظ على حسابك.</span></p>
     </div>
-    <div class="findme" id="findme" style="margin-top:24px;padding-top:16px;border-top:1px solid var(--line-soft)">
+    <div class="fine"><span class="en">The plan under it spreads the lectures over the days left.</span> <span class="ar" lang="ar" dir="rtl">الخطة تحت بتوزّع المحاضرات على الأيام الباقية.</span></div>
+  </div>
+
+    <div class="findme" id="findme">
       <label for="fname" style="display:block;font-size:13px;line-height:24px"><span class="en">Find your place on the list</span><span class="ar" lang="ar" dir="rtl" style="display:block">دوّر على اسمك في الكشف</span></label>
       <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
         <input id="fname" type="text" autocomplete="off" placeholder="Your full name as printed" data-ph-en="Your full name as printed" data-ph-ar="اسمك زي ما هو مكتوب في الكشف" style="flex:1 1 240px;height:40px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:14px">
@@ -132,14 +135,12 @@
       <div id="fout" role="status" aria-live="polite" style="margin-top:12px;font-size:13.5px;line-height:24px"></div>
       <p style="margin:8px 0 0;font-size:12.5px;line-height:24px"><span class="en">If your name is not found, ask your section rep rather than guessing.</span><span class="ar" lang="ar" dir="rtl" style="display:block">لو اسمك مش موجود، اسأل ممثل السكشن بدل ما تخمّن.</span></p>
     </div>
-    <div class="fine"><span class="en">The plan under it spreads the lectures over the days left.</span> <span class="ar" lang="ar" dir="rtl">الخطة تحت بتوزّع المحاضرات على الأيام الباقية.</span></div>
-  </div>
+
 
 
 
   <div class="head">
     <h2 class="bi"><span class="en">Your plan</span><span class="ar" lang="ar" dir="rtl">خطتك</span></h2>
-    <span class="count"><span class="en">from the schedule</span><span class="ar" lang="ar" dir="rtl">من الجدول</span></span>
   </div>
   <div class="continue" id="plan">
     <p class="bi" style="margin:0;font-size:13px;color:var(--ink-2)"><span class="en">Working it out…</span><span class="ar" lang="ar" dir="rtl">بيتحسب…</span></p>
@@ -164,7 +165,6 @@
   <div class="sec" id="sec-subjects" data-sec="subjects">
 <div class="head">
     <h2 class="bi"><span class="en">Subjects</span><span class="ar" lang="ar" dir="rtl">المواد</span></h2>
-    <span class="count"><span class="en">6</span><span class="ar" lang="ar" dir="rtl">٦</span></span>
   </div>
   <div class="subgrid">
     <div class="submini wide" data-sid="programming2" style="--tone:var(--web)"><span><span class="t"><span class="en">Programming 2</span><span class="ar" lang="ar" dir="rtl">برمجة ٢ (ويب)</span></span><span class="s"><span class="en">29 files</span><span class="ar" lang="ar" dir="rtl">٢٩ ملف</span></span></span><span class="now"><span class="en">In progress</span><span class="ar" lang="ar" dir="rtl">شغال عليه</span></span></div>
