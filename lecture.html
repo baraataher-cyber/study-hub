@@ -111,6 +111,10 @@ textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;bor
   }
   if (window.SH) {
     window.SH.getProgress().then(function(p){ if (p && p[KEY]) paint(true); }).catch(function(){});
+    // opening a lecture is enough to move the student's place
+    if (window.SH.user && window.SH.user()) {
+      window.SH.setProgress('lastLecture', {subject: subj, lecture: lec}).catch(function(){});
+    }
   }
   btn.addEventListener('click', function(){
     btn.disabled = true; st.textContent = 'Saving… · بيتحفظ';
