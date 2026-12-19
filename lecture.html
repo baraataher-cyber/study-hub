@@ -72,6 +72,19 @@ textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;bor
 (function(){
   var qs = new URLSearchParams(location.search);
   var subj = qs.get('subject') || 'programming2';
+  var TOPICS = {
+    network: {
+      1:['Networks, Types and Topologies','الشبكات وأنواعها وطوبولوجياتها'],
+      2:['Network Devices','أجهزة الشبكة'],
+      3:['Cables and Interfaces','الكابلات والوصلات'],
+      4:['OSI and TCP/IP Models','موديل OSI و TCP/IP'],
+      5:['IP Addresses','عناوين IP'],
+      6:['Subnetting (Part 1)','التقسيم الفرعي (١)'],
+      7:['Subnetting (Part 2)','التقسيم الفرعي (٢)'],
+      8:['IP Address Allocation','توزيع عناوين IP'],
+      9:['Routing and TCP/UDP','التوجيه و TCP/UDP']
+    }
+  };
   var lec = parseInt(qs.get('lecture') || '3', 10);
   var MAP = {
     programming2:{en:'Programming 2 (Web)', ar:'برمجة ٢ (ويب)', tone:'--web', mark:'WEB', file:'subject.html'},
@@ -88,8 +101,9 @@ textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;bor
   SHL.set(document.getElementById('crumb-s'), m.en, m.ar);
   SHL.set(document.getElementById('crumb-l'),'Lecture ' + lec,'المحاضرة ' + SHL.num(lec));
   document.getElementById('back').href = m.file + '#' + subj;
-  document.getElementById('lec-t').textContent = 'Lecture ' + lec;
-  if(document.getElementById('lec-ta')) document.getElementById('lec-ta').textContent = 'المحاضرة ' + SHL.num(lec);
+  var topic = (TOPICS[subj] || {})[lec];
+  document.getElementById('lec-t').textContent = topic ? topic[0] : ('Lecture ' + lec);
+  if(document.getElementById('lec-ta')) document.getElementById('lec-ta').textContent = topic ? topic[1] : ('المحاضرة ' + SHL.num(lec));
   SHL.set(document.getElementById('lec-meta'), m.en + ' · ' + (m.mark) + ' track', m.ar + ' · مسار ' + (m.mark));
 
   // files for this lecture, from the real catalog only
@@ -107,8 +121,12 @@ textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;bor
       '<p style="margin:8px 0 0"><a class="qlink" href="' + m.file + '#' + subj + '"><span class="en">See the other lectures in this subject</span><span class="ar" lang="ar" dir="rtl">شوف باقي محاضرات المادة</span></a></p>';
   } else {
     box.innerHTML = hits.map(function(x){
+      var kind = (x.tEn === 'Summary') ? '<span class="en">Summary</span><span class="ar" lang="ar" dir="rtl">ملخص</span>'
+               : (x.tEn === 'PDF') ? 'PDF'
+               : '<span class="en">File</span><span class="ar" lang="ar" dir="rtl">ملف</span>';
+      var name = '<span class="en">' + (x.tEn && x.tEn !== 'Summary' && x.tEn !== 'PDF' ? x.tEn : (x.sEn || '')) + '</span><span class="ar" lang="ar" dir="rtl">' + (x.tAr && x.tAr !== 'Summary' && x.tAr !== 'PDF' && x.tAr !== 'ملخص' ? x.tAr : (x.sAr || '')) + '</span>';
       return '<a href="' + x.u + '" target="_blank" rel="noopener" style="display:block;padding:8px;border-bottom:1px solid var(--line-soft);text-decoration:none">' +
-        '<b>' + (x.tEn === 'Summary' ? 'Summary · ملخص' : 'PDF') + '</b><div style="color:var(--ink-2);font-size:13px">' + (x.sEn||'') + ' · ' + (x.lEn||'') + '</div></a>';
+        '<b>' + kind + '</b><div style="color:var(--ink-2);font-size:13px">' + name + '</div></a>';
     }).join('');
   }
 
@@ -116,8 +134,8 @@ textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;bor
   var btn = document.getElementById('mkdone'), st = document.getElementById('mkstat');
   function paint(done){
     btn.disabled = done;
-    btn.textContent = done ? 'Completed · خلّصت' : 'Mark complete';
-    if (done) st.textContent = 'Saved to your account · اتحفظ على حسابك';
+    SHL.set(btn, done ? 'Completed' : 'Mark complete', done ? 'خلّصت' : 'علّمها خلّصت');
+    if (done) SHL.set(st, 'Saved to your account', 'اتحفظ على حسابك');
   }
   if (window.SH) {
     window.SH.getProgress().then(function(p){ if (p && p[KEY]) paint(true); }).catch(function(){});
