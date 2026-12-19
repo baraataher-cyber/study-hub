@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F3F0E9">
+<title>Study Hub · Batch edition (bilingual preview)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="pv"><div class="wrap"><span class="dot"></span><span><b>Private preview</b> · not published · links disabled</span></div></div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark">SH</span>
+      <span class="brand-t">
+        <span class="brand-n">Study Hub</span>
+        <span class="brand-s">Batch edition · open to everyone</span>
+      </span>
+    </div>
+    <div class="tools">
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Dark mode">☾</button>
+      <button class="login" type="button" data-login data-label="Sign in">Sign in</button>
+    </div>
+  </header>
+
+  <section class="hero-bi" style="padding-block:22px 18px;border-bottom:1px solid var(--line-soft)">
+    <h1>
+      <span class="en">Your whole term, one shelf.</span>
+      <span class="ar" lang="ar" dir="rtl">ترمك كله على رف واحد.</span>
+    </h1>
+    <p class="bi" style="margin:0;color:var(--ink-2);font-size:14px;max-width:52ch">
+      <span class="en">Six subjects, 120 files, and a clear place to start. Reading is open to anyone; an account only saves your progress.</span>
+      <span class="ar" lang="ar" dir="rtl">ست مواد و١٢٠ ملف، وبداية واضحة. القراية مفتوحة لأي حد، والحساب بيحفظ تقدّمك بس.</span>
+    </p>
+    <div class="search" style="margin-top:14px">
+      <span class="ico">⌕</span>
+      <input id="q" type="search" placeholder="Search a subject, a lecture or a file…" autocomplete="off">
+    </div>
+    <div id="res" class="res" hidden></div>
+    <p class="hint" id="hint">Try “inheritance” or “inner join”. <span lang="ar" dir="rtl">جرّب «الوراثة» أو «inner join».</span></p>
+  </section>
+
+  <div class="head" style="margin-top:22px">
+    <h2 class="bi"><span class="en">Continue where you stopped</span><span class="ar" lang="ar" dir="rtl">كمّل من حيث وقفت</span></h2>
+    <span class="count">2 of 9</span>
+  </div>
+  <div class="continue">
+    <div class="bi">
+      <span class="en" style="font-size:15px;font-weight:600">Programming 2 · Lecture 9, JavaScript</span>
+      <span class="ar" lang="ar" dir="rtl" style="font-size:13px;color:var(--ink-2);margin-top:2px">برمجة ٢ · المحاضرة ٩، JavaScript</span>
+    </div>
+    <div class="progressline" role="img" aria-label="2 of 9 lectures done"><i style="width:22%"></i></div>
+    <div class="row">
+      <span class="bi" style="font-size:12px;color:var(--ink-2)">
+        <span class="en">You finished the Flexbox and Grid lectures.</span>
+        <span class="ar" lang="ar" dir="rtl">خلّصت محاضرة الـ Flexbox والـ Grid.</span>
+      </span>
+      <a class="btn btn-p" href="subject.html">
+        <span class="bi" style="align-items:center"><span class="en">Continue</span><span class="ar" lang="ar" dir="rtl">كمّل</span></span>
+      </a>
+    </div>
+  </div>
+
+  <div class="head">
+    <h2 class="bi"><span class="en">Still open</span><span class="ar" lang="ar" dir="rtl">لسه فاضل عليك</span></h2>
+    <span class="count">3 items</span>
+  </div>
+  <div class="list">
+    <div class="li" style="--tone:var(--web)"><span class="bar"></span><div class="bi"><span class="en" style="font-size:13px">JavaScript lecture summary, not opened yet</span><span class="ar" lang="ar" dir="rtl">ملخص محاضرة JavaScript، لسه مفتحتهوش</span></div><span class="k">Lecture</span></div>
+    <div class="li" style="--tone:var(--web)"><span class="bar"></span><div class="bi"><span class="en" style="font-size:13px">Practice set: counter exercise</span><span class="ar" lang="ar" dir="rtl">تدريب: تمرين العدّاد</span></div><span class="k">Practice</span></div>
+    <div class="li" style="--tone:var(--net)"><span class="bar"></span><div class="bi"><span class="en" style="font-size:13px">Network practical sheet, sections 1–4</span><span class="ar" lang="ar" dir="rtl">شيت العملي للشبكات، السكاشن ١–٤</span></div><span class="k">PDF</span></div>
+  </div>
+
+  <div class="head">
+    <h2 class="bi"><span class="en">Next exam</span><span class="ar" lang="ar" dir="rtl">أقرب امتحان</span></h2>
+    <span class="count">countdown</span>
+  </div>
+  <div class="timer">
+    <div class="lbl">Computer Network · Monday 21 December, 09:00</div>
+    <div class="t" style="margin-top:2px">Practical · <span lang="ar" dir="rtl">عملي · الاثنين ٢١ ديسمبر، ٩:٠٠ ص</span></div>
+    <div class="nums">
+      <div class="unit"><b id="d">1</b><span>days · أيام</span></div>
+      <div class="unit"><b id="h">05</b><span>hours · ساعات</span></div>
+      <div class="unit"><b id="m">30</b><span>minutes · دقايق</span></div>
+    </div>
+    <div class="fine">The plan under it spreads the lectures over the days left. <span lang="ar" dir="rtl">الخطة تحت بتوزّع المحاضرات على الأيام الباقية.</span></div>
+  </div>
+
+
+  <div class="head">
+    <h2 class="bi"><span class="en">Your plan</span><span class="ar" lang="ar" dir="rtl">خطتك</span></h2>
+    <span class="count">from the schedule</span>
+  </div>
+  <div class="continue" id="plan">
+    <p class="bi" style="margin:0;font-size:13px;color:var(--ink-2)"><span class="en">Working it out…</span><span class="ar" lang="ar" dir="rtl">بيتحسب…</span></p>
+  </div>
+  <p class="mock-note">Built from the real exam dates and the lecture counts in the library, not from what you have finished. <span lang="ar" dir="rtl">محسوبة من مواعيد الامتحانات الرسمية وعدد محاضرات كل مادة، مش من اللي خلّصته.</span></p>
+
+  <div class="head">
+    <h2 class="bi"><span class="en">Subjects</span><span class="ar" lang="ar" dir="rtl">المواد</span></h2>
+    <span class="count">6</span>
+  </div>
+  <div class="subgrid">
+    <div class="submini" style="--tone:var(--net)"><span class="dot"></span><span><span class="t">Computer Network</span><span class="s" lang="ar" dir="rtl">شبكات الحاسب · ٣٤ ملف</span></span></div>
+    <div class="submini" style="--tone:var(--web)"><span class="dot"></span><span><span class="t">Programming 2</span><span class="s" lang="ar" dir="rtl">برمجة ٢ (ويب) · ٢٩ ملف</span></span></div>
+    <div class="submini" style="--tone:var(--os)"><span class="dot"></span><span><span class="t">Operating System</span><span class="s" lang="ar" dir="rtl">نظم التشغيل · ٢٢ ملف</span></span></div>
+    <div class="submini" style="--tone:var(--oop)"><span class="dot"></span><span><span class="t">OOP (C++)</span><span class="s" lang="ar" dir="rtl">البرمجة الكائنية · ١٦ ملف</span></span></div>
+    <div class="submini" style="--tone:var(--disc)"><span class="dot"></span><span><span class="t">Discrete Structure</span><span class="s" lang="ar" dir="rtl">الرياضيات المنفصلة · ١١ ملف</span></span></div>
+    <div class="submini" style="--tone:var(--db)"><span class="dot"></span><span><span class="t">Database Management</span><span class="s" lang="ar" dir="rtl">قواعد البيانات · ٨ ملفات</span></span></div>
+  </div>
+
+  <div class="head">
+    <h2 class="bi"><span class="en">This week</span><span class="ar" lang="ar" dir="rtl">الأسبوع ده</span></h2>
+    <span class="count">2 of 5</span>
+  </div>
+  <div class="continue">
+    <div class="bi">
+      <span class="en" style="font-size:13.5px">Two lectures down this week. Three to go, and you are on track.</span>
+      <span class="ar" lang="ar" dir="rtl" style="font-size:12.5px;color:var(--ink-2);margin-top:2px">محاضرتين خلصت الأسبوع ده. فاضل تلاتة، وإنت ماشي صح.</span>
+    </div>
+    <div class="progressline"><i style="width:40%"></i></div>
+  </div>
+
+  <footer>
+    <span>Private preview, not published or shared.</span>
+    <span lang="ar" dir="rtl">معاينة خاصة، مش منشورة.</span>
+  </footer>
+</div>
+
+<script src="catalog.js"></script>
+<script>
+(function(){
+  var q=document.getElementById('q'), res=document.getElementById('res'), hint=document.getElementById('hint');
+  function norm(s){return String(s).toLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u0640]/g,'')
+    .replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647')
+    .replace(/(^|\s)\u0627\u0644/g,'$1');}
+  function render(){
+    var terms=norm(q.value).split(/\s+/).filter(Boolean);
+    if(!terms.length){res.hidden=true;hint.hidden=false;res.innerHTML='';return;}
+    var hits=window.CATALOG.filter(function(e){
+      var hay=norm([e.sEn,e.lEn,e.tEn,e.kw,e.sAr,e.lAr].join(' '));
+      return terms.every(function(t){return hay.indexOf(t)>=0;});
+    }).slice(0,5);
+    hint.hidden=true;res.hidden=false;
+    if(!hits.length){res.innerHTML='<div class="empty">No match. Try a subject name or a shorter word.</div>';return;}
+    res.innerHTML=hits.map(function(e){
+      return '<div class="r"><div class="rb"><div class="rt">'+e.tEn+'</div>'+
+        '<div class="rp">'+e.sEn+' → '+e.lEn+' · <span lang="ar" dir="rtl">'+e.sAr+' ← '+e.lAr+'</span></div></div>'+
+        '<a class="ro" href="'+e.u+'" target="_blank" rel="noopener">Open</a></div>';
+    }).join('');
+  }
+  q.addEventListener('input',render);
+})();
+</script>
+<script>
+(function(){
+  var target=new Date('2026-12-21T09:00:00+02:00');
+  function pad(n){return n<10?'0'+n:String(n)}
+  function tick(){var ms=target-new Date(); if(ms<0)ms=0; var m=Math.floor(ms/60000);
+    document.getElementById('d').textContent=Math.floor(m/1440);
+    document.getElementById('h').textContent=pad(Math.floor((m%1440)/60));
+    document.getElementById('m').textContent=pad(m%60);}
+  tick(); setInterval(tick,30000);
+})();
+</script>
+<script>
+(function(){
+  var KEY='studyhub.theme.v1', root=document.documentElement, btn=document.getElementById('theme-toggle');
+  function stored(){ try { return localStorage.getItem(KEY); } catch(e){ return null; } }
+  function apply(t){ if(t){ root.setAttribute('data-theme',t); } else { root.removeAttribute('data-theme'); }
+    if(btn) btn.textContent = (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) ? '☀' : '☾'; }
+  apply(stored());
+  if(btn) btn.addEventListener('click', function(){
+    var now = root.getAttribute('data-theme');
+    var isDark = now ? now === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = isDark ? 'light' : 'dark';
+    try { localStorage.setItem(KEY, next); } catch(e){}
+    apply(next);
+  });
+})();
+</script>
+<script>
+(function(){
+  // Real dates from the official schedule; lecture counts from the library manifest.
+  var SUBJECTS = [
+    {en:'Computer Network', ar:'شبكات الحاسب', date:'2026-12-21', lectures:9},
+    {en:'Database Management', ar:'قواعد البيانات', date:'2026-12-22', lectures:4},
+    {en:'Operating System', ar:'نظم التشغيل', date:'2026-12-23', lectures:6},
+    {en:'OOP (C++)', ar:'البرمجة الكائنية', date:'2026-12-27', lectures:6},
+    {en:'Discrete Structure', ar:'الرياضيات المنفصلة', date:'2027-01-02', lectures:3},
+    {en:'Programming 2 (Web)', ar:'برمجة ٢ (ويب)', date:'2027-01-09', lectures:9}
+  ];
+  var AR_D = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var EN_D = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function arNum(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+  function days(a){ return Math.ceil((a - Date.now()) / 86400000); }
+  var host = document.getElementById('plan');
+  var now = Date.now();
+  var rows = [], missing = [];
+  SUBJECTS.forEach(function(s){
+    if(!s.date || !s.lectures){ missing.push(s); return; }
+    var d = days(new Date(s.date + 'T09:00:00+02:00'));
+    if (d < 0) return;
+    rows.push({s:s, d:d, per: Math.max(1, Math.round(s.lectures / Math.max(1,d) * 10) / 10)});
+  });
+  rows.sort(function(a,b){ return a.d - b.d; });
+  rows = rows.slice(0,4);
+  if(!rows.length){
+    host.innerHTML = '<p class="bi" style="margin:0"><span class="en">No upcoming exam dates in the library yet.</span><span class="ar" lang="ar" dir="rtl">مفيش مواعيد امتحانات مسجّلة لسه.</span></p>';
+    return;
+  }
+  host.innerHTML = rows.map(function(r){
+    var dt = new Date(r.s.date + 'T09:00:00+02:00');
+    var n = Math.ceil(r.per);
+    var en = 'Study ' + (n <= 1 ? 'one lecture' : n + ' lectures') + ' a day until ' + dt.getDate() + ' ' + EN_D[dt.getMonth()] + '.';
+    var ar = 'ذاكر ' + (n <= 1 ? 'محاضرة واحدة' : arNum(n) + ' محاضرات') + ' في اليوم لحد ' + arNum(dt.getDate()) + ' ' + AR_D[dt.getMonth()] + '.';
+    return '<div class="row" style="align-items:flex-start">' +
+      '<span class="bi"><span class="en" style="font-size:13.5px;font-weight:600">' + r.s.en + ' · ' + r.d + ' days left</span>' +
+      '<span class="ar" lang="ar" dir="rtl" style="font-size:12px">' + r.s.ar + ' · فاضل ' + arNum(r.d) + ' يوم</span></span>' +
+      '<span class="bi" style="text-align:end;max-width:52%"><span class="en" style="font-size:12.5px;color:var(--ink-2)">' + en + '</span>' +
+      '<span class="ar" lang="ar" dir="rtl" style="font-size:11.5px">' + ar + '</span></span></div>';
+  }).join('') + (missing.length ? '<p class="mock-note" style="margin:0">Missing a date or a lecture count for: ' + missing.map(function(m){return m.en}).join(', ') + '. <span lang="ar" dir="rtl">ناقص تاريخ أو عدد محاضرات لبعض المواد، فمش محسوبة.</span></p>' : '');
+})();
+</script>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
