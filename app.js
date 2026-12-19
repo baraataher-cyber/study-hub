@@ -156,7 +156,7 @@
     var b = e.target.closest && e.target.closest('[data-login]');
     if (!b) return;
     e.preventDefault();
-    if (state.user) { signOut(); } else { signIn().catch(function () {}); }
+    if (state.user) { signOut(); } else { location.href = 'signin.html'; }
   });
 
   window.SH = {
