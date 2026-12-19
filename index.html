@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261219r">
-<script src="lang.js?v=20261219r"></script>
+<link rel="stylesheet" href="styles.css?v=20261219s">
+<script src="lang.js?v=20261219s"></script>
 </head>
 <body>
 
@@ -61,7 +61,7 @@
     <h3 class="cont-t" id="cont-t"><span class="en">Start with the first lecture</span><span class="ar" lang="ar" dir="rtl">ابدأ بالمحاضرة الأولى</span></h3>
     <div class="cont-prog">
       <div class="progressline" id="cont-bar" role="img" aria-label="progress" data-al-en="progress" data-al-ar="التقدم"><i style="width:0%"></i></div>
-      <span class="cont-pct" id="cont-pct">0%</span>
+      <span class="cont-pct" id="cont-pct"><span class="en">0%</span><span class="ar" lang="ar" dir="rtl">٠٪</span></span>
     </div>
     <a class="btn btn-p cont-go" id="cont-go" href="lecture.html?subject=programming2&lecture=1">
       <span class="en">Continue</span><span class="ar" lang="ar" dir="rtl">كمّل</span>
@@ -255,7 +255,9 @@
   function tick(){
     if(!target){ return; }
     var ms=target-new Date(); if(ms<0)ms=0; var m=Math.floor(ms/60000);
-    dEl.textContent=Math.floor(m/1440); hEl.textContent=pad(Math.floor((m%1440)/60)); mEl.textContent=pad(m%60);
+    dEl.textContent=SHL.t(String(Math.floor(m/1440)),SHL.num(Math.floor(m/1440)));
+    hEl.textContent=SHL.t(pad(Math.floor((m%1440)/60)),SHL.num(pad(Math.floor((m%1440)/60))));
+    mEl.textContent=SHL.t(pad(m%60),SHL.num(pad(m%60)));
   }
   var nextTip=document.getElementById('cd-next'), countLbl=document.getElementById('cd-count');
   function niceAr(t){ var p=t.split(':'); var H=+p[0]; var ampm=H<12?'ص':'م'; var h12=H%12; if(h12===0)h12=12; return SHL.num(h12)+':'+SHL.num(p[1])+' '+ampm; }
@@ -298,10 +300,12 @@
       .catch(function(){ SHL.set(stat,'Could not save. Try again','معرفش يتحفظ، جرّب تاني'); });
   });
   load();
+  document.addEventListener('sh:lang', function(){ if(target) tick(); });
 
   // preparation bar for the next exam: what is done, and what the days left ask for
   var TOTAL = 9, SUBJ = 'network';
   function paintPrep(done, daysLeft){
+    window.__lastPrep = [done, daysLeft];
     var pct = Math.round(done / TOTAL * 100);
     var bar = document.getElementById('prep-bar');
     var lbl = document.getElementById('prep-done');
@@ -321,6 +325,7 @@
       SHL.set(tgt, enT, arT);
     }
   }
+  document.addEventListener('sh:lang', function(){ if(window.__lastPrep) paintPrep(window.__lastPrep[0], window.__lastPrep[1]); });
   var examDate = new Date('2026-12-21T00:00:00+02:00');
   var daysLeft = Math.max(1, Math.ceil((examDate - Date.now()) / 86400000));
   if (window.SH) {
@@ -480,10 +485,11 @@
       done.length ? done.length + ' of ' + TOTAL : 'Not started',
       done.length ? SHL.num(done.length) + '\u00a0من\u00a0' + SHL.num(TOTAL) : 'لسه ما بدأتش');
     var pctEl = document.getElementById('cont-pct');
-    if(pctEl) pctEl.textContent = Math.round(done.length/TOTAL*100) + '%';
     var go=document.getElementById('cont-go');
-    var pct = document.getElementById('cont-pct');
-    if(pct) pct.textContent = Math.round(done.length/TOTAL*100) + '%';
+    var pctVal = Math.round(done.length/TOTAL*100);
+    var paintPct = function(){ if(pctEl) SHL.set(pctEl, pctVal + '%', SHL.num(pctVal) + '٪'); };
+    paintPct();
+    document.addEventListener('sh:lang', paintPct);
     if(!done.length){
       if(t) SHL.set(t,'Start with the first lecture','ابدأ بالمحاضرة الأولى');
       if(n) n.textContent='Nothing marked complete yet. The first lecture is open when you are ready.';

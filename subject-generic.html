@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261219n">
-<script src="lang.js?v=20261219n"></script>
+<link rel="stylesheet" href="styles.css?v=20261219s">
+<script src="lang.js?v=20261219s"></script>
 </head>
 <body>
 <div class="wrap">
@@ -95,7 +95,7 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
     discrete: { mark: 'DISC', tone: 'var(--disc)' }
   };
   var rows = CAT.filter(function(x){ return x.sid === SID; });
-  if (!rows.length) { document.getElementById('path').innerHTML = '<p style="font-size:13px;color:var(--ink-2)">No files for this subject yet.</p>'; return; }
+  if (!rows.length) { document.getElementById('path').innerHTML = '<p style="font-size:13px;color:var(--ink-2)"><span class="en">No files for this subject yet.</span><span class="ar" lang="ar" dir="rtl">لسه مفيش ملفات للمادة دي.</span></p>'; return; }
 
   var meta = META[SID] || { mark: SID.toUpperCase(), tone: 'var(--web)' };
   var sEn = rows[0].sEn, sAr = rows[0].sAr;

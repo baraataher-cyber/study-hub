@@ -535,3 +535,5 @@ html[data-lang="en"] .exam-sub,html[data-lang="en"] .submini .t{
 .timer .progressline i{background:var(--line)}
 /* the name finder is its own light card under the exam card, not part of the dark one */
 .findme{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:16px 16px 14px;margin-top:16px}
+/* the run panel's empty line sits on its own ground */
+.run-empty{color:var(--ink-2)}
