@@ -226,31 +226,40 @@ console.log(next());</textarea>
   if(!window.CATALOG) return;
   var SID='web'; // catalog id for Programming 2
   // the marker follows the student: last lecture opened or marked, from saved progress
-  if (window.SH) {
-    window.SH.getProgress().then(function(p){
-      if (!p) return;
-      var here = (p.lastLecture && p.lastLecture.subject === 'programming2') ? p.lastLecture.lecture : null;
-      var done = {};
-      Object.keys(p).forEach(function(k){
-        if (k.indexOf('prog.programming2.lecture') === 0 && p[k]) done[parseInt(k.split('lecture').pop(), 10)] = true;
-      });
-      nodes.forEach(function(n, i){
-        var L = i + 1;
-        n.classList.remove('done', 'here');
-        var badge = n.querySelector('.badge');
-        if (L === here) {
-          n.classList.add('here');
-          if (badge) { badge.className = 'badge'; badge.textContent = 'You are here · إنت هنا'; }
-        } else if (done[L]) {
-          n.classList.add('done');
-          if (badge) { badge.className = 'badge ok'; badge.textContent = 'Done · خلصت'; }
-        } else if (badge && /You are here|Done/.test(badge.textContent)) {
-          badge.className = 'badge'; badge.textContent = 'Not started · لسه';
-        }
-      });
-    }).catch(function(){});
+  var nodes = Array.from(document.querySelectorAll('.path .node'));
+  function paintHere(p){
+    if (!p) return;
+    var here = (p.lastLecture && p.lastLecture.subject === 'programming2') ? p.lastLecture.lecture : null;
+    var done = {};
+    Object.keys(p).forEach(function(k){
+      if (k.indexOf('prog.programming2.lecture') === 0 && p[k]) done[parseInt(k.split('lecture').pop(), 10)] = true;
+    });
+    nodes.forEach(function(n, i){
+      var L = i + 1;
+      n.classList.remove('done', 'here');
+      var badge = n.querySelector('.badge');
+      if (L === here) {
+        n.classList.add('here');
+        if (badge) { badge.className = 'badge'; badge.textContent = 'You are here \u00b7 \u0625\u0646\u062a \u0647\u0646\u0627'; }
+      } else if (done[L]) {
+        n.classList.add('done');
+        if (badge) { badge.className = 'badge ok'; badge.textContent = 'Done \u00b7 \u062e\u0644\u0651\u0635\u062a'; }
+      } else if (badge && /You are here|Done/.test(badge.textContent)) {
+        badge.className = 'badge'; badge.textContent = 'Not started \u00b7 \u0644\u0633\u0647';
+      }
+    });
   }
-  var nodes=Array.from(document.querySelectorAll('.path .node'));
+  if (window.SH) {
+    var tries = 0;
+    var settle = function(){
+      var signedIn = !!(window.SH.user && window.SH.user());
+      window.SH.getProgress().then(function(p){
+        paintHere(p);
+        if (!signedIn && tries++ < 16) setTimeout(settle, 500);
+      }).catch(function(){ if (tries++ < 16) setTimeout(settle, 500); });
+    };
+    settle();
+  }
   nodes.forEach(function(n,i){
     var lec=String(i+1);
     var hits=(window.CATALOG||[]).filter(function(x){ return x.sid===SID && String(x.ln)===lec; });
