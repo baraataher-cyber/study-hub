@@ -37,8 +37,8 @@
       <span class="ar" lang="ar" dir="rtl">ترمك كله على رف واحد.</span>
     </h1>
     <p class="bi" style="margin:0;color:var(--ink-2);font-size:14px;max-width:52ch">
-      <span class="en">Six subjects, 120 files, and a clear place to start. Reading is open to anyone; an account only saves your progress.</span>
-      <span class="ar" lang="ar" dir="rtl">ست مواد و١٢٠ ملف، وبداية واضحة. القراية مفتوحة لأي حد، والحساب بيحفظ تقدّمك بس.</span>
+      <span class="en" id="hero-en">Six subjects and a clear place to start. Reading is open to anyone; an account only saves your progress.</span>
+      <span class="ar" lang="ar" dir="rtl" id="hero-ar">ست مواد وبداية واضحة. القراية مفتوحة لأي حد، والحساب بيحفظ تقدّمك بس.</span>
     </p>
     <div class="search" style="margin-top:14px">
       <span class="ico">⌕</span>
@@ -477,6 +477,33 @@
   });
   if (mq.addEventListener) mq.addEventListener('change', apply);
   apply();
+})();
+</script>
+<script>
+(function(){
+  var C = window.CATALOG || [];
+  if (!C.length) return;
+  function ar(n){
+    var map = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+    return String(n).split('').map(function(c){ return map[+c] || c; }).join('');
+  }
+  var bySid = {};
+  C.forEach(function(x){ bySid[x.sid] = (bySid[x.sid] || 0) + 1; });
+  var map = {'Computer Network':'network','Programming 2':'web','Operating System':'os','OOP (C++)':'oop','Discrete Structure':'discrete','Database Management':'db'};
+  var cards = document.querySelectorAll('.submini');
+  for (var i = 0; i < cards.length; i++) {
+    var t = cards[i].querySelector('.t'), sub = cards[i].querySelector('.s');
+    if (!t || !sub) continue;
+    var sid = map[t.textContent.trim()];
+    if (!sid || !bySid[sid]) continue;
+    var n = bySid[sid];
+    var name = sub.textContent.split('·')[0].trim();
+    sub.textContent = name + ' · ' + ar(n) + (n === 1 ? ' ملف' : ' ملف');
+  }
+  var total = C.length;
+  var en = document.getElementById('hero-en'), arEl = document.getElementById('hero-ar');
+  if (en) en.textContent = 'Six subjects, ' + total + ' files, and a clear place to start. Reading is open to anyone; an account only saves your progress.';
+  if (arEl) arEl.textContent = 'ست مواد و' + ar(total) + ' ملف، وبداية واضحة. القراية مفتوحة لأي حد، والحساب بيحفظ تقدّمك بس.';
 })();
 </script>
 </body>
