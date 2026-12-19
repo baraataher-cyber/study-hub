@@ -518,3 +518,5 @@ html[data-lang="en"] .exam-sub,html[data-lang="en"] .submini .t{
   background:var(--surface);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 /* the exam card is dark in both themes, so its secondary text is set against the card, not the page */
 .timer .exam-when,.timer .exam-sub .ar,.timer .prep-row .muted,.timer .unit span,.timer .lbl,.timer .fine,.timer .cd-next{color:var(--line)}
+/* the ask button fills the row when it wraps under the field on a phone */
+@media (max-width:520px){#askgo{flex:1 1 100%}}

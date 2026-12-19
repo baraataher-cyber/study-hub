@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-lang="ar">
+<html class="ar" lang="ar" dir="rtl" data-lang="ar">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261219j">
-<script src="lang.js?v=20261219j"></script>
+<link rel="stylesheet" href="styles.css?v=20261219k">
+<script src="lang.js?v=20261219k"></script>
 </head>
 <body>
 
@@ -47,11 +47,11 @@
       <input id="q" type="search" placeholder="Search a subject, a lecture or a file…" data-ph-en="Search a subject, a lecture or a file…" data-ph-ar="دوّر على مادة أو محاضرة أو ملف…" autocomplete="off">
     </div>
     <div id="res" class="res" hidden></div>
-    <p class="hint" id="hint"><span class="en">Try “inheritance” or “inner join”.</span> <span lang="ar" dir="rtl">جرّب «الوراثة» أو «inner join».</span></p>
+    <p class="hint" id="hint"><span class="en">Try “inheritance” or “inner join”.</span> <span class="ar" lang="ar" dir="rtl">جرّب «الوراثة» أو «inner join».</span></p>
   </section>
 <div class="head" style="margin-top:22px">
     <h2 class="bi"><span class="en">Continue where you stopped</span><span class="ar" lang="ar" dir="rtl">كمّل من حيث وقفت</span></h2>
-    <span class="count"><span class="en">2 of 9</span><span class="ar" lang="ar" dir="rtl">٢ من ٩</span></span>
+    <span class="count" id="cont-count"><span class="en">0 of 9</span><span class="ar" lang="ar" dir="rtl">٠ من ٩</span></span>
   </div>
   <div class="cont-card" id="cont">
     <div class="cont-sub">
@@ -115,24 +115,24 @@
       <div class="progressline"><i id="prep-bar" style="width:0%"></i></div>
     </div>
     <div class="settime" id="settime" style="margin-top:16px;display:none">
-      <label for="cd-time" style="display:block;font-size:13px;line-height:24px"><span class="en">Your exam time</span><span lang="ar" dir="rtl" style="display:block;color:var(--ink-2)">ميعاد امتحانك انت</span></label>
+      <label for="cd-time" style="display:block;font-size:13px;line-height:24px"><span class="en">Your exam time</span><span class="ar" lang="ar" dir="rtl" style="display:block;color:var(--ink-2)">ميعاد امتحانك انت</span></label>
       <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
         <input id="cd-time" type="time" style="height:40px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:14px">
         <button id="cd-save" class="btn btn-p" type="button" style="height:40px"><span class="en">Save my time</span><span class="ar" lang="ar" dir="rtl">احفظ ميعادي</span></button>
         <span id="cd-stat" role="status" aria-live="polite" style="font-size:13px;color:var(--ink-2)"></span>
       </div>
-      <p style="margin:8px 0 0;font-size:12.5px;line-height:24px;color:var(--ink-2)"><span class="en">Your committee may not start at the same hour as another. Set yours once and it follows your account.</span> <span lang="ar" dir="rtl">لجنتك ممكن تبدأ في ساعة غير غيرك. حدّد ميعادك مرة واحدة وهيتحفظ على حسابك.</span></p>
+      <p style="margin:8px 0 0;font-size:12.5px;line-height:24px;color:var(--ink-2)"><span class="en">Your committee may not start at the same hour as another. Set yours once and it follows your account.</span> <span class="ar" lang="ar" dir="rtl">لجنتك ممكن تبدأ في ساعة غير غيرك. حدّد ميعادك مرة واحدة وهيتحفظ على حسابك.</span></p>
     </div>
     <div class="findme" id="findme" style="margin-top:24px;padding-top:16px;border-top:1px solid var(--line-soft)">
-      <label for="fname" style="display:block;font-size:13px;line-height:24px"><span class="en">Find your place on the list</span><span lang="ar" dir="rtl" style="display:block;color:var(--ink-2)">دوّر على اسمك في الكشف</span></label>
+      <label for="fname" style="display:block;font-size:13px;line-height:24px"><span class="en">Find your place on the list</span><span class="ar" lang="ar" dir="rtl" style="display:block;color:var(--ink-2)">دوّر على اسمك في الكشف</span></label>
       <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
         <input id="fname" type="text" autocomplete="off" placeholder="Your full name as printed" data-ph-en="Your full name as printed" data-ph-ar="اسمك زي ما هو مكتوب في الكشف" style="flex:1 1 240px;height:40px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:14px">
         <button id="fgo" class="btn" type="button" style="height:40px"><span class="en">Find</span><span class="ar" lang="ar" dir="rtl">دوّر</span></button>
       </div>
       <div id="fout" role="status" aria-live="polite" style="margin-top:12px;font-size:13.5px;line-height:24px;color:var(--ink-2)"></div>
-      <p style="margin:8px 0 0;font-size:12.5px;line-height:24px;color:var(--ink-2)"><span class="en">If your name is not found, ask your section rep rather than guessing.</span><span lang="ar" dir="rtl" style="display:block">لو اسمك مش موجود، اسأل ممثل السكشن بدل ما تخمّن.</span></p>
+      <p style="margin:8px 0 0;font-size:12.5px;line-height:24px;color:var(--ink-2)"><span class="en">If your name is not found, ask your section rep rather than guessing.</span><span class="ar" lang="ar" dir="rtl" style="display:block">لو اسمك مش موجود، اسأل ممثل السكشن بدل ما تخمّن.</span></p>
     </div>
-    <div class="fine"><span class="en">The plan under it spreads the lectures over the days left.</span> <span lang="ar" dir="rtl">الخطة تحت بتوزّع المحاضرات على الأيام الباقية.</span></div>
+    <div class="fine"><span class="en">The plan under it spreads the lectures over the days left.</span> <span class="ar" lang="ar" dir="rtl">الخطة تحت بتوزّع المحاضرات على الأيام الباقية.</span></div>
   </div>
 
 
@@ -150,14 +150,14 @@
     <span class="count"><span class="en">from the doctors</span><span class="ar" lang="ar" dir="rtl">من الدكاترة</span></span>
   </div>
   <ul class="fmt" style="list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:13.5px;line-height:24px">
-    <li><b><span class="en">Database</span><span class="ar" lang="ar" dir="rtl">قواعد البيانات</span></b> <span class="en">· five true/false questions</span><span lang="ar" dir="rtl"> · خمسة صح وغلط</span></li>
-    <li><b><span class="nt">OS</span></b> <span class="en">· last three lectures, likely a problem, a diagram or MCQ</span><span lang="ar" dir="rtl"> · آخر ٣ محاضرات، غالباً مسألة أو رسمة أو اختياري</span></li>
-    <li><b><span class="nt">Web</span></b> <span class="en">· MCQ, number of questions not fixed</span><span lang="ar" dir="rtl"> · اختياري، عدد الأسئلة غير محدد</span></li>
-    <li><b><span class="nt">OOP</span></b> <span class="en">· an output question or MCQ, not confirmed yet</span><span lang="ar" dir="rtl"> · سؤال ناتج أو اختياري، لسه مش مؤكد</span></li>
-    <li><b><span class="nt">Networks</span></b> <span class="en">· the doctor would not specify; possibly a 20-mark practical question or oral</span><span lang="ar" dir="rtl"> · الدكتور ما حددش، ممكن سؤال عملي بـ٢٠ أو شفوي</span></li>
-    <li><b><span class="en">Total</span><span class="ar" lang="ar" dir="rtl">الإجمالي</span></b> <span class="en">· 100 marks across the practicals</span><span lang="ar" dir="rtl"> · ١٠٠ درجة للعملي كله</span></li>
+    <li><b><span class="en">Database</span><span class="ar" lang="ar" dir="rtl">قواعد البيانات</span></b> <span class="en">· five true/false questions</span><span class="ar" lang="ar" dir="rtl"> · خمسة صح وغلط</span></li>
+    <li><b><span class="nt">OS</span></b> <span class="en">· last three lectures, likely a problem, a diagram or MCQ</span><span class="ar" lang="ar" dir="rtl"> · آخر ٣ محاضرات، غالباً مسألة أو رسمة أو اختياري</span></li>
+    <li><b><span class="nt">Web</span></b> <span class="en">· MCQ, number of questions not fixed</span><span class="ar" lang="ar" dir="rtl"> · اختياري، عدد الأسئلة غير محدد</span></li>
+    <li><b><span class="nt">OOP</span></b> <span class="en">· an output question or MCQ, not confirmed yet</span><span class="ar" lang="ar" dir="rtl"> · سؤال ناتج أو اختياري، لسه مش مؤكد</span></li>
+    <li><b><span class="nt">Networks</span></b> <span class="en">· the doctor would not specify; possibly a 20-mark practical question or oral</span><span class="ar" lang="ar" dir="rtl"> · الدكتور ما حددش، ممكن سؤال عملي بـ٢٠ أو شفوي</span></li>
+    <li><b><span class="en">Total</span><span class="ar" lang="ar" dir="rtl">الإجمالي</span></b> <span class="en">· 100 marks across the practicals</span><span class="ar" lang="ar" dir="rtl"> · ١٠٠ درجة للعملي كله</span></li>
   </ul>
-  <p class="mock-note"><span class="en">Built from the real exam dates and the lecture counts in the library, not from what you have finished.</span> <span lang="ar" dir="rtl">محسوبة من مواعيد الامتحانات الرسمية وعدد محاضرات كل مادة، مش من اللي خلّصته.</span></p>
+  <p class="mock-note"><span class="en">Built from the real exam dates and the lecture counts in the library, not from what you have finished.</span> <span class="ar" lang="ar" dir="rtl">محسوبة من مواعيد الامتحانات الرسمية وعدد محاضرات كل مادة، مش من اللي خلّصته.</span></p>
 
     </div>
 
@@ -183,7 +183,7 @@
     <span class="count"><span class="en">answers from the library only</span><span class="ar" lang="ar" dir="rtl">الإجابات من المكتبة بس</span></span>
   </div>
   <div class="ask" id="ask">
-    <label for="askq" class="ask-label"><span class="en">Ask about a lecture or a file</span><span lang="ar" dir="rtl">اسأل عن محاضرة أو ملف</span></label>
+    <label for="askq" class="ask-label"><span class="en">Ask about a lecture or a file</span><span class="ar" lang="ar" dir="rtl">اسأل عن محاضرة أو ملف</span></label>
     <div class="ask-row">
       <input id="askq" type="search" autocomplete="off" placeholder="e.g. where is inheritance explained?" data-ph-en="e.g. where is inheritance explained?" data-ph-ar="مثلاً: فين شرح الوراثة؟">
       <button id="askgo" class="btn btn-p" type="button"><span class="en">Ask</span><span class="ar" lang="ar" dir="rtl">اسأل</span></button>
@@ -194,8 +194,8 @@
       <button class="chip" type="button" data-q="What is in the OS practical?"><span class="en">What is in the OS practical?</span><span class="ar" lang="ar" dir="rtl">العملي في نظم التشغيل فيه إيه؟</span></button>
     </div>
     <details class="ask-terms">
-      <summary><span class="en">Before you ask</span><span lang="ar" dir="rtl">قبل ما تسأل</span></summary>
-      <p><span class="en">Only your question is sent. 20 questions a day. It links only to files that exist in the library.</span><span lang="ar" dir="rtl" style="display:block">بيتبعت سؤالك بس، ٢٠ سؤال في اليوم، وبيوصل بس للملفات الموجودة فعلاً.</span></p>
+      <summary><span class="en">Before you ask</span><span class="ar" lang="ar" dir="rtl">قبل ما تسأل</span></summary>
+      <p><span class="en">Only your question is sent. 20 questions a day. It links only to files that exist in the library.</span><span class="ar" lang="ar" dir="rtl" style="display:block">بيتبعت سؤالك بس، ٢٠ سؤال في اليوم، وبيوصل بس للملفات الموجودة فعلاً.</span></p>
     </details>
     <div id="askout" role="status" aria-live="polite"></div>
   </div>
@@ -210,7 +210,7 @@
   <footer>
     <span><span class="en">Files open to anyone with the link · sign in only to save progress.</span></span>
     <span class="ar" lang="ar" dir="rtl">الملفات مفتوحة لأي حد عنده اللينك، والحساب بيحفظ تقدّمك بس.</span>
-    <span style="flex-basis:100%;margin-top:2px"><span><span class="en">Made by Baraa Taher</span></span><span lang="ar" dir="rtl" style="display:block">من عمل براء طاهر</span></span>
+    <span style="flex-basis:100%;margin-top:2px"><span><span class="en">Made by Baraa Taher</span></span><span class="ar" lang="ar" dir="rtl" style="display:block">من عمل براء طاهر</span></span>
   </footer>
 </div>
 
@@ -394,7 +394,7 @@
       '<span class="ar" lang="ar" dir="rtl" style="font-size:11.5px">' + ar + '</span>' +
       (idx === 0 ? '<a class="btn btn-p plan-go" href="' + href + '">Open<span class="ar" lang="ar" dir="rtl">افتح</span></a>' : '') +
       '</span></div>';
-  }).join('') + (missing.length ? '<p class="mock-note" style="margin:0">Missing a date or a lecture count for: ' + missing.map(function(m){return m.en}).join(', ') + '. <span lang="ar" dir="rtl">ناقص تاريخ أو عدد محاضرات لبعض المواد، فمش محسوبة.</span></p>' : '');
+  }).join('') + (missing.length ? '<p class="mock-note" style="margin:0">Missing a date or a lecture count for: ' + missing.map(function(m){return m.en}).join(', ') + '. <span class="ar" lang="ar" dir="rtl">ناقص تاريخ أو عدد محاضرات لبعض المواد، فمش محسوبة.</span></p>' : '');
 })();
 </script>
 <script src="firebase-config.js"></script>
@@ -475,6 +475,8 @@
     var n=document.getElementById('cont-n'), na=document.getElementById('cont-na');
     var bar=document.getElementById('cont-bar');
     if(bar){ bar.setAttribute('aria-label', done.length+' of '+TOTAL+' lectures done'); bar.firstElementChild.style.width=Math.round(done.length/TOTAL*100)+'%'; }
+    var cnt = document.getElementById('cont-count');
+    if (cnt) SHL.set(cnt, done.length + ' of ' + TOTAL, SHL.num(done.length) + ' من ' + SHL.num(TOTAL));
     var pctEl = document.getElementById('cont-pct');
     if(pctEl) pctEl.textContent = Math.round(done.length/TOTAL*100) + '%';
     var go=document.getElementById('cont-go');
