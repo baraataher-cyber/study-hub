@@ -487,11 +487,3 @@ h1{font-size:30px;line-height:38px}
 .timer .fine{font-size:12.5px;line-height:20px}
 /* supporting sections sit on the ground: no card, just a hairline */
 .head + .tasks, .head + .fmt{border-top:1px solid var(--line-soft);padding-top:4px}
-
-/* one language at a time */
-html[data-lang="ar"] .en{display:none !important}
-html[data-lang="en"] .ar{display:none !important}
-html[data-lang="ar"] .bi .ar{display:block}
-.lang-btn{min-width:36px;height:32px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
-html[dir="rtl"] body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
-html[dir="ltr"] body{font-family:Inter,system-ui,sans-serif}
