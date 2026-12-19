@@ -408,12 +408,12 @@ html:not([data-theme="light"]) .theme-btn{border-color:var(--line);background:va
 .cd-math{font-size:12px;line-height:18px;color:var(--ink-2);margin-top:6px}
 .timer .cd-math{color:var(--line)}
 /* the run of study days, with one free miss */
-.srun{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.srun{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding:4px 0 2px;min-height:28px}
 .srun .dots{display:flex;gap:6px}
 .srun .d{width:10px;height:10px;border-radius:50%;background:var(--line-soft);border:1px solid var(--line)}
 .srun .d.on{background:var(--accent);border-color:var(--accent)}
 .srun .d.today{border-color:var(--ink);border-width:2px}
-.srun .lbl2{font-size:12px;line-height:18px;color:var(--ink-2)}
+.srun .lbl2{font-size:12.5px;line-height:20px;color:var(--ink-2)}
 /* motion only when a state changes */
 .progressline i{transition:width .28s cubic-bezier(.2,.7,.3,1)}
 .node::before{transition:background .2s ease,border-color .2s ease,box-shadow .2s ease}
