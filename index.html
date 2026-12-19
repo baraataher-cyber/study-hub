@@ -164,15 +164,15 @@
   <div class="sec" id="sec-subjects" data-sec="subjects">
 <div class="head">
     <h2 class="bi"><span class="en">Subjects</span><span class="ar" lang="ar" dir="rtl">المواد</span></h2>
-    <span class="count">6</span>
+    <span class="count"><span class="en">6</span><span class="ar" lang="ar" dir="rtl">٦</span></span>
   </div>
   <div class="subgrid">
-    <div class="submini wide" style="--tone:var(--web)"><span><span class="t"><span class="en">Programming 2</span></span><span class="s" lang="ar" dir="rtl">برمجة ٢ (ويب) · ٢٩ ملف</span></span><span class="now"><span class="en">In progress</span><span class="ar" lang="ar" dir="rtl">شغال عليه</span></span></div>
-    <div class="submini" style="--tone:var(--net)"><span><span class="t"><span class="en">Computer Network</span></span><span class="s" lang="ar" dir="rtl">شبكات الحاسب · ٣٧ ملف</span></span></div>
-    <div class="submini" style="--tone:var(--os)"><span><span class="t"><span class="en">Operating System</span></span><span class="s" lang="ar" dir="rtl">نظم التشغيل · ٢٢ ملف</span></span></div>
-    <div class="submini" style="--tone:var(--oop)"><span><span class="t"><span class="en">OOP (C++)</span></span><span class="s" lang="ar" dir="rtl">البرمجة الكائنية · ١٦ ملف</span></span></div>
-    <div class="submini" style="--tone:var(--disc)"><span><span class="t"><span class="en">Discrete Structure</span></span><span class="s" lang="ar" dir="rtl">الرياضيات المنفصلة · ١١ ملف</span></span></div>
-    <div class="submini" style="--tone:var(--db)"><span><span class="t"><span class="en">Database Management</span></span><span class="s" lang="ar" dir="rtl">قواعد البيانات · ٨ ملفات</span></span></div>
+    <div class="submini wide" data-sid="programming2" style="--tone:var(--web)"><span><span class="t"><span class="en">Programming 2</span><span class="ar" lang="ar" dir="rtl">برمجة ٢ (ويب)</span></span><span class="s"><span class="en">29 files</span><span class="ar" lang="ar" dir="rtl">٢٩ ملف</span></span></span><span class="now"><span class="en">In progress</span><span class="ar" lang="ar" dir="rtl">شغال عليه</span></span></div>
+    <div class="submini" data-sid="network" style="--tone:var(--net)"><span><span class="t"><span class="en">Computer Network</span><span class="ar" lang="ar" dir="rtl">شبكات الحاسب</span></span><span class="s"><span class="en">37 files</span><span class="ar" lang="ar" dir="rtl">٣٧ ملف</span></span></span></div>
+    <div class="submini" data-sid="os" style="--tone:var(--os)"><span><span class="t"><span class="en">Operating System</span><span class="ar" lang="ar" dir="rtl">نظم التشغيل</span></span><span class="s"><span class="en">22 files</span><span class="ar" lang="ar" dir="rtl">٢٢ ملف</span></span></span></div>
+    <div class="submini" data-sid="oop" style="--tone:var(--oop)"><span><span class="t"><span class="en">OOP (C++)</span><span class="ar" lang="ar" dir="rtl">البرمجة الكائنية</span></span><span class="s"><span class="en">16 files</span><span class="ar" lang="ar" dir="rtl">١٦ ملف</span></span></span></div>
+    <div class="submini" data-sid="discrete" style="--tone:var(--disc)"><span><span class="t"><span class="en">Discrete Structure</span><span class="ar" lang="ar" dir="rtl">الرياضيات المنفصلة</span></span><span class="s"><span class="en">11 files</span><span class="ar" lang="ar" dir="rtl">١١ ملف</span></span></span></div>
+    <div class="submini" data-sid="db" style="--tone:var(--db)"><span><span class="t"><span class="en">Database Management</span><span class="ar" lang="ar" dir="rtl">قواعد البيانات</span></span><span class="s"><span class="en">8 files</span><span class="ar" lang="ar" dir="rtl">٨ ملفات</span></span></span></div>
   </div>
 
     </div>
@@ -209,7 +209,7 @@
   </nav>
   <footer>
     <span><span class="en">Files open to anyone with the link · sign in only to save progress.</span></span>
-    <span lang="ar" dir="rtl">معاينة خاصة، مش منشورة.</span>
+    <span class="ar" lang="ar" dir="rtl">الملفات مفتوحة لأي حد عنده اللينك، والحساب بيحفظ تقدّمك بس.</span>
     <span style="flex-basis:100%;margin-top:2px"><span><span class="en">Made by Baraa Taher</span></span><span lang="ar" dir="rtl" style="display:block">من عمل براء طاهر</span></span>
   </footer>
 </div>
@@ -502,7 +502,7 @@
   for (var i=0;i<els.length;i++){
     var el=els[i], t=el.querySelector('.t');
     if(!t) continue;
-    var sid=map[t.textContent.trim()];
+    var sid=el.getAttribute('data-sid')||map[t.textContent.trim()];
     if(!sid) continue;
     el.style.cursor='pointer';
     el.setAttribute('role','link');

@@ -516,3 +516,5 @@ html[data-lang="en"] .exam-sub,html[data-lang="en"] .submini .t{
 .sh-dlg-card p{margin:0 0 14px;font-size:13px;line-height:21px;color:var(--ink-2)}
 .sh-dlg-card button{min-height:44px;padding:0 14px;border-radius:var(--r-btn);border:1px solid var(--line);
   background:var(--surface);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+/* the exam card is dark in both themes, so its secondary text is set against the card, not the page */
+.timer .exam-when,.timer .exam-sub .ar,.timer .prep-row .muted,.timer .unit span,.timer .lbl,.timer .fine,.timer .cd-next{color:var(--line)}
