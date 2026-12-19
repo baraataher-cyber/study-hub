@@ -203,5 +203,20 @@ console.log(next());</textarea>
   if(window.SH) restore(); else document.addEventListener('DOMContentLoaded',restore);
 })();
 </script>
+
+<script>
+(function(){
+  // every node in the path opens that lecture, nothing is blocked
+  var nodes = Array.from(document.querySelectorAll('.path .node'));
+  nodes.forEach(function(n, i){
+    n.style.cursor = 'pointer';
+    n.setAttribute('role','link');
+    n.setAttribute('tabindex','0');
+    var go = function(){ location.href = 'lecture.html?subject=programming2&lecture=' + (i + 1); };
+    n.addEventListener('click', go);
+    n.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') go(); });
+  });
+})();
+</script>
 </body>
 </html>

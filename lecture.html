@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F3F0E9">
+<title>Lecture · Study Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;border-bottom:1px solid var(--line-soft);padding:11px 13px;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:18px;color:var(--ink);direction:ltr;text-align:left;resize:vertical}
+.runbtn-live{height:32px;padding:0 13px;border-radius:9px;background:var(--olive);color:#14160F;border:0;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer}
+.out2{padding:9px 13px;font-size:11.5px;line-height:18px;background:var(--inset);direction:ltr;text-align:left;
+  font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--ink);white-space:pre-wrap;min-height:38px}
+.out2 .ok{color:#3C5B3B}
+.out2 .err{color:#8E3B2E}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark">SH</span>
+      <span class="brand-t"><span class="brand-n">Study Hub</span><span class="brand-s">Batch edition</span></span>
+    </div>
+    <div class="tools">
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">☾</button>
+      <button class="login" type="button" data-login data-label="Sign in">Sign in</button>
+    </div>
+  </header>
+
+  <div class="crumb"><a id="back" href="subject.html" style="text-decoration:none">Subjects</a> / <b id="crumb-s">Programming 2</b> / <b id="crumb-l">Lecture</b></div>
+
+  <section class="shead" id="shead" style="--tone:var(--web);padding-block:8px 16px">
+    <div class="top-line"><span class="mark" id="mark">WEB</span>
+      <h1 style="margin:0;color:var(--ink)">
+        <span class="bi"><span class="en" id="lec-t" style="font-size:26px;line-height:34px">Lecture</span>
+        <span class="ar" lang="ar" dir="rtl" id="lec-ta" style="font-size:18px;line-height:26px;color:var(--ink-2)">المحاضرة</span></span>
+      </h1>
+    </div>
+    <div class="meta" id="lec-meta">—</div>
+  </section>
+
+  <div class="head">
+    <h2 class="bi"><span class="en">This lecture</span><span class="ar" lang="ar" dir="rtl">المحاضرة دي</span></h2>
+    <span class="count" id="lec-count"></span>
+  </div>
+  <div class="continue" id="files">
+    <p class="bi" style="margin:0;font-size:13px;color:var(--ink-2)"><span class="en">Loading…</span><span class="ar" lang="ar" dir="rtl">بيتحمّل…</span></p>
+  </div>
+
+  <div class="mk" style="margin:24px 0 8px">
+    <button id="mkdone" class="btn btn-p" type="button">Mark complete<span class="ar" lang="ar" dir="rtl">علّمها كخلّصت</span></button>
+    <span id="mkstat" class="mkstat" role="status" aria-live="polite"></span>
+  </div>
+  <p style="margin:8px 0 32px;font-size:12.5px;line-height:24px;color:var(--ink-2)">Marking it complete saves your place, so Continue brings you back here.<span lang="ar" dir="rtl" style="display:block">لما تعلّمها خلصت، مكانك بيتحفظ وزرار «كمّل» بيرجّعك هنا.</span></p>
+</div>
+
+<script src="catalog.js"></script>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+<script>
+(function(){
+  var qs = new URLSearchParams(location.search);
+  var subj = qs.get('subject') || 'programming2';
+  var lec = parseInt(qs.get('lecture') || '3', 10);
+  var MAP = {
+    programming2:{en:'Programming 2 (Web)', ar:'برمجة ٢ (ويب)', tone:'--web', mark:'WEB', file:'subject.html'},
+    network:{en:'Computer Network', ar:'شبكات الحاسب', tone:'--net', mark:'NET', file:'subject.html'},
+    database:{en:'Database Management', ar:'قواعد البيانات', tone:'--db', mark:'SQL', file:'subject.html'},
+    os:{en:'Operating System', ar:'نظم التشغيل', tone:'--os', mark:'OS', file:'subject.html'},
+    oop:{en:'OOP (C++)', ar:'البرمجة الكائنية', tone:'--oop', mark:'C++', file:'subject.html'},
+    discrete:{en:'Discrete Structure', ar:'الرياضيات المنفصلة', tone:'--disc', mark:'∴', file:'subject.html'}
+  };
+  var m = MAP[subj] || MAP.programming2;
+  document.documentElement.style.setProperty('--tone', 'var(' + m.tone + ')');
+  document.getElementById('shead').style.setProperty('--tone', 'var(' + m.tone + ')');
+  document.getElementById('mark').textContent = m.mark;
+  document.getElementById('crumb-s').textContent = m.en;
+  document.getElementById('crumb-l').textContent = 'Lecture ' + lec;
+  document.getElementById('back').href = m.file + '#' + subj;
+  document.getElementById('lec-t').textContent = 'Lecture ' + lec;
+  document.getElementById('lec-ta').textContent = 'المحاضرة ' + lec;
+  document.getElementById('lec-meta').textContent = m.en + ' · ' + m.ar + ' · ' + (m.mark) + ' track';
+
+  // files for this lecture, from the real catalog only
+  var cat = window.CATALOG || [];
+  var hits = cat.filter(function(x){ return (x.sEn||'').toLowerCase().indexOf(m.en.split(' ')[0].toLowerCase()) === 0 && String(x.lEn||'').indexOf('Lecture ' + lec) === 0; });
+  if (!hits.length) hits = cat.filter(function(x){ return String(x.lEn||'') === 'Lecture ' + lec; }).slice(0,3);
+  var box = document.getElementById('files');
+  document.getElementById('lec-count').textContent = hits.length + ' files';
+  if (!hits.length) {
+    box.innerHTML = '<p class="bi" style="margin:0;font-size:13px;color:var(--ink-2)"><span class="en">No files are linked for this lecture yet.</span><span class="ar" lang="ar" dir="rtl">مفيش ملفات مربوطة بالمحاضرة دي لسه.</span></p>';
+  } else {
+    box.innerHTML = hits.map(function(x){
+      return '<a href="' + x.u + '" target="_blank" rel="noopener" style="display:block;padding:8px;border-bottom:1px solid var(--line-soft);text-decoration:none">' +
+        '<b>' + (x.tEn || 'File') + '</b><div style="color:var(--ink-2);font-size:13px">' + (x.sEn||'') + ' · ' + (x.lEn||'') + '</div></a>';
+    }).join('');
+  }
+
+  var KEY = 'prog.' + subj + '.lecture' + lec;
+  var btn = document.getElementById('mkdone'), st = document.getElementById('mkstat');
+  function paint(done){
+    btn.disabled = done;
+    btn.textContent = done ? 'Completed · خلّصت' : 'Mark complete';
+    if (done) st.textContent = 'Saved to your account · اتحفظ على حسابك';
+  }
+  if (window.SH) {
+    window.SH.getProgress().then(function(p){ if (p && p[KEY]) paint(true); }).catch(function(){});
+  }
+  btn.addEventListener('click', function(){
+    btn.disabled = true; st.textContent = 'Saving… · بيتحفظ';
+    if (!window.SH) { paint(true); st.textContent = 'Saved on this device · اتحفظ على الجهاز'; return; }
+    window.SH.setProgress(KEY, true)
+      .then(function(){ return window.SH.setProgress('lastLecture', {subject: subj, lecture: lec}); })
+      .then(function(){ paint(true); })
+      .catch(function(){ btn.disabled = false; st.textContent = 'Could not save. Try again · معرفش يتحفظ، جرّب تاني'; });
+  });
+})();
+</script>
+<script>
+(function(){var KEY='studyhub.theme.v1',root=document.documentElement,btn=document.getElementById('theme-toggle');
+function apply(t){if(t)root.setAttribute('data-theme',t);if(btn)btn.textContent=(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))?'☀':'☾';}
+apply(localStorage.getItem(KEY));
+if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';localStorage.setItem(KEY,n);apply(n);});})();
+</script>
+</body>
+</html>

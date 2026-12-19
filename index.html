@@ -61,7 +61,7 @@
         <span class="en" id="cont-n">You finished the Flexbox and Grid lectures.</span>
         <span class="ar" lang="ar" dir="rtl" id="cont-na">خلّصت محاضرة الـ Flexbox والـ Grid.</span>
       </span>
-      <a class="btn btn-p" href="subject.html">
+      <a class="btn btn-p" id="cont-go" href="lecture.html?subject=programming2&lecture=3">
         <span class="bi" style="align-items:center"><span class="en">Continue</span><span class="ar" lang="ar" dir="rtl">كمّل</span></span>
       </a>
     </div>
@@ -385,6 +385,7 @@
     if(bar){ bar.setAttribute('aria-label', done.length+' of '+TOTAL+' lectures done'); bar.firstElementChild.style.width=Math.round(done.length/TOTAL*100)+'%'; }
     if(!done.length){ if(n) n.textContent='Nothing marked complete yet. Start with the first lecture.'; if(na) na.textContent='لسه مفيش محاضرة معلّمة خلصت. ابدأ بالأولى.'; return; }
     if(t) t.textContent='Programming 2 · Lecture '+last+', JavaScript';
+    var go=document.getElementById('cont-go'); if(go) go.href='lecture.html?subject='+SUBJ+'&lecture='+last;
     if(ta) ta.textContent='برمجة ٢ · المحاضرة '+last+'، JavaScript';
     if(n) n.textContent='You marked lecture '+last+' complete. '+done.length+' of '+TOTAL+' done.';
     if(na) na.textContent='علّمت المحاضرة '+last+' خلصت. '+done.length+' من '+TOTAL+' خلصوا.';
