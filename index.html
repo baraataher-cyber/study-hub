@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261219w">
-<script src="lang.js?v=20261219w"></script>
+<link rel="stylesheet" href="styles.css?v=20261219x">
+<script src="lang.js?v=20261219x"></script>
 </head>
 <body>
 
@@ -68,6 +68,11 @@
     </a>
   </div>
 
+  <div class="run" id="run" hidden>
+    <span class="dots" id="run-dots" aria-hidden="true"></span>
+    <span class="lbl2" id="run-txt" role="status" aria-live="polite"></span>
+  </div>
+
   <div class="head">
     <h2 class="bi"><span class="en">Still open</span><span class="ar" lang="ar" dir="rtl">لسه فاضل عليك</span></h2>
     <span class="count"><span class="en">3 items</span><span class="ar" lang="ar" dir="rtl">٣ عناصر</span></span>
@@ -80,7 +85,7 @@
 
   <div class="head">
     <h2 class="bi"><span class="en">This week</span><span class="ar" lang="ar" dir="rtl">الأسبوع ده</span></h2>
-    <span class="count"><span class="en">2 of 5</span><span class="ar" lang="ar" dir="rtl">٢ من 5</span></span>
+    <span class="count"><span class="en">2 of 5</span><span class="ar" lang="ar" dir="rtl">٢ من ٥</span></span>
   </div>
   <div class="continue">
     <div class="bi">
@@ -147,10 +152,6 @@
     <p class="bi" style="margin:0;font-size:13px;color:var(--ink-2)"><span class="en">Working it out…</span><span class="ar" lang="ar" dir="rtl">بيتحسب…</span></p>
   </div>
 
-  <div class="run" id="run" hidden>
-    <span class="dots" id="run-dots" aria-hidden="true"></span>
-    <span class="lbl2" id="run-txt" role="status" aria-live="polite"></span>
-  </div>
 
   <div class="head">
     <h2 class="bi"><span class="en">Practical formats</span><span class="ar" lang="ar" dir="rtl">شكل العملي</span></h2>
@@ -379,9 +380,8 @@
     var days = window.SH.studyRun(7), on = 0, dots = '';
     days.forEach(function(d){ if (d.on) on++; dots += '<span class="d' + (d.on ? ' on' : '') + (d.today ? ' today' : '') + '"></span>'; });
     document.getElementById('run-dots').innerHTML = dots;
-    SHL.set(document.getElementById('run-txt'),
-      on + ' of 7 days studied · one miss allowed',
-      SHL.num(on) + ' من ٧ أيام دراسة · غياب يوم مسموح');
+    if (!on) SHL.set(document.getElementById('run-txt'), 'No study days yet · one miss allowed', 'لسه ما بدأتش · غياب يوم مسموح');
+    else SHL.set(document.getElementById('run-txt'), on + ' of 7 days studied · one miss allowed', SHL.num(on) + ' من ٧ أيام دراسة · غياب يوم مسموح');
     host.hidden = false;
   }
   paint();
