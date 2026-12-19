@@ -512,7 +512,7 @@ h1{font-size:30px;line-height:38px}
 /* ===== one language at a time ===== */
 html[data-lang="ar"] .en{display:none!important}
 html[data-lang="en"] .ar{display:none!important}
-.nt{font-family:inherit}
+.nt{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 /* one heading face on every page */
 h1,h2,h3,h4,.brand-n,.cont-t,.exam-sub,.submini .t,.shead h1,.find h2,.note h3{
   font-family:"IBM Plex Sans Arabic","Noto Sans Arabic",system-ui,sans-serif}
