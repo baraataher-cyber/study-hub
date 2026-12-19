@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261219z">
-<script src="lang.js?v=20261219z"></script>
+<link rel="stylesheet" href="styles.css?v=20261220a">
+<script src="lang.js?v=20261220a"></script>
 </head>
 <body>
 
@@ -221,7 +221,7 @@
   </footer>
 </div>
 
-<script src="catalog.js?v=20261219z"></script>
+<script src="catalog.js?v=20261220a"></script>
 <script>
 (function(){
   var q=document.getElementById('q'), res=document.getElementById('res'), hint=document.getElementById('hint');
@@ -387,8 +387,8 @@
     else SHL.set(document.getElementById('run-txt'), on + ' of 7 days studied · one miss allowed', SHL.num(on) + ' من ٧ أيام دراسة · غياب يوم مسموح');
     host.hidden = false;
   }
-  paint();
-  document.addEventListener('sh:lang', paint);
+  function start(){ paint(); document.addEventListener('sh:lang', paint); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
 <script>
@@ -438,9 +438,9 @@
   }).join('') + (missing.length ? '<p class="mock-note" style="margin:0">Missing a date or a lecture count for: ' + missing.map(function(m){return m.en}).join(', ') + '. <span class="ar" lang="ar" dir="rtl">ناقص تاريخ أو عدد محاضرات لبعض المواد، فمش محسوبة.</span></p>' : '');
 })();
 </script>
-<script src="firebase-config.js?v=20261219z"></script>
-<script src="app.js?v=20261219z"></script>
-<script src="assistant.js?v=20261219z"></script>
+<script src="firebase-config.js?v=20261220a"></script>
+<script src="app.js?v=20261220a"></script>
+<script src="assistant.js?v=20261220a"></script>
 
 <script>
 (function(){
