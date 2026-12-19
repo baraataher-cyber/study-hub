@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261219p">
-<script src="lang.js?v=20261219p"></script>
+<link rel="stylesheet" href="styles.css?v=20261219q">
+<script src="lang.js?v=20261219q"></script>
 </head>
 <body>
 
@@ -51,7 +51,7 @@
   </section>
 <div class="head" style="margin-top:22px">
     <h2 class="bi"><span class="en">Continue where you stopped</span><span class="ar" lang="ar" dir="rtl">كمّل من حيث وقفت</span></h2>
-    <span class="count" id="cont-count"><span class="en">0 of 9</span><span class="ar" lang="ar" dir="rtl">٠ من ٩</span></span>
+    <span class="count" id="cont-count"><span class="en">Not started</span><span class="ar" lang="ar" dir="rtl">لسه ما بدأتش</span></span>
   </div>
   <div class="cont-card" id="cont">
     <div class="cont-sub">
@@ -476,7 +476,9 @@
     var bar=document.getElementById('cont-bar');
     if(bar){ bar.setAttribute('aria-label', done.length+' of '+TOTAL+' lectures done'); bar.firstElementChild.style.width=Math.round(done.length/TOTAL*100)+'%'; }
     var cnt = document.getElementById('cont-count');
-    if (cnt) SHL.set(cnt, done.length + ' of ' + TOTAL, SHL.num(done.length) + ' من ' + SHL.num(TOTAL));
+    if (cnt) SHL.set(cnt,
+      done.length ? done.length + ' of ' + TOTAL : 'Not started',
+      done.length ? SHL.num(done.length) + '\u00a0من\u00a0' + SHL.num(TOTAL) : 'لسه ما بدأتش');
     var pctEl = document.getElementById('cont-pct');
     if(pctEl) pctEl.textContent = Math.round(done.length/TOTAL*100) + '%';
     var go=document.getElementById('cont-go');
