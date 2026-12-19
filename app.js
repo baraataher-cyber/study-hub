@@ -53,9 +53,9 @@
   }
 
   async function loadFirebase() {
-    var appMod = await import('https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js');
-    var authMod = await import('https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js');
-    var dbMod = await import('https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js');
+    var appMod = await import('https://www.gstatic.com/firebasejs/11.8.0/firebase-app.js');
+    var authMod = await import('https://www.gstatic.com/firebasejs/11.8.0/firebase-auth.js');
+    var dbMod = await import('https://www.gstatic.com/firebasejs/11.8.0/firebase-firestore.js');
     var app = appMod.initializeApp(cfg);
     state.app = app;
     state.auth = authMod.getAuth(app);

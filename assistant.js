@@ -62,7 +62,7 @@
     try {
       var f = window.SH && window.SH.firebase && window.SH.firebase();
       if (!f || !f.app) throw new Error('firebase not ready');
-      var aiMod = await import('https://www.gstatic.com/firebasejs/11.0.2/firebase-ai.js');
+      var aiMod = await import('https://www.gstatic.com/firebasejs/11.8.0/firebase-ai.js');
       var ai = aiMod.getAI(f.app, { backend: new aiMod.GoogleAIBackend() });
       var model = aiMod.getGenerativeModel(ai, {
         model: 'gemini-2.0-flash',
