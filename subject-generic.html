@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F3F0E9">
+<title>Subject · Study Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark">SH</span>
+      <span class="brand-t"><span class="brand-n">Study Hub</span><span class="brand-s">Batch edition</span></span>
+    </div>
+    <div class="tools">
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">☾</button>
+      <button class="login" type="button" data-login data-label="Sign in">Sign in</button>
+    </div>
+  </header>
+
+  <div class="crumb"><a href="index.html" style="text-decoration:none">Subjects</a> / <b id="crumb-name">Subject</b></div>
+
+  <section class="shead" style="--tone:var(--web);padding-block:8px 16px">
+    <div class="top-line"><span class="mark" id="s-mark">—</span>
+      <h1 style="margin:0;color:var(--ink)">
+        <span class="bi"><span class="en" id="s-en" style="font-size:26px;line-height:34px">Subject</span>
+        <span class="ar" id="s-ar" lang="ar" dir="rtl" style="font-size:18px;line-height:26px;color:var(--ink-2)"></span></span>
+      </h1>
+    </div>
+    <div class="meta"><span id="s-files">0 files</span><span class="sep">·</span><span id="s-lects">0 lectures</span></div>
+    <div style="margin-top:12px;max-width:320px">
+      <div class="progressline"><i id="progbar" style="width:0%"></i></div>
+      <div class="bi" style="margin-top:6px;font-size:11.5px;color:var(--ink-2)">
+        <span class="en" id="progtxt">0 of 0 lectures done</span>
+        <span class="ar" id="progtxt-ar" lang="ar" dir="rtl"></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="head">
+    <h2 class="bi"><span class="en">Lectures</span><span class="ar" lang="ar" dir="rtl">المحاضرات</span></h2>
+    <span class="count">path</span>
+  </div>
+
+  <div class="path" id="path"></div>
+
+  <div class="mk" id="mk" hidden><button id="mkdone" class="btn btn-p" type="button"></button><span id="mkstat" class="mkstat" role="status" aria-live="polite"></span></div>
+
+  <p class="bi" id="gapnote" style="margin-top:18px;font-size:12.5px;color:var(--ink-2);line-height:21px"></p>
+
+  <p class="bi" style="margin-top:10px;font-size:12px;color:var(--ink-2);line-height:20px">
+    <span class="en">Every file here comes from Baraa's own study library; nothing is invented. If a lecture has no file, it says so instead of showing a guess.</span>
+    <span class="ar" lang="ar" dir="rtl">كل ملف هنا من مكتبة براء الشخصية، ومفيش حاجة متألفة. لو المحاضرة ملهاش ملف، بيقول كده بدل ما يخمّن.</span>
+  </p>
+</div>
+
+<script>
+(function(){var KEY='studyhub.theme.v1',root=document.documentElement,btn=document.getElementById('theme-toggle');
+function apply(t){if(t)root.setAttribute('data-theme',t);if(btn)btn.textContent=(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))?'☀':'☾';}
+apply(localStorage.getItem(KEY));
+if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';localStorage.setItem(KEY,n);apply(n);});})();
+</script>
+<script src="catalog.js"></script>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+<script>
+(function(){
+  var SID = (new URLSearchParams(location.search).get('sid') || 'web');
+  var CAT = window.CATALOG || [];
+  var META = {
+    web:      { mark: 'WEB', tone: 'var(--web)',  total: 9 },
+    network:  { mark: 'NET', tone: 'var(--net)',  total: 9 },
+    os:       { mark: 'OS',  tone: 'var(--os)',   total: 9 },
+    db:       { mark: 'DB',  tone: 'var(--db)',   total: 9 },
+    oop:      { mark: 'OOP', tone: 'var(--oop)',  total: 9 },
+    discrete: { mark: 'DISC',tone: 'var(--disc)', total: 9 }
+  };
+  var rows = CAT.filter(function(x){ return x.sid === SID; });
+  if (!rows.length) { document.getElementById('path').innerHTML = '<p style="font-size:13px;color:var(--ink-2)">No files for this subject yet.</p>'; return; }
+
+  var meta = META[SID] || { mark: SID.toUpperCase(), tone: 'var(--web)', total: 9 };
+  var sEn = rows[0].sEn, sAr = rows[0].sAr;
+  var byLec = {}, nums = [];
+  rows.forEach(function(x){
+    var n = parseInt(x.ln, 10);
+    if (isNaN(n)) return;
+    (byLec[n] = byLec[n] || []).push(x);
+    if (nums.indexOf(n) < 0) nums.push(n);
+  });
+  nums.sort(function(a,b){ return a-b; });
+  var maxLec = Math.max.apply(null, nums);
+
+  document.title = sEn + ' · Study Hub';
+  document.getElementById('crumb-name').textContent = sEn;
+  document.getElementById('s-en').textContent = sEn;
+  document.getElementById('s-ar').textContent = sAr;
+  document.getElementById('s-mark').textContent = meta.mark;
+  document.querySelector('.shead').style.setProperty('--tone', meta.tone);
+  document.getElementById('s-files').textContent = rows.length + ' files';
+  document.getElementById('s-lects').textContent = maxLec + ' lectures';
+
+  var path = document.getElementById('path');
+  var nodes = [];
+  for (var L = 1; L <= maxLec; L++) {
+    var n = document.createElement('div');
+    n.className = 'node';
+    var files = byLec[L] || [];
+    var chips = files.map(function(x){
+      return '<a href="' + x.u + '" target="_blank" rel="noopener" style="font-size:12px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink)">' +
+        (x.tEn === 'Summary' ? 'Summary · ملخص' : 'PDF') + '</a>';
+    }).join('');
+    n.innerHTML = '<div class="t">Lecture ' + L + ' <span style="color:var(--ink-2);font-weight:400">· المحاضرة ' + L + '</span></div>' +
+      '<div class="s"><span class="badge">Not started · لسه</span>' + (files.length ? '' : ' &nbsp;No files yet · مفيش ملفات لسه') + '</div>' +
+      (chips ? '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">' + chips + '</div>' : '');
+    path.appendChild(n);
+    nodes.push(n);
+    (function(node, lec){
+      node.style.cursor = 'pointer';
+      node.setAttribute('role', 'link');
+      node.setAttribute('tabindex', '0');
+      node.addEventListener('click', function(){ location.href = 'lecture.html?subject=' + SID + '&lecture=' + lec; });
+      node.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') location.href = 'lecture.html?subject=' + SID + '&lecture=' + lec; });
+    })(n, L);
+  }
+
+  var missing = [];
+  for (var L2 = 1; L2 <= maxLec; L2++) if (!byLec[L2]) missing.push(L2);
+  var note = document.getElementById('gapnote');
+  note.innerHTML = missing.length
+    ? '<span class="en">No files yet for lecture ' + missing.join(', ') + ' of ' + maxLec + '.</span><span class="ar" lang="ar" dir="rtl">مفيش ملفات لسه للمحاضرات ' + missing.join('، ') + ' من ' + maxLec + '.</span>'
+    : '<span class="en">Every lecture of this subject has at least one file.</span><span class="ar" lang="ar" dir="rtl">كل محاضرات المادة فيها ملف واحد على الأقل.</span>';
+
+  var TOTAL = maxLec, mk = document.getElementById('mk');
+  var btn = document.getElementById('mkdone'), st = document.getElementById('mkstat');
+  var progress = {}, cur = null;
+  if (mk) mk.addEventListener('click', function(e){ e.stopPropagation(); });
+
+  function toArabicNum(n){
+    var map = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+    return String(n).split('').map(function(c){ return map[+c] || c; }).join('');
+  }
+  function doneSet(p){
+    var d = {};
+    Object.keys(p || {}).forEach(function(k){
+      if (k.indexOf('prog.' + SID + '.lecture') === 0 && p[k]) d[parseInt(k.split('lecture').pop(), 10)] = true;
+    });
+    return d;
+  }
+  function paint(p){
+    if (p) progress = p;
+    var d = doneSet(progress);
+    var here = (progress.lastLecture && progress.lastLecture.subject === SID) ? progress.lastLecture.lecture : null;
+    var target = here || (function(){ for (var i = 1; i <= nodes.length; i++) if (!d[i]) return i; return 1; })();
+    if (!nodes[target - 1]) target = 1;
+    cur = target;
+    nodes.forEach(function(n, i){
+      var L = i + 1;
+      n.classList.remove('done', 'here');
+      var badge = n.querySelector('.badge');
+      if (L === target) { n.classList.add('here'); if (badge) { badge.className = 'badge'; badge.textContent = 'You are here · إنت هنا'; } }
+      else if (d[L]) { n.classList.add('done'); if (badge) { badge.className = 'badge ok'; badge.textContent = 'Done · خلّصت'; } }
+      else if (badge) { badge.className = 'badge'; badge.textContent = 'Not started · لسه'; }
+    });
+    var host = nodes[target - 1];
+    if (host && mk) { host.appendChild(mk); mk.hidden = false; }
+    var isDone = !!d[target];
+    btn.disabled = isDone;
+    btn.innerHTML = isDone ? 'Completed · خلّصت' : 'Mark complete<span class="ar" lang="ar" dir="rtl">علّمها كخلّصت</span>';
+    st.textContent = isDone ? 'Saved to your account · اتحفظ على حسابك' : '';
+    var doneCount = 0;
+    for (var k = 1; k <= TOTAL; k++) if (d[k]) doneCount++;
+    document.getElementById('progbar').style.width = Math.round(doneCount / TOTAL * 100) + '%';
+    document.getElementById('progtxt').textContent = doneCount + ' of ' + TOTAL + ' lectures done';
+    document.getElementById('progtxt-ar').textContent = toArabicNum(doneCount) + ' من ' + toArabicNum(TOTAL) + ' محاضرات خلصت';
+  }
+
+  btn.addEventListener('click', function(){
+    if (cur === null) return;
+    var L = cur, KEY = 'prog.' + SID + '.lecture' + L;
+    btn.disabled = true; st.textContent = 'Saving… · بيتحفظ';
+    if (!window.SH) { paint(progress); return; }
+    window.SH.setProgress(KEY, true)
+      .then(function(){
+        var next = L < nodes.length ? L + 1 : L;
+        return window.SH.setProgress('lastLecture', { subject: SID, lecture: next });
+      })
+      .then(function(){ return window.SH.getProgress(); })
+      .then(function(p2){ paint(p2); })
+      .catch(function(){ paint(progress); st.textContent = 'Could not save. Try again · معرفش يتحفظ، جرّب تاني'; });
+  });
+
+  if (window.SH) {
+    var tries = 0;
+    var settle = function(){
+      var signedIn = !!(window.SH.user && window.SH.user());
+      window.SH.getProgress().then(function(p){
+        paint(p);
+        if (!signedIn && tries++ < 16) setTimeout(settle, 500);
+      }).catch(function(){ if (tries++ < 16) setTimeout(settle, 500); });
+    };
+    settle();
+  } else { paint({}); }
+})();
+</script>
+</body>
+</html>

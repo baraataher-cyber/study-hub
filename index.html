@@ -392,5 +392,25 @@
   }).catch(function(){});
 })();
 </script>
+<script>
+(function(){
+  var map={'Computer Network':'network','Operating System':'os','OOP (C++)':'oop','Discrete Structure':'discrete','Database Management':'db','Programming 2 (Web)':'web'};
+  var els=document.querySelectorAll('.submini');
+  for (var i=0;i<els.length;i++){
+    var el=els[i], t=el.querySelector('.t');
+    if(!t) continue;
+    var sid=map[t.textContent.trim()];
+    if(!sid) continue;
+    el.style.cursor='pointer';
+    el.setAttribute('role','link');
+    el.setAttribute('tabindex','0');
+    (function(sid, el){
+      var go=function(){ location.href = (sid==='web') ? 'subject.html' : ('subject-generic.html?sid='+sid); };
+      el.addEventListener('click', go);
+      el.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' ') go(); });
+    })(sid, el);
+  }
+})();
+</script>
 </body>
 </html>
