@@ -224,7 +224,7 @@ console.log(next());</textarea>
 (function(){
   // each lecture row carries its real Summary and PDF links, if the library has them
   if(!window.CATALOG) return;
-  var SID='programming2';
+  var SID='web'; // catalog id for Programming 2
   var nodes=Array.from(document.querySelectorAll('.path .node'));
   nodes.forEach(function(n,i){
     var lec=String(i+1);
