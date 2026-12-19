@@ -72,7 +72,8 @@
       render(res.response.text());
       bump();
     } catch (e) {
-      out.textContent = 'The assistant is not available right now · المساعد مش متاح دلوقتي (' + (e && e.message ? e.message : 'error') + ')';
+      try { console.warn('[assistant]', e); } catch (x) {}
+      out.textContent = 'The assistant is not available right now. Everything else on the page still works · المساعد مش متاح دلوقتي، وباقي الموقع شغال عادي';
     }
     btn.disabled = false;
   }
