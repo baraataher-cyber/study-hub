@@ -59,18 +59,17 @@ textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;bor
     <span class="count">path</span>
   </div>
   <div class="path">
-    <div class="node done">
+    <div class="node">
       <div class="t">Flexbox</div>
-      <div class="s"><span class="badge ok">Done · خلصت</span> &nbsp;Summary · <span lang="ar" dir="rtl">ملخص</span> · PDF</div>
+      <div class="s"><span class="badge">Not started · لسه</span> &nbsp;Summary · <span lang="ar" dir="rtl">ملخص</span> · PDF</div>
     </div>
-    <div class="node done">
+    <div class="node">
       <div class="t">CSS Grid</div>
-      <div class="s"><span class="badge ok">Done · خلصت</span> &nbsp;Summary · <span lang="ar" dir="rtl">ملخص</span> · PDF</div>
+      <div class="s"><span class="badge">Not started · لسه</span> &nbsp;Summary · <span lang="ar" dir="rtl">ملخص</span> · PDF</div>
     </div>
-    <div class="node here">
+    <div class="node">
       <div class="t">JavaScript</div>
-      <div class="s"><span class="badge">You are here · إنت هنا</span> &nbsp;Summary · <span lang="ar" dir="rtl">ملخص</span> · PDF</div>
-      <div class="mk"><button id="mkdone" class="btn btn-p" type="button">Mark complete<span class="ar" lang="ar" dir="rtl">علّمها كخلّصت</span></button><span id="mkstat" class="mkstat" role="status" aria-live="polite"></span></div>
+      <div class="s"><span class="badge">Not started · لسه</span> &nbsp;Summary · <span lang="ar" dir="rtl">ملخص</span> · PDF</div>
     </div>
     <div class="node">
       <div class="t">Lecture 4 <span style="color:var(--ink-2);font-weight:400">· المحاضرة ٤</span></div>
@@ -81,6 +80,8 @@ textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;bor
       <div class="s"><span class="badge">Not started · لسه</span></div>
     </div>
   </div>
+
+  <div class="mk" id="mk" hidden><button id="mkdone" class="btn btn-p" type="button"></button><span id="mkstat" class="mkstat" role="status" aria-live="polite"></span></div>
 
   <div class="head">
     <h2 class="bi"><span class="en">Practice after lecture 9</span><span class="ar" lang="ar" dir="rtl">تدريب بعد المحاضرة ٩</span></h2>
@@ -179,29 +180,75 @@ console.log(next());</textarea>
 <script src="app.js"></script>
 <script>
 (function(){
-  var btn=document.getElementById('mkdone'), st=document.getElementById('mkstat');
-  var key='prog.programming2.lecture3';
-  if(!btn) return;
-  function paint(done){
-    btn.disabled=done;
-    btn.textContent=done?'Completed \u00b7 \u062e\u0644\u0651\u0635\u062a':'Mark complete';
-    if(done) st.textContent='Saved to your account \u00b7 \u0627\u062a\u062d\u0641\u0638 \u0639\u0644\u0649 \u062d\u0633\u0627\u0628\u0643';
-  }
-  function restore(){
-    if(!window.SH) return;
-    window.SH.getProgress().then(function(p){ if(p && p[key]) paint(true); }).catch(function(){});
-  }
-  btn.addEventListener('click',function(){
-    btn.disabled=true; st.textContent='Saving\u2026 \u0628\u064a\u062a\u062d\u0641\u0638';
-    var p = window.SH ? window.SH.setProgress(key,true).then(function(){ return window.SH.setProgress('lastLecture',{subject:'programming2',lecture:3}); }) : Promise.reject(new Error('no app'));
-    Promise.resolve(p).then(function(){
-      if(window.SH && !window.SH.user()){ st.textContent='Saved on this device \u00b7 \u0627\u062a\u062d\u0641\u0638 \u0639\u0644\u0649 \u0627\u0644\u062c\u0647\u0627\u0632'; btn.disabled=true; return; }
-      paint(true);
-    }).catch(function(){
-      btn.disabled=false; st.textContent='Could not save. Try again \u00b7 \u0645\u0639\u0631\u0641\u0634 \u064a\u062a\u062d\u0641\u0638\u060c \u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a';
+  var SUBJ = 'programming2';
+  var nodes = Array.from(document.querySelectorAll('.path .node'));
+  var mk = document.getElementById('mk');
+  var btn = document.getElementById('mkdone'), st = document.getElementById('mkstat');
+  var progress = {}, cur = null;
+
+  function doneSet(p){
+    var d = {};
+    Object.keys(p || {}).forEach(function(k){
+      if (k.indexOf('prog.' + SUBJ + '.lecture') === 0 && p[k]) d[parseInt(k.split('lecture').pop(), 10)] = true;
     });
+    return d;
+  }
+  function firstUndone(d){ for (var i = 1; i <= nodes.length; i++) if (!d[i]) return i; return 1; }
+
+  function paint(p){
+    if (p) progress = p;
+    var d = doneSet(progress);
+    var here = (progress.lastLecture && progress.lastLecture.subject === SUBJ) ? progress.lastLecture.lecture : null;
+    var target = here || firstUndone(d);
+    if (!nodes[target - 1]) target = 1;
+    cur = target;
+    nodes.forEach(function(n, i){
+      var L = i + 1;
+      n.classList.remove('done', 'here');
+      var badge = n.querySelector('.badge');
+      if (L === target) { n.classList.add('here'); if (badge) { badge.className = 'badge'; badge.textContent = 'You are here \u00b7 \u0625\u0646\u062a \u0647\u0646\u0627'; } }
+      else if (d[L]) { n.classList.add('done'); if (badge) { badge.className = 'badge ok'; badge.textContent = 'Done \u00b7 \u062e\u0644\u0651\u0635\u062a'; } }
+      else if (badge) { badge.className = 'badge'; badge.textContent = 'Not started \u00b7 \u0644\u0633\u0647'; }
+    });
+    var host = nodes[target - 1];
+    if (host && mk) { host.appendChild(mk); mk.hidden = false; }
+    var isDone = !!d[target];
+    btn.disabled = isDone;
+    btn.innerHTML = isDone
+      ? 'Completed \u00b7 \u062e\u0644\u0651\u0635\u062a'
+      : 'Mark complete<span class="ar" lang="ar" dir="rtl">\u0639\u0644\u0651\u0645\u0647\u0627 \u0643\u062e\u0644\u0651\u0635\u062a</span>';
+    st.textContent = isDone ? 'Saved to your account \u00b7 \u0627\u062a\u062d\u0641\u0638 \u0639\u0644\u0649 \u062d\u0633\u0627\u0628\u0643' : '';
+  }
+
+  btn.addEventListener('click', function(){
+    if (cur === null) return;
+    var L = cur, KEY = 'prog.' + SUBJ + '.lecture' + L;
+    btn.disabled = true; st.textContent = 'Saving\u2026 \u00b7 \u0628\u064a\u062a\u062d\u0641\u0638';
+    if (!window.SH) { paint(progress); st.textContent = 'Saved on this device \u00b7 \u0627\u062a\u062d\u0641\u0638 \u0639\u0644\u0649 \u0627\u0644\u062c\u0647\u0627\u0632'; return; }
+    window.SH.setProgress(KEY, true)
+      .then(function(){
+        var next = L < nodes.length ? L + 1 : L;
+        return window.SH.setProgress('lastLecture', { subject: SUBJ, lecture: next });
+      })
+      .then(function(){ return window.SH.getProgress(); })
+      .then(function(p2){
+        paint(p2);
+        if (!window.SH.user()) st.textContent = 'Saved on this device \u00b7 \u0627\u062a\u062d\u0641\u0638 \u0639\u0644\u0649 \u0627\u0644\u062c\u0647\u0627\u0632';
+      })
+      .catch(function(){ paint(progress); st.textContent = 'Could not save. Try again \u00b7 \u0645\u0639\u0631\u0641\u0634 \u064a\u062a\u062d\u0641\u0638\u060c \u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a'; });
   });
-  if(window.SH) restore(); else document.addEventListener('DOMContentLoaded',restore);
+
+  if (window.SH) {
+    var tries = 0;
+    var settle = function(){
+      var signedIn = !!(window.SH.user && window.SH.user());
+      window.SH.getProgress().then(function(p){
+        paint(p);
+        if (!signedIn && tries++ < 16) setTimeout(settle, 500);
+      }).catch(function(){ if (tries++ < 16) setTimeout(settle, 500); });
+    };
+    settle();
+  } else { paint({}); }
 })();
 </script>
 
@@ -225,41 +272,7 @@ console.log(next());</textarea>
   // each lecture row carries its real Summary and PDF links, if the library has them
   if(!window.CATALOG) return;
   var SID='web'; // catalog id for Programming 2
-  // the marker follows the student: last lecture opened or marked, from saved progress
   var nodes = Array.from(document.querySelectorAll('.path .node'));
-  function paintHere(p){
-    if (!p) return;
-    var here = (p.lastLecture && p.lastLecture.subject === 'programming2') ? p.lastLecture.lecture : null;
-    var done = {};
-    Object.keys(p).forEach(function(k){
-      if (k.indexOf('prog.programming2.lecture') === 0 && p[k]) done[parseInt(k.split('lecture').pop(), 10)] = true;
-    });
-    nodes.forEach(function(n, i){
-      var L = i + 1;
-      n.classList.remove('done', 'here');
-      var badge = n.querySelector('.badge');
-      if (L === here) {
-        n.classList.add('here');
-        if (badge) { badge.className = 'badge'; badge.textContent = 'You are here \u00b7 \u0625\u0646\u062a \u0647\u0646\u0627'; }
-      } else if (done[L]) {
-        n.classList.add('done');
-        if (badge) { badge.className = 'badge ok'; badge.textContent = 'Done \u00b7 \u062e\u0644\u0651\u0635\u062a'; }
-      } else if (badge && /You are here|Done/.test(badge.textContent)) {
-        badge.className = 'badge'; badge.textContent = 'Not started \u00b7 \u0644\u0633\u0647';
-      }
-    });
-  }
-  if (window.SH) {
-    var tries = 0;
-    var settle = function(){
-      var signedIn = !!(window.SH.user && window.SH.user());
-      window.SH.getProgress().then(function(p){
-        paintHere(p);
-        if (!signedIn && tries++ < 16) setTimeout(settle, 500);
-      }).catch(function(){ if (tries++ < 16) setTimeout(settle, 500); });
-    };
-    settle();
-  }
   nodes.forEach(function(n,i){
     var lec=String(i+1);
     var hits=(window.CATALOG||[]).filter(function(x){ return x.sid===SID && String(x.ln)===lec; });

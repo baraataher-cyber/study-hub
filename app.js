@@ -10,6 +10,8 @@
   var LS_PROGRESS = 'studyhub.progress.v1';
   var LS_NAME = 'studyhub.displayName.v1';
   var cfg = window.FIREBASE_CONFIG || null;
+  // reCAPTCHA Enterprise site key (public) for App Check on the study-hub-web app
+  var APPCHECK_SITE_KEY = '6LeZ1UsuAAAAAJMBDhZv4U7JbjEPwK1-gMtnj_2J';
   var OWNERS = window.STUDYHUB_OWNER_UIDS || [];
 
   var state = { user: null, auth: null, db: null, ready: false, error: null };
@@ -58,6 +60,14 @@
     var dbMod = await import('https://www.gstatic.com/firebasejs/11.8.0/firebase-firestore.js');
     var app = appMod.initializeApp(cfg);
     state.app = app;
+    // App Check must be initialized before any Firestore or AI call
+    try {
+      var acMod = await import('https://www.gstatic.com/firebasejs/11.8.0/firebase-app-check.js');
+      state.appCheck = acMod.initializeAppCheck(app, {
+        provider: new acMod.ReCaptchaEnterpriseProvider(APPCHECK_SITE_KEY),
+        isTokenAutoRefreshEnabled: true
+      });
+    } catch (e) { state.appCheckError = e; }
     state.auth = authMod.getAuth(app);
     state.db = dbMod.getFirestore(app);
     state.mod = { auth: authMod, db: dbMod };
@@ -162,7 +172,8 @@
 
   window.SH = {
     init: init,
-    firebase: function(){ return { app: state.app, auth: state.auth }; }, signIn: signIn, signOut: signOut,
+    firebase: function(){ return { app: state.app, auth: state.auth }; },
+    appCheck: function(){ return state.appCheck || null; }, signIn: signIn, signOut: signOut,
     setProgress: setProgress, getProgress: getProgress,
     listSignups: listSignups, isOwner: isOwner,
     user: function () { return state.user; },
