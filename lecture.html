@@ -104,7 +104,7 @@ textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;bor
   var topic = (TOPICS[subj] || {})[lec];
   document.getElementById('lec-t').textContent = topic ? topic[0] : ('Lecture ' + lec);
   if(document.getElementById('lec-ta')) document.getElementById('lec-ta').textContent = topic ? topic[1] : ('المحاضرة ' + SHL.num(lec));
-  SHL.set(document.getElementById('lec-meta'), m.en + ' · ' + (m.mark) + ' track', m.ar + ' · مسار ' + (m.mark));
+  SHL.set(document.getElementById('lec-meta'), m.en + ' · ' + (m.mark) + ' track', m.ar);
 
   // files for this lecture, from the real catalog only
   var cat = window.CATALOG || [];
