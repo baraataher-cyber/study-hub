@@ -398,8 +398,6 @@ html:not([data-theme="light"]) .theme-btn{border-color:var(--line);background:va
 .mkstat:empty{display:none}
 .btn[disabled]{opacity:.55;cursor:default}
 
-/* motion: only where it earns it, and none when the reader asks for less */
-@media (prefers-reduced-motion: reduce){
   /* one action per screen: quiet row links */
 .qlink{font-size:12px;line-height:20px;color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
 .qlink:hover{color:var(--ink)}
@@ -421,6 +419,8 @@ html:not([data-theme="light"]) .theme-btn{border-color:var(--line);background:va
 html[data-lang="ar"] .path .node .t{font-family:"IBM Plex Sans Arabic","Noto Sans Arabic",system-ui,sans-serif}
 .path .node .t .nt{font-family:Inter,system-ui,-apple-system,sans-serif !important;font-weight:500}
 html[data-lang="en"] .path .node .t{font-family:Inter,system-ui,-apple-system,sans-serif}
+/* motion: only where it earns it, and none when the reader asks for less */
+@media (prefers-reduced-motion: reduce){
 *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
 }
 /* keyboard focus stays visible on every interactive element */
