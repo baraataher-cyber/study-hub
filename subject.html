@@ -185,6 +185,7 @@ console.log(next());</textarea>
   var mk = document.getElementById('mk');
   var btn = document.getElementById('mkdone'), st = document.getElementById('mkstat');
   var progress = {}, cur = null;
+  if (mk) mk.addEventListener('click', function(e){ e.stopPropagation(); });
 
   function doneSet(p){
     var d = {};
@@ -263,6 +264,9 @@ console.log(next());</textarea>
     var go = function(){ location.href = 'lecture.html?subject=programming2&lecture=' + (i + 1); };
     n.addEventListener('click', go);
     n.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') go(); });
+    // the action inside the node is not a link to the lecture
+    var mkIn = n.querySelector('.mk');
+    if (mkIn) mkIn.addEventListener('click', function(e){ e.stopPropagation(); });
   });
 })();
 </script>
