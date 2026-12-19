@@ -53,10 +53,11 @@
   }
 
   async function loadFirebase() {
-    var appMod = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
-    var authMod = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');
-    var dbMod = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');
+    var appMod = await import('https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js');
+    var authMod = await import('https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js');
+    var dbMod = await import('https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js');
     var app = appMod.initializeApp(cfg);
+    state.app = app;
     state.auth = authMod.getAuth(app);
     state.db = dbMod.getFirestore(app);
     state.mod = { auth: authMod, db: dbMod };
@@ -160,7 +161,8 @@
   });
 
   window.SH = {
-    init: init, signIn: signIn, signOut: signOut,
+    init: init,
+    firebase: function(){ return { app: state.app, auth: state.auth }; }, signIn: signIn, signOut: signOut,
     setProgress: setProgress, getProgress: getProgress,
     listSignups: listSignups, isOwner: isOwner,
     user: function () { return state.user; },

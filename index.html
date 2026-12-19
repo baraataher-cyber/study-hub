@@ -111,6 +111,20 @@
   </div>
 
 
+
+  <div class="head">
+    <h2 class="bi"><span class="en">Ask</span><span class="ar" lang="ar" dir="rtl">اسأل</span></h2>
+    <span class="count">answers from the library only</span>
+  </div>
+  <div class="ask" id="ask" style="background:var(--surface);border:1px solid var(--line-soft);border-radius:16px;padding:16px">
+    <label for="askq" style="display:block;font-size:13px;line-height:24px">Ask about a lecture or a file<span lang="ar" dir="rtl" style="display:block;color:var(--ink-2)">اسأل عن محاضرة أو ملف</span></label>
+    <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
+      <input id="askq" type="text" autocomplete="off" placeholder="e.g. where is inheritance explained? · فين شرح الوراثة؟" style="flex:1 1 240px;height:40px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:14px">
+      <button id="askgo" class="btn btn-p" type="button" style="height:40px">Ask<span class="ar" lang="ar" dir="rtl">اسأل</span></button>
+    </div>
+    <div id="askout" role="status" aria-live="polite" style="margin-top:12px;font-size:13.5px;line-height:24px;color:var(--ink)"></div>
+    <p style="margin:8px 0 0;font-size:12.5px;line-height:24px;color:var(--ink-2)">Only your question is sent. 20 questions a day. It links only to files that exist in the library.<span lang="ar" dir="rtl" style="display:block">بيتبعت سؤالك بس، ٢٠ سؤال في اليوم، وبيوصل بس للملفات الموجودة فعلاً.</span></p>
+  </div>
   <div class="head">
     <h2 class="bi"><span class="en">Your plan</span><span class="ar" lang="ar" dir="rtl">خطتك</span></h2>
     <span class="count">from the schedule</span>
@@ -304,6 +318,7 @@
 </script>
 <script src="firebase-config.js"></script>
 <script src="app.js"></script>
+<script src="assistant.js"></script>
 
 <script>
 (function(){
