@@ -124,6 +124,7 @@ footer{margin-top:32px;border-top:1px solid var(--line);padding-block:16px 26px;
   .subhead{grid-column:1 / -1}
 }
 body[lang="ar"] .eyebrow,body[lang="ar"] .note .tag{letter-spacing:0}
+[lang="ar"]{letter-spacing:normal}
 
 /* code runner block */
 .run{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden}
@@ -161,7 +162,7 @@ body[lang="ar"] .eyebrow,body[lang="ar"] .note .tag{letter-spacing:0}
 .meta{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;line-height:16px;color:var(--ink-2)}
 .meta .sep{color:#C4BFB2}
 .actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
-.btn{height:40px;padding:0 14px;border-radius:8px;display:inline-flex;align-items:center;gap:8px;
+.btn{height:40px;min-height:44px;padding:0 14px;border-radius:8px;display:inline-flex;align-items:center;gap:8px;
   font-size:13px;font-weight:600;text-decoration:none;border:1px solid transparent}
 .btn-p{background:var(--ink);color:var(--surface)}
 .btn-s{border-color:var(--line);background:var(--surface);color:var(--ink)}
@@ -375,7 +376,7 @@ html:not([data-theme="light"]) .theme-btn{border-color:var(--line);background:va
 /* ---------- bilingual (English line, Arabic beneath) ---------- */
 .bi{display:block}
 .bi .en{display:block;line-height:1.35}
-.bi .ar{display:block;direction:rtl;text-align:start;font-size:.82em;line-height:1.5;color:var(--ink-2);margin-top:2px}
+.bi .ar{display:block;direction:rtl;text-align:start;font-size:.9em;line-height:1.6;color:var(--ink-2);margin-top:2px}
 .hero-bi h1{margin:0 0 10px;font-size:27px;line-height:32px;font-weight:600;letter-spacing:-.01em}
 .hero-bi h1 .ar{font-size:20px;line-height:32px;color:var(--ink);margin-top:4px;font-weight:600}
 .continue{display:grid;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:16px}
