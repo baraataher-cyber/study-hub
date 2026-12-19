@@ -82,12 +82,21 @@
     <span class="count">countdown</span>
   </div>
   <div class="timer">
-    <div class="lbl">Computer Network · Monday 21 December, 09:00</div>
-    <div class="t" style="margin-top:2px">Practical · <span lang="ar" dir="rtl">عملي · الاثنين ٢١ ديسمبر، ٩:٠٠ ص</span></div>
-    <div class="nums">
+    <div class="lbl" id="cd-date">Computer Network · Monday 21 December</div>
+    <div class="t" style="margin-top:2px">Practical · <span lang="ar" dir="rtl">عملي · الاثنين ٢١ ديسمبر</span></div>
+    <div class="nums" id="cd-nums">
       <div class="unit"><b id="d">1</b><span>days · أيام</span></div>
       <div class="unit"><b id="h">05</b><span>hours · ساعات</span></div>
       <div class="unit"><b id="m">30</b><span>minutes · دقايق</span></div>
+    </div>
+    <div class="settime" id="settime" style="margin-top:16px;display:none">
+      <label for="cd-time" style="display:block;font-size:13px;line-height:24px">Your exam time<span lang="ar" dir="rtl" style="display:block;color:var(--ink-2)">ميعاد امتحانك انت</span></label>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
+        <input id="cd-time" type="time" style="height:40px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:14px">
+        <button id="cd-save" class="btn btn-p" type="button" style="height:40px">Save my time<span class="ar" lang="ar" dir="rtl">احفظ ميعادي</span></button>
+        <span id="cd-stat" role="status" aria-live="polite" style="font-size:13px;color:var(--ink-2)"></span>
+      </div>
+      <p style="margin:8px 0 0;font-size:12.5px;line-height:24px;color:var(--ink-2)">Your committee may not start at the same hour as another. Set yours once and it follows your account. <span lang="ar" dir="rtl">لجنتك ممكن تبدأ في ساعة غير غيرك. حدّد ميعادك مرة واحدة وهيتحفظ على حسابك.</span></p>
     </div>
     <div class="fine">The plan under it spreads the lectures over the days left. <span lang="ar" dir="rtl">الخطة تحت بتوزّع المحاضرات على الأيام الباقية.</span></div>
   </div>
@@ -161,13 +170,55 @@
 </script>
 <script>
 (function(){
-  var target=new Date('2026-12-21T09:00:00+02:00');
+  // No start time is assumed. The date is the official one; the hour is the student's own,
+  // saved with their progress so it follows them to another device.
+  var EXAM_DATE='2026-12-21', EXAM_KEY='network', SLOT='+02:00';
+  var dEl=document.getElementById('d'), hEl=document.getElementById('h'), mEl=document.getElementById('m');
+  var nums=document.getElementById('cd-nums'), box=document.getElementById('settime');
+  var input=document.getElementById('cd-time'), save=document.getElementById('cd-save'), stat=document.getElementById('cd-stat');
+  var lbl=document.getElementById('cd-date');
+  var target=null, timer=null;
   function pad(n){return n<10?'0'+n:String(n)}
-  function tick(){var ms=target-new Date(); if(ms<0)ms=0; var m=Math.floor(ms/60000);
-    document.getElementById('d').textContent=Math.floor(m/1440);
-    document.getElementById('h').textContent=pad(Math.floor((m%1440)/60));
-    document.getElementById('m').textContent=pad(m%60);}
-  tick(); setInterval(tick,30000);
+  function nice(t){var p=t.split(':'); var H=+p[0]; var ampm=H<12?'am':'pm'; var h12=H%12; if(h12===0)h12=12; return h12+':'+p[1]+' '+ampm;}
+  function tick(){
+    if(!target){ return; }
+    var ms=target-new Date(); if(ms<0)ms=0; var m=Math.floor(ms/60000);
+    dEl.textContent=Math.floor(m/1440); hEl.textContent=pad(Math.floor((m%1440)/60)); mEl.textContent=pad(m%60);
+  }
+  function apply(time){
+    if(!time){
+      nums.style.display='none';
+      box.style.display='block';
+      if(stat) stat.textContent='No time set yet · لسه مفيش ميعاد';
+      return;
+    }
+    target=new Date(EXAM_DATE+'T'+time+':00'+SLOT);
+    nums.style.display='flex';
+    box.style.display='block';
+    input.value=time;
+    lbl.textContent='Computer Network · Monday 21 December, '+nice(time);
+    if(stat) stat.textContent='Your time · ميعادك';
+    tick(); if(timer) clearInterval(timer); timer=setInterval(tick,30000);
+  }
+  function load(){
+    if(!window.SH){ apply(null); return; }
+    window.SH.getProgress().then(function(p){
+      var t=p && p.examTimes && p.examTimes[EXAM_KEY];
+      apply(t||null);
+    }).catch(function(){ apply(null); });
+  }
+  save.addEventListener('click', function(){
+    var v=input.value;
+    if(!v){ stat.textContent='Pick a time first · اختار ميعاد الأول'; return; }
+    stat.textContent='Saving… · بيتحفظ';
+    if(!window.SH){ stat.textContent='Saved on this device only · اتحفظ على الجهاز بس'; apply(v); return; }
+    window.SH.getProgress().then(function(p){
+      var all=(p&&p.examTimes)||{}; all[EXAM_KEY]=v;
+      return window.SH.setProgress('examTimes', all);
+    }).then(function(){ apply(v); })
+      .catch(function(){ stat.textContent='Could not save. Try again · معرفش يتحفظ، جرّب تاني'; });
+  });
+  load();
 })();
 </script>
 <script>
