@@ -165,8 +165,8 @@
     <span class="count">6</span>
   </div>
   <div class="subgrid">
-    <div class="submini" style="--tone:var(--net)"><span class="dot"></span><span><span class="t">Computer Network</span><span class="s" lang="ar" dir="rtl">شبكات الحاسب · ٣٤ ملف</span></span></div>
-    <div class="submini" style="--tone:var(--web)"><span class="dot"></span><span><span class="t">Programming 2</span><span class="s" lang="ar" dir="rtl">برمجة ٢ (ويب) · ٢٩ ملف</span></span></div>
+    <div class="submini wide" style="--tone:var(--web)"><span class="dot"></span><span><span class="t">Programming 2</span><span class="s" lang="ar" dir="rtl">برمجة ٢ (ويب) · ٢٩ ملف</span></span><span class="now">In progress<span class="ar" lang="ar" dir="rtl">شغال عليه</span></span></div>
+    <div class="submini" style="--tone:var(--net)"><span class="dot"></span><span><span class="t">Computer Network</span><span class="s" lang="ar" dir="rtl">شبكات الحاسب · ٣٧ ملف</span></span></div>
     <div class="submini" style="--tone:var(--os)"><span class="dot"></span><span><span class="t">Operating System</span><span class="s" lang="ar" dir="rtl">نظم التشغيل · ٢٢ ملف</span></span></div>
     <div class="submini" style="--tone:var(--oop)"><span class="dot"></span><span><span class="t">OOP (C++)</span><span class="s" lang="ar" dir="rtl">البرمجة الكائنية · ١٦ ملف</span></span></div>
     <div class="submini" style="--tone:var(--disc)"><span class="dot"></span><span><span class="t">Discrete Structure</span><span class="s" lang="ar" dir="rtl">الرياضيات المنفصلة · ١١ ملف</span></span></div>
@@ -180,14 +180,22 @@
     <h2 class="bi"><span class="en">Ask</span><span class="ar" lang="ar" dir="rtl">اسأل</span></h2>
     <span class="count">answers from the library only</span>
   </div>
-  <div class="ask" id="ask" style="background:var(--surface);border:1px solid var(--line-soft);border-radius:16px;padding:16px">
-    <label for="askq" style="display:block;font-size:13px;line-height:24px">Ask about a lecture or a file<span lang="ar" dir="rtl" style="display:block;color:var(--ink-2)">اسأل عن محاضرة أو ملف</span></label>
-    <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
-      <input id="askq" type="text" autocomplete="off" placeholder="e.g. where is inheritance explained? · فين شرح الوراثة؟" style="flex:1 1 240px;height:40px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:14px">
-      <button id="askgo" class="btn btn-p" type="button" style="height:40px">Ask<span class="ar" lang="ar" dir="rtl">اسأل</span></button>
+  <div class="ask" id="ask">
+    <label for="askq" class="ask-label">Ask about a lecture or a file<span lang="ar" dir="rtl">اسأل عن محاضرة أو ملف</span></label>
+    <div class="ask-row">
+      <input id="askq" type="search" autocomplete="off" placeholder="e.g. where is inheritance explained? · فين شرح الوراثة؟">
+      <button id="askgo" class="btn btn-p" type="button">Ask<span class="ar" lang="ar" dir="rtl">اسأل</span></button>
     </div>
-    <div id="askout" role="status" aria-live="polite" style="margin-top:12px;font-size:13.5px;line-height:24px;color:var(--ink)"></div>
-    <p style="margin:8px 0 0;font-size:12.5px;line-height:24px;color:var(--ink-2)">Only your question is sent. 20 questions a day. It links only to files that exist in the library.<span lang="ar" dir="rtl" style="display:block">بيتبعت سؤالك بس، ٢٠ سؤال في اليوم، وبيوصل بس للملفات الموجودة فعلاً.</span></p>
+    <div class="chips" id="ask-examples">
+      <button class="chip" type="button" data-q="Where is the ARP practical?">Where is the ARP practical?</button>
+      <button class="chip" type="button" data-q="Which file explains normalisation?">Which file explains normalisation?</button>
+      <button class="chip" type="button" data-q="What is in the OS practical?">What is in the OS practical?</button>
+    </div>
+    <details class="ask-terms">
+      <summary>Before you ask<span lang="ar" dir="rtl">قبل ما تسأل</span></summary>
+      <p>Only your question is sent. 20 questions a day. It links only to files that exist in the library.<span lang="ar" dir="rtl" style="display:block">بيتبعت سؤالك بس، ٢٠ سؤال في اليوم، وبيوصل بس للملفات الموجودة فعلاً.</span></p>
+    </details>
+    <div id="askout" role="status" aria-live="polite"></div>
   </div>
     </div>
 
