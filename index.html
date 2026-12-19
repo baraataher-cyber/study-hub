@@ -340,18 +340,27 @@
     if(r.status===404) return null;
     if(!r.ok) throw new Error('http '+r.status);
     var j=await r.json(), f=j.fields;
-    return {name:f.name.stringValue,lab:f.lab.stringValue||'',time:f.time.stringValue||'',number:f.number.integerValue};
+    return {name:f.name.stringValue,lab:f.lab.stringValue||'',time:f.time.stringValue||'',number:f.number.integerValue,
+            matches:(f.matches&&f.matches.integerValue)?parseInt(f.matches.integerValue,10):1};
   }
   btn.addEventListener('click', async function(){
     var name=norm(input.value);
-    if(name.length<8){ out.textContent='Type your full name as it is printed · اكتب اسمك كامل زي الكشف'; return; }
+    if(name.length<6||name.split(' ').length<2){ out.textContent='Type at least two names from your full name · اكتب اسمين على الأقل من اسمك'; return; }
     btn.disabled=true; out.textContent='Looking… · بيدوّر';
     try{
       var net=await get(name+'__network'), db=await get(name+'__database');
+      var amb=[];
+      if(net && net.matches>1){ amb.push('Computer Network'); net=null; }
+      if(db && db.matches>1){ amb.push('Database'); db=null; }
       if(!net && !db){
-        out.innerHTML='<b>Not found.</b> Check the spelling. · <span lang="ar" dir="rtl">مش لاقيين الاسم، راجع الكتابة.</span>';
+        out.innerHTML = amb.length
+          ? '<b>More than one student has that name.</b> Type your full name as it is printed. · <span lang="ar" dir="rtl">أكتر من طالب ليه نفس الاسم، اكتب اسمك كامل زي الكشف.</span>'
+          : '<b>Not found.</b> Check the spelling. · <span lang="ar" dir="rtl">مش لاقيين الاسم، راجع الكتابة.</span>';
       } else {
         out.innerHTML=(net?line('Computer Network · 21 Dec', net):'')+(db?line('Database · 22 Dec', db):'');
+        if(amb.length){
+          out.innerHTML += '<div style="margin-top:6px;color:var(--ink-2)">Your '+amb.join(' and ')+' row needs your full name · <span lang="ar" dir="rtl">صف '+amb.join(' و')+' محتاج اسمك كامل</span></div>';
+        }
         if(window.SH){
           window.SH.getProgress().then(function(p){
             var all=(p&&p.examPlace)||{};
