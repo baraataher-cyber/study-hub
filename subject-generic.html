@@ -52,6 +52,14 @@
 
   <div class="mk" id="mk" hidden><button id="mkdone" class="btn btn-p" type="button"></button><span id="mkstat" class="mkstat" role="status" aria-live="polite"></span></div>
 
+  <div id="extras" hidden style="margin-top:26px">
+    <div class="head">
+      <h2 class="bi"><span class="en">Practical and section files</span><span class="ar" lang="ar" dir="rtl">ملفات العملي والسكاشن</span></h2>
+      <span class="count" id="extras-count">files</span>
+    </div>
+    <div id="extras-list" style="display:grid;gap:8px"></div>
+  </div>
+
   <p class="bi" id="gapnote" style="margin-top:18px;font-size:12.5px;color:var(--ink-2);line-height:21px"></p>
 
   <p class="bi" style="margin-top:10px;font-size:12px;color:var(--ink-2);line-height:20px">
@@ -127,6 +135,17 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
       node.addEventListener('click', function(){ location.href = 'lecture.html?subject=' + SID + '&lecture=' + lec; });
       node.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') location.href = 'lecture.html?subject=' + SID + '&lecture=' + lec; });
     })(n, L);
+  }
+
+  var extras = rows.filter(function(x){ return isNaN(parseInt(x.ln, 10)); });
+  if (extras.length) {
+    var box = document.getElementById('extras'), list = document.getElementById('extras-list');
+    document.getElementById('extras-count').textContent = extras.length + ' files';
+    list.innerHTML = extras.map(function(x){
+      return '<a href="' + x.u + '" target="_blank" rel="noopener" style="display:block;padding:9px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);font-size:13px">' +
+        '<b>' + (x.tEn || 'File') + '</b><div style="color:var(--ink-2);font-size:12px;margin-top:2px">' + (x.sEn || '') + '</div></a>';
+    }).join('');
+    box.hidden = false;
   }
 
   var missing = [];
