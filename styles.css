@@ -3,7 +3,7 @@
   /* Archive Blue palette: the only place the site's colours are set */
   --bg:#EEF3F8; --surface:#FFFFFF; --inset:#E4EBF3;
   --line:#CFDBE8; --line-soft:#DFE7F1;
-  --ink:#202B3A; --ink-2:#5E6C7D;
+  --ink:#202B3A; --ink-2:#5E6C7D; --ink-3:#495868;
   --accent:#355F91; --on-accent:#FFFFFF; --warn:#9A6A2A;
   --note-bg:#FBF3E4; --note-line:#D9B37C; --note-ink:#544634; --note-head:#7A5423;
   --tag-bg:#B07A33; --tag-ink:#FFFFFF; --mock-line:#E6D2B3; --mock-ink:#9C8E79; --sample-bg:#FCFAF4;
@@ -520,3 +520,7 @@ html[data-lang="en"] .exam-sub,html[data-lang="en"] .submini .t{
 .timer .exam-when,.timer .exam-sub .ar,.timer .prep-row .muted,.timer .unit span,.timer .lbl,.timer .fine,.timer .cd-next{color:var(--line)}
 /* the ask button fills the row when it wraps under the field on a phone */
 @media (max-width:520px){#askgo{flex:1 1 100%}}
+
+/* secondary text on a tinted or dark ground needs the darker step to stay legible */
+.timer #settime label .ar,.timer #settime p{color:var(--line)}
+.submini.wide .s,.submini .now{color:var(--ink-3)}
