@@ -445,3 +445,45 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 /* page title a step up */
 h1{font-size:30px;line-height:38px}
 @media (min-width:640px){ h1{font-size:32px;line-height:40px} }
+
+/* exams: the exam leads, the countdown follows it */
+.exam-sub{font-size:19px;line-height:26px;font-weight:600}
+.exam-sub .ar{display:block;font-size:16px;line-height:24px;font-weight:400;color:var(--ink-2);margin-top:2px}
+.exam-when{margin-top:4px;font-size:13.5px;line-height:22px;color:var(--ink)}
+.timer .lbl{margin-top:10px;font-size:12.5px;line-height:20px;color:var(--ink-2)}
+.timer .nums{margin-top:6px;gap:14px}
+.timer .nums .unit b{font-size:22px;line-height:28px}
+.timer .nums .unit span{font-size:10.5px;line-height:16px}
+.prep{margin-top:14px}
+.prep-row{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;line-height:20px;margin-bottom:6px}
+.prep-row .muted{color:var(--ink-2)}
+.plan-go{margin-top:8px;min-height:40px}
+
+/* subjects: the one in progress leads and spans both columns */
+.submini.wide{grid-column:1/-1;background:var(--inset);border-color:var(--line);padding:14px}
+.submini.wide .t{font-size:19px;line-height:26px}
+.submini .now{margin-inline-start:auto;font-size:11px;line-height:18px;color:var(--ink-2);display:inline-flex;gap:4px;align-items:center}
+.submini .now .ar{font-size:10.5px}
+
+/* ask: the field is the hero */
+.ask-label{display:block;font-size:13px;line-height:22px;color:var(--ink-2)}
+.ask-label span{display:block;font-size:12.5px}
+.ask-row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+#askq{flex:1 1 240px;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:16px}
+#askgo{min-height:48px;font-size:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 12px;font-family:inherit;font-size:12.5px;line-height:18px;cursor:pointer}
+.chip:hover{background:var(--inset)}
+.linklike{border:0;background:none;padding:0;margin-top:14px;font-family:inherit;font-size:12.5px;line-height:20px;color:var(--ink-2);text-decoration:underline;cursor:pointer}
+#ask-terms{margin-top:8px;font-size:12.5px;line-height:22px;color:var(--ink-2)}
+#ask-terms p{margin:0}
+#askout{margin-top:14px;font-size:14px;line-height:24px;color:var(--ink)}
+
+/* type scale pass */
+.btn-p{font-size:15px;line-height:22px}
+.submini .t{font-size:16px;line-height:24px}
+.mock-note{font-size:12.5px;line-height:20px}
+.hint{font-size:12.5px;line-height:20px}
+.timer .fine{font-size:12.5px;line-height:20px}
+/* supporting sections sit on the ground: no card, just a hairline */
+.head + .tasks, .head + .fmt{border-top:1px solid var(--line-soft);padding-top:4px}

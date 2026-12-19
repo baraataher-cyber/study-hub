@@ -1,3 +1,27 @@
+  <div class="ask" id="ask">
+    <label for="askq" class="ask-label">Ask about a lecture or a file<span lang="ar" dir="rtl">اسأل عن محاضرة أو ملف</span></label>
+    <div class="ask-row">
+      <input id="askq" type="text" autocomplete="off" placeholder="e.g. where is inheritance explained? · فين شرح الوراثة؟">
+      <button id="askgo" class="btn btn-p" type="button">Ask<span class="ar" lang="ar" dir="rtl">اسأل</span></button>
+    </div>
+    <div class="chips" id="ask-examples">
+      <button class="chip" type="button" data-q="Where is the ARP practical?">Where is the ARP practical?</button>
+      <button class="chip" type="button" data-q="Which file explains normalisation?">Which file explains normalisation?</button>
+      <button class="chip" type="button" data-q="What is in the OS practical?">What is in the OS practical?</button>
+    </div>
+    <button class="linklike" id="ask-terms-btn" type="button" aria-expanded="false" aria-controls="ask-terms">Before you ask<span lang="ar" dir="rtl">قبل ما تسأل</span></button>
+    <div id="ask-terms" hidden>
+      <p>Only your question is sent. 20 questions a day. It links only to files that exist in the library.<span lang="ar" dir="rtl" style="display:block">بيتبعت سؤالك بس، ٢٠ سؤال في اليوم، وبيوصل بس للملفات الموجودة فعلاً.</span></p>
+    </div>
+    <div id="askout" role="status" aria-live="polite"></div>
+  </div>
+  <div class="subgrid">
+    <div class="submini wide" style="--tone:var(--web)"><span class="dot"></span><span><span class="t">Programming 2</span><span class="s" lang="ar" dir="rtl">برمجة ٢ (ويب) · ٢٩ ملف</span></span><span class="now">In progress<span class="ar" lang="ar" dir="rtl">شغال عليه</span></span></div>
+    <div class="submini" style="--tone:var(--net)"><span class="dot"></span><span><span class="t">Computer Network</span><span class="s" lang="ar" dir="rtl">شبكات الحاسب · ٣٧ ملف</span></span></div>
+    <div class="submini" style="--tone:var(--os)"><span class="dot"></span><span><span class="t">Operating System</span><span class="s" lang="ar" dir="rtl">نظم التشغيل · ٢٢ ملف</span></span></div>
+    <div class="submini" style="--tone:var(--oop)"><span class="dot"></span><span><span class="t">OOP (C++)</span><span class="s" lang="ar" dir="rtl">البرمجة الكائنية · ١٦ ملف</span></span></div>
+    <div class="submini" style="--tone:var(--disc)"><span class="dot"></span><span><span class="t">Discrete Structure</span><span class="s" lang="ar" dir="rtl">الرياضيات المنفصلة · ١١ ملف</span></span></div>
+    <div class="submini" style="--tone:var(--db)"><span class="dot"></span><span><span class="t">Database Management</span><span class="s" lang="ar" dir="rtl">قواعد البيانات · ٨ ملفات</span></span></div>
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
@@ -9,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261219c">
+<link rel="stylesheet" href="styles.css?v=20261219f">
 </head>
 <body>
 
@@ -98,12 +122,20 @@
     <span class="count">countdown</span>
   </div>
   <div class="timer">
-    <div class="lbl" id="cd-date">Computer Network · Monday 21 December</div>
-    <div class="t" style="margin-top:2px">Practical · <span lang="ar" dir="rtl">عملي · الاثنين ٢١ ديسمبر</span></div>
+    <div class="exam-sub">Computer Network<span class="ar" lang="ar" dir="rtl">شبكات الحاسب</span></div>
+    <div class="exam-when">Practical · Monday 21 December<span lang="ar" dir="rtl"> · عملي · الاثنين ٢١ ديسمبر</span></div>
+    <div class="lbl" id="cd-date">Your time is not set yet</div>
     <div class="nums" id="cd-nums">
       <div class="unit"><b id="d">1</b><span>days · أيام</span></div>
       <div class="unit"><b id="h">05</b><span>hours · ساعات</span></div>
       <div class="unit"><b id="m">30</b><span>minutes · دقايق</span></div>
+    </div>
+    <div class="prep" id="prep">
+      <div class="prep-row">
+        <span id="prep-done">0 of 9 lectures done</span>
+        <span id="prep-target" class="muted">one lecture a day</span>
+      </div>
+      <div class="progressline"><i id="prep-bar" style="width:0%"></i></div>
     </div>
     <div class="settime" id="settime" style="margin-top:16px;display:none">
       <label for="cd-time" style="display:block;font-size:13px;line-height:24px">Your exam time<span lang="ar" dir="rtl" style="display:block;color:var(--ink-2)">ميعاد امتحانك انت</span></label>
@@ -274,6 +306,35 @@
       .catch(function(){ stat.textContent='Could not save. Try again · معرفش يتحفظ، جرّب تاني'; });
   });
   load();
+
+  // preparation bar for the next exam: what is done, and what the days left ask for
+  var TOTAL = 9, SUBJ = 'network';
+  function paintPrep(done, daysLeft){
+    var pct = Math.round(done / TOTAL * 100);
+    var bar = document.getElementById('prep-bar');
+    var lbl = document.getElementById('prep-done');
+    var tgt = document.getElementById('prep-target');
+    if (bar) bar.style.width = pct + '%';
+    if (lbl) lbl.textContent = done + ' of ' + TOTAL + ' lectures done · ' + pct + '%';
+    if (tgt) {
+      var need = Math.max(0, TOTAL - done);
+      var per = daysLeft > 0 ? Math.ceil(need / daysLeft) : need;
+      tgt.textContent = need === 0
+        ? 'all lectures done'
+        : (per <= 1 ? 'one lecture a day' : per + ' lectures a day') + ' · ' + daysLeft + ' days left';
+    }
+  }
+  var examDate = new Date('2026-12-21T00:00:00+02:00');
+  var daysLeft = Math.max(1, Math.ceil((examDate - Date.now()) / 86400000));
+  if (window.SH) {
+    window.SH.getProgress().then(function(p){
+      var done = 0;
+      Object.keys(p || {}).forEach(function(k){
+        if (k.indexOf('prog.' + SUBJ + '.lecture') === 0 && p[k]) done++;
+      });
+      paintPrep(done, daysLeft);
+    }).catch(function(){ paintPrep(0, daysLeft); });
+  } else { paintPrep(0, daysLeft); }
 })();
 </script>
 <script>
@@ -322,7 +383,9 @@
     host.innerHTML = '<p class="bi" style="margin:0"><span class="en">No upcoming exam dates in the library yet.</span><span class="ar" lang="ar" dir="rtl">مفيش مواعيد امتحانات مسجّلة لسه.</span></p>';
     return;
   }
-  host.innerHTML = rows.map(function(r){
+  var SID = {'Computer Network':'network','Database Management':'db','Operating System':'os','OOP (C++)':'oop','Discrete Structure':'discrete','Programming 2 (Web)':'web'};
+  host.innerHTML = rows.map(function(r, idx){
+    var href = SID[r.s.en] === 'web' ? 'subject.html' : 'subject-generic.html?sid=' + SID[r.s.en];
     var dt = new Date(r.s.date + 'T09:00:00+02:00');
     var n = Math.ceil(r.per);
     var en = 'Study ' + (n <= 1 ? 'one lecture' : n + ' lectures') + ' a day until ' + dt.getDate() + ' ' + EN_D[dt.getMonth()] + '.';
@@ -331,7 +394,9 @@
       '<span class="bi"><span class="en" style="font-size:13.5px;font-weight:600">' + r.s.en + ' · ' + r.d + ' days left</span>' +
       '<span class="ar" lang="ar" dir="rtl" style="font-size:12px">' + r.s.ar + ' · فاضل ' + arNum(r.d) + ' يوم</span></span>' +
       '<span class="bi" style="text-align:end;max-width:52%"><span class="en" style="font-size:12.5px;color:var(--ink-2)">' + en + '</span>' +
-      '<span class="ar" lang="ar" dir="rtl" style="font-size:11.5px">' + ar + '</span></span></div>';
+      '<span class="ar" lang="ar" dir="rtl" style="font-size:11.5px">' + ar + '</span>' +
+      (idx === 0 ? '<a class="btn btn-p plan-go" href="' + href + '">Open<span class="ar" lang="ar" dir="rtl">افتح</span></a>' : '') +
+      '</span></div>';
   }).join('') + (missing.length ? '<p class="mock-note" style="margin:0">Missing a date or a lecture count for: ' + missing.map(function(m){return m.en}).join(', ') + '. <span lang="ar" dir="rtl">ناقص تاريخ أو عدد محاضرات لبعض المواد، فمش محسوبة.</span></p>' : '');
 })();
 </script>
@@ -508,6 +573,27 @@
   var en = document.getElementById('hero-en'), arEl = document.getElementById('hero-ar');
   if (en) en.textContent = 'Six subjects, ' + total + ' files, and a clear place to start. Reading is open to anyone; an account only saves your progress.';
   if (arEl) arEl.textContent = 'ست مواد و' + ar(total) + ' ملف، وبداية واضحة. القراية مفتوحة لأي حد، والحساب بيحفظ تقدّمك بس.';
+})();
+</script>
+<script>
+(function(){
+  var chips = document.querySelectorAll('#ask-examples .chip');
+  var q = document.getElementById('askq'), go = document.getElementById('askgo');
+  Array.prototype.forEach.call(chips, function(c){
+    c.addEventListener('click', function(){
+      if (!q || !go) return;
+      q.value = c.getAttribute('data-q');
+      go.click();
+    });
+  });
+  var btn = document.getElementById('ask-terms-btn'), panel = document.getElementById('ask-terms');
+  if (btn && panel) {
+    btn.addEventListener('click', function(){
+      var open = panel.hasAttribute('hidden');
+      if (open) panel.removeAttribute('hidden'); else panel.setAttribute('hidden', '');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
 })();
 </script>
 </body>
