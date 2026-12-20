@@ -540,11 +540,22 @@
     }
   }
 
+  async function token() {
+    try {
+      var u = (S.auth && S.auth.currentUser) || S.user;
+      if (!u) return null;
+      return await u.getIdToken();
+    } catch (e) {
+      return null;
+    }
+  }
+
   window.MNUAUTH = {
     open: open,
     close: close,
     signOut: signOut,
     signInGoogle: signInGoogle,
+    token: token,
     nameStep: openNameStep,
     paintChip: paintChip,
     queueSave: queueSave,

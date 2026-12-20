@@ -1107,12 +1107,27 @@
       return { role: m.r === "u" ? "user" : "model", text: typeof m.t === "string" ? m.t : T(m.t) };
     });
   }
-  function aiPost(body) {
+  function chatToken() {
+    try {
+      if (window.MNUAUTH && typeof window.MNUAUTH.token === "function") {
+        return Promise.resolve(window.MNUAUTH.token()).catch(function () { return null; });
+      }
+    } catch (e) {}
+    return Promise.resolve(null);
+  }
+  function aiPost(body, tok) {
+    var headers = { "Content-Type": "application/json" };
+    if (tok) headers.Authorization = "Bearer " + tok;
     return fetch("https://mnu-chat.baraataher003.workers.dev/", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: headers,
       body: body
     }).then(function (r) {
+      if (r.status === 401 || r.status === 403) {
+        var e401 = new Error("need_signin");
+        e401.code = "need_signin";
+        throw e401;
+      }
       if (!r.ok) {
         try { console.error("[chat] HTTP " + r.status + " " + r.statusText); } catch (e) {}
         return r.text().then(function (t) { throw new Error("HTTP " + r.status + " " + t.slice(0, 120)); });
@@ -1128,9 +1143,17 @@
         window.__chatErr = "name=" + (e && e.name) + " message=" + (e && e.message);
       } catch (e3) {}
     }
-    return aiPost(body).catch(function (e) {
-      log(e);
-      return new Promise(function (res) { setTimeout(res, 1200); }).then(function () { return aiPost(body); });
+    return chatToken().then(function (tok) {
+      if (!tok) {
+        var e0 = new Error("need_signin");
+        e0.code = "need_signin";
+        throw e0;
+      }
+      return aiPost(body, tok).catch(function (e) {
+        if (e && e.code === "need_signin") throw e;
+        log(e);
+        return new Promise(function (res) { setTimeout(res, 1200); }).then(function () { return aiPost(body, tok); });
+      });
     });
   }
 
@@ -1198,6 +1221,18 @@
     }).catch(function (err) {
       try { window.__chatErr = String((err && err.message) || err); } catch (e2) {}
       st.chatTyping = false;
+      if (err && err.code === "need_signin") {
+        var arn = L() === "ar";
+        chatSay("a", {
+          en: "The assistant needs you signed in. Sign in with Google from the account button, then ask again. The rest of the hub works without an account.",
+          ar: "المساعد عايزك تكون مسجل دخول. سجّل دخول بجوجل من زرار الحساب فوق وارجع اسأل. باقي الهاب شغال من غير حساب."
+        });
+        var lf = localFallback(q, false);
+        var isDefaultAns = lf && lf.t && (lf.t.en || "").indexOf("I don't have that") === 0;
+        if (!isDefaultAns) chatSay("a", lf.t, lf.acts);
+        renderChat();
+        return;
+      }
       var a = localFallback(q, true);
       chatSay("a", a.t, a.acts);
       renderChat();
