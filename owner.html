@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html class="ar" lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:site_name" content="Mnu Study Hub">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Mnu Study Hub">
+<meta name="theme-color" content="#F3F0E9">
+<title data-en="Owner · Mnu Study Hub" data-ar="صفحة المالك · Mnu Study Hub">Owner · Mnu Study Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261220l">
+<script src="icons.js?v=20261220n"></script>
+<script src="lang.js?v=20261220m"></script>
+<style>
+.auth-wrap{max-width:520px;margin:0 auto;padding:32px 20px 56px}
+.auth-card{background:var(--card);border:1px solid var(--line-soft);border-radius:16px;padding:28px 24px}
+.auth-h{font-size:24px;line-height:1.25;font-weight:700;letter-spacing:-.01em;margin:0 0 2px}
+.auth-h-ar{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:17px;line-height:1.9;font-weight:600;color:var(--ink-2);margin:0 0 18px;direction:rtl;text-align:right}
+.auth-p{font-size:14px;line-height:1.6;color:var(--ink-2);margin:0 0 4px}
+.auth-p-ar{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:13px;line-height:1.95;color:var(--ink-2);margin:0 0 22px;direction:rtl;text-align:right}
+.gbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;min-height:52px;border-radius:12px;border:1px solid var(--line-soft);
+  background:var(--ink);color:var(--bg);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;padding:12px 16px}
+.gbtn:hover{opacity:.92}
+.gbtn:active{transform:translateY(1px)}
+.gbtn[disabled]{opacity:.55;cursor:default}
+.gbtn .ar{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-weight:600;font-size:13px;opacity:.85;line-height:1.6}
+.auth-note{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:10px}
+.auth-note li{display:flex;gap:10px;font-size:13.5px;line-height:1.55;color:var(--ink-2)}
+.auth-note .yes{color:var(--olive-deep, #3C5B3B);font-weight:700}
+.auth-note .no{color:#8E3B2E;font-weight:700}
+.auth-back{display:inline-block;margin-top:24px;font-size:14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line-soft);padding-bottom:2px}
+.auth-stat{margin-top:16px;font-size:13px;line-height:1.5;color:var(--ink-2);min-height:20px}
+.auth-stat:empty{display:none}
+  .ow-list{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--line-soft)}
+  .ow-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line-soft)}
+  .ow-name{font-size:14.5px;font-weight:600;color:var(--ink);word-break:break-word}
+  .ow-when{font-size:12.5px;color:var(--ink-2);white-space:nowrap;direction:ltr}
+  .ow-count{font-size:13px;color:var(--ink-2)}
+  .ow-empty{font-size:13.5px;color:var(--ink-2);margin:16px 0 0}
+  .ow-hide{display:none}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark"><span class="nt">SH</span></span>
+      <span class="brand-t"><span class="brand-n"><span class="nt">Mnu Study Hub</span></span><span class="brand-s"><span class="en">Batch edition</span><span class="ar" lang="ar" dir="rtl">نسخة الدفعة</span></span></span>
+    </div>
+    <div class="tools">
+      <button class="langbtn" type="button" aria-label="Switch to English">English</button>
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" data-al-en="Toggle dark mode" data-al-ar="الوضع الليلي"><span class="nt" data-ic="moon"></span></button>
+    </div>
+  </header>
+
+  
+<div class="auth-wrap">
+  <div class="auth-card">
+    <p id="st-load" class="auth-p"><span class="en">Loading…</span><span class="ar" lang="ar" dir="rtl">بيتحمّل…</span></p>
+
+    <div id="st-signin" class="ow-hide">
+      <h1 class="auth-h"><span class="en">Sign in first</span></h1>
+      <p class="auth-h-ar ar" lang="ar" dir="rtl">سجّل دخول الأول</p>
+      <p class="auth-p"><span class="en">This page only opens for the owner's account. Sign in with the same Google account you use for the site.</span></p>
+      <p class="auth-p-ar ar" lang="ar" dir="rtl">الصفحة دي بتفتح لحساب المالك بس. سجّل دخول بنفس حساب جوجل اللي بتستخدمه في الموقع.</p>
+      <p style="margin:18px 0 0"><a class="gbtn" href="signin.html" style="text-decoration:none"><span class="en">Go to sign in</span><span class="ar" lang="ar" dir="rtl">روح لتسجيل الدخول</span></a></p>
+    </div>
+
+    <div id="st-denied" class="ow-hide">
+      <h1 class="auth-h"><span class="en">Not your page</span></h1>
+      <p class="auth-h-ar ar" lang="ar" dir="rtl">الصفحة دي مش ليك</p>
+      <p class="auth-p"><span class="en">This list belongs to the site's owner. Your account can still use every lecture, file and exercise; nothing here is blocked for you.</span></p>
+      <p class="auth-p-ar ar" lang="ar" dir="rtl">اللستة دي بتاعة صاحب الموقع. حسابك لسه بيستخدم كل المحاضرات والملفات والتمارين، مفيش حاجة متقفلة عليك.</p>
+      <p style="margin:18px 0 0"><a class="auth-back" href="index.html"><span class="en">Back to the site</span><span class="ar" lang="ar" dir="rtl">ارجع للموقع</span></a></p>
+    </div>
+
+    <div id="st-list" class="ow-hide">
+      <h1 class="auth-h"><span class="en">Who registered</span></h1>
+      <p class="auth-h-ar ar" lang="ar" dir="rtl">اللي سجلوا في الموقع</p>
+      <p class="ow-count" id="ow-count"></p>
+      <ul class="ow-list" id="ow-rows"></ul>
+      <p class="ow-empty ow-hide" id="ow-empty"><span class="en">Nobody has signed in yet.</span><span class="ar" lang="ar" dir="rtl">لسه محدش سجل دخول.</span></p>
+      <p class="auth-stat" id="ow-stat"></p>
+    </div>
+  </div>
+</div>
+
+<script src="firebase-config.js?v=20261220f"></script>
+<script src="app.js?v=20261220f"></script>
+<script>
+(function(){
+  function show(id){
+    ['st-load','st-signin','st-denied','st-list'].forEach(function(k){
+      var el=document.getElementById(k); if(el) el.classList.toggle('ow-hide', k!==id);
+    });
+  }
+  function when(iso){
+    if(!iso) return '';
+    var d=new Date(iso); if(isNaN(d)) return '';
+    var loc=(window.SHL&&SHL.lang()==='ar')?'ar-EG':'en-GB';
+    try{ return new Intl.DateTimeFormat(loc,{dateStyle:'medium',timeStyle:'short',timeZone:'Africa/Cairo'}).format(d); }
+    catch(e){ return d.toISOString().slice(0,16).replace('T',' '); }
+  }
+  function render(r){
+    var rows=document.getElementById('ow-rows'), count=document.getElementById('ow-count');
+    var empty=document.getElementById('ow-empty'), stat=document.getElementById('ow-stat');
+    rows.innerHTML='';
+    if(r.error){ SHL.set(stat, 'The list could not be read: '+r.error, 'اللستة مقدرتش تتقرا: '+r.error); }
+    if(!r.rows.length){ empty.classList.remove('ow-hide'); }
+    r.rows.forEach(function(x){
+      var li=document.createElement('li'); li.className='ow-row';
+      var n=document.createElement('span'); n.className='ow-name'; n.textContent=x.name;
+      var w=document.createElement('span'); w.className='ow-when'; w.textContent=when(x.firstSeen)||'—';
+      li.appendChild(n); li.appendChild(w); rows.appendChild(li);
+    });
+    SHL.set(count, r.rows.length+(r.rows.length===1?' account':' accounts'),
+                 SHL.num(r.rows.length)+' حساب');
+  }
+  function start(){
+    var tries=0;
+    (function tick(){
+      var u=(window.SH&&window.SH.user)?window.SH.user():null;
+      var ready=window.SH&&window.SH.configured&&window.SH.configured();
+      if(u){
+        if(!window.SH.isOwner()){ show('st-denied'); return; }
+        show('st-list');
+        window.SH.listSignups(200).then(render).catch(function(e){
+          show('st-list'); render({rows:[],error:String(e&&e.message||e)});
+        });
+        return;
+      }
+      if(tries++>40){ show('st-signin'); return; }
+      setTimeout(tick,150);
+    })();
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+<script>
+(function(){var KEY='studyhub.theme.v1',root=document.documentElement,btn=document.getElementById('theme-toggle');
+function apply(t){if(t)root.setAttribute('data-theme',t);if(btn)btn.innerHTML=(window.SHI?window.SHI.svg((t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))?'sun':'moon'):'');}
+apply(localStorage.getItem(KEY));
+if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';localStorage.setItem(KEY,n);apply(n);});})();
+</script>
+</body>
+</html>
