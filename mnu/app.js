@@ -1106,8 +1106,13 @@
   /* ---------- accounts: progress that follows the student ---------- */
   window.MNU_RENDER_TOPBAR = renderTopbar;
   window.MNU_PROGRESS_SNAPSHOT = function () { return progressSnapshot(); };
-  window.MNU_APPLY_PROGRESS = function (p) {
+  window.MNU_APPLY_PROGRESS = function (p, replace) {
     if (!p) return;
+    if (replace) {
+      st.marks = {};
+      st.labCodes = {};
+      Object.keys(st.done).forEach(function (m) { st.done[m] = [false, false, false]; });
+    }
     if (p.marks && typeof p.marks === "object") { Object.keys(p.marks).forEach(function (k) { if (p.marks[k]) st.marks[k] = true; }); }
     if (p.done && typeof p.done === "object") {
       Object.keys(p.done).forEach(function (m) {
