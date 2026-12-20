@@ -116,10 +116,7 @@
       '<div class="uni"><b>' + T(D.uni) + "</b><span>" + T(D.faculty) + "</span></div>" +
       '<nav class="nav">' +
       navItem("home", "home", L2 === "ar" ? "الرئيسية" : "Home") +
-      navItem("web", "code", L2 === "ar" ? "برمجة الويب العملي" : "Web practical") +
-      navItem("concepts", "book", "HTML & CSS") +
       navItem("exams", "cal", L2 === "ar" ? "جدول الامتحانات" : "Exam schedule") +
-      navItem("models", "layers", L2 === "ar" ? "موديلات الامتحان" : "Exam models", modelsDone() + "/2") +
       navItem("lab", "flask", L2 === "ar" ? "معمل الكود" : "Coding lab") +
       "</nav>" +
       '<div class="side-label">' + (L2 === "ar" ? "المواد" : "Subjects") + "</div>" +
@@ -197,6 +194,18 @@
       '<div class="goal-num"><b>' + big + "</b><span>" + label + "</span>" + (left ? '<div class="goal-sub">' + left + "</div>" : "") + "</div></div>";
   }
 
+  function homeSections(ar) {
+    function block(title, meta, cards) {
+      return '<div class="section-head"><h2>' + title + '</h2><span class="meta">' + meta + '</span></div><div class="grid-2 home-sec">' + cards + "</div>";
+    }
+    var web = '<button class="card wide-card" data-go="web"><span class="ico">' + I.code + "</span><span><h3>" + (ar ? "برمجة الويب العملي" : "Web practical") + "</h3><p>" + (ar ? "موديلات د. أسماء والخطة" : "Dr. Asmaa's models and the plan") + '</p></span><span class="chev">' + I.chev + "</span></button>";
+    var html = '<button class="card wide-card" data-go="concepts"><span class="ico">' + I.book + "</span><span><h3>HTML & CSS</h3><p>" + (ar ? "كل خاصية بالسطر" : "Every property, line by line") + '</p></span><span class="chev">' + I.chev + "</span></button>";
+    var models = '<button class="card wide-card" data-go="models"><span class="ico">' + I.layers + "</span><span><h3>" + (ar ? "موديلات الامتحان" : "Exam models") + "</h3><p>" + (ar ? "مكتمل " : "Completed ") + modelsDone() + "/2" + '</p></span><span class="chev">' + I.chev + "</span></button>";
+    var exams = '<button class="card wide-card" data-go="exams"><span class="ico">' + I.cal + "</span><span><h3>" + (ar ? "جدول الامتحانات" : "Exam schedule") + "</h3><p>" + (ar ? "العملي والنهائي، وكشوف اللجان" : "Practicals, finals and the seating lists") + '</p></span><span class="chev">' + I.chev + "</span></button>";
+    return block(ar ? "برمجة الويب" : "WEB SUBJECT", ar ? "كل حاجة الويب من هنا" : "Everything for the Web subject", web + html) +
+      block(ar ? "الامتحانات" : "EXAMS", ar ? "الموديلات والجدول" : "Models and the schedule", models + exams);
+  }
+
   function viewHome() {
     var g = greeting(), ar = L() === "ar";
     var subjects = D.subjects.map(function (s) {
@@ -217,6 +226,7 @@
       nextExamCard(ar) +
       '<div class="section-head"><h2>' + (ar ? "موادك" : "YOUR SUBJECTS") + '</h2><span class="meta">' + (ar ? "ست مواد، في التركيز" : "Six subjects, in focus") + "</span></div>" +
       '<div class="grid-3">' + subjects + "</div>" +
+      homeSections(ar) +
       pickUpCard(ar) +
       '<div class="section-head"><h2>' + (ar ? "الأسبوع ده" : "THIS WEEK") + '</h2><span class="meta">' + (ar ? "امتحانات الأسبوع من الجدول" : "Exam days this week, from the schedule") + "</span></div>" +
       '<div class="card week">' + week + "</div>";
