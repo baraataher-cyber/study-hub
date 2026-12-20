@@ -152,6 +152,11 @@ textarea.ed-ta:focus{outline:none}
 .sugg .si span{font-size:11px;color:var(--ink-2)}
 .sugg .si.on{background:var(--inset)}
 .sugg .sh{padding:4px 8px 2px;font-size:10px;color:var(--ink-2);border-top:1px solid var(--line-soft);margin-top:2px}
+
+.sh-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(6px);background:#1d2b3f;color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;line-height:18px;box-shadow:0 6px 20px rgba(16,26,40,.28);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:80}
+.sh-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.khint{font-size:11px;line-height:16px;color:var(--ink-2);margin-inline-start:auto;direction:ltr;text-align:right;max-width:100%}
+@media (max-width:640px){.khint{display:none}}
 </style>
 </head>
 <body lang="ar" dir="rtl">
@@ -535,15 +540,6 @@ Create a heading Our Services (h1) with class page-title, a div with class servi
     function later() { clearTimeout(timer); timer = setTimeout(run, 600); }
     $$('.ed-h .fn', m).forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.f); }); });
     ta.addEventListener('input', function () { state[id][cur] = ta.value; saveWork(state); gutter(); later(); });
-    ta.addEventListener('keydown', function (e) {
-      if (e.key === 'Tab') {
-        if (suggBox && !suggBox.hidden) return;
-        e.preventDefault();
-        var s = ta.selectionStart;
-        ta.setRangeText('    ', s, ta.selectionEnd, 'end');
-        state[id][cur] = ta.value; saveWork(state); gutter(); later();
-      }
-    });
     var runB = $('[data-act="run"]', m); if (runB) runB.addEventListener('click', run);
     var rst = $('[data-act="reset"]', m);
     if (rst) rst.addEventListener('click', function () {
@@ -675,6 +671,141 @@ Create a heading Our Services (h1) with class page-title, a div with class servi
       else if (e.key === 'Escape') { hide(); }
     });
     document.addEventListener('sh:lang', function () { if (!suggEl.hidden) paint(); });
+
+    /* ---- editor shortcuts (VS Code style) ---- */
+    var HIST = {}, HI = {}, settle = null;
+    function hPush(name, val) {
+      var h = HIST[name] || (HIST[name] = []);
+      if (HI[name] == null) HI[name] = -1;
+      if (HI[name] < h.length - 1) h.length = HI[name] + 1;
+      if (h.length && h[h.length - 1] === val) return;
+      h.push(val);
+      if (h.length > 120) h.shift();
+      HI[name] = h.length - 1;
+    }
+    function hGo(d) {
+      var h = HIST[cur] || [], i = HI[cur] + d;
+      if (i < 0 || i > h.length - 1) {
+        toast(d < 0 ? 'Nothing left to undo' : 'Nothing left to redo', d < 0 ? 'مفيش حاجة أرجّعها' : 'مفيش حاجة أقدّمها');
+        return;
+      }
+      HI[cur] = i;
+      ta.value = h[i];
+      state[id][cur] = h[i]; saveWork(state); gutter(); later(); hide();
+      try { ta.setSelectionRange(ta.value.length, ta.value.length); } catch (err) {}
+    }
+    var _show = show;
+    show = function (name) {
+      _show(name);
+      var h = HIST[name];
+      if (!h || !h.length) { HIST[name] = [ta.value]; HI[name] = 0; }
+      else if (h[h.length - 1] !== ta.value) hPush(name, ta.value);
+      else HI[name] = h.length - 1;
+    };
+    var _accept = accept;
+    accept = function (i) {
+      var before = ta.value;
+      _accept(i);
+      if (ta.value !== before) { hPush(cur, before); hPush(cur, ta.value); }
+    };
+    ta.addEventListener('input', function () {
+      clearTimeout(settle);
+      settle = setTimeout(function () { hPush(cur, ta.value); }, 600);
+    });
+    ta.addEventListener('blur', function () { clearTimeout(settle); hPush(cur, ta.value); });
+    function span() {
+      var v = ta.value, s = ta.selectionStart || 0, e = ta.selectionEnd || 0;
+      var a = v.lastIndexOf('\n', s - 1) + 1;
+      var b = v.indexOf('\n', e); if (b < 0) b = v.length;
+      return { v: v, s: s, e: e, a: a, b: b };
+    }
+    function editReplace(a, b, text, ca, cb) {
+      var before = ta.value;
+      ta.value = before.slice(0, a) + text + before.slice(b);
+      state[id][cur] = ta.value; saveWork(state); gutter(); later(); hide();
+      hPush(cur, before); hPush(cur, ta.value);
+      try { ta.setSelectionRange(ca, cb == null ? ca : cb); } catch (err) {}
+    }
+    function indent(out) {
+      var L = span();
+      if (L.s === L.e && !out) {
+        editReplace(L.s, L.s, '    ', L.s + 4, L.s + 4);
+        return;
+      }
+      var seg = L.text.split('\n'), moved = 0;
+      seg = seg.map(function (ln) {
+        if (out) {
+          if (ln.slice(0, 4) === '    ') { moved++; return ln.slice(4); }
+          if (ln.charAt(0) === '\t') { moved++; return ln.slice(1); }
+          if (ln.slice(0, 2) === '  ') { moved++; return ln.slice(2); }
+          return ln;
+        }
+        if (!ln.length && seg.length > 1) return ln;
+        moved++; return '    ' + ln;
+      });
+      if (!moved) return;
+      var text = seg.join('\n');
+      editReplace(L.a, L.b, text, L.a, L.a + text.length);
+    }
+    function toggleComment() {
+      var L = span(), seg = L.text.split('\n');
+      var html = cur === 'index.html';
+      var re = html ? /^\s*<!--\s?([\s\S]*?)\s?-->\s*$/ : /^\s*\/\*\s?([\s\S]*?)\s?\*\/\s*$/;
+      var live = seg.filter(function (l) { return l.trim(); });
+      var allOn = live.length && live.every(function (l) { return re.test(l); });
+      var out = seg.map(function (l) {
+        if (!l.trim()) return l;
+        var lead = (l.match(/^\s*/) || [''])[0];
+        if (allOn) { var m = re.exec(l); return lead + (m ? m[1] : l.trim()); }
+        return lead + (html ? '<!-- ' : '/* ') + l.trim() + (html ? ' -->' : ' */');
+      });
+      var text = out.join('\n');
+      editReplace(L.a, L.b, text, L.a, L.a + text.length);
+    }
+    function duplicateLine() {
+      var L = span();
+      if (L.s !== L.e) {
+        var sel = L.v.slice(L.s, L.e);
+        editReplace(L.e, L.e, sel, L.e, L.e + sel.length);
+        return;
+      }
+      var line = L.v.slice(L.a, L.b);
+      var ins = '\n' + line;
+      editReplace(L.b, L.b, ins, L.b + ins.length, L.b + ins.length);
+    }
+    var toastEl = null, toastT = null;
+    function toast(en, ar) {
+      if (!toastEl) {
+        toastEl = document.createElement('div');
+        toastEl.className = 'sh-toast';
+        document.body.appendChild(toastEl);
+      }
+      toastEl.innerHTML = '<span class="en">' + en + '</span><span class="ar">' + ar + '</span>';
+      toastEl.classList.add('on');
+      clearTimeout(toastT);
+      toastT = setTimeout(function () { toastEl.classList.remove('on'); }, 1500);
+    }
+    ta.addEventListener('keydown', function (e) {
+      if (e.defaultPrevented) return;
+      var k = (e.key || '').toLowerCase(), mod = e.ctrlKey || e.metaKey;
+      if (mod && !e.altKey) {
+        if (k === 's') { e.preventDefault(); saveWork(state); hPush(cur, ta.value); toast('Saved', 'اتحفظ'); return; }
+        if (k === 'z') { e.preventDefault(); hGo(e.shiftKey ? 1 : -1); return; }
+        if (k === 'y') { e.preventDefault(); hGo(1); return; }
+        if (k === '/' || e.code === 'Slash') { e.preventDefault(); toggleComment(); return; }
+        if (k === 'd') { e.preventDefault(); duplicateLine(); return; }
+        return; /* Ctrl+A / C / V / X stay native */
+      }
+      if (e.key === 'Tab') { e.preventDefault(); indent(e.shiftKey); return; }
+    });
+    var bar = $('.labbar', m);
+    if (bar) {
+      var hint = document.createElement('span');
+      hint.className = 'khint';
+      hint.innerHTML = '<span class="en">Ctrl+S save · Ctrl+Z undo · Ctrl+Shift+Z redo · Ctrl+/ comment · Ctrl+D duplicate · Tab / Shift+Tab indent</span>' +
+        '<span class="ar">Ctrl+S حفظ · Ctrl+Z رجوع · Ctrl+Shift+Z تقدّم · Ctrl+/ تعليق · Ctrl+D تكرار السطر · Tab و Shift+Tab مسافة بادئة</span>';
+      bar.appendChild(hint);
+    }
 
     show(cur);
     if (io) { var o = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { run(); o.unobserve(e.target); } }); }, { rootMargin: '300px' }); o.observe(pv); }
