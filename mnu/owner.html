@@ -1,160 +1,91 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-theme="light">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>MNU Study Hub — Owner</title>
+<title>إدارة الطلاب | MNU</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=Noto+Sans+Arabic:wght@300..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css?v=24">
-<style>
-  .ow{max-width:920px;margin:0 auto;padding:34px 22px 60px}
-  .ow-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
-  .ow-top h1{font-size:20px;font-weight:600;letter-spacing:-.01em}
-  .ow-sub{font-size:12px;color:var(--muted);margin-bottom:22px}
-  .ow-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
-  .ow-btn{height:34px;padding:0 13px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:12px;display:inline-flex;align-items:center;gap:7px}
-  .ow-btn:hover{background:var(--card3);color:var(--ink)}
-  .ow-btn.primary{background:var(--green);color:#fff;border-color:var(--green)}
-  html[data-theme=dark] .ow-btn.primary{color:#10201A}
-  .ow-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-  .ow-tbl{width:100%;border-collapse:collapse;margin-top:14px;font-size:12px}
-  .ow-tbl th{text-align:start;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:500;padding:8px 8px;border-bottom:1px solid var(--line)}
-  .ow-tbl td{padding:9px 8px;border-bottom:1px solid var(--line2);vertical-align:top}
-  .ow-tbl td.n{font-variant-numeric:tabular-nums}
-  .ow-empty{font-size:12.5px;color:var(--muted);padding:18px 2px}
-  .ow-me{font-size:11.5px;color:var(--muted)}
-  .ow-me b{color:var(--ink);font-weight:500}
-  .ow-del{height:26px;padding:0 9px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:11px}
-  .ow-del:hover{background:#FDECEC;border-color:#F3C9C9;color:#8A2B2B}
-  .ow-del.armed{background:#8A2B2B;border-color:#8A2B2B;color:#fff}
-  .ow-badge{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);background:var(--gsoft);border:1px solid var(--gline);border-radius:999px;padding:2px 8px}
-</style>
+<link rel="stylesheet" href="owner.css?v=1">
 </head>
-<body>
-<div class="ow">
-  <div class="ow-top">
-    <h1>Owner — students and progress</h1>
-    <span class="ow-badge">owner</span>
-    <a class="ow-btn" href="index.html" style="margin-inline-start:auto">Back to the hub</a>
-  </div>
-  <p class="ow-sub">Reads the accounts and progress saved in the hub's database. Only the owner account can load this list.</p>
-
-  <div class="ow-card" id="gate">
-    <div class="ow-row">
-      <button class="ow-btn primary" id="gIn">Sign in</button>
-      <button class="ow-btn" id="gGoogle">Sign in with Google</button>
-      <span class="ow-me" id="gMsg">Not signed in.</span>
+<body class="owner-page">
+<main class="ow">
+  <header class="ow-header">
+    <div class="ow-brand"><span class="ow-mark" dir="ltr">MNU</span><span>مركز الدراسة</span></div>
+    <a class="ow-btn" href="./">الرجوع للمركز</a>
+  </header>
+  <div class="ow-title"><h1>إدارة الطلاب</h1><button type="button" id="out" class="ow-btn" hidden>خروج</button></div>
+  <section id="gate" class="ow-card ow-gate" aria-label="تسجيل الدخول">
+    <p id="gateMessage" role="status">بنتأكد من تسجيل الدخول…</p>
+    <div id="gateActions" class="ow-gate-actions" hidden>
+      <button type="button" id="signIn" class="ow-btn ow-primary">تسجيل الدخول</button>
+      <button type="button" id="google" class="ow-btn">المتابعة بجوجل</button>
     </div>
+  </section>
+  <div id="panel" hidden>
+    <section class="ow-card ow-overview" aria-labelledby="overviewTitle">
+      <div class="ow-heading"><h2 id="overviewTitle">نظرة عامة</h2><button class="ow-btn" id="refresh" type="button">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.5 6M20 5v6h-6"/></svg>تحديث</button></div>
+      <div class="ow-stats">
+        <div><strong id="total">…</strong><span title="الحسابات اللي لها ملف مسجّل في مركز الدراسة">إجمالي الحسابات</span></div>
+        <div><strong id="recent">…</strong><span>انضموا في آخر ٧ أيام</span></div>
+      </div>
+      <p class="ow-updated" id="updated">لسه البيانات ما اتحمّلتش</p>
+    </section>
+    <section class="ow-directory" aria-labelledby="directoryTitle">
+      <div class="ow-heading ow-directory-title"><h2 id="directoryTitle">قائمة الطلاب</h2><span id="count" aria-live="polite"></span></div>
+      <div class="ow-search">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4.5 4.5"/></svg>
+        <input id="search" type="search" dir="auto" autocomplete="off" aria-label="ابحث بالاسم أو الإيميل" placeholder="ابحث بالاسم أو الإيميل">
+      </div>
+      <div class="ow-controls">
+        <div class="ow-filters" role="group" aria-label="تصفية الطلاب">
+          <button class="ow-chip" type="button" id="all" aria-pressed="true">الكل</button>
+          <button class="ow-chip" type="button" id="latest" aria-pressed="false">الأحدث</button>
+        </div>
+        <select id="sort" aria-label="ترتيب الطلاب"><option value="joined">حسب الانضمام</option><option value="seen">حسب آخر ظهور</option></select>
+      </div>
+      <p id="notice" class="ow-notice" role="status" hidden></p>
+      <ul id="students" class="ow-card ow-students" hidden></ul>
+      <p id="empty" class="ow-card ow-empty" role="status" hidden></p>
+    </section>
   </div>
-
-  <div class="ow-card" id="panel" style="display:none;margin-top:16px">
-    <div class="ow-row">
-      <div class="ow-me" id="who"></div>
-      <button class="ow-btn" id="refresh" style="margin-inline-start:auto">Refresh</button>
-      <button class="ow-btn" id="out">Sign out</button>
+</main>
+<dialog id="student" class="ow-dialog ow-student" aria-labelledby="detailsTitle">
+  <div class="ow-handle" aria-hidden="true"></div>
+  <div class="ow-sheet-head"><h2 id="detailsTitle">تفاصيل الطالب</h2><button type="button" id="closeStudent" class="ow-icon" aria-label="اقفل تفاصيل الطالب" autofocus>×</button></div>
+  <div class="ow-person"><span class="ow-avatar" id="detailsInitial" aria-hidden="true"></span><strong id="detailsName" dir="auto"></strong></div>
+  <dl class="ow-details">
+    <div><dt>الاسم بالعربي</dt><dd id="nameAr" dir="auto"></dd></div>
+    <div><dt>الاسم بالإنجليزي</dt><dd id="nameEn" dir="auto"></dd></div>
+    <div><dt>البريد الإلكتروني</dt><dd id="email" dir="ltr"></dd></div>
+    <div><dt>تاريخ الانضمام</dt><dd id="joined"></dd></div>
+    <div><dt>آخر ظهور</dt><dd id="seen"></dd></div>
+  </dl>
+  <button type="button" id="copy" class="ow-btn ow-copy">نسخ البريد الإلكتروني</button>
+  <p id="copyStatus" class="ow-copy-status" role="status" hidden></p>
+  <div class="ow-delete-area"><button type="button" id="delete" class="ow-btn ow-danger-outline">حذف بيانات الطالب</button></div>
+</dialog>
+<dialog id="confirm" class="ow-dialog ow-confirm" aria-labelledby="confirmTitle" aria-describedby="confirmHelp">
+  <div class="ow-confirm-icon" aria-hidden="true">!</div>
+  <h2 id="confirmTitle">حذف بيانات الطالب</h2>
+  <p id="confirmName" class="ow-confirm-name" dir="auto"></p>
+  <p id="confirmHelp">ده هيمسح الاسم وبيانات الملف والتقدّم المحفوظ في مركز الدراسة. <strong>حساب تسجيل الدخول هيفضل موجود.</strong> لو الطالب سجّل دخول تاني، هيتعمل له ملف جديد. البيانات الممسوحة مش هترجع.</p>
+  <form id="confirmForm" autocomplete="off">
+    <label for="confirmWord">اكتب «حذف» للتأكيد</label>
+    <input id="confirmWord" aria-describedby="confirmHelp" type="text" spellcheck="false" autocomplete="off" placeholder="حذف">
+    <p id="deleteError" class="ow-error" role="alert" hidden></p>
+    <div class="ow-confirm-actions">
+      <button type="button" id="cancelDelete" class="ow-btn" autofocus>إلغاء</button>
+      <button type="submit" id="confirmDelete" class="ow-btn ow-danger" disabled>حذف بيانات الطالب</button>
     </div>
-    <div id="body"></div>
-  </div>
-</div>
-
-<script src="firebase-config.js?v=24"></script>
+  </form>
+</dialog>
+<script src="firebase-config.js?v=26"></script>
 <script src="auth.js?v=41"></script>
-<script>
-(function () {
-  "use strict";
-  function $(id) { return document.getElementById(id); }
-  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
-  function when(iso) {
-    if (!iso) return "—";
-    try {
-      var d = new Date(iso);
-      return d.toLocaleDateString(undefined, { day: "2-digit", month: "short" }) + " · " + d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
-    } catch (e) { return iso; }
-  }
-
-  function paint() {
-    var A = window.MNUAUTH;
-    var u = A && A.user ? A.user() : null;
-    if (!u) {
-      $("gate").style.display = "";
-      $("panel").style.display = "none";
-      $("gMsg").textContent = "Not signed in.";
-      return;
-    }
-    $("gate").style.display = "none";
-    $("panel").style.display = "";
-    $("who").innerHTML = "Signed in as <b>" + esc(u.email || u.displayName || "") + "</b>";
-    if (!A.isOwner()) {
-      $("body").innerHTML = '<p class="ow-empty">This account is not the hub owner, so the student list stays closed. Sign in with the owner account to read it.</p>';
-      return;
-    }
-    $("body").innerHTML = '<p class="ow-empty">Loading…</p>';
-    A.listStudents().then(function (res) {
-      if (!res.ok) {
-        var why = res.reason === "unverified"
-          ? "This account has not confirmed its email yet. Confirm it from the account dialog, then refresh."
-          : ('Could not load the list: ' + esc(res.reason));
-        $("body").innerHTML = '<p class="ow-empty">' + why + '</p>';
-        return;
-      }
-      if (!res.rows.length) {
-        $("body").innerHTML = '<p class="ow-empty">No accounts yet. A student appears here as soon as he creates one on the hub.</p>';
-        return;
-      }
-      var h = '<p class="ow-me" style="margin-top:12px"><b>' + res.rows.length + '</b> account' + (res.rows.length === 1 ? "" : "s") + ' · read from the accounts collection only</p>';
-      h += '<table class="ow-tbl"><thead><tr><th>Student</th><th>Name in Arabic</th><th>Name in English</th><th>Email</th><th>Joined</th><th>Last seen</th><th></th></tr></thead><tbody>';
-      res.rows.forEach(function (r) {
-        h += '<tr><td>' + esc(r.name || "—") + '</td><td>' + esc(r.nameAr || "—") + '</td><td>' + esc(r.nameEn || "—") + '</td><td>' + esc(r.email) + '</td><td class="n">' + esc(when(r.createdAt)) + '</td><td class="n">' + esc(when(r.lastSeen)) + '</td><td><button class="ow-del" data-del="' + esc(r.uid) + '">Delete</button></td></tr>';
-      });
-      h += '</tbody></table>';
-      $("body").innerHTML = h;
-    });
-  }
-
-  $("body").addEventListener("click", function (ev) {
-    var b = ev.target && ev.target.closest ? ev.target.closest("[data-del]") : null;
-    if (!b) return;
-    var uid = b.getAttribute("data-del");
-    if (b.getAttribute("data-arm") !== "1") {
-      b.setAttribute("data-arm", "1");
-      b.textContent = "Tap again to delete";
-      b.classList.add("armed");
-      setTimeout(function () {
-        if (b.getAttribute("data-arm") === "1") { b.removeAttribute("data-arm"); b.textContent = "Delete"; b.classList.remove("armed"); }
-      }, 4000);
-      return;
-    }
-    b.disabled = true;
-    b.textContent = "Deleting…";
-    window.MNUAUTH.deleteStudent(uid).then(function (res) {
-      if (!res.ok) { b.disabled = false; b.textContent = "Delete"; alert("Could not delete: " + (res.reason || "unknown")); return; }
-      paint();
-    });
-  });
-
-  $("gIn").onclick = function () { if (window.MNUAUTH) window.MNUAUTH.open(); };
-  $("gGoogle").onclick = function () {
-    var A = window.MNUAUTH;
-    if (!A) return;
-    A.signInGoogle().then(paint).catch(function (e) {
-      $("gMsg").textContent = (e && e.code === "auth/popup-blocked") ? "The browser blocked the Google window. Allow pop-ups and try again." : ("Sign-in failed: " + ((e && e.message) || e));
-    });
-  };
-  $("refresh").onclick = paint;
-  $("out").onclick = function () { if (window.MNUAUTH) window.MNUAUTH.signOut(); setTimeout(paint, 400); };
-
-  window.MNU_OWNER_PAINT = paint;
-  var tries = 0;
-  (function wait() {
-    var A = window.MNUAUTH;
-    if (A && A.ready && A.ready() && (!A.resolved || A.resolved())) { paint(); return; }
-    if (tries++ > 120) { paint(); return; }
-    setTimeout(wait, 250);
-  })();
-})();
-</script>
+<script src="owner.js?v=1"></script>
 </body>
 </html>
