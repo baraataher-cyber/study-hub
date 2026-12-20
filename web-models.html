@@ -766,7 +766,7 @@ Create a heading Our Services (h1) with class page-title, a div with class servi
       var v = ta.value, s = ta.selectionStart || 0, e = ta.selectionEnd || 0;
       var a = v.lastIndexOf('\n', s - 1) + 1;
       var b = v.indexOf('\n', e); if (b < 0) b = v.length;
-      return { v: v, s: s, e: e, a: a, b: b };
+      return { v: v, s: s, e: e, a: a, b: b, text: v.slice(a, b) };
     }
     function editReplace(a, b, text, ca, cb) {
       var before = ta.value;
