@@ -1,7 +1,10 @@
 window.SQEX = {
   'db:5-6': {
+    kind: 'sql',
     sizeEn: '0.7 MB, once',
     sizeAr: '٠٫٧ ميجا، مرة واحدة',
+    mockEn: 'A real SQL database in your browser, no server. The engine is 0.7 MB and loads the first time you press Run, then stays cached.',
+    mockAr: 'قاعدة بيانات SQL حقيقية جوه متصفحك، من غير سيرفر. المحرّك ٠٫٧ ميجا وبيتحمّل أول مرة تدوس شغّل، وبعدها بيفضل محفوظ.',
     taskEn: 'The table <code>Customers</code> has four columns: <code>CustomerID</code>, <code>ContactName</code>, <code>City</code>, <code>Country</code>. Write a <code>SELECT</code> that shows the name and the city of every customer whose country is <code>Germany</code>, sorted by city from A to Z.',
     taskAr: 'جدول <code>Customers</code> فيه أربعة أعمدة: رقم العميل، واسمه، والمدينة، والدولة. اكتب <code>SELECT</code> بيعرض اسم كل عميل ومدينته، للعملاء اللي دولتهم <code>Germany</code> بس، ومرتّبين بالمدينة من A لـ Z.',
     ddl: [
@@ -39,5 +42,26 @@ window.SQEX = {
         ['Hanna Moos', 'Mannheim']
       ]
     }
+  },
+
+  'oop:4': {
+    kind: 'code',
+    lang: 'c++',
+    langId: 54,
+    sizeEn: 'about 1.5 s on the server',
+    sizeAr: 'حوالي ١٫٥ ثانية على السيرفر',
+    mockEn: 'Check answer works with no network at all. Run sends only your code to a shared free service (Judge0) and shows the real output; nothing is installed on your phone and nothing about you is sent.',
+    mockAr: '«افحص الإجابة» بيشتغل من غير نت خالص. «شغّل» بيبعت الكود بس لخدمة مجانية مشتركة (Judge0) وبيوريك الناتج الحقيقي؛ مفيش حاجة بتتحمّل على موبايلك ومفيش أي بيانات عنك بتتبعت.',
+    taskEn: 'A constructor has the same name as the class, no return type, and runs the moment an object is created. Write a class <code>Student</code> with private <code>name</code> (string) and <code>grade</code> (int), give it a constructor that takes both, then create one student in <code>main</code> and print exactly: <code>name: Sara, grade: 90</code>',
+    taskAr: 'الـ constructor اسمه زي الكلاس بالظبط، من غير نوع رجوع، وبيشتغل أول ما الكائن بيتعمل. اعمل كلاس <code>Student</code> فيه <code>name</code> من نوع string و <code>grade</code> من نوع int (الاتنين private)، وconstructor بياخد الاتنين، وبعدين اعمل كائن واحد في <code>main</code> واطبع بالظبط: <code>name: Sara, grade: 90</code>',
+    starter: '#include <iostream>\nusing namespace std;\n\nclass Student {\n  // your code here\n};\n\nint main() {\n  // create one Student and print the line\n  return 0;\n}\n',
+    expectOut: 'name: Sara, grade: 90',
+    checks: [
+      { en: 'a class named Student', ar: 'كلاس اسمه Student', re: 'class\\s+Student\\b' },
+      { en: 'private data members', ar: 'متغيرات private', re: 'private\\s*:' },
+      { en: 'a constructor named Student that takes two values', ar: 'constructor باسم الكلاس وبياخد قيمتين', re: 'Student\\s*\\([^)]*,[^)]*\\)' },
+      { en: 'a student object created in main', ar: 'كائن Student متعمل في main', re: 'Student\\s+\\w+\\s*\\(' },
+      { en: 'the line printed with cout', ar: 'الطباعة بـ cout', re: 'cout\\s*<<' }
+    ]
   }
 };
