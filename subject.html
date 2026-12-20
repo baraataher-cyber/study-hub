@@ -146,31 +146,25 @@ console.log(next());</textarea>
     if(d.type==='out'&&d.kind==='error'){lines.push('<span class="err">'+esc(d.text)+'</span>');paint()}
     if(d.type==='done'){
       run.disabled=false;SHL.set(run,'Run','شغّل');if(!lines.length)paint();
-      check();
+      (function(){
+        var note=document.getElementById('check'); if(!note) return;
+        var got=lines.map(function(l){return String(l).replace(/<[^>]*>/g,'').trim()});
+        var want=['1','2','3'];
+        var same=got.length===want.length&&got.every(function(v,i){return v===want[i]});
+        if(same){
+          SHL.set(note,'Matches what the exercise asks for. Counted on this lecture.','مطابق للمطلوب. اتحسب على المحاضرة دي.');
+          try{ if(window.SH&&window.SH.user&&window.SH.user()) window.SH.setProgress('prog.programming2.lecture9',true); }catch(e){}
+          try{ if(window.SH&&window.SH.markDay) window.SH.markDay(); }catch(e){}
+        } else if(!got.length){
+          SHL.set(note,'Nothing printed yet. Use console.log to show each value.','لسه مفيش طباعة. استخدم console.log لكل قيمة.');
+        } else if(got.length<want.length){
+          SHL.set(note,'Close. The exercise asks for three values, one per line.','قريب. المطلوب تلات قيم، كل واحدة في سطر.');
+        } else {
+          SHL.set(note,'Not the expected output yet. Check what the function returns on the first call.','لسه مش الناتج المطلوب. راجع الدالة بترجّع إيه في أول نداء.');
+        }
+      })();
     }
   });
-  var EXPECTED=['1','2','3'];
-  function plain(){return lines.map(function(l){return l.replace(/<[^>]*>/g,'')})}
-  function check(){
-    var got=plain(), note=document.getElementById('check');
-    if(!note) return;
-    var ok=got.length===EXPECTED.length&&got.every(function(v,i){return v.trim()===EXPECTED[i]});
-    if(ok){
-      SHL.set(note,'Matches what the exercise asks for. Marked as done on this lecture.','مطابق للمطلوب. المحاضرة اتعلّمت خلصت.');
-      note.className='check ok';
-      try{ if(window.SH&&window.SH.user&&window.SH.user()){ window.SH.setProgress('prog.programming2.lecture9',true); } }catch(e){}
-      try{ if(window.SH&&window.SH.markDay) window.SH.markDay(); }catch(e){}
-    } else if(got.length===0){
-      SHL.set(note,'Nothing printed yet. Use console.log to show each value.','لسه مفيش طباعة. استخدم console.log لكل قيمة.');
-      note.className='check';
-    } else if(got.length<EXPECTED.length){
-      SHL.set(note,'Close. The exercise asks for three values, one per line.','قريب. المطلوب تلات قيم، كل واحدة في سطر.');
-      note.className='check';
-    } else {
-      SHL.set(note,'Not the expected output yet. Check what the function returns on the first call.','لسه مش الناتج المطلوب. راجع الدالة بترجّع إيه في أول نداء.');
-      note.className='check';
-    }
-  }
   function harness(userCode){
     var csp='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data:; connect-src \'none\'">';
     var head='<!DOCTYPE html><meta charset="utf-8">'+csp+'<body><'+'script>';
