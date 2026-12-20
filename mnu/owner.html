@@ -27,6 +27,9 @@
   .ow-empty{font-size:12.5px;color:var(--muted);padding:18px 2px}
   .ow-me{font-size:11.5px;color:var(--muted)}
   .ow-me b{color:var(--ink);font-weight:500}
+  .ow-del{height:26px;padding:0 9px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:11px}
+  .ow-del:hover{background:#FDECEC;border-color:#F3C9C9;color:#8A2B2B}
+  .ow-del.armed{background:#8A2B2B;border-color:#8A2B2B;color:#fff}
   .ow-badge{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);background:var(--gsoft);border:1px solid var(--gline);border-radius:999px;padding:2px 8px}
 </style>
 </head>
@@ -58,7 +61,7 @@
 </div>
 
 <script src="firebase-config.js?v=24"></script>
-<script src="auth.js?v=39"></script>
+<script src="auth.js?v=40"></script>
 <script>
 (function () {
   "use strict";
@@ -102,14 +105,35 @@
         return;
       }
       var h = '<p class="ow-me" style="margin-top:12px"><b>' + res.rows.length + '</b> account' + (res.rows.length === 1 ? "" : "s") + ' · read from the accounts collection only</p>';
-      h += '<table class="ow-tbl"><thead><tr><th>Student</th><th>Name in Arabic</th><th>Name in English</th><th>Email</th><th>Joined</th><th>Last seen</th></tr></thead><tbody>';
+      h += '<table class="ow-tbl"><thead><tr><th>Student</th><th>Name in Arabic</th><th>Name in English</th><th>Email</th><th>Joined</th><th>Last seen</th><th></th></tr></thead><tbody>';
       res.rows.forEach(function (r) {
-        h += '<tr><td>' + esc(r.name || "—") + '</td><td>' + esc(r.nameAr || "—") + '</td><td>' + esc(r.nameEn || "—") + '</td><td>' + esc(r.email) + '</td><td class="n">' + esc(when(r.createdAt)) + '</td><td class="n">' + esc(when(r.lastSeen)) + '</td></tr>';
+        h += '<tr><td>' + esc(r.name || "—") + '</td><td>' + esc(r.nameAr || "—") + '</td><td>' + esc(r.nameEn || "—") + '</td><td>' + esc(r.email) + '</td><td class="n">' + esc(when(r.createdAt)) + '</td><td class="n">' + esc(when(r.lastSeen)) + '</td><td><button class="ow-del" data-del="' + esc(r.uid) + '">Delete</button></td></tr>';
       });
       h += '</tbody></table>';
       $("body").innerHTML = h;
     });
   }
+
+  $("body").addEventListener("click", function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest("[data-del]") : null;
+    if (!b) return;
+    var uid = b.getAttribute("data-del");
+    if (b.getAttribute("data-arm") !== "1") {
+      b.setAttribute("data-arm", "1");
+      b.textContent = "Tap again to delete";
+      b.classList.add("armed");
+      setTimeout(function () {
+        if (b.getAttribute("data-arm") === "1") { b.removeAttribute("data-arm"); b.textContent = "Delete"; b.classList.remove("armed"); }
+      }, 4000);
+      return;
+    }
+    b.disabled = true;
+    b.textContent = "Deleting…";
+    window.MNUAUTH.deleteStudent(uid).then(function (res) {
+      if (!res.ok) { b.disabled = false; b.textContent = "Delete"; alert("Could not delete: " + (res.reason || "unknown")); return; }
+      paint();
+    });
+  });
 
   $("gIn").onclick = function () { if (window.MNUAUTH) window.MNUAUTH.open(); };
   $("gGoogle").onclick = function () {

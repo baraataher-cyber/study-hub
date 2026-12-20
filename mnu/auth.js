@@ -601,6 +601,22 @@
     }
   }
 
+  /* Owner-only: remove a student's hub record. The rules allow delete only for the
+     owner. The student's sign-in account is not touched (the page cannot delete it). */
+  async function deleteStudent(uid) {
+    if (!S.user || !S.db) return { ok: false, reason: "signed-out" };
+    if (!isOwner()) return { ok: false, reason: "not-owner" };
+    if (!uid) return { ok: false, reason: "no-uid" };
+    var db = S.m.db;
+    try {
+      await db.deleteDoc(db.doc(S.db, "mnuUsers", uid));
+      try { await db.deleteDoc(db.doc(S.db, "mnuProgress", uid)); } catch (e2) {}
+      return { ok: true };
+    } catch (e) {
+      return { ok: false, reason: String((e && e.message) || e) };
+    }
+  }
+
   async function token() {
     try {
       var u = (S.auth && S.auth.currentUser) || S.user;
@@ -638,6 +654,7 @@
     saveNames: saveNames,
     isOwner: isOwner,
     listStudents: listStudents,
+    deleteStudent: deleteStudent,
     configured: function () { return !!cfg; },
     ready: function () { return S.ready; },
     resolved: function () { return S.resolved; }
