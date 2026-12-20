@@ -40,6 +40,8 @@ table.exd th{color:var(--ink-2);font-weight:600}
 .ed-hl{position:absolute;inset:0;margin:0;padding:11px 13px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:18px;white-space:pre;overflow:hidden;pointer-events:none;color:var(--ink);direction:ltr;text-align:left;tab-size:2}
 textarea.ed-ta{position:relative;display:block;width:100%;min-height:130px;background:transparent;color:transparent;caret-color:var(--ink);border:0;padding:11px 13px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:18px;white-space:pre;overflow:auto;resize:vertical;tab-size:2}
 textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
+.ed-body.typing .ed-hl{visibility:hidden}
+.ed-body.typing textarea.ed-ta{color:var(--ink)}
 .ed-hl .k{color:#355F91}
 .ed-hl .s{color:#6B4E8E}
 .ed-hl .c{color:var(--ink-2);font-style:italic}
@@ -270,7 +272,7 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
   });
 })();
 </script>
-<script src="hl.js?v=20261220a"></script>
+<script src="hl.js?v=20261220b"></script>
 <script>
 (function(){
   var qs=new URLSearchParams(location.search);
