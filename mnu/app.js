@@ -527,7 +527,7 @@
       '<div class="ed-body"><div class="gutter" id="gutter">' + gutter + '</div><textarea class="code-area" id="codeArea" spellcheck="false">' + esc(code) + "</textarea></div>" +
       '<div class="ed-status"><span id="labStatus">' + (ar ? "جاهز" : "Ready") + "</span><span>" + spec.label + '</span><span>UTF-8</span><span class="right" id="lnCount">Ln ' + code.split("\n").length + "</span></div></div>" +
       right + "</div>" +
-      '<div class="note">' + I.code + " " + (ar ? "C++ و C# و Python و JavaScript بيتشغلوا على Wandbox (مجاني، بدون مفتاح). SQL بيشتغل بـ SQLite جوه المتصفح." : "C++, C#, Python and JavaScript compile and run on Wandbox (free, no key). SQL runs in the browser with SQLite.") + "</div>";
+      '<div class="note">' + I.code + " " + (ar ? "C++ و C# و JavaScript بيتشغلوا على Wandbox (مجاني، بدون مفتاح). SQL بيشتغل بـ SQLite جوه المتصفح." : "C++, C# and JavaScript compile and run on Wandbox (free, no key). SQL runs in the browser with SQLite.") + "</div>";
   }
 
 
@@ -942,8 +942,6 @@
       sample: '#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << "Hello from C++" << endl;\n    for (int i = 1; i <= 3; i++) cout << i * i << " ";\n    cout << endl;\n    return 0;\n}\n' },
     { id: "csharp", label: "C#", wb: "C#", file: "Program.cs", subj: "os",
       sample: 'using System;\n\nclass Program {\n    static void Main() {\n        Console.WriteLine("Hello from C#");\n        int sum = 0;\n        for (int i = 1; i <= 5; i++) sum += i;\n        Console.WriteLine("sum 1..5 = " + sum);\n    }\n}\n' },
-    { id: "python", label: "Python", wb: "Python", file: "main.py", subj: "network",
-      sample: 'print("Hello from Python")\nfor i in range(1, 4):\n    print("square", i, i * i)\n' },
     { id: "js", label: "JavaScript", wb: "JavaScript", file: "main.js", subj: "discrete",
       sample: 'console.log("Hello from JavaScript");\nconst xs = [1, 2, 3, 4];\nconsole.log("sum", xs.reduce((a, b) => a + b, 0));\n' },
     { id: "sql", label: "SQL (SQLite)", wb: null, file: "query.sql", subj: "db",
@@ -1017,7 +1015,7 @@
       .then(function (l) { WB_LIST = l; return l; });
   }
   function wbPick(list, lang) {
-    var prefs = { "C++": ["gcc-13.2.0", "gcc-head"], "C#": ["mono-6.12.0.199", "mono-head"], "Python": ["cpython-3.14.10", "cpython-head"], "JavaScript": ["nodejs-20.17.0", "nodejs-head"] };
+    var prefs = { "C++": ["gcc-13.2.0", "gcc-head"], "C#": ["mono-6.12.0.199", "mono-head"], "JavaScript": ["nodejs-20.17.0", "nodejs-head"] };
     var want = prefs[lang] || [], i, hit;
     for (i = 0; i < want.length; i++) {
       hit = list.filter(function (x) { return x.name === want[i]; })[0];
