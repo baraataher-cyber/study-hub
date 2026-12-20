@@ -604,24 +604,24 @@ Create a heading Our Services (h1) with class page-title, a div with class servi
       ['cursor', 'pointer', 'شكل الماوس']];
 
     suggBox = document.createElement('div');
-    var box = suggBox;
-    box.className = 'sugg'; box.hidden = true;
-    box.setAttribute('role', 'listbox');
-    $('.ed', m).appendChild(box);
+    var suggEl = suggBox;
+    suggEl.className = 'sugg'; suggEl.hidden = true;
+    suggEl.setAttribute('role', 'listbox');
+    $('.ed', m).appendChild(suggEl);
     var items = [], act = 0, picker = null;
 
-    function hide() { box.hidden = true; box.innerHTML = ''; items = []; picker = null; }
+    function hide() { suggEl.hidden = true; suggEl.innerHTML = ''; items = []; picker = null; }
     function paint() {
-      box.innerHTML = items.map(function (it, i) {
+      suggEl.innerHTML = items.map(function (it, i) {
         var hint = LANG === 'ar' ? it[2] : it[1];
         var lab = (picker && picker.kind === 'tag') ? '&lt;' + it[0] + '&gt;' : it[0];
         return '<button type="button" class="si' + (i === act ? ' on' : '') + '" data-i="' + i + '"><b>' + lab + '</b><span>' + hint + '</span></button>';
       }).join('') + '<div class="sh"><span class="en">↑↓ then Enter or Tab</span><span class="ar">↑↓ وبعدين Enter أو Tab</span></div>';
-      $$('.si', box).forEach(function (b) {
+      $$('.si', suggEl).forEach(function (b) {
         b.addEventListener('mousedown', function (e) { e.preventDefault(); });
         b.addEventListener('click', function () { accept(+b.dataset.i); });
       });
-      box.hidden = false;
+      suggEl.hidden = false;
     }
     function accept(i) {
       var it = items[i]; if (!it || !picker) return;
@@ -668,13 +668,13 @@ Create a heading Our Services (h1) with class page-title, a div with class servi
     ta.addEventListener('click', function () { setTimeout(update, 0); });
     ta.addEventListener('blur', function () { setTimeout(hide, 150); });
     ta.addEventListener('keydown', function (e) {
-      if (box.hidden) return;
+      if (suggEl.hidden) return;
       if (e.key === 'ArrowDown') { e.preventDefault(); act = (act + 1) % items.length; paint(); }
       else if (e.key === 'ArrowUp') { e.preventDefault(); act = (act - 1 + items.length) % items.length; paint(); }
       else if (e.key === 'Enter' || e.key === 'Tab') { e.preventDefault(); accept(act); }
       else if (e.key === 'Escape') { hide(); }
     });
-    document.addEventListener('sh:lang', function () { if (!box.hidden) paint(); });
+    document.addEventListener('sh:lang', function () { if (!suggEl.hidden) paint(); });
 
     show(cur);
     if (io) { var o = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { run(); o.unobserve(e.target); } }); }, { rootMargin: '300px' }); o.observe(pv); }
