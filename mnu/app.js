@@ -8,7 +8,7 @@
   try { var saved = JSON.parse(localStorage.getItem(LS) || "{}"); Object.keys(saved).forEach(function (k) { st[k] = saved[k]; }); } catch (e) {}
   if (!st.marks || typeof st.marks !== "object") st.marks = {};
   if (!Array.isArray(st.chat)) st.chat = [];
-  function save() { try { localStorage.setItem(LS, JSON.stringify({ theme: st.theme, lang: st.lang, concept: st.concept, model: st.model, step: st.step, tab: st.tab, done: st.done, lab: st.lab, marks: st.marks, lastMark: st.lastMark, chatOpen: st.chatOpen, chat: st.chat, labLang: st.labLang, labCodes: st.labCodes, lastSubject: st.lastSubject, chatSeen: st.chatSeen })); } catch (e) {}  if (window.MNUAUTH && window.MNUAUTH.queueSave) { try { window.MNUAUTH.queueSave(progressSnapshot()); } catch (e2) {} } }
+  function save() { try { localStorage.setItem(LS, JSON.stringify({ theme: st.theme, lang: st.lang, concept: st.concept, model: st.model, step: st.step, tab: st.tab, done: st.done, lab: st.lab, marks: st.marks, lastMark: st.lastMark, chatOpen: st.chatOpen, chat: st.chat, labLang: st.labLang, labCodes: st.labCodes, lastSubject: st.lastSubject, chatSeen: st.chatSeen, planOpen: st.planOpen })); } catch (e) {}  if (window.MNUAUTH && window.MNUAUTH.queueSave) { try { window.MNUAUTH.queueSave(progressSnapshot()); } catch (e2) {} } }
   function progressSnapshot() { return { marks: st.marks || {}, done: st.done || {}, labCodes: st.labCodes || {}, labLang: st.labLang || "", lastSubject: st.lastSubject || "" }; }
 
   var L = function () { return st.lang; };
@@ -138,7 +138,7 @@
       '<div class="side-label">' + (L2 === "ar" ? "المواد" : "Subjects") + "</div>" +
       '<nav class="nav nav-subj">' + subj + "</nav>" +
       '<div class="side-label plan-label">' + (L2 === "ar" ? "خطة دراستك" : "Your study plan") + "</div>" +
-      '<div class="plan">' + plan + "</div>" +
+      '<div class="plan"><button class="plan-item" data-go="home"><span class="plan-num">' + I.check + '</span><span><span class="plan-t">' + (L2 === "ar" ? "خطة النهاردة" : "Today's plan") + '</span><br><span class="plan-s">' + (L2 === "ar" ? "اللي فاضل قبل الامتحان الجاي" : "What is left before your next exam") + "</span></span></button></div>" +
       '<div class="night-card"><span class="moon">' + I.moon + "</span><p>" + (L2 === "ar" ? "شوية تقدّم كل يوم بيوصلوا بعيد." : "A little progress goes a long way.") + '</p><span class="tiny">' + (L2 === "ar" ? "إنت قدها" : "You've got this") + "</span></div>";
   }
 
@@ -219,6 +219,98 @@
     var hit = D.subjects.filter(function (s) { return T(s.name) === nm || T(s.short) === nm; })[0];
     return hit ? hit.id : null;
   }
+  function subjById(id) { return D.subjects.filter(function (s) { return s.id === id; })[0]; }
+  function upcomingExams() {
+    return D.exams.practical.concat(D.exams.final).map(function (e) {
+      var cm = committeeFor(e);
+      return { e: e, when: examDateTime(e, cm).getTime(), sid: subjForExam(e) };
+    }).filter(function (x) { return x.when > Date.now() && x.sid; }).sort(function (a, b) { return a.when - b.when; });
+  }
+  function unticked(s) {
+    var c = contentOf(s), out = [];
+    c.lectures.forEach(function (l) { if (!isMarked(s.id, "L", l.n)) out.push({ kind: "L", n: l.n, title: l.title, pdf: l.pdf }); });
+    c.sections.forEach(function (x) { if (!isMarked(s.id, "S", x.n)) out.push({ kind: "S", n: x.n, title: x.title, pdf: x.pdf }); });
+    return out;
+  }
+  /* suggestions: only real files that are already on that subject page, tied to the
+     format the schedule file records. Networks' format was never confirmed. */
+  function planSuggest(s, ar) {
+    var id = s.id, A = (typeof SUBJ_ASSETS !== "undefined" && SUBJ_ASSETS[id]) || { practice: [], exams: [] };
+    function asset(re) {
+      var pool = (A.practice || []).concat(A.exams || []);
+      for (var i = 0; i < pool.length; i++) if (re.test(pool[i].n)) return pool[i];
+      return null;
+    }
+    function lecture(n) {
+      var l = contentOf(s).lectures.filter(function (x) { return String(x.n) === String(n); })[0];
+      return l && l.pdf ? { n: l.title || ("Lecture " + n), u: l.pdf } : null;
+    }
+    var picks = [];
+    if (id === "net") { picks = [asset(/practice-92/i), asset(/practical-sheet/i)]; }
+    else if (id === "os") { picks = [asset(/six-shapes/i), lecture(6) || lecture(5)]; }
+    else if (id === "oop") { picks = [asset(/checklist-30/i), asset(/review-lec1-11/i)]; }
+    else if (id === "prog2") { picks = [asset(/practical-checklist/i), asset(/quiz-explained/i)]; }
+    else if (id === "db") { picks = [lecture(5) || lecture("5-6"), lecture(3) || lecture("3-4")]; }
+    else if (id === "discrete") { picks = [asset(/100q-bank/i), asset(/oral-full-review/i)]; }
+    picks = picks.filter(Boolean);
+    var fmt = {
+      net: { ar: "الشكل مش متأكد منه من الدكتور", en: "the format was never confirmed by the doctor", unsure: true },
+      os: { ar: "المذاكرة على آخر ٣ محاضرات", en: "revision is on the last three lectures" },
+      oop: { ar: "أسئلة اختيار من متعدد أو أسئلة كود", en: "MCQ or output questions" },
+      prog2: { ar: "اختيار من متعدد", en: "MCQ" },
+      db: { ar: "خمسة صح/غلط ومعاهم SQL بس", en: "five true/false plus SQL only" },
+      discrete: null
+    }[id];
+    if (!picks.length) return "";
+    return '<div class="plan-sugg"><div class="plan-sugg-h">' + (ar ? "اقتراحات للامتحان ده" : "Suggestions for this exam") +
+      (fmt ? ' <span class="plan-fmt">' + (ar ? fmt.ar : fmt.en) + (fmt.unsure ? " · " + (ar ? "غير مؤكد" : "unconfirmed") : "") + "</span>" : "") + "</div>" +
+      picks.map(function (p) {
+        return '<a class="plan-sug" href="' + p.u + '" target="_blank" rel="noopener">' + I.ext + "<span>" + esc(p.n) + "</span></a>";
+      }).join("") + "</div>";
+  }
+  function planCard(ar) {
+    var ex = upcomingExams();
+    if (!ex.length) return "";
+    var first = null, second = null;
+    ex.forEach(function (x) {
+      var s = subjById(x.sid);
+      if (!s || practicalDone(s)) return;
+      if (!first) first = { x: x, s: s };
+      else if (!second && x.sid !== first.s.id) second = { x: x, s: s };
+    });
+    if (!first) return "";
+    var s1 = first.s, items1 = unticked(s1);
+    var s2 = second ? second.s : null, items2 = s2 ? unticked(s2) : [];
+    var ms = first.x.when - Date.now();
+    var hrs = Math.max(1, Math.round(ms / 36e5)), days = Math.floor(ms / 864e5);
+    var left = ms < 864e5 ? (ar ? "فاضل " + hrs + " ساعة" : hrs + " hours to go") : (ar ? "فاضل " + days + " يوم" : days + " days to go");
+    var open = st.planOpen !== false;
+    var head = '<button class="plan-toggle" data-plan="toggle" aria-expanded="' + (open ? "true" : "false") + '">' +
+      '<span class="plan-ico">' + I.check + "</span>" +
+      "<span><b>" + (ar ? "خطة دراستك" : "Your study plan") + "</b><i>" +
+      (ar ? "امتحانك الجاي " + T(s1.short) + " · " + left : "Next exam " + T(s1.short) + " · " + left) + "</i></span>" +
+      '<span class="chev' + (open ? " up" : "") + '">' + I.chev + "</span></button>";
+    var body = "";
+    if (open) {
+      var all = items1.map(function (i) { return { i: i, s: s1 }; }).concat(items2.map(function (i) { return { i: i, s: s2 }; }));
+      var shown = all.slice(0, 4);
+      var intro = items1.length
+        ? (ar ? "لسه " + items1.length + " ملف في " + T(s1.short) + " — علّم على اللي تخلصه." : items1.length + " items still open in " + T(s1.short) + " — tick each one as you finish it.")
+        : (ar ? "خلصت كل حاجة في " + T(s1.short) + " ✓" + (s2 && items2.length ? " — الجاي بعد كده " + T(s2.short) + " وفيه " + items2.length + " ملف." : ".")
+                : "Everything in " + T(s1.short) + " is ticked ✓" + (s2 && items2.length ? " — next is " + T(s2.short) + " with " + items2.length + " open." : "."));
+      body = '<div class="plan-body"><p class="plan-intro">' + intro + "</p>" +
+        (shown.length ? '<ul class="plan-list">' + shown.map(function (o) {
+          var lbl = (o.i.kind === "L" ? (ar ? "محاضرة " : "Lecture ") : (ar ? "سكشن " : "Section ")) + pad(o.i.n);
+          var generic = /^lecture \d+$/i.test(String(o.i.title || ""));
+          return '<li class="plan-row">' + (generic ? "" : '<span class="plan-lbl">' + lbl + "</span>") +
+            '<span class="plan-t">' + (generic ? lbl : esc(o.i.title || lbl)) + "</span>" +
+            markBtn(o.s.id, o.i.kind, o.i.n, ar).replace('data-mark="', 'data-mark-subj="' + o.s.id + '" data-mark="') + "</li>";
+        }).join("") + "</ul>" : "") +
+        (all.length > shown.length ? '<button class="plan-more" data-go="subject/' + (items1.length > 4 ? s1.id : (s2 ? s2.id : s1.id)) + '">' + (ar ? "فاضل " + (all.length - shown.length) + " ملف — افتح المادة" : (all.length - shown.length) + " more — open the subject") + " " + I.arrow + "</button>" : "") +
+        planSuggest(s1, ar) + "</div>";
+    }
+    return '<section class="card plan-card" id="planCard">' + head + body + "</section>";
+  }
   function nextExamCard(ar) {
     var e = nextExam(ar);
     if (!e) return '<div class="card hero goal" style="margin-top:22px"><div><div class="goal-label">' + (ar ? "امتحانك الجاي" : "YOUR NEXT EXAM") + '</div><h2>' + (ar ? "مفيش امتحانات جاية" : "No upcoming exams") + "</h2></div></div>";
@@ -274,7 +366,7 @@
     return '<div class="eyebrow">' + (ar ? "مساحة الدراسة" : "STUDY SPACE") + "</div>" +
       '<h1 class="h">' + T(g) + '</h1>' +
       '<p class="sub">' + (ar ? "تحت: امتحانك الجاي، امتى وفين، والباقي عليه كام — وزرار يوديك لمادة الامتحان على طول." : "Below: your next exam, when and where, how long is left, and a button that opens that subject.") + "</p>" +
-      nextExamCard(ar) +
+      nextExamCard(ar) + planCard(ar) +
       '<div class="section-head"><h2>' + (ar ? "موادك" : "YOUR SUBJECTS") + '</h2><span class="meta">' + (ar ? "التقدّم من علاماتك إنت" : "Progress from your own ticks") + "</span></div>" +
       '<div class="grid-3">' + subjects + "</div>" +
       '<p class="prog-note">' + (ar ? "النسبة اللي تحت كل مادة هي اللي علّمتها بنفسك. افتح المحاضرة أو السكشن، وعلّم عليه لما تخلصه." : "The percentage under each subject is only what you ticked yourself. Open a lecture or a section and tick it when you finish.") + "</p>" +
@@ -1176,10 +1268,13 @@
     if (cxl) cxl.onclick = function () { st.chatOpen = false; save(); renderChat(); };
     var cf = document.getElementById("chatForm");
     if (cf) cf.onsubmit = function (e) { e.preventDefault(); sendChat(); };
+    document.querySelectorAll("[data-plan]").forEach(function (b) {
+      b.onclick = function (e) { e.preventDefault(); st.planOpen = !(st.planOpen !== false); save(); render(); };
+    });
     document.querySelectorAll("[data-mark]").forEach(function (b) {
       b.onclick = function (e) {
         e.preventDefault(); e.stopPropagation();
-        var sid = st.route.split("/")[1], key = markKey(sid, "", 0);
+        var sid = b.getAttribute("data-mark-subj") || st.route.split("/")[1], key = markKey(sid, "", 0);
         var parts = b.getAttribute("data-mark").split(":");
         key = markKey(sid, parts[0], parts[1]);
         if (st.marks[key]) { delete st.marks[key]; } else { st.marks[key] = true; st.lastMark = { sid: sid, kind: parts[0], n: parts[1], ts: Date.now() }; }
