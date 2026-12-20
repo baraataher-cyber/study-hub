@@ -1,0 +1,12 @@
+{
+  "name": "Mnu Study Hub",
+  "short_name": "Mnu Study Hub",
+  "description": "Lecture summaries, PDFs and exercises for the batch.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EEF3F8",
+  "theme_color": "#EEF3F8"
+}
