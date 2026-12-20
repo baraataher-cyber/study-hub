@@ -111,6 +111,7 @@ console.log(next());
 console.log(next());
 console.log(next());</textarea>
       <div class="out2" id="out"><span class="en">Output appears here</span><span class="ar" lang="ar" dir="rtl">الناتج يظهر هنا</span></div>
+      <p id="check" role="status" aria-live="polite" style="margin:8px 0 0;font-size:12.5px;line-height:20px;color:var(--ink-2)"></p>
     </div>
     <p class="mock-note"><span class="en">Runs in an isolated frame in your browser, no server.</span> <span class="ar" lang="ar" dir="rtl">بيتنفّذ في إطار معزول جوه متصفحك، من غير سيرفر.</span></p>
   </div>
@@ -143,10 +144,36 @@ console.log(next());</textarea>
     var d=e.data||{};
     if(d.type==='out'&&d.kind==='log'){lines.push('<span class="ok">'+esc(d.text)+'</span>');paint()}
     if(d.type==='out'&&d.kind==='error'){lines.push('<span class="err">'+esc(d.text)+'</span>');paint()}
-    if(d.type==='done'){run.disabled=false;SHL.set(run,'Run','شغّل');if(!lines.length)paint()}
+    if(d.type==='done'){
+      run.disabled=false;SHL.set(run,'Run','شغّل');if(!lines.length)paint();
+      check();
+    }
   });
+  var EXPECTED=['1','2','3'];
+  function plain(){return lines.map(function(l){return l.replace(/<[^>]*>/g,'')})}
+  function check(){
+    var got=plain(), note=document.getElementById('check');
+    if(!note) return;
+    var ok=got.length===EXPECTED.length&&got.every(function(v,i){return v.trim()===EXPECTED[i]});
+    if(ok){
+      SHL.set(note,'Matches what the exercise asks for. Marked as done on this lecture.','مطابق للمطلوب. المحاضرة اتعلّمت خلصت.');
+      note.className='check ok';
+      try{ if(window.SH&&window.SH.user&&window.SH.user()){ window.SH.setProgress('prog.programming2.lecture9',true); } }catch(e){}
+      try{ if(window.SH&&window.SH.markDay) window.SH.markDay(); }catch(e){}
+    } else if(got.length===0){
+      SHL.set(note,'Nothing printed yet. Use console.log to show each value.','لسه مفيش طباعة. استخدم console.log لكل قيمة.');
+      note.className='check';
+    } else if(got.length<EXPECTED.length){
+      SHL.set(note,'Close. The exercise asks for three values, one per line.','قريب. المطلوب تلات قيم، كل واحدة في سطر.');
+      note.className='check';
+    } else {
+      SHL.set(note,'Not the expected output yet. Check what the function returns on the first call.','لسه مش الناتج المطلوب. راجع الدالة بترجّع إيه في أول نداء.');
+      note.className='check';
+    }
+  }
   function harness(userCode){
-    var head='<!DOCTYPE html><meta charset="utf-8"><body><'+'script>';
+    var csp='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data:; connect-src \'none\'">';
+    var head='<!DOCTYPE html><meta charset="utf-8">'+csp+'<body><'+'script>';
     var body='var send=function(k,t){parent.postMessage({type:"out",kind:k,text:String(t)},"*")};'+
       'console.log=function(){send("log",Array.prototype.slice.call(arguments).join(" "))};'+
       'window.onerror=function(m){send("error","Error: "+m)};'+
