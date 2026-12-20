@@ -136,6 +136,27 @@
   }
 
   /* ---------- views ---------- */
+  function nextExam(ar) {
+    var all = D.exams.practical.concat(D.exams.final).filter(function (e) { return new Date(e.date).getTime() > Date.now(); });
+    all.sort(function (a, b) { return new Date(a.date) - new Date(b.date); });
+    return all[0] || null;
+  }
+  function nextExamCard(ar) {
+    var e = nextExam(ar);
+    if (!e) return '<div class="card hero goal" style="margin-top:22px"><div><div class="goal-label">' + (ar ? "الامتحان الجاي" : "NEXT EXAM") + '</div><h2>' + (ar ? "مفيش امتحانات جاية" : "No upcoming exams") + "</h2></div></div>";
+    var ms = new Date(e.date).getTime() - Date.now(), days = Math.floor(ms / 864e5), hours = Math.max(1, Math.floor(ms / 36e5));
+    var soon = ms < 864e5;
+    var big = soon ? hours : days;
+    var label = soon ? (ar ? "ساعة فاضلة" : "HOURS LEFT") : (ar ? "يوم فاضل" : "DAYS LEFT");
+    var left = soon ? (ar ? "بكرة" : "Tomorrow") : "";
+    var line = T(e.day) + " · " + (ar ? "الوقت: " : "") + T(e.time) + " · " + (ar ? "القاعة: " : "") + T(e.room);
+    return '<div class="card hero goal" style="margin-top:22px"><div><div class="goal-label">' + (ar ? "الامتحان الجاي" : "NEXT EXAM") + "</div>" +
+      "<h2>" + T(e.name) + "</h2>" +
+      '<p>' + line + "</p>" +
+      '<div><button class="btn btn-primary btn-sm" data-go="exams">' + (ar ? "الجدول كله" : "Full schedule") + " " + I.arrow + "</button></div></div>" +
+      '<div class="goal-num"><b>' + big + "</b><span>" + label + "</span>" + (left ? '<div class="goal-sub">' + left + "</div>" : "") + "</div></div>";
+  }
+
   function viewHome() {
     var g = greeting(), ar = L() === "ar";
     var subjects = D.subjects.map(function (s) {
@@ -151,9 +172,7 @@
     return '<div class="eyebrow">' + (ar ? "مساحة الدراسة" : "STUDY SPACE") + "</div>" +
       '<h1 class="h">' + T(g) + '</h1>' +
       '<p class="sub">' + (ar ? "ست مواد. خطوة واحدة واضحة كل مرة." : "Six subjects. One clear next step at a time.") + "</p>" +
-      '<div class="card hero goal" style="margin-top:22px">' +
-      '<div><div class="goal-label">' + (ar ? "هدف الفصل" : "SEMESTER GOAL") + '</div><h2>' + (ar ? "هدف 3.9 GPA" : "The 3.9 GPA goal") + '</h2><p>' + (ar ? "الاستمرارية أهم من الحماس. جلستك الجاية جاهزة." : "Consistency beats intensity. Your next session is ready.") + "</p></div>" +
-      '<div class="goal-num"><b>3.9</b><span>' + (ar ? "GPA المستهدف" : "TARGET GPA") + "</span></div></div>" +
+      nextExamCard(ar) +
       '<div class="section-head"><h2>' + (ar ? "موادك" : "YOUR SUBJECTS") + '</h2><span class="meta">' + (ar ? "ست مواد، في التركيز" : "Six subjects, in focus") + "</span></div>" +
       '<div class="grid-3">' + subjects + "</div>" +
       '<div class="section-head"><h2>' + (ar ? "كمّل من حيث وقفت" : "CONTINUE WHERE YOU LEFT OFF") + "</h2></div>" +
