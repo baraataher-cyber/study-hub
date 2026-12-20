@@ -507,10 +507,12 @@
       if (!hasName()) setTimeout(maybeNameStep, 250);
       var rawName = String(u.displayName || cur.name || "").trim().slice(0, 60);
       var patch = {
-        email: u.email || "",
         name: nameOk(rawName) ? rawName : "",
         lastSeen: db.serverTimestamp()
       };
+      /* email is written once, at account creation; after that it is Firebase's field,
+         so a student cannot rewrite it later (and the rules can forbid it). */
+      if (!snap.exists()) patch.email = u.email || "";
       if (!snap.exists()) patch.createdAt = db.serverTimestamp();
       return db.setDoc(ref, patch, { merge: true });
     }).catch(function () {});
