@@ -63,5 +63,26 @@ window.SQEX = {
       { en: 'a student object created in main', ar: 'كائن Student متعمل في main', re: 'Student\\s+\\w+\\s*\\(' },
       { en: 'the line printed with cout', ar: 'الطباعة بـ cout', re: 'cout\\s*<<' }
     ]
+  },
+
+  'os:6': {
+    kind: 'code',
+    lang: 'c#',
+    langId: 51,
+    sizeEn: 'about 1.5 s on the server',
+    sizeAr: 'حوالي ١٫٥ ثانية على السيرفر',
+    mockEn: 'Lab 05, Exercise 1 from your own lab sheet. Check answer works with no network; Run sends only your code to a shared free service (Judge0) and shows the real output.',
+    mockAr: 'تمرين ١ من لاب ٥ في شيت اللاب بتاعك. «افحص الإجابة» بيشتغل من غير نت، و«شغّل» بيبعت الكود بس لخدمة مجانية مشتركة (Judge0) وبيوريك الناتج الحقيقي.',
+    taskEn: 'Lab 05, Exercise 1: all four processes arrive at time 0. Write a C# program that calculates CT, TAT and WT with FCFS, then prints the table, the average TAT and the average WT. The processes are <code>P1</code> AT 0 BT 6, <code>P2</code> AT 0 BT 8, <code>P3</code> AT 0 BT 7, <code>P4</code> AT 0 BT 3.',
+    taskAr: 'تمرين ١ من لاب ٥: الأربع عمليات كلهم واصلين في الوقت صفر. اكتب برنامج C# بيحسب <code>CT</code> و <code>TAT</code> و <code>WT</code> بطريقة <code>FCFS</code>، وبعدين يطبع الجدول ومتوسط <code>TAT</code> ومتوسط <code>WT</code>. العمليات: <code>P1</code> وصول ٠ ووقت ٦، <code>P2</code> وصول ٠ ووقت ٨، <code>P3</code> وصول ٠ ووقت ٧، <code>P4</code> وصول ٠ ووقت ٣.',
+    starter: 'using System;\nusing System.Linq;\n\nclass Job\n{\n    public string Name;\n    public int Arrival, Burst;\n    public int Completion, Turnaround, Waiting;\n}\n\nclass Program\n{\n    static void Main()\n    {\n        // your code here\n    }\n}\n',
+    expectOut: 'PID | AT | BT | CT | TAT | WT\n----+----+----+----+-----+----\nP1 | 0 | 6 | 6 | 6 | 0\nP2 | 0 | 8 | 14 | 14 | 6\nP3 | 0 | 7 | 21 | 21 | 14\nP4 | 0 | 3 | 24 | 24 | 21\nAverage TAT = 16.25\nAverage WT = 10.25',
+    checks: [
+      { en: 'a class that holds one process', ar: 'كلاس بيمسك بيانات العملية', re: 'class\\s+\\w+' },
+      { en: 'an array of processes', ar: 'مصفوفة فيها العمليات', re: '(new\\s+\\w+\\s*\\[|\\[\\]\\s+\\w+\\s*=)' },
+      { en: 'the times calculated in a loop', ar: 'حساب الأوقات في لوب', re: '(foreach|for)\\s*\\(' },
+      { en: 'the table printed with Console.WriteLine', ar: 'طباعة الجدول بـ Console.WriteLine', re: 'Console\\.WriteLine' },
+      { en: 'an average printed', ar: 'طباعة المتوسط', re: 'Average' }
+    ]
   }
 };
