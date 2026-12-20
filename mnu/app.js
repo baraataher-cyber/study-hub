@@ -151,14 +151,15 @@
   };
   function signedIn() { return !!(window.MNUAUTH && window.MNUAUTH.user && window.MNUAUTH.user()); }
   function layoutChrome() {
-    var sb = document.getElementById("sidebar"), tb = document.getElementById("topbar");
-    var main = document.querySelector(".main"), view = document.getElementById("view");
-    if (!sb || !tb || !main || !view) return;
+    var sb = document.getElementById("sidebar"), main = document.querySelector(".main"), view = document.getElementById("view");
+    if (!sb || !main || !view) return;
+    var tb = document.getElementById("topbar");
+    if (!tb) { tb = document.createElement("header"); tb.id = "topbar"; tb.className = "topbar"; }
     var phone = window.matchMedia("(max-width:700px)").matches;
     if (phone) { if (tb.parentNode !== sb) sb.appendChild(tb); }
     else if (tb.parentNode !== main) main.insertBefore(tb, view);
   }
-  window.addEventListener("resize", function () { layoutChrome(); });
+  window.addEventListener("resize", function () { layoutChrome(); renderTopbar(); });
   function renderTopbar() {
     var base = st.route.split("/")[0] === "subject" ? "home" : st.route;
     var items = (CRUMBS[base] || CRUMBS.home).slice();
