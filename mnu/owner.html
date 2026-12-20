@@ -57,7 +57,7 @@
 </div>
 
 <script src="firebase-config.js?v=24"></script>
-<script src="auth.js?v=33"></script>
+<script src="auth.js?v=34"></script>
 <script>
 (function () {
   "use strict";
@@ -118,10 +118,12 @@
   $("refresh").onclick = paint;
   $("out").onclick = function () { if (window.MNUAUTH) window.MNUAUTH.signOut(); setTimeout(paint, 400); };
 
+  window.MNU_OWNER_PAINT = paint;
   var tries = 0;
   (function wait() {
-    if (window.MNUAUTH && window.MNUAUTH.ready && window.MNUAUTH.ready()) { paint(); return; }
-    if (tries++ > 60) { paint(); return; }
+    var A = window.MNUAUTH;
+    if (A && A.ready && A.ready() && (!A.resolved || A.resolved())) { paint(); return; }
+    if (tries++ > 120) { paint(); return; }
     setTimeout(wait, 250);
   })();
 })();

@@ -405,6 +405,7 @@
   function paint() {
     if (typeof window.MNU_RENDER_TOPBAR === "function") { try { window.MNU_RENDER_TOPBAR(); } catch (e) {} }
     paintChip();
+    if (typeof window.MNU_OWNER_PAINT === "function") { try { window.MNU_OWNER_PAINT(); } catch (e) {} }
     if ($("mnuAcctWrap") && $("mnuAcctWrap").className.indexOf("on") >= 0) open();
   }
 
