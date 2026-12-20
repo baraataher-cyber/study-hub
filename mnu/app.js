@@ -8,7 +8,8 @@
   try { var saved = JSON.parse(localStorage.getItem(LS) || "{}"); Object.keys(saved).forEach(function (k) { st[k] = saved[k]; }); } catch (e) {}
   if (!st.marks || typeof st.marks !== "object") st.marks = {};
   if (!Array.isArray(st.chat)) st.chat = [];
-  function save() { try { localStorage.setItem(LS, JSON.stringify({ theme: st.theme, lang: st.lang, concept: st.concept, model: st.model, step: st.step, tab: st.tab, done: st.done, lab: st.lab, marks: st.marks, lastMark: st.lastMark, chatOpen: st.chatOpen, chat: st.chat, labLang: st.labLang, labCodes: st.labCodes, lastSubject: st.lastSubject })); } catch (e) {} }
+  function save() { try { localStorage.setItem(LS, JSON.stringify({ theme: st.theme, lang: st.lang, concept: st.concept, model: st.model, step: st.step, tab: st.tab, done: st.done, lab: st.lab, marks: st.marks, lastMark: st.lastMark, chatOpen: st.chatOpen, chat: st.chat, labLang: st.labLang, labCodes: st.labCodes, lastSubject: st.lastSubject })); } catch (e) {}  if (window.MNUAUTH && window.MNUAUTH.queueSave) { try { window.MNUAUTH.queueSave(progressSnapshot()); } catch (e2) {} } }
+  function progressSnapshot() { return { marks: st.marks || {}, done: st.done || {}, labCodes: st.labCodes || {}, labLang: st.labLang || "", lastSubject: st.lastSubject || "" }; }
 
   var L = function () { return st.lang; };
   var T = function (p) { return p && (p[st.lang] != null ? p[st.lang] : p.en); };
@@ -134,6 +135,7 @@
     models: [{ t: { en: "MNU Study Hub", ar: "مركز الدراسة" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "Exam models", ar: "موديلات الامتحان" } }],
     lab: [{ t: { en: "MNU Study Hub", ar: "مركز الدراسة" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "Coding lab", ar: "معمل الكود" } }]
   };
+  function signedIn() { return !!(window.MNUAUTH && window.MNUAUTH.user && window.MNUAUTH.user()); }
   function renderTopbar() {
     var base = st.route.split("/")[0] === "subject" ? "home" : st.route;
     var items = (CRUMBS[base] || CRUMBS.home).slice();
@@ -147,12 +149,16 @@
     document.getElementById("topbar").innerHTML =
       '<div class="crumbs">' + crumbs + "</div>" +
       '<div class="topbar-right">' +
-      '<span class="saved" title="' + (L() === "ar" ? "بيتحفظ في المتصفح ده بس" : "Stored in this browser only") + '"><i class="dot"></i>' + (L() === "ar" ? "التقدّم محفوظ على الجهاز ده" : "Progress saved on this device") + "</span>" +
+      '<span class="saved" title="' + (signedIn() ? (L() === "ar" ? "بيتحفظ على حسابك" : "Saved to your account") : (L() === "ar" ? "بيتحفظ في المتصفح ده بس" : "Stored in this browser only")) + '"><i class="dot"></i>' + (signedIn() ? (L() === "ar" ? "التقدّم محفوظ على حسابك" : "Progress saved to your account") : (L() === "ar" ? "التقدّم محفوظ على الجهاز ده" : "Progress saved on this device")) + "</span>" +
       '<button class="icon-btn" id="themeBtn" aria-label="theme">' + (st.theme === "dark" ? I.sun : I.moon) + "</button>" +
       '<button class="lang-btn" id="langBtn">' + I.globe + "<span>" + (L() === "ar" ? "English" : "العربية") + "</span></button>" +
+      '<button class="mnu-acct-btn" id="acctBtn" type="button"></button>' +
       "</div>";
     document.getElementById("themeBtn").onclick = function () { st.theme = st.theme === "dark" ? "light" : "dark"; applyTheme(); save(); renderTopbar(); };
     document.getElementById("langBtn").onclick = function () { st.lang = st.lang === "ar" ? "en" : "ar"; applyLang(); render(); };
+    var ab = document.getElementById("acctBtn");
+    if (ab) ab.onclick = function () { if (window.MNUAUTH) window.MNUAUTH.open(); };
+    if (window.MNUAUTH && window.MNUAUTH.paintChip) window.MNUAUTH.paintChip();
   }
   function applyTheme() { document.documentElement.setAttribute("data-theme", st.theme); }
   function applyLang() {
@@ -1096,6 +1102,23 @@
       b.onclick = function () { st.chatOpen = false; save(); go(b.getAttribute("data-go")); renderChat(); };
     });
   }
+
+  /* ---------- accounts: progress that follows the student ---------- */
+  window.MNU_PROGRESS_SNAPSHOT = function () { return progressSnapshot(); };
+  window.MNU_APPLY_PROGRESS = function (p) {
+    if (!p) return;
+    if (p.marks && typeof p.marks === "object") { Object.keys(p.marks).forEach(function (k) { if (p.marks[k]) st.marks[k] = true; }); }
+    if (p.done && typeof p.done === "object") {
+      Object.keys(p.done).forEach(function (m) {
+        if (!st.done[m] || !st.done[m].length) st.done[m] = [false, false, false];
+        (p.done[m] || []).forEach(function (v, i) { if (v) st.done[m][i] = true; });
+      });
+    }
+    if (p.labCodes && typeof p.labCodes === "object") { Object.keys(p.labCodes).forEach(function (k) { if (!st.labCodes[k] && p.labCodes[k]) st.labCodes[k] = p.labCodes[k]; }); }
+    if (p.labLang && !st.labLang) st.labLang = p.labLang;
+    if (p.lastSubject) st.lastSubject = p.lastSubject;
+    save(); render(); renderTopbar();
+  };
 
   /* ---------- boot ---------- */
   function routeFromHash() {
