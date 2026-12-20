@@ -931,7 +931,8 @@
       st.chatTyping = false;
       chatSay("a", reply);
       renderChat();
-    }).catch(function () {
+    }).catch(function (err) {
+      try { window.__chatErr = String((err && err.message) || err); } catch (e2) {}
       st.chatTyping = false;
       var a = localFallback(q, true);
       chatSay("a", a.t, a.acts);
