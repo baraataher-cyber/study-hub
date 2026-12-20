@@ -606,10 +606,10 @@ Create a heading Our Services (h1) with class page-title, a div with class servi
     var suggEl = suggBox;
     suggEl.className = 'sugg'; suggEl.hidden = true;
     suggEl.setAttribute('role', 'listbox');
-    $('.ed', m).appendChild(suggEl);
+    document.body.appendChild(suggEl);
     var items = [], act = 0, picker = null;
 
-    function hide() { suggEl.hidden = true; suggEl.innerHTML = ''; items = []; picker = null; }
+    function hide() { suggEl.hidden = true; suggEl.innerHTML = ''; items = []; picker = null; wasOpen = false; }
     function paint() {
       suggEl.innerHTML = items.map(function (it, i) {
         var hint = LANG === 'ar' ? it[2] : it[1];
@@ -621,6 +621,36 @@ Create a heading Our Services (h1) with class page-title, a div with class servi
         b.addEventListener('click', function () { accept(+b.dataset.i); });
       });
       suggEl.hidden = false;
+      if (!wasOpen) {
+        wasOpen = true;
+        var tr = ta.getBoundingClientRect();
+        if (tr.bottom > (window.innerHeight || 800) - 40) {
+          try { ta.scrollIntoView({ block: 'center' }); } catch (err) {}
+        }
+      }
+      place();
+    }
+    var wasOpen = false;
+    function place() {
+      if (!suggEl || suggEl.hidden) return;
+      var r = ta.getBoundingClientRect();
+      var vh = window.innerHeight || 800, vw = window.innerWidth || 400;
+      var w = Math.max(190, Math.min(340, Math.round(r.width) - 16));
+      var h = Math.min(suggEl.scrollHeight || 200, Math.round(vh * 0.45));
+      suggEl.style.position = 'fixed';
+      suggEl.style.right = 'auto';
+      suggEl.style.zIndex = '300';
+      suggEl.style.width = w + 'px';
+      suggEl.style.maxHeight = h + 'px';
+      suggEl.style.left = Math.round(Math.max(8, Math.min(r.left + 8, vw - w - 8))) + 'px';
+      var below = vh - r.bottom, above = r.top;
+      if (below >= h + 16 || below >= above) {
+        suggEl.style.top = Math.round(Math.min(Math.max(r.bottom - 6, 8), vh - h - 8)) + 'px';
+        suggEl.style.bottom = 'auto';
+      } else {
+        suggEl.style.top = 'auto';
+        suggEl.style.bottom = Math.round(Math.max(vh - r.top + 6, 8)) + 'px';
+      }
     }
     function accept(i) {
       var it = items[i]; if (!it || !picker) return;
@@ -651,6 +681,15 @@ Create a heading Our Services (h1) with class page-title, a div with class servi
       var mTag = /<([a-zA-Z!][\w-]*)?$/.exec(line);
       var mProp = /^\s*([a-z-]+)$/.exec(line);
       var q, list;
+      var bare = /^\s*([a-zA-Z][\w-]{1,})$/.exec(line);
+      if (cur === 'index.html' && !mTag && bare) {
+        var bw = bare[1].toLowerCase();
+        var bl = TAGS.filter(function (t) { return t[0] !== '!' && t[0].indexOf(bw) === 0; });
+        if (bl.length) {
+          picker = { kind: 'tag', match: [bare[1]] };
+          items = bl.slice(0, 7); act = 0; paint(); return;
+        }
+      }
       if (cur === 'index.html' && /^\s*!$/.test(line)) {
         picker = { kind: 'tag', match: ['!'] };
         items = [['!', 'HTML5 boilerplate', 'هيكل صفحة HTML5 كامل']];
@@ -679,6 +718,8 @@ Create a heading Our Services (h1) with class page-title, a div with class servi
       else if (e.key === 'Escape') { hide(); }
     });
     document.addEventListener('sh:lang', function () { if (!suggEl.hidden) paint(); });
+    window.addEventListener('scroll', function () { if (!suggEl.hidden) place(); }, true);
+    window.addEventListener('resize', function () { if (!suggEl.hidden) place(); });
 
     /* ---- editor shortcuts (VS Code style) ---- */
     var HIST = {}, HI = {}, settle = null;
