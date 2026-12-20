@@ -779,12 +779,35 @@
     names.forEach(function (nm) {
       searchLists(nm).forEach(function (r) {
         var id = r.key + "|" + r.lab + "|" + r.start + "|" + r.n + "|" + r.name;
-        if (seen[id]) return;
-        seen[id] = 1;
+        var rank = nameRank(r.name, nm);
+        if (seen[id] !== undefined) {
+          if (rank < rows[seen[id]].rank) rows[seen[id]].rank = rank;
+          return;
+        }
+        seen[id] = rows.length;
+        r.rank = rank;
         rows.push(r);
       });
     });
+    rows.sort(function (a, b) { return a.rank - b.rank || b.score - a.score || String(a.name).localeCompare(String(b.name)); });
     return { asked: asked, names: names, rows: rows };
+  }
+  /* how well a list name answers the query: 0 exact, 1 starts with it, 2 has the
+     words inside it, 3 only a loose substring (ابراء for براء is a different person). */
+  function nameRank(name, q) {
+    var nm = normAr(name), qq = normAr(q);
+    if (!qq) return 9;
+    if (nm === qq) return 0;
+    var toks = nm.split(" "), qt = qq.split(" ");
+    var starts = qt.every(function (t, i) { return toks[i] === t; });
+    if (starts) return 1;
+    if (qt.length === 1) {
+      if (toks[0] === qt[0]) return 1;
+      if (toks.indexOf(qt[0]) > -1) return 2;
+      return 3;
+    }
+    var inside = qt.every(function (t) { return toks.indexOf(t) > -1; });
+    return inside ? 2 : 3;
   }
   function seatLine(r) {
     var ar = L() === "ar";
@@ -813,11 +836,13 @@
         acts: [openExams]
       };
     }
-    var top = res.rows.slice(0, 5).map(function (r) { return "\u2022 " + seatLine(r); }).join("\n");
+    var best = res.rows.filter(function (r) { return r.rank === res.rows[0].rank; });
+    var shown = best.length ? best : res.rows;
+    var top = shown.slice(0, 5).map(function (r) { return "\u2022 " + seatLine(r); }).join("\n");
     return {
       t: {
-        en: res.rows.length + " rows match. Pick yours by lab and time:\n" + top + (res.rows.length > 5 ? "\n\u2026and " + (res.rows.length - 5) + " more." : ""),
-        ar: res.rows.length + " نتيجة بالاسم ده. اختار بتاعك بالمعمل والوقت:\n" + top + (res.rows.length > 5 ? "\nوفيه " + (res.rows.length - 5) + " كمان." : "")
+        en: shown.length + " rows match. Pick yours by lab and time:\n" + top + (shown.length > 5 ? "\n\u2026and " + (shown.length - 5) + " more." : ""),
+        ar: shown.length + " نتيجة بالاسم ده. اختار بتاعك بالمعمل والوقت:\n" + top + (shown.length > 5 ? "\nوفيه " + (shown.length - 5) + " كمان." : "")
       },
       acts: [openExams]
     };
