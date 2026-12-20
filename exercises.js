@@ -1,5 +1,5 @@
 window.SQLEX = {
-  'database:5-6': {
+  'db:5-6': {
     sizeEn: '0.7 MB, once',
     sizeAr: '٠٫٧ ميجا، مرة واحدة',
     taskEn: 'The table <code>Customers</code> has four columns: <code>CustomerID</code>, <code>ContactName</code>, <code>City</code>, <code>Country</code>. Write a <code>SELECT</code> that shows the name and the city of every customer whose country is <code>Germany</code>, sorted by city from A to Z.',
