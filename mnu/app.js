@@ -158,8 +158,8 @@
   function applyLang() {
     document.documentElement.setAttribute("lang", st.lang);
     document.documentElement.setAttribute("dir", st.lang === "ar" ? "rtl" : "ltr");
-    document.getElementById("footL").textContent = st.lang === "ar" ? "MNU مركز الدراسة" : "MNU STUDY HUB";
-    document.getElementById("footR").textContent = st.lang === "ar" ? "مصنوع لليلة الامتحان" : "MADE FOR THE NIGHT BEFORE";
+    document.getElementById("footL").textContent = "Made by Baraa Taher \u{1F5A4}";
+    document.getElementById("footR").textContent = "";
   }
 
   /* ---------- views ---------- */
