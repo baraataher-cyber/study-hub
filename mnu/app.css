@@ -513,3 +513,40 @@ html[data-theme="light"] .ed-status{background:#232219}
 .cm-line{font-size:10.5px;color:var(--green2);margin-top:2px}
 .cm-line.muted{color:var(--muted)}
 .who-name{font-size:11px;color:var(--ink2)}
+
+/* ---------- completed subjects ---------- */
+.subject-card.complete{border-color:var(--gline);background:var(--card2)}
+.done-tag{font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--green2);border:1px solid var(--gline);background:var(--gsoft);border-radius:20px;padding:2px 7px;margin-inline-end:6px}
+.sc-done-line{font-size:10px;color:var(--green2);margin-top:2px}
+.count.done-c{color:var(--green2)}
+.done-banner{display:flex;align-items:center;gap:9px;font-size:11px;color:var(--green2);background:var(--gsoft);border:1px solid var(--gline);border-radius:9px;padding:9px 12px;margin-top:12px}
+.done-banner svg{flex:0 0 12px}
+.subj-actions{display:flex;gap:8px;margin-top:12px}
+.subj-actions .btn{text-decoration:none}
+
+/* ---------- coding lab: languages + output ---------- */
+.lang-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 10px}
+.lang-tab{font-family:inherit;font-size:11px;padding:6px 12px;border:1px solid var(--line);border-radius:20px;background:var(--card2);color:var(--muted);cursor:pointer}
+.lang-tab:hover{color:var(--ink);border-color:var(--muted)}
+.lang-tab.on{background:var(--green);border-color:var(--green);color:var(--card)}
+.out{border:1px solid var(--line);border-radius:10px;background:var(--card2);padding:12px 14px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;min-height:90px}
+.out.tall{min-height:420px}
+.out-note{color:var(--faint);font-family:inherit;font-size:11px}
+.out-note.running{color:var(--green2)}
+.out-head{display:flex;align-items:center;gap:10px;margin-bottom:9px;font-family:inherit}
+.out-badge{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:20px;border:1px solid var(--line)}
+.out-badge.ok{color:var(--green2);border-color:var(--gline);background:var(--gsoft)}
+.out-badge.bad{color:#a33;border-color:#e0c4c4;background:#fbeeee}
+.out-meta{font-size:10px;color:var(--faint)}
+.out-stdout,.out-stderr{margin:0;white-space:pre-wrap;word-break:break-word;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;line-height:1.55;color:var(--ink2)}
+.out-stderr{color:#a33}
+.out-label{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:10px 0 4px;font-family:inherit}
+.out-none{color:var(--faint)}
+.out-err{color:#a33;font-family:inherit;font-size:11px}
+.out-detail{margin-top:6px;color:var(--muted);font-size:10px;font-family:"JetBrains Mono",ui-monospace,monospace}
+.note.warn{border-color:var(--gline);background:var(--gsoft);color:var(--green2)}
+.who-row.picked{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--gline)}
+.who-use{font-family:inherit;font-size:10px;padding:4px 9px;border-radius:20px;border:1px solid var(--gline);background:var(--card);color:var(--green2);cursor:pointer;margin-inline-start:auto}
+.who-use:hover{background:var(--green);color:var(--card);border-color:var(--green)}
+.who-picked{font-size:10.5px;color:var(--green2);background:var(--gsoft);border:1px solid var(--gline);border-radius:9px;padding:8px 11px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.who-clear{font-family:inherit;font-size:10px;padding:3px 9px;border-radius:20px;border:1px solid var(--gline);background:var(--card);color:var(--green2);cursor:pointer}

@@ -4,11 +4,11 @@
 
   /* ---------- state ---------- */
   var LS = "mnu-hub-v1";
-  var st = { theme: "light", lang: "en", route: "home", concept: 0, model: "m8", step: 0, tab: "practical", labTab: "html", done: { m8: [false, false, false], m9: [false, false, false] }, lab: null, marks: {}, lastMark: null, chatOpen: false, chat: [], student: "", whoResults: null };
+  var st = { theme: "light", lang: "en", route: "home", concept: 0, model: "m8", step: 0, tab: "practical", labTab: "html", done: { m8: [false, false, false], m9: [false, false, false] }, lab: null, marks: {}, lastMark: null, chatOpen: false, chat: [], whoQuery: "", whoPick: null, labLang: "", labCodes: {}, lastSubject: "", runOut: null };
   try { var saved = JSON.parse(localStorage.getItem(LS) || "{}"); Object.keys(saved).forEach(function (k) { st[k] = saved[k]; }); } catch (e) {}
   if (!st.marks || typeof st.marks !== "object") st.marks = {};
   if (!Array.isArray(st.chat)) st.chat = [];
-  function save() { try { localStorage.setItem(LS, JSON.stringify({ theme: st.theme, lang: st.lang, concept: st.concept, model: st.model, step: st.step, tab: st.tab, done: st.done, lab: st.lab, marks: st.marks, lastMark: st.lastMark, chatOpen: st.chatOpen, chat: st.chat, student: st.student })); } catch (e) {} }
+  function save() { try { localStorage.setItem(LS, JSON.stringify({ theme: st.theme, lang: st.lang, concept: st.concept, model: st.model, step: st.step, tab: st.tab, done: st.done, lab: st.lab, marks: st.marks, lastMark: st.lastMark, chatOpen: st.chatOpen, chat: st.chat, labLang: st.labLang, labCodes: st.labCodes, lastSubject: st.lastSubject })); } catch (e) {} }
 
   var L = function () { return st.lang; };
   var T = function (p) { return p && (p[st.lang] != null ? p[st.lang] : p.en); };
@@ -105,7 +105,8 @@
     var L2 = L();
     var subj = D.subjects.map(function (s) {
       var on = st.route === "subject/" + s.id;
-      return '<button class="nav-item' + (on ? " active" : "") + '" data-go="subject/' + s.id + '"><span>' + (s.id === "prog2" ? T({ en: "Programming 2", ar: "برمجة 2" }) : T(s.name)) + '</span><span class="count">' + pctOf(s) + "%</span></button>";
+      var pd = practicalDone(s);
+      return '<button class="nav-item' + (on ? " active" : "") + '" data-go="subject/' + s.id + '"><span>' + (s.id === "prog2" ? T({ en: "Programming 2", ar: "برمجة 2" }) : T(s.name)) + '</span><span class="count' + (pd ? " done-c" : "") + '">' + (pd ? (L2 === "ar" ? "خلص" : "done") : pctOf(s) + "%") + "</span></button>";
     }).join("");
     var plan = D.plan.map(function (p) {
       return '<button class="plan-item" data-go="models"><span class="plan-num">' + p.n + '</span><span><span class="plan-t">' + T(p.name) + '</span><br><span class="plan-s">' + T(p.topic) + "</span></span></button>";
@@ -149,7 +150,7 @@
     document.getElementById("topbar").innerHTML =
       '<div class="crumbs">' + crumbs + "</div>" +
       '<div class="topbar-right">' +
-      '<span class="saved"><i class="dot"></i>' + (L() === "ar" ? "التقدّم محفوظ" : "Progress saved") + "</span>" +
+      '<span class="saved" title="' + (L() === "ar" ? "بيتحفظ في المتصفح ده بس" : "Stored in this browser only") + '"><i class="dot"></i>' + (L() === "ar" ? "التقدّم محفوظ على الجهاز ده" : "Progress saved on this device") + "</span>" +
       '<button class="icon-btn" id="themeBtn" aria-label="theme">' + (st.theme === "dark" ? I.sun : I.moon) + "</button>" +
       '<button class="lang-btn" id="langBtn">' + I.globe + "<span>" + (L() === "ar" ? "English" : "العربية") + "</span></button>" +
       "</div>";
@@ -199,12 +200,15 @@
   function viewHome() {
     var g = greeting(), ar = L() === "ar";
     var subjects = D.subjects.map(function (s) {
-      var n = counts(s), p = pctOf(s), d = doneOf(s), tot = n.l + n.sec;
-      return '<button class="card subject-card" data-go="subject/' + s.id + '">' +
-        '<div class="sc-top"><span class="kicker">' + T(s.kicker) + "</span><span class=\"chev\">" + I.chev + "</span></div>" +
+      var n = counts(s), p = pctOf(s), d = doneOf(s), tot = n.l + n.sec, fin = practicalDone(s);
+      return '<button class="card subject-card' + (fin ? " complete" : "") + '" data-go="subject/' + s.id + '">' +
+        '<div class="sc-top"><span class="kicker">' + T(s.kicker) + '</span><span class="chev">' + (fin ? '<span class="done-tag">' + (ar ? "خلص" : "COMPLETED") + "</span>" : "") + I.chev + "</span></div>" +
         "<h3>" + T(s.name) + "</h3>" +
         '<div class="sc-meta"><span>' + n.l + (ar ? " محاضرة" : " lectures") + '</span><i></i><span>' + n.sec + (ar ? " سكشن" : " sections") + "</span></div>" +
-        '<div class="sc-bar"><div class="bar"><i style="width:' + p + '%"></i></div><b>' + p + "%</b><span class=\"sc-done\">" + d + "/" + tot + (ar ? " مكتمل" : " done") + "</span></div></button>";
+        (fin
+          ? '<div class="sc-done-line">' + (ar ? "العملي خلص — مش داخل في حساب التقدّم" : "Practical done — out of the progress count") + "</div>"
+          : '<div class="sc-bar"><div class="bar"><i style="width:' + p + '%"></i></div><b>' + p + "%</b><span class=\"sc-done\">" + d + "/" + tot + (ar ? " مكتمل" : " done") + "</span></div>") +
+        "</button>";
     }).join("");
     var week = weekStrip(ar);
     return '<div class="eyebrow">' + (ar ? "مساحة الدراسة" : "STUDY SPACE") + "</div>" +
@@ -341,22 +345,38 @@
   }
 
   function viewLab() {
-    var ar = L() === "ar";
+    var ar = L() === "ar", id = defaultLabLang(), spec = langSpec(id);
     if (!st.lab) st.lab = { html: D.lab.html, css: D.lab.css };
-    var code = st.labTab === "css" ? st.lab.css : st.lab.html;
+    var tabs = LAB_LANGS.map(function (l) {
+      return '<button class="lang-tab' + (l.id === id ? " on" : "") + '" data-lang="' + l.id + '">' + l.label + "</button>";
+    }).join("");
+    var isHtml = id === "html";
+    var code = labCode(id);
     var gutter = code.split("\n").map(function (_, i) { return i + 1; }).join("<br>");
-    return '<div class="eyebrow">' + (ar ? "معمل الكود · موديل 09" : "CODING LAB · MODEL 09") + "</div>" +
-      '<div class="lab-head"><div><h1 class="h">' + (ar ? "مساحة تخليها بتاعتك." : "A space to make it yours.") + '</h1><p class="sub">' + (ar ? "ابني صفحة الخدمات. غيّر الكود، شغّله، واتأكد من كل متطلب على شغلك." : "Build the Services Page. Change the code, run it, and check each requirement against your work.") + "</p></div>" +
-      '<div class="actions"><button class="btn btn-sm" id="resetLab">' + I.refresh + " " + (ar ? "رجّع البداية" : "Reset lab") + '</button><button class="btn btn-primary btn-sm" id="checkWork">' + I.check + " " + (ar ? "صحّح شغلي" : "Check my work") + "</button></div></div>" +
+    var edTabs = isHtml
+      ? '<div class="ed-tabs"><button class="ed-tab' + (st.labTab === "html" ? " on" : "") + '" data-labtab="html">index.html</button><button class="ed-tab' + (st.labTab === "css" ? " on" : "") + '" data-labtab="css">style.css</button></div>'
+      : '<div class="ed-tabs"><span class="ed-tab on">' + spec.file + "</span></div>";
+    var right = isHtml
+      ? '<div class="preview-col"><div class="pv"><div class="pv-top"><div class="dots"><i></i><i></i><i></i></div><span class="url">localhost:3000</span><button class="icon-btn" style="width:22px;height:22px;border:0;background:none" id="reloadPv">' + I.refresh + '</button></div><iframe class="pv-frame" id="pvFrame" sandbox="allow-same-origin"></iframe><div class="pv-foot"><i class="dot"></i>' + (ar ? "معاينة" : "Preview") + '<span class="right">' + I.check + " " + (ar ? "صحّح شغلي" : "Check my work") + "</span></div></div>" +
+        '<div class="checks" id="checks"></div>' +
+        '<div class="out" id="labOut"><div class="out-note">' + (ar ? "المعاينة على اليمين بتستخدم HTML و CSS بتوعك." : "The preview on the right uses your own HTML and CSS.") + "</div></div></div>"
+      : '<div class="preview-col"><div class="out tall" id="labOut"><div class="out-note">' + (ar ? "اضغط تشغيل عشان تشوف الناتج الحقيقي." : "Press Run to see the real output.") + "</div></div>" +
+        (id === "sql" ? '<div class="note warn">' + I.info + " " + (ar ? "ده SQLite شغّال في المتصفح، مش SQL Server بتاع الكورس. الـ SQL الأساسي زي ما هو، بس أنواع البيانات وبعض الدوال مختلفة." : "This is SQLite running in your browser, not the SQL Server your course uses. Core SQL is the same, but data types and some functions differ.") + "</div>" : "") +
+        "</div>";
+    return '<div class="eyebrow">' + (ar ? "معمل الكود · تشغيل حقيقي" : "CODING LAB · REAL EXECUTION") + "</div>" +
+      '<div class="lab-head"><div><h1 class="h">' + (ar ? "اكتب، شغّل، وشوف الناتج." : "Write it, run it, see the output.") + '</h1><p class="sub">' + (ar ? "تشغيل حقيقي على محرك حقيقي. لو الخدمة وقعت، الكود بتاعك بيفضل زي ما هو." : "Real execution on a real engine. If the service is down, your code stays exactly as you typed it.") + "</p></div>" +
+      '<div class="actions"><button class="btn btn-sm" id="resetLab">' + I.refresh + " " + (ar ? "رجّع البداية" : "Reset code") + '</button><button class="btn btn-primary btn-sm" id="runLab">' + I.arrow + " " + (ar ? "شغّل" : "Run") + "</button></div></div>" +
+      '<div class="lang-tabs">' + tabs + "</div>" +
       '<div class="lab">' +
-      '<div class="editor"><div class="ed-top"><div class="dots"><i></i><i></i><i></i></div><span class="file">' + I.file + " services-page</span><span class=\"right\">HTML · CSS</span></div>" +
-      '<div class="ed-tabs"><button class="ed-tab' + (st.labTab === "html" ? " on" : "") + '" data-labtab="html">index.html</button><button class="ed-tab' + (st.labTab === "css" ? " on" : "") + '" data-labtab="css">style.css</button></div>' +
+      '<div class="editor"><div class="ed-top"><div class="dots"><i></i><i></i><i></i></div><span class="file">' + I.file + " " + spec.file + '</span><span class="right">' + spec.label + "</span></div>" +
+      edTabs +
       '<div class="ed-body"><div class="gutter" id="gutter">' + gutter + '</div><textarea class="code-area" id="codeArea" spellcheck="false">' + esc(code) + "</textarea></div>" +
-      '<div class="ed-status"><span>Ready</span><span>' + (st.labTab === "css" ? "CSS" : "HTML") + '</span><span>UTF-8</span><span class="right" id="lnCount">Ln ' + code.split("\n").length + "</span></div></div>" +
-      '<div class="preview-col"><div class="pv"><div class="pv-top"><div class="dots"><i></i><i></i><i></i></div><span class="url">localhost:3000</span><button class="icon-btn" style="width:22px;height:22px;border:0;background:none" id="reloadPv">' + I.refresh + '</button></div><iframe class="pv-frame" id="pvFrame" sandbox="allow-same-origin"></iframe><div class="pv-foot"><i class="dot"></i>' + (ar ? "معاينة" : "Preview") + '<span class="right">' + I.check + " " + (ar ? "صحّح شغلي" : "Check my work") + "</span></div></div>" +
-      '<div class="checks" id="checks"></div></div></div>' +
-      '<div class="note">' + I.code + " " + (ar ? "المعاينة بتستخدم HTML و CSS بتوعك. التصحيح بيتم على الكود نفسه." : "The preview uses your HTML and CSS. Checks run directly against your code.") + "</div>";
+      '<div class="ed-status"><span id="labStatus">' + (ar ? "جاهز" : "Ready") + "</span><span>" + spec.label + '</span><span>UTF-8</span><span class="right" id="lnCount">Ln ' + code.split("\n").length + "</span></div></div>" +
+      right + "</div>" +
+      '<div class="note">' + I.code + " " + (ar ? "C++ و C# و Python و JavaScript بيتشغلوا على Wandbox (مجاني، بدون مفتاح). SQL بيشتغل بـ SQLite جوه المتصفح." : "C++, C#, Python and JavaScript compile and run on Wandbox (free, no key). SQL runs in the browser with SQLite.") + "</div>";
   }
+
+
 
   function viewSubject(id) {
     var ar = L() === "ar", s = D.subjects.filter(function (x) { return x.id === id; })[0];
@@ -385,6 +405,8 @@
     return '<div class="eyebrow">' + T(s.kicker) + " · " + (ar ? "مادة" : "SUBJECT") + "</div>" +
       '<h1 class="h">' + T(s.name) + "</h1>" +
       '<p class="sub">' + L2.length + (ar ? " محاضرة" : " lectures") + " · " + S.length + (ar ? " سكشن" : " sections") + " · " + (ar ? "الملفات من هابك" : "files from your own hub") + "</p>" +
+      (practicalDone(s) ? '<div class="done-banner">' + I.check + "<span>" + (ar ? "العملي بتاع المادة دي خلص — الكارت في الرئيسية متعلّم كمكتمل ومش داخل في حساب التقدّم." : "This subject's practical is done — the Home card is marked completed and it is out of the progress count.") + "</span></div>" : "") +
+      '<div class="subj-actions"><button class="btn btn-sm" data-labfor="' + s.id + '">' + I.code + " " + (ar ? "جرّب كود في المعمل" : "Practice in the coding lab") + "</button></div>" +
       '<div class="card prog"><div class="sc-bar"><div class="bar"><i style="width:' + pctOf(s) + '%"></i></div><b>' + pctOf(s) + '%</b><span class="sc-done">' + doneOf(s) + "/" + (L2.length + S.length) + (ar ? " مكتمل" : " done") + "</span></div>" +
       '<div class="prog-t">' + (ar ? "التقدّم ده بس اللي إنت علّمته بنفسك. علّم على أي محاضرة أو سكشن خلصته." : "This only counts what you tick yourself. Tick a lecture or a section when you finish it.") + "</div></div>" +
       '<div class="section-head"><h2>' + (ar ? "المحاضرات" : "LECTURES") + '</h2><span class="meta">' + L2.length + (ar ? " محاضرة" : " lectures") + "</span></div>" + lecBlock +
@@ -411,27 +433,31 @@
   function wireLab() {
     var ta = document.getElementById("codeArea");
     if (!ta) return;
-    var key = st.labTab === "css" ? "css" : "html";
-    ta.value = st.lab[key];
+    var id = defaultLabLang(), isHtml = id === "html";
+    ta.value = labCode(id);
     ta.oninput = function () {
-      st.lab[key] = ta.value;
-      document.getElementById("gutter").innerHTML = ta.value.split("\n").map(function (_, i) { return i + 1; }).join("<br>");
-      document.getElementById("lnCount").textContent = "Ln " + ta.value.split("\n").length;
-      save(); updatePreview(); renderChecks(false);
+      setLabCode(id, ta.value);
+      var g = document.getElementById("gutter");
+      if (g) g.innerHTML = ta.value.split("\n").map(function (_, i) { return i + 1; }).join("<br>");
+      var lc = document.getElementById("lnCount");
+      if (lc) lc.textContent = "Ln " + ta.value.split("\n").length;
+      if (isHtml) { updatePreview(); renderChecks(false); }
     };
     ta.onkeydown = function (e) {
       if (e.key === "Tab") {
         e.preventDefault();
-        var s = ta.selectionStart, en = ta.selectionEnd;
-        ta.value = ta.value.slice(0, s) + "  " + ta.value.slice(en);
-        ta.selectionStart = ta.selectionEnd = s + 2;
+        var s2 = ta.selectionStart, en = ta.selectionEnd;
+        ta.value = ta.value.slice(0, s2) + "  " + ta.value.slice(en);
+        ta.selectionStart = ta.selectionEnd = s2 + 2;
         ta.oninput();
       }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); save(); }
     };
-    ta.onscroll = function () { document.getElementById("gutter").scrollTop = ta.scrollTop; };
-    updatePreview(); renderChecks(false);
+    ta.onscroll = function () { var g = document.getElementById("gutter"); if (g) g.scrollTop = ta.scrollTop; };
+    if (isHtml) { updatePreview(); renderChecks(false); }
   }
+
+
 
   /* ---------- exam seating lists: parsed rows only, no guessing ---------- */
   function normAr(s) {
@@ -460,13 +486,12 @@
     return out;
   }
   function myRows(listKey) {
-    if (!st.student) return [];
-    return searchLists(st.student).filter(function (r) { return !listKey || r.key === listKey; });
+    if (!st.whoPick) return [];
+    return [st.whoPick].filter(function (r) { return !listKey || r.key === listKey; });
   }
   function committeeFor(e) {
-    if (!e || !e.listKey || !st.student) return null;
-    var rs = myRows(e.listKey);
-    return rs.length ? rs[0] : null;
+    if (!e || !e.listKey || !st.whoPick) return null;
+    return st.whoPick.key === e.listKey ? st.whoPick : null;
   }
   function examDateTime(e, row) {
     var d = e.date.slice(0, 10);
@@ -487,34 +512,197 @@
     return out;
   }
   function whoCard(ar) {
-    var rows = st.student ? myRows() : [];
-    var byKey = {};
-    rows.forEach(function (r) { (byKey[r.key] = byKey[r.key] || []).push(r); });
-    var matched = Object.keys(byKey).map(function (k) {
-      return byKey[k].map(function (r) {
-        return '<div class="who-row"><span class="who-lab">' + (ar ? "معمل " : "Lab ") + r.lab + "</span>" +
+    var q = st.whoQuery || "";
+    var rows = q ? searchLists(q) : [];
+    var out = "";
+    if (q && rows.length) {
+      out = '<div class="who-out">' + rows.map(function (r) {
+        var picked = st.whoPick && st.whoPick.key === r.key && st.whoPick.n === r.n && st.whoPick.lab === r.lab && st.whoPick.start === r.start;
+        return '<div class="who-row' + (picked ? " picked" : "") + '">' +
+          '<span class="who-lab">' + (ar ? "معمل " : "Lab ") + r.lab + "</span>" +
           '<span class="who-num">' + (ar ? "رقم " : "No. ") + r.n + "</span>" +
-          "<span class=\"who-time\">" + r.start + (r.end ? " – " + r.end : "") + "</span>" +
-          '<span class="who-exam">' + T(r.examName) + " · " + r.date + "</span></div>";
-      }).join("");
-    }).join("");
-    var noMatch = st.student && !rows.length
-      ? '<div class="who-note">' + I.info + "<p>" + (ar ? "اسمك مش موجود في الكشوف المنشورة. مش هخمّن لجنة ولا ميعاد — راجع الاسم أو اسأل ممثل السكشن." : "Your name is not in the published lists. I will not guess a committee or a time — check the spelling or ask your section rep.") + "</p></div>"
-      : "";
-    var unpublished = listExams().filter(function (e) { return !hasLists()[e.listKey]; });
+          '<span class="who-time">' + r.start + (r.end ? " – " + r.end : "") + "</span>" +
+          '<span class="who-exam">' + T(r.examName) + " · " + r.date + "</span>" +
+          '<span class="who-name">' + esc(r.name) + "</span>" +
+          '<button class="who-use" data-pick="' + r.key + "|" + r.lab + "|" + r.start + "|" + r.n + '">' + (ar ? "استخدم الميعاد ده في العدّاد" : "Use this row's time in the countdown") + "</button>" +
+          "</div>";
+      }).join("") + "</div>";
+    } else if (q) {
+      out = '<div class="who-note">' + I.info + "<p>" + (ar ? "الاسم ده مش موجود في الكشوف المنشورة. مش هخمّن لجنة ولا ميعاد." : "That name is not in the published lists. I will not guess a committee or a time.") + "</p></div>";
+    }
     var missing = D.exams.practical.filter(function (e) { return !e.listKey; }).map(function (e) {
-      return '<div class="who-row muted"><span class="who-name">' + T(e.name) + "</span><span class=\"who-note-t\">" + (ar ? "الكشف لسه مش منشور" : "List not published yet") + "</span></div>";
+      return '<div class="who-row muted"><span class="who-name">' + T(e.name) + '</span><span class="who-note-t">' + (ar ? "الكشف لسه مش منشور" : "List not published yet") + "</span></div>";
     }).join("");
+    var pickNote = st.whoPick
+      ? '<div class="who-picked">' + (ar ? "العدّاد دلوقتي بيحسب على صف: معمل " : "Countdown is using this row: Lab ") + st.whoPick.lab + " · " + (ar ? "رقم " : "No. ") + st.whoPick.n + " · " + st.whoPick.start + ' <button class="who-clear" data-pick="clear">' + (ar ? "شيل" : "Clear") + "</button></div>"
+      : "";
     return '<div class="card who">' +
       '<div class="who-head"><span class="kicker">' + (ar ? "كشوف اللجان" : "SEATING LISTS") + "</span><h3>" + (ar ? "دوّر على اسمك في الكشوف" : "Find your name in the lists") + "</h3></div>" +
-      '<form class="who-form" id="whoForm"><input id="whoInput" type="text" autocomplete="off" value="' + esc(st.student || "") + '" placeholder="' + (ar ? "اكتب اسمك زي ما هو في الكشف" : "Type your name as it appears in the list") + '">' +
-      '<button class="btn btn-primary btn-sm" type="submit">' + (ar ? "احفظ اسمي" : "Save my name") + "</button></form>" +
-      (st.student ? '<div class="who-reg">' + (ar ? "متسجل باسم: " : "Registered as: ") + "<b>" + esc(st.student) + "</b></div>" : "") +
-      (matched ? '<div class="who-out">' + matched + "</div>" : "") +
-      noMatch +
+      '<form class="who-form" id="whoForm"><input id="whoInput" type="text" autocomplete="off" value="' + esc(q) + '" placeholder="' + (ar ? "اكتب الاسم زي ما هو في الكشف" : "Type a name as it appears in the list") + '">' +
+      '<button class="btn btn-primary btn-sm" type="submit">' + (ar ? "دوّر" : "Search") + "</button></form>" +
+      pickNote + out +
       (missing ? '<div class="who-more"><div class="who-more-t">' + (ar ? "امتحانات من غير كشوف منشورة" : "Exams with no published list") + "</div>" + missing + "</div>" : "") +
-      '<div class="who-src">' + (ar ? "الأسماء والأرقام والمعامل من الكشوف اللي بعتها. مش مخترعة." : "Names, numbers and labs come from the lists you sent. Nothing invented.") + "</div>" +
+      '<div class="who-src">' + (ar ? "ده بحث في الكشوف اللي بعتها بس. مش تسجيل ولا تحقق من الهوية، ومش بيتحفظ أي حاجة." : "This only searches the lists you sent. It is not a sign-up or identity check, and nothing is saved.") + "</div>" +
       "</div>";
+  }
+
+  /* ---------- subject practical status, from the real schedule ---------- */
+  function practicalExam(s) {
+    var all = D.exams.practical;
+    for (var i = 0; i < all.length; i++) if (all[i].subjId === s.id) return all[i];
+    return null;
+  }
+  function practicalDone(s) {
+    var e = practicalExam(s);
+    if (!e) return false;
+    var cm = committeeFor(e);
+    return examDateTime(e, cm).getTime() < Date.now();
+  }
+  function activeSubjects() { return D.subjects.filter(function (s) { return !practicalDone(s); }); }
+
+  /* ---------- coding lab: real execution ---------- */
+  var LAB_LANGS = [
+    { id: "cpp", label: "C++", wb: "C++", file: "main.cpp", subj: "oop",
+      sample: '#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << "Hello from C++" << endl;\n    for (int i = 1; i <= 3; i++) cout << i * i << " ";\n    cout << endl;\n    return 0;\n}\n' },
+    { id: "csharp", label: "C#", wb: "C#", file: "Program.cs", subj: "os",
+      sample: 'using System;\n\nclass Program {\n    static void Main() {\n        Console.WriteLine("Hello from C#");\n        int sum = 0;\n        for (int i = 1; i <= 5; i++) sum += i;\n        Console.WriteLine("sum 1..5 = " + sum);\n    }\n}\n' },
+    { id: "python", label: "Python", wb: "Python", file: "main.py", subj: "network",
+      sample: 'print("Hello from Python")\nfor i in range(1, 4):\n    print("square", i, i * i)\n' },
+    { id: "js", label: "JavaScript", wb: "JavaScript", file: "main.js", subj: "discrete",
+      sample: 'console.log("Hello from JavaScript");\nconst xs = [1, 2, 3, 4];\nconsole.log("sum", xs.reduce((a, b) => a + b, 0));\n' },
+    { id: "sql", label: "SQL (SQLite)", wb: null, file: "query.sql", subj: "db",
+      sample: 'SELECT s.name, c.title, e.grade\nFROM enrollments e\nJOIN students s ON s.id = e.student_id\nJOIN courses c ON c.id = e.course_id\nORDER BY s.name;\n' },
+    { id: "html", label: "HTML & CSS", wb: null, file: "index.html", subj: "prog2", sample: null }
+  ];
+  function langSpec(id) { return LAB_LANGS.filter(function (l) { return l.id === id; })[0] || LAB_LANGS[0]; }
+  function defaultLabLang() {
+    if (st.labLang) return langSpec(st.labLang).id;
+    var s = D.subjects.filter(function (x) { return x.id === st.lastSubject; })[0];
+    if (s) {
+      var hit = LAB_LANGS.filter(function (l) { return l.subj === s.id; })[0];
+      if (hit) return hit.id;
+    }
+    return "cpp";
+  }
+  function labCode(id) {
+    if (id === "html") return st.labTab === "css" ? (st.lab && st.lab.css) : (st.lab && st.lab.html);
+    if (st.labCodes[id] != null) return st.labCodes[id];
+    return langSpec(id).sample || "";
+  }
+  function setLabCode(id, v) {
+    if (id === "html") { if (!st.lab) st.lab = { html: D.lab.html, css: D.lab.css }; st.lab[st.labTab === "css" ? "css" : "html"] = v; }
+    else st.labCodes[id] = v;
+    save();
+  }
+  var SEED_SQL = [
+    "CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, section TEXT);",
+    "CREATE TABLE courses (id INTEGER PRIMARY KEY, title TEXT);",
+    "CREATE TABLE enrollments (student_id INTEGER, course_id INTEGER, grade INTEGER);",
+    "INSERT INTO students VALUES (1,'Baraa','A'),(2,'Nour','A'),(3,'Youssef','B'),(4,'Mariam','B');",
+    "INSERT INTO courses VALUES (1,'Database Management'),(2,'Operating System');",
+    "INSERT INTO enrollments VALUES (1,1,88),(1,2,91),(2,1,75),(3,2,64),(4,1,93);"
+  ].join("\n");
+  function loadScript(src) {
+    return new Promise(function (res, rej) {
+      var el = document.createElement("script");
+      el.src = src; el.onload = res; el.onerror = function () { rej(new Error("could not load " + src)); };
+      document.head.appendChild(el);
+    });
+  }
+  function fmtTable(res) {
+    if (!res.length) return "(no rows returned)";
+    return res.map(function (r) {
+      var head = r.columns.join(" | ");
+      var rule = r.columns.map(function (c) { return new Array(String(c).length + 1).join("-"); }).join("-+-");
+      var rows = r.values.map(function (v) { return v.map(function (x) { return x === null ? "NULL" : String(x); }).join(" | "); });
+      return [head, rule].concat(rows).join("\n");
+    }).join("\n\n");
+  }
+  function sqlRun(code) {
+    return loadScript("https://cdn.jsdelivr.net/npm/sql.js@1.10.2/dist/sql-wasm.js")
+      .then(function () {
+        if (!window.initSqlJs) throw new Error("sql.js did not load");
+        return window.initSqlJs({ locateFile: function (f) { return "https://cdn.jsdelivr.net/npm/sql.js@1.10.2/dist/" + f; } });
+      })
+      .then(function (SQL) {
+        var db = new SQL.Database();
+        db.run(SEED_SQL);
+        var out = [], err = "";
+        try { out = db.exec(code); } catch (e) { err = String((e && e.message) || e); }
+        db.close();
+        return { stdout: err ? "" : fmtTable(out), stderr: err, code: err ? 1 : 0, compiler: null };
+      });
+  }
+  var WB_LIST = null;
+  function wbList() {
+    if (WB_LIST) return Promise.resolve(WB_LIST);
+    return fetch("https://wandbox.org/api/list.json")
+      .then(function (r) { if (!r.ok) throw new Error("compiler list HTTP " + r.status); return r.json(); })
+      .then(function (l) { WB_LIST = l; return l; });
+  }
+  function wbPick(list, lang) {
+    var prefs = { "C++": ["gcc-13.2.0", "gcc-head"], "C#": ["mono-6.12.0.199", "mono-head"], "Python": ["cpython-3.14.10", "cpython-head"], "JavaScript": ["nodejs-20.17.0", "nodejs-head"] };
+    var want = prefs[lang] || [], i, hit;
+    for (i = 0; i < want.length; i++) {
+      hit = list.filter(function (x) { return x.name === want[i]; })[0];
+      if (hit) return hit;
+    }
+    return list.filter(function (x) { return x.language === lang; })[0] || null;
+  }
+  function wbRun(spec, code) {
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 60000) : null;
+    return wbList().then(function (list) {
+      var comp = wbPick(list, spec.wb);
+      if (!comp) throw new Error("no compiler available for " + spec.wb);
+      return fetch("https://wandbox.org/api/compile.json", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code: code, compiler: comp.name, options: spec.id === "cpp" ? "warning,c++17" : "" }),
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (r) {
+        if (r.status === 429) throw new Error("rate-limited");
+        if (!r.ok) return r.text().then(function (t) { throw new Error("HTTP " + r.status + ": " + t.slice(0, 200)); });
+        return r.json();
+      }).then(function (d) {
+        if (timer) clearTimeout(timer);
+        var ec = (d.status === null || d.status === "" || d.status === undefined) ? null : parseInt(d.status, 10);
+        var cerr = String(d.compiler_error || "").trim();
+        return {
+          stdout: d.program_output || "",
+          stderr: ((d.program_error || "") + (cerr ? (d.program_error ? "\n" : "") + cerr : "")).trim(),
+          code: isNaN(ec) ? null : ec,
+          compiler: comp.name + (comp.version ? " " + comp.version : "")
+        };
+      });
+    }).catch(function (e) { if (timer) clearTimeout(timer); throw e; });
+  }
+  function runLab() {
+    var id = defaultLabLang(), spec = langSpec(id), out = document.getElementById("labOut"), ar = L() === "ar";
+    if (!out) return;
+    var code = labCode(id);
+    if (spec.wb === null && id !== "sql") { out.innerHTML = '<div class="out-note">' + (ar ? "شوف المعاينة على اليمين." : "Use the preview on the right.") + "</div>"; return; }
+    var t0 = performance.now();
+    out.innerHTML = '<div class="out-note running">' + (ar ? "بيتشغّل…" : "Running…") + "</div>";
+    var p = id === "sql" ? sqlRun(code) : wbRun(spec, code);
+    p.then(function (r) {
+      var ms = Math.round(performance.now() - t0);
+      st.runOut = { id: id, ms: ms, code: r.code };
+      renderRunOut(out, id, r, ms, spec);
+    }).catch(function (err) {
+      var msg = String((err && err.message) || err);
+      var why = /rate-limited|429/.test(msg)
+        ? (ar ? "خدمة التشغيل مشغولة دلوقتي (rate limit). الكود بتاعك محفوظ زي ما هو." : "The run service is rate-limited right now. Your code is kept exactly as you typed it.")
+        : (ar ? "مش قادر أوصل لخدمة التشغيل. الكود بتاعك محفوظ زي ما هو." : "Could not reach the run service. Your code is kept exactly as you typed it.");
+      out.innerHTML = '<div class="out-err">' + esc(why) + '<div class="out-detail">' + esc(msg) + "</div></div>";
+    });
+  }
+  function renderRunOut(out, id, r, ms, spec) {
+    var ar = L() === "ar", ok = r.code === 0;
+    var head = '<div class="out-head"><span class="out-badge ' + (ok ? "ok" : "bad") + '">' + (ar ? "خروج " : "exit ") + (r.code == null ? "?" : r.code) + "</span>" +
+      '<span class="out-meta">' + ms + " ms · " + (r.compiler || (ar ? "SQLite في المتصفح" : "SQLite in the browser")) + "</span></div>";
+    var so = r.stdout ? '<pre class="out-stdout">' + esc(r.stdout) + "</pre>" : '<div class="out-none">' + (ar ? "(مفيش stdout)" : "(no stdout)") + "</div>";
+    var se = r.stderr ? '<div class="out-label">' + (ar ? "الأخطاء / المترجم" : "stderr / compiler") + '</div><pre class="out-stderr">' + esc(r.stderr) + "</pre>" : "";
+    out.innerHTML = head + so + se;
   }
 
   /* ---------- real week strip + real "pick up" card ---------- */
@@ -540,7 +728,9 @@
   function pickUpCard(ar) {
     var s = null;
     if (st.lastMark) s = D.subjects.filter(function (x) { return x.id === st.lastMark.sid; })[0] || null;
-    if (!s) s = D.subjects.filter(function (x) { return doneOf(x) > 0; })[0] || D.subjects[0];
+    var pool = activeSubjects();
+    if (!pool.length) pool = D.subjects;
+    if (!s) s = pool.filter(function (x) { return doneOf(x) > 0; })[0] || pool[0];
     var n = counts(s), done = doneOf(s), tot = n.l + n.sec;
     var started = done > 0;
     return '<div class="section-head"><h2>' + (ar ? (started ? "كمّل من حيث وقفت" : "ابدأ من هنا") : (started ? "CONTINUE WHERE YOU LEFT OFF" : "START HERE")) + "</h2></div>" +
@@ -688,7 +878,7 @@
     window.scrollTo(0, 0);
   }
 
-  function go(route) { st.route = route; save(); if (location.hash !== "#/" + route) location.hash = "#/" + route; else render(); }
+  function go(route) { st.route = route; if (route.indexOf("subject/") === 0) st.lastSubject = route.split("/")[1]; save(); if (location.hash !== "#/" + route) location.hash = "#/" + route; else render(); }
 
   function wire() {
     document.querySelectorAll("[data-go]").forEach(function (b) {
@@ -714,9 +904,19 @@
     if (wf) wf.onsubmit = function (e) {
       e.preventDefault();
       var wi = document.getElementById("whoInput");
-      st.student = (wi && wi.value || "").trim();
-      save(); render();
+      st.whoQuery = (wi && wi.value || "").trim();
+      render();
     };
+    document.querySelectorAll("[data-pick]").forEach(function (b) {
+      b.onclick = function () {
+        var v = b.getAttribute("data-pick");
+        if (v === "clear") { st.whoPick = null; render(); return; }
+        var parts = v.split("|");
+        var row = searchLists(st.whoQuery).filter(function (r) { return r.key === parts[0] && String(r.lab) === parts[1] && r.start === parts[2] && String(r.n) === parts[3]; })[0];
+        st.whoPick = row ? { key: row.key, lab: row.lab, start: row.start, end: row.end, n: row.n, name: row.name } : null;
+        render();
+      };
+    });
     var fab = document.querySelector('[data-chat="toggle"]');
     if (fab) fab.onclick = function () { st.chatOpen = true; save(); renderChat(); wireChatActs(); var i0 = document.getElementById("chatInput"); if (i0) i0.focus(); };
     var cxl = document.querySelector('[data-chat="close"]');
@@ -759,7 +959,24 @@
     // lab
     wireLab();
     var rl = document.getElementById("resetLab");
-    if (rl) rl.onclick = function () { st.lab = { html: D.lab.html, css: D.lab.css }; save(); render(); };
+    if (rl) rl.onclick = function () {
+      var id = defaultLabLang();
+      if (id === "html") st.lab = { html: D.lab.html, css: D.lab.css };
+      else delete st.labCodes[id];
+      save(); render();
+    };
+    var rlb = document.getElementById("runLab");
+    if (rlb) rlb.onclick = function () { runLab(); };
+    document.querySelectorAll("[data-lang]").forEach(function (b) {
+      b.onclick = function () { st.labLang = b.getAttribute("data-lang"); save(); render(); };
+    });
+    document.querySelectorAll("[data-labfor]").forEach(function (b) {
+      b.onclick = function () {
+        var sid = b.getAttribute("data-labfor");
+        var hit = LAB_LANGS.filter(function (l) { return l.subj === sid; })[0];
+        st.labLang = hit ? hit.id : "cpp"; save(); go("lab");
+      };
+    });
     var cw = document.getElementById("checkWork");
     if (cw) cw.onclick = function () { renderChecks(true); };
     var rp = document.getElementById("reloadPv");
