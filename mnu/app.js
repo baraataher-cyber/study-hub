@@ -129,13 +129,13 @@
     document.getElementById("sidebar").innerHTML =
       '<div class="brand"><div class="brand-mark">MNU</div><div><div class="brand-title">' + (L2 === "ar" ? "MNU مركز الدراسة" : "MNU STUDY HUB") + '</div><div class="brand-sub">' + T(D.brandSub) + "</div></div></div>" +
       '<div class="uni"><b>' + T(D.uni) + "</b><span>" + T(D.faculty) + "</span></div>" +
-      '<nav class="nav">' +
+      '<nav class="nav nav-main">' +
       navItem("home", "home", L2 === "ar" ? "الرئيسية" : "Home") +
       navItem("exams", "cal", L2 === "ar" ? "جدول الامتحانات" : "Exam schedule") +
       navItem("lab", "flask", L2 === "ar" ? "معمل الكود" : "Coding lab") +
       "</nav>" +
       '<div class="side-label">' + (L2 === "ar" ? "المواد" : "Subjects") + "</div>" +
-      '<nav class="nav">' + subj + "</nav>" +
+      '<nav class="nav nav-subj">' + subj + "</nav>" +
       '<div class="side-label plan-label">' + (L2 === "ar" ? "خطة دراستك" : "Your study plan") + "</div>" +
       '<div class="plan">' + plan + "</div>" +
       '<div class="night-card"><span class="moon">' + I.moon + "</span><p>" + (L2 === "ar" ? "شوية تقدّم كل يوم بيوصلوا بعيد." : "A little progress goes a long way.") + '</p><span class="tiny">' + (L2 === "ar" ? "إنت قدها" : "You've got this") + "</span></div>";
@@ -150,6 +150,15 @@
     lab: [{ t: { en: "MNU Study Hub", ar: "مركز الدراسة" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "Coding lab", ar: "معمل الكود" } }]
   };
   function signedIn() { return !!(window.MNUAUTH && window.MNUAUTH.user && window.MNUAUTH.user()); }
+  function layoutChrome() {
+    var sb = document.getElementById("sidebar"), tb = document.getElementById("topbar");
+    var main = document.querySelector(".main"), view = document.getElementById("view");
+    if (!sb || !tb || !main || !view) return;
+    var phone = window.matchMedia("(max-width:700px)").matches;
+    if (phone) { if (tb.parentNode !== sb) sb.appendChild(tb); }
+    else if (tb.parentNode !== main) main.insertBefore(tb, view);
+  }
+  window.addEventListener("resize", function () { layoutChrome(); });
   function renderTopbar() {
     var base = st.route.split("/")[0] === "subject" ? "home" : st.route;
     var items = (CRUMBS[base] || CRUMBS.home).slice();
@@ -1033,7 +1042,7 @@
   /* ---------- render ---------- */
   function render() {
     var base = st.route.split("/")[0];
-    renderSidebar(); renderTopbar();
+    renderSidebar(); layoutChrome(); renderTopbar();
     var v = document.getElementById("view");
     if (base === "home") v.innerHTML = viewHome();
     else if (base === "web") v.innerHTML = viewWeb();

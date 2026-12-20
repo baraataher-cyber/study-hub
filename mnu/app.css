@@ -564,7 +564,13 @@ html[data-theme="light"] .ed-status{background:#1E2024}
 /* ---------- phone pass (<=700px): compact header, bigger tap targets, full-width cards ---------- */
 @media (max-width:700px){
   /* sidebar becomes a compact scrollable header instead of a 450px block */
-  .sidebar{position:static;width:100%;height:auto;flex:none;gap:7px;padding:9px 12px 8px;border-right:0;border-bottom:1px solid var(--line);overflow:visible}
+  .sidebar{position:sticky;top:0;z-index:40;width:100%;height:auto;flex:none;background:var(--paper);
+    display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 8px;padding:6px 12px 8px;
+    border-right:0;border-bottom:1px solid var(--line);overflow:visible}
+  .brand{grid-column:1;grid-row:1}
+  .nav-main{grid-column:1/-1;grid-row:2;display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:0}
+  .nav-subj{grid-column:1/-1;grid-row:3;display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:0}
+  .side-label{display:none}
   html[dir="rtl"] .sidebar{border-left:0;border-bottom:1px solid var(--line)}
   .brand{padding:0 0 6px;gap:9px}
   .brand-mark{width:30px;height:30px;font-size:10px}
@@ -581,6 +587,8 @@ html[data-theme="light"] .ed-status{background:#1E2024}
 
   /* topbar stays but slimmer, and its controls become thumb-sized */
   .topbar{height:auto;flex:0 0 auto;min-height:52px;padding:4px 12px;gap:8px;position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--line)}
+  .sidebar .topbar{grid-column:2;grid-row:1;position:static;min-height:0;padding:0;border:0;background:none;gap:6px;justify-content:flex-end}
+  .sidebar .topbar .crumbs{display:none}
   .crumbs{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
   .saved{display:none}
   .icon-btn{width:44px;height:44px;border-radius:10px}
