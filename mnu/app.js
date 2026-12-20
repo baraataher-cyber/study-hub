@@ -180,7 +180,7 @@
       '<button class="mnu-acct-btn" id="acctBtn" type="button"></button>' +
       "</div>";
     document.getElementById("themeBtn").onclick = function () { st.theme = st.theme === "dark" ? "light" : "dark"; applyTheme(); save(); renderTopbar(); };
-    document.getElementById("langBtn").onclick = function () { st.lang = st.lang === "ar" ? "en" : "ar"; applyLang(); render(); };
+    document.getElementById("langBtn").onclick = function () { st.lang = st.lang === "ar" ? "en" : "ar"; save(); applyLang(); render(); if (window.MNU_REBUILD_WELCOME) { try { window.MNU_REBUILD_WELCOME(); } catch (e) {} } };
     var ab = document.getElementById("acctBtn");
     if (ab) ab.onclick = function () { if (window.MNUAUTH) window.MNUAUTH.open(); };
     if (window.MNUAUTH && window.MNUAUTH.paintChip) window.MNUAUTH.paintChip();
@@ -1557,6 +1557,12 @@
       showWelcome();
     })();
   }
+  window.MNU_REBUILD_WELCOME = function () {
+    var w = document.getElementById("welcomeWrap");
+    if (!w || w.className.indexOf("on") < 0) return;
+    w.parentNode.removeChild(w);
+    showWelcome();
+  };
   setTimeout(bootWelcome, 500);
 
   /* ---------- boot ---------- */
