@@ -151,6 +151,9 @@
     lab: [{ t: { en: "MNU Study Hub", ar: "مركز الدراسة" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "Try code", ar: "جرّب كود" } }]
   };
   function signedIn() { return !!(window.MNUAUTH && window.MNUAUTH.user && window.MNUAUTH.user()); }
+  /* The owner area link exists only for the owner's account. No one else gets a
+     link to it, and the page itself still checks the account server-side. */
+  function isOwnerNow() { try { return !!(window.MNUAUTH && window.MNUAUTH.isOwner && window.MNUAUTH.isOwner()); } catch (e) { return false; } }
   function layoutChrome() {
     var sb = document.getElementById("sidebar"), main = document.querySelector(".main"), view = document.getElementById("view");
     if (!sb || !main || !view) return;
@@ -175,6 +178,7 @@
       '<div class="crumbs">' + crumbs + "</div>" +
       '<div class="topbar-right">' +
       '<span class="saved" title="' + (signedIn() ? (L() === "ar" ? "بيتحفظ على حسابك" : "Saved to your account") : (L() === "ar" ? "بيتحفظ في المتصفح ده بس" : "Stored in this browser only")) + '"><i class="dot"></i>' + (signedIn() ? (L() === "ar" ? "التقدّم محفوظ على حسابك" : "Progress saved to your account") : (L() === "ar" ? "التقدّم محفوظ على الجهاز ده" : "Progress saved on this device")) + "</span>" +
+      (isOwnerNow() ? '<a class="owner-link" href="owner.html" title="' + (L() === "ar" ? "صفحة المالك" : "Owner area") + '"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6l7-3z"/></svg><span>' + (L() === "ar" ? "المالك" : "Owner") + "</span></a>" : "") +
       '<button class="icon-btn" id="themeBtn" aria-label="theme">' + (st.theme === "dark" ? I.sun : I.moon) + "</button>" +
       '<button class="lang-btn" id="langBtn">' + I.globe + "<span>" + (L() === "ar" ? "English" : "العربية") + "</span></button>" +
       '<button class="mnu-acct-btn" id="acctBtn" type="button"></button>' +
