@@ -564,6 +564,9 @@ Create a heading Our Services (h1) with class page-title, a div with class servi
       });
     });
     /* ---- tag / property suggestions while typing (VS Code style) ---- */
+    var BOILER = '<!DOCTYPE html>\n<html lang="en">\n<head>\n    <meta charset="UTF-8">\n' +
+      '    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <title>Document</title>\n</head>\n' +
+      '<body>\n    \n</body>\n</html>';
     var TAGS = [['!', 'page skeleton', 'هيكل الصفحة'], ['html', 'the page', 'الصفحة'], ['head', 'hidden info', 'معلومات مخفية'],
       ['body', 'everything visible', 'كل الظاهر'], ['title', 'tab name', 'اسم التاب'], ['meta', 'charset', 'ترميز الحروف'],
       ['link', 'connect a CSS file', 'ربط ملف CSS'], ['style', 'inline CSS', 'CSS جوه الصفحة'], ['script', 'JavaScript', 'جافاسكريبت'],
@@ -625,7 +628,7 @@ Create a heading Our Services (h1) with class page-title, a div with class servi
       var start = pos - m0[0].length;
       var ins, caret;
       if (picker.kind === 'tag') {
-        if (it[0] === '!') { ins = '<!DOCTYPE html>'; caret = ins.length; }
+        if (it[0] === '!') { ins = BOILER; caret = start + ins.indexOf('<body>\n') + '<body>\n'.length + 4; }
         else {
           var voidTag = VOID.indexOf(it[0]) >= 0;
           ins = '<' + it[0] + '>' + (voidTag ? '' : '</' + it[0] + '>');
@@ -648,6 +651,11 @@ Create a heading Our Services (h1) with class page-title, a div with class servi
       var mTag = /<([a-zA-Z!][\w-]*)?$/.exec(line);
       var mProp = /^\s*([a-z-]+)$/.exec(line);
       var q, list;
+      if (cur === 'index.html' && /^\s*!$/.test(line)) {
+        picker = { kind: 'tag', match: ['!'] };
+        items = [['!', 'HTML5 boilerplate', 'هيكل صفحة HTML5 كامل']];
+        act = 0; paint(); return;
+      }
       if (cur === 'index.html' && mTag) {
         q = (mTag[1] || '').toLowerCase();
         list = TAGS.filter(function (t) { return t[0].indexOf(q) === 0; });
