@@ -454,13 +454,19 @@
     }
   }
 
+  function notifySeats() {
+    if (typeof window.MNU_SEATS_AUTH_CHANGED === "function") {
+      window.MNU_SEATS_AUTH_CHANGED(S.user ? S.user.uid : null);
+    }
+  }
+
   function onUser(u) {
     S.resolved = true;
     var was = S.user;
     S.user = u || null;
     paint();
-    if (!u) { S.appliedFor = null; return; }
-    if (was && was.uid !== u.uid) { S.appliedFor = null; try { if (typeof window.mnuClearSeats === "function") window.mnuClearSeats(); } catch (e) {} }
+    if (!u) { S.appliedFor = null; notifySeats(); return; }
+    if (was && was.uid !== u.uid) S.appliedFor = null;
     if (!was) {
       var prevUid = null;
       try { prevUid = localStorage.getItem(LS_UID); } catch (e) {}
@@ -468,6 +474,7 @@
         try { if (typeof window.MNU_RESET_LOCAL_KEEP_UI === "function") window.MNU_RESET_LOCAL_KEEP_UI(); } catch (e) {}
       }
     }
+    notifySeats();
     ensureProfile(u);
     var lastUid = null;
     try { lastUid = localStorage.getItem(LS_UID); } catch (e) {}
@@ -557,7 +564,7 @@
     S.user = null;
     S.appliedFor = null;
     S.profile = { nameAr: "", nameEn: "" };
-    try { if (typeof window.mnuClearSeats === "function") window.mnuClearSeats(); } catch (e) {}
+    notifySeats();
     try { if (typeof window.MNU_RESET_LOCAL_KEEP_UI === "function") window.MNU_RESET_LOCAL_KEEP_UI(); } catch (e) {}
     paint();
     close();

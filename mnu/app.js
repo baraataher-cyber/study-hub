@@ -715,14 +715,35 @@
   function nameTokens(s) {
     return normAr(s).split(" ").filter(function (t) { return t && !/^[0-9]+$/.test(t); });
   }
-  function hasLists() { return typeof EXAM_LISTS !== "undefined" && EXAM_LISTS && Object.keys(EXAM_LISTS).length > 0; }
-  var seatsRepainted = false;
-  function ensureSeats() {
-    if (!signedIn()) return;
-    if (typeof mnuLoadSeats !== "function") return;
-    if (typeof mnuHasSeats === "function" && mnuHasSeats()) return;
-    mnuLoadSeats().then(function (ok) { if (ok && !seatsRepainted) { seatsRepainted = true; render(); } });
+  function hasLists() { return signedIn() && typeof mnuHasSeats === "function" && mnuHasSeats(); }
+  var seatsUid = null;
+  var seatsRequest = null;
+  function repaintSeats() {
+    if (st.route !== "exams") return;
+    var scroll = window.scrollY;
+    render();
+    window.scrollTo(0, scroll);
   }
+  function ensureSeats() {
+    if (!signedIn() || typeof mnuLoadSeats !== "function" || MNU_SEATS_STATE !== "idle") return;
+    var request = mnuLoadSeats();
+    seatsRequest = request;
+    request.then(function () {
+      if (seatsRequest !== request || !signedIn()) return;
+      seatsRequest = null;
+      repaintSeats();
+    });
+  }
+  window.MNU_SEATS_AUTH_CHANGED = function (uid) {
+    if (uid === seatsUid) return;
+    seatsUid = uid;
+    seatsRequest = null;
+    st.whoQuery = "";
+    st.whoPick = null;
+    if (typeof mnuClearSeats === "function") mnuClearSeats();
+    repaintSeats();
+    ensureSeats();
+  };
   function searchLists(q) {
     if (!hasLists()) return [];
     var toks = nameTokens(q);
@@ -902,10 +923,11 @@
         "</div>";
     }
     if (!hasLists()) {
-      ensureSeats();
+      var failed = typeof MNU_SEATS_STATE !== "undefined" && MNU_SEATS_STATE === "error";
       return '<div class="card who">' +
-        '<div class="who-head"><span class="kicker">' + (ar ? "كشوف الامتحانات" : "SEATING LISTS") + '</span><h3>' + (ar ? "بجيب الكشوف…" : "Loading the lists…") + "</h3></div>" +
-        '<div class="who-note">' + I.info + "<p>" + (ar ? "الكشوف بتتحمّل على حسابك. لو فضلت كده، حدّث الصفحة." : "The lists load with your account. If this stays, reload the page.") + "</p></div>" +
+        '<div class="who-head"><span class="kicker">' + (ar ? "كشوف الامتحانات" : "SEATING LISTS") + '</span><h3 aria-live="polite">' +
+        (failed ? (ar ? "الكشوف ما اتحمّلتش" : "Could not load the seating lists") : (ar ? "بجيب الكشوف…" : "Loading the lists…")) + "</h3></div>" +
+        (failed ? '<button class="btn btn-primary btn-sm" type="button" id="whoRetry">' + (ar ? "حاول تاني" : "Try again") + '</button>' : "") +
         "</div>";
     }
     var q = st.whoQuery || "";
@@ -1428,6 +1450,8 @@
     });
     var wsi = document.getElementById("whoSignIn");
     if (wsi) wsi.onclick = function () { if (window.MNUAUTH) window.MNUAUTH.open(); };
+    var retry = document.getElementById("whoRetry");
+    if (retry) retry.onclick = function () { mnuClearSeats(); repaintSeats(); };
     var wf = document.getElementById("whoForm");
     if (wf) wf.onsubmit = function (e) {
       e.preventDefault();
