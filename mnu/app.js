@@ -364,7 +364,7 @@
     }).join("");
     var week = weekStrip(ar);
     return '<div class="eyebrow">' + (ar ? "ابدأ من هنا" : "STUDY SPACE") + "</div>" +
-      '<h1 class="h">' + T(g) + '</h1>' +
+      '<h1 class="h">' + esc(T(g)) + '</h1>' +
       '<p class="sub">' + (ar ? "تحت: امتحانك الجاي، امتى وفين، والباقي عليه كام — وزرار يوديك لمادة الامتحان على طول." : "Below: your next exam, when and where, how long is left, and a button that opens that subject.") + "</p>" +
       nextExamCard(ar) + planCard(ar) +
       '<div class="section-head"><h2>' + (ar ? "موادك" : "YOUR SUBJECTS") + '</h2><span class="meta">' + (ar ? "التقدّم من علاماتك إنت" : "Progress from your own ticks") + "</span></div>" +

@@ -505,9 +505,10 @@
       S.profile = { nameAr: String(cur.nameAr || "").trim(), nameEn: String(cur.nameEn || "").trim() };
       paint();
       if (!hasName()) setTimeout(maybeNameStep, 250);
+      var rawName = String(u.displayName || cur.name || "").trim().slice(0, 60);
       var patch = {
         email: u.email || "",
-        name: (u.displayName || cur.name || ""),
+        name: nameOk(rawName) ? rawName : "",
         lastSeen: db.serverTimestamp()
       };
       if (!snap.exists()) patch.createdAt = db.serverTimestamp();
@@ -583,10 +584,10 @@
         var v = d.data() || {};
         rows.push({
           uid: d.id,
-          name: v.name || "",
-          nameAr: v.nameAr || "",
-          nameEn: v.nameEn || "",
-          email: v.email || "",
+          name: String(v.name || "").slice(0, 60),
+          nameAr: String(v.nameAr || "").slice(0, 60),
+          nameEn: String(v.nameEn || "").slice(0, 60),
+          email: String(v.email || "").slice(0, 120),
           createdAt: v.createdAt && v.createdAt.toDate ? v.createdAt.toDate().toISOString() : "",
           lastSeen: v.lastSeen && v.lastSeen.toDate ? v.lastSeen.toDate().toISOString() : ""
         });
