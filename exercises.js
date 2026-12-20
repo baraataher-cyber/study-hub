@@ -1,4 +1,4 @@
-window.SQLEX = {
+window.SQEX = {
   'db:5-6': {
     sizeEn: '0.7 MB, once',
     sizeAr: '٠٫٧ ميجا، مرة واحدة',
