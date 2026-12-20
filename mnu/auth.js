@@ -71,7 +71,13 @@
     ".mnu-names{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line2);margin:14px 0 0;padding-top:12px}",
     ".mnu-names label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--muted)}",
     ".mnu-names input{height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:12.5px}",
-    ".mnu-names .mnu-out{align-self:flex-start;height:30px}"
+    ".mnu-names .mnu-out{align-self:flex-start;height:30px}",
+    ".mnu-or{display:flex;align-items:center;gap:8px;margin:12px 0 10px;color:var(--faint);font-size:10.5px}",
+    ".mnu-or::before,.mnu-or::after{content:\"\";flex:1;height:1px;background:var(--line2)}",
+    ".mnu-g{width:100%;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:12.5px;display:flex;align-items:center;justify-content:center;gap:8px}",
+    ".mnu-g:hover{background:var(--card3)}",
+    ".mnu-g[disabled]{opacity:.6}",
+    ".mnu-g svg{width:15px;height:15px;flex:0 0 15px}"
   ].join("");
   function injectCss() {
     if ($("mnuAcctCss")) return;
@@ -100,6 +106,11 @@
           '<div class="mnu-err" id="mnuErr" role="alert"></div>' +
           '<button type="submit" class="mnu-go" id="mnuGo"></button>' +
         '</form>' +
+        '<div class="mnu-or" id="mnuOr"></div>' +
+        '<button type="button" class="mnu-g" id="mnuGoogle">' +
+          '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.2 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-2.8-.4-4.1H24v8.5h12.5c-.3 2.1-1.6 5.2-4.6 7.3l7.5 5.8c4.5-4.1 6.7-10.1 6.7-17.5z"/><path fill="#FBBC05" d="M10.4 28.7A14.6 14.6 0 0 1 9.6 24c0-1.6.3-3.2.8-4.7l-7.8-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.8-5.9l-7.5-5.8c-2 1.4-4.8 2.4-8.3 2.4-6.3 0-11.7-3.7-13.6-9.8l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>' +
+          '<span id="mnuGoogleTxt"></span>' +
+        '</button>' +
         '<div class="mnu-names mnu-hide" id="mnuNames">' +
           '<label>' + tr("Name in Arabic", "الاسم بالعربي") + '<input id="mnuNameAr" type="text" autocomplete="off" dir="rtl"></label>' +
           '<label>' + tr("Name in English", "الاسم بالإنجليزي") + '<input id="mnuNameEn" type="text" autocomplete="off" dir="ltr"></label>' +
@@ -115,6 +126,8 @@
     $("mnuTabUp").onclick = function () { setMode("up"); };
     $("mnuForm").onsubmit = submit;
     $("mnuSignOut").onclick = function () { signOut(); };
+    $("mnuGoogle").onclick = doGoogle;
+    buildNameStep();
     $("mnuSaveNames").onclick = function () {
       var ar = ($("mnuNameAr").value || "").trim(), en = ($("mnuNameEn").value || "").trim();
       saveNames({ nameAr: ar, nameEn: en }).then(function (ok) {
@@ -144,6 +157,8 @@
     $("mnuTabUp").textContent = tr("Create account", "حساب جديد");
     $("mnuNote").textContent = tr("You can keep studying without an account — progress then stays on this device only.", "تقدر تذاكر من غير حساب عادي — بس التقدّم وقتها بيتحفظ على الجهاز ده بس.");
     $("mnuSignOut").textContent = tr("Sign out", "خروج");
+    $("mnuOr").textContent = tr("or", "أو");
+    $("mnuGoogleTxt").textContent = tr("Continue with Google", "المتابعة بجوجل");
     setMode(S.mode);
   }
 
@@ -154,6 +169,8 @@
     var u = S.user;
     $("mnuForm").className = u ? "mnu-f mnu-hide" : "mnu-f";
     document.querySelector(".mnu-tabs").className = u ? "mnu-tabs mnu-hide" : "mnu-tabs";
+    $("mnuOr").className = u ? "mnu-or mnu-hide" : "mnu-or";
+    $("mnuGoogle").className = u ? "mnu-g mnu-hide" : "mnu-g";
     $("mnuSub").className = u ? "mnu-sub mnu-hide" : "mnu-sub";
     $("mnuWho").className = u ? "mnu-who" : "mnu-who mnu-hide";
     var nw = $("mnuNames");
@@ -191,9 +208,13 @@
       "auth/missing-password": ["Type your password.", "اكتب كلمة السر."],
       "auth/too-many-requests": ["Too many tries. Wait a minute, then try again.", "محاولات كتير. استنى دقيقة وجرب تاني."],
       "auth/network-request-failed": ["Network problem. Check the connection and try again.", "مشكلة في الشبكة. اتأكد من الاتصال وجرب تاني."],
-      "auth/operation-not-allowed": ["Email sign-in is not switched on for this project yet.", "تسجيل الدخول بالإيميل لسه مش مفعّل في المشروع."],
+      "auth/operation-not-allowed": ["This sign-in method is not switched on for this project yet.", "طريقة الدخول دي لسه مش مفعّلة في المشروع."],
       "auth/unauthorized-domain": ["This address is not allowed for sign-in yet.", "العنوان ده لسه مش مسموح بيه لتسجيل الدخول."],
-      "auth/popup-blocked": ["The browser blocked the Google window. Allow pop-ups and try again.", "المتصفح منع نافذة جوجل. اسمح بالنوافذ المنبثقة وجرب تاني."]
+      "auth/popup-blocked": ["The browser blocked the Google window. Allow pop-ups and try again.", "المتصفح منع نافذة جوجل. اسمح بالنوافذ المنبثقة وجرب تاني."],
+      "auth/popup-closed-by-user": ["The Google window was closed before finishing.", "نافذة جوجل اتقفلت قبل ما تخلص."],
+      "auth/cancelled-popup-request": ["Another Google window is already open.", "فيه نافذة جوجل مفتوحة بالفعل."],
+      "auth/account-exists-with-different-credential": ["There is already an account with this email. Sign in with your email and password instead.", "فيه حساب بالإيميل ده بالفعل. سجّل دخول بالإيميل وكلمة السر."],
+      "auth/credential-already-in-use": ["This Google account is already used for another sign-in.", "حساب جوجل ده مستخدم بالفعل."]
     };
     var pair = map[c];
     if (pair) return tr(pair[0], pair[1]);
@@ -231,6 +252,98 @@
     }
     S.busy = false;
     $("mnuGo").disabled = false;
+  }
+
+  /* ---------------- Google sign-in ---------------- */
+  async function doGoogle() {
+    if (S.busy) return;
+    if (!S.m || !S.auth) {
+      if ($("mnuErr")) $("mnuErr").textContent = tr("Sign-in is not available right now.", "تسجيل الدخول مش متاح دلوقتي.");
+      return;
+    }
+    S.busy = true;
+    var g = $("mnuGoogle");
+    if (g) g.disabled = true;
+    if ($("mnuErr")) $("mnuErr").textContent = "";
+    try {
+      await signInGoogle();
+      close();
+    } catch (e) {
+      if ($("mnuErr")) $("mnuErr").textContent = msg(e);
+    }
+    S.busy = false;
+    if (g) g.disabled = false;
+  }
+
+  /* ---------------- name step: shown once the student is signed in and has no name yet ---------------- */
+  function buildNameStep() {
+    if ($("mnuNameWrap")) return;
+    var w = document.createElement("div");
+    w.id = "mnuNameWrap";
+    w.className = "mnu-wrap";
+    w.innerHTML =
+      '<div class="mnu-card" role="dialog" aria-modal="true" aria-labelledby="mnuStepTitle">' +
+        '<button class="mnu-x" id="mnuStepClose" aria-label="close">&times;</button>' +
+        '<h3 id="mnuStepTitle"></h3>' +
+        '<p class="mnu-sub" id="mnuStepSub"></p>' +
+        '<div class="mnu-f">' +
+          '<label id="mnuStepArL"></label>' +
+          '<label id="mnuStepEnL"></label>' +
+          '<div class="mnu-err" id="mnuStepErr" role="alert"></div>' +
+          '<button type="button" class="mnu-go" id="mnuStepSave"></button>' +
+        '</div>' +
+        '<p class="mnu-note" id="mnuStepNote"></p>' +
+      '</div>';
+    document.body.appendChild(w);
+    w.addEventListener("click", function (e) { if (e.target === w) closeNameStep(); });
+    $("mnuStepClose").onclick = closeNameStep;
+    $("mnuStepSave").onclick = saveStep;
+  }
+
+  function hasName() {
+    var p = S.profile || {};
+    return !!(String(p.nameAr || "").trim() || String(p.nameEn || "").trim());
+  }
+
+  function openNameStep() {
+    if (!S.user || hasName()) return;
+    injectCss();
+    buildNameStep();
+    $("mnuStepTitle").textContent = tr("Your name", "اسمك");
+    $("mnuStepSub").textContent = tr(
+      "Write your real name the way it is written on the seating lists, so your classmates find you when they search for you.",
+      "اكتب اسمك الحقيقي زي ما هو مكتوب في كشف المادة، عشان زمايلك يلاقوك لما يدوروا عليك.");
+    $("mnuStepArL").innerHTML = tr("Your real name in Arabic", "اسمك الحقيقي بالعربي") + '<input id="mnuStepAr" type="text" dir="rtl" autocomplete="off">';
+    $("mnuStepEnL").innerHTML = tr("Your real name in English", "اسمك الحقيقي بالإنجليزي") + '<input id="mnuStepEn" type="text" dir="ltr" autocomplete="off">';
+    $("mnuStepSave").textContent = tr("Save my name", "احفظ اسمي");
+    $("mnuStepNote").textContent = tr("You can change it later from the account button.", "تقدر تعدّله بعدين من زرار الحساب.");
+    $("mnuStepErr").textContent = "";
+    $("mnuStepAr").value = (S.profile.nameAr || "");
+    $("mnuStepEn").value = (S.profile.nameEn || "");
+    if (!S.profile.nameEn && S.user.displayName) $("mnuStepEn").value = String(S.user.displayName).trim();
+    $("mnuNameWrap").className = "mnu-wrap on";
+    setTimeout(function () { var f = $("mnuStepAr"); if (f) f.focus(); }, 60);
+  }
+
+  function closeNameStep() {
+    if ($("mnuNameWrap")) $("mnuNameWrap").className = "mnu-wrap";
+  }
+
+  function maybeNameStep() {
+    if (!S.user || hasName()) return;
+    openNameStep();
+  }
+
+  function saveStep() {
+    var ar = ($("mnuStepAr").value || "").trim(), en = ($("mnuStepEn").value || "").trim();
+    if (!ar && !en) { $("mnuStepErr").textContent = tr("Write your name first.", "اكتب اسمك الأول."); return; }
+    $("mnuStepSave").disabled = true;
+    saveNames({ nameAr: ar, nameEn: en }).then(function (ok) {
+      $("mnuStepSave").disabled = false;
+      if (!ok) { $("mnuStepErr").textContent = tr("Could not save the name. Try again.", "مش عارف أحفظ الاسم. جرب تاني."); return; }
+      closeNameStep();
+      try { window.dispatchEvent(new Event("hashchange")); } catch (e) {}
+    });
   }
 
   /* ---------------- chip in the top bar ---------------- */
@@ -328,6 +441,7 @@
       var cur = snap.exists() ? (snap.data() || {}) : {};
       S.profile = { nameAr: String(cur.nameAr || "").trim(), nameEn: String(cur.nameEn || "").trim() };
       paint();
+      if (!hasName()) setTimeout(maybeNameStep, 250);
       var patch = {
         email: u.email || "",
         name: (u.displayName || cur.name || ""),
@@ -431,6 +545,7 @@
     close: close,
     signOut: signOut,
     signInGoogle: signInGoogle,
+    nameStep: openNameStep,
     paintChip: paintChip,
     queueSave: queueSave,
     user: function () { return S.user; },
