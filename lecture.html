@@ -330,7 +330,20 @@ table.exd th{color:var(--ink-2);font-weight:600}
 
   /* ---------- stage two: a real run on Judge0 ---------- */
 
-  var JUDGE='https://ce.judge0.com/submissions?base64_encoded=false&wait=true';
+  var JUDGE='https://ce.judge0.com/submissions?base64_encoded=true&wait=true';
+  function b64(str){
+    var bytes=new TextEncoder().encode(String(str)), bin='';
+    for(var i=0;i<bytes.length;i++) bin+=String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function unb64(v){
+    if(!v) return '';
+    try{
+      var bin=atob(v), bytes=new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+      return new TextDecoder('utf-8').decode(bytes);
+    }catch(e){ return ''; }
+  }
   var busy=false;
 
   function judge(){
@@ -347,7 +360,7 @@ table.exd th{color:var(--ink-2);font-weight:600}
     fetch(JUDGE,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({source_code:src, language_id:ex.langId}),
+      body:JSON.stringify({source_code:b64(src), language_id:ex.langId}),
       signal: ctrl?ctrl.signal:undefined
     }).then(function(r){
       if(timer) clearTimeout(timer);
@@ -371,7 +384,7 @@ table.exd th{color:var(--ink-2);font-weight:600}
 
   function show(d){
     var st=d.status||{}, id=st.id;
-    var so=d.stdout||'', se=d.stderr||'', co=d.compile_output||'', msg=d.message||'';
+    var so=unb64(d.stdout), se=unb64(d.stderr), co=unb64(d.compile_output), msg=unb64(d.message);
     if(id===6 || (co && !so)){
       out.innerHTML='<span class="err">'+esc(co||'compile error')+'</span>';
       note2('This is a compile error: the compiler could not build your code. It is a problem in the code, not in the connection.',
