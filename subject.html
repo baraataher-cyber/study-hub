@@ -9,7 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261220k">
+<link rel="stylesheet" href="styles.css?v=20261220l">
+<script src="icons.js?v=20261220n"></script>
 <script src="lang.js?v=20261220d"></script>
 <style>
 textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;border-bottom:1px solid var(--line-soft);padding:11px 13px;
@@ -32,7 +33,7 @@ textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;bor
     </div>
     <div class="tools">
       <button class="langbtn" type="button" aria-label="Switch to English">English</button>
-      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" data-al-en="Toggle dark mode" data-al-ar="الوضع الليلي"><span class="nt">☾</span></button>
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" data-al-en="Toggle dark mode" data-al-ar="الوضع الليلي"><span class="nt" data-ic="moon"></span></button>
       <button class="login" type="button" data-login data-label="Sign in" data-label-en="Sign in" data-label-ar="تسجيل الدخول"><span class="en">Sign in</span><span class="ar" lang="ar" dir="rtl">تسجيل الدخول</span></button>
     </div>
   </header>
@@ -187,7 +188,7 @@ console.log(next());</textarea>
   var KEY='studyhub.theme.v1', root=document.documentElement, btn=document.getElementById('theme-toggle');
   function stored(){ try { return localStorage.getItem(KEY); } catch(e){ return null; } }
   function apply(t){ if(t){ root.setAttribute('data-theme',t); } else { root.removeAttribute('data-theme'); }
-    if(btn) btn.textContent = (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) ? '☀' : '☾'; }
+    if(btn) btn.innerHTML = (window.SHI?window.SHI.svg((t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) ? 'sun' : 'moon'):''); }
   apply(stored());
   if(btn) btn.addEventListener('click', function(){
     var now=root.getAttribute('data-theme');

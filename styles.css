@@ -20,6 +20,14 @@ body{
 }
 body[lang="en"]{font-family:Inter,system-ui,-apple-system,sans-serif;font-size:14.5px;line-height:24px}
 a{color:inherit}
+/* one icon set: 24px box, 2px stroke, drawn in the ink colour */
+.ic{width:24px;height:24px;display:block}
+.ico{display:grid;place-items:center;width:24px;height:24px;color:var(--ink-2);flex:0 0 auto}
+.st-ic{display:inline-grid;place-items:center;width:24px;height:24px;color:var(--ink-2);vertical-align:-6px}
+.theme-btn .ic{width:24px;height:24px}
+.theme-btn{display:grid;place-items:center}
+.yes .ic{color:var(--accent)}
+.no .ic{color:var(--ink-2)}
 /* states live here once, not per component */
 a,button,[role="link"],.qlink,.submini,.node{transition:background-color .15s ease,color .15s ease,border-color .15s ease,transform .12s ease}
 a:hover,button:hover:not([disabled]),[role="link"]:hover{color:var(--accent)}

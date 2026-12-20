@@ -9,7 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261220k">
+<link rel="stylesheet" href="styles.css?v=20261220l">
+<script src="icons.js?v=20261220n"></script>
 <script src="lang.js?v=20261220d"></script>
 </head>
 <body>
@@ -26,7 +27,7 @@
     </div>
     <div class="tools">
       <button class="langbtn" type="button" aria-label="Switch to English">English</button>
-      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" data-al-en="Toggle dark mode" data-al-ar="الوضع الليلي" title="Dark mode" data-ti-en="Dark mode" data-ti-ar="الوضع الليلي"><span class="nt">☾</span></button>
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" data-al-en="Toggle dark mode" data-al-ar="الوضع الليلي" title="Dark mode" data-ti-en="Dark mode" data-ti-ar="الوضع الليلي"><span class="nt" data-ic="moon"></span></button>
       <button class="login" type="button" data-login data-label="Sign in" data-label-en="Sign in" data-label-ar="تسجيل الدخول"><span class="en">Sign in</span><span class="ar" lang="ar" dir="rtl">تسجيل الدخول</span></button>
     </div>
   </header>
@@ -43,7 +44,7 @@
       <span class="ar" lang="ar" dir="rtl" id="hero-ar">ست مواد وبداية واضحة. القراية مفتوحة لأي حد، والحساب بيحفظ تقدّمك بس.</span>
     </p>
     <div class="search" style="margin-top:14px">
-      <span class="ico"><span class="nt">⌕</span></span>
+      <span class="ico"><span class="nt" data-ic="search"></span></span>
       <input id="q" type="search" placeholder="Search a subject, a lecture or a file…" data-ph-en="Search a subject, a lecture or a file…" data-ph-ar="دوّر على مادة أو محاضرة أو ملف…" autocomplete="off">
     </div>
     <div id="res" class="res" hidden></div>
@@ -79,8 +80,8 @@
   </div>
   <div class="tasks">
     <div class="task"><span class="tt"><span class="en">JavaScript lecture summary</span><span class="ar" lang="ar" dir="rtl">ملخص محاضرة JavaScript</span></span><span class="st"><span aria-hidden="true">○</span> <span class="en">Not opened</span><span class="ar" lang="ar" dir="rtl">لسه</span></span></div>
-    <div class="task"><span class="tt"><span class="en">Practice set: counter exercise</span><span class="ar" lang="ar" dir="rtl">تدريب: تمرين العدّاد</span></span><span class="st"><span aria-hidden="true">✎</span> <span class="en">Practice</span><span class="ar" lang="ar" dir="rtl">تدريب</span></span></div>
-    <div class="task"><span class="tt"><span class="en">Network practical sheet, sections 1–4</span><span class="ar" lang="ar" dir="rtl">شيت العملي للشبكات، السكاشن ١–٤</span></span><span class="st"><span aria-hidden="true">▤</span> <span class="en">PDF</span><span class="ar" lang="ar" dir="rtl">PDF</span></span></div>
+    <div class="task"><span class="tt"><span class="en">Practice set: counter exercise</span><span class="ar" lang="ar" dir="rtl">تدريب: تمرين العدّاد</span></span><span class="st"><span class="st-ic" aria-hidden="true" data-ic="pen"></span> <span class="en">Practice</span><span class="ar" lang="ar" dir="rtl">تدريب</span></span></div>
+    <div class="task"><span class="tt"><span class="en">Network practical sheet, sections 1–4</span><span class="ar" lang="ar" dir="rtl">شيت العملي للشبكات، السكاشن ١–٤</span></span><span class="st"><span class="st-ic" aria-hidden="true" data-ic="file"></span> <span class="en">PDF</span><span class="ar" lang="ar" dir="rtl">PDF</span></span></div>
   </div>
 
   <div class="head">
@@ -209,10 +210,10 @@
     </div>
 
   <nav class="tabbar" aria-label="Sections" data-al-en="Sections" data-al-ar="الأقسام">
-    <button class="tab" type="button" data-go="home" aria-current="page"><span class="ico" aria-hidden="true">◆</span><span class="lbl"><span class="en">Continue</span></span><span class="ar" lang="ar" dir="rtl">كمّل</span></button>
-    <button class="tab" type="button" data-go="exams"><span class="ico" aria-hidden="true">◷</span><span class="lbl"><span class="en">Exams</span></span><span class="ar" lang="ar" dir="rtl">الامتحانات</span></button>
-    <button class="tab" type="button" data-go="subjects"><span class="ico" aria-hidden="true">▤</span><span class="lbl"><span class="en">Subjects</span></span><span class="ar" lang="ar" dir="rtl">المواد</span></button>
-    <button class="tab" type="button" data-go="assistant"><span class="ico" aria-hidden="true">✎</span><span class="lbl"><span class="en">Ask</span></span><span class="ar" lang="ar" dir="rtl">اسأل</span></button>
+    <button class="tab" type="button" data-go="home" aria-current="page"><span class="ico" aria-hidden="true" data-ic="play"></span><span class="lbl"><span class="en">Continue</span></span><span class="ar" lang="ar" dir="rtl">كمّل</span></button>
+    <button class="tab" type="button" data-go="exams"><span class="ico" aria-hidden="true" data-ic="clock"></span><span class="lbl"><span class="en">Exams</span></span><span class="ar" lang="ar" dir="rtl">الامتحانات</span></button>
+    <button class="tab" type="button" data-go="subjects"><span class="ico" aria-hidden="true" data-ic="file"></span><span class="lbl"><span class="en">Subjects</span></span><span class="ar" lang="ar" dir="rtl">المواد</span></button>
+    <button class="tab" type="button" data-go="assistant"><span class="ico" aria-hidden="true" data-ic="pen"></span><span class="lbl"><span class="en">Ask</span></span><span class="ar" lang="ar" dir="rtl">اسأل</span></button>
   </nav>
   <footer>
     <span><span class="en">Files open to anyone with the link · sign in only to save progress.</span></span>
@@ -364,7 +365,7 @@
   var KEY='studyhub.theme.v1', root=document.documentElement, btn=document.getElementById('theme-toggle');
   function stored(){ try { return localStorage.getItem(KEY); } catch(e){ return null; } }
   function apply(t){ if(t){ root.setAttribute('data-theme',t); } else { root.removeAttribute('data-theme'); }
-    if(btn) btn.textContent = (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) ? '☀' : '☾'; }
+    if(btn) btn.innerHTML = (window.SHI?window.SHI.svg((t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) ? 'sun' : 'moon'):''); }
   apply(stored());
   if(btn) btn.addEventListener('click', function(){
     var now = root.getAttribute('data-theme');
