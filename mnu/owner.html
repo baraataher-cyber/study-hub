@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MNU Study Hub — Owner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=Noto+Sans+Arabic:wght@300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=24">
+<style>
+  .ow{max-width:920px;margin:0 auto;padding:34px 22px 60px}
+  .ow-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .ow-top h1{font-size:20px;font-weight:600;letter-spacing:-.01em}
+  .ow-sub{font-size:12px;color:var(--muted);margin-bottom:22px}
+  .ow-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+  .ow-btn{height:34px;padding:0 13px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:12px;display:inline-flex;align-items:center;gap:7px}
+  .ow-btn:hover{background:var(--card3);color:var(--ink)}
+  .ow-btn.primary{background:var(--green);color:#fff;border-color:var(--green)}
+  html[data-theme=dark] .ow-btn.primary{color:#10201A}
+  .ow-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .ow-tbl{width:100%;border-collapse:collapse;margin-top:14px;font-size:12px}
+  .ow-tbl th{text-align:start;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:500;padding:8px 8px;border-bottom:1px solid var(--line)}
+  .ow-tbl td{padding:9px 8px;border-bottom:1px solid var(--line2);vertical-align:top}
+  .ow-tbl td.n{font-variant-numeric:tabular-nums}
+  .ow-empty{font-size:12.5px;color:var(--muted);padding:18px 2px}
+  .ow-me{font-size:11.5px;color:var(--muted)}
+  .ow-me b{color:var(--ink);font-weight:500}
+  .ow-badge{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);background:var(--gsoft);border:1px solid var(--gline);border-radius:999px;padding:2px 8px}
+</style>
+</head>
+<body>
+<div class="ow">
+  <div class="ow-top">
+    <h1>Owner — students and progress</h1>
+    <span class="ow-badge">owner</span>
+    <a class="ow-btn" href="index.html" style="margin-inline-start:auto">Back to the hub</a>
+  </div>
+  <p class="ow-sub">Reads the accounts and progress saved in the hub's database. Only the owner account can load this list.</p>
+
+  <div class="ow-card" id="gate">
+    <div class="ow-row">
+      <button class="ow-btn primary" id="gIn">Sign in</button>
+      <button class="ow-btn" id="gGoogle">Sign in with Google</button>
+      <span class="ow-me" id="gMsg">Not signed in.</span>
+    </div>
+  </div>
+
+  <div class="ow-card" id="panel" style="display:none;margin-top:16px">
+    <div class="ow-row">
+      <div class="ow-me" id="who"></div>
+      <button class="ow-btn" id="refresh" style="margin-inline-start:auto">Refresh</button>
+      <button class="ow-btn" id="out">Sign out</button>
+    </div>
+    <div id="body"></div>
+  </div>
+</div>
+
+<script src="firebase-config.js?v=24"></script>
+<script src="auth.js?v=24"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function when(iso) {
+    if (!iso) return "—";
+    try {
+      var d = new Date(iso);
+      return d.toLocaleDateString(undefined, { day: "2-digit", month: "short" }) + " · " + d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+    } catch (e) { return iso; }
+  }
+
+  function paint() {
+    var A = window.MNUAUTH;
+    var u = A && A.user ? A.user() : null;
+    if (!u) {
+      $("gate").style.display = "";
+      $("panel").style.display = "none";
+      $("gMsg").textContent = "Not signed in.";
+      return;
+    }
+    $("gate").style.display = "none";
+    $("panel").style.display = "";
+    $("who").innerHTML = "Signed in as <b>" + esc(u.email || u.displayName || "") + "</b>";
+    if (!A.isOwner()) {
+      $("body").innerHTML = '<p class="ow-empty">This account is not the hub owner, so the student list stays closed. Sign in with the owner account to read it.</p>';
+      return;
+    }
+    $("body").innerHTML = '<p class="ow-empty">Loading…</p>';
+    A.listStudents().then(function (res) {
+      if (!res.ok) {
+        $("body").innerHTML = '<p class="ow-empty">Could not load the list: ' + esc(res.reason) + '</p>';
+        return;
+      }
+      if (!res.rows.length) {
+        $("body").innerHTML = '<p class="ow-empty">No accounts yet. A student appears here as soon as he creates one on the hub.</p>';
+        return;
+      }
+      var h = '<p class="ow-me" style="margin-top:12px"><b>' + res.rows.length + '</b> account' + (res.rows.length === 1 ? "" : "s") + ' · progress read from each account</p>';
+      h += '<table class="ow-tbl"><thead><tr><th>Student</th><th>Email</th><th>Joined</th><th>Ticks</th><th>Last subject</th><th>Last save</th></tr></thead><tbody>';
+      res.rows.forEach(function (r) {
+        h += '<tr><td>' + esc(r.name || "—") + '</td><td>' + esc(r.email) + '</td><td class="n">' + esc(when(r.createdAt)) + '</td><td class="n">' + r.ticks + '</td><td>' + esc(r.lastSubject || "—") + '</td><td class="n">' + esc(when(r.updatedAt)) + '</td></tr>';
+      });
+      h += '</tbody></table>';
+      $("body").innerHTML = h;
+    });
+  }
+
+  $("gIn").onclick = function () { if (window.MNUAUTH) window.MNUAUTH.open(); };
+  $("gGoogle").onclick = function () {
+    var A = window.MNUAUTH;
+    if (!A) return;
+    A.signInGoogle().then(paint).catch(function (e) {
+      $("gMsg").textContent = (e && e.code === "auth/popup-blocked") ? "The browser blocked the Google window. Allow pop-ups and try again." : ("Sign-in failed: " + ((e && e.message) || e));
+    });
+  };
+  $("refresh").onclick = paint;
+  $("out").onclick = function () { if (window.MNUAUTH) window.MNUAUTH.signOut(); setTimeout(paint, 400); };
+
+  var tries = 0;
+  (function wait() {
+    if (window.MNUAUTH && window.MNUAUTH.ready && window.MNUAUTH.ready()) { paint(); return; }
+    if (tries++ > 60) { paint(); return; }
+    setTimeout(wait, 250);
+  })();
+  setInterval(paint, 4000);
+})();
+</script>
+</body>
+</html>
