@@ -829,11 +829,11 @@
   var CHAT_API = "https://mnu-chat.baraataher.workers.dev/";
   function chatContext() {
     var ar = L() === "ar", lines = [];
-    lines.push("Site: MNU Study Hub. Faculty of Computer Science and Artificial Intelligence, Minya National University. Student: Baraa Taher.");
+    lines.push("Site: MNU Study Hub. Faculty of Computer Science and Artificial Intelligence, Minya National University.");
     var nx = nextExam(ar);
     if (nx) {
       var cm = nx.committee;
-      lines.push("Next exam: " + T(nx.name) + " | " + T(nx.day) + " | time " + (cm ? cm.start + (cm.end ? "-" + cm.end : "") : T(nx.time) + (nx.listKey ? " (general, no committee match)" : "")) + " | room " + (cm ? "Lab " + cm.lab : T(nx.room)) + (cm ? " | seat/no " + cm.n : (nx.seat ? " | seat " + nx.seat : "")));
+      lines.push("Next exam: " + T(nx.name) + " | " + T(nx.day) + " | time " + (cm ? cm.start + (cm.end ? "-" + cm.end : "") : T(nx.time) + (nx.listKey ? " (general, no committee match)" : "")) + " | room " + (cm ? "Lab " + cm.lab : T(nx.room)));
     } else lines.push("No upcoming exam on the schedule.");
     lines.push("Full exam schedule:");
     allExams().forEach(function (x) {
@@ -844,7 +844,7 @@
       var k = counts(s2), tot = k.l + k.sec;
       lines.push("- " + T(s2.name) + ": " + k.l + " lecture files, " + k.sec + " section files, ticked " + doneOf(s2) + "/" + tot + (practicalDone(s2) ? ", practical already done so out of the progress count" : ""));
     });
-    if (st.whoPick) lines.push("Seating list row he picked: " + st.whoPick.name + " | Lab " + st.whoPick.lab + " | no " + st.whoPick.n + " | " + st.whoPick.start);
+    if (st.whoPick) lines.push("A seating-list row is selected for this exam: Lab " + st.whoPick.lab + " | time " + st.whoPick.start + ". No names or seat numbers are shared with you.");
     lines.push("Pages on the site: Home, Exam schedule (with seating-list search), Coding lab (real compiler runs), six subject pages with PDFs and summaries.");
     return lines.join("\n").slice(0, 6000);
   }
