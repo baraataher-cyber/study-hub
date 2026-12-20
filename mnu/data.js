@@ -1,7 +1,7 @@
 /* MNU Study Hub — content. Every string is [English, Arabic]. */
 const D = {
   uni: { en: "Minya National University", ar: "جامعة المنيا الوطنية" },
-  faculty: { en: "Faculty of Computers & Information", ar: "كلية الحاسبات والمعلومات" },
+  faculty: { en: "Faculty of Computer Science and Artificial Intelligence", ar: "Faculty of Computer Science and Artificial Intelligence" },
   brandSub: { en: "WEB PROGRAMMING · PRACTICAL", ar: "برمجة الويب · العملي" },
 
   subjects: [
