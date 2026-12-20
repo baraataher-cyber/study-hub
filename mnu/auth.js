@@ -11,6 +11,7 @@
   var OWNERS = window.MNU_OWNER_UIDS || [];
   var APPCHECK = window.MNU_APPCHECK_KEY || "";
   var SDK = "https://www.gstatic.com/firebasejs/11.8.0/";
+  var LS_UID = "mnu-last-uid";
 
   var S = { user: null, auth: null, db: null, m: null, ready: false, error: null, timer: null, pending: null, appliedFor: null, mode: "in", busy: false };
 
@@ -242,19 +243,26 @@
     S.user = u || null;
     paint();
     if (!u) { S.appliedFor = null; return; }
+    if (was && was.uid !== u.uid) S.appliedFor = null;
     ensureProfile(u);
+    var lastUid = null;
+    try { lastUid = localStorage.getItem(LS_UID); } catch (e) {}
+    // Ticks on this device belong to the account that was last used here. If a
+    // different student signs in, this device's ticks are not his: replace them.
+    var foreign = !!(lastUid && lastUid !== u.uid);
     loadProgress().then(function (p) {
-      if (!p) { pushLocal(); return; }
       if (S.appliedFor === u.uid) return;
       S.appliedFor = u.uid;
-      applyCloud(p);
+      try { localStorage.setItem(LS_UID, u.uid); } catch (e) {}
+      if (foreign) { applyCloud(p || {}, true); return; }
+      if (!p) { pushLocal(); return; }
+      applyCloud(p, false);
     });
-    if (was && was.uid !== u.uid) S.appliedFor = null;
   }
 
-  function applyCloud(p) {
+  function applyCloud(p, replace) {
     var run = function () {
-      if (typeof window.MNU_APPLY_PROGRESS === "function") window.MNU_APPLY_PROGRESS(p);
+      if (typeof window.MNU_APPLY_PROGRESS === "function") window.MNU_APPLY_PROGRESS(p, !!replace);
       else setTimeout(run, 500);
     };
     run();
