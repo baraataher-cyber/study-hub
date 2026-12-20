@@ -3,10 +3,10 @@
   /* Archive Blue palette: the only place the site's colours are set */
   --bg:#EEF3F8; --surface:#FFFFFF; --inset:#E4EBF3;
   --line:#CFDBE8; --line-soft:#DFE7F1;
-  --ink:#202B3A; --ink-2:#5E6C7D; --ink-3:#495868; --track-dark:#5E6C7D;
-  --accent:#355F91; --on-accent:#FFFFFF; --warn:#9A6A2A;
+  --ink:#202B3A; --ink-2:#586575; --ink-3:#495868; --track-dark:#5E6C7D;
+  --accent:#355F91; --on-accent:#FFFFFF; --warn:#8F6120;
   --note-bg:#FBF3E4; --note-line:#D9B37C; --note-ink:#544634; --note-head:#7A5423;
-  --tag-bg:#B07A33; --tag-ink:#FFFFFF; --mock-line:#E6D2B3; --mock-ink:#9C8E79; --sample-bg:#FCFAF4;
+  --tag-bg:#8A5E22; --tag-ink:#FFFFFF; --mock-line:#E6D2B3; --mock-ink:#7C7060; --sample-bg:#FCFAF4;
   --r-card:14px; --r-input:12px; --r-btn:10px;
   /* subject tones: backgrounds and identity marks only, never text */
   --net:#D6E3F2; --web:#DDE8F4; --os:#E4ECF6; --oop:#CFDEED; --disc:#E9EFF7; --db:#DBE6F2;
@@ -20,6 +20,13 @@ body{
 }
 body[lang="en"]{font-family:Inter,system-ui,-apple-system,sans-serif;font-size:14.5px;line-height:24px}
 a{color:inherit}
+/* states live here once, not per component */
+a,button,[role="link"],.qlink,.submini,.node{transition:background-color .15s ease,color .15s ease,border-color .15s ease,transform .12s ease}
+a:hover,button:hover:not([disabled]),[role="link"]:hover{color:var(--accent)}
+button:hover:not([disabled]),.submini:hover{border-color:var(--accent)}
+a:active,button:active:not([disabled]),[role="link"]:active{transform:translateY(1px)}
+[disabled],[aria-disabled="true"],button[disabled]{cursor:not-allowed;opacity:.55}
+a:focus-visible,button:focus-visible,[role="link"]:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
 .wrap{width:100%;max-width:896px;margin-inline:auto;padding-inline:16px}
 
 /* preview banner */

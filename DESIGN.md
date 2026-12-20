@@ -158,16 +158,42 @@ one language only.
 
 ## 6. States
 
-Every interactive element should define these in the base rule, not in an override:
+These are written once, at the base, for `a`, `button`, `[role="link"]`, `.qlink`, `.submini` and
+`.node`. A component does not restate them.
 
-- `:focus-visible` → 2px `--accent` ring, 2px offset. Today only the header controls have it.
-- `:disabled` → 40% opacity, `cursor:default`, no hover change. Not yet written.
-- `:active` → `translateY(1px)` or an `--inset` ground; never a colour change alone. Not yet written.
-- `[aria-invalid="true"]` → 1px `--warn` border and a message in `--warn`. Not yet written.
-- `[aria-current="page"]` → the tab pill fills with `--accent`. In place.
+- `:focus-visible` → 2px `--ink` ring, 2px offset, 4px radius.
+- `:hover` → ink moves to `--accent`; bordered things take an `--accent` border.
+- `:active` → `translateY(1px)`, never a colour change alone.
+- `:disabled`, `[aria-disabled="true"]` → `opacity:.55`, `cursor:not-allowed`.
+- Empty states: see section 7. Loading: the run button reads "Running…" and disables itself.
+- Transitions are 150ms on background, colour and border, 120ms on transform, and nothing moves on load.
 
-Motion only on a state change: 120ms on background and transform, nothing that moves on load.
-The page currently has no transitions at all, only the reduced-motion override.
+## 6b. Contrast, measured per pair
+
+Measured on the tokens themselves, light theme, the pairs that actually occur on screen. Body text
+needs 4.5:1, large text 3:1.
+
+| pair | ratio | verdict |
+| --- | --- | --- |
+| `--ink` on `--bg` | 12.8 | pass |
+| `--ink` on `--surface` | 14.3 | pass |
+| `--ink` on `--inset` | 11.9 | pass |
+| `--ink-2` on `--bg` | 5.3 | pass |
+| `--ink-2` on `--surface` | 5.9 | pass |
+| `--ink-2` on `--inset` | 5.0 | pass (was 4.46, ink-2 darkened from #5E6C7D to #586575) |
+| `--on-accent` on `--accent` | 6.6 | pass |
+| `--warn` on `--bg` | 4.8 | pass (was 4.21, warn darkened from #9A6A2A to #8F6120) |
+| `--tag-ink` on `--tag-bg` | 5.7 | pass (was 3.7, tag fill darkened from #B07A33 to #8A5E22) |
+| `--mock-ink` on `--surface` | 4.8 | pass (was 3.2, darkened from #9C8E79 to #7C7060) |
+| `--note-ink` on `--note-bg` | 8.3 | pass |
+| `--note-head` on `--note-bg` | 6.1 | pass |
+
+Dark theme passes every pair it uses: ink 14.9 on ground, 13.1 on card, ink-2 8.6 on ground,
+on-accent 8.6 on accent, warn 7.6 on ground.
+
+Colour never carries meaning alone: the language switch names the language, the completed state
+says "Completed", the study-day strip names the day count, and the subject tints are backgrounds
+with the subject name written on them.
 
 ## 7. Empty states
 
@@ -201,12 +227,13 @@ An empty state says what is missing and what to do next, in that order:
 
 ## 10. Known deviations
 
-Open items, to be closed by the design pass rather than hidden:
+Open items, to be closed rather than hidden:
 
 - Header controls (language switch, theme toggle, sign-in) are 32px tall, below the 44px rule.
-- Focus, pressed, disabled and invalid states exist only in part: the header controls have a
-  focus ring, nothing else does.
+- Icons are typographic glyphs (☾ ☀ ✎ ⌕ ▤ ✓), not one icon set at 24px with a 2px stroke.
+  Replacing them with a single SVG set is not done.
 - The countdown arithmetic is a single sentence, not the "8 lectures left · 12 days · one a
   day" form the design calls for.
-- There is no visible run of study days yet.
-- Subject tints exist as tokens but are not used on the subject cards.
+- Lecture rows on the generic subject page are `div[role="link"]` because they contain their own
+  file links and a link cannot nest inside a link. The subject tiles on the home page are real
+  `<a href>` now.
