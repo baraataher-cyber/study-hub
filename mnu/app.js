@@ -1291,6 +1291,7 @@
     rtBusy = true;
     try { render(); } finally { rtBusy = false; }
   };
+  window.MNU_RENDER_TOPBAR = renderTopbar;
   setInterval(function () {
     if (st.route.split("/")[0] === "exams") render();
     if (greetStale()) render();
