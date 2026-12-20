@@ -4,7 +4,7 @@
 
   /* ---------- state ---------- */
   var LS = "mnu-hub-v1";
-  var st = { theme: "light", lang: "en", route: "home", concept: 0, model: "m8", step: 0, tab: "practical", labTab: "html", done: { m8: [false, false, false], m9: [false, false, false] }, lab: null, marks: {}, lastMark: null, chatOpen: false, chat: [], whoQuery: "", whoPick: null, labLang: "", labCodes: {}, lastSubject: "", runOut: null, chatTyping: false, chatSeen: false };
+  var st = { theme: "light", lang: "ar", route: "home", concept: 0, model: "m8", step: 0, tab: "practical", labTab: "html", done: { m8: [false, false, false], m9: [false, false, false] }, lab: null, marks: {}, lastMark: null, chatOpen: false, chat: [], whoQuery: "", whoPick: null, labLang: "", labCodes: {}, lastSubject: "", runOut: null, chatTyping: false, chatSeen: false };
   try { var saved = JSON.parse(localStorage.getItem(LS) || "{}"); Object.keys(saved).forEach(function (k) { st[k] = saved[k]; }); } catch (e) {}
   if (!st.marks || typeof st.marks !== "object") st.marks = {};
   if (!Array.isArray(st.chat)) st.chat = [];
