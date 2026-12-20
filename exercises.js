@@ -53,7 +53,7 @@ window.SQEX = {
     mockEn: 'Check answer works with no network at all. Run sends only your code to a shared free service (Judge0) and shows the real output; nothing is installed on your phone and nothing about you is sent.',
     mockAr: '«افحص الإجابة» بيشتغل من غير نت خالص. «شغّل» بيبعت الكود بس لخدمة مجانية مشتركة (Judge0) وبيوريك الناتج الحقيقي؛ مفيش حاجة بتتحمّل على موبايلك ومفيش أي بيانات عنك بتتبعت.',
     taskEn: 'A constructor has the same name as the class, no return type, and runs the moment an object is created. Write a class <code>Student</code> with private <code>name</code> (string) and <code>grade</code> (int), give it a constructor that takes both, then create one student in <code>main</code> and print exactly: <code>name: Sara, grade: 90</code>',
-    taskAr: 'الـ constructor اسمه زي الكلاس بالظبط، من غير نوع رجوع، وبيشتغل أول ما الكائن بيتعمل. اعمل كلاس <code>Student</code> فيه <code>name</code> من نوع string و <code>grade</code> من نوع int (الاتنين private)، وconstructor بياخد الاتنين، وبعدين اعمل كائن واحد في <code>main</code> واطبع بالظبط: <code>name: Sara, grade: 90</code>',
+    taskAr: 'الـ <code>constructor</code> اسمه زي الكلاس بالظبط، من غير نوع رجوع، وبيشتغل أول ما الكائن بيتعمل. اعمل كلاس <code>Student</code> فيه متغيرين <code>private</code>: <code>name</code> من نوع <code>string</code>، و<code>grade</code> من نوع <code>int</code>. وبعد كده اعمل كائن واحد في <code>main</code> واطبع بالظبط: <code>name: Sara, grade: 90</code>',
     starter: '#include <iostream>\nusing namespace std;\n\nclass Student {\n  // your code here\n};\n\nint main() {\n  // create one Student and print the line\n  return 0;\n}\n',
     expectOut: 'name: Sara, grade: 90',
     checks: [
