@@ -676,41 +676,74 @@
       .replace(/(.)\1+/g, "$1").replace(/[aeiou]/g, "");
     return t;
   }
-  function lev(a, b) {
-    var m = a.length, n = b.length, i, j, prev = [], cur = [];
-    if (!m) return n; if (!n) return m;
-    for (j = 0; j <= n; j++) prev[j] = j;
-    for (i = 1; i <= m; i++) {
-      cur[0] = i;
-      for (j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
-      prev = cur.slice();
-    }
-    return prev[n];
-  }
   function hasLatin(s) { return /[a-z]/i.test(s); }
   function hasArabic(s) { return /[\u0621-\u064A]/.test(s); }
-  /* latin query against an arabic list name: equal keys, query is a prefix of the
-     name's key, or a small edit distance. Never a single answer on its own. */
-  function latinScore(qKey, name) {
-    if (!qKey) return 0;
-    var words = String(name).split(/\s+/).map(soundKey).filter(Boolean);
-    if (!words.length) return 0;
-    var full = words.join("");
-    if (full === qKey) return 1;
-    if (qKey.length >= 5 && full.indexOf(qKey) === 0) return 0.9;
+  // Compare whole name parts, not substrings. An explicit alias cannot collide
+  // with an unrelated name just because their vowel-free keys look alike.
+  var LATIN_NAME_ALIASES = Object.create(null);
+  [
+    "أحمد|ahmed|ahmad",
+    "محمد|mohamed|mohammed|mohammad|mohamad|muhammad|muhammed|muhamed|m7md",
+    "محمود|mahmoud|mahmood|mahmud|mehmoud",
+    "يوسف|youssef|yousuf|yousef|yusuf|yusef|youssif|yosef|yousseph",
+    "ثروت|tharwat|sarwat|tharwet|sarwet|tharwath",
+    "علي|ali|aly|3ali|3aly",
+    "عمر|omar|umar|3omar",
+    "عمرو|amr|amro|3amr|3amro",
+    "مصطفى|mostafa|mustafa|moustafa",
+    "إبراهيم|ibrahim|ebrahim|ibraheem",
+    "خالد|khaled|khalid|5aled",
+    "حسن|hassan|hasan",
+    "حسين|hussein|hussain|husain|husein",
+    "حسام|hossam|hussam|hosam|husam",
+    "هشام|hesham|hisham",
+    "يحيى|yehia|yehya|yahya",
+    "أسامة|osama|usama|oussama",
+    "إسماعيل|ismail|ismael|esmail",
+    "براء|baraa|bara|baraah",
+    "طاهر|taher|tahir",
+    "أيمن|ayman|aiman|aimen|aymen",
+    "إيمان|eman|iman|eiman",
+    "فاطمة|fatma|fatima|fatmah",
+    "شريف|sherif|sharif|shareef",
+    "آلاء|alaa|ala'a|alaa'",
+    "آية|aya|ayah|aaya",
+    "مريم|mariam|maryam|meryem",
+    "نور|nour|noor|nur",
+    "عبد الله|عبدالله|abdallah|abdullah|abdellah|abd allah|abd el lah",
+    "عبد الرحمن|عبدالرحمن|abdulrahman|abdurrahman|abdelrahman|abd el rahman|abd al rahman",
+    "عبد الغني|عبدالغني|abdelghani|abdelghany|abdulghani|abd el ghani|abd el ghany",
+    "عبد العزيز|عبدالعزيز|abdelaziz|abdulaziz|abdelazeez|abd el aziz|abd al aziz"
+  ].forEach(function (group, i) {
+    group.split("|").forEach(function (v) { LATIN_NAME_ALIASES[normAr(v.replace(/['’]/g, ""))] = "@" + i; });
+  });
+  function latinNameKeys(name) {
+    var words = normAr(String(name).replace(/['’]/g, "")).split(" ").filter(function (w) { return w && !/^[0-9]+$/.test(w); });
+    if (words.length > 12) return [];
+    var keys = [];
     for (var i = 0; i < words.length; i++) {
-      var run = "";
-      for (var j = i; j < words.length; j++) {
-        run += words[j];
-        if (run === qKey) return 0.95;
-        if (run.length > qKey.length + 2) break;
+      var length = Math.min(3, words.length - i);
+      for (; length > 0; length--) {
+        var alias = LATIN_NAME_ALIASES[words.slice(i, i + length).join(" ")];
+        if (alias) { keys.push(alias); i += length - 1; break; }
       }
+      if (!length) keys.push(soundKey(words[i]));
     }
-    if (qKey.length >= 3 && words.some(function (w) { return w.indexOf(qKey) === 0; })) return 0.75;
-    var d = lev(qKey, full);
-    var lim = qKey.length >= 8 ? 2 : qKey.length >= 5 ? 1 : 0;
-    if (lim && d <= lim) return 0.7 - d * 0.1;
-    return 0;
+    return keys;
+  }
+  function latinScore(query, name) {
+    if (!query.length || query.some(function (k) { return k.length < 2; })) return 0;
+    var words = latinNameKeys(name);
+    var next = 0, first = -1, last = -1;
+    for (var i = 0; i < words.length && next < query.length; i++) {
+      if (words[i] === query[next]) { if (first < 0) first = i; last = i; next++; }
+    }
+    if (next !== query.length) return 0;
+    if (query.length === words.length) return 1;
+    if (first === 0 && last === query.length - 1) return 0.97;
+    if (first === 0) return 0.94;
+    if (last - first + 1 === query.length) return 0.92;
+    return 0.9;
   }
   function nameTokens(s) {
     return normAr(s).split(" ").filter(function (t) { return t && !/^[0-9]+$/.test(t); });
@@ -748,25 +781,28 @@
     if (!hasLists()) return [];
     var toks = nameTokens(q);
     var qLatin = hasLatin(q) && !hasArabic(q);
-    var qKey = qLatin ? soundKey(q) : "";
-    if (!toks.length && !qKey) return [];
+    var qKeys = qLatin ? latinNameKeys(q) : null;
+    if (!toks.length && !qKeys) return [];
     var byId = {};
     Object.keys(EXAM_LISTS).forEach(function (k) {
       var L2 = EXAM_LISTS[k];
       L2.blocks.forEach(function (b) {
         b.s.forEach(function (row) {
-          var nm = normAr(row[0]);
-          var nt = nm.split(" ");
-          var hit = 0;
-          toks.forEach(function (t) {
-            var found = nm.indexOf(t) > -1 || nt.some(function (w) { return w.indexOf(t) === 0 && t.length >= 3; });
-            if (found) hit++;
-          });
-          // every word of the query matches, or a strong majority does
-          // (a pasted row can carry a label or a seat number the name lacks)
-          var arabicScore = toks.length ? (hit === toks.length || (hit >= 2 && hit / toks.length >= 0.6) ? hit / toks.length : 0) : 0;
-          var lat = qKey ? latinScore(qKey, row[0]) : 0;
-          var score = Math.max(arabicScore, lat);
+          var score;
+          if (qLatin) { score = latinScore(qKeys, row[0]); }
+          else {
+            var nm = normAr(row[0]);
+            var nt = nm.split(" ");
+            var hit = 0;
+            toks.forEach(function (t) {
+              var found = nm.indexOf(t) > -1 || nt.some(function (w) { return w.indexOf(t) === 0 && t.length >= 3; });
+              if (found) hit++;
+            });
+            // every word of the query matches, or a strong majority does
+            // (a pasted row can carry a label or a seat number the name lacks)
+            var arabicScore = toks.length ? (hit === toks.length || (hit >= 2 && hit / toks.length >= 0.6) ? hit / toks.length : 0) : 0;
+            score = arabicScore;
+          }
           if (!score) return;
           var id = k + "|" + b.lab + "|" + b.start + "|" + row[1] + "|" + row[0];
           if (byId[id] && byId[id].score >= score) return;
@@ -828,6 +864,10 @@
   /* how well a list name answers the query: 0 exact, 1 starts with it, 2 has the
      words inside it, 3 only a loose substring (ابراء for براء is a different person). */
   function nameRank(name, q) {
+    if (hasLatin(q) && !hasArabic(q)) {
+      var score = latinScore(latinNameKeys(q), name);
+      return score === 1 ? 0 : score >= 0.94 ? 1 : score ? 2 : 9;
+    }
     var nm = normAr(name), qq = normAr(q);
     if (!qq) return 9;
     if (nm === qq) return 0;
@@ -933,7 +973,7 @@
     var q = st.whoQuery || "";
     var rows = q ? searchLists(q) : [];
     var out = "";
-    var CAP = 30;
+    var CAP = hasLatin(q) && !hasArabic(q) ? 12 : 30;
     if (q && rows.length) {
       var shown = rows.slice(0, CAP);
       out = (rows.length > 1 ? '<div class="who-hint">' + (ar ? "دي الأسماء اللي طلعت من الكشوف — اختار اللي مطابق لاسمك بالظبط." : "These are the names the lists returned — pick the one that matches your name exactly.") + "</div>" : "") +
