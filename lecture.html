@@ -20,6 +20,16 @@ textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;bor
   font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--ink);white-space:pre-wrap;min-height:38px}
 .out2 .ok{color:#3C5B3B}
 .out2 .err{color:#8E3B2E}
+.excard{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;overflow:hidden}
+.excard .q{padding:13px;border-bottom:1px solid var(--line-soft)}
+.excard code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;background:var(--inset);padding:1px 4px;border-radius:4px;direction:ltr;display:inline-block}
+.exdata{padding:0 13px 11px}
+.exdata summary{font-size:12px;color:var(--ink-2);cursor:pointer;padding:8px 0}
+table.exd{border-collapse:collapse;width:100%;font-size:11px;font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left}
+table.exd th,table.exd td{border-bottom:1px solid var(--line-soft);padding:5px 7px;white-space:nowrap;color:var(--ink)}
+table.exd th{color:var(--ink-2);font-weight:600}
+.exfoot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 13px 0}
+.exsize{font-size:11px;color:var(--ink-2)}
 </style>
 </head>
 <body>
@@ -56,6 +66,30 @@ textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;bor
     <p class="bi" style="margin:0;font-size:13px;color:var(--ink-2)"><span class="en">Loading…</span><span class="ar" lang="ar" dir="rtl">بيتحمّل…</span></p>
   </div>
 
+  <section id="sql-ex" hidden>
+    <div class="head" style="margin-top:24px">
+      <h2 class="bi"><span class="en">Exercise</span><span class="ar" lang="ar" dir="rtl">تمرين</span></h2>
+      <span class="count"><span class="en">runs here</span><span class="ar" lang="ar" dir="rtl">بيشتغل هنا</span></span>
+    </div>
+    <div class="excard">
+      <p class="q bi" id="ex-task" style="margin:0"></p>
+      <div class="exdata">
+        <details id="ex-data-box">
+          <summary><span class="en">Show the table</span><span class="ar" lang="ar" dir="rtl">شوف الجدول</span></summary>
+          <div id="ex-data"></div>
+        </details>
+      </div>
+      <textarea class="editor" id="sql" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <div class="exfoot">
+        <button class="runbtn-live" id="sqlrun" type="button"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button>
+        <span class="exsize" id="ex-size"></span>
+      </div>
+      <div class="out2" id="sqlout"><span class="run-empty"><span class="en">Output appears here</span><span class="ar" lang="ar" dir="rtl">الناتج يظهر هنا</span></span></div>
+      <p id="sqlcheck" role="status" aria-live="polite" style="margin:0;padding:9px 13px 12px;font-size:12.5px;line-height:20px;color:var(--ink-2)"></p>
+    </div>
+    <p class="mock-note"><span class="en">A real SQL database in your browser, no server. The engine is 0.7 MB and loads the first time you press Run, then stays cached.</span> <span class="ar" lang="ar" dir="rtl">قاعدة بيانات SQL حقيقية جوه متصفحك، من غير سيرفر. المحرّك ٠٫٧ ميجا وبيتحمّل أول مرة تدوس شغّل، وبعدها بيفضل محفوظ.</span></p>
+  </section>
+
   <div class="mk" style="margin:24px 0 8px">
     <button id="mkdone" class="btn btn-p" type="button"><span class="en">Mark complete</span><span class="ar" lang="ar" dir="rtl">علّمها كخلّصت</span></button>
     <span id="mkstat" class="mkstat" role="status" aria-live="polite"></span>
@@ -66,6 +100,7 @@ textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;bor
   </footer>
 </div>
 
+<script src="exercises.js?v=20261220a"></script>
 <script src="catalog.js?v=20261220i"></script>
 <script src="firebase-config.js?v=20261220d"></script>
 <script src="app.js?v=20261220d"></script>
@@ -85,6 +120,8 @@ textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;bor
     database: {
       1:['Entity Relationship Modeling','تصميم قواعد البيانات بالـ ERD'],
       2:['ER to Relational Mapping','تحويل الـ ERD لجداول'],
+      '3-4':['Data Definition (DDL)','لغة تعريف البيانات'],
+      '5-6':['Data Manipulation (DML)','لغة معالجة البيانات'],
     },
     network: {
       1:['Networks, Types and Topologies','الشبكات وأنواعها وطوبولوجياتها'],
@@ -115,7 +152,7 @@ textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;bor
       2:['Basic Structures','الفصل الثاني: المجموعات والدوال والمتتابعات والمصفوفات'],
     },
   };
-  var lec = parseInt(qs.get('lecture') || '3', 10);
+  var lec = qs.get('lecture') || '3';
   var MAP = {
     programming2:{en:'Programming 2 (Web)', ar:'برمجة ٢ (ويب)', tone:'--web', mark:'WEB', file:'subject.html'},
     network:{en:'Computer Network', ar:'شبكات الحاسب', tone:'--net', mark:'NET', file:'subject.html'},
@@ -161,6 +198,15 @@ textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;bor
     }).join('');
   }
 
+  var exd=(window.SQEX||{})[subj+':'+lec];
+  if(exd && exd.preview){
+    var dv=document.getElementById('ex-data');
+    if(dv){
+      dv.innerHTML='<table class="exd"><thead><tr>'+exd.preview.columns.map(function(c){return '<th>'+c+'</th>'}).join('')+'</tr></thead><tbody>'+
+        exd.preview.rows.map(function(r){return '<tr>'+r.map(function(v){return '<td>'+String(v).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>';
+    }
+  }
+
   var KEY = 'prog.' + subj + '.lecture' + lec;
   var btn = document.getElementById('mkdone'), st = document.getElementById('mkstat');
   function paint(done){
@@ -189,6 +235,94 @@ textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;bor
       .then(function(){ return window.SH.setProgress('lastLecture', {subject: subj, lecture: lec}); })
       .then(function(){ paint(true); })
       .catch(function(){ btn.disabled = false; st.textContent = 'Could not save. Try again · معرفش يتحفظ، جرّب تاني'; });
+  });
+})();
+</script>
+<script>
+(function(){
+  var qs=new URLSearchParams(location.search);
+  var subj=qs.get('subject')||'programming2', lec=qs.get('lecture')||'3';
+  var ex=(window.SQEX||{})[subj+':'+lec];
+  var sec=document.getElementById('sql-ex');
+  if(!ex||!sec||!window.SHL) return;
+  sec.hidden=false;
+  var sizeEl=document.getElementById('ex-size'), out=document.getElementById('sqlout'),
+      code=document.getElementById('sql'), run=document.getElementById('sqlrun'),
+      note=document.getElementById('sqlcheck');
+  var taskEl=document.getElementById('ex-task');
+  if(taskEl) taskEl.innerHTML='<span class="en">'+ex.taskEn+'</span><span class="ar" lang="ar" dir="rtl">'+ex.taskAr+'</span>';
+  SHL.set(sizeEl, ex.sizeEn, ex.sizeAr);
+  code.value = ex.starter || '';
+
+  function table(cols, rows){
+    var h='<table class="exd"><thead><tr>'+cols.map(function(c){return '<th>'+esc(c)+'</th>'}).join('')+'</tr></thead><tbody>'+
+      rows.map(function(r){return '<tr>'+r.map(function(v){return '<td>'+(v===null?'<i>NULL</i>':esc(v))+'</td>'}).join('')+'</tr>'}).join('')+
+      '</tbody></table>';
+    return h;
+  }
+  function esc(v){ return String(v).replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
+
+  var frame=null, booted=false, pending=null, lastSql='';
+  function ensure(cb){
+    if(frame){ if(booted) cb(); else pending=cb; return; }
+    frame=document.createElement('iframe');
+    frame.setAttribute('sandbox','allow-scripts');
+    frame.setAttribute('title','SQL engine');
+    frame.style.cssText='position:absolute;left:-9999px;width:1px;height:1px;border:0';
+    frame.src='sql-runner.html?v=20261220a';
+    pending=cb;
+    document.body.appendChild(frame);
+  }
+  function done(){ run.disabled=false; SHL.set(run,'Run','شغّل'); }
+
+  window.addEventListener('message', function(e){
+    var d=e.data||{};
+    if(d.type==='hello'){ try{ e.source.postMessage({type:'init',ddl:ex.ddl,seed:ex.seed},'*'); }catch(err){} return; }
+    if(d.type==='ready'){
+      booted=true; SHL.set(sizeEl,'Engine ready, loaded once','المحرّك جاهز، اتحمّل مرة واحدة');
+      var f=pending; pending=null; if(f) f(); return;
+    }
+    if(d.type==='boot-error'){ out.innerHTML='<span class="err">'+esc('Could not start the SQL engine: '+d.message)+'</span>'; done(); return; }
+    if(d.type==='error'){
+      out.innerHTML='<span class="err">'+esc(d.message)+'</span>';
+      SHL.set(note,'The database rejected that. Read the message above.','قاعدة البيانات رفضت الاستعلام. اقرأ الرسالة فوق.');
+      done(); return;
+    }
+    if(d.type==='result'){ show(d); }
+  });
+
+  function same(got, want){ return JSON.stringify(got)===JSON.stringify(want); }
+
+  function show(d){
+    if(d.empty||!d.columns.length){
+      out.innerHTML='<span class="err">'+(SHL.lang()==='ar'?'مفيش صفوف راجعة.':'No rows returned.')+'</span>';
+      SHL.set(note,'That returned nothing. Check the country value and the spelling.','مفيش صفوف راجعة. راجع قيمة الدولة والكتابة.');
+      done(); return;
+    }
+    out.innerHTML = table(d.columns, d.rows);
+    var want=ex.expect;
+    var colsOk = same(d.columns.map(String), want.columns.map(String));
+    var rowsOk = same(d.rows.map(function(r){return r.map(function(v){return v===null?null:String(v)})}), want.rows.map(function(r){return r.map(String)}));
+    if(colsOk && rowsOk){
+      SHL.set(note,'Matches the expected rows. Counted on this lecture.','مطابق للمطلوب. اتحسب على المحاضرة دي.');
+      try{ if(window.SH&&window.SH.user&&window.SH.user()) window.SH.setProgress('prog.'+subj+'.lecture'+lec,true); }catch(err){}
+      try{ if(window.SH&&window.SH.markDay) window.SH.markDay(); }catch(err){}
+    } else if(!colsOk){
+      SHL.set(note,'The columns are not the two the exercise asks for. Select the name and the city only.','الأعمدة مش الاتنين المطلوبين. اختار الاسم والمدينة بس.');
+    } else {
+      SHL.set(note,'The columns are right, the rows are not. Check the filter and the order.','الأعمدة صح والصفوف مش. راجع الشرط والترتيب.');
+    }
+    done();
+  }
+
+  run.addEventListener('click', function(){
+    var sql=(code.value||'').trim();
+    if(!sql){ SHL.set(note,'Write a query first.','اكتب استعلام الأول.'); return; }
+    run.disabled=true; SHL.set(run,'Running…','بيشتغل…');
+    lastSql=sql;
+    ensure(function(){
+      try{ frame.contentWindow.postMessage({type:'run',sql:lastSql},'*'); }catch(err){ out.innerHTML='<span class="err">'+esc(err.message)+'</span>'; done(); }
+    });
   });
 })();
 </script>
