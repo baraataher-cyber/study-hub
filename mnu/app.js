@@ -871,27 +871,30 @@
     });
   }
   function aiPost(body) {
-    return fetch(CHAT_API, { method: "POST", mode: "cors", headers: { "Content-Type": "application/json" }, body: body })
-      .then(function (r) {
-        if (!r.ok) return r.text().then(function (t) { throw new Error("HTTP " + r.status + " " + t.slice(0, 120)); });
-        return r.json();
-      })
-      .then(function (d) { if (!d || !d.reply) throw new Error("empty reply"); return d.reply; });
+    return fetch("https://mnu-chat.baraataher003.workers.dev/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: body
+    }).then(function (r) {
+      if (!r.ok) {
+        try { console.error("[chat] HTTP " + r.status + " " + r.statusText); } catch (e) {}
+        return r.text().then(function (t) { throw new Error("HTTP " + r.status + " " + t.slice(0, 120)); });
+      }
+      return r.json();
+    }).then(function (d) { if (!d || !d.reply) throw new Error("empty reply"); return d.reply; });
   }
   function aiAsk(q) {
     var body = JSON.stringify({ message: String(q).slice(0, 600), context: chatContext(), history: chatHistory() });
-    var delays = [0, 1200, 2500];
-    var i = 0;
-    function attempt() {
-      return aiPost(body).catch(function (e) {
-        try { window.__chatErr = String((e && e.message) || e); } catch (e3) {}
-        if (i >= delays.length - 1) throw e;
-        var wait = delays[i];
-        i++;
-        return new Promise(function (res) { setTimeout(res, wait); }).then(attempt);
-      });
+    function log(e) {
+      try {
+        console.error("[chat] fetch failed name=" + (e && e.name) + " message=" + (e && e.message) + " bodyLen=" + body.length);
+        window.__chatErr = "name=" + (e && e.name) + " message=" + (e && e.message);
+      } catch (e3) {}
     }
-    return attempt();
+    return aiPost(body).catch(function (e) {
+      log(e);
+      return new Promise(function (res) { setTimeout(res, 1200); }).then(function () { return aiPost(body); });
+    });
   }
 
   function renderChat() {
