@@ -30,6 +30,11 @@ table.exd th,table.exd td{border-bottom:1px solid var(--line-soft);padding:5px 7
 table.exd th{color:var(--ink-2);font-weight:600}
 .exfoot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 13px 0}
 .exsize{font-size:11px;color:var(--ink-2)}
+.reqlist{list-style:none;margin:0;padding:0;font-size:12.5px;line-height:22px}
+.reqlist li{color:var(--ink-2)}
+.reqlist li.ok{color:var(--ink)}
+.reqlist li.no{color:#8E3B2E}
+.pre-out{margin:8px 0 0;font-size:11.5px;line-height:18px;background:var(--inset);padding:8px 10px;border-radius:8px;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--ink);white-space:pre-wrap}
 </style>
 </head>
 <body>
@@ -66,7 +71,7 @@ table.exd th{color:var(--ink-2);font-weight:600}
     <p class="bi" style="margin:0;font-size:13px;color:var(--ink-2)"><span class="en">Loading…</span><span class="ar" lang="ar" dir="rtl">بيتحمّل…</span></p>
   </div>
 
-  <section id="sql-ex" hidden>
+  <section id="ex" hidden>
     <div class="head" style="margin-top:24px">
       <h2 class="bi"><span class="en">Exercise</span><span class="ar" lang="ar" dir="rtl">تمرين</span></h2>
       <span class="count"><span class="en">runs here</span><span class="ar" lang="ar" dir="rtl">بيشتغل هنا</span></span>
@@ -78,16 +83,19 @@ table.exd th{color:var(--ink-2);font-weight:600}
           <summary><span class="en">Show the table</span><span class="ar" lang="ar" dir="rtl">شوف الجدول</span></summary>
           <div id="ex-data"></div>
         </details>
+        <div id="ex-want" hidden></div>
+        <div id="ex-req" hidden></div>
       </div>
-      <textarea class="editor" id="sql" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <textarea class="editor" id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
       <div class="exfoot">
-        <button class="runbtn-live" id="sqlrun" type="button"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button>
+        <button class="runbtn-live" id="ex-check" type="button" hidden><span class="en">Check answer</span><span class="ar" lang="ar" dir="rtl">افحص الإجابة</span></button>
+        <button class="runbtn-live" id="ex-run" type="button"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button>
         <span class="exsize" id="ex-size"></span>
       </div>
-      <div class="out2" id="sqlout"><span class="run-empty"><span class="en">Output appears here</span><span class="ar" lang="ar" dir="rtl">الناتج يظهر هنا</span></span></div>
-      <p id="sqlcheck" role="status" aria-live="polite" style="margin:0;padding:9px 13px 12px;font-size:12.5px;line-height:20px;color:var(--ink-2)"></p>
+      <div class="out2" id="ex-out"><span class="run-empty"><span class="en">Output appears here</span><span class="ar" lang="ar" dir="rtl">الناتج يظهر هنا</span></span></div>
+      <p id="ex-note" role="status" aria-live="polite" style="margin:0;padding:9px 13px 12px;font-size:12.5px;line-height:20px;color:var(--ink-2)"></p>
     </div>
-    <p class="mock-note"><span class="en">A real SQL database in your browser, no server. The engine is 0.7 MB and loads the first time you press Run, then stays cached.</span> <span class="ar" lang="ar" dir="rtl">قاعدة بيانات SQL حقيقية جوه متصفحك، من غير سيرفر. المحرّك ٠٫٧ ميجا وبيتحمّل أول مرة تدوس شغّل، وبعدها بيفضل محفوظ.</span></p>
+    <p class="mock-note" id="ex-mock"></p>
   </section>
 
   <div class="mk" style="margin:24px 0 8px">
@@ -100,7 +108,7 @@ table.exd th{color:var(--ink-2);font-weight:600}
   </footer>
 </div>
 
-<script src="exercises.js?v=20261220d"></script>
+<script src="exercises.js?v=20261220e"></script>
 <script src="catalog.js?v=20261220i"></script>
 <script src="firebase-config.js?v=20261220d"></script>
 <script src="app.js?v=20261220d"></script>
@@ -248,26 +256,162 @@ table.exd th{color:var(--ink-2);font-weight:600}
   var subj=({db:'database',web:'programming2'})[raw]||raw;
   var CSID=({database:'db',programming2:'web'})[subj]||subj;
   var ex=(window.SQEX||{})[CSID+':'+lec];
-  var sec=document.getElementById('sql-ex');
+  var sec=document.getElementById('ex');
   if(!ex||!sec||!window.SHL) return;
   sec.hidden=false;
-  var sizeEl=document.getElementById('ex-size'), out=document.getElementById('sqlout'),
-      code=document.getElementById('sql'), run=document.getElementById('sqlrun'),
-      note=document.getElementById('sqlcheck');
+  var kind=ex.kind||'sql';
+  var out=document.getElementById('ex-out'), code=document.getElementById('code'),
+      runBtn=document.getElementById('ex-run'), chkBtn=document.getElementById('ex-check'),
+      note=document.getElementById('ex-note'), sizeEl=document.getElementById('ex-size');
+
+  function esc(v){ return String(v).replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
+  function note2(en,ar){ SHL.set(note,en,ar); }
+  function setBtn(b,en,ar){ if(b) SHL.set(b,en,ar); }
+
+  // task text (may carry <code> chips)
   var taskEl=document.getElementById('ex-task');
   if(taskEl) taskEl.innerHTML='<span class="en">'+ex.taskEn+'</span><span class="ar" lang="ar" dir="rtl">'+ex.taskAr+'</span>';
-  SHL.set(sizeEl, ex.sizeEn, ex.sizeAr);
   code.value = ex.starter || '';
 
-  function table(cols, rows){
-    var h='<table class="exd"><thead><tr>'+cols.map(function(c){return '<th>'+esc(c)+'</th>'}).join('')+'</tr></thead><tbody>'+
-      rows.map(function(r){return '<tr>'+r.map(function(v){return '<td>'+(v===null?'<i>NULL</i>':esc(v))+'</td>'}).join('')+'</tr>'}).join('')+
-      '</tbody></table>';
-    return h;
+  // the table a student can look at (SQL exercises)
+  if(ex.preview){
+    var dv=document.getElementById('ex-data');
+    if(dv) dv.innerHTML='<table class="exd"><thead><tr>'+ex.preview.columns.map(function(c){return '<th>'+esc(c)+'</th>'}).join('')+'</tr></thead><tbody>'+
+      ex.preview.rows.map(function(r){return '<tr>'+r.map(function(v){return '<td>'+esc(v)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>';
+  } else {
+    var db=document.getElementById('ex-data-box'); if(db) db.parentNode.removeChild(db);
   }
-  function esc(v){ return String(v).replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
 
-  var frame=null, booted=false, pending=null, lastSql='', wasmBuf=null;
+  // what the program has to print
+  if(ex.expectOut){
+    var w=document.getElementById('ex-want');
+    w.hidden=false;
+    w.innerHTML='<p style="margin:0 0 4px;font-size:12.5px;line-height:20px;color:var(--ink-2)"><span class="en">The exercise asks the program to print:</span><span class="ar" lang="ar" dir="rtl">التمرين بيطلب إن البرنامج يطبع:</span></p>'+
+      '<pre class="pre-out">'+esc(ex.expectOut)+'</pre>';
+  }
+
+  function markDone(){
+    try{ if(window.SH&&window.SH.user&&window.SH.user()) window.SH.setProgress('prog.'+CSID+'.lecture'+lec,true); }catch(err){}
+    try{ if(window.SH&&window.SH.markDay) window.SH.markDay(); }catch(err){}
+    var mb=document.getElementById('mkdone');
+    if(mb){ mb.disabled=true; SHL.set(mb,'Completed','خلّصت'); var ms=document.getElementById('mkstat'); if(ms) SHL.set(ms,'Saved to your account','اتحفظ على حسابك'); }
+  }
+
+  /* ---------- stage one: check the answer here, no network ---------- */
+
+  function stripComments(src){
+    return String(src)
+      .replace(/\/\*[\s\S]*?\*\//g,' ')
+      .replace(/\/\/[^\n]*/g,' ')
+      .replace(/"(?:[^"\\]|\\.)*"/g,'""')
+      .replace(/'(?:[^'\\]|\\.)*'/g,"''");
+  }
+
+  function analyse(){
+    var clean=stripComments(code.value||'');
+    var checks=ex.checks||[], met=[], miss=[];
+    checks.forEach(function(c){ (new RegExp(c.re).test(clean)?met:miss).push(c); });
+    var box=document.getElementById('ex-req');
+    box.hidden=false;
+    box.innerHTML='<ul class="reqlist">'+
+      met.map(function(c){return '<li class="ok">✓ <span class="en">'+c.en+'</span><span class="ar" lang="ar" dir="rtl">'+c.ar+'</span></li>'}).join('')+
+      miss.map(function(c){return '<li class="no">✕ <span class="en">'+c.en+'</span><span class="ar" lang="ar" dir="rtl">'+c.ar+'</span></li>'}).join('')+
+      '</ul>';
+    if(!checks.length) return true;
+    if(!miss.length){
+      note2('Every part the exercise asks for is in your code. This is a check of the shape, not a run: press Run to see what it really prints.',
+            'كل اللي التمرين بيطلبه موجود في الكود. ده فحص لشكل الكود مش تشغيل: دوس شغّل عشان تشوف بيطبع إيه فعلاً.');
+      return true;
+    }
+    note2('Still missing '+miss.length+' of '+checks.length+'. Fix those, then check again.',
+          'ناقص '+SHL.num(miss.length)+' من '+SHL.num(checks.length)+'. صلّحهم وبعدين افحص تاني.');
+    return false;
+  }
+
+  /* ---------- stage two: a real run on Judge0 ---------- */
+
+  var JUDGE='https://ce.judge0.com/submissions?base64_encoded=false&wait=true';
+  var busy=false;
+
+  function judge(){
+    if(busy) return;
+    var src=code.value||'';
+    if(!src.trim()){ note2('Write the code first.','اكتب الكود الأول.'); return; }
+    busy=true; runBtn.disabled=true; if(chkBtn) chkBtn.disabled=true;
+    setBtn(runBtn,'Running…','بيتشغّل…');
+    out.innerHTML='<span class="run-empty"><span class="en">Running on the server…</span><span class="ar" lang="ar" dir="rtl">بيتشغّل على السيرفر…</span></span>';
+    note2('Waiting for the server.','مستني السيرفر.');
+    var ctrl=null, timer=null;
+    try{ ctrl=new AbortController(); timer=setTimeout(function(){ ctrl.abort(); }, 14000); }catch(e){}
+    // only the code goes out: no name, no account, nothing about the student
+    fetch(JUDGE,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({source_code:src, language_id:ex.langId}),
+      signal: ctrl?ctrl.signal:undefined
+    }).then(function(r){
+      if(timer) clearTimeout(timer);
+      if(!r.ok) throw new Error('http '+r.status);
+      return r.json();
+    }).then(function(d){ show(d); })
+      .catch(function(err){
+        if(timer) clearTimeout(timer);
+        var aborted = err && (err.name==='AbortError');
+        out.innerHTML='<span class="err">'+esc(aborted?'timeout':'unavailable')+'</span>';
+        if(aborted) note2('The server did not answer in time. Check answer above still works, without the network.',
+                          'السيرفر مردش في الوقت. «افحص الإجابة» فوق شغّالة من غير نت.');
+        else note2('Running is unavailable right now. Check answer above still works, without the network.',
+                   'التشغيل مش متاح دلوقتي. «افحص الإجابة» فوق شغّالة من غير نت.');
+      })
+      .then(function(){
+        busy=false; runBtn.disabled=false; if(chkBtn) chkBtn.disabled=false;
+        setBtn(runBtn,'Run','شغّل');
+      });
+  }
+
+  function show(d){
+    var st=d.status||{}, id=st.id;
+    var so=d.stdout||'', se=d.stderr||'', co=d.compile_output||'', msg=d.message||'';
+    if(id===6 || (co && !so)){
+      out.innerHTML='<span class="err">'+esc(co||'compile error')+'</span>';
+      note2('This is a compile error: the compiler could not build your code. It is a problem in the code, not in the connection.',
+            'ده خطأ كومبايل: الكومبايلر مقدرش يبني الكود. المشكلة في الكود نفسه مش في الاتصال.');
+      return;
+    }
+    if(id===5){
+      out.innerHTML='<span class="err">'+esc('Time limit exceeded')+'</span>';
+      note2('Your program ran too long and was stopped. Look for a loop that never ends.',
+            'الكود أخد وقت أطول من المسموح واتوقف. شوف لو فيه لوب مش بتخلص.');
+      return;
+    }
+    if(id!==3){
+      out.innerHTML='<span class="err">'+esc(se||msg||st.description||'error')+'</span>';
+      note2('The program started and stopped with an error. The message is above.',
+            'الكود اشتغل ووقف بخطأ. الرسالة فوق.');
+      return;
+    }
+    if(!so.trim()){
+      out.innerHTML='<span class="run-empty">'+esc('(no output)')+'</span>';
+      note2('It ran, but printed nothing. Check what you send to cout.','الكود اشتغل بس مطبعش حاجة. اتأكد إنك بتطبع بـ cout.');
+      return;
+    }
+    out.innerHTML='<pre class="pre-out" style="margin:0;background:transparent;padding:0">'+esc(so)+'</pre>';
+    var want=(ex.expectOut||'').trim();
+    if(want && so.trim()===want){
+      note2('It ran on the server and the output matches the exercise. Counted on this lecture.',
+            'الكود اشتغل على السيرفر والناتج مطابق للتمرين. اتحسب على المحاضرة دي.');
+      markDone();
+    } else if(want){
+      note2('It ran, but the output is not what the exercise asks for. Compare it with the line above.',
+            'الكود اشتغل، بس الناتج مش اللي التمرين بيطلبه. قارنه باللي فوق.');
+    } else {
+      note2('It ran.','الكود اشتغل.');
+    }
+  }
+
+  /* ---------- the local SQL engine (Database exercises) ---------- */
+
+  var frame=null, booted=false, pending=null, wasmBuf=null;
   function makeFrame(){
     frame=document.createElement('iframe');
     frame.setAttribute('sandbox','allow-scripts');
@@ -279,7 +423,7 @@ table.exd th{color:var(--ink-2);font-weight:600}
   function ensure(cb){
     if(booted){ cb(); return; }
     pending=cb;
-    if(frame) return;                       // already loading
+    if(frame) return;
     SHL.set(sizeEl,'Loading the engine, 0.7 MB…','بيتحمّل المحرّك، ٠٫٧ ميجا…');
     fetch('sql-wasm.wasm?v=20261220a').then(function(r){
       if(!r.ok) throw new Error('HTTP '+r.status);
@@ -287,10 +431,15 @@ table.exd th{color:var(--ink-2);font-weight:600}
     }).then(function(buf){ wasmBuf=buf; makeFrame(); })
       .catch(function(err){
         out.innerHTML='<span class="err">'+esc('Could not load the SQL engine: '+err.message)+'</span>';
-        SHL.set(sizeEl, ex.sizeEn, ex.sizeAr); done();
+        SHL.set(sizeEl, ex.sizeEn, ex.sizeAr); sqlDone();
       });
   }
-  function done(){ run.disabled=false; SHL.set(run,'Run','شغّل'); }
+  function sqlDone(){ runBtn.disabled=false; setBtn(runBtn,'Run','شغّل'); }
+
+  function sqlTable(cols, rows){
+    return '<table class="exd"><thead><tr>'+cols.map(function(c){return '<th>'+esc(c)+'</th>'}).join('')+'</tr></thead><tbody>'+
+      rows.map(function(r){return '<tr>'+r.map(function(v){return '<td>'+(v===null?'<i>NULL</i>':esc(v))+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>';
+  }
 
   window.addEventListener('message', function(e){
     var d=e.data||{};
@@ -305,50 +454,62 @@ table.exd th{color:var(--ink-2);font-weight:600}
       booted=true; SHL.set(sizeEl,'Engine ready, loaded once','المحرّك جاهز، اتحمّل مرة واحدة');
       var f=pending; pending=null; if(f) f(); return;
     }
-    if(d.type==='boot-error'){ out.innerHTML='<span class="err">'+esc('Could not start the SQL engine: '+d.message)+'</span>'; done(); return; }
+    if(d.type==='boot-error'){
+      out.innerHTML='<span class="err">'+esc('Could not start the SQL engine: '+d.message)+'</span>'; sqlDone(); return;
+    }
     if(d.type==='error'){
       out.innerHTML='<span class="err">'+esc(d.message)+'</span>';
-      SHL.set(note,'The database rejected that. Read the message above.','قاعدة البيانات رفضت الاستعلام. اقرأ الرسالة فوق.');
-      done(); return;
+      note2('The database rejected that. Read the message above.','قاعدة البيانات رفضت الاستعلام. اقرأ الرسالة فوق.');
+      sqlDone(); return;
     }
-    if(d.type==='result'){ show(d); }
+    if(d.type==='result'){ sqlShow(d); }
   });
 
   function same(got, want){ return JSON.stringify(got)===JSON.stringify(want); }
 
-  function show(d){
+  function sqlShow(d){
     if(d.empty||!d.columns.length){
       out.innerHTML='<span class="err">'+(SHL.lang()==='ar'?'مفيش صفوف راجعة.':'No rows returned.')+'</span>';
-      SHL.set(note,'That returned nothing. Check the country value and the spelling.','مفيش صفوف راجعة. راجع قيمة الدولة والكتابة.');
-      done(); return;
+      note2('That returned nothing. Check the country value and the spelling.','مفيش صفوف راجعة. راجع قيمة الدولة والكتابة.');
+      sqlDone(); return;
     }
-    out.innerHTML = table(d.columns, d.rows);
+    out.innerHTML = sqlTable(d.columns, d.rows);
     var want=ex.expect;
     var colsOk = same(d.columns.map(String), want.columns.map(String));
     var rowsOk = same(d.rows.map(function(r){return r.map(function(v){return v===null?null:String(v)})}), want.rows.map(function(r){return r.map(String)}));
     if(colsOk && rowsOk){
-      SHL.set(note,'Matches the expected rows. Counted on this lecture.','مطابق للمطلوب. اتحسب على المحاضرة دي.');
-      try{ if(window.SH&&window.SH.user&&window.SH.user()) window.SH.setProgress('prog.'+CSID+'.lecture'+lec,true); }catch(err){}
-      try{ if(window.SH&&window.SH.markDay) window.SH.markDay(); }catch(err){}
-      var mb=document.getElementById('mkdone');
-      if(mb){ mb.disabled=true; SHL.set(mb,'Completed','خلّصت'); var ms=document.getElementById('mkstat'); if(ms) SHL.set(ms,'Saved to your account','اتحفظ على حسابك'); }
+      note2('Matches the expected rows. Counted on this lecture.','مطابق للمطلوب. اتحسب على المحاضرة دي.');
+      markDone();
     } else if(!colsOk){
-      SHL.set(note,'The columns are not the two the exercise asks for. Select the name and the city only.','الأعمدة مش الاتنين المطلوبين. اختار الاسم والمدينة بس.');
+      note2('The columns are not the two the exercise asks for. Select the name and the city only.','الأعمدة مش الاتنين المطلوبين. اختار الاسم والمدينة بس.');
     } else {
-      SHL.set(note,'The columns are right, the rows are not. Check the filter and the order.','الأعمدة صح والصفوف مش. راجع الشرط والترتيب.');
+      note2('The columns are right, the rows are not. Check the filter and the order.','الأعمدة صح والصفوف مش. راجع الشرط والترتيب.');
     }
-    done();
+    sqlDone();
   }
 
-  run.addEventListener('click', function(){
+  function sqlRun(){
     var sql=(code.value||'').trim();
-    if(!sql){ SHL.set(note,'Write a query first.','اكتب استعلام الأول.'); return; }
-    run.disabled=true; SHL.set(run,'Running…','بيشتغل…');
-    lastSql=sql;
+    if(!sql){ note2('Write a query first.','اكتب استعلام الأول.'); return; }
+    runBtn.disabled=true; setBtn(runBtn,'Running…','بيشتغل…');
     ensure(function(){
-      try{ frame.contentWindow.postMessage({type:'run',sql:lastSql},'*'); }catch(err){ out.innerHTML='<span class="err">'+esc(err.message)+'</span>'; done(); }
+      try{ frame.contentWindow.postMessage({type:'run',sql:sql},'*'); }
+      catch(err){ out.innerHTML='<span class="err">'+esc(err.message)+'</span>'; sqlDone(); }
     });
-  });
+  }
+
+  /* ---------- wiring ---------- */
+
+  if(kind==='code'){
+    if(chkBtn){ chkBtn.hidden=false; chkBtn.addEventListener('click', analyse); }
+    runBtn.addEventListener('click', judge);
+    SHL.set(sizeEl, ex.sizeEn||'', ex.sizeAr||'');
+    SHL.set(document.getElementById('ex-mock'), ex.mockEn||'', ex.mockAr||'');
+  } else {
+    SHL.set(sizeEl, ex.sizeEn||'', ex.sizeAr||'');
+    SHL.set(document.getElementById('ex-mock'), ex.mockEn||'', ex.mockAr||'');
+    runBtn.addEventListener('click', sqlRun);
+  }
 })();
 </script>
 <script>
