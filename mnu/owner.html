@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <title>MNU Study Hub — Owner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,7 +58,7 @@
 </div>
 
 <script src="firebase-config.js?v=24"></script>
-<script src="auth.js?v=34"></script>
+<script src="auth.js?v=33"></script>
 <script>
 (function () {
   "use strict";
@@ -90,7 +91,10 @@
     $("body").innerHTML = '<p class="ow-empty">Loading…</p>';
     A.listStudents().then(function (res) {
       if (!res.ok) {
-        $("body").innerHTML = '<p class="ow-empty">Could not load the list: ' + esc(res.reason) + '</p>';
+        var why = res.reason === "unverified"
+          ? "This account has not confirmed its email yet. Confirm it from the account dialog, then refresh."
+          : ('Could not load the list: ' + esc(res.reason));
+        $("body").innerHTML = '<p class="ow-empty">' + why + '</p>';
         return;
       }
       if (!res.rows.length) {

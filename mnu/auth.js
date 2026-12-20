@@ -108,7 +108,10 @@
     ".mnu-g{width:100%;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:12.5px;display:flex;align-items:center;justify-content:center;gap:8px}",
     ".mnu-g:hover{background:var(--card3)}",
     ".mnu-g[disabled]{opacity:.6}",
-    ".mnu-g svg{width:15px;height:15px;flex:0 0 15px}"
+    ".mnu-g svg{width:15px;height:15px;flex:0 0 15px}",
+    ".mnu-link{align-self:flex-start;font-size:11px;color:var(--muted);text-decoration:underline;background:none;border:0;padding:0;margin-top:2px}",
+    ".mnu-link:hover{color:var(--ink)}",
+    ".mnu-verify{display:flex;flex-direction:column;gap:8px;align-items:flex-start;border:1px solid var(--line);background:var(--card2);border-radius:9px;padding:10px;margin:12px 0 0;font-size:11px;color:var(--ink2);line-height:1.5}"
   ].join("");
   function injectCss() {
     if ($("mnuAcctCss")) return;
@@ -136,7 +139,9 @@
           '<label>' + tr("Password", "كلمة السر") + '<input id="mnuPass" type="password" autocomplete="current-password"></label>' +
           '<div class="mnu-err" id="mnuErr" role="alert"></div>' +
           '<button type="submit" class="mnu-go" id="mnuGo"></button>' +
+          '<button type="button" class="mnu-link" id="mnuForgot"></button>' +
         '</form>' +
+        '<div class="mnu-verify mnu-hide" id="mnuVerify"><span id="mnuVerifyTxt"></span><button type="button" class="mnu-out" id="mnuSendVerify"></button></div>' +
         '<div class="mnu-or" id="mnuOr"></div>' +
         '<button type="button" class="mnu-g" id="mnuGoogle">' +
           '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.2 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-2.8-.4-4.1H24v8.5h12.5c-.3 2.1-1.6 5.2-4.6 7.3l7.5 5.8c4.5-4.1 6.7-10.1 6.7-17.5z"/><path fill="#FBBC05" d="M10.4 28.7A14.6 14.6 0 0 1 9.6 24c0-1.6.3-3.2.8-4.7l-7.8-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.8-5.9l-7.5-5.8c-2 1.4-4.8 2.4-8.3 2.4-6.3 0-11.7-3.7-13.6-9.8l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>' +
@@ -158,6 +163,22 @@
     $("mnuForm").onsubmit = submit;
     $("mnuSignOut").onclick = function () { signOut(); };
     $("mnuGoogle").onclick = doGoogle;
+    $("mnuForgot").onclick = async function () {
+      var email = ($("mnuEmail").value || "").trim();
+      if (!email) { $("mnuErr").textContent = tr("Type your email first.", "اكتب الإيميل الأول."); return; }
+      try {
+        await sendReset(email);
+        $("mnuErr").textContent = tr("Reset link sent to that email. Check your inbox.", "بعتنالك رابط تغيير كلمة السر على الإيميل. بص في الإنبوكس.");
+      } catch (e) {
+        $("mnuErr").textContent = msg(e);
+      }
+    };
+    $("mnuSendVerify").onclick = async function () {
+      var ok = await sendVerify();
+      $("mnuVerifyTxt").textContent = ok
+        ? tr("Verification email sent. Open it, then reload the page.", "بعتنالك إيميل التأكيد. افتحه وبعدها اعمل تحديث للصفحة.")
+        : tr("Could not send it right now. Try again in a minute.", "مش قادر أبعته دلوقتي. جرب بعد دقيقة.");
+    };
     buildNameStep();
     $("mnuSaveNames").onclick = function () {
       var ar = ($("mnuNameAr").value || "").trim(), en = ($("mnuNameEn").value || "").trim();
@@ -195,6 +216,8 @@
     $("mnuSignOut").textContent = tr("Sign out", "خروج");
     $("mnuOr").textContent = tr("or", "أو");
     $("mnuGoogleTxt").textContent = tr("Continue with Google", "المتابعة بجوجل");
+    $("mnuForgot").textContent = tr("Forgot your password?", "نسيت كلمة السر؟");
+    $("mnuSendVerify").textContent = tr("Send the verification link", "ابعتلي رابط التأكيد");
     setMode(S.mode);
   }
 
@@ -225,6 +248,13 @@
       }
     }
     $("mnuErr").textContent = "";
+    var vf = $("mnuVerify");
+    if (vf) {
+      var needVerify = !!(u && !S.user.emailVerified && (u.providerData || []).some(function (p) { return p.providerId === "password"; }));
+      vf.className = needVerify ? "mnu-verify" : "mnu-verify mnu-hide";
+      if (needVerify) $("mnuVerifyTxt").textContent = tr("Your email is not confirmed yet. Confirm it to use the assistant and the owner list.", "إيميلك لسه مش متأكد. أكده عشان تستخدم المساعد وقائمة المالك.");
+    }
+    $("mnuForgot").className = u ? "mnu-link mnu-hide" : "mnu-link";
     $("mnuAcctWrap").className = "mnu-wrap on";
     if (!u) setTimeout(function () { var f = $("mnuEmail"); if (f) f.focus(); }, 40);
   }
@@ -542,6 +572,16 @@
     close();
   }
 
+  async function sendReset(email) {
+    if (!S.m || !S.auth) return false;
+    try { await S.m.auth.sendPasswordResetEmail(S.auth, email); return true; } catch (e) { throw e; }
+  }
+  async function sendVerify() {
+    if (!S.m || !S.auth || !S.user) return false;
+    try { await S.m.auth.sendEmailVerification(S.user); return true; } catch (e) { return false; }
+  }
+  function verified() { return !!(S.user && S.user.emailVerified); }
+
   async function signInGoogle() {
     if (!S.m || !S.auth) return null;
     var provider = new S.m.auth.GoogleAuthProvider();
@@ -554,6 +594,7 @@
   async function listStudents() {
     if (!S.user || !S.db) return { ok: false, reason: "signed-out", rows: [] };
     if (!isOwner()) return { ok: false, reason: "not-owner", rows: [] };
+    if (!verified()) return { ok: false, reason: "unverified", rows: [] };
     var db = S.m.db;
     try {
       var snap = await db.getDocs(db.query(db.collection(S.db, "mnuUsers"), db.orderBy("createdAt", "desc"), db.limit(300)));
@@ -592,6 +633,9 @@
     signOut: signOut,
     signInGoogle: signInGoogle,
     token: token,
+    verified: verified,
+    sendVerify: sendVerify,
+    sendReset: sendReset,
     nameOk: nameOk,
     nameStep: openNameStep,
     paintChip: paintChip,
