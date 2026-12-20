@@ -1294,7 +1294,10 @@
     chatSeed();
     var authResolved = !!(window.MNUAUTH && window.MNUAUTH.resolved && window.MNUAUTH.resolved());
     if (authResolved && !signedIn() && st.chat.length) { st.chat = []; st.chatOpen = false; st.chatTyping = false; try { save(); } catch (e) {} }
-    var msgs = st.chat.map(function (m) {
+    /* A visitor without an account never sees a previous student's chat, even on a
+       shared phone: only the greeting is shown until someone signs in. */
+    var shownChat = signedIn() ? st.chat : st.chat.slice(0, 1);
+    var msgs = shownChat.map(function (m) {
       var t = typeof m.t === "string" ? esc(m.t) : esc(T(m.t));
       var acts = (m.acts || []).map(function (a) { return '<button class="chat-act" data-go="' + a.route + '">' + esc(a.label) + "</button>"; }).join("");
       return '<div class="chat-msg ' + m.r + '">' + t.replace(/\n/g, "<br>") + (acts ? '<div class="chat-acts">' + acts + "</div>" : "") + "</div>";
