@@ -853,21 +853,21 @@
       return { role: m.r === "u" ? "user" : "model", text: typeof m.t === "string" ? m.t : T(m.t) };
     });
   }
+  function aiPost(body) {
+    return fetch(CHAT_API, { method: "POST", mode: "cors", headers: { "Content-Type": "application/json" }, body: body })
+      .then(function (r) {
+        if (!r.ok) return r.text().then(function (t) { throw new Error("HTTP " + r.status + " " + t.slice(0, 120)); });
+        return r.json();
+      })
+      .then(function (d) { if (!d || !d.reply) throw new Error("empty reply"); return d.reply; });
+  }
   function aiAsk(q) {
-    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 12000) : null;
-    return fetch(CHAT_API, {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: String(q).slice(0, 600), context: chatContext(), history: chatHistory() }),
-      signal: ctrl ? ctrl.signal : undefined
-    }).then(function (r) {
-      if (timer) clearTimeout(timer);
-      if (!r.ok) return r.text().then(function (t) { throw new Error("HTTP " + r.status + " " + t.slice(0, 120)); });
-      return r.json();
-    }).then(function (d) {
-      if (!d || !d.reply) throw new Error("empty reply");
-      return d.reply;
-    }).catch(function (e) { if (timer) clearTimeout(timer); throw e; });
+    var body = JSON.stringify({ message: String(q).slice(0, 600), context: chatContext(), history: chatHistory() });
+    var slow = new Promise(function (_, rej) { setTimeout(function () { rej(new Error("timeout")); }, 12000); });
+    return Promise.race([aiPost(body), slow]).catch(function (e1) {
+      try { window.__chatErr = String((e1 && e1.message) || e1); } catch (e3) {}
+      return aiPost(body);
+    });
   }
 
   function renderChat() {
