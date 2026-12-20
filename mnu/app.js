@@ -1395,8 +1395,9 @@
   function bootWelcome() {
     var tries = 0;
     (function tick() {
-      var ready = !(window.MNUAUTH && window.MNUAUTH.ready) || window.MNUAUTH.ready();
-      if (!ready && tries++ < 25) return setTimeout(tick, 200);
+      var a = window.MNUAUTH;
+      var settled = !a || ((!a.ready || a.ready()) && (!a.resolved || a.resolved()));
+      if (!settled && tries++ < 30) return setTimeout(tick, 200);
       if (signedIn()) { st.welcomeSeen = true; save(); return; }
       showWelcome();
     })();

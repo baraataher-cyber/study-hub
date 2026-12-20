@@ -13,7 +13,7 @@
   var SDK = "https://www.gstatic.com/firebasejs/11.8.0/";
   var LS_UID = "mnu-last-uid";
 
-  var S = { user: null, auth: null, db: null, m: null, ready: false, error: null, timer: null, pending: null, appliedFor: null, mode: "in", busy: false, profile: { nameAr: "", nameEn: "" } };
+  var S = { user: null, auth: null, db: null, m: null, ready: false, error: null, timer: null, pending: null, appliedFor: null, mode: "in", busy: false, resolved: false, profile: { nameAr: "", nameEn: "" } };
 
   /* Two name fields, one rule: show the one that matches the interface language,
      otherwise show whichever exists. Never transliterate. */
@@ -261,7 +261,7 @@
   async function boot() {
     injectCss();
     paint();
-    if (!cfg) { S.ready = true; return; }
+    if (!cfg) { S.ready = true; S.resolved = true; return; }
     try {
       var appMod = await import(SDK + "firebase-app.js");
       var authMod = await import(SDK + "firebase-auth.js");
@@ -281,10 +281,12 @@
     } catch (e) {
       S.error = e;
       S.ready = true;
+      S.resolved = true;
     }
   }
 
   function onUser(u) {
+    S.resolved = true;
     var was = S.user;
     S.user = u || null;
     paint();
@@ -438,7 +440,8 @@
     isOwner: isOwner,
     listStudents: listStudents,
     configured: function () { return !!cfg; },
-    ready: function () { return S.ready; }
+    ready: function () { return S.ready; },
+    resolved: function () { return S.resolved; }
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
