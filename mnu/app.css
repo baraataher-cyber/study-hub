@@ -550,3 +550,8 @@ html[data-theme="light"] .ed-status{background:#232219}
 .who-use:hover{background:var(--green);color:var(--card);border-color:var(--green)}
 .who-picked{font-size:10.5px;color:var(--green2);background:var(--gsoft);border:1px solid var(--gline);border-radius:9px;padding:8px 11px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .who-clear{font-family:inherit;font-size:10px;padding:3px 9px;border-radius:20px;border:1px solid var(--gline);background:var(--card);color:var(--green2);cursor:pointer}
+.chat-msg.typing{display:flex;gap:4px;align-items:center;padding:11px 13px}
+.chat-msg.typing i{width:5px;height:5px;border-radius:50%;background:var(--faint);display:block;animation:chatDot 1s infinite ease-in-out}
+.chat-msg.typing i:nth-child(2){animation-delay:.15s}
+.chat-msg.typing i:nth-child(3){animation-delay:.3s}
+@keyframes chatDot{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}

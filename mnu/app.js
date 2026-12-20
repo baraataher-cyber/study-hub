@@ -4,7 +4,7 @@
 
   /* ---------- state ---------- */
   var LS = "mnu-hub-v1";
-  var st = { theme: "light", lang: "en", route: "home", concept: 0, model: "m8", step: 0, tab: "practical", labTab: "html", done: { m8: [false, false, false], m9: [false, false, false] }, lab: null, marks: {}, lastMark: null, chatOpen: false, chat: [], whoQuery: "", whoPick: null, labLang: "", labCodes: {}, lastSubject: "", runOut: null };
+  var st = { theme: "light", lang: "en", route: "home", concept: 0, model: "m8", step: 0, tab: "practical", labTab: "html", done: { m8: [false, false, false], m9: [false, false, false] }, lab: null, marks: {}, lastMark: null, chatOpen: false, chat: [], whoQuery: "", whoPick: null, labLang: "", labCodes: {}, lastSubject: "", runOut: null, chatTyping: false };
   try { var saved = JSON.parse(localStorage.getItem(LS) || "{}"); Object.keys(saved).forEach(function (k) { st[k] = saved[k]; }); } catch (e) {}
   if (!st.marks || typeof st.marks !== "object") st.marks = {};
   if (!Array.isArray(st.chat)) st.chat = [];
@@ -826,6 +826,50 @@
     }
     return { t: T2({ en: "I don't have that. I only answer from your hub: the next exam, the full schedule, a subject's lecture and section counts, or your progress. Try \"next exam\" or \"OOP lectures\".", ar: "معنديش ده. بجاوب بس من هابك: الامتحان الجاي، الجدول كله، عدد المحاضرات والسكاشن لأي مادة، أو تقدّمك. جرّب \"الامتحان الجاي\" أو \"محاضرات OOP\"." }), acts: [openExams] };
   }
+  var CHAT_API = "https://mnu-chat.baraataher.workers.dev/";
+  function chatContext() {
+    var ar = L() === "ar", lines = [];
+    lines.push("Site: MNU Study Hub. Faculty of Computer Science and Artificial Intelligence, Minya National University. Student: Baraa Taher.");
+    var nx = nextExam(ar);
+    if (nx) {
+      var cm = nx.committee;
+      lines.push("Next exam: " + T(nx.name) + " | " + T(nx.day) + " | time " + (cm ? cm.start + (cm.end ? "-" + cm.end : "") : T(nx.time) + (nx.listKey ? " (general, no committee match)" : "")) + " | room " + (cm ? "Lab " + cm.lab : T(nx.room)) + (cm ? " | seat/no " + cm.n : (nx.seat ? " | seat " + nx.seat : "")));
+    } else lines.push("No upcoming exam on the schedule.");
+    lines.push("Full exam schedule:");
+    allExams().forEach(function (x) {
+      lines.push("- " + (x.kind === "final" ? "final" : "practical") + ": " + T(x.e.name) + " | " + T(x.e.day) + " | " + T(x.e.time) + " | " + T(x.e.room));
+    });
+    lines.push("Subjects, real file counts from his own hub:");
+    D.subjects.forEach(function (s2) {
+      var k = counts(s2), tot = k.l + k.sec;
+      lines.push("- " + T(s2.name) + ": " + k.l + " lecture files, " + k.sec + " section files, ticked " + doneOf(s2) + "/" + tot + (practicalDone(s2) ? ", practical already done so out of the progress count" : ""));
+    });
+    if (st.whoPick) lines.push("Seating list row he picked: " + st.whoPick.name + " | Lab " + st.whoPick.lab + " | no " + st.whoPick.n + " | " + st.whoPick.start);
+    lines.push("Pages on the site: Home, Exam schedule (with seating-list search), Coding lab (real compiler runs), six subject pages with PDFs and summaries.");
+    return lines.join("\n").slice(0, 6000);
+  }
+  function chatHistory() {
+    return st.chat.slice(-8).map(function (m) {
+      return { role: m.r === "u" ? "user" : "model", text: typeof m.t === "string" ? m.t : T(m.t) };
+    });
+  }
+  function aiAsk(q) {
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 12000) : null;
+    return fetch(CHAT_API, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: String(q).slice(0, 600), context: chatContext(), history: chatHistory() }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) {
+      if (timer) clearTimeout(timer);
+      if (!r.ok) return r.text().then(function (t) { throw new Error("HTTP " + r.status + " " + t.slice(0, 120)); });
+      return r.json();
+    }).then(function (d) {
+      if (!d || !d.reply) throw new Error("empty reply");
+      return d.reply;
+    }).catch(function (e) { if (timer) clearTimeout(timer); throw e; });
+  }
+
   function renderChat() {
     var ar = L() === "ar";
     var root = document.getElementById("chatRoot");
@@ -835,7 +879,7 @@
       var t = typeof m.t === "string" ? esc(m.t) : esc(T(m.t));
       var acts = (m.acts || []).map(function (a) { return '<button class="chat-act" data-go="' + a.route + '">' + esc(a.label) + "</button>"; }).join("");
       return '<div class="chat-msg ' + m.r + '">' + t.replace(/\n/g, "<br>") + (acts ? '<div class="chat-acts">' + acts + "</div>" : "") + "</div>";
-    }).join("");
+    }).join("") + (st.chatTyping ? '<div class="chat-msg a typing"><i></i><i></i><i></i></div>' : "");
     root.innerHTML =
       '<button class="chat-fab' + (st.chatOpen ? " hide" : "") + '" data-chat="toggle" aria-label="' + (ar ? "اسأل الهاب" : "Ask the hub") + '">' + I.chat + "</button>" +
       '<div class="chat-panel' + (st.chatOpen ? " open" : "") + '" role="dialog" aria-label="' + (ar ? "مساعد الهاب" : "Hub assistant") + '">' +
@@ -856,17 +900,43 @@
     if (inp && st.chatOpen) { inp.onkeydown = function (e) { if (e.key === "Enter") { e.preventDefault(); sendChat(); } }; }
     wireChatActs();
   }
+  function localFallback(q, aiFailed) {
+    var a = chatAnswer(q);
+    if (!aiFailed) return a;
+    var ar = L() === "ar";
+    var generic = typeof a.t === "object" ? null : null;
+    var isDefault = a && a.t && (a.t.en || "").indexOf("I don't have that") === 0;
+    if (isDefault) {
+      return {
+        t: {
+          en: "The assistant is unavailable right now, so I can only answer from your hub: the next exam, the full schedule, a subject's lecture and section counts, or your progress.",
+          ar: "المساعد مش متاح دلوقتي، فبجاوب بس من هابك: الامتحان الجاي، الجدول كله، عدد المحاضرات والسكاشن لأي مادة، أو تقدّمك."
+        },
+        acts: a.acts || []
+      };
+    }
+    return a;
+  }
   function sendChat() {
     var inp = document.getElementById("chatInput");
     if (!inp) return;
     var q = (inp.value || "").trim();
     if (!q) return;
     chatSay("u", q);
-    var a = chatAnswer(q);
-    chatSay("a", a.t, a.acts);
+    st.chatTyping = true;
     renderChat();
     var i2 = document.getElementById("chatInput");
-    if (i2) i2.focus();
+    if (i2) i2.value = "";
+    aiAsk(q).then(function (reply) {
+      st.chatTyping = false;
+      chatSay("a", reply);
+      renderChat();
+    }).catch(function () {
+      st.chatTyping = false;
+      var a = localFallback(q, true);
+      chatSay("a", a.t, a.acts);
+      renderChat();
+    });
   }
 
   /* ---------- render ---------- */
