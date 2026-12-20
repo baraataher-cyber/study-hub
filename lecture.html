@@ -34,6 +34,17 @@ table.exd th{color:var(--ink-2);font-weight:600}
 .reqlist li{color:var(--ink-2)}
 .reqlist li.ok{color:var(--ink)}
 .reqlist li.no{color:#8E3B2E}
+.ed-wrap{display:flex;background:var(--inset);border-bottom:1px solid var(--line-soft);direction:ltr}
+.ed-gut{flex:0 0 auto;padding:11px 6px 11px 10px;text-align:right;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:18px;color:var(--ink-2);opacity:.6;user-select:none;overflow:hidden;min-width:26px}
+.ed-body{position:relative;flex:1 1 auto;min-width:0}
+.ed-hl{position:absolute;inset:0;margin:0;padding:11px 13px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:18px;white-space:pre;overflow:hidden;pointer-events:none;color:var(--ink);direction:ltr;text-align:left;tab-size:2}
+.ed-ta{position:relative;display:block;width:100%;min-height:130px;background:transparent;color:transparent;caret-color:var(--ink);border:0;padding:11px 13px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:18px;white-space:pre;overflow:auto;resize:vertical;tab-size:2}
+.ed-ta::selection{background:rgba(53,95,145,.22)}
+.ed-hl .k{color:#355F91}
+.ed-hl .s{color:#6B4E8E}
+.ed-hl .c{color:var(--ink-2);font-style:italic}
+.ed-hl .n{color:#8A5E22}
+.ed-hl .p{color:#8E3B2E}
 .pre-out{margin:8px 0 0;font-size:11.5px;line-height:18px;background:var(--inset);padding:8px 10px;border-radius:8px;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--ink);white-space:pre-wrap}
 </style>
 </head>
@@ -86,7 +97,13 @@ table.exd th{color:var(--ink-2);font-weight:600}
         <div id="ex-want" hidden></div>
         <div id="ex-req" hidden></div>
       </div>
-      <textarea class="editor" id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <div class="ed-wrap">
+        <div class="ed-gut" id="gut" aria-hidden="true">1</div>
+        <div class="ed-body">
+          <pre class="ed-hl" id="hl" aria-hidden="true"></pre>
+          <textarea class="editor ed-ta" id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+        </div>
+      </div>
       <div id="ex-in-wrap" hidden style="padding:0 13px 10px">
         <label for="ex-in" style="display:block;font-size:12px;line-height:20px;color:var(--ink-2);margin:8px 0 4px"><span class="en">Input the program reads, one value per line</span><span class="ar" lang="ar" dir="rtl">الدخل اللي البرنامج بيقراه، قيمة في كل سطر</span></label>
         <textarea class="editor" id="ex-in" spellcheck="false" autocapitalize="off" autocomplete="off" style="min-height:64px"></textarea>
@@ -254,6 +271,71 @@ table.exd th{color:var(--ink-2);font-weight:600}
 })();
 </script>
 <script>
+/* Small token highlighter: no framework, no autocomplete, plain textarea underneath. */
+(function(){
+  var ta=document.getElementById('code'), hl=document.getElementById('hl'), gut=document.getElementById('gut');
+  if(!ta||!hl||!gut) return;
+  var KEY={
+    'c++':['int','float','double','char','bool','void','string','class','struct','public','private','protected','return','if','else','for','while','do','switch','case','break','continue','new','delete','const','static','using','namespace','include','cout','cin','endl','true','false','nullptr','this','operator','virtual','template','typename','auto','sizeof'],
+    'c#':['using','namespace','class','struct','public','private','protected','static','void','int','float','double','char','bool','string','var','new','return','if','else','for','foreach','while','do','switch','case','break','continue','const','true','false','null','Console','WriteLine','Average','OrderBy','Sum','Max','ToString'],
+    'sql':['SELECT','FROM','WHERE','ORDER','BY','GROUP','HAVING','INSERT','INTO','VALUES','UPDATE','SET','DELETE','CREATE','TABLE','DROP','ALTER','JOIN','LEFT','RIGHT','INNER','ON','AS','AND','OR','NOT','NULL','IS','LIKE','DISTINCT','COUNT','SUM','AVG','MIN','MAX','LIMIT','ASC','DESC','PRIMARY','KEY','FOREIGN','REFERENCES','INTEGER','TEXT','REAL','BETWEEN','IN'],
+    'javascript':['function','const','let','var','return','if','else','for','while','do','switch','case','break','continue','new','class','this','true','false','null','undefined','console','log','async','await','try','catch','typeof','=>']
+  };
+  var lang='c++';
+  function esc(t){ return t.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]}); }
+  function words(list){ return list.map(function(w){return w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('|'); }
+  function paint(){
+    var src=ta.value, out='', i=0, n=src.length;
+    var kw=new RegExp('^(' + words(KEY[lang]||KEY['c++']) + ')$');
+    while(i<n){
+      var ch=src[i], two=src.substr(i,2);
+      if(two==='//' || (lang==='sql' && two==='--')){
+        var e=src.indexOf('\n',i); if(e<0) e=n;
+        out+='<span class="c">'+esc(src.slice(i,e))+'</span>'; i=e; continue;
+      }
+      if(two==='/*'){
+        var e2=src.indexOf('*/',i+2); e2 = e2<0? n : e2+2;
+        out+='<span class="c">'+esc(src.slice(i,e2))+'</span>'; i=e2; continue;
+      }
+      if(ch==='"'||ch==="'"||ch==='`'){
+        var j=i+1;
+        while(j<n && src[j]!==ch){ if(src[j]==='\\') j++; j++; }
+        out+='<span class="s">'+esc(src.slice(i,Math.min(j+1,n)))+'</span>'; i=j+1; continue;
+      }
+      if(/[0-9]/.test(ch) && !/[A-Za-z_]/.test(src[i-1]||'')){
+        var k=i; while(k<n && /[0-9.]/.test(src[k])) k++;
+        out+='<span class="n">'+esc(src.slice(i,k))+'</span>'; i=k; continue;
+      }
+      if(/[A-Za-z_#]/.test(ch)){
+        var w=i; while(w<n && /[A-Za-z0-9_#]/.test(src[w])) w++;
+        var word=src.slice(i,w);
+        if(word[0]==='#'){ out+='<span class="p">'+esc(word)+'</span>'; }
+        else if(kw.test(word)){ out+='<span class="k">'+esc(word)+'</span>'; }
+        else out+=esc(word);
+        i=w; continue;
+      }
+      out+=esc(ch); i++;
+    }
+    hl.innerHTML = out + (src.slice(-1)==='\n' ? ' ' : '');
+    var lines=src.split('\n').length, g='';
+    for(var x=1;x<=lines;x++) g+=x+'\n';
+    gut.textContent=g;
+    sync();
+  }
+  function sync(){
+    hl.scrollTop=ta.scrollTop; hl.scrollLeft=ta.scrollLeft;
+    gut.scrollTop=ta.scrollTop;
+  }
+  ta.addEventListener('input', paint);
+  ta.addEventListener('scroll', sync);
+  window.addEventListener('resize', sync);
+  document.addEventListener('studyhub:lang', function(){ lang = (window.SQEXLANG||lang); paint(); });
+  window.SQEX_SETLANG=function(l){ if(KEY[l]){ lang=l; paint(); } };
+  paint();
+  window.SQEX_PAINT=paint;
+})();
+</script>
+<script>
 (function(){
   var qs=new URLSearchParams(location.search);
   var raw=qs.get('subject')||'web', lec=qs.get('lecture')||'3';
@@ -276,6 +358,7 @@ table.exd th{color:var(--ink-2);font-weight:600}
   var taskEl=document.getElementById('ex-task');
   if(taskEl) taskEl.innerHTML='<span class="en">'+ex.taskEn+'</span><span class="ar" lang="ar" dir="rtl">'+ex.taskAr+'</span>';
   code.value = ex.starter || '';
+  if(window.SQEX_SETLANG) window.SQEX_SETLANG(kind==='code' ? (ex.lang==='c#'?'c#':'c++') : 'sql');
   if(ex.stdin){
     var iw=document.getElementById('ex-in-wrap');
     if(iw){ iw.hidden=false; var iv=document.getElementById('ex-in'); if(iv && ex.stdinSample) iv.value=ex.stdinSample; }
