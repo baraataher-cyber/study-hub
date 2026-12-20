@@ -153,7 +153,8 @@ textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;bor
       var kind = (x.tEn === 'Summary') ? '<span class="en">Summary</span><span class="ar" lang="ar" dir="rtl">ملخص</span>'
                : (x.tEn === 'PDF') ? 'PDF'
                : '<span class="en">File</span><span class="ar" lang="ar" dir="rtl">ملف</span>';
-      var name = '<span class="en">' + (x.tEn && x.tEn !== 'Summary' && x.tEn !== 'PDF' ? x.tEn : (x.sEn || '')) + '</span><span class="ar" lang="ar" dir="rtl">' + (x.tAr && x.tAr !== 'Summary' && x.tAr !== 'PDF' && x.tAr !== 'ملخص' ? x.tAr : (x.sAr || '')) + '</span>';
+      var fname = decodeURIComponent(String(x.u || '').split('/').pop());
+      var name = '<span class="en">' + (x.tEn && x.tEn !== 'Summary' && x.tEn !== 'PDF' ? x.tEn : fname) + '</span><span class="ar" lang="ar" dir="rtl">' + (x.tAr && x.tAr !== 'Summary' && x.tAr !== 'PDF' && x.tAr !== 'ملخص' ? x.tAr : fname) + '</span>';
       return '<a href="' + x.u + '" target="_blank" rel="noopener" style="display:block;padding:8px;border-bottom:1px solid var(--line-soft);text-decoration:none">' +
         '<b>' + kind + '</b><div style="color:var(--ink-2);font-size:13px">' + name + '</div></a>';
     }).join('');
