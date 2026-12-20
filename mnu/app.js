@@ -64,11 +64,25 @@
     var h = Math.floor(ms / 36e5), d = Math.floor(h / 24);
     return { d: d, h: h % 24 };
   }
+  function hourNow() {
+    return Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hour12: false, timeZone: "Africa/Cairo" }).format(new Date()));
+  }
+  function greetPart(h) { return h < 4 ? "night" : h < 12 ? "morning" : h < 18 ? "afternoon" : "night"; }
+  function acctFirst() {
+    try {
+      var u = (window.MNUAUTH && typeof window.MNUAUTH.user === "function") ? window.MNUAUTH.user() : null;
+      if (!u) return "";
+      var n = String(u.displayName || "").trim();
+      if (!n && u.email) n = String(u.email).split("@")[0].replace(/[._\-]+/g, " ").trim();
+      return n ? n.split(/\s+/)[0] : "";
+    } catch (e) { return ""; }
+  }
   function greeting() {
-    var h = Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hour12: false, timeZone: "Africa/Cairo" }).format(new Date()));
-    if (h < 12) return { en: "Good morning, student.", ar: "صباح الخير يا طالب." };
-    if (h < 17) return { en: "Good afternoon, student.", ar: "مساء الخير يا طالب." };
-    return { en: "Good evening, student.", ar: "مساء الخير يا طالب." };
+    var h = hourNow(), nm = acctFirst(), p = greetPart(h);
+    var g = p === "morning" ? { en: "Good morning", ar: "صباح الخير" }
+      : p === "afternoon" ? { en: "Good afternoon", ar: "نهارك سعيد" }
+        : { en: "Good evening", ar: "مساء الخير" };
+    return { en: nm ? g.en + ", " + nm : g.en, ar: nm ? g.ar + " يا " + nm : g.ar };
   }
   function modelsDone() { var d = st.done; return (d.m8.every(Boolean) ? 1 : 0) + (d.m9.every(Boolean) ? 1 : 0); }
 
@@ -1182,5 +1196,21 @@
   applyTheme(); applyLang();
   st.route = routeFromHash();
   render();
-  setInterval(function () { if (st.route.split("/")[0] === "exams") render(); }, 60000);
+  function greetStale() {
+    if (st.route !== "home") return false;
+    var h1 = document.querySelector(".content .h");
+    if (!h1) return false;
+    return (h1.textContent || "") !== greeting()[L()];
+  }
+  var _rt = renderTopbar, rtBusy = false;
+  renderTopbar = function () {
+    _rt.apply(null, arguments);
+    if (rtBusy || !greetStale()) return;
+    rtBusy = true;
+    try { render(); } finally { rtBusy = false; }
+  };
+  setInterval(function () {
+    if (st.route.split("/")[0] === "exams") render();
+    if (greetStale()) render();
+  }, 60000);
 })();
