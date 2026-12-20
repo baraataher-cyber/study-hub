@@ -5,12 +5,12 @@ const D = {
   brandSub: { en: "WEB PROGRAMMING · PRACTICAL", ar: "برمجة الويب · العملي" },
 
   subjects: [
-    { id: "oop", kicker: { en: "JAVA", ar: "جافا" }, name: { en: "Object-Oriented Programming", ar: "البرمجة الكائنية" }, lectures: 8, practicals: 8, pct: 45 },
-    { id: "prog2", kicker: { en: "WEB", ar: "ويب" }, name: { en: "Programming 2 (HTML/CSS)", ar: "برمجة 2 (HTML/CSS)" }, lectures: 10, practicals: 10, pct: 62 },
-    { id: "discrete", kicker: { en: "MATH", ar: "رياضة" }, name: { en: "Discrete Mathematics", ar: "الرياضيات المتقطعة" }, lectures: 8, practicals: 8, pct: 30 },
-    { id: "os", kicker: { en: "SYSTEMS", ar: "أنظمة" }, name: { en: "Operating System", ar: "نظم التشغيل" }, lectures: 8, practicals: 8, pct: 38 },
-    { id: "db", kicker: { en: "SQL", ar: "SQL" }, name: { en: "Database Management", ar: "إدارة قواعد البيانات" }, lectures: 8, practicals: 8, pct: 25 },
-    { id: "net", kicker: { en: "TCP-IP", ar: "شبكات" }, name: { en: "Computer Network", ar: "شبكات الحاسب" }, lectures: 8, practicals: 8, pct: 70 }
+    { id: "oop", kicker: { en: "JAVA", ar: "جافا" }, name: { en: "Object-Oriented Programming", ar: "البرمجة الكائنية" }, short: { en: "OOP", ar: "OOP" }, lectures: 8, practicals: 8, pct: 28 },
+    { id: "prog2", kicker: { en: "WEB", ar: "ويب" }, name: { en: "Programming 2 · Web", ar: "برمجة 2 · ويب" }, short: { en: "Programming 2", ar: "برمجة 2" }, lectures: 10, practicals: 10, pct: 37 },
+    { id: "discrete", kicker: { en: "MATH", ar: "رياضة" }, name: { en: "Discrete Structure", ar: "التركيب المتقطع" }, short: { en: "Discrete", ar: "المتقطعة" }, lectures: 8, practicals: 6, pct: 40 },
+    { id: "os", kicker: { en: "SYSTEMS", ar: "أنظمة" }, name: { en: "Operating System", ar: "نظم التشغيل" }, short: { en: "Operating System", ar: "نظم التشغيل" }, lectures: 8, practicals: 7, pct: 55 },
+    { id: "db", kicker: { en: "SQL", ar: "SQL" }, name: { en: "Database Management", ar: "إدارة قواعد البيانات" }, short: { en: "Database", ar: "قواعد البيانات" }, lectures: 8, practicals: 8, pct: 66 },
+    { id: "net", kicker: { en: "TCP/IP", ar: "TCP/IP" }, name: { en: "Networks", ar: "الشبكات" }, short: { en: "Networks", ar: "الشبكات" }, lectures: 8, practicals: 6, pct: 73 }
   ],
 
   plan: [
@@ -147,6 +147,7 @@ const D = {
   models: {
     m8: {
       n: 8, name: { en: "Team Page", ar: "صفحة الفريق" }, tool: "Flexbox",
+      desc: { en: "Practise Flexbox with a responsive team layout.", ar: "اتمرن على Flexbox بتخطيط فريق متجاوب." },
       task: {
         en: '"Create a responsive team page for a software company. Show a heading and three team members with their role and a short bio. Arrange the cards in a row on wide screens and let them wrap on smaller screens."',
         ar: '"اعمل صفحة فريق متجاوبة لشركة برمجيات. اعرض عنوان و٣ أعضاء فريق مع دور كل واحد ونبذة قصيرة. رتب الكروت في صف على الشاشات الكبيرة وسيبها تلف على الشاشات الصغيرة."'
@@ -202,6 +203,7 @@ const D = {
     },
     m9: {
       n: 9, name: { en: "Services Page", ar: "صفحة الخدمات" }, tool: "CSS Grid",
+      desc: { en: "Build a responsive grid for a studio services page.", ar: "ابني grid متجاوب لصفحة خدمات استوديو." },
       task: {
         en: '"Build a services page for a studio. Add a header with a short intro, then three service cards. Lay the cards out with CSS Grid and collapse them to one column on a phone."',
         ar: '"اعمل صفحة خدمات لاستوديو. ضيف هيدر فيه مقدمة قصيرة، وبعده تلات كروت خدمات. رتب الكروت بـ CSS Grid وخليها عمود واحد على الموبايل."'

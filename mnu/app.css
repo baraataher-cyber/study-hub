@@ -394,3 +394,44 @@ html[data-theme="light"] .ed-status{background:#232219}
   .crumbs{font-size:10.5px;overflow:hidden}
   .saved{display:none}
 }
+
+/* ---------- v0 fidelity pass ---------- */
+.section-head h2{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink2);font-weight:500}
+.section-head .meta{font-size:11px;letter-spacing:0;text-transform:none;color:var(--muted)}
+.subject-card{position:relative}
+.sc-top{display:flex;align-items:center;justify-content:space-between}
+.sc-top .chev{opacity:.5}
+.sc-meta{display:flex;align-items:center;gap:8px;font-size:10.5px;color:var(--muted)}
+.sc-meta i{width:1px;height:9px;background:var(--line);display:block}
+.sc-bar{display:flex;align-items:center;gap:9px}
+.sc-bar .bar{flex:1}
+.sc-bar b{font-size:10px;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
+.goal{align-items:center}
+.goal-label{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.goal-num{text-align:end;display:flex;flex-direction:column;gap:2px}
+.goal-num b{font-size:26px;font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
+.goal-num span{font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.hero-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.hero-eyebrow{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px}
+.hero-eyebrow::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--green)}
+.hero-idx{font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.hero-note{font-size:10px;color:var(--faint);margin-top:12px}
+.hero-ring{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:110px}
+.ring-cap{font-size:9px;color:var(--muted)}
+.ring-cap2{font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.mc-top{display:flex;align-items:center;gap:8px}
+.mc-top .n{font-size:9px;letter-spacing:.14em;color:var(--faint)}
+.chip{font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);border:1px solid var(--line);border-radius:20px;padding:2px 8px;background:var(--card3)}
+.mc-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:12px;border-top:1px solid var(--line2)}
+.tag-n{font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.mc-foot .go{display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--ink2)}
+.wide-card{display:flex;align-items:center;gap:12px;padding:14px 16px;text-align:start;width:100%}
+.wide-card .ico{width:28px;height:28px;border-radius:7px;border:1px solid var(--line);display:grid;place-items:center;color:var(--green);flex:0 0 28px}
+.wide-card h3{font-size:12.5px;font-weight:500}
+.wide-card p{font-size:10.5px;color:var(--muted);margin-top:2px}
+.wide-card .chev{margin-inline-start:auto;opacity:.6}
+.linkish{font-size:10.5px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.model-card .m{font-size:11px;color:var(--muted);line-height:1.5}
+.model-card h3{font-size:14px}
+.goal>div:first-child{flex:1}
+.hero .hero-ring{margin-inline-start:auto}

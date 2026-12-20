@@ -101,7 +101,7 @@
 
   var CRUMBS = {
     home: [{ t: { en: "MNU Study Hub", ar: "مركز الدراسة" } }],
-    web: [{ t: { en: "MNU Study Hub", ar: "مركز الدراسة" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }],
+    web: [{ t: { en: "MNU Study Hub", ar: "مركز الدراسة" } }, { t: { en: "Programming 2 · Web", ar: "برمجة 2 · ويب" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }],
     concepts: [{ t: { en: "MNU Study Hub", ar: "مركز الدراسة" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "HTML & CSS", ar: "HTML & CSS" } }],
     exams: [{ t: { en: "MNU Study Hub", ar: "مركز الدراسة" } }, { t: { en: "Exam schedule", ar: "جدول الامتحانات" } }],
     models: [{ t: { en: "MNU Study Hub", ar: "مركز الدراسة" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "Exam models", ar: "موديلات الامتحان" } }],
@@ -140,47 +140,53 @@
     var g = greeting(), ar = L() === "ar";
     var subjects = D.subjects.map(function (s) {
       return '<button class="card subject-card" data-go="subject/' + s.id + '">' +
-        '<div class="kicker">' + T(s.kicker) + "</div><h3>" + T(s.name) + "</h3>" +
-        '<div class="subject-meta"><span>' + s.lectures + (ar ? " محاضرة" : " lectures") + "</span><span>" + s.practicals + (ar ? " عملي" : " practicals") + "</span></div>" +
-        '<div class="bar"><i style="width:' + s.pct + '%"></i></div>' +
-        '<div class="subject-meta"><span class="muted">' + (ar ? "التقدّم" : "Progress") + '</span><span class="muted">' + s.pct + "%</span></div></button>";
+        '<div class="sc-top"><span class="kicker">' + T(s.kicker) + "</span><span class=\"chev\">" + I.chev + "</span></div>" +
+        "<h3>" + T(s.name) + "</h3>" +
+        '<div class="sc-meta"><span>' + s.lectures + (ar ? " محاضرة" : " lectures") + '</span><i></i><span>' + s.practicals + (ar ? " عملي" : " practicals") + "</span></div>" +
+        '<div class="sc-bar"><span class="bar"><i style="width:' + s.pct + '%"></i></span><b>' + s.pct + "%</b></div></button>";
     }).join("");
     var week = D.week.map(function (d, i) {
       return '<div class="day' + (i === 6 ? " today" : "") + '"><span class="dow">' + T(d.d) + '</span><span class="num">' + d.n + '</span><span class="blk">' + T(d.blk) + "</span></div>";
     }).join("");
-    return '<div class="eyebrow">' + (ar ? "نظرة على الفصل" : "Semester overview") + "</div>" +
+    return '<div class="eyebrow">' + (ar ? "مساحة الدراسة" : "STUDY SPACE") + "</div>" +
       '<h1 class="h">' + T(g) + '</h1>' +
-      '<p class="sub">' + (ar ? "مكان هادي تراجع فيه برمجة الويب خطوة بخطوة." : "A calm place to work through web programming, one step at a time.") + "</p>" +
-      '<div class="card hero" style="margin-top:22px">' +
-      "<div><h2>" + (ar ? "هدف الفصل" : "Semester goal") + '</h2><p>' + (ar ? "3.9 GPA مستهدفة. إنت على المسار: كل خطوة صغيرة محسوبة." : "A 3.9 target GPA. You are on track: small, steady steps count.") + "</p></div>" +
-      '<div class="ring-wrap"><div style="text-align:end"><div class="tiny muted">' + (ar ? "المستهدف" : "TARGET GPA") + '</div><div style="font-size:20px;font-weight:500">3.9</div><div class="tiny muted">' + (ar ? "الحالي 3.6" : "now 3.6") + "</div></div>" + ring(78, "78%") + "</div></div>" +
-      '<div class="section-head"><h2>' + (ar ? "موادك" : "Your subjects") + '</h2><span class="meta">' + D.subjects.length + (ar ? " مواد" : " subjects") + "</span></div>" +
+      '<p class="sub">' + (ar ? "ست مواد. خطوة واحدة واضحة كل مرة." : "Six subjects. One clear next step at a time.") + "</p>" +
+      '<div class="card hero goal" style="margin-top:22px">' +
+      '<div><div class="goal-label">' + (ar ? "هدف الفصل" : "SEMESTER GOAL") + '</div><h2>' + (ar ? "هدف 3.9 GPA" : "The 3.9 GPA goal") + '</h2><p>' + (ar ? "الاستمرارية أهم من الحماس. جلستك الجاية جاهزة." : "Consistency beats intensity. Your next session is ready.") + "</p></div>" +
+      '<div class="goal-num"><b>3.9</b><span>' + (ar ? "GPA المستهدف" : "TARGET GPA") + "</span></div></div>" +
+      '<div class="section-head"><h2>' + (ar ? "موادك" : "YOUR SUBJECTS") + '</h2><span class="meta">' + (ar ? "ست مواد، في التركيز" : "Six subjects, in focus") + "</span></div>" +
       '<div class="grid-3">' + subjects + "</div>" +
-      '<div class="section-head"><h2>' + (ar ? "كمّل من حيث وقفت" : "Continue where you left off") + '</h2><span class="meta">' + (ar ? "موديل 9" : "Model 9") + "</span></div>" +
-      '<div class="card continue"><div><div class="k">' + (ar ? "برمجة الويب · صفحة الخدمات" : "Web Programming · Services Page") + '</div><h3>' + (ar ? "الخطوة 2 من 3" : "Step 2 of 3") + '</h3><div class="s">' + (ar ? "كمّل بناء الكروت بـ CSS Grid." : "Keep going with the CSS Grid cards.") + '</div></div><div class="right"><button class="btn btn-primary" data-go="models">' + (ar ? "كمّل" : "Continue") + " " + I.arrow + "</button></div></div>" +
-      '<div class="section-head"><h2>' + (ar ? "الأسبوع ده" : "This week") + '</h2><span class="meta">' + (ar ? "إيقاع ثابت" : "A steady rhythm") + "</span></div>" +
+      '<div class="section-head"><h2>' + (ar ? "كمّل من حيث وقفت" : "CONTINUE WHERE YOU LEFT OFF") + "</h2></div>" +
+      '<div class="card continue"><div><div class="k">' + (ar ? "برمجة الويب · صفحة الخدمات" : "Web Programming · Services Page") + '</div><h3>' + (ar ? "الخطوة 2 من 3" : "Step 2 of 3") + '</h3><div class="s">' + (ar ? "آخر جلسة" : "Last session") + '</div></div><div class="right"><button class="btn btn-primary" data-go="models">' + (ar ? "كمّل" : "Continue") + " " + I.arrow + "</button></div></div>" +
+      '<div class="section-head"><h2>' + (ar ? "الأسبوع ده" : "THIS WEEK") + '</h2><span class="meta">' + (ar ? "إيقاع أسبوعي ثابت" : "A steady weekly rhythm") + "</span></div>" +
       '<div class="card week">' + week + "</div>";
   }
 
   function viewWeb() {
     var ar = L() === "ar", done = modelsDone();
-    var cards = ["m8", "m9"].map(function (k) {
+    var cards = ["m8", "m9"].map(function (k, i) {
       var m = D.models[k];
       return '<button class="card model-card" data-go="models" data-model="' + k + '">' +
-        '<div class="n">' + (ar ? "موديل " : "MODEL ") + m.n + "</div><h3>" + T(m.name) + "</h3>" +
-        '<div class="m">' + m.tool + " · " + (ar ? "خطوات محلولة سطر بسطر" : "solved line by line") + "</div>" +
-        '<div class="go">' + (ar ? "افتح الموديل" : "Open model") + " " + I.chev + "</div></button>";
+        '<div class="mc-top"><span class="n">' + pad(i + 1) + '</span><span class="chip">' + m.tool + "</span></div>" +
+        "<h3>" + T(m.name) + "</h3>" +
+        '<p class="m">' + T(m.desc) + "</p>" +
+        '<div class="mc-foot"><span class="tag-n">MODEL ' + m.n + '</span><span class="go">' + (ar ? "افتح الموديل" : "Open model") + " " + I.chev + "</span></div></button>";
     }).join("");
     return '<div class="eyebrow">' + (ar ? "برمجة الويب · العملي" : "WEB PROGRAMMING · PRACTICAL") + "</div>" +
       '<h1 class="h">' + (ar ? "خطوة هادية كل مرة." : "One calm step at a time.") + "</h1>" +
-      '<p class="sub">' + (ar ? "موديلات د. أسماء محلولة بالكامل، مع معمل كود تشغّل فيه بنفسك." : "Dr. Asmaa's exam models, solved in full, with a coding lab you can run yourself.") + "</p>" +
-      '<div class="card hero" style="margin-top:22px"><div><h2>' + (ar ? "افهم الفكرة. اكتب الكود." : "Understand the idea. Write the code.") + '</h2><p>' + (ar ? "كل موديل مقسّم لخطوات صغيرة، وكل سطر فيه شرح ليه موجود." : "Every model is split into small steps, and every line explains why it is there.") + '</p><div style="margin-top:14px"><button class="btn btn-primary" data-go="models">' + (ar ? "كمّل الدراسة" : "Continue studying") + " " + I.arrow + "</button></div></div>" +
-      '<div class="ring-wrap"><div style="text-align:end"><div class="tiny muted">' + (ar ? "موديلات مكتملة" : "MODELS COMPLETED") + '</div><div style="font-size:20px;font-weight:500">' + done + "/2</div></div>" + ring(done / 2 * 100, done + "/2", true) + "</div></div>" +
-      '<div class="section-head"><h2>01 — ' + (ar ? "خطة دراستك" : "YOUR STUDY PLAN") + '</h2><span class="meta">' + (ar ? "موديلات د. أسماء" : "Dr. Asmaa's exam models") + " · " + (ar ? "كل الموديلات" : "All models") + "</span></div>" +
+      '<p class="sub">' + (ar ? "مراجعة عملي برمجة الويب · جامعة المنيا الوطنية" : "Web Programming practical review · Minya National University") + "</p>" +
+      '<div class="card hero" style="margin-top:22px"><div style="flex:1"><div class="hero-top"><span class="hero-eyebrow">' + (ar ? "موديلات د. أسماء" : "Dr. Asmaa's exam models") + '</span><span class="hero-idx">WEB / 01</span></div>' +
+      '<h2>' + (ar ? "افهم الفكرة.<br>اكتب الكود." : "Understand the idea.<br>Write the code.") + "</h2>" +
+      '<p>' + (ar ? "محلول خطوة بخطوة، ومعاك مساحة تجرب فيها بنفسك." : "Solved step by step, with room to try it yourself.") + "</p>" +
+      '<div><button class="btn btn-primary" data-go="models">' + (ar ? "كمّل الدراسة" : "Continue studying") + " " + I.arrow + "</button></div>" +
+      '<div class="hero-note">' + (ar ? "كمّل من حيث وقفت · موديلات الامتحان" : "Pick up where you left off · Exam models") + "</div></div>" +
+      '<div class="hero-ring"><div class="ring" style="--p:' + done / 2 * 100 + '"><div>' + done + "/2</div></div><div class=\"ring-cap\">" + (ar ? "موديلات مكتملة" : "models completed") + '</div><div class=\"ring-cap2\">' + (ar ? "تقدّمك" : "Your progress") + "</div></div></div>" +
+      '<div class="section-head"><h2>01 — ' + (ar ? "خطة دراستك" : "YOUR STUDY PLAN") + '</h2></div>' +
+      '<div class="row" style="margin-bottom:12px"><b style="font-size:13px;font-weight:500">' + (ar ? "موديلات د. أسماء" : "Dr. Asmaa's exam models") + '</b><span class="right linkish">' + (ar ? "كل الموديلات" : "All models") + " " + I.chev + "</span></div>" +
       '<div class="grid-2">' + cards + "</div>" +
       '<div class="grid-2" style="margin-top:14px">' +
-      '<div class="card quick"><div class="ico">' + I.book + '</div><div><h3>' + (ar ? "مرجع سريع" : "Quick reference") + '</h3><p>' + (ar ? "HTML و CSS في صفحة واحدة، 10 مفاهيم." : "HTML and CSS in one page, 10 concepts.") + '</p></div><div class="right"><button class="btn btn-sm" data-go="concepts">' + (ar ? "افتح" : "Open") + "</button></div></div>" +
-      '<div class="card quick"><div class="ico">' + I.flask + '</div><div><h3>' + (ar ? "معمل الكود" : "Coding lab") + '</h3><p>' + (ar ? "اكتب، شغّل، واتأكد من المتطلبات." : "Write, run, and check each requirement.") + '</p></div><div class="right"><button class="btn btn-sm" data-go="lab">' + (ar ? "افتح" : "Open") + "</button></div></div>" +
+      '<button class="card wide-card" data-go="concepts"><div class="ico">' + I.book + '</div><div><h3>' + (ar ? "مرجع سريع" : "Quick reference") + '</h3><p>' + (ar ? "10 مفاهيم · 2 موديل امتحان" : "10 concepts · 2 exam models") + '</p></div><span class="chev right">' + I.chev + "</span></button>" +
+      '<button class="card wide-card" data-go="lab"><div class="ico">' + I.flask + '</div><div><h3>' + (ar ? "معمل الكود" : "Coding lab") + '</h3><p>' + (ar ? "جرّب كودك واعمل فحوصات حقيقية" : "Try your code and run real checks") + '</p></div><span class="chev right">' + I.chev + "</span></button>" +
       "</div>";
   }
 
