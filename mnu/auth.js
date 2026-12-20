@@ -460,7 +460,7 @@
     S.user = u || null;
     paint();
     if (!u) { S.appliedFor = null; return; }
-    if (was && was.uid !== u.uid) S.appliedFor = null;
+    if (was && was.uid !== u.uid) { S.appliedFor = null; try { if (typeof window.mnuClearSeats === "function") window.mnuClearSeats(); } catch (e) {} }
     if (!was) {
       var prevUid = null;
       try { prevUid = localStorage.getItem(LS_UID); } catch (e) {}
@@ -557,6 +557,7 @@
     S.user = null;
     S.appliedFor = null;
     S.profile = { nameAr: "", nameEn: "" };
+    try { if (typeof window.mnuClearSeats === "function") window.mnuClearSeats(); } catch (e) {}
     try { if (typeof window.MNU_RESET_LOCAL_KEEP_UI === "function") window.MNU_RESET_LOCAL_KEEP_UI(); } catch (e) {}
     paint();
     close();
@@ -609,6 +610,16 @@
       return null;
     }
   }
+
+  /* The named seating lists live in Firestore, not in a public file: the rules
+     only let a signed-in account read them. Signed out this rejects. */
+  window.MNU_FETCH_SEATS = function () {
+    if (!S.db || !S.user) return Promise.reject(new Error("signed out"));
+    var db = S.m.db;
+    return db.getDoc(db.doc(S.db, "mnuSeats", "main")).then(function (snap) {
+      return snap.exists() ? String((snap.data() || {}).json || "") : "";
+    });
+  };
 
   window.MNUAUTH = {
     open: open,

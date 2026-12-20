@@ -710,7 +710,14 @@
   function nameTokens(s) {
     return normAr(s).split(" ").filter(function (t) { return t && !/^[0-9]+$/.test(t); });
   }
-  function hasLists() { return typeof EXAM_LISTS !== "undefined" && EXAM_LISTS; }
+  function hasLists() { return typeof EXAM_LISTS !== "undefined" && EXAM_LISTS && Object.keys(EXAM_LISTS).length > 0; }
+  var seatsRepainted = false;
+  function ensureSeats() {
+    if (!signedIn()) return;
+    if (typeof mnuLoadSeats !== "function") return;
+    if (typeof mnuHasSeats === "function" && mnuHasSeats()) return;
+    mnuLoadSeats().then(function (ok) { if (ok && !seatsRepainted) { seatsRepainted = true; render(); } });
+  }
   function searchLists(q) {
     if (!hasLists()) return [];
     var toks = nameTokens(q);
@@ -815,7 +822,14 @@
       (ar ? " · رقم " : " · seat ") + r.n + (ar ? " · الاسم في الكشف: " : " · name in the list: ") + r.name;
   }
   function seatAnswer(q) {
-    if (!hasLists()) return null;
+    if (!hasLists()) {
+      var sq0 = normAr(q);
+      if (signedIn() && seatIntent(sq0) && !seatTimeIntent(sq0)) {
+        ensureSeats();
+        return { t: { en: "I'm loading the seating lists — ask me again in a second.", ar: "بجيب الكشوف دلوقتي — اسألني تاني بعد ثانية." }, acts: [] };
+      }
+      return null;
+    }
     var s = normAr(q);
     if (!seatIntent(s) || seatTimeIntent(s)) return null;
     var res = seatRowsFor(q);
@@ -875,6 +889,20 @@
     return out;
   }
   function whoCard(ar) {
+    if (!signedIn()) {
+      return '<div class="card who">' +
+        '<div class="who-head"><span class="kicker">' + (ar ? "كشوف الامتحانات" : "SEATING LISTS") + '</span><h3>' + (ar ? "الكشوف للطلبة اللي مسجّلين دخول" : "The seating lists are for signed-in students") + "</h3></div>" +
+        '<div class="who-note">' + I.info + "<p>" + (ar ? "الكشوف فيها أسماء الطلبة، فمش منشورة على النت. سجّل دخولك بحسابك وشوف مقعدك. باقي الهَب — الجدول والمواد والملفات وخطة المذاكرة — شغّال من غير حساب." : "The lists hold students' names, so they are not public. Sign in with your account to see your seat. The rest of the hub — schedule, subjects, files and the study plan — works without an account.") + "</p></div>" +
+        '<button class="btn btn-primary btn-sm" id="whoSignIn">' + (ar ? "تسجيل الدخول" : "Sign in") + "</button>" +
+        "</div>";
+    }
+    if (!hasLists()) {
+      ensureSeats();
+      return '<div class="card who">' +
+        '<div class="who-head"><span class="kicker">' + (ar ? "كشوف الامتحانات" : "SEATING LISTS") + '</span><h3>' + (ar ? "بجيب الكشوف…" : "Loading the lists…") + "</h3></div>" +
+        '<div class="who-note">' + I.info + "<p>" + (ar ? "الكشوف بتتحمّل على حسابك. لو فضلت كده، حدّث الصفحة." : "The lists load with your account. If this stays, reload the page.") + "</p></div>" +
+        "</div>";
+    }
     var q = st.whoQuery || "";
     var rows = q ? searchLists(q) : [];
     var out = "";
@@ -1362,6 +1390,7 @@
     renderChat();
     wire();
     wireChatActs();
+    ensureSeats();
     window.scrollTo(0, 0);
   }
 
@@ -1387,6 +1416,8 @@
     document.querySelectorAll("[data-tab]").forEach(function (b) {
       b.onclick = function () { st.tab = b.getAttribute("data-tab"); save(); render(); };
     });
+    var wsi = document.getElementById("whoSignIn");
+    if (wsi) wsi.onclick = function () { if (window.MNUAUTH) window.MNUAUTH.open(); };
     var wf = document.getElementById("whoForm");
     if (wf) wf.onsubmit = function (e) {
       e.preventDefault();
