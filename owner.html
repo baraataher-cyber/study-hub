@@ -112,7 +112,9 @@
     try{ return new Intl.DateTimeFormat(loc,{dateStyle:'medium',timeStyle:'short',timeZone:'Africa/Cairo'}).format(d); }
     catch(e){ return d.toISOString().slice(0,16).replace('T',' '); }
   }
+  var last=null;
   function render(r){
+    last=r;
     var rows=document.getElementById('ow-rows'), count=document.getElementById('ow-count');
     var empty=document.getElementById('ow-empty'), stat=document.getElementById('ow-stat');
     rows.innerHTML='';
@@ -144,6 +146,7 @@
       setTimeout(tick,150);
     })();
   }
+  document.addEventListener('sh:lang', function(){ if(last) render(last); });
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
