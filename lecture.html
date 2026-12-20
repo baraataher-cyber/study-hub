@@ -267,22 +267,40 @@ table.exd th{color:var(--ink-2);font-weight:600}
   }
   function esc(v){ return String(v).replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
 
-  var frame=null, booted=false, pending=null, lastSql='';
-  function ensure(cb){
-    if(frame){ if(booted) cb(); else pending=cb; return; }
+  var frame=null, booted=false, pending=null, lastSql='', wasmBuf=null;
+  function makeFrame(){
     frame=document.createElement('iframe');
     frame.setAttribute('sandbox','allow-scripts');
     frame.setAttribute('title','SQL engine');
     frame.style.cssText='position:absolute;left:-9999px;width:1px;height:1px;border:0';
-    frame.src='sql-runner.html?v=20261220a';
-    pending=cb;
+    frame.src='sql-runner.html?v=20261220b';
     document.body.appendChild(frame);
+  }
+  function ensure(cb){
+    if(booted){ cb(); return; }
+    pending=cb;
+    if(frame) return;                       // already loading
+    SHL.set(sizeEl,'Loading the engine, 0.7 MB…','بيتحمّل المحرّك، ٠٫٧ ميجا…');
+    fetch('sql-wasm.wasm?v=20261220a').then(function(r){
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      return r.arrayBuffer();
+    }).then(function(buf){ wasmBuf=buf; makeFrame(); })
+      .catch(function(err){
+        out.innerHTML='<span class="err">'+esc('Could not load the SQL engine: '+err.message)+'</span>';
+        SHL.set(sizeEl, ex.sizeEn, ex.sizeAr); done();
+      });
   }
   function done(){ run.disabled=false; SHL.set(run,'Run','شغّل'); }
 
   window.addEventListener('message', function(e){
     var d=e.data||{};
-    if(d.type==='hello'){ try{ e.source.postMessage({type:'init',ddl:ex.ddl,seed:ex.seed},'*'); }catch(err){} return; }
+    if(d.type==='hello'){
+      try{
+        if(wasmBuf){ e.source.postMessage({type:'init',wasm:wasmBuf,ddl:ex.ddl,seed:ex.seed},'*',[wasmBuf]); wasmBuf=null; }
+        else { e.source.postMessage({type:'init',ddl:ex.ddl,seed:ex.seed},'*'); }
+      }catch(err){}
+      return;
+    }
     if(d.type==='ready'){
       booted=true; SHL.set(sizeEl,'Engine ready, loaded once','المحرّك جاهز، اتحمّل مرة واحدة');
       var f=pending; pending=null; if(f) f(); return;
