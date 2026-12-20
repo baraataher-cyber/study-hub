@@ -18,6 +18,17 @@ textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;bor
 .runbtn-live{height:32px;padding:0 13px;border-radius:9px;background:var(--olive);color:#14160F;border:0;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer}
 .out2{padding:9px 13px;font-size:11.5px;line-height:18px;background:var(--inset);direction:ltr;text-align:left;
   font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--ink);white-space:pre-wrap;min-height:38px}
+.ed-wrap{display:flex;background:var(--inset);border-bottom:1px solid var(--line-soft);direction:ltr}
+.ed-gut{flex:0 0 auto;white-space:pre;padding:11px 6px 11px 10px;text-align:right;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:18px;color:var(--ink-2);opacity:.6;user-select:none;overflow:hidden;min-width:26px}
+.ed-body{position:relative;flex:1 1 auto;min-width:0}
+.ed-hl{position:absolute;inset:0;margin:0;padding:11px 13px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:18px;white-space:pre;overflow:hidden;pointer-events:none;color:var(--ink);direction:ltr;text-align:left;tab-size:2}
+textarea.ed-ta{position:relative;display:block;width:100%;min-height:130px;background:transparent;color:transparent;caret-color:var(--ink);border:0;padding:11px 13px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:18px;white-space:pre;overflow:auto;resize:vertical;tab-size:2}
+textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
+.ed-hl .k{color:#355F91}
+.ed-hl .s{color:#6B4E8E}
+.ed-hl .c{color:var(--ink-2);font-style:italic}
+.ed-hl .n{color:#8A5E22}
+.ed-hl .p{color:#8E3B2E}
 .out2 .ok{color:#3C5B3B}
 .out2 .err{color:#8E3B2E}
 </style>
@@ -99,7 +110,11 @@ textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;bor
         <div class="tabs"><span class="tab on"><span class="nt">JavaScript</span></span></div>
         <button class="runbtn-live" id="run" type="button"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button>
       </div>
-      <textarea class="editor" id="code" spellcheck="false">function counter() {
+      <div class="ed-wrap">
+        <div class="ed-gut" id="gut" aria-hidden="true">1</div>
+        <div class="ed-body">
+          <pre class="ed-hl" id="hl" aria-hidden="true"></pre>
+          <textarea class="editor ed-ta" id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off">function counter() {
   let n = 0;
   return function () {
     n = n + 1;
@@ -111,6 +126,8 @@ const next = counter();
 console.log(next());
 console.log(next());
 console.log(next());</textarea>
+        </div>
+      </div>
       <div class="out2" id="out"><span class="en">Output appears here</span><span class="ar" lang="ar" dir="rtl">الناتج يظهر هنا</span></div>
       <p id="check" role="status" aria-live="polite" style="margin:8px 0 0;font-size:12.5px;line-height:20px;color:var(--ink-2)"></p>
     </div>
@@ -133,11 +150,13 @@ console.log(next());</textarea>
   </footer>
 </div>
 
+<script src="hl.js?v=20261220a"></script>
 <iframe id="frame" sandbox="allow-scripts" title="isolated run environment" data-ti-en="isolated run environment" data-ti-ar="بيئة تشغيل معزولة" hidden></iframe>
 
 <script>
 (function(){
   var out=document.getElementById('out'), frame=document.getElementById('frame'), code=document.getElementById('code'), run=document.getElementById('run');
+  if(window.SQEX_SETLANG) window.SQEX_SETLANG('javascript');
   var lines=[], CLOSE='<'+'/script>';
   function esc(s){return String(s).replace(/[&>]/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]})}
   function paint(){out.innerHTML = lines.length? lines.join('\n') : '<span class="run-empty"><span class="en">No output yet. Try console.log in your code.</span><span class="ar" lang="ar" dir="rtl">لسه مفيش ناتج. جرّب console.log في الكود.</span></span>'}
