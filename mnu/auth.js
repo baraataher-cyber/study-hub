@@ -1,0 +1,383 @@
+/* MNU Study Hub — student accounts (email + password) with progress saved to the account.
+   Two modes:
+     1. No window.FIREBASE_CONFIG -> the hub behaves exactly as before: progress on this device.
+     2. Config present           -> create an account / sign in; progress loads and saves through
+                                    Firestore, so it follows the student to any device.
+   A visitor who is not signed in is never blocked and never prompted: the site works as it does now. */
+(function () {
+  "use strict";
+
+  var cfg = window.FIREBASE_CONFIG || null;
+  var OWNERS = window.MNU_OWNER_UIDS || [];
+  var APPCHECK = window.MNU_APPCHECK_KEY || "";
+  var SDK = "https://www.gstatic.com/firebasejs/11.8.0/";
+
+  var S = { user: null, auth: null, db: null, m: null, ready: false, error: null, timer: null, pending: null, appliedFor: null, mode: "in", busy: false };
+
+  function isAr() { return document.documentElement.getAttribute("dir") === "rtl"; }
+  function tr(en, ar) { return isAr() ? ar : en; }
+  function $(id) { return document.getElementById(id); }
+
+  /* ---------------- styles (injected; app.css stays untouched) ---------------- */
+  var STYLE = [
+    ".mnu-acct-btn{height:29px;padding:0 10px;border-radius:7px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink2);max-width:180px}",
+    ".mnu-acct-btn:hover{color:var(--ink);background:var(--card3)}",
+    ".mnu-acct-btn .av{width:17px;height:17px;border-radius:50%;background:var(--gsoft);color:var(--green);display:grid;place-items:center;font-size:9px;font-weight:600;flex:0 0 17px;text-transform:uppercase}",
+    ".mnu-acct-btn .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    ".mnu-wrap{position:fixed;inset:0;background:rgba(16,18,22,.44);display:none;align-items:center;justify-content:center;padding:18px;z-index:120}",
+    ".mnu-wrap.on{display:flex}",
+    ".mnu-card{width:100%;max-width:396px;max-height:92vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 44px rgba(10,12,16,.26);padding:20px 20px 16px;position:relative;text-align:start}",
+    ".mnu-card h3{font-size:15px;font-weight:600;margin:0 0 4px}",
+    ".mnu-sub{font-size:11.5px;color:var(--muted);margin:0 0 14px;line-height:1.5}",
+    ".mnu-x{position:absolute;top:10px;inset-inline-end:10px;width:26px;height:26px;border-radius:7px;color:var(--muted);font-size:16px;line-height:1}",
+    ".mnu-x:hover{background:var(--card3);color:var(--ink)}",
+    ".mnu-tabs{display:flex;gap:6px;margin:0 0 14px;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:3px}",
+    ".mnu-tabs button{flex:1;height:28px;border-radius:7px;font-size:11.5px;color:var(--muted)}",
+    ".mnu-tabs button.on{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:500}",
+    ".mnu-f{display:flex;flex-direction:column;gap:10px}",
+    ".mnu-f label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--muted)}",
+    ".mnu-f input{height:34px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:12.5px}",
+    ".mnu-f input:focus{outline:none;border-color:var(--gline);box-shadow:0 0 0 3px var(--gsoft)}",
+    ".mnu-hide{display:none!important}",
+    ".mnu-err{font-size:11.5px;color:#B4433B;min-height:15px;line-height:1.45}",
+    "html[data-theme=dark] .mnu-err{color:#E39A93}",
+    ".mnu-go{height:36px;border-radius:9px;background:var(--green);color:#fff;font-size:12.5px;font-weight:500}",
+    "html[data-theme=dark] .mnu-go{color:#10201A}",
+    ".mnu-go[disabled]{opacity:.6}",
+    ".mnu-note{font-size:10.5px;color:var(--faint);margin:12px 0 0;line-height:1.55}",
+    ".mnu-who{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line2);margin:14px 0 0;padding-top:12px;font-size:11px;color:var(--muted)}",
+    ".mnu-out{border:1px solid var(--line);border-radius:7px;height:27px;padding:0 10px;font-size:11px;color:var(--ink2)}",
+    ".mnu-out:hover{background:var(--card3);color:var(--ink)}"
+  ].join("");
+  function injectCss() {
+    if ($("mnuAcctCss")) return;
+    var s = document.createElement("style");
+    s.id = "mnuAcctCss";
+    s.textContent = STYLE;
+    document.head.appendChild(s);
+  }
+
+  /* ---------------- dialog ---------------- */
+  function buildDialog() {
+    if ($("mnuAcctWrap")) return;
+    var w = document.createElement("div");
+    w.id = "mnuAcctWrap";
+    w.className = "mnu-wrap";
+    w.innerHTML =
+      '<div class="mnu-card" role="dialog" aria-modal="true" aria-labelledby="mnuTitle">' +
+        '<button class="mnu-x" id="mnuClose" aria-label="close">&times;</button>' +
+        '<h3 id="mnuTitle"></h3>' +
+        '<p class="mnu-sub" id="mnuSub"></p>' +
+        '<div class="mnu-tabs"><button type="button" id="mnuTabIn"></button><button type="button" id="mnuTabUp"></button></div>' +
+        '<form class="mnu-f" id="mnuForm" novalidate>' +
+          '<label id="mnuNameL">' + tr("Your name", "اسمك") + '<input id="mnuName" type="text" autocomplete="name"></label>' +
+          '<label>' + tr("Email", "الإيميل") + '<input id="mnuEmail" type="email" autocomplete="email" inputmode="email"></label>' +
+          '<label>' + tr("Password", "كلمة السر") + '<input id="mnuPass" type="password" autocomplete="current-password"></label>' +
+          '<div class="mnu-err" id="mnuErr" role="alert"></div>' +
+          '<button type="submit" class="mnu-go" id="mnuGo"></button>' +
+        '</form>' +
+        '<p class="mnu-note" id="mnuNote"></p>' +
+        '<div class="mnu-who mnu-hide" id="mnuWho"><span id="mnuWhoTxt"></span><button type="button" class="mnu-out" id="mnuSignOut"></button></div>' +
+      '</div>';
+    document.body.appendChild(w);
+    w.addEventListener("click", function (e) { if (e.target === w) close(); });
+    $("mnuClose").onclick = close;
+    $("mnuTabIn").onclick = function () { setMode("in"); };
+    $("mnuTabUp").onclick = function () { setMode("up"); };
+    $("mnuForm").onsubmit = submit;
+    $("mnuSignOut").onclick = function () { signOut(); };
+  }
+
+  function setMode(m) {
+    S.mode = m;
+    var up = m === "up";
+    $("mnuTabIn").className = up ? "" : "on";
+    $("mnuTabUp").className = up ? "on" : "";
+    $("mnuNameL").className = up ? "" : "mnu-hide";
+    $("mnuGo").textContent = up ? tr("Create account", "اعمل حساب") : tr("Sign in", "تسجيل الدخول");
+    $("mnuPass").setAttribute("autocomplete", up ? "new-password" : "current-password");
+    $("mnuErr").textContent = "";
+  }
+
+  function fillTexts() {
+    if (!$("mnuAcctWrap")) return;
+    $("mnuTitle").textContent = tr("Your account", "حسابك");
+    $("mnuSub").textContent = tr("Sign in so your ticks and progress load on any device.", "سجّل دخول عشان تقدّمك يتحمّل على أي جهاز تفتح منه.");
+    $("mnuTabIn").textContent = tr("Sign in", "دخول");
+    $("mnuTabUp").textContent = tr("Create account", "حساب جديد");
+    $("mnuNote").textContent = tr("You can keep studying without an account — progress then stays on this device only.", "تقدر تذاكر من غير حساب عادي — بس التقدّم وقتها بيتحفظ على الجهاز ده بس.");
+    $("mnuSignOut").textContent = tr("Sign out", "خروج");
+    setMode(S.mode);
+  }
+
+  function open() {
+    injectCss();
+    buildDialog();
+    fillTexts();
+    var u = S.user;
+    $("mnuForm").className = u ? "mnu-f mnu-hide" : "mnu-f";
+    document.querySelector(".mnu-tabs").className = u ? "mnu-tabs mnu-hide" : "mnu-tabs";
+    $("mnuSub").className = u ? "mnu-sub mnu-hide" : "mnu-sub";
+    $("mnuWho").className = u ? "mnu-who" : "mnu-who mnu-hide";
+    if (u) {
+      $("mnuWhoTxt").textContent = tr("Signed in as ", "مسجّل دخول باسم ") + (u.displayName || u.email || "");
+      if (isOwner()) {
+        $("mnuNote").innerHTML = tr("You are the hub owner: ", "أنت مالك الهب: ") +
+          '<a href="owner.html" style="color:var(--green);text-decoration:underline">' +
+          tr("the owner page lists every account and its progress", "صفحة المالك بتعرض كل الحسابات وتقدّمها") + "</a>.";
+      } else {
+        $("mnuNote").textContent = tr("Your progress is saved to this account.", "تقدّمك محفوظ على الحساب ده.");
+      }
+    }
+    $("mnuErr").textContent = "";
+    $("mnuAcctWrap").className = "mnu-wrap on";
+    if (!u) setTimeout(function () { var f = $("mnuEmail"); if (f) f.focus(); }, 40);
+  }
+  function close() { if ($("mnuAcctWrap")) $("mnuAcctWrap").className = "mnu-wrap"; }
+
+  function msg(e) {
+    var c = (e && e.code) || "";
+    var map = {
+      "auth/invalid-email": ["That email address does not look right.", "الإيميل ده مش شكله صح."],
+      "auth/missing-email": ["Type your email first.", "اكتب الإيميل الأول."],
+      "auth/user-not-found": ["No account with that email and password.", "مفيش حساب بالإيميل وكلمة السر دول."],
+      "auth/wrong-password": ["No account with that email and password.", "مفيش حساب بالإيميل وكلمة السر دول."],
+      "auth/invalid-credential": ["No account with that email and password.", "مفيش حساب بالإيميل وكلمة السر دول."],
+      "auth/invalid-login-credentials": ["No account with that email and password.", "مفيش حساب بالإيميل وكلمة السر دول."],
+      "auth/email-already-in-use": ["There is already an account with this email. Sign in instead.", "فيه حساب بالإيميل ده بالفعل. سجّل دخول بدل كده."],
+      "auth/weak-password": ["Use at least 6 characters for the password.", "كلمة السر لازم ٦ حروف على الأقل."],
+      "auth/missing-password": ["Type your password.", "اكتب كلمة السر."],
+      "auth/too-many-requests": ["Too many tries. Wait a minute, then try again.", "محاولات كتير. استنى دقيقة وجرب تاني."],
+      "auth/network-request-failed": ["Network problem. Check the connection and try again.", "مشكلة في الشبكة. اتأكد من الاتصال وجرب تاني."],
+      "auth/operation-not-allowed": ["Email sign-in is not switched on for this project yet.", "تسجيل الدخول بالإيميل لسه مش مفعّل في المشروع."],
+      "auth/unauthorized-domain": ["This address is not allowed for sign-in yet.", "العنوان ده لسه مش مسموح بيه لتسجيل الدخول."],
+      "auth/popup-blocked": ["The browser blocked the Google window. Allow pop-ups and try again.", "المتصفح منع نافذة جوجل. اسمح بالنوافذ المنبثقة وجرب تاني."]
+    };
+    var pair = map[c];
+    if (pair) return tr(pair[0], pair[1]);
+    return (e && e.message) ? e.message : tr("Something went wrong. Try again.", "حصلت مشكلة. جرب تاني.");
+  }
+
+  async function submit(ev) {
+    ev.preventDefault();
+    if (S.busy) return;
+    var email = ($("mnuEmail").value || "").trim();
+    var pass = $("mnuPass").value || "";
+    var name = ($("mnuName").value || "").trim();
+    if (!email || !pass) { $("mnuErr").textContent = tr("Email and password are both needed.", "الإيميل وكلمة السر مطلوبين."); return; }
+    if (S.mode === "up" && pass.length < 6) { $("mnuErr").textContent = tr("Use at least 6 characters for the password.", "كلمة السر لازم ٦ حروف على الأقل."); return; }
+    S.busy = true;
+    $("mnuGo").disabled = true;
+    $("mnuErr").textContent = "";
+    try {
+      var a = S.m.auth;
+      if (S.mode === "up") {
+        var cred = await a.createUserWithEmailAndPassword(S.auth, email, pass);
+        if (name && cred && cred.user) { try { await a.updateProfile(cred.user, { displayName: name }); } catch (e1) {} }
+      } else {
+        await a.signInWithEmailAndPassword(S.auth, email, pass);
+      }
+      $("mnuPass").value = "";
+      setTimeout(close, 350);
+    } catch (e) {
+      $("mnuErr").textContent = msg(e);
+    }
+    S.busy = false;
+    $("mnuGo").disabled = false;
+  }
+
+  /* ---------------- chip in the top bar ---------------- */
+  function paintChip() {
+    var b = $("acctBtn");
+    if (!b) return;
+    injectCss();
+    var u = S.user;
+    if (u) {
+      var nm = u.displayName || u.email || "?";
+      b.innerHTML = '<span class="av"></span><span class="nm"></span>';
+      b.firstChild.textContent = (nm || "?").trim().charAt(0);
+      b.lastChild.textContent = nm.split(" ")[0];
+      b.setAttribute("aria-label", tr("Your account", "حسابك") + ": " + nm);
+    } else {
+      b.innerHTML = '<span class="nm"></span>';
+      b.firstChild.textContent = tr("Sign in", "دخول");
+      b.setAttribute("aria-label", tr("Sign in", "تسجيل الدخول"));
+    }
+  }
+  function paint() { paintChip(); if ($("mnuAcctWrap") && $("mnuAcctWrap").className.indexOf("on") >= 0) open(); }
+
+  /* ---------------- firebase ---------------- */
+  async function boot() {
+    injectCss();
+    paint();
+    if (!cfg) { S.ready = true; return; }
+    try {
+      var appMod = await import(SDK + "firebase-app.js");
+      var authMod = await import(SDK + "firebase-auth.js");
+      var dbMod = await import(SDK + "firebase-firestore.js");
+      var app = appMod.initializeApp(cfg);
+      if (APPCHECK) {
+        try {
+          var acMod = await import(SDK + "firebase-app-check.js");
+          acMod.initializeAppCheck(app, { provider: new acMod.ReCaptchaEnterpriseProvider(APPCHECK), isTokenAutoRefreshEnabled: true });
+        } catch (e0) {}
+      }
+      S.m = { auth: authMod, db: dbMod };
+      S.auth = authMod.getAuth(app);
+      S.db = dbMod.getFirestore(app);
+      authMod.onAuthStateChanged(S.auth, onUser);
+      S.ready = true;
+    } catch (e) {
+      S.error = e;
+      S.ready = true;
+    }
+  }
+
+  function onUser(u) {
+    var was = S.user;
+    S.user = u || null;
+    paint();
+    if (!u) { S.appliedFor = null; return; }
+    ensureProfile(u);
+    loadProgress().then(function (p) {
+      if (!p) { pushLocal(); return; }
+      if (S.appliedFor === u.uid) return;
+      S.appliedFor = u.uid;
+      applyCloud(p);
+    });
+    if (was && was.uid !== u.uid) S.appliedFor = null;
+  }
+
+  function applyCloud(p) {
+    var run = function () {
+      if (typeof window.MNU_APPLY_PROGRESS === "function") window.MNU_APPLY_PROGRESS(p);
+      else setTimeout(run, 500);
+    };
+    run();
+  }
+  function pushLocal() {
+    var snap = (typeof window.MNU_PROGRESS_SNAPSHOT === "function") ? window.MNU_PROGRESS_SNAPSHOT() : null;
+    if (snap) write(snap);
+  }
+
+  function ensureProfile(u) {
+    if (!S.db) return;
+    var db = S.m.db;
+    var ref = db.doc(S.db, "mnuUsers", u.uid);
+    db.getDoc(ref).then(function (snap) {
+      var cur = snap.exists() ? (snap.data() || {}) : {};
+      var patch = {
+        email: u.email || "",
+        name: (u.displayName || cur.name || ""),
+        lastSeen: db.serverTimestamp()
+      };
+      if (!snap.exists()) patch.createdAt = db.serverTimestamp();
+      return db.setDoc(ref, patch, { merge: true });
+    }).catch(function () {});
+  }
+
+  function loadProgress() {
+    if (!S.db || !S.user) return Promise.resolve(null);
+    var db = S.m.db;
+    return db.getDoc(db.doc(S.db, "mnuProgress", S.user.uid)).then(function (snap) {
+      return snap.exists() ? snap.data() : null;
+    }).catch(function () { return null; });
+  }
+
+  function write(snap) {
+    if (!S.db || !S.user || !snap) return;
+    var db = S.m.db;
+    var body = {
+      marks: snap.marks || {},
+      done: snap.done || {},
+      labCodes: snap.labCodes || {},
+      labLang: snap.labLang || "",
+      lastSubject: snap.lastSubject || "",
+      updatedAt: db.serverTimestamp()
+    };
+    db.setDoc(db.doc(S.db, "mnuProgress", S.user.uid), body, { merge: true }).catch(function () {});
+  }
+
+  function queueSave(snap) {
+    if (!S.db || !S.user) return;
+    S.pending = snap;
+    if (S.timer) return;
+    S.timer = setTimeout(function () {
+      S.timer = null;
+      var body = S.pending;
+      S.pending = null;
+      if (body) write(body);
+    }, 900);
+  }
+
+  async function signOut() {
+    try { if (S.m && S.auth) await S.m.auth.signOut(S.auth); } catch (e) {}
+    S.user = null;
+    S.appliedFor = null;
+    paint();
+    close();
+  }
+
+  async function signInGoogle() {
+    if (!S.m || !S.auth) return null;
+    var provider = new S.m.auth.GoogleAuthProvider();
+    var res = await S.m.auth.signInWithPopup(S.auth, provider);
+    return res.user;
+  }
+
+  function isOwner() { return !!(S.user && OWNERS.indexOf(S.user.uid) >= 0); }
+
+  async function listStudents() {
+    if (!S.user || !S.db) return { ok: false, reason: "signed-out", rows: [] };
+    if (!isOwner()) return { ok: false, reason: "not-owner", rows: [] };
+    var db = S.m.db;
+    try {
+      var snap = await db.getDocs(db.query(db.collection(S.db, "mnuUsers"), db.orderBy("createdAt", "desc"), db.limit(300)));
+      var rows = [];
+      var jobs = [];
+      snap.forEach(function (d) {
+        var v = d.data() || {};
+        var row = {
+          uid: d.id,
+          name: v.name || "",
+          email: v.email || "",
+          createdAt: v.createdAt && v.createdAt.toDate ? v.createdAt.toDate().toISOString() : "",
+          lastSeen: v.lastSeen && v.lastSeen.toDate ? v.lastSeen.toDate().toISOString() : "",
+          ticks: 0,
+          lastSubject: "",
+          updatedAt: ""
+        };
+        rows.push(row);
+        jobs.push(db.getDoc(db.doc(S.db, "mnuProgress", d.id)).then(function (p) {
+          if (p.exists()) {
+            var x = p.data() || {};
+            row.ticks = Object.keys(x.marks || {}).length;
+            row.lastSubject = x.lastSubject || "";
+            row.updatedAt = x.updatedAt && x.updatedAt.toDate ? x.updatedAt.toDate().toISOString() : "";
+          }
+        }).catch(function () {}));
+      });
+      await Promise.all(jobs);
+      return { ok: true, rows: rows };
+    } catch (e) {
+      return { ok: false, reason: String((e && e.message) || e), rows: [] };
+    }
+  }
+
+  window.MNUAUTH = {
+    open: open,
+    close: close,
+    signOut: signOut,
+    signInGoogle: signInGoogle,
+    paintChip: paintChip,
+    queueSave: queueSave,
+    user: function () { return S.user; },
+    isOwner: isOwner,
+    listStudents: listStudents,
+    configured: function () { return !!cfg; },
+    ready: function () { return S.ready; }
+  };
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
