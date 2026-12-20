@@ -122,7 +122,7 @@
     var subj = D.subjects.map(function (s) {
       var on = st.route === "subject/" + s.id;
       var pd = practicalDone(s);
-      return '<button class="nav-item' + (on ? " active" : "") + '" data-go="subject/' + s.id + '"><span>' + (s.id === "prog2" ? T({ en: "Programming 2", ar: "برمجة 2" }) : T(s.name)) + '</span><span class="count' + (pd ? " done-c" : "") + '">' + (pd ? (L2 === "ar" ? "خلص" : "done") : pctOf(s) + "%") + "</span></button>";
+      return '<button class="nav-item' + (on ? " active" : "") + '" data-go="subject/' + s.id + '"><span>' + (s.id === "prog2" ? T({ en: "Programming 2", ar: "برمجة 2" }) : T(s.name)) + '</span><span class="count' + (pd ? " done-c" : "") + '">' + (pd ? (L2 === "ar" ? "مكتمل" : "done") : pctOf(s) + "%") + "</span></button>";
     }).join("");
     var plan = D.plan.map(function (p) {
       return '<button class="plan-item" data-go="models"><span class="plan-num">' + p.n + '</span><span><span class="plan-t">' + T(p.name) + '</span><br><span class="plan-s">' + T(p.topic) + "</span></span></button>";
@@ -132,13 +132,13 @@
       '<div class="uni"><b>' + T(D.uni) + "</b><span>" + T(D.faculty) + "</span></div>" +
       '<nav class="nav nav-main">' +
       navItem("home", "home", L2 === "ar" ? "الرئيسية" : "Home") +
-      navItem("exams", "cal", L2 === "ar" ? "جدول الامتحانات" : "Exam schedule") +
+      navItem("exams", "cal", L2 === "ar" ? "الامتحانات" : "Exams") +
       navItem("lab", "flask", L2 === "ar" ? "معمل الكود" : "Coding lab") +
       "</nav>" +
       '<div class="side-label">' + (L2 === "ar" ? "المواد" : "Subjects") + "</div>" +
       '<nav class="nav nav-subj">' + subj + "</nav>" +
       '<div class="side-label plan-label">' + (L2 === "ar" ? "خطة دراستك" : "Your study plan") + "</div>" +
-      '<div class="plan"><button class="plan-item" data-go="home"><span class="plan-num">' + I.check + '</span><span><span class="plan-t">' + (L2 === "ar" ? "خطة النهاردة" : "Today's plan") + '</span><br><span class="plan-s">' + (L2 === "ar" ? "اللي فاضل قبل الامتحان الجاي" : "What is left before your next exam") + "</span></span></button></div>" +
+      '<div class="plan"><button class="plan-item" data-go="home"><span class="plan-num">' + I.check + '</span><span><span class="plan-t">' + (L2 === "ar" ? "خطة المذاكرة" : "Study plan") + '</span><br><span class="plan-s">' + (L2 === "ar" ? "اللي فاضل قبل الامتحان الجاي" : "What is left before your next exam") + "</span></span></button></div>" +
       '<div class="night-card"><span class="moon">' + I.moon + "</span><p>" + (L2 === "ar" ? "شوية تقدّم كل يوم بيوصلوا بعيد." : "A little progress goes a long way.") + '</p><span class="tiny">' + (L2 === "ar" ? "إنت قدها" : "You've got this") + "</span></div>";
   }
 
@@ -344,7 +344,7 @@
     var web = '<button class="card wide-card" data-go="web"><span class="ico">' + I.code + "</span><span><h3>" + (ar ? "برمجة الويب العملي" : "Web practical") + "</h3><p>" + (ar ? "موديلات د. أسماء والخطة" : "Dr. Asmaa's models and the plan") + '</p></span><span class="chev">' + I.chev + "</span></button>";
     var html = '<button class="card wide-card" data-go="concepts"><span class="ico">' + I.book + "</span><span><h3>HTML & CSS</h3><p>" + (ar ? "كل خاصية بالسطر" : "Every property, line by line") + '</p></span><span class="chev">' + I.chev + "</span></button>";
     var models = '<button class="card wide-card" data-go="models"><span class="ico">' + I.layers + "</span><span><h3>" + (ar ? "موديلات الامتحان" : "Exam models") + "</h3><p>" + (ar ? "مكتمل " : "Completed ") + modelsDone() + "/2" + '</p></span><span class="chev">' + I.chev + "</span></button>";
-    var exams = '<button class="card wide-card" data-go="exams"><span class="ico">' + I.cal + "</span><span><h3>" + (ar ? "جدول الامتحانات" : "Exam schedule") + "</h3><p>" + (ar ? "العملي والنهائي، وكشوف اللجان" : "Practicals, finals and the seating lists") + '</p></span><span class="chev">' + I.chev + "</span></button>";
+    var exams = '<button class="card wide-card" data-go="exams"><span class="ico">' + I.cal + "</span><span><h3>" + (ar ? "جدول الامتحانات" : "Exam schedule") + "</h3><p>" + (ar ? "العملي والنهائي، وكشوف المقاعد" : "Practicals, finals and the seating lists") + '</p></span><span class="chev">' + I.chev + "</span></button>";
     return block(ar ? "برمجة الويب" : "WEB SUBJECT", ar ? "كل حاجة الويب من هنا" : "Everything for the Web subject", web + html) +
       block(ar ? "الامتحانات" : "EXAMS", ar ? "الموديلات والجدول" : "Models and the schedule", models + exams);
   }
@@ -354,7 +354,7 @@
     var subjects = D.subjects.map(function (s) {
       var n = counts(s), p = pctOf(s), d = doneOf(s), tot = n.l + n.sec, fin = practicalDone(s);
       return '<button class="card subject-card' + (fin ? " complete" : "") + '" data-go="subject/' + s.id + '">' +
-        '<div class="sc-top"><span class="kicker">' + T(s.kicker) + '</span><span class="chev">' + (fin ? '<span class="done-tag">' + (ar ? "خلص" : "COMPLETED") + "</span>" : "") + I.chev + "</span></div>" +
+        '<div class="sc-top"><span class="kicker">' + T(s.kicker) + '</span><span class="chev">' + (fin ? '<span class="done-tag">' + (ar ? "مكتمل" : "COMPLETED") + "</span>" : "") + I.chev + "</span></div>" +
         "<h3>" + T(s.name) + "</h3>" +
         '<div class="sc-meta"><span>' + n.l + (ar ? " محاضرة" : " lectures") + '</span><i></i><span>' + n.sec + (ar ? " سكشن" : " sections") + "</span></div>" +
         (fin
@@ -363,7 +363,7 @@
         "</button>";
     }).join("");
     var week = weekStrip(ar);
-    return '<div class="eyebrow">' + (ar ? "مساحة الدراسة" : "STUDY SPACE") + "</div>" +
+    return '<div class="eyebrow">' + (ar ? "ابدأ من هنا" : "STUDY SPACE") + "</div>" +
       '<h1 class="h">' + T(g) + '</h1>' +
       '<p class="sub">' + (ar ? "تحت: امتحانك الجاي، امتى وفين، والباقي عليه كام — وزرار يوديك لمادة الامتحان على طول." : "Below: your next exam, when and where, how long is left, and a button that opens that subject.") + "</p>" +
       nextExamCard(ar) + planCard(ar) +
@@ -400,7 +400,7 @@
       '<div class="grid-2">' + cards + "</div>" +
       '<div class="grid-2" style="margin-top:14px">' +
       '<button class="card wide-card" data-go="concepts"><div class="ico">' + I.book + '</div><div><h3>' + (ar ? "مرجع سريع" : "Quick reference") + '</h3><p>' + (ar ? "10 مفاهيم · 2 موديل امتحان" : "10 concepts · 2 exam models") + '</p></div><span class="chev right">' + I.chev + "</span></button>" +
-      '<button class="card wide-card" data-go="lab"><div class="ico">' + I.flask + '</div><div><h3>' + (ar ? "معمل الكود" : "Coding lab") + '</h3><p>' + (ar ? "جرّب كودك واعمل فحوصات حقيقية" : "Try your code and run real checks") + '</p></div><span class="chev right">' + I.chev + "</span></button>" +
+      '<button class="card wide-card" data-go="lab"><div class="ico">' + I.flask + '</div><div><h3>' + (ar ? "جرّب كود" : "Try code") + '</h3><p>' + (ar ? "جرّب كودك واعمل فحوصات حقيقية" : "Try your code and run real checks") + '</p></div><span class="chev right">' + I.chev + "</span></button>" +
       "</div>";
   }
 
@@ -434,7 +434,7 @@
     for (var i = 0; i < list.length; i++) { if (cd(list[i].date)) { nextIdx = i; break; } }
     var cards = list.map(function (e, idx) {
       var c = cd(e.date), past = c === null, next = idx === nextIdx;
-      var badge = past ? (ar ? "خلص" : "Done") : next ? (ar ? "الجاي" : "Next up") : (ar ? "قادم" : "Upcoming");
+      var badge = past ? (ar ? "مكتمل" : "Done") : next ? (ar ? "الجاي" : "Next up") : (ar ? "قادم" : "Upcoming");
       var label = next ? (ar ? "الوقت للامتحان" : "Time to exam") : (ar ? "لحد تاريخ الامتحان" : "Until exam date");
       var cm = committeeFor(e);
       var showTime = cm ? (cm.start + (cm.end ? " – " + cm.end : "")) : T(e.time);
@@ -443,9 +443,9 @@
       var facts = '<div class="facts">' +
         '<div class="fact"><div class="lbl">' + I.clock + " " + (ar ? "الوقت" : "Time") + "</div><b>" + showTime + "</b></div>" +
         '<div class="fact"><div class="lbl">' + I.pin + " " + (ar ? "المعمل" : "Room / lab") + "</div><b>" + showRoom + "</b></div>" +
-        (showSeat ? '<div class="fact"><div class="lbl">' + I.seat + " " + (ar ? "الجلوس" : "Seat") + "</div><b>" + showSeat + "</b></div>" : "") +
+        (showSeat ? '<div class="fact"><div class="lbl">' + I.seat + " " + (ar ? "المقعد" : "Seat") + "</div><b>" + showSeat + "</b></div>" : "") +
         "</div>";
-      if (cm) facts += '<div class="cm-line">' + (ar ? "لجنتك من الكشف: معمل " : "Your committee from the list: Lab ") + cm.lab + " · " + (ar ? "رقم " : "No. ") + cm.n + " · " + cm.start + (cm.end ? " – " + cm.end : "") + "</div>";
+      if (cm) facts += '<div class="cm-line">' + (ar ? "مقعدك في الامتحان: معمل " : "Your committee from the list: Lab ") + cm.lab + " · " + (ar ? "رقم " : "No. ") + cm.n + " · " + cm.start + (cm.end ? " – " + cm.end : "") + "</div>";
       else if (e.listKey) facts += '<div class="cm-line muted">' + (ar ? "الكشف مش فيه اسمك — الميعاد المعروض عام." : "Your name is not in this list — the time shown is the general one.") + "</div>";
       return '<div class="card exam' + (past ? " done" : next ? " next" : "") + '">' +
         '<div class="top"><span class="date">' + I.cal + " " + T(e.day) + '</span><span class="badge">' + badge + "</span></div>" +
@@ -453,7 +453,7 @@
         (c ? '<div class="countdown">' + I.clock + " " + label + '<span class="v"><b>' + c.d + '</b><span>' + (ar ? "يوم" : "days") + "</span><b>" + c.h + '</b><span>' + (ar ? "ساعة" : "hours") + "</span></span></div>" : "") +
         facts + "</div>";
     }).join("");
-    return '<div class="eyebrow">' + (ar ? "تقويم التقييم" : "ASSESSMENT CALENDAR") + "</div>" +
+    return '<div class="eyebrow">' + (ar ? "مواعيد الامتحانات" : "ASSESSMENT CALENDAR") + "</div>" +
       '<h1 class="h">' + (ar ? "جدول الامتحانات" : "Exam schedule") + "</h1>" +
       '<p class="sub">' + (ar ? "مواعيد العملي والنهائي، مع عدّاد مباشر بتوقيت القاهرة." : "Practical and final dates, with a live countdown in Cairo time.") + "</p>" +
       '<div class="tabs"><button class="tab' + (st.tab === "practical" ? " on" : "") + '" data-tab="practical">' + (ar ? "العملي" : "Practicals") + '<span class="pill">' + D.exams.practical.length + '</span></button><button class="tab' + (st.tab === "final" ? " on" : "") + '" data-tab="final">' + (ar ? "النهائي" : "Finals") + '<span class="pill">' + D.exams.final.length + "</span></button></div>" +
@@ -517,7 +517,7 @@
       : '<div class="preview-col"><div class="out tall" id="labOut"><div class="out-note">' + (ar ? "اضغط تشغيل عشان تشوف الناتج الحقيقي." : "Press Run to see the real output.") + "</div></div>" +
         (id === "sql" ? '<div class="note warn">' + I.info + " " + (ar ? "ده SQLite شغّال في المتصفح، مش SQL Server بتاع الكورس. الـ SQL الأساسي زي ما هو، بس أنواع البيانات وبعض الدوال مختلفة." : "This is SQLite running in your browser, not the SQL Server your course uses. Core SQL is the same, but data types and some functions differ.") + "</div>" : "") +
         "</div>";
-    return '<div class="eyebrow">' + (ar ? "معمل الكود · تشغيل حقيقي" : "CODING LAB · REAL EXECUTION") + "</div>" +
+    return '<div class="eyebrow">' + (ar ? "جرّب كود · تشغيل حقيقي" : "CODING LAB · REAL EXECUTION") + "</div>" +
       '<div class="lab-head"><div><h1 class="h">' + (ar ? "اكتب، شغّل، وشوف الناتج." : "Write it, run it, see the output.") + '</h1><p class="sub">' + (ar ? "تشغيل حقيقي على محرك حقيقي. لو الخدمة وقعت، الكود بتاعك بيفضل زي ما هو." : "Real execution on a real engine. If the service is down, your code stays exactly as you typed it.") + "</p></div>" +
       '<div class="actions"><button class="btn btn-sm" id="resetLab">' + I.refresh + " " + (ar ? "رجّع البداية" : "Reset code") + '</button><button class="btn btn-primary btn-sm" id="runLab">' + I.arrow + " " + (ar ? "شغّل" : "Run") + "</button></div></div>" +
       '<div class="lang-tabs">' + tabs + "</div>" +
@@ -570,11 +570,11 @@
       assetGroup("other", ar ? "ملفات تانية" : "OTHER FILES");
     var secBlock = S.length
       ? '<div class="grid-3">' + secCards + "</div>"
-      : '<div class="card empty-note">' + I.info + "<p>" + (ar ? "مفيش ملفات سكشن للمادة دي على الهاب لحد دلوقتي." : "No section files for this subject on the hub yet.") + "</p></div>";
+      : '<div class="card empty-note">' + I.info + "<p>" + (ar ? "مفيش ملفات سكشن للمادة دي على الموقع لحد دلوقتي." : "No section files for this subject on the hub yet.") + "</p></div>";
     var lecBlock = L2.length ? '<div class="grid-3">' + lecCards + "</div>" : '<div class="card empty-note">' + I.info + "<p>" + (ar ? "مفيش محاضرات مرفوعة للمادة دي." : "No lecture files for this subject yet.") + "</p></div>";
     return '<div class="eyebrow">' + T(s.kicker) + " · " + (ar ? "مادة" : "SUBJECT") + "</div>" +
       '<h1 class="h">' + T(s.name) + "</h1>" +
-      '<p class="sub">' + L2.length + (ar ? " محاضرة" : " lectures") + " · " + S.length + (ar ? " سكشن" : " sections") + " · " + (ar ? "الملفات من هابك" : "files from your own hub") + "</p>" +
+      '<p class="sub">' + L2.length + (ar ? " محاضرة" : " lectures") + " · " + S.length + (ar ? " سكشن" : " sections") + " · " + (ar ? "الملفات من الموقع" : "files from your own hub") + "</p>" +
       (practicalDone(s) ? '<div class="done-banner">' + I.check + "<span>" + (ar ? "العملي بتاع المادة دي خلص — الكارت في الرئيسية متعلّم كمكتمل ومش داخل في حساب التقدّم." : "This subject's practical is done — the Home card is marked completed and it is out of the progress count.") + "</span></div>" : "") +
       '<div class="subj-actions"><button class="btn btn-sm" data-labfor="' + s.id + '">' + I.code + " " + (ar ? "جرّب كود في المعمل" : "Practice in the coding lab") + "</button></div>" +
       '<div class="card prog"><div class="sc-bar"><div class="bar"><i style="width:' + pctOf(s) + '%"></i></div><b>' + pctOf(s) + '%</b><span class="sc-done">' + doneOf(s) + "/" + (L2.length + S.length) + (ar ? " مكتمل" : " done") + "</span></div>" +
@@ -913,7 +913,7 @@
       ? '<div class="who-picked">' + (ar ? "العدّاد دلوقتي بيحسب على صف: معمل " : "Countdown is using this row: Lab ") + st.whoPick.lab + " · " + (ar ? "رقم " : "No. ") + st.whoPick.n + " · " + st.whoPick.start + ' <button class="who-clear" data-pick="clear">' + (ar ? "شيل" : "Clear") + "</button></div>"
       : "";
     return '<div class="card who">' +
-      '<div class="who-head"><span class="kicker">' + (ar ? "كشوف اللجان" : "SEATING LISTS") + "</span><h3>" + (ar ? "دوّر على اسمك في الكشوف" : "Find your name in the lists") + "</h3></div>" +
+      '<div class="who-head"><span class="kicker">' + (ar ? "كشوف الامتحانات" : "SEATING LISTS") + "</span><h3>" + (ar ? "اكتب اسمك وشوف مقعدك" : "Type your name to see your seat") + "</h3></div>" +
       '<form class="who-form" id="whoForm"><input id="whoInput" type="text" autocomplete="off" value="' + esc(q) + '" placeholder="' + (ar ? "اكتب الاسم زي ما هو في الكشف" : "Type a name as it appears in the list") + '">' +
       '<button class="btn btn-primary btn-sm" type="submit">' + (ar ? "دوّر" : "Search") + "</button></form>" +
       pickNote + out +
@@ -1124,7 +1124,7 @@
   }
   function daysTo(iso) { return Math.ceil((new Date(iso).getTime() - Date.now()) / 864e5); }
   function chatSeed() {
-    if (!st.chat.length) st.chat.push({ r: "a", t: { en: "Hi. Ask me about your next exam, the full schedule, a subject's lectures and sections, or your own progress. I only answer from your hub files.", ar: "أهلاً. اسألني عن الامتحان الجاي، الجدول كله، محاضرات وسكاشن أي مادة، أو تقدّمك. بجاوب من ملفات هابك بس." } });
+    if (!st.chat.length) st.chat.push({ r: "a", t: { en: "Hi. Ask me about your next exam, the full schedule, a subject's lectures and sections, or your own progress. I only answer from your hub files.", ar: "أهلاً. اسألني عن الامتحان الجاي، الجدول كله، محاضرات وسكاشن أي مادة، أو تقدّمك. بجاوب من ملفات الموقع بس." } });
   }
   function chatSay(role, t, acts) { st.chat.push({ r: role, t: t, acts: acts || [] }); if (st.chat.length > 60) st.chat.shift(); save(); }
   function subjFromText(q) {
@@ -1161,7 +1161,7 @@
       if (!next) return { t: T2({ en: "No upcoming exam on the schedule, so no room to show.", ar: "مفيش امتحان جاي في الجدول، فمفيش قاعة أقولها." }) };
       if (next.committee) {
         var cmm = next.committee;
-        return { t: T2({ en: "Your committee from the list: Lab " + cmm.lab + " · number " + cmm.n + " · " + cmm.start + (cmm.end ? "–" + cmm.end : "") + ".\n" + T(next.name) + ", " + T(next.day) + ".", ar: "لجنتك من الكشف: معمل " + cmm.lab + " · رقم " + cmm.n + " · " + cmm.start + (cmm.end ? "–" + cmm.end : "") + ".\n" + T(next.name) + "، " + T(next.day) + "." }), acts: [openExams] };
+        return { t: T2({ en: "Your committee from the list: Lab " + cmm.lab + " · number " + cmm.n + " · " + cmm.start + (cmm.end ? "–" + cmm.end : "") + ".\n" + T(next.name) + ", " + T(next.day) + ".", ar: "مقعدك في الامتحان: معمل " + cmm.lab + " · رقم " + cmm.n + " · " + cmm.start + (cmm.end ? "–" + cmm.end : "") + ".\n" + T(next.name) + "، " + T(next.day) + "." }), acts: [openExams] };
       }
       return { t: T2({ en: "Next exam room: " + T(next.room) + (next.seat ? " · your seat: " + next.seat : "") + ".\n" + T(next.name) + ", " + T(next.day) + ", " + T(next.time) + ".", ar: "قاعة الامتحان الجاي: " + T(next.room) + (next.seat ? " · رقمك: " + next.seat : "") + ".\n" + T(next.name) + "، " + T(next.day) + "، " + T(next.time) + "." }), acts: [openExams] };
     }
@@ -1174,23 +1174,23 @@
       var lines2 = all.map(function (x) {
         return (x.kind === "final" ? T2({ en: "FINAL", ar: "نهائي" }) : T2({ en: "PRACTICAL", ar: "عملي" })) + " · " + T(x.e.day) + " · " + T(x.e.name) + " · " + T(x.e.time) + " · " + T(x.e.room);
       }).join("\n");
-      return { t: (ar ? "الجدول كله من بيانات هابك:\n" : "The full schedule from your hub data:\n") + lines2, acts: [openExams] };
+      return { t: (ar ? "الجدول كله من بيانات الموقع:\n" : "The full schedule from your hub data:\n") + lines2, acts: [openExams] };
     }
     if (subj && has("lecture", "محاضر", "section", "سكشن", "سكاشن", "ملف", "files", "كام", "how many", "count")) {
       var c = contentOf(subj), n2 = counts(subj);
       var t2 = T(subj.name) + ": " + n2.l + T2({ en: " lectures", ar: " محاضرة" }) + " · " + n2.sec + T2({ en: " sections", ar: " سكشن" });
-      if (!n2.sec) t2 += "\n" + T2({ en: "No section files for this subject on the hub yet.", ar: "مفيش ملفات سكشن للمادة دي على الهاب لحد دلوقتي." });
+      if (!n2.sec) t2 += "\n" + T2({ en: "No section files for this subject on the hub yet.", ar: "مفيش ملفات سكشن للمادة دي على الموقع لحد دلوقتي." });
       return { t: t2, acts: [{ label: T2({ en: "Open " + T(subj.name), ar: "افتح " + T(subj.name) }), route: "subject/" + subj.id }] };
     }
     if (has("lecture", "محاضر", "section", "سكشن", "سكاشن", "ملف", "files", "كام", "how many", "count")) {
       var lines3 = D.subjects.map(function (x) { var k = counts(x); return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " محاضرة، " }) + k.sec + T2({ en: " sections", ar: " سكشن" }); }).join("\n");
-      return { t: (ar ? "الأرقام الحقيقية من هابك:\n" : "Real counts from your hub:\n") + lines3 };
+      return { t: (ar ? "الأرقام الحقيقية من ملفات الموقع:\n" : "Real counts from your hub:\n") + lines3 };
     }
     if (subj) {
       var c3 = contentOf(subj), k3 = counts(subj);
       return { t: T(subj.name) + ": " + k3.l + T2({ en: " lectures", ar: " محاضرة" }) + " · " + k3.sec + T2({ en: " sections", ar: " سكشن" }) + "\n" + doneOf(subj) + "/" + (k3.l + k3.sec) + T2({ en: " done", ar: " مكتمل" }), acts: [{ label: T2({ en: "Open " + T(subj.name), ar: "افتح " + T(subj.name) }), route: "subject/" + subj.id }] };
     }
-    return { t: T2({ en: "I don't have that. I only answer from your hub: the next exam, the full schedule, a subject's lecture and section counts, or your progress. Try \"next exam\" or \"OOP lectures\".", ar: "معنديش ده. بجاوب بس من هابك: الامتحان الجاي، الجدول كله، عدد المحاضرات والسكاشن لأي مادة، أو تقدّمك. جرّب \"الامتحان الجاي\" أو \"محاضرات OOP\"." }), acts: [openExams] };
+    return { t: T2({ en: "I don't have that. I only answer from your hub: the next exam, the full schedule, a subject's lecture and section counts, or your progress. Try \"next exam\" or \"OOP lectures\".", ar: "معنديش ده. بجاوب بس من الموقع: الامتحان الجاي، الجدول كله، عدد المحاضرات والسكاشن لأي مادة، أو تقدّمك. جرّب \"الامتحان الجاي\" أو \"محاضرات OOP\"." }), acts: [openExams] };
   }
   var CHAT_API = "https://mnu-chat.baraataher.workers.dev/";
   function chatContext(q) {
@@ -1282,9 +1282,9 @@
       return '<div class="chat-msg ' + m.r + '">' + t.replace(/\n/g, "<br>") + (acts ? '<div class="chat-acts">' + acts + "</div>" : "") + "</div>";
     }).join("") + (st.chatTyping ? '<div class="chat-msg a typing"><i></i><i></i><i></i></div>' : "");
     root.innerHTML =
-      '<button class="chat-fab' + (st.chatOpen ? " hide" : "") + '" data-chat="toggle" aria-label="' + (ar ? "اسأل الهاب" : "Ask the hub") + '">' + I.chat + '<span class="fab-t">' + (ar ? "اسألني" : "Ask me") + "</span></button>" +
-      '<div class="chat-panel' + (st.chatOpen ? " open" : "") + '" role="dialog" aria-label="' + (ar ? "مساعد الهاب" : "Hub assistant") + '">' +
-      '<div class="chat-head"><span class="chat-av">MNU</span><span class="chat-who"><b>' + (ar ? "مساعد الهاب" : "Hub assistant") + "</b><span>" + (ar ? "من ملفات هابك بس" : "From your hub files only") + "</span></span>" +
+      '<button class="chat-fab' + (st.chatOpen ? " hide" : "") + '" data-chat="toggle" aria-label="' + (ar ? "اسألني" : "Ask me") + '">' + I.chat + '<span class="fab-t">' + (ar ? "اسألني" : "Ask me") + "</span></button>" +
+      '<div class="chat-panel' + (st.chatOpen ? " open" : "") + '" role="dialog" aria-label="' + (ar ? "مساعد الموقع" : "Site assistant") + '">' +
+      '<div class="chat-head"><span class="chat-av">MNU</span><span class="chat-who"><b>' + (ar ? "مساعد الموقع" : "Site assistant") + "</b><span>" + (ar ? "من ملفات الموقع بس" : "From this site's files only") + "</span></span>" +
       '<button class="chat-x" data-chat="close" aria-label="' + (ar ? "إغلاق" : "Close") + '">' + I.x + "</button></div>" +
       '<div class="chat-list" id="chatList">' + msgs + "</div>" +
       '<form class="chat-form" id="chatForm" autocomplete="off"><input id="chatInput" type="text" placeholder="' + (ar ? "اكتب سؤالك…" : "Ask about exams, subjects, progress…") + '"><button class="chat-send" type="submit" aria-label="' + (ar ? "إرسال" : "Send") + '">' + I.send + "</button></form>" +
@@ -1311,7 +1311,7 @@
       return {
         t: {
           en: "The assistant is unavailable right now, so I can only answer from your hub: the next exam, the full schedule, a subject's lecture and section counts, or your progress.",
-          ar: "المساعد مش متاح دلوقتي، فبجاوب بس من هابك: الامتحان الجاي، الجدول كله، عدد المحاضرات والسكاشن لأي مادة، أو تقدّمك."
+          ar: "المساعد مش متاح دلوقتي، فبجاوب بس من الموقع: الامتحان الجاي، الجدول كله، عدد المحاضرات والسكاشن لأي مادة، أو تقدّمك."
         },
         acts: a.acts || []
       };
@@ -1345,7 +1345,7 @@
         var arn = L() === "ar";
         chatSay("a", {
           en: "The assistant needs you signed in. Sign in with Google from the account button, then ask again. The rest of the hub works without an account.",
-          ar: "المساعد عايزك تكون مسجل دخول. سجّل دخول بجوجل من زرار الحساب فوق وارجع اسأل. باقي الهاب شغال من غير حساب."
+          ar: "المساعد عايزك تكون مسجل دخول. سجّل دخول بجوجل من زرار الحساب فوق وارجع اسأل. باقي الموقع شغال من غير حساب."
         });
         var lf = localFallback(q, false);
         var isDefaultAns = lf && lf.t && (lf.t.en || "").indexOf("I don't have that") === 0;
