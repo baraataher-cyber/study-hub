@@ -863,11 +863,18 @@
   }
   function aiAsk(q) {
     var body = JSON.stringify({ message: String(q).slice(0, 600), context: chatContext(), history: chatHistory() });
-    var slow = new Promise(function (_, rej) { setTimeout(function () { rej(new Error("timeout")); }, 12000); });
-    return Promise.race([aiPost(body), slow]).catch(function (e1) {
-      try { window.__chatErr = String((e1 && e1.message) || e1); } catch (e3) {}
-      return aiPost(body);
-    });
+    var delays = [0, 1200, 2500];
+    var i = 0;
+    function attempt() {
+      return aiPost(body).catch(function (e) {
+        try { window.__chatErr = String((e && e.message) || e); } catch (e3) {}
+        if (i >= delays.length - 1) throw e;
+        var wait = delays[i];
+        i++;
+        return new Promise(function (res) { setTimeout(res, wait); }).then(attempt);
+      });
+    }
+    return attempt();
   }
 
   function renderChat() {
