@@ -133,7 +133,7 @@
       '<nav class="nav nav-main">' +
       navItem("home", "home", L2 === "ar" ? "الرئيسية" : "Home") +
       navItem("exams", "cal", L2 === "ar" ? "الامتحانات" : "Exams") +
-      navItem("lab", "flask", L2 === "ar" ? "معمل الكود" : "Coding lab") +
+      navItem("lab", "flask", L2 === "ar" ? "جرّب كود" : "Try code") +
       "</nav>" +
       '<div class="side-label">' + (L2 === "ar" ? "المواد" : "Subjects") + "</div>" +
       '<nav class="nav nav-subj">' + subj + "</nav>" +
@@ -148,7 +148,7 @@
     concepts: [{ t: { en: "MNU Study Hub", ar: "مركز الدراسة" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "HTML & CSS", ar: "HTML & CSS" } }],
     exams: [{ t: { en: "MNU Study Hub", ar: "مركز الدراسة" } }, { t: { en: "Exam schedule", ar: "جدول الامتحانات" } }],
     models: [{ t: { en: "MNU Study Hub", ar: "مركز الدراسة" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "Exam models", ar: "موديلات الامتحان" } }],
-    lab: [{ t: { en: "MNU Study Hub", ar: "مركز الدراسة" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "Coding lab", ar: "معمل الكود" } }]
+    lab: [{ t: { en: "MNU Study Hub", ar: "مركز الدراسة" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "Try code", ar: "جرّب كود" } }]
   };
   function signedIn() { return !!(window.MNUAUTH && window.MNUAUTH.user && window.MNUAUTH.user()); }
   function layoutChrome() {
