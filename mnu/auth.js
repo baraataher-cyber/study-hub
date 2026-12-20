@@ -173,7 +173,7 @@
       var a = S.m.auth;
       if (S.mode === "up") {
         var cred = await a.createUserWithEmailAndPassword(S.auth, email, pass);
-        if (name && cred && cred.user) { try { await a.updateProfile(cred.user, { displayName: name }); } catch (e1) {} }
+        if (name && cred && cred.user) { try { await a.updateProfile(cred.user, { displayName: name }); } catch (e1) {} paint(); }
       } else {
         await a.signInWithEmailAndPassword(S.auth, email, pass);
       }
@@ -204,7 +204,11 @@
       b.setAttribute("aria-label", tr("Sign in", "تسجيل الدخول"));
     }
   }
-  function paint() { paintChip(); if ($("mnuAcctWrap") && $("mnuAcctWrap").className.indexOf("on") >= 0) open(); }
+  function paint() {
+    if (typeof window.MNU_RENDER_TOPBAR === "function") { try { window.MNU_RENDER_TOPBAR(); } catch (e) {} }
+    paintChip();
+    if ($("mnuAcctWrap") && $("mnuAcctWrap").className.indexOf("on") >= 0) open();
+  }
 
   /* ---------------- firebase ---------------- */
   async function boot() {
