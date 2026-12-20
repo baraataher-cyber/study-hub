@@ -8,7 +8,7 @@
   try { var saved = JSON.parse(localStorage.getItem(LS) || "{}"); Object.keys(saved).forEach(function (k) { st[k] = saved[k]; }); } catch (e) {}
   if (!st.marks || typeof st.marks !== "object") st.marks = {};
   if (!Array.isArray(st.chat)) st.chat = [];
-  function save() { try { localStorage.setItem(LS, JSON.stringify({ theme: st.theme, lang: st.lang, concept: st.concept, model: st.model, step: st.step, tab: st.tab, done: st.done, lab: st.lab, marks: st.marks, lastMark: st.lastMark, chatOpen: st.chatOpen, chat: st.chat, labLang: st.labLang, labCodes: st.labCodes, lastSubject: st.lastSubject, chatSeen: st.chatSeen, planOpen: st.planOpen })); } catch (e) {}  if (window.MNUAUTH && window.MNUAUTH.queueSave) { try { window.MNUAUTH.queueSave(progressSnapshot()); } catch (e2) {} } }
+  function save() { try { localStorage.setItem(LS, JSON.stringify({ theme: st.theme, lang: st.lang, concept: st.concept, model: st.model, step: st.step, tab: st.tab, done: st.done, lab: st.lab, marks: st.marks, lastMark: st.lastMark, chatOpen: st.chatOpen, chat: st.chat, labLang: st.labLang, labCodes: st.labCodes, lastSubject: st.lastSubject, chatSeen: st.chatSeen, planOpen: st.planOpen, welcomeSeen: st.welcomeSeen })); } catch (e) {}  if (window.MNUAUTH && window.MNUAUTH.queueSave) { try { window.MNUAUTH.queueSave(progressSnapshot()); } catch (e2) {} } }
   function progressSnapshot() { return { marks: st.marks || {}, done: st.done || {}, labCodes: st.labCodes || {}, labLang: st.labLang || "", lastSubject: st.lastSubject || "" }; }
 
   var L = function () { return st.lang; };
@@ -1359,6 +1359,49 @@
     if (p.lastSubject) st.lastSubject = p.lastSubject;
     save(); render(); renderTopbar();
   };
+
+  /* ---------- first-visit sign-in prompt ---------- */
+  function closeWelcome(seen) {
+    var w = document.getElementById("welcomeWrap");
+    if (w) w.parentNode.removeChild(w);
+    if (seen) { st.welcomeSeen = true; save(); }
+  }
+  function showWelcome() {
+    if (st.welcomeSeen || signedIn() || document.getElementById("welcomeWrap")) return;
+    if (window.MNUAUTH && window.MNUAUTH.configured && !window.MNUAUTH.configured()) return;
+    var ar = L() === "ar";
+    var w = document.createElement("div");
+    w.id = "welcomeWrap";
+    w.className = "wel-wrap";
+    w.innerHTML =
+      '<div class="wel-card" role="dialog" aria-modal="true" aria-labelledby="welTitle">' +
+        '<button class="wel-x" id="welClose" aria-label="' + (ar ? "إغلاق" : "Close") + '">&times;</button>' +
+        '<div class="wel-mark">MNU</div>' +
+        '<div class="wel-kicker">' + (ar ? "قبل ما تبدأ" : "BEFORE YOU START") + "</div>" +
+        '<h2 id="welTitle">' + (ar ? "سجّل دخولك الأول" : "Sign in first") + "</h2>" +
+        '<p class="wel-sub">' + (ar ? "تقدّمك بيتحفظ على حسابك، وتلاقيه على أي جهاز تفتح منه." : "Your progress saves to your account, so it is there on any device you open.") + "</p>" +
+        '<p class="wel-name">' + (ar ? "واكتب اسمك الحقيقي زي ما هو مكتوب في كشف اللجان — البحث في الكشوف بالاسم." : "Use your real name, exactly as it is written in the seating list — the search goes by name.") + "</p>" +
+        '<button class="wel-go" id="welSignIn">' + (ar ? "تسجيل الدخول أو حساب جديد" : "Sign in or create an account") + "</button>" +
+        '<button class="wel-skip" id="welSkip">' + (ar ? "كمّل من غير حساب" : "Continue without an account") + "</button>" +
+      "</div>";
+    document.body.appendChild(w);
+    var go = function () { closeWelcome(true); if (window.MNUAUTH) window.MNUAUTH.open(); };
+    document.getElementById("welSignIn").onclick = go;
+    document.getElementById("welSkip").onclick = function () { closeWelcome(true); };
+    document.getElementById("welClose").onclick = function () { closeWelcome(true); };
+    w.addEventListener("click", function (e) { if (e.target === w) closeWelcome(true); });
+    document.addEventListener("keydown", function esc1(e) { if (e.key === "Escape") { closeWelcome(true); document.removeEventListener("keydown", esc1); } });
+  }
+  function bootWelcome() {
+    var tries = 0;
+    (function tick() {
+      var ready = !(window.MNUAUTH && window.MNUAUTH.ready) || window.MNUAUTH.ready();
+      if (!ready && tries++ < 25) return setTimeout(tick, 200);
+      if (signedIn()) { st.welcomeSeen = true; save(); return; }
+      showWelcome();
+    })();
+  }
+  setTimeout(bootWelcome, 500);
 
   /* ---------- boot ---------- */
   function routeFromHash() {
