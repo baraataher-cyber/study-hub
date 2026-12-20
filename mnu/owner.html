@@ -57,7 +57,7 @@
 </div>
 
 <script src="firebase-config.js?v=24"></script>
-<script src="auth.js?v=24"></script>
+<script src="auth.js?v=33"></script>
 <script>
 (function () {
   "use strict";
@@ -97,10 +97,10 @@
         $("body").innerHTML = '<p class="ow-empty">No accounts yet. A student appears here as soon as he creates one on the hub.</p>';
         return;
       }
-      var h = '<p class="ow-me" style="margin-top:12px"><b>' + res.rows.length + '</b> account' + (res.rows.length === 1 ? "" : "s") + ' · progress read from each account</p>';
-      h += '<table class="ow-tbl"><thead><tr><th>Student</th><th>Email</th><th>Joined</th><th>Ticks</th><th>Last subject</th><th>Last save</th></tr></thead><tbody>';
+      var h = '<p class="ow-me" style="margin-top:12px"><b>' + res.rows.length + '</b> account' + (res.rows.length === 1 ? "" : "s") + ' · read from the accounts collection only</p>';
+      h += '<table class="ow-tbl"><thead><tr><th>Student</th><th>Name in Arabic</th><th>Name in English</th><th>Email</th><th>Joined</th><th>Last seen</th></tr></thead><tbody>';
       res.rows.forEach(function (r) {
-        h += '<tr><td>' + esc(r.name || "—") + '</td><td>' + esc(r.email) + '</td><td class="n">' + esc(when(r.createdAt)) + '</td><td class="n">' + r.ticks + '</td><td>' + esc(r.lastSubject || "—") + '</td><td class="n">' + esc(when(r.updatedAt)) + '</td></tr>';
+        h += '<tr><td>' + esc(r.name || "—") + '</td><td>' + esc(r.nameAr || "—") + '</td><td>' + esc(r.nameEn || "—") + '</td><td>' + esc(r.email) + '</td><td class="n">' + esc(when(r.createdAt)) + '</td><td class="n">' + esc(when(r.lastSeen)) + '</td></tr>';
       });
       h += '</tbody></table>';
       $("body").innerHTML = h;
@@ -124,7 +124,6 @@
     if (tries++ > 60) { paint(); return; }
     setTimeout(wait, 250);
   })();
-  setInterval(paint, 4000);
 })();
 </script>
 </body>

@@ -13,7 +13,7 @@
 
   var L = function () { return st.lang; };
   var T = function (p) { return p && (p[st.lang] != null ? p[st.lang] : p.en); };
-  var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); };
 
   /* ---------- icons ---------- */
   var I = {
@@ -847,16 +847,7 @@
       acts: [openExams]
     };
   }
-  function seatContextLine(q) {
-    if (!hasLists()) return "";
-    var s = normAr(q);
-    if (!seatIntent(s)) return "";
-    var res = seatRowsFor(q);
-    if (!res.rows.length) return "Seat lookup for " + (res.asked || "the student's own account name") + ": no match in the seating lists.";
-    return "Seat lookup result, " + res.rows.length + " matching rows: " + res.rows.slice(0, 5).map(function (r) {
-      return T(r.examName) + " | Lab " + r.lab + " | " + r.start + " | seat " + r.n + " | name as written: " + r.name;
-    }).join(" ;; ");
-  }
+
   function myRows(listKey) {
     if (!st.whoPick) return [];
     return [st.whoPick].filter(function (r) { return !listKey || r.key === listKey; });
@@ -1209,8 +1200,6 @@
       lines.push("- " + T(s2.name) + ": " + k.l + " lecture files, " + k.sec + " section files, ticked " + doneOf(s2) + "/" + tot + (practicalDone(s2) ? ", practical already done so out of the progress count" : ""));
     });
     if (st.whoPick) lines.push("A seating-list row is selected for this exam: Lab " + st.whoPick.lab + " | time " + st.whoPick.start + ". No names or seat numbers are shared with you.");
-    var seatCtx = seatContextLine(q);
-    if (seatCtx) lines.push(seatCtx);
     lines.push("Pages on the site: Home, Exam schedule (with seating-list search), Coding lab (real compiler runs), six subject pages with PDFs and summaries.");
     return lines.join("\n").slice(0, 6000);
   }
@@ -1555,6 +1544,20 @@
       showWelcome();
     })();
   }
+  /* Signing out, or signing in as a different student, must not leave the previous
+     student's chat, code or ticks on this device. Theme and language stay. */
+  window.MNU_RESET_LOCAL_KEEP_UI = function () {
+    var keepTheme = st.theme, keepLang = st.lang;
+    st.chat = []; st.chatOpen = false; st.chatSeen = false; st.chatTyping = false;
+    st.labCodes = {}; st.lab = null; st.labLang = ""; st.runOut = null; st.labTab = "html";
+    st.marks = {}; st.lastMark = null; st.whoQuery = ""; st.whoPick = null;
+    st.done = { m8: [false, false, false], m9: [false, false, false] };
+    st.lastSubject = ""; st.step = 0; st.concept = 0; st.tab = "practical";
+    st.theme = keepTheme; st.lang = keepLang;
+    save();
+    try { render(); } catch (e) {}
+  };
+
   window.MNU_REBUILD_WELCOME = function () {
     var w = document.getElementById("welcomeWrap");
     if (!w || w.className.indexOf("on") < 0) return;

@@ -443,6 +443,13 @@
     paint();
     if (!u) { S.appliedFor = null; return; }
     if (was && was.uid !== u.uid) S.appliedFor = null;
+    if (!was) {
+      var prevUid = null;
+      try { prevUid = localStorage.getItem(LS_UID); } catch (e) {}
+      if (prevUid && prevUid !== u.uid) {
+        try { if (typeof window.MNU_RESET_LOCAL_KEEP_UI === "function") window.MNU_RESET_LOCAL_KEEP_UI(); } catch (e) {}
+      }
+    }
     ensureProfile(u);
     var lastUid = null;
     try { lastUid = localStorage.getItem(LS_UID); } catch (e) {}
@@ -528,6 +535,8 @@
     try { if (S.m && S.auth) await S.m.auth.signOut(S.auth); } catch (e) {}
     S.user = null;
     S.appliedFor = null;
+    S.profile = { nameAr: "", nameEn: "" };
+    try { if (typeof window.MNU_RESET_LOCAL_KEEP_UI === "function") window.MNU_RESET_LOCAL_KEEP_UI(); } catch (e) {}
     paint();
     close();
   }
@@ -548,30 +557,18 @@
     try {
       var snap = await db.getDocs(db.query(db.collection(S.db, "mnuUsers"), db.orderBy("createdAt", "desc"), db.limit(300)));
       var rows = [];
-      var jobs = [];
       snap.forEach(function (d) {
         var v = d.data() || {};
-        var row = {
+        rows.push({
           uid: d.id,
           name: v.name || "",
+          nameAr: v.nameAr || "",
+          nameEn: v.nameEn || "",
           email: v.email || "",
           createdAt: v.createdAt && v.createdAt.toDate ? v.createdAt.toDate().toISOString() : "",
-          lastSeen: v.lastSeen && v.lastSeen.toDate ? v.lastSeen.toDate().toISOString() : "",
-          ticks: 0,
-          lastSubject: "",
-          updatedAt: ""
-        };
-        rows.push(row);
-        jobs.push(db.getDoc(db.doc(S.db, "mnuProgress", d.id)).then(function (p) {
-          if (p.exists()) {
-            var x = p.data() || {};
-            row.ticks = Object.keys(x.marks || {}).length;
-            row.lastSubject = x.lastSubject || "";
-            row.updatedAt = x.updatedAt && x.updatedAt.toDate ? x.updatedAt.toDate().toISOString() : "";
-          }
-        }).catch(function () {}));
+          lastSeen: v.lastSeen && v.lastSeen.toDate ? v.lastSeen.toDate().toISOString() : ""
+        });
       });
-      await Promise.all(jobs);
       return { ok: true, rows: rows };
     } catch (e) {
       return { ok: false, reason: String((e && e.message) || e), rows: [] };
