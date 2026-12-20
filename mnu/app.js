@@ -1104,6 +1104,7 @@
   }
 
   /* ---------- accounts: progress that follows the student ---------- */
+  window.MNU_RENDER_TOPBAR = renderTopbar;
   window.MNU_PROGRESS_SNAPSHOT = function () { return progressSnapshot(); };
   window.MNU_APPLY_PROGRESS = function (p) {
     if (!p) return;
