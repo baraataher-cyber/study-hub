@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>SQL engine</title></head>
+<body>
+<script src="sql-wasm.js?v=20261220a"></script>
+<script>
+(function(){
+  var SQL=null, db=null, ready=false;
+  function post(o){ try{ parent.postMessage(o,'*'); }catch(e){} }
+  function base(){ return new URL('.', location.href).href; }
+  window.addEventListener('message', function(e){
+    var d = e.data || {};
+    if (d.type === 'init') {
+      if (ready) { post({type:'ready'}); return; }
+      initSqlJs({ locateFile: function(f){ return base() + f; } }).then(function(lib){
+        SQL = lib; db = new SQL.Database();
+        (d.ddl || []).forEach(function(s){ db.run(s); });
+        (d.seed || []).forEach(function(s){ db.run(s); });
+        ready = true; post({type:'ready'});
+      }).catch(function(err){
+        post({type:'boot-error', message:String((err && err.message) || err)});
+      });
+      return;
+    }
+    if (d.type === 'run') {
+      if (!ready) { post({type:'error', message:'engine not ready'}); return; }
+      try {
+        var res = db.exec(String(d.sql || '')) || [];
+        if (!res.length) { post({type:'result', columns:[], rows:[], empty:true, changes:db.getRowsModified()}); return; }
+        var last = res[res.length - 1];
+        post({type:'result', columns:last.columns, rows:last.values.slice(0,200), empty:false, changes:db.getRowsModified()});
+      } catch (err) {
+        post({type:'error', message:String((err && err.message) || err)});
+      }
+    }
+  });
+  post({type:'hello'});
+})();
+</script>
+</body></html>
