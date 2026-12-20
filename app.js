@@ -105,11 +105,11 @@
     var res = await state.mod.auth.signInWithPopup(state.auth, provider);
     var u = res.user;
     try {
-      await state.mod.db.setDoc(
-        state.mod.db.doc(state.db, 'users', u.uid),
-        { displayName: u.displayName || '', lastSeen: state.mod.db.serverTimestamp(), firstSeen: state.mod.db.serverTimestamp() },
-        { merge: true }
-      );
+      var ref = state.mod.db.doc(state.db, 'users', u.uid);
+      var snap = await state.mod.db.getDoc(ref);
+      var patch = { displayName: u.displayName || '', lastSeen: state.mod.db.serverTimestamp() };
+      if (!snap.exists() || !snap.data().firstSeen) patch.firstSeen = state.mod.db.serverTimestamp();
+      await state.mod.db.setDoc(ref, patch, { merge: true });
     } catch (e) { /* rules may block; sign-in still succeeded */ }
     return u;
   }
