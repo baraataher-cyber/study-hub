@@ -87,6 +87,10 @@ table.exd th{color:var(--ink-2);font-weight:600}
         <div id="ex-req" hidden></div>
       </div>
       <textarea class="editor" id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <div id="ex-in-wrap" hidden style="padding:0 13px 10px">
+        <label for="ex-in" style="display:block;font-size:12px;line-height:20px;color:var(--ink-2);margin:8px 0 4px"><span class="en">Input the program reads, one value per line</span><span class="ar" lang="ar" dir="rtl">الدخل اللي البرنامج بيقراه، قيمة في كل سطر</span></label>
+        <textarea class="editor" id="ex-in" spellcheck="false" autocapitalize="off" autocomplete="off" style="min-height:64px"></textarea>
+      </div>
       <div class="exfoot">
         <button class="runbtn-live" id="ex-check" type="button" hidden><span class="en">Check answer</span><span class="ar" lang="ar" dir="rtl">افحص الإجابة</span></button>
         <button class="runbtn-live" id="ex-run" type="button"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button>
@@ -108,7 +112,7 @@ table.exd th{color:var(--ink-2);font-weight:600}
   </footer>
 </div>
 
-<script src="exercises.js?v=20261220g"></script>
+<script src="exercises.js?v=20261220h"></script>
 <script src="catalog.js?v=20261220i"></script>
 <script src="firebase-config.js?v=20261220d"></script>
 <script src="app.js?v=20261220d"></script>
@@ -272,6 +276,10 @@ table.exd th{color:var(--ink-2);font-weight:600}
   var taskEl=document.getElementById('ex-task');
   if(taskEl) taskEl.innerHTML='<span class="en">'+ex.taskEn+'</span><span class="ar" lang="ar" dir="rtl">'+ex.taskAr+'</span>';
   code.value = ex.starter || '';
+  if(ex.stdin){
+    var iw=document.getElementById('ex-in-wrap');
+    if(iw){ iw.hidden=false; var iv=document.getElementById('ex-in'); if(iv && ex.stdinSample) iv.value=ex.stdinSample; }
+  }
 
   // the table a student can look at (SQL exercises)
   if(ex.preview){
@@ -360,7 +368,12 @@ table.exd th{color:var(--ink-2);font-weight:600}
     fetch(JUDGE,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({source_code:b64(src), language_id:ex.langId}),
+      body:JSON.stringify((function(){
+        var p={source_code:b64(src), language_id:ex.langId};
+        var iv=document.getElementById('ex-in');
+        if(ex.stdin && iv && iv.value) p.stdin=b64(iv.value);
+        return p;
+      })()),
       signal: ctrl?ctrl.signal:undefined
     }).then(function(r){
       if(timer) clearTimeout(timer);
@@ -410,7 +423,8 @@ table.exd th{color:var(--ink-2);font-weight:600}
     }
     out.innerHTML='<pre class="pre-out" style="margin:0;background:transparent;padding:0">'+esc(so)+'</pre>';
     var want=(ex.expectOut||'').trim();
-    if(want && so.trim()===want){
+    var norm=function(t){ return String(t).split('\n').map(function(l){ return l.replace(/\s+/g,' ').trim(); }).filter(function(l){return l!==''}).join('\n'); };
+    if(want && norm(so)===norm(want)){
       note2('It ran on the server and the output matches the exercise. Counted on this lecture.',
             'الكود اشتغل على السيرفر والناتج مطابق للتمرين. اتحسب على المحاضرة دي.');
       markDone();
