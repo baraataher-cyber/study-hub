@@ -496,6 +496,7 @@ html[data-theme="light"] .ed-status{background:#1E2024}
 .who-form input:focus{border-color:var(--muted)}
 .who-reg{font-size:10.5px;color:var(--muted)}
 .who-reg b{color:var(--ink);font-weight:500}
+.who-hint{font-size:11px;color:var(--muted);line-height:1.5;margin:0 0 8px}
 .who-out{display:flex;flex-direction:column;gap:7px}
 .who-row{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:9px 12px;border:1px solid var(--gline);background:var(--gsoft);border-radius:9px;font-size:11px}
 .who-row.muted{border-color:var(--line2);background:var(--card2);color:var(--muted)}
@@ -653,6 +654,8 @@ html[data-theme="light"] .ed-status{background:#1E2024}
   .facts{grid-template-columns:1fr 1fr}
 }
 @media (max-width:360px){
+  /* the fixed bar: brand mark only, so the row stays one line */
+  .sidebar .brand-title{display:none}
   .h,h1.h{font-size:21px}
   .week{grid-template-columns:repeat(2,1fr)}
   .crumbs{max-width:34vw}

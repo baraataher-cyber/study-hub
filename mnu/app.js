@@ -72,9 +72,10 @@
     try {
       var u = (window.MNUAUTH && typeof window.MNUAUTH.user === "function") ? window.MNUAUTH.user() : null;
       if (!u) return "";
-      var n = String(u.displayName || "").trim();
-      if (!n && u.email) n = String(u.email).split("@")[0].replace(/[._\-]+/g, " ").trim();
-      return n ? n.split(/\s+/)[0] : "";
+      var full = (typeof window.MNUAUTH.name === "function") ? String(window.MNUAUTH.name(L()) || "").trim() : "";
+      if (!full) full = String(u.displayName || "").trim();
+      if (!full && u.email) full = String(u.email).split("@")[0].replace(/[._\-]+/g, " ").trim();
+      return full ? full.split(/\s+/)[0] : "";
     } catch (e) { return ""; }
   }
   function greeting() {
@@ -555,6 +556,65 @@
       .replace(/[^\u0621-\u064A0-9a-z\s]/g, " ")
       .replace(/\s+/g, " ").trim();
   }
+  var AR2LAT = { "\u0627": "a", "\u0623": "a", "\u0625": "a", "\u0622": "a", "\u0671": "a", "\u0621": "", "\u0624": "u", "\u0626": "i",
+    "\u0628": "b", "\u062A": "t", "\u062B": "th", "\u062C": "j", "\u062D": "h", "\u062E": "kh", "\u062F": "d", "\u0630": "dh",
+    "\u0631": "r", "\u0632": "z", "\u0633": "s", "\u0634": "sh", "\u0635": "s", "\u0636": "d", "\u0637": "t", "\u0638": "z",
+    "\u0639": "a", "\u063A": "gh", "\u0641": "f", "\u0642": "q", "\u0643": "k", "\u0644": "l", "\u0645": "m", "\u0646": "n",
+    "\u0647": "h", "\u0629": "a", "\u0648": "u", "\u0649": "a", "\u064A": "i" };
+  function arToLat(s) {
+    var out = "";
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charAt(i);
+      if (AR2LAT[c] !== undefined) out += AR2LAT[c];
+      else if (/[a-z0-9]/i.test(c)) out += c;
+    }
+    return out;
+  }
+  /* one comparison key for both scripts: latin letters only, lower case, 3 -> a,
+     doubled letters collapsed, vowels dropped. Never shown to anyone. */
+  function soundKey(s) {
+    var t = arToLat(normAr(s).replace(/\s+/g, "")).toLowerCase().replace(/[^a-z0-9]/g, "");
+    t = t.replace(/3/g, "a").replace(/7/g, "h").replace(/2/g, "a")
+      .replace(/ph/g, "f").replace(/x/g, "ks").replace(/[qc]/g, "k").replace(/j/g, "g")
+      .replace(/(.)\1+/g, "$1").replace(/[aeiou]/g, "");
+    return t;
+  }
+  function lev(a, b) {
+    var m = a.length, n = b.length, i, j, prev = [], cur = [];
+    if (!m) return n; if (!n) return m;
+    for (j = 0; j <= n; j++) prev[j] = j;
+    for (i = 1; i <= m; i++) {
+      cur[0] = i;
+      for (j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+      prev = cur.slice();
+    }
+    return prev[n];
+  }
+  function hasLatin(s) { return /[a-z]/i.test(s); }
+  function hasArabic(s) { return /[\u0621-\u064A]/.test(s); }
+  /* latin query against an arabic list name: equal keys, query is a prefix of the
+     name's key, or a small edit distance. Never a single answer on its own. */
+  function latinScore(qKey, name) {
+    if (!qKey) return 0;
+    var words = String(name).split(/\s+/).map(soundKey).filter(Boolean);
+    if (!words.length) return 0;
+    var full = words.join("");
+    if (full === qKey) return 1;
+    if (qKey.length >= 5 && full.indexOf(qKey) === 0) return 0.9;
+    for (var i = 0; i < words.length; i++) {
+      var run = "";
+      for (var j = i; j < words.length; j++) {
+        run += words[j];
+        if (run === qKey) return 0.95;
+        if (run.length > qKey.length + 2) break;
+      }
+    }
+    if (qKey.length >= 3 && words.some(function (w) { return w.indexOf(qKey) === 0; })) return 0.75;
+    var d = lev(qKey, full);
+    var lim = qKey.length >= 8 ? 2 : qKey.length >= 5 ? 1 : 0;
+    if (lim && d <= lim) return 0.7 - d * 0.1;
+    return 0;
+  }
   function nameTokens(s) {
     return normAr(s).split(" ").filter(function (t) { return t && !/^[0-9]+$/.test(t); });
   }
@@ -562,8 +622,10 @@
   function searchLists(q) {
     if (!hasLists()) return [];
     var toks = nameTokens(q);
-    if (!toks.length) return [];
-    var out = [];
+    var qLatin = hasLatin(q) && !hasArabic(q);
+    var qKey = qLatin ? soundKey(q) : "";
+    if (!toks.length && !qKey) return [];
+    var byId = {};
     Object.keys(EXAM_LISTS).forEach(function (k) {
       var L2 = EXAM_LISTS[k];
       L2.blocks.forEach(function (b) {
@@ -577,12 +639,18 @@
           });
           // every word of the query matches, or a strong majority does
           // (a pasted row can carry a label or a seat number the name lacks)
-          var ok = hit === toks.length || (hit >= 2 && hit / toks.length >= 0.6);
-          if (ok) out.push({ key: k, examName: L2.name, date: L2.date, lab: b.lab, start: b.start, end: b.end, n: row[1], name: row[0], score: hit / toks.length });
+          var arabicScore = toks.length ? (hit === toks.length || (hit >= 2 && hit / toks.length >= 0.6) ? hit / toks.length : 0) : 0;
+          var lat = qKey ? latinScore(qKey, row[0]) : 0;
+          var score = Math.max(arabicScore, lat);
+          if (!score) return;
+          var id = k + "|" + b.lab + "|" + b.start + "|" + row[1] + "|" + row[0];
+          if (byId[id] && byId[id].score >= score) return;
+          byId[id] = { key: k, examName: L2.name, date: L2.date, lab: b.lab, start: b.start, end: b.end, n: row[1], name: row[0], score: score };
         });
       });
     });
-    out.sort(function (a, b) { return b.score - a.score; });
+    var out = Object.keys(byId).map(function (id) { return byId[id]; });
+    out.sort(function (a, b) { return b.score - a.score || String(a.name).localeCompare(String(b.name)); });
     return out;
   }
   function myRows(listKey) {
@@ -615,8 +683,12 @@
     var q = st.whoQuery || "";
     var rows = q ? searchLists(q) : [];
     var out = "";
+    var CAP = 30;
     if (q && rows.length) {
-      out = '<div class="who-out">' + rows.map(function (r) {
+      var shown = rows.slice(0, CAP);
+      out = (rows.length > 1 ? '<div class="who-hint">' + (ar ? "دي الأسماء اللي طلعت من الكشوف — اختار اللي مطابق لاسمك بالظبط." : "These are the names the lists returned — pick the one that matches your name exactly.") + "</div>" : "") +
+        (rows.length > CAP ? '<div class="who-hint">' + (ar ? "ده أول " + CAP + " من " + rows.length + " اسم — كمّل اسمك عشان القايمة تقلّ." : "First " + CAP + " of " + rows.length + " names — add more of your name to narrow it.") + "</div>" : "") +
+        '<div class="who-out">' + shown.map(function (r) {
         var picked = st.whoPick && st.whoPick.key === r.key && st.whoPick.n === r.n && st.whoPick.lab === r.lab && st.whoPick.start === r.start;
         return '<div class="who-row' + (picked ? " picked" : "") + '">' +
           '<span class="who-lab">' + (ar ? "معمل " : "Lab ") + r.lab + "</span>" +

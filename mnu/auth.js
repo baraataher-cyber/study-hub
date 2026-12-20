@@ -13,7 +13,26 @@
   var SDK = "https://www.gstatic.com/firebasejs/11.8.0/";
   var LS_UID = "mnu-last-uid";
 
-  var S = { user: null, auth: null, db: null, m: null, ready: false, error: null, timer: null, pending: null, appliedFor: null, mode: "in", busy: false };
+  var S = { user: null, auth: null, db: null, m: null, ready: false, error: null, timer: null, pending: null, appliedFor: null, mode: "in", busy: false, profile: { nameAr: "", nameEn: "" } };
+
+  /* Two name fields, one rule: show the one that matches the interface language,
+     otherwise show whichever exists. Never transliterate. */
+  function nameFor(lang) {
+    var p = S.profile || {}, u = S.user || {};
+    var ar = String(p.nameAr || "").trim(), en = String(p.nameEn || "").trim();
+    var dn = String(u.displayName || "").trim();
+    if (lang === "ar") return ar || en || dn || String(u.email || "");
+    return en || ar || dn || String(u.email || "");
+  }
+  function saveNames(patch) {
+    var u = S.user;
+    if (!u) return Promise.resolve(false);
+    S.profile = { nameAr: patch.nameAr != null ? patch.nameAr : S.profile.nameAr, nameEn: patch.nameEn != null ? patch.nameEn : S.profile.nameEn };
+    paintChip();
+    if (!S.db) return Promise.resolve(true);
+    var db = S.m.db;
+    return db.setDoc(db.doc(S.db, "mnuUsers", u.uid), patch, { merge: true }).then(function () { return true; }).catch(function () { return false; });
+  }
 
   function isAr() { return document.documentElement.getAttribute("dir") === "rtl"; }
   function tr(en, ar) { return isAr() ? ar : en; }
@@ -48,7 +67,11 @@
     ".mnu-note{font-size:10.5px;color:var(--faint);margin:12px 0 0;line-height:1.55}",
     ".mnu-who{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line2);margin:14px 0 0;padding-top:12px;font-size:11px;color:var(--muted)}",
     ".mnu-out{border:1px solid var(--line);border-radius:7px;height:27px;padding:0 10px;font-size:11px;color:var(--ink2)}",
-    ".mnu-out:hover{background:var(--card3);color:var(--ink)}"
+    ".mnu-out:hover{background:var(--card3);color:var(--ink)}",
+    ".mnu-names{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line2);margin:14px 0 0;padding-top:12px}",
+    ".mnu-names label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--muted)}",
+    ".mnu-names input{height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:12.5px}",
+    ".mnu-names .mnu-out{align-self:flex-start;height:30px}"
   ].join("");
   function injectCss() {
     if ($("mnuAcctCss")) return;
@@ -77,6 +100,11 @@
           '<div class="mnu-err" id="mnuErr" role="alert"></div>' +
           '<button type="submit" class="mnu-go" id="mnuGo"></button>' +
         '</form>' +
+        '<div class="mnu-names mnu-hide" id="mnuNames">' +
+          '<label>' + tr("Name in Arabic", "الاسم بالعربي") + '<input id="mnuNameAr" type="text" autocomplete="off" dir="rtl"></label>' +
+          '<label>' + tr("Name in English", "الاسم بالإنجليزي") + '<input id="mnuNameEn" type="text" autocomplete="off" dir="ltr"></label>' +
+          '<button type="button" class="mnu-out" id="mnuSaveNames">' + tr("Save names", "حفظ الأسماء") + '</button>' +
+        '</div>' +
         '<p class="mnu-note" id="mnuNote"></p>' +
         '<div class="mnu-who mnu-hide" id="mnuWho"><span id="mnuWhoTxt"></span><button type="button" class="mnu-out" id="mnuSignOut"></button></div>' +
       '</div>';
@@ -87,6 +115,14 @@
     $("mnuTabUp").onclick = function () { setMode("up"); };
     $("mnuForm").onsubmit = submit;
     $("mnuSignOut").onclick = function () { signOut(); };
+    $("mnuSaveNames").onclick = function () {
+      var ar = ($("mnuNameAr").value || "").trim(), en = ($("mnuNameEn").value || "").trim();
+      saveNames({ nameAr: ar, nameEn: en }).then(function (ok) {
+        paint();
+        var n = $("mnuNote");
+        if (n) n.textContent = ok ? tr("Names saved.", "الأسماء اتحفظت.") : tr("Could not save the names.", "مش عارف أحفظ الأسماء دلوقتي.");
+      });
+    };
   }
 
   function setMode(m) {
@@ -120,8 +156,13 @@
     document.querySelector(".mnu-tabs").className = u ? "mnu-tabs mnu-hide" : "mnu-tabs";
     $("mnuSub").className = u ? "mnu-sub mnu-hide" : "mnu-sub";
     $("mnuWho").className = u ? "mnu-who" : "mnu-who mnu-hide";
+    var nw = $("mnuNames");
+    if (nw) {
+      nw.className = u ? "mnu-names" : "mnu-names mnu-hide";
+      if (u) { $("mnuNameAr").value = (S.profile.nameAr || ""); $("mnuNameEn").value = (S.profile.nameEn || ""); }
+    }
     if (u) {
-      $("mnuWhoTxt").textContent = tr("Signed in as ", "مسجّل دخول باسم ") + (u.displayName || u.email || "");
+      $("mnuWhoTxt").textContent = tr("Signed in as ", "مسجّل دخول باسم ") + (nameFor(isAr() ? "ar" : "en") || u.email || "");
       if (isOwner()) {
         $("mnuNote").innerHTML = tr("You are the hub owner: ", "أنت مالك الهب: ") +
           '<a href="owner.html" style="color:var(--green);text-decoration:underline">' +
@@ -174,7 +215,12 @@
       var a = S.m.auth;
       if (S.mode === "up") {
         var cred = await a.createUserWithEmailAndPassword(S.auth, email, pass);
-        if (name && cred && cred.user) { try { await a.updateProfile(cred.user, { displayName: name }); } catch (e1) {} paint(); }
+        if (name && cred && cred.user) {
+          try { await a.updateProfile(cred.user, { displayName: name }); } catch (e1) {}
+          S.user = cred.user;
+          await saveNames(isAr() ? { nameAr: name } : { nameEn: name });
+          paint();
+        }
       } else {
         await a.signInWithEmailAndPassword(S.auth, email, pass);
       }
@@ -194,7 +240,7 @@
     injectCss();
     var u = S.user;
     if (u) {
-      var nm = u.displayName || u.email || "?";
+      var nm = nameFor(isAr() ? "ar" : "en") || u.email || "?";
       b.innerHTML = '<span class="av"></span><span class="nm"></span>';
       b.firstChild.textContent = (nm || "?").trim().charAt(0);
       b.lastChild.textContent = nm.split(" ")[0];
@@ -278,6 +324,8 @@
     var ref = db.doc(S.db, "mnuUsers", u.uid);
     db.getDoc(ref).then(function (snap) {
       var cur = snap.exists() ? (snap.data() || {}) : {};
+      S.profile = { nameAr: String(cur.nameAr || "").trim(), nameEn: String(cur.nameEn || "").trim() };
+      paint();
       var patch = {
         email: u.email || "",
         name: (u.displayName || cur.name || ""),
@@ -384,6 +432,9 @@
     paintChip: paintChip,
     queueSave: queueSave,
     user: function () { return S.user; },
+    name: nameFor,
+    profile: function () { return S.profile; },
+    saveNames: saveNames,
     isOwner: isOwner,
     listStudents: listStudents,
     configured: function () { return !!cfg; },
