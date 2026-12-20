@@ -4,9 +4,11 @@
 
   /* ---------- state ---------- */
   var LS = "mnu-hub-v1";
-  var st = { theme: "light", lang: "en", route: "home", concept: 0, model: "m8", step: 0, tab: "practical", labTab: "html", done: { m8: [false, false, false], m9: [false, false, false] }, lab: null };
+  var st = { theme: "light", lang: "en", route: "home", concept: 0, model: "m8", step: 0, tab: "practical", labTab: "html", done: { m8: [false, false, false], m9: [false, false, false] }, lab: null, marks: {}, lastMark: null, chatOpen: false, chat: [] };
   try { var saved = JSON.parse(localStorage.getItem(LS) || "{}"); Object.keys(saved).forEach(function (k) { st[k] = saved[k]; }); } catch (e) {}
-  function save() { try { localStorage.setItem(LS, JSON.stringify({ theme: st.theme, lang: st.lang, concept: st.concept, model: st.model, step: st.step, tab: st.tab, done: st.done, lab: st.lab })); } catch (e) {} }
+  if (!st.marks || typeof st.marks !== "object") st.marks = {};
+  if (!Array.isArray(st.chat)) st.chat = [];
+  function save() { try { localStorage.setItem(LS, JSON.stringify({ theme: st.theme, lang: st.lang, concept: st.concept, model: st.model, step: st.step, tab: st.tab, done: st.done, lab: st.lab, marks: st.marks, lastMark: st.lastMark, chatOpen: st.chatOpen, chat: st.chat })); } catch (e) {} }
 
   var L = function () { return st.lang; };
   var T = function (p) { return p && (p[st.lang] != null ? p[st.lang] : p.en); };
@@ -35,7 +37,9 @@
     file: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>',
     refresh: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/></svg>',
     ext: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v6H4V6h6"/></svg>',
-    arrow: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><polyline points="12 5 19 12 12 19"/></svg>'
+    arrow: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><polyline points="12 5 19 12 12 19"/></svg>',
+    chat: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H8l-4 3v-5.5A8 8 0 0 1 4 12a8 8 0 0 1 8-8h1a8 8 0 0 1 8 8z"/><path d="M9 11h6M9 14.5h4"/></svg>',
+    send: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><polyline points="13 6 19 12 13 18"/></svg>'
   };
 
   /* ---------- helpers ---------- */
@@ -77,6 +81,22 @@
     var c = contentOf(s);
     return { l: c.lectures.length, sec: c.sections.length };
   }
+  /* progress = only what he ticked himself, over the real number of files */
+  function markKey(sid, kind, n) { return sid + "|" + kind + "|" + n; }
+  function isMarked(sid, kind, n) { return !!st.marks[markKey(sid, kind, n)]; }
+  function totalOf(s) { var n = counts(s); return n.l + n.sec; }
+  function doneOf(s) {
+    var c = contentOf(s), d = 0;
+    c.lectures.forEach(function (l) { if (isMarked(s.id, "L", l.n)) d++; });
+    c.sections.forEach(function (x) { if (isMarked(s.id, "S", x.n)) d++; });
+    return d;
+  }
+  function pctOf(s) { var t = totalOf(s); return t ? Math.round(doneOf(s) / t * 100) : 0; }
+  function markBtn(sid, kind, n, ar) {
+    var on = isMarked(sid, kind, n);
+    return '<button class="mark' + (on ? " on" : "") + '" data-mark="' + kind + ":" + n + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+      '<span class="box">' + (on ? I.check : "") + "</span><span>" + (ar ? "خلصت" : "Done") + "</span></button>";
+  }
   function navItem(route, icon, label, badge) {
     var on = st.route === route || (route === "web" && /^(web|models|lab|concepts)$/.test(st.route));
     return '<button class="nav-item' + (on ? " active" : "") + '" data-go="' + route + '">' + I[icon] + "<span>" + label + "</span>" + (badge != null ? '<span class="count">' + badge + "</span>" : "") + "</button>";
@@ -85,7 +105,7 @@
     var L2 = L();
     var subj = D.subjects.map(function (s) {
       var on = st.route === "subject/" + s.id;
-      return '<button class="nav-item' + (on ? " active" : "") + '" data-go="subject/' + s.id + '"><span>' + (s.id === "prog2" ? T({ en: "Programming 2", ar: "برمجة 2" }) : T(s.name)) + '</span><span class="count">' + counts(s).l + "</span></button>";
+      return '<button class="nav-item' + (on ? " active" : "") + '" data-go="subject/' + s.id + '"><span>' + (s.id === "prog2" ? T({ en: "Programming 2", ar: "برمجة 2" }) : T(s.name)) + '</span><span class="count">' + pctOf(s) + "%</span></button>";
     }).join("");
     var plan = D.plan.map(function (p) {
       return '<button class="plan-item" data-go="models"><span class="plan-num">' + p.n + '</span><span><span class="plan-t">' + T(p.name) + '</span><br><span class="plan-s">' + T(p.topic) + "</span></span></button>";
@@ -169,24 +189,22 @@
   function viewHome() {
     var g = greeting(), ar = L() === "ar";
     var subjects = D.subjects.map(function (s) {
-      var n = counts(s);
+      var n = counts(s), p = pctOf(s), d = doneOf(s), tot = n.l + n.sec;
       return '<button class="card subject-card" data-go="subject/' + s.id + '">' +
         '<div class="sc-top"><span class="kicker">' + T(s.kicker) + "</span><span class=\"chev\">" + I.chev + "</span></div>" +
         "<h3>" + T(s.name) + "</h3>" +
-        '<div class="sc-meta"><span>' + n.l + (ar ? " محاضرة" : " lectures") + '</span><i></i><span>' + n.sec + (ar ? " سكشن" : " sections") + "</span></div></button>";
+        '<div class="sc-meta"><span>' + n.l + (ar ? " محاضرة" : " lectures") + '</span><i></i><span>' + n.sec + (ar ? " سكشن" : " sections") + "</span></div>" +
+        '<div class="sc-bar"><div class="bar"><i style="width:' + p + '%"></i></div><b>' + p + "%</b><span class=\"sc-done\">" + d + "/" + tot + (ar ? " مكتمل" : " done") + "</span></div></button>";
     }).join("");
-    var week = D.week.map(function (d, i) {
-      return '<div class="day' + (i === 6 ? " today" : "") + '"><span class="dow">' + T(d.d) + '</span><span class="num">' + d.n + '</span><span class="blk">' + T(d.blk) + "</span></div>";
-    }).join("");
+    var week = weekStrip(ar);
     return '<div class="eyebrow">' + (ar ? "مساحة الدراسة" : "STUDY SPACE") + "</div>" +
       '<h1 class="h">' + T(g) + '</h1>' +
       '<p class="sub">' + (ar ? "ست مواد. خطوة واحدة واضحة كل مرة." : "Six subjects. One clear next step at a time.") + "</p>" +
       nextExamCard(ar) +
       '<div class="section-head"><h2>' + (ar ? "موادك" : "YOUR SUBJECTS") + '</h2><span class="meta">' + (ar ? "ست مواد، في التركيز" : "Six subjects, in focus") + "</span></div>" +
       '<div class="grid-3">' + subjects + "</div>" +
-      '<div class="section-head"><h2>' + (ar ? "كمّل من حيث وقفت" : "CONTINUE WHERE YOU LEFT OFF") + "</h2></div>" +
-      '<div class="card continue"><div><div class="k">' + (ar ? "برمجة الويب · صفحة الخدمات" : "Web Programming · Services Page") + '</div><h3>' + (ar ? "الخطوة 2 من 3" : "Step 2 of 3") + '</h3><div class="s">' + (ar ? "آخر جلسة" : "Last session") + '</div></div><div class="right"><button class="btn btn-primary" data-go="models">' + (ar ? "كمّل" : "Continue") + " " + I.arrow + "</button></div></div>" +
-      '<div class="section-head"><h2>' + (ar ? "الأسبوع ده" : "THIS WEEK") + '</h2><span class="meta">' + (ar ? "إيقاع أسبوعي ثابت" : "A steady weekly rhythm") + "</span></div>" +
+      pickUpCard(ar) +
+      '<div class="section-head"><h2>' + (ar ? "الأسبوع ده" : "THIS WEEK") + '</h2><span class="meta">' + (ar ? "امتحانات الأسبوع من الجدول" : "Exam days this week, from the schedule") + "</span></div>" +
       '<div class="card week">' + week + "</div>";
   }
 
@@ -333,7 +351,7 @@
       if (l.sum) links += '<a class="btn btn-sm" href="' + l.sum + '" target="_blank" rel="noopener">' + (ar ? "ملخص المحاضرة" : "Summary") + "</a>";
       return '<div class="card lec-card"><div class="sc-top"><span class="kicker">' + (ar ? "محاضرة " : "LECTURE ") + pad(l.n) + '</span><span class="chev">' + I.ext + "</span></div>" +
         "<h3>" + (l.title || (ar ? "محاضرة " : "Lecture ") + l.n) + "</h3>" +
-        '<div class="lec-links">' + links + "</div></div>";
+        '<div class="lec-links">' + links + markBtn(s.id, "L", l.n, ar) + "</div></div>";
     }).join("");
     var secCards = S.map(function (x) {
       var links = "";
@@ -341,7 +359,7 @@
       if (x.sum) links += '<a class="btn btn-sm" href="' + x.sum + '" target="_blank" rel="noopener">' + (ar ? "ملخص السكشن" : "Summary") + "</a>";
       return '<div class="card lec-card"><div class="sc-top"><span class="kicker">' + (ar ? "سكشن " : "SECTION ") + pad(x.n) + '</span><span class="chev">' + I.ext + "</span></div>" +
         "<h3>" + x.title + "</h3>" +
-        '<div class="lec-links">' + links + "</div></div>";
+        '<div class="lec-links">' + links + markBtn(s.id, "S", x.n, ar) + "</div></div>";
     }).join("");
     var secBlock = S.length
       ? '<div class="grid-3">' + secCards + "</div>"
@@ -350,6 +368,8 @@
     return '<div class="eyebrow">' + T(s.kicker) + " · " + (ar ? "مادة" : "SUBJECT") + "</div>" +
       '<h1 class="h">' + T(s.name) + "</h1>" +
       '<p class="sub">' + L2.length + (ar ? " محاضرة" : " lectures") + " · " + S.length + (ar ? " سكشن" : " sections") + " · " + (ar ? "الملفات من هابك" : "files from your own hub") + "</p>" +
+      '<div class="card prog"><div class="sc-bar"><div class="bar"><i style="width:' + pctOf(s) + '%"></i></div><b>' + pctOf(s) + '%</b><span class="sc-done">' + doneOf(s) + "/" + (L2.length + S.length) + (ar ? " مكتمل" : " done") + "</span></div>" +
+      '<div class="prog-t">' + (ar ? "التقدّم ده بس اللي إنت علّمته بنفسك. علّم على أي محاضرة أو سكشن خلصته." : "This only counts what you tick yourself. Tick a lecture or a section when you finish it.") + "</div></div>" +
       '<div class="section-head"><h2>' + (ar ? "المحاضرات" : "LECTURES") + '</h2><span class="meta">' + L2.length + (ar ? " محاضرة" : " lectures") + "</span></div>" + lecBlock +
       '<div class="section-head"><h2>' + (ar ? "السكاشن" : "SECTIONS") + '</h2><span class="meta">' + S.length + (ar ? " سكشن" : " sections") + "</span></div>" + secBlock;
   }
@@ -396,6 +416,154 @@
     updatePreview(); renderChecks(false);
   }
 
+  /* ---------- real week strip + real "pick up" card ---------- */
+  function cairoToday() {
+    return new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  }
+  function weekStrip(ar) {
+    var today = cairoToday();
+    var d = new Date(today + "T00:00:00Z");
+    var off = (d.getUTCDay() + 6) % 7;
+    var mon = new Date(d.getTime() - off * 864e5);
+    var names = [{ en: "MON", ar: "الاتنين" }, { en: "TUE", ar: "الثلاثاء" }, { en: "WED", ar: "الأربع" }, { en: "THU", ar: "الخميس" }, { en: "FRI", ar: "الجمعة" }, { en: "SAT", ar: "السبت" }, { en: "SUN", ar: "الحد" }];
+    var all = allExams();
+    var out = "";
+    for (var i = 0; i < 7; i++) {
+      var dt = new Date(mon.getTime() + i * 864e5), iso = dt.toISOString().slice(0, 10);
+      var ex = all.filter(function (x) { return x.e.date.slice(0, 10) === iso; });
+      var blk = ex.length ? ex.map(function (x) { return T(x.e.name) + " · " + (x.kind === "final" ? (ar ? "نهائي" : "final") : (ar ? "عملي" : "practical")); }).join(" / ") : "—";
+      out += '<div class="day' + (iso === today ? " today" : "") + '"><span class="dow">' + names[i][ar ? "ar" : "en"] + '</span><span class="num">' + dt.getUTCDate() + '</span><span class="blk">' + blk + "</span></div>";
+    }
+    return out;
+  }
+  function pickUpCard(ar) {
+    var s = null;
+    if (st.lastMark) s = D.subjects.filter(function (x) { return x.id === st.lastMark.sid; })[0] || null;
+    if (!s) s = D.subjects.filter(function (x) { return doneOf(x) > 0; })[0] || D.subjects[0];
+    var n = counts(s), done = doneOf(s), tot = n.l + n.sec;
+    var started = done > 0;
+    return '<div class="section-head"><h2>' + (ar ? (started ? "كمّل من حيث وقفت" : "ابدأ من هنا") : (started ? "CONTINUE WHERE YOU LEFT OFF" : "START HERE")) + "</h2></div>" +
+      '<div class="card continue"><div><div class="k">' + T(s.name) + " · " + n.l + (ar ? " محاضرة" : " lectures") + " · " + n.sec + (ar ? " سكشن" : " sections") + "</div>" +
+      "<h3>" + done + " / " + tot + " " + (ar ? "مكتمل" : "done") + "</h3>" +
+      '<div class="s">' + (started ? (ar ? "التقدّم اللي علّمته بنفسك" : "Progress you ticked yourself") : (ar ? "لسه مفيش حاجة متعلّمة" : "Nothing ticked yet")) + "</div></div>" +
+      '<div class="right"><button class="btn btn-primary" data-go="subject/' + s.id + '">' + (ar ? "افتح المادة" : "Open subject") + " " + I.arrow + "</button></div></div>";
+  }
+
+  /* ---------- chat assistant: answers from the site's own data only ---------- */
+  function allExams() {
+    return D.exams.practical.map(function (e) { return { e: e, kind: "practical" }; })
+      .concat(D.exams.final.map(function (e) { return { e: e, kind: "final" }; }))
+      .sort(function (a, b) { return new Date(a.e.date) - new Date(b.e.date); });
+  }
+  function daysTo(iso) { return Math.ceil((new Date(iso).getTime() - Date.now()) / 864e5); }
+  function chatSeed() {
+    if (!st.chat.length) st.chat.push({ r: "a", t: { en: "Hi. Ask me about your next exam, the full schedule, a subject's lectures and sections, or your own progress. I only answer from your hub files.", ar: "أهلاً. اسألني عن الامتحان الجاي، الجدول كله، محاضرات وسكاشن أي مادة، أو تقدّمك. بجاوب من ملفات هابك بس." } });
+  }
+  function chatSay(role, t, acts) { st.chat.push({ r: role, t: t, acts: acts || [] }); if (st.chat.length > 60) st.chat.shift(); save(); }
+  function subjFromText(q) {
+    var map = [
+      ["programming 2", "prog2"], ["برمجة 2", "prog2"], ["web", "prog2"], ["ويب", "prog2"],
+      ["object", "oop"], ["oop", "oop"], ["كائنية", "oop"],
+      ["discrete", "discrete"], ["متقطع", "discrete"],
+      ["operating", "os"], ["نظم", "os"],
+      ["database", "db"], ["db", "db"], ["داتا", "db"], ["قواعد", "db"],
+      ["network", "network"], ["شبك", "network"]
+    ];
+    for (var i = 0; i < map.length; i++) if (q.indexOf(map[i][0]) > -1) return D.subjects.filter(function (s) { return s.id === map[i][1]; })[0] || null;
+    return null;
+  }
+  function chatAnswer(q) {
+    var ar = L() === "ar", s = String(q).toLowerCase();
+    var has = function () { for (var i = 0; i < arguments.length; i++) if (s.indexOf(arguments[i]) > -1) return true; return false; };
+    var T2 = function (o) { return o[ar ? "ar" : "en"]; };
+    var next = nextExam(ar), all = allExams();
+    var openExams = { label: ar ? "افتح جدول الامتحانات" : "Open the exam schedule", route: "exams" };
+
+    if (has("help", "مساعدة", "بتعرف", "what can you", "تقدر تعمل")) {
+      return { t: { en: "I can answer: the next exam and its time and room, the full exam schedule, the real lecture and section counts for each subject, and how much you have ticked as done. I can also open any subject page or the schedule for you.", ar: "بجاوب على: الامتحان الجاي ووقته وقاعته، جدول الامتحانات كله، عدد المحاضرات والسكاشن الحقيقي لكل مادة، وقد إيه علّمت خلصت. وبقدر أفتحلك أي مادة أو الجدول." }, acts: [openExams] };
+    }
+    if (has("progress", "تقدّم", "تقدم", "خلصت", "done", "علّمت", "علمت")) {
+      var lines = D.subjects.map(function (x) { return T(x.name) + " — " + doneOf(x) + "/" + (counts(x).l + counts(x).sec) + " (" + pctOf(x) + "%)"; }).join("\n");
+      return { t: (ar ? "تقدّمك من اللي علّمته بنفسك:\n" : "Your progress, only from what you ticked:\n") + lines };
+    }
+    var subj = subjFromText(s);
+    if (subj && has("link", "لينك", "افتح", "open", "صفحة", "page")) {
+      return { t: T2({ en: "Opening " + T(subj.name) + ".", ar: "بفتحلك " + T(subj.name) + "." }), acts: [{ label: T2({ en: "Open " + T(subj.name), ar: "افتح " + T(subj.name) }), route: "subject/" + subj.id }] };
+    }
+    if (has("room", "hall", "قاعة", "معمل", "لجنة", "مكان", "فين", "seat", "رقم")) {
+      if (!next) return { t: T2({ en: "No upcoming exam on the schedule, so no room to show.", ar: "مفيش امتحان جاي في الجدول، فمفيش قاعة أقولها." }) };
+      return { t: T2({ en: "Next exam room: " + T(next.room) + (next.seat ? " · your seat: " + next.seat : "") + ".\n" + T(next.name) + ", " + T(next.day) + ", " + T(next.time) + ".", ar: "قاعة الامتحان الجاي: " + T(next.room) + (next.seat ? " · رقمك: " + next.seat : "") + ".\n" + T(next.name) + "، " + T(next.day) + "، " + T(next.time) + "." }), acts: [openExams] };
+    }
+    if (has("next exam", "next", "الجاي", "القادم", "امتى", "إمتى", "متى", "when", "امتحاني", "exam")) {
+      if (!next) return { t: T2({ en: "No upcoming exam on the schedule right now.", ar: "مفيش امتحان جاي في الجدول دلوقتي." }), acts: [openExams] };
+      var dd = daysTo(next.date);
+      return { t: T2({ en: "Next exam: " + T(next.name) + "\n" + T(next.day) + " · time: " + T(next.time) + " · room: " + T(next.room) + (next.seat ? " · seat: " + next.seat : "") + "\n" + (dd <= 0 ? "Today." : dd === 1 ? "Tomorrow." : dd + " days left."), ar: "الامتحان الجاي: " + T(next.name) + "\n" + T(next.day) + " · الوقت: " + T(next.time) + " · القاعة: " + T(next.room) + (next.seat ? " · رقمك: " + next.seat : "") + "\n" + (dd <= 0 ? "النهاردة." : dd === 1 ? "بكرة." : "فاضل " + dd + " يوم.") }), acts: [openExams] };
+    }
+    if (has("schedule", "جدول", "كل الامتحانات", "all exams", "exams", "امتحانات", "الامتحانات")) {
+      var lines2 = all.map(function (x) {
+        return (x.kind === "final" ? T2({ en: "FINAL", ar: "نهائي" }) : T2({ en: "PRACTICAL", ar: "عملي" })) + " · " + T(x.e.day) + " · " + T(x.e.name) + " · " + T(x.e.time) + " · " + T(x.e.room);
+      }).join("\n");
+      return { t: (ar ? "الجدول كله من بيانات هابك:\n" : "The full schedule from your hub data:\n") + lines2, acts: [openExams] };
+    }
+    if (subj && has("lecture", "محاضر", "section", "سكشن", "سكاشن", "ملف", "files", "كام", "how many", "count")) {
+      var c = contentOf(subj), n2 = counts(subj);
+      var t2 = T(subj.name) + ": " + n2.l + T2({ en: " lectures", ar: " محاضرة" }) + " · " + n2.sec + T2({ en: " sections", ar: " سكشن" });
+      if (!n2.sec) t2 += "\n" + T2({ en: "No section files for this subject on the hub yet.", ar: "مفيش ملفات سكشن للمادة دي على الهاب لحد دلوقتي." });
+      return { t: t2, acts: [{ label: T2({ en: "Open " + T(subj.name), ar: "افتح " + T(subj.name) }), route: "subject/" + subj.id }] };
+    }
+    if (has("lecture", "محاضر", "section", "سكشن", "سكاشن", "ملف", "files", "كام", "how many", "count")) {
+      var lines3 = D.subjects.map(function (x) { var k = counts(x); return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " محاضرة، " }) + k.sec + T2({ en: " sections", ar: " سكشن" }); }).join("\n");
+      return { t: (ar ? "الأرقام الحقيقية من هابك:\n" : "Real counts from your hub:\n") + lines3 };
+    }
+    if (subj) {
+      var c3 = contentOf(subj), k3 = counts(subj);
+      return { t: T(subj.name) + ": " + k3.l + T2({ en: " lectures", ar: " محاضرة" }) + " · " + k3.sec + T2({ en: " sections", ar: " سكشن" }) + "\n" + doneOf(subj) + "/" + (k3.l + k3.sec) + T2({ en: " done", ar: " مكتمل" }), acts: [{ label: T2({ en: "Open " + T(subj.name), ar: "افتح " + T(subj.name) }), route: "subject/" + subj.id }] };
+    }
+    return { t: T2({ en: "I don't have that. I only answer from your hub: the next exam, the full schedule, a subject's lecture and section counts, or your progress. Try \"next exam\" or \"OOP lectures\".", ar: "معنديش ده. بجاوب بس من هابك: الامتحان الجاي، الجدول كله، عدد المحاضرات والسكاشن لأي مادة، أو تقدّمك. جرّب \"الامتحان الجاي\" أو \"محاضرات OOP\"." }), acts: [openExams] };
+  }
+  function renderChat() {
+    var ar = L() === "ar";
+    var root = document.getElementById("chatRoot");
+    if (!root) { root = document.createElement("div"); root.id = "chatRoot"; document.body.appendChild(root); }
+    chatSeed();
+    var msgs = st.chat.map(function (m) {
+      var t = typeof m.t === "string" ? esc(m.t) : esc(T(m.t));
+      var acts = (m.acts || []).map(function (a) { return '<button class="chat-act" data-go="' + a.route + '">' + esc(a.label) + "</button>"; }).join("");
+      return '<div class="chat-msg ' + m.r + '">' + t.replace(/\n/g, "<br>") + (acts ? '<div class="chat-acts">' + acts + "</div>" : "") + "</div>";
+    }).join("");
+    root.innerHTML =
+      '<button class="chat-fab' + (st.chatOpen ? " hide" : "") + '" data-chat="toggle" aria-label="' + (ar ? "اسأل الهاب" : "Ask the hub") + '">' + I.chat + "</button>" +
+      '<div class="chat-panel' + (st.chatOpen ? " open" : "") + '" role="dialog" aria-label="' + (ar ? "مساعد الهاب" : "Hub assistant") + '">' +
+      '<div class="chat-head"><span class="chat-av">MNU</span><span class="chat-who"><b>' + (ar ? "مساعد الهاب" : "Hub assistant") + "</b><span>" + (ar ? "من ملفات هابك بس" : "From your hub files only") + "</span></span>" +
+      '<button class="chat-x" data-chat="close" aria-label="' + (ar ? "إغلاق" : "Close") + '">' + I.x + "</button></div>" +
+      '<div class="chat-list" id="chatList">' + msgs + "</div>" +
+      '<form class="chat-form" id="chatForm" autocomplete="off"><input id="chatInput" type="text" placeholder="' + (ar ? "اكتب سؤالك…" : "Ask about exams, subjects, progress…") + '"><button class="chat-send" type="submit" aria-label="' + (ar ? "إرسال" : "Send") + '">' + I.send + "</button></form>" +
+      "</div>";
+    var list = document.getElementById("chatList");
+    if (list) list.scrollTop = list.scrollHeight;
+    var fab2 = root.querySelector('[data-chat="toggle"]');
+    if (fab2) fab2.onclick = function () { st.chatOpen = true; save(); renderChat(); var i0 = document.getElementById("chatInput"); if (i0) i0.focus(); };
+    var cx2 = root.querySelector('[data-chat="close"]');
+    if (cx2) cx2.onclick = function () { st.chatOpen = false; save(); renderChat(); };
+    var f2 = root.querySelector("#chatForm");
+    if (f2) f2.onsubmit = function (e) { e.preventDefault(); sendChat(); };
+    var inp = document.getElementById("chatInput");
+    if (inp && st.chatOpen) { inp.onkeydown = function (e) { if (e.key === "Enter") { e.preventDefault(); sendChat(); } }; }
+    wireChatActs();
+  }
+  function sendChat() {
+    var inp = document.getElementById("chatInput");
+    if (!inp) return;
+    var q = (inp.value || "").trim();
+    if (!q) return;
+    chatSay("u", q);
+    var a = chatAnswer(q);
+    chatSay("a", a.t, a.acts);
+    renderChat();
+    var i2 = document.getElementById("chatInput");
+    if (i2) i2.focus();
+  }
+
   /* ---------- render ---------- */
   function render() {
     var base = st.route.split("/")[0];
@@ -409,7 +577,9 @@
     else if (base === "lab") v.innerHTML = viewLab();
     else if (base === "subject") v.innerHTML = viewSubject(st.route.split("/")[1]);
     else v.innerHTML = viewHome();
+    renderChat();
     wire();
+    wireChatActs();
     window.scrollTo(0, 0);
   }
 
@@ -434,6 +604,22 @@
     });
     document.querySelectorAll("[data-tab]").forEach(function (b) {
       b.onclick = function () { st.tab = b.getAttribute("data-tab"); save(); render(); };
+    });
+    var fab = document.querySelector('[data-chat="toggle"]');
+    if (fab) fab.onclick = function () { st.chatOpen = true; save(); renderChat(); wireChatActs(); var i0 = document.getElementById("chatInput"); if (i0) i0.focus(); };
+    var cxl = document.querySelector('[data-chat="close"]');
+    if (cxl) cxl.onclick = function () { st.chatOpen = false; save(); renderChat(); };
+    var cf = document.getElementById("chatForm");
+    if (cf) cf.onsubmit = function (e) { e.preventDefault(); sendChat(); };
+    document.querySelectorAll("[data-mark]").forEach(function (b) {
+      b.onclick = function (e) {
+        e.preventDefault(); e.stopPropagation();
+        var sid = st.route.split("/")[1], key = markKey(sid, "", 0);
+        var parts = b.getAttribute("data-mark").split(":");
+        key = markKey(sid, parts[0], parts[1]);
+        if (st.marks[key]) { delete st.marks[key]; } else { st.marks[key] = true; st.lastMark = { sid: sid, kind: parts[0], n: parts[1], ts: Date.now() }; }
+        save(); render();
+      };
     });
     document.querySelectorAll("[data-labtab]").forEach(function (b) {
       b.onclick = function () { st.labTab = b.getAttribute("data-labtab"); save(); render(); };
@@ -466,6 +652,12 @@
     if (cw) cw.onclick = function () { renderChecks(true); };
     var rp = document.getElementById("reloadPv");
     if (rp) rp.onclick = function () { updatePreview(); };
+  }
+
+  function wireChatActs() {
+    document.querySelectorAll('#chatRoot [data-go]').forEach(function (b) {
+      b.onclick = function () { st.chatOpen = false; save(); go(b.getAttribute("data-go")); renderChat(); };
+    });
   }
 
   /* ---------- boot ---------- */

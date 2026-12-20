@@ -437,7 +437,6 @@ html[data-theme="light"] .ed-status{background:#232219}
 .hero .hero-ring{margin-inline-start:auto}
 .goal-sub{font-size:9.5px;color:var(--muted);margin-top:3px}
 /* real content: subject cards + lecture/section lists */
-.sc-bar{display:none}
 .lec-card{padding:14px 16px;display:flex;flex-direction:column;gap:9px;text-align:start}
 .lec-card h3{font-size:13.5px;font-weight:500;line-height:1.3}
 .lec-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:4px}
@@ -446,3 +445,45 @@ html[data-theme="light"] .ed-status{background:#232219}
 .empty-note svg{color:var(--green);flex:0 0 14px}
 .empty-note p{margin:0}
 .uni b{font-size:10px;line-height:1.35;letter-spacing:0;font-weight:500}
+/* real completion: only what he ticks */
+.sc-bar{display:flex;align-items:center;gap:9px;margin-top:2px}
+.sc-bar .bar{flex:1;height:4px}
+.sc-done{font-size:9.5px;color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lec-card .mark{margin-inline-start:auto}
+.mark{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;line-height:1;padding:6px 10px;border:1px solid var(--line);border-radius:20px;background:var(--card2);color:var(--muted);cursor:pointer;font-family:inherit;transition:background .12s,border-color .12s,color .12s}
+.mark:hover{border-color:var(--muted);color:var(--ink)}
+.mark .box{width:11px;height:11px;border:1px solid var(--line);border-radius:3px;display:grid;place-items:center;background:var(--card)}
+.mark.on{background:var(--gsoft);border-color:var(--gline);color:var(--green2)}
+.mark.on .box{background:var(--green);border-color:var(--green);color:var(--card)}
+.mark.on .box svg{width:9px;height:9px;stroke-width:3}
+.prog{display:flex;flex-direction:column;gap:9px;padding:14px 16px;margin:16px 0 6px}
+.prog .sc-bar .bar{flex:1}
+.prog-t{font-size:10.5px;color:var(--muted);line-height:1.5}
+
+/* ---------- chat widget ---------- */
+#chatRoot{position:fixed;inset-inline-end:22px;bottom:22px;z-index:60}
+.chat-fab{width:52px;height:52px;border-radius:50%;background:var(--green);color:var(--card);border:0;display:grid;place-items:center;box-shadow:0 8px 22px rgba(20,20,15,.22);cursor:pointer;transition:background .12s,transform .12s}
+.chat-fab:hover{background:var(--green2);transform:translateY(-1px)}
+.chat-fab.hide{display:none}
+.chat-panel{position:fixed;inset-inline-end:22px;bottom:22px;width:334px;max-width:calc(100vw - 28px);height:452px;max-height:calc(100vh - 60px);background:var(--card);border:1px solid var(--line);border-radius:16px;display:none;flex-direction:column;box-shadow:0 20px 54px rgba(20,20,15,.24);overflow:hidden}
+.chat-panel.open{display:flex}
+.chat-head{display:flex;align-items:center;gap:10px;padding:11px 13px;border-bottom:1px solid var(--line2);background:var(--card2)}
+.chat-av{width:30px;height:30px;border-radius:9px;background:var(--green);color:var(--card);display:grid;place-items:center;font-size:8.5px;font-weight:600;letter-spacing:.05em}
+.chat-who{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.chat-who b{font-size:12px;font-weight:500}
+.chat-who span{font-size:9.5px;color:var(--faint)}
+.chat-x{border:0;background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center;padding:5px;border-radius:7px}
+.chat-x:hover{background:var(--card3);color:var(--ink)}
+.chat-list{flex:1;overflow-y:auto;padding:13px;display:flex;flex-direction:column;gap:9px;background:var(--paper)}
+.chat-msg{font-size:11.5px;line-height:1.6;padding:9px 12px;border-radius:12px;max-width:89%;white-space:normal}
+.chat-msg.a{background:var(--card);border:1px solid var(--line);color:var(--ink2);align-self:flex-start;border-start-start-radius:5px}
+.chat-msg.u{background:var(--green);color:var(--card);align-self:flex-end;border-start-end-radius:5px}
+.chat-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.chat-act{font-family:inherit;font-size:10.5px;padding:5px 10px;border-radius:20px;border:1px solid var(--gline);background:var(--gsoft);color:var(--green2);cursor:pointer}
+.chat-act:hover{background:var(--green);color:var(--card);border-color:var(--green)}
+.chat-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line2);background:var(--card2)}
+.chat-form input{flex:1;min-width:0;font-family:inherit;font-size:11.5px;padding:9px 12px;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);outline:none}
+.chat-form input:focus{border-color:var(--muted)}
+.chat-send{width:34px;height:34px;flex:0 0 34px;border-radius:50%;border:0;background:var(--green);color:var(--card);display:grid;place-items:center;cursor:pointer}
+.chat-send:hover{background:var(--green2)}
+@media(max-width:520px){#chatRoot{inset-inline-end:14px;bottom:14px}.chat-panel{inset-inline-end:14px;bottom:14px;height:400px}}
