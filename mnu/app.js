@@ -1225,13 +1225,9 @@
       body: body
     }).then(function (r) {
       if (r.status === 401 || r.status === 403) {
-        return r.text().then(function (body) {
-          var code = "need_signin";
-          try { if (JSON.parse(body).error === "email_not_verified") code = "need_verify"; } catch (e) {}
-          var err = new Error(code);
-          err.code = code;
-          throw err;
-        });
+        var e401 = new Error("need_signin");
+        e401.code = "need_signin";
+        throw e401;
       }
       if (!r.ok) {
         try { console.error("[chat] HTTP " + r.status + " " + r.statusText); } catch (e) {}
@@ -1332,17 +1328,6 @@
     }).catch(function (err) {
       try { window.__chatErr = String((err && err.message) || err); } catch (e2) {}
       st.chatTyping = false;
-      if (err && err.code === "need_verify") {
-        chatSay("a", {
-          en: "The assistant works once your email is confirmed. Open the account button and send yourself the confirmation link, then reload.",
-          ar: "المساعد بيشتغل بعد ما تأكد إيميلك. افتح زرار الحساب وابعت لنفسك رابط التأكيد، وبعدها اعمل تحديث للصفحة."
-        });
-        var lf2 = localFallback(q, false);
-        var def2 = lf2 && lf2.t && (lf2.t.en || "").indexOf("I don't have that") === 0;
-        if (!def2) chatSay("a", lf2.t, lf2.acts);
-        renderChat();
-        return;
-      }
       if (err && err.code === "need_signin") {
         var arn = L() === "ar";
         chatSay("a", {
