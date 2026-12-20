@@ -439,14 +439,15 @@
       var cm = committeeFor(e);
       var showTime = cm ? (cm.start + (cm.end ? " – " + cm.end : "")) : T(e.time);
       var showRoom = cm ? ((ar ? "معمل " : "Lab ") + cm.lab) : T(e.room);
-      var showSeat = cm ? String(cm.n) : e.seat;
+      var showSeat = cm ? String(cm.n) : (signedIn() ? e.seat : null);
       var facts = '<div class="facts">' +
         '<div class="fact"><div class="lbl">' + I.clock + " " + (ar ? "الوقت" : "Time") + "</div><b>" + showTime + "</b></div>" +
         '<div class="fact"><div class="lbl">' + I.pin + " " + (ar ? "المعمل" : "Room / lab") + "</div><b>" + showRoom + "</b></div>" +
         (showSeat ? '<div class="fact"><div class="lbl">' + I.seat + " " + (ar ? "المقعد" : "Seat") + "</div><b>" + showSeat + "</b></div>" : "") +
         "</div>";
       if (cm) facts += '<div class="cm-line">' + (ar ? "مقعدك في الامتحان: معمل " : "Your committee from the list: Lab ") + cm.lab + " · " + (ar ? "رقم " : "No. ") + cm.n + " · " + cm.start + (cm.end ? " – " + cm.end : "") + "</div>";
-      else if (e.listKey) facts += '<div class="cm-line muted">' + (ar ? "الكشف مش فيه اسمك — الميعاد المعروض عام." : "Your name is not in this list — the time shown is the general one.") + "</div>";
+      else if (e.listKey && signedIn()) facts += '<div class="cm-line muted">' + (ar ? "الكشف مش فيه اسمك — الميعاد المعروض عام." : "Your name is not in this list — the time shown is the general one.") + "</div>";
+      else if (e.listKey) facts += '<div class="cm-line muted">' + (ar ? "كشف المقاعد للطلبة المسجّلين — سجّل دخولك وشوف مقعدك." : "The seating list is for signed-in students — sign in to see your seat.") + "</div>";
       return '<div class="card exam' + (past ? " done" : next ? " next" : "") + '">' +
         '<div class="top"><span class="date">' + I.cal + " " + T(e.day) + '</span><span class="badge">' + badge + "</span></div>" +
         "<h3>" + T(e.name) + "</h3>" +
