@@ -41,7 +41,29 @@
     try { cEl.focus(); } catch (e) {}
   }
 
+  // A link to the owner page, only for the owner's own account.
+  function paintOwnerLink() {
+    var tools = document.querySelector('.tools');
+    if (!tools) return;
+    var a = document.getElementById('owner-link');
+    var owner = !!(state.user && OWNERS.indexOf(state.user.uid) >= 0);
+    if (owner && !a) {
+      a = document.createElement('a');
+      a.id = 'owner-link';
+      a.href = 'owner.html';
+      a.className = 'login';
+      tools.insertBefore(a, tools.firstChild);
+    }
+    if (!a) return;
+    a.style.display = owner ? '' : 'none';
+    if (owner) {
+      if (window.SHL) SHL.set(a, 'Owner', 'المالك'); else a.textContent = 'Owner';
+      a.setAttribute('aria-label', window.SHL ? SHL.t('Owner page', 'صفحة المالك') : 'Owner page');
+    }
+  }
+
   function paint() {
+    paintOwnerLink();
     var btns = document.querySelectorAll('[data-login]');
     for (var i = 0; i < btns.length; i++) {
       var b = btns[i];
