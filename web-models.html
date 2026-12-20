@@ -847,6 +847,7 @@ Create a heading Our Services (h1) with class page-title, a div with class servi
       }
       if (e.key === 'Tab') { e.preventDefault(); indent(e.shiftKey); return; }
     });
+    $$('[data-act]', m).forEach(function (b) { b.addEventListener('click', function () { hide(); }); });
     var bar = $('.labbar', m);
     if (bar) {
       var hint = document.createElement('span');
