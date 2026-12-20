@@ -4,8 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:site_name" content="Mnu Study Hub">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Mnu Study Hub">
 <meta name="theme-color" content="#F3F0E9">
-<title data-en="Subject · Study Hub" data-ar="مادة · Study Hub">Subject · Study Hub</title>
+<title data-en="Subject · Mnu Study Hub" data-ar="مادة · Mnu Study Hub">Subject · Mnu Study Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap">
@@ -18,7 +23,7 @@
   <header class="top">
     <div class="brand">
       <span class="brand-mark"><span class="nt">SH</span></span>
-      <span class="brand-t"><span class="brand-n"><span class="nt">Study Hub</span></span><span class="brand-s"><span class="en">Batch edition</span><span class="ar" lang="ar" dir="rtl">نسخة الدفعة</span></span></span>
+      <span class="brand-t"><span class="brand-n"><span class="nt">Mnu Study Hub</span></span><span class="brand-s"><span class="en">Batch edition</span><span class="ar" lang="ar" dir="rtl">نسخة الدفعة</span></span></span>
     </div>
     <div class="tools">
       <button class="langbtn" type="button" aria-label="Switch to English">English</button>
@@ -122,7 +127,7 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
   var totalLectures = 0;
   groups.forEach(function(g){ totalLectures += g.n; });
 
-  document.title = sEn + ' · Study Hub';
+  document.title = sEn + ' · Mnu Study Hub';
   document.getElementById('crumb-name').innerHTML = '<span class="en">' + sEn + '</span><span class="ar" lang="ar" dir="rtl">' + sAr + '</span>';
   document.getElementById('s-en').textContent = sEn;
   document.getElementById('s-ar').textContent = sAr;
