@@ -107,7 +107,10 @@ table.exd th{color:var(--ink-2);font-weight:600}
 <script>
 (function(){
   var qs = new URLSearchParams(location.search);
-  var subj = qs.get('subject') || 'programming2';
+  var raw = qs.get('subject') || 'web';
+  var ALIAS = {db:'database', web:'programming2'};
+  var subj = ALIAS[raw] || raw;                 // key for the page map and topics
+  var CSID = ({database:'db', programming2:'web'})[subj] || subj;   // key the catalog uses
   var TOPICS = {
     programming2: {
       1:['How the Web Works & Your First HTML Page','إزاي الويب شغال وأول صفحة HTML'],
@@ -175,7 +178,7 @@ table.exd th{color:var(--ink-2);font-weight:600}
 
   // files for this lecture, from the real catalog only
   var cat = window.CATALOG || [];
-  var hits = cat.filter(function(x){ return x.sid === subj && String(x.ln) === String(lec); });
+  var hits = cat.filter(function(x){ return x.sid === CSID && String(x.ln) === String(lec); });
   hits.sort(function(a,b){ return (a.tEn === 'Summary' ? 0 : 1) - (b.tEn === 'Summary' ? 0 : 1); });
   var box = document.getElementById('files');
   var cEl = document.getElementById('lec-count');
@@ -198,7 +201,7 @@ table.exd th{color:var(--ink-2);font-weight:600}
     }).join('');
   }
 
-  var exd=(window.SQEX||{})[subj+':'+lec];
+  var exd=(window.SQEX||{})[CSID+':'+lec];
   if(exd && exd.preview){
     var dv=document.getElementById('ex-data');
     if(dv){
@@ -207,7 +210,7 @@ table.exd th{color:var(--ink-2);font-weight:600}
     }
   }
 
-  var KEY = 'prog.' + subj + '.lecture' + lec;
+  var KEY = 'prog.' + CSID + '.lecture' + lec;
   var btn = document.getElementById('mkdone'), st = document.getElementById('mkstat');
   function paint(done){
     btn.disabled = done;
@@ -220,7 +223,7 @@ table.exd th{color:var(--ink-2);font-weight:600}
     var tries = 0;
     var remember = function(){
       if (window.SH.user && window.SH.user()) {
-        window.SH.setProgress('lastLecture', {subject: subj, lecture: lec}).catch(function(){});
+        window.SH.setProgress('lastLecture', {subject: CSID, lecture: lec}).catch(function(){});
         return;
       }
       if (tries++ < 12) setTimeout(remember, 500);
@@ -232,7 +235,7 @@ table.exd th{color:var(--ink-2);font-weight:600}
     if (!window.SH) { paint(true); st.textContent = 'Saved on this device · اتحفظ على الجهاز'; return; }
     if (window.SH.markDay) window.SH.markDay();
     window.SH.setProgress(KEY, true)
-      .then(function(){ return window.SH.setProgress('lastLecture', {subject: subj, lecture: lec}); })
+      .then(function(){ return window.SH.setProgress('lastLecture', {subject: CSID, lecture: lec}); })
       .then(function(){ paint(true); })
       .catch(function(){ btn.disabled = false; st.textContent = 'Could not save. Try again · معرفش يتحفظ، جرّب تاني'; });
   });
@@ -241,8 +244,10 @@ table.exd th{color:var(--ink-2);font-weight:600}
 <script>
 (function(){
   var qs=new URLSearchParams(location.search);
-  var subj=qs.get('subject')||'programming2', lec=qs.get('lecture')||'3';
-  var ex=(window.SQEX||{})[subj+':'+lec];
+  var raw=qs.get('subject')||'web', lec=qs.get('lecture')||'3';
+  var subj=({db:'database',web:'programming2'})[raw]||raw;
+  var CSID=({database:'db',programming2:'web'})[subj]||subj;
+  var ex=(window.SQEX||{})[CSID+':'+lec];
   var sec=document.getElementById('sql-ex');
   if(!ex||!sec||!window.SHL) return;
   sec.hidden=false;
@@ -305,7 +310,7 @@ table.exd th{color:var(--ink-2);font-weight:600}
     var rowsOk = same(d.rows.map(function(r){return r.map(function(v){return v===null?null:String(v)})}), want.rows.map(function(r){return r.map(String)}));
     if(colsOk && rowsOk){
       SHL.set(note,'Matches the expected rows. Counted on this lecture.','مطابق للمطلوب. اتحسب على المحاضرة دي.');
-      try{ if(window.SH&&window.SH.user&&window.SH.user()) window.SH.setProgress('prog.'+subj+'.lecture'+lec,true); }catch(err){}
+      try{ if(window.SH&&window.SH.user&&window.SH.user()) window.SH.setProgress('prog.'+CSID+'.lecture'+lec,true); }catch(err){}
       try{ if(window.SH&&window.SH.markDay) window.SH.markDay(); }catch(err){}
     } else if(!colsOk){
       SHL.set(note,'The columns are not the two the exercise asks for. Select the name and the city only.','الأعمدة مش الاتنين المطلوبين. اختار الاسم والمدينة بس.');
