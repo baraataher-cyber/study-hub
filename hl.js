@@ -54,7 +54,15 @@
     hl.scrollTop=ta.scrollTop; hl.scrollLeft=ta.scrollLeft;
     gut.scrollTop=ta.scrollTop;
   }
-  ta.addEventListener('input', paint);
+  /* typing stays instant: colour after a short pause, and only for long programs */
+  var timer=null, body=ta.parentNode;
+  function onInput(){
+    if(ta.value.length < 2000){ body.classList.remove('typing'); paint(); return; }
+    body.classList.add('typing');
+    if(timer) clearTimeout(timer);
+    timer=setTimeout(function(){ body.classList.remove('typing'); paint(); }, 180);
+  }
+  ta.addEventListener('input', onInput);
   ta.addEventListener('scroll', sync);
   window.addEventListener('resize', sync);
   document.addEventListener('studyhub:lang', function(){ lang = (window.SQEXLANG||lang); paint(); });
