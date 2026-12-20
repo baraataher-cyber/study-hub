@@ -434,6 +434,7 @@
   var qp = new URLSearchParams(location.search || "");
   if (qp.get("lang") === "ar" || qp.get("lang") === "en") st.lang = qp.get("lang");
   if (qp.get("theme") === "dark" || qp.get("theme") === "light") st.theme = qp.get("theme");
+  if (qp.get("tab") === "final" || qp.get("tab") === "practical") st.tab = qp.get("tab");
   applyTheme(); applyLang();
   st.route = routeFromHash();
   render();
