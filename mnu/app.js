@@ -745,6 +745,93 @@
     out.sort(function (a, b) { return b.score - a.score || String(a.name).localeCompare(String(b.name)); });
     return out;
   }
+  /* ---------- seat lookup for the assistant: same matcher as the search box ---------- */
+  function seatStopWords() {
+    return ["فين", "فينه", "مقعدي", "مقعدى", "مقعد", "جلوس", "قاعه", "لجنه", "لجان", "كشف", "كشوف", "رقم", "بتاعي", "بتاعى", "انا", "اسمي", "اسمى", "اسم",
+      "my", "seat", "sitting", "where", "is", "are", "the", "committee", "list", "lists", "in", "of", "and", "exam", "امتحان", "الامتحان", "امتحانات"];
+  }
+  function seatIntent(s) { return /(مقعد|جلوس|قاعه|لجنه|لجان|كشف|كشوف|seat|sitting|committee)/.test(s); }
+  function seatTimeIntent(s) { return /(امتي|امتى|متي|وقت|ساعه|يوم|when|time|date|day)/.test(s); }
+  function nameFromQuestion(q) {
+    var stop = seatStopWords();
+    return normAr(q).split(/\s+/).filter(function (t) {
+      return t && t.length > 1 && stop.indexOf(t) === -1 && !/^[0-9]+$/.test(t);
+    }).join(" ").trim();
+  }
+  function profileNames() {
+    var out = [];
+    try {
+      if (window.MNUAUTH && typeof window.MNUAUTH.user === "function" && window.MNUAUTH.user()) {
+        var p = (window.MNUAUTH.profile ? window.MNUAUTH.profile() : null) || {};
+        if (p.nameAr) out.push(String(p.nameAr));
+        if (p.nameEn) out.push(String(p.nameEn));
+        if (!out.length && window.MNUAUTH.name) { var nm = String(window.MNUAUTH.name("ar") || ""); if (nm) out.push(nm); }
+      }
+    } catch (e) {}
+    return out;
+  }
+  function seatRowsFor(q) {
+    var asked = nameFromQuestion(q);
+    var names = [];
+    if (asked) names.push(asked);
+    if (profileNames().length && (!asked || asked.split(" ").length < 2)) names = names.concat(profileNames());
+    var seen = {}, rows = [];
+    names.forEach(function (nm) {
+      searchLists(nm).forEach(function (r) {
+        var id = r.key + "|" + r.lab + "|" + r.start + "|" + r.n + "|" + r.name;
+        if (seen[id]) return;
+        seen[id] = 1;
+        rows.push(r);
+      });
+    });
+    return { asked: asked, names: names, rows: rows };
+  }
+  function seatLine(r) {
+    var ar = L() === "ar";
+    return (ar ? "كشف " : "") + T(r.examName) + (ar ? " · معمل " : " · Lab ") + r.lab + " · " + r.start +
+      (ar ? " · رقم " : " · seat ") + r.n + (ar ? " · الاسم في الكشف: " : " · name in the list: ") + r.name;
+  }
+  function seatAnswer(q) {
+    if (!hasLists()) return null;
+    var s = normAr(q);
+    if (!seatIntent(s) || seatTimeIntent(s)) return null;
+    var res = seatRowsFor(q);
+    var ar = L() === "ar";
+    var openExams = { label: ar ? "افتح جدول الامتحانات" : "Open the exam schedule", route: "exams" };
+    if (!res.rows.length) {
+      return {
+        t: {
+          en: "No name in the seating lists matches " + (res.asked ? "\u00ab" + res.asked + "\u00bb" : "your account name") + ". Try it the way it is written in the list, or search on the exam page.",
+          ar: "مفيش اسم في الكشوف بيطابق " + (res.asked ? "\u00ab" + res.asked + "\u00bb" : "الاسم اللي على حسابك") + ". جرّبه زي ما هو مكتوب في الكشف، أو دوّر من صفحة الامتحانات."
+        },
+        acts: [openExams]
+      };
+    }
+    if (res.rows.length === 1) {
+      return {
+        t: { en: "Found it: " + seatLine(res.rows[0]) + ".", ar: "لقيتك: " + seatLine(res.rows[0]) + "." },
+        acts: [openExams]
+      };
+    }
+    var top = res.rows.slice(0, 5).map(function (r) { return "\u2022 " + seatLine(r); }).join("\n");
+    return {
+      t: {
+        en: res.rows.length + " rows match. Pick yours by lab and time:\n" + top + (res.rows.length > 5 ? "\n\u2026and " + (res.rows.length - 5) + " more." : ""),
+        ar: res.rows.length + " نتيجة بالاسم ده. اختار بتاعك بالمعمل والوقت:\n" + top + (res.rows.length > 5 ? "\nوفيه " + (res.rows.length - 5) + " كمان." : "")
+      },
+      acts: [openExams]
+    };
+  }
+  function seatContextLine(q) {
+    if (!hasLists()) return "";
+    var s = normAr(q);
+    if (!seatIntent(s)) return "";
+    var res = seatRowsFor(q);
+    if (!res.rows.length) return "Seat lookup for " + (res.asked || "the student's own account name") + ": no match in the seating lists.";
+    return "Seat lookup result, " + res.rows.length + " matching rows: " + res.rows.slice(0, 5).map(function (r) {
+      return T(r.examName) + " | Lab " + r.lab + " | " + r.start + " | seat " + r.n + " | name as written: " + r.name;
+    }).join(" ;; ");
+  }
   function myRows(listKey) {
     if (!st.whoPick) return [];
     return [st.whoPick].filter(function (r) { return !listKey || r.key === listKey; });
@@ -1081,7 +1168,7 @@
     return { t: T2({ en: "I don't have that. I only answer from your hub: the next exam, the full schedule, a subject's lecture and section counts, or your progress. Try \"next exam\" or \"OOP lectures\".", ar: "معنديش ده. بجاوب بس من هابك: الامتحان الجاي، الجدول كله، عدد المحاضرات والسكاشن لأي مادة، أو تقدّمك. جرّب \"الامتحان الجاي\" أو \"محاضرات OOP\"." }), acts: [openExams] };
   }
   var CHAT_API = "https://mnu-chat.baraataher.workers.dev/";
-  function chatContext() {
+  function chatContext(q) {
     var ar = L() === "ar", lines = [];
     lines.push("Site: MNU Study Hub. Faculty of Computer Science and Artificial Intelligence, Minya National University.");
     var nx = nextExam(ar);
@@ -1099,6 +1186,8 @@
       lines.push("- " + T(s2.name) + ": " + k.l + " lecture files, " + k.sec + " section files, ticked " + doneOf(s2) + "/" + tot + (practicalDone(s2) ? ", practical already done so out of the progress count" : ""));
     });
     if (st.whoPick) lines.push("A seating-list row is selected for this exam: Lab " + st.whoPick.lab + " | time " + st.whoPick.start + ". No names or seat numbers are shared with you.");
+    var seatCtx = seatContextLine(q);
+    if (seatCtx) lines.push(seatCtx);
     lines.push("Pages on the site: Home, Exam schedule (with seating-list search), Coding lab (real compiler runs), six subject pages with PDFs and summaries.");
     return lines.join("\n").slice(0, 6000);
   }
@@ -1136,7 +1225,7 @@
     }).then(function (d) { if (!d || !d.reply) throw new Error("empty reply"); return d.reply; });
   }
   function aiAsk(q) {
-    var body = JSON.stringify({ message: String(q).slice(0, 600), context: chatContext(), history: chatHistory() });
+    var body = JSON.stringify({ message: String(q).slice(0, 600), context: chatContext(q), history: chatHistory() });
     function log(e) {
       try {
         console.error("[chat] fetch failed name=" + (e && e.name) + " message=" + (e && e.message) + " bodyLen=" + body.length);
@@ -1210,10 +1299,16 @@
     var q = (inp.value || "").trim();
     if (!q) return;
     chatSay("u", q);
-    st.chatTyping = true;
-    renderChat();
     var i2 = document.getElementById("chatInput");
     if (i2) i2.value = "";
+    var directSeat = seatAnswer(q);
+    if (directSeat) {
+      chatSay("a", directSeat.t, directSeat.acts);
+      renderChat();
+      return;
+    }
+    st.chatTyping = true;
+    renderChat();
     aiAsk(q).then(function (reply) {
       st.chatTyping = false;
       chatSay("a", reply);
