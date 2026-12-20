@@ -388,6 +388,57 @@
 
 
 
+  var HUB_FILES = "https://baraataher-cyber.github.io/Study-GPA-3-/files/";
+  var SUBJ_EXTRAS = {
+    oop: [
+      { t: "Review lectures 1-11", f: "oop/oop-review-lec1-11.html", k: "page" },
+      { t: "30-program checklist", f: "oop/checklist-30-programs.html", k: "page" },
+      { t: "Six exam questions", f: "oop/six-questions.html", k: "page" },
+      { t: "Programs PDF", f: "oop/oop-programs.pdf", k: "pdf" },
+      { t: "Program answers", f: "oop/oop-programs-answers.txt", k: "pdf" }
+    ],
+    prog2: [
+      { t: "Practical checklist", f: "web/practical-checklist.html", k: "page" },
+      { t: "Practical review lectures 1-8", f: "web/2-pl2-practical-review-l1-8.html", k: "page" },
+      { t: "Revision quiz explained", f: "web/web-revision-quiz-explained.html", k: "page" },
+      { t: "Revision solutions", f: "web/revision-solutions.html", k: "page" },
+      { t: "Interactive summary", f: "web/interactive-summary.html", k: "page" },
+      { t: "Exam model 8 (PDF)", f: "web/Web-Practical-Exam-Model-8-Team-Flexbox.pdf", k: "pdf" },
+      { t: "Exam model 9 (PDF)", f: "web/Web-Practical-Exam-Model-9-Services-Grid.pdf", k: "pdf" }
+    ],
+    discrete: [
+      { t: "Chapter 1-2 questions", f: "discrete/ch1-ch2-questions.html", k: "page" },
+      { t: "100-question bank", f: "discrete/ch1-ch2-100q-bank.html", k: "page" },
+      { t: "Oral full review ch1-2", f: "discrete/oral-full-review-ch1-2.html", k: "page" },
+      { t: "Oral practice", f: "discrete/oral-practice.html", k: "page" },
+      { t: "Chapter 2 explained", f: "discrete/ch2-explanation.html", k: "page" },
+      { t: "Oral review PDF", f: "discrete/oral-review-with-lectures.pdf", k: "pdf" }
+    ],
+    os: [
+      { t: "Practical exam prep", f: "os/os-practical-exam-prep.html", k: "page" },
+      { t: "The six shapes", f: "os/os-practical-six-shapes.html", k: "page" },
+      { t: "Print-queue sample", f: "os/os-practical-sample-print-queue.html", k: "page" },
+      { t: "Full review lectures 1-6", f: "os/full-review-l1-l6.html", k: "page" },
+      { t: "Lab 05 FCFS", f: "os/Lab05_OS_FCFS_Scheduling.pdf", k: "pdf" },
+      { t: "Lab 06 Semaphore", f: "os/Lab06_OS_Semaphore.pdf", k: "pdf" },
+      { t: "Lab 07 Paging", f: "os/Lab07_OS_Paging.pdf", k: "pdf" },
+      { t: "Lab functions and codes", f: "os/OS_Labs_Functions_and_Codes.pdf", k: "pdf" }
+    ],
+    db: [],
+    network: [
+      { t: "Practical index", f: "network/practical-index.html", k: "page" },
+      { t: "92 practice questions", f: "network/network-practice-92.html", k: "page" },
+      { t: "Practical tasks", f: "network/practical-tasks.html", k: "page" },
+      { t: "Practical models", f: "network/practical-models.html", k: "page" },
+      { t: "Section 5 practice", f: "network/practical-sec5.html", k: "page" },
+      { t: "Section 6 practice", f: "network/practical-sec6.html", k: "page" },
+      { t: "Practical sheet (PDF)", f: "network/network-practical-sheet.pdf", k: "pdf" },
+      { t: "Routing and static routing", f: "network/router_static_routing.pdf", k: "pdf" },
+      { t: "IP addressing and subnetting", f: "network/IP Addressing & Subnetting Guide.pdf", k: "pdf" },
+      { t: "Subnetting part 2 and 3", f: "network/part 2 , 3 IP Subnetting.pdf", k: "pdf" }
+    ]
+  };
+
   function viewSubject(id) {
     var ar = L() === "ar", s = D.subjects.filter(function (x) { return x.id === id; })[0];
     if (!s) return viewHome();
@@ -408,6 +459,16 @@
         "<h3>" + x.title + "</h3>" +
         '<div class="lec-links">' + links + markBtn(s.id, "S", x.n, ar) + "</div></div>";
     }).join("");
+    var ex = SUBJ_EXTRAS[s.id] || [];
+    var extrasBlock = ex.length
+      ? '<div class="section-head"><h2>' + (ar ? "صفحات مذاكرة" : "STUDY PAGES") + '</h2><span class="meta">' + ex.length + (ar ? " صفحة من هابك" : " pages from your hub") + "</span></div>" +
+        '<div class="grid-3 extras">' + ex.map(function (x) {
+          return '<a class="card extra-card" href="' + HUB_FILES + encodeURI(x.f) + '" target="_blank" rel="noopener">' +
+            '<span class="ico">' + (x.k === "pdf" ? I.file : I.book) + "</span>" +
+            "<span><b>" + x.t + "</b><i>" + (x.k === "pdf" ? (ar ? "ملف" : "document") : (ar ? "صفحة" : "page")) + "</i></span>" +
+            '<span class="chev">' + I.ext + "</span></a>";
+        }).join("") + "</div>"
+      : "";
     var secBlock = S.length
       ? '<div class="grid-3">' + secCards + "</div>"
       : '<div class="card empty-note">' + I.info + "<p>" + (ar ? "مفيش ملفات سكشن للمادة دي على الهاب لحد دلوقتي." : "No section files for this subject on the hub yet.") + "</p></div>";
@@ -419,6 +480,7 @@
       '<div class="subj-actions"><button class="btn btn-sm" data-labfor="' + s.id + '">' + I.code + " " + (ar ? "جرّب كود في المعمل" : "Practice in the coding lab") + "</button></div>" +
       '<div class="card prog"><div class="sc-bar"><div class="bar"><i style="width:' + pctOf(s) + '%"></i></div><b>' + pctOf(s) + '%</b><span class="sc-done">' + doneOf(s) + "/" + (L2.length + S.length) + (ar ? " مكتمل" : " done") + "</span></div>" +
       '<div class="prog-t">' + (ar ? "التقدّم ده بس اللي إنت علّمته بنفسك. علّم على أي محاضرة أو سكشن خلصته." : "This only counts what you tick yourself. Tick a lecture or a section when you finish it.") + "</div></div>" +
+      extrasBlock +
       '<div class="section-head"><h2>' + (ar ? "المحاضرات" : "LECTURES") + '</h2><span class="meta">' + L2.length + (ar ? " محاضرة" : " lectures") + "</span></div>" + lecBlock +
       '<div class="section-head"><h2>' + (ar ? "السكاشن" : "SECTIONS") + '</h2><span class="meta">' + S.length + (ar ? " سكشن" : " sections") + "</span></div>" + secBlock;
   }
