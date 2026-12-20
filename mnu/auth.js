@@ -34,6 +34,37 @@
     return db.setDoc(db.doc(S.db, "mnuUsers", u.uid), patch, { merge: true }).then(function () { return true; }).catch(function () { return false; });
   }
 
+  /* A saved name must look like a real name: letters only, no links, no digits,
+     and none of the crude words people type as a joke. Kept deliberately narrow so
+     a real Egyptian name never trips it. */
+  var BAD_WORDS = ["عنتيل", "شرموط", "شرموطه", "عرص", "خول", "قحبه", "متناك", "نيك", "زب", "طيز", "كس", "لبوه", "خرا", "زباله",
+    "fuck", "fucking", "shit", "bitch", "dick", "pussy", "slut", "whore", "nigger", "faggot", "sex"];
+  function flatName(s) {
+    var t = String(s == null ? "" : s);
+    if (t.normalize) { try { t = t.normalize("NFKC"); } catch (e) {} }
+    return t.toLowerCase()
+      .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, "")
+      .replace(/[\u0622\u0623\u0625\u0671]/g, "\u0627")
+      .replace(/[\u0649\u064A]/g, "\u064A")
+      .replace(/\u0629/g, "\u0647")
+      .replace(/\s+/g, " ").trim();
+  }
+  function nameOk(v) {
+    var t = String(v == null ? "" : v).trim();
+    if (!t) return false;
+    if (t.length < 3 || t.length > 60) return false;
+    if (!/[\u0621-\u064A]|[a-zA-Z]/.test(t)) return false;
+    if (/[0-9]/.test(t)) return false;
+    if (/https?:|www\.|@|\.com/i.test(t)) return false;
+    var toks = flatName(t).split(" ").map(function (w) { return w.replace(/^ال/, ""); });
+    for (var i = 0; i < toks.length; i++) {
+      for (var j = 0; j < BAD_WORDS.length; j++) {
+        if (toks[i] === BAD_WORDS[j]) return false;
+      }
+    }
+    return true;
+  }
+
   function isAr() { return document.documentElement.getAttribute("dir") === "rtl"; }
   function tr(en, ar) { return isAr() ? ar : en; }
   function $(id) { return document.getElementById(id); }
@@ -130,6 +161,11 @@
     buildNameStep();
     $("mnuSaveNames").onclick = function () {
       var ar = ($("mnuNameAr").value || "").trim(), en = ($("mnuNameEn").value || "").trim();
+      if ((ar && !nameOk(ar)) || (en && !nameOk(en))) {
+        var n0 = $("mnuNote");
+        if (n0) n0.textContent = tr("Write your real name — that one is not accepted.", "اكتب اسمك الحقيقي — الاسم ده مش مقبول.");
+        return;
+      }
       saveNames({ nameAr: ar, nameEn: en }).then(function (ok) {
         paint();
         var n = $("mnuNote");
@@ -229,6 +265,7 @@
     var name = ($("mnuName").value || "").trim();
     if (!email || !pass) { $("mnuErr").textContent = tr("Email and password are both needed.", "الإيميل وكلمة السر مطلوبين."); return; }
     if (S.mode === "up" && pass.length < 6) { $("mnuErr").textContent = tr("Use at least 6 characters for the password.", "كلمة السر لازم ٦ حروف على الأقل."); return; }
+    if (S.mode === "up" && name && !nameOk(name)) { $("mnuErr").textContent = tr("Write your real name — that one is not accepted.", "اكتب اسمك الحقيقي — الاسم ده مش مقبول."); return; }
     S.busy = true;
     $("mnuGo").disabled = true;
     $("mnuErr").textContent = "";
@@ -337,6 +374,7 @@
   function saveStep() {
     var ar = ($("mnuStepAr").value || "").trim(), en = ($("mnuStepEn").value || "").trim();
     if (!ar && !en) { $("mnuStepErr").textContent = tr("Write your name first.", "اكتب اسمك الأول."); return; }
+    if ((ar && !nameOk(ar)) || (en && !nameOk(en))) { $("mnuStepErr").textContent = tr("Write your real name — that one is not accepted.", "اكتب اسمك الحقيقي — الاسم ده مش مقبول."); return; }
     $("mnuStepSave").disabled = true;
     saveNames({ nameAr: ar, nameEn: en }).then(function (ok) {
       $("mnuStepSave").disabled = false;
@@ -556,6 +594,7 @@
     signOut: signOut,
     signInGoogle: signInGoogle,
     token: token,
+    nameOk: nameOk,
     nameStep: openNameStep,
     paintChip: paintChip,
     queueSave: queueSave,
