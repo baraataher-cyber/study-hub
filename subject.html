@@ -144,7 +144,7 @@ console.log(next());</textarea>
     var d=e.data||{};
     if(d.type==='out'&&d.kind==='log'){lines.push('<span class="ok">'+esc(d.text)+'</span>');paint()}
     if(d.type==='out'&&d.kind==='error'){lines.push('<span class="err">'+esc(d.text)+'</span>');paint()}
-    if(d.type==='done'){
+    if(d.type==='done'||d.kind==='done'){
       run.disabled=false;SHL.set(run,'Run','شغّل');if(!lines.length)paint();
       (function(){
         var note=document.getElementById('check'); if(!note) return;
