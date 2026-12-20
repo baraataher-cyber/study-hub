@@ -487,3 +487,29 @@ html[data-theme="light"] .ed-status{background:#232219}
 .chat-send{width:34px;height:34px;flex:0 0 34px;border-radius:50%;border:0;background:var(--green);color:var(--card);display:grid;place-items:center;cursor:pointer}
 .chat-send:hover{background:var(--green2)}
 @media(max-width:520px){#chatRoot{inset-inline-end:14px;bottom:14px}.chat-panel{inset-inline-end:14px;bottom:14px;height:400px}}
+
+/* ---------- seating lists: find your name ---------- */
+.who{margin:18px 0 6px;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.who-head .kicker{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);display:block;margin-bottom:5px}
+.who-head h3{font-size:14px;font-weight:500}
+.who-form{display:flex;gap:8px;flex-wrap:wrap}
+.who-form input{flex:1;min-width:190px;font-family:inherit;font-size:12px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card2);color:var(--ink);outline:none}
+.who-form input:focus{border-color:var(--muted)}
+.who-reg{font-size:10.5px;color:var(--muted)}
+.who-reg b{color:var(--ink);font-weight:500}
+.who-out{display:flex;flex-direction:column;gap:7px}
+.who-row{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:9px 12px;border:1px solid var(--gline);background:var(--gsoft);border-radius:9px;font-size:11px}
+.who-row.muted{border-color:var(--line2);background:var(--card2);color:var(--muted)}
+.who-lab{font-weight:500;color:var(--green2)}
+.who-num{font-variant-numeric:tabular-nums;color:var(--ink)}
+.who-time{font-variant-numeric:tabular-nums;color:var(--ink)}
+.who-exam{color:var(--muted);margin-inline-start:auto;font-size:10px}
+.who-note-t{color:var(--faint);margin-inline-start:auto;font-size:10px}
+.who-note{display:flex;gap:9px;align-items:flex-start;font-size:11px;color:var(--muted);padding:10px 12px;border:1px solid var(--line2);border-radius:9px;background:var(--card2)}
+.who-note svg{flex:0 0 14px;color:var(--green);margin-top:1px}
+.who-more{display:flex;flex-direction:column;gap:6px}
+.who-more-t{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.who-src{font-size:9.5px;color:var(--faint)}
+.cm-line{font-size:10.5px;color:var(--green2);margin-top:2px}
+.cm-line.muted{color:var(--muted)}
+.who-name{font-size:11px;color:var(--ink2)}
