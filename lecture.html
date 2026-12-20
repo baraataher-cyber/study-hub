@@ -330,6 +330,8 @@ table.exd th{color:var(--ink-2);font-weight:600}
       SHL.set(note,'Matches the expected rows. Counted on this lecture.','مطابق للمطلوب. اتحسب على المحاضرة دي.');
       try{ if(window.SH&&window.SH.user&&window.SH.user()) window.SH.setProgress('prog.'+CSID+'.lecture'+lec,true); }catch(err){}
       try{ if(window.SH&&window.SH.markDay) window.SH.markDay(); }catch(err){}
+      var mb=document.getElementById('mkdone');
+      if(mb){ mb.disabled=true; SHL.set(mb,'Completed','خلّصت'); var ms=document.getElementById('mkstat'); if(ms) SHL.set(ms,'Saved to your account','اتحفظ على حسابك'); }
     } else if(!colsOk){
       SHL.set(note,'The columns are not the two the exercise asks for. Select the name and the city only.','الأعمدة مش الاتنين المطلوبين. اختار الاسم والمدينة بس.');
     } else {
