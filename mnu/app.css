@@ -435,3 +435,14 @@ html[data-theme="light"] .ed-status{background:#232219}
 .model-card h3{font-size:14px}
 .goal>div:first-child{flex:1}
 .hero .hero-ring{margin-inline-start:auto}
+.goal-sub{font-size:9.5px;color:var(--muted);margin-top:3px}
+/* real content: subject cards + lecture/section lists */
+.sc-bar{display:none}
+.lec-card{padding:14px 16px;display:flex;flex-direction:column;gap:9px;text-align:start}
+.lec-card h3{font-size:13.5px;font-weight:500;line-height:1.3}
+.lec-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:4px}
+.lec-links .btn{text-decoration:none}
+.empty-note{display:flex;align-items:center;gap:10px;padding:16px 18px;color:var(--muted);font-size:11.5px}
+.empty-note svg{color:var(--green);flex:0 0 14px}
+.empty-note p{margin:0}
+.uni b{font-size:10px;line-height:1.35;letter-spacing:0;font-weight:500}

@@ -68,6 +68,15 @@
   function modelsDone() { var d = st.done; return (d.m8.every(Boolean) ? 1 : 0) + (d.m9.every(Boolean) ? 1 : 0); }
 
   /* ---------- shell ---------- */
+  function contentOf(s) {
+    var key = s.manifestId || s.id;
+    var c = SUBJ_CONTENT.filter(function (x) { return x.id === key; })[0];
+    return c || { lectures: [], sections: [] };
+  }
+  function counts(s) {
+    var c = contentOf(s);
+    return { l: c.lectures.length, sec: c.sections.length };
+  }
   function navItem(route, icon, label, badge) {
     var on = st.route === route || (route === "web" && /^(web|models|lab|concepts)$/.test(st.route));
     return '<button class="nav-item' + (on ? " active" : "") + '" data-go="' + route + '">' + I[icon] + "<span>" + label + "</span>" + (badge != null ? '<span class="count">' + badge + "</span>" : "") + "</button>";
@@ -76,7 +85,7 @@
     var L2 = L();
     var subj = D.subjects.map(function (s) {
       var on = st.route === "subject/" + s.id;
-      return '<button class="nav-item' + (on ? " active" : "") + '" data-go="subject/' + s.id + '"><span>' + (s.id === "prog2" ? T({ en: "Programming 2", ar: "برمجة 2" }) : T(s.name)) + '</span><span class="count">' + s.practicals + "</span></button>";
+      return '<button class="nav-item' + (on ? " active" : "") + '" data-go="subject/' + s.id + '"><span>' + (s.id === "prog2" ? T({ en: "Programming 2", ar: "برمجة 2" }) : T(s.name)) + '</span><span class="count">' + counts(s).l + "</span></button>";
     }).join("");
     var plan = D.plan.map(function (p) {
       return '<button class="plan-item" data-go="models"><span class="plan-num">' + p.n + '</span><span><span class="plan-t">' + T(p.name) + '</span><br><span class="plan-s">' + T(p.topic) + "</span></span></button>";
@@ -160,11 +169,11 @@
   function viewHome() {
     var g = greeting(), ar = L() === "ar";
     var subjects = D.subjects.map(function (s) {
+      var n = counts(s);
       return '<button class="card subject-card" data-go="subject/' + s.id + '">' +
         '<div class="sc-top"><span class="kicker">' + T(s.kicker) + "</span><span class=\"chev\">" + I.chev + "</span></div>" +
         "<h3>" + T(s.name) + "</h3>" +
-        '<div class="sc-meta"><span>' + s.lectures + (ar ? " محاضرة" : " lectures") + '</span><i></i><span>' + s.practicals + (ar ? " عملي" : " practicals") + "</span></div>" +
-        '<div class="sc-bar"><span class="bar"><i style="width:' + s.pct + '%"></i></span><b>' + s.pct + "%</b></div></button>";
+        '<div class="sc-meta"><span>' + n.l + (ar ? " محاضرة" : " lectures") + '</span><i></i><span>' + n.sec + (ar ? " سكشن" : " sections") + "</span></div></button>";
     }).join("");
     var week = D.week.map(function (d, i) {
       return '<div class="day' + (i === 6 ? " today" : "") + '"><span class="dow">' + T(d.d) + '</span><span class="num">' + d.n + '</span><span class="blk">' + T(d.blk) + "</span></div>";
@@ -317,17 +326,32 @@
   function viewSubject(id) {
     var ar = L() === "ar", s = D.subjects.filter(function (x) { return x.id === id; })[0];
     if (!s) return viewHome();
-    var isWeb = id === "prog2";
-    var items = [];
-    for (var i = 1; i <= s.lectures; i++) {
-      items.push('<div class="card subject-card"><div class="kicker">' + T(s.kicker) + " · " + (ar ? "محاضرة " : "LECTURE ") + pad(i) + '</div><h3>' + (ar ? "محاضرة " : "Lecture ") + i + '</h3><div class="subject-meta"><span>' + (ar ? "ملخص" : "Summary") + "</span><span>" + (ar ? "عملي " : "Practical ") + pad(i) + "</span></div></div>");
-    }
+    var c = contentOf(s), L2 = c.lectures, S = c.sections;
+    var lecCards = L2.map(function (l) {
+      var links = "";
+      if (l.pdf) links += '<a class="btn btn-sm" href="' + l.pdf + '" target="_blank" rel="noopener">PDF</a>';
+      if (l.sum) links += '<a class="btn btn-sm" href="' + l.sum + '" target="_blank" rel="noopener">' + (ar ? "ملخص المحاضرة" : "Summary") + "</a>";
+      return '<div class="card lec-card"><div class="sc-top"><span class="kicker">' + (ar ? "محاضرة " : "LECTURE ") + pad(l.n) + '</span><span class="chev">' + I.ext + "</span></div>" +
+        "<h3>" + (l.title || (ar ? "محاضرة " : "Lecture ") + l.n) + "</h3>" +
+        '<div class="lec-links">' + links + "</div></div>";
+    }).join("");
+    var secCards = S.map(function (x) {
+      var links = "";
+      if (x.pdf) links += '<a class="btn btn-sm" href="' + x.pdf + '" target="_blank" rel="noopener">PDF</a>';
+      if (x.sum) links += '<a class="btn btn-sm" href="' + x.sum + '" target="_blank" rel="noopener">' + (ar ? "ملخص السكشن" : "Summary") + "</a>";
+      return '<div class="card lec-card"><div class="sc-top"><span class="kicker">' + (ar ? "سكشن " : "SECTION ") + pad(x.n) + '</span><span class="chev">' + I.ext + "</span></div>" +
+        "<h3>" + x.title + "</h3>" +
+        '<div class="lec-links">' + links + "</div></div>";
+    }).join("");
+    var secBlock = S.length
+      ? '<div class="grid-3">' + secCards + "</div>"
+      : '<div class="card empty-note">' + I.info + "<p>" + (ar ? "مفيش ملفات سكشن للمادة دي على الهاب لحد دلوقتي." : "No section files for this subject on the hub yet.") + "</p></div>";
+    var lecBlock = L2.length ? '<div class="grid-3">' + lecCards + "</div>" : '<div class="card empty-note">' + I.info + "<p>" + (ar ? "مفيش محاضرات مرفوعة للمادة دي." : "No lecture files for this subject yet.") + "</p></div>";
     return '<div class="eyebrow">' + T(s.kicker) + " · " + (ar ? "مادة" : "SUBJECT") + "</div>" +
       '<h1 class="h">' + T(s.name) + "</h1>" +
-      '<p class="sub">' + (ar ? "المحاضرات والعملية في مكان واحد." : "Lectures and practicals, all in one place.") + "</p>" +
-      '<div class="card hero" style="margin-top:20px"><div><h2>' + s.lectures + (ar ? " محاضرة · " : " lectures · ") + s.practicals + (ar ? " عملي" : " practicals") + '</h2><p>' + (ar ? "التقدّم الحالي " : "Currently at ") + s.pct + "%</p>" + (isWeb ? '<div style="margin-top:14px"><button class="btn btn-primary" data-go="web">' + (ar ? "افتح العملي" : "Open the practical") + " " + I.arrow + "</button></div>" : "") + "</div>" + ring(s.pct, s.pct + "%", true) + "</div>" +
-      '<div class="section-head"><h2>' + (ar ? "المحاضرات" : "Lectures") + '</h2><span class="meta">' + s.lectures + (ar ? " محاضرة" : " lectures") + "</span></div>" +
-      '<div class="grid-3">' + items.join("") + "</div>";
+      '<p class="sub">' + L2.length + (ar ? " محاضرة" : " lectures") + " · " + S.length + (ar ? " سكشن" : " sections") + " · " + (ar ? "الملفات من هابك" : "files from your own hub") + "</p>" +
+      '<div class="section-head"><h2>' + (ar ? "المحاضرات" : "LECTURES") + '</h2><span class="meta">' + L2.length + (ar ? " محاضرة" : " lectures") + "</span></div>" + lecBlock +
+      '<div class="section-head"><h2>' + (ar ? "السكاشن" : "SECTIONS") + '</h2><span class="meta">' + S.length + (ar ? " سكشن" : " sections") + "</span></div>" + secBlock;
   }
 
   /* ---------- lab behaviour ---------- */

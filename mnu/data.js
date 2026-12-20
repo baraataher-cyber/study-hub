@@ -5,13 +5,14 @@ const D = {
   brandSub: { en: "WEB PROGRAMMING · PRACTICAL", ar: "برمجة الويب · العملي" },
 
   subjects: [
-    { id: "oop", kicker: { en: "JAVA", ar: "جافا" }, name: { en: "Object-Oriented Programming", ar: "البرمجة الكائنية" }, short: { en: "OOP", ar: "OOP" }, lectures: 8, practicals: 8, pct: 28 },
-    { id: "prog2", kicker: { en: "WEB", ar: "ويب" }, name: { en: "Programming 2 · Web", ar: "برمجة 2 · ويب" }, short: { en: "Programming 2", ar: "برمجة 2" }, lectures: 10, practicals: 10, pct: 37 },
-    { id: "discrete", kicker: { en: "MATH", ar: "رياضة" }, name: { en: "Discrete Structure", ar: "التركيب المتقطع" }, short: { en: "Discrete", ar: "المتقطعة" }, lectures: 8, practicals: 6, pct: 40 },
-    { id: "os", kicker: { en: "SYSTEMS", ar: "أنظمة" }, name: { en: "Operating System", ar: "نظم التشغيل" }, short: { en: "Operating System", ar: "نظم التشغيل" }, lectures: 8, practicals: 7, pct: 55 },
-    { id: "db", kicker: { en: "SQL", ar: "SQL" }, name: { en: "Database Management", ar: "إدارة قواعد البيانات" }, short: { en: "Database", ar: "قواعد البيانات" }, lectures: 8, practicals: 8, pct: 66 },
-    { id: "net", kicker: { en: "TCP/IP", ar: "TCP/IP" }, name: { en: "Networks", ar: "الشبكات" }, short: { en: "Networks", ar: "الشبكات" }, lectures: 8, practicals: 6, pct: 73 }
+    { id: "oop", kicker: { en: "JAVA", ar: "جافا" }, name: { en: "Object-Oriented Programming", ar: "البرمجة الكائنية" }, short: { en: "OOP", ar: "OOP" } },
+    { id: "prog2", kicker: { en: "WEB", ar: "ويب" }, name: { en: "Programming 2 · Web", ar: "برمجة 2 · ويب" }, short: { en: "Programming 2", ar: "برمجة 2" }, manifestId: "web" },
+    { id: "discrete", kicker: { en: "MATH", ar: "رياضة" }, name: { en: "Discrete Structure", ar: "التركيب المتقطع" }, short: { en: "Discrete", ar: "المتقطعة" } },
+    { id: "os", kicker: { en: "SYSTEMS", ar: "أنظمة" }, name: { en: "Operating System", ar: "نظم التشغيل" }, short: { en: "Operating System", ar: "نظم التشغيل" } },
+    { id: "db", kicker: { en: "SQL", ar: "SQL" }, name: { en: "Database Management", ar: "إدارة قواعد البيانات" }, short: { en: "Database", ar: "قواعد البيانات" } },
+    { id: "net", kicker: { en: "TCP/IP", ar: "TCP/IP" }, name: { en: "Networks", ar: "الشبكات" }, short: { en: "Networks", ar: "الشبكات" }, manifestId: "network" }
   ],
+
 
   plan: [
     { n: 8, name: { en: "Team Page", ar: "صفحة الفريق" }, topic: { en: "Flexbox", ar: "Flexbox" } },
@@ -402,3 +403,303 @@ const D = {
     { id: "link", en: "style.css is linked", ar: "style.css متوصل", test: c => /stylesheet/.test(c.html) }
   ]
 };
+
+/* real files that exist on Baraa's own hub (from its manifest + repo tree) */
+const SUBJ_CONTENT = [
+ {
+  "id": "oop",
+  "en": "OOP (C++)",
+  "ar": "البرمجة الكائنية",
+  "lectures": [
+   {
+    "n": 1,
+    "title": "Lecture 1",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/oop/lec1.pdf",
+    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/oop/lec1-summary.html"
+   },
+   {
+    "n": 2,
+    "title": "Lecture 2",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/oop/lec2.pdf",
+    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/oop/lec2-summary.html"
+   },
+   {
+    "n": 3,
+    "title": "Lecture 3",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/oop/lec3.pdf",
+    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/oop/lec3-summary.html"
+   },
+   {
+    "n": 4,
+    "title": "Lecture 4",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/oop/lec4.pdf",
+    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/oop/lec4-summary.html"
+   },
+   {
+    "n": 5,
+    "title": "Lecture 5",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/oop/lec5.pdf",
+    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/oop/lec5-summary.html"
+   }
+  ],
+  "sections": []
+ },
+ {
+  "id": "web",
+  "en": "Programming 2 (Web)",
+  "ar": "برمجة 2 (ويب)",
+  "lectures": [
+   {
+    "n": 1,
+    "title": "Lecture 1",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/lec1.pdf",
+    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/lec1-summary.html"
+   },
+   {
+    "n": 2,
+    "title": "Lecture 2",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/lec2.pdf",
+    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/lec2-summary.html"
+   },
+   {
+    "n": 3,
+    "title": "Lecture 3",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/lec3.pdf",
+    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/lec3-summary.html"
+   },
+   {
+    "n": 4,
+    "title": "Lecture 4",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/lec4.pdf",
+    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/lec4-summary.html"
+   },
+   {
+    "n": 5,
+    "title": "Lecture 5",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/lec5.pdf",
+    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/lec5-summary.html"
+   },
+   {
+    "n": 6,
+    "title": "Lecture 6",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/lec6.pdf",
+    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/lec6-summary.html"
+   },
+   {
+    "n": 7,
+    "title": "Lecture 7: Flexbox Layout",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/Web_Programming_Lecture7 (1) (1).pdf",
+    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/lec7-summary.html"
+   },
+   {
+    "n": 8,
+    "title": "Lecture 8: CSS Grid Layout",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/Web_Programming_Lecture8.pdf",
+    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/lec8-summary.html"
+   },
+   {
+    "n": 9,
+    "title": "Lecture 9: JavaScript",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/Web_Programming_Lecture9.pdf",
+    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/lec9-summary.html"
+   }
+  ],
+  "sections": []
+ },
+ {
+  "id": "discrete",
+  "en": "Discrete Structure",
+  "ar": "الرياضيات المنفصلة",
+  "lectures": [
+   {
+    "n": 1,
+    "title": "Chapter 1",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/discrete/chapter1.pdf",
+    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/discrete/chapter1.html"
+   },
+   {
+    "n": 2,
+    "title": "Chapter 2",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/discrete/chapter2.pdf",
+    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/discrete/chapter2.html"
+   }
+  ],
+  "sections": []
+ },
+ {
+  "id": "os",
+  "en": "Operating System",
+  "ar": "نظم التشغيل",
+  "lectures": [
+   {
+    "n": 1,
+    "title": "Lecture 1",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/os/lec1.pdf",
+    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/os/lec1-summary.html"
+   },
+   {
+    "n": 2,
+    "title": "Lecture 2",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/os/lec2.pdf",
+    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/os/lec2-summary.html"
+   },
+   {
+    "n": "3-4",
+    "title": "Lectures 3 and 4",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/os/lec3-4.pdf",
+    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/os/lec3-4-summary.html"
+   },
+   {
+    "n": 5,
+    "title": "Lecture 5: Threads",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/os/lec5-threads.pdf",
+    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/os/lec5-threads-summary.html"
+   },
+   {
+    "n": 6,
+    "title": "Lecture 5/6: CPU Scheduling",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/os/lec5-cpu-scheduling.pdf",
+    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/os/lec6-scheduling-summary.html"
+   },
+   {
+    "n": 7,
+    "title": "Process Synchronization",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/os/Lab06_OS_Semaphore.pdf",
+    "sum": null
+   }
+  ],
+  "sections": [
+   {
+    "n": 1,
+    "title": "Section: FCFS",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/os/secFCFS_١٠٢٦٠٦.pdf",
+    "sum": null
+   },
+   {
+    "n": 2,
+    "title": "Section: Semaphore",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/os/sec_semaphore_١٠١٠٣٣.pdf",
+    "sum": null
+   }
+  ]
+ },
+ {
+  "id": "db",
+  "en": "Database Management",
+  "ar": "قواعد البيانات",
+  "lectures": [
+   {
+    "n": 1,
+    "title": "Lecture 1",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/db/lec1.pdf",
+    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/db/lec1-summary.html"
+   },
+   {
+    "n": 2,
+    "title": "Lecture 2",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/db/lec2.pdf",
+    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/db/lec2-summary.html"
+   },
+   {
+    "n": "3-4",
+    "title": "Lectures 3 and 4 (DDL)",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/db/lec3-4-ddl.pdf",
+    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/db/lec3-4-summary.html"
+   },
+   {
+    "n": "5-6",
+    "title": "Lectures 5 and 6 (DML)",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/db/lec5-6-dml.pdf",
+    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/db/lec5-6-summary.html"
+   }
+  ],
+  "sections": []
+ },
+ {
+  "id": "network",
+  "en": "Computer Network",
+  "ar": "شبكات الحاسب",
+  "lectures": [
+   {
+    "n": 1,
+    "title": "Lecture 1",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec1.pdf",
+    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec1-summary.html"
+   },
+   {
+    "n": 2,
+    "title": "Lecture 2",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec2.pdf",
+    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec2-summary.html"
+   },
+   {
+    "n": 3,
+    "title": "Lecture 3",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec3.pdf",
+    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec3-summary.html"
+   },
+   {
+    "n": 4,
+    "title": "Lecture 4",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec4.pdf",
+    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec4-summary.html"
+   },
+   {
+    "n": 5,
+    "title": "Lecture 5",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec5.pdf",
+    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec5-summary.html"
+   },
+   {
+    "n": 6,
+    "title": "Lecture 6",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec6.pdf",
+    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec6-summary.html"
+   },
+   {
+    "n": 7,
+    "title": "Lecture 7",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec7.pdf",
+    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec7-summary.html"
+   },
+   {
+    "n": 8,
+    "title": "Lecture 8",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec8.pdf",
+    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec8-summary.html"
+   },
+   {
+    "n": 9,
+    "title": "Lecture 9",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec9.pdf",
+    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec9-summary.html"
+   }
+  ],
+  "sections": [
+   {
+    "n": 1,
+    "title": "Section 1",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/network/Section 1 Computer Network.pdf",
+    "sum": null
+   },
+   {
+    "n": 2,
+    "title": "Section 2",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/network/Section 2 Computer Network.pdf",
+    "sum": null
+   },
+   {
+    "n": 3,
+    "title": "Section 3",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/network/Section 3 Computer Network .pdf",
+    "sum": null
+   },
+   {
+    "n": 4,
+    "title": "Section 4",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/network/Section 4 Computer Network.pdf",
+    "sum": null
+   }
+  ]
+ }
+];
