@@ -11,7 +11,8 @@
     var d = e.data || {};
     if (d.type === 'init') {
       if (ready) { post({type:'ready'}); return; }
-      initSqlJs({ locateFile: function(f){ return base() + f; } }).then(function(lib){
+      var opt = d.wasm ? { wasmBinary: new Uint8Array(d.wasm) } : { locateFile: function(f){ return base() + f; } };
+      initSqlJs(opt).then(function(lib){
         SQL = lib; db = new SQL.Database();
         (d.ddl || []).forEach(function(s){ db.run(s); });
         (d.seed || []).forEach(function(s){ db.run(s); });
