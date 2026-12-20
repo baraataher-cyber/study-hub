@@ -4,11 +4,11 @@
 
   /* ---------- state ---------- */
   var LS = "mnu-hub-v1";
-  var st = { theme: "light", lang: "en", route: "home", concept: 0, model: "m8", step: 0, tab: "practical", labTab: "html", done: { m8: [false, false, false], m9: [false, false, false] }, lab: null, marks: {}, lastMark: null, chatOpen: false, chat: [], whoQuery: "", whoPick: null, labLang: "", labCodes: {}, lastSubject: "", runOut: null, chatTyping: false };
+  var st = { theme: "light", lang: "en", route: "home", concept: 0, model: "m8", step: 0, tab: "practical", labTab: "html", done: { m8: [false, false, false], m9: [false, false, false] }, lab: null, marks: {}, lastMark: null, chatOpen: false, chat: [], whoQuery: "", whoPick: null, labLang: "", labCodes: {}, lastSubject: "", runOut: null, chatTyping: false, chatSeen: false };
   try { var saved = JSON.parse(localStorage.getItem(LS) || "{}"); Object.keys(saved).forEach(function (k) { st[k] = saved[k]; }); } catch (e) {}
   if (!st.marks || typeof st.marks !== "object") st.marks = {};
   if (!Array.isArray(st.chat)) st.chat = [];
-  function save() { try { localStorage.setItem(LS, JSON.stringify({ theme: st.theme, lang: st.lang, concept: st.concept, model: st.model, step: st.step, tab: st.tab, done: st.done, lab: st.lab, marks: st.marks, lastMark: st.lastMark, chatOpen: st.chatOpen, chat: st.chat, labLang: st.labLang, labCodes: st.labCodes, lastSubject: st.lastSubject })); } catch (e) {}  if (window.MNUAUTH && window.MNUAUTH.queueSave) { try { window.MNUAUTH.queueSave(progressSnapshot()); } catch (e2) {} } }
+  function save() { try { localStorage.setItem(LS, JSON.stringify({ theme: st.theme, lang: st.lang, concept: st.concept, model: st.model, step: st.step, tab: st.tab, done: st.done, lab: st.lab, marks: st.marks, lastMark: st.lastMark, chatOpen: st.chatOpen, chat: st.chat, labLang: st.labLang, labCodes: st.labCodes, lastSubject: st.lastSubject, chatSeen: st.chatSeen })); } catch (e) {}  if (window.MNUAUTH && window.MNUAUTH.queueSave) { try { window.MNUAUTH.queueSave(progressSnapshot()); } catch (e2) {} } }
   function progressSnapshot() { return { marks: st.marks || {}, done: st.done || {}, labCodes: st.labCodes || {}, labLang: st.labLang || "", lastSubject: st.lastSubject || "" }; }
 
   var L = function () { return st.lang; };
@@ -183,21 +183,41 @@
     out.committee = top.cm;
     return out;
   }
+  function subjForExam(e) {
+    if (e && e.subjId) {
+      var direct = D.subjects.filter(function (s) { return s.id === e.subjId; })[0];
+      if (direct) return direct.id;
+      if (e.subjId === "network") return "net";
+      if (e.subjId === "web") return "prog2";
+    }
+    var nm = e && e.name ? T(e.name) : "";
+    var hit = D.subjects.filter(function (s) { return T(s.name) === nm || T(s.short) === nm; })[0];
+    return hit ? hit.id : null;
+  }
   function nextExamCard(ar) {
     var e = nextExam(ar);
-    if (!e) return '<div class="card hero goal" style="margin-top:22px"><div><div class="goal-label">' + (ar ? "الامتحان الجاي" : "NEXT EXAM") + '</div><h2>' + (ar ? "مفيش امتحانات جاية" : "No upcoming exams") + "</h2></div></div>";
-    var ms = (e.when || new Date(e.date).getTime()) - Date.now(), days = Math.floor(ms / 864e5), hours = Math.max(1, Math.floor(ms / 36e5));
+    if (!e) return '<div class="card hero goal" style="margin-top:22px"><div><div class="goal-label">' + (ar ? "امتحانك الجاي" : "YOUR NEXT EXAM") + '</div><h2>' + (ar ? "مفيش امتحانات جاية" : "No upcoming exams") + "</h2></div></div>";
+    var ms = (e.when || new Date(e.date).getTime()) - Date.now();
+    var days = Math.floor(ms / 864e5), hours = Math.max(1, Math.floor(ms / 36e5));
     var soon = ms < 864e5;
-    var big = soon ? hours : days;
-    var label = soon ? (ar ? "ساعة فاضلة" : "HOURS LEFT") : (ar ? "يوم فاضل" : "DAYS LEFT");
-    var left = soon ? (ar ? "بكرة" : "Tomorrow") : "";
     var cm = e.committee;
-    var line = T(e.day) + " · " + (ar ? "الوقت: " : "") + (cm ? cm.start + (cm.end ? " – " + cm.end : "") : T(e.time) + (e.listKey ? (ar ? " (عام)" : " (general)") : "")) + " · " + (ar ? "القاعة: " : "") + (cm ? (ar ? "معمل " : "Lab ") + cm.lab + " · " + (ar ? "رقم " : "No. ") + cm.n : T(e.room));
-    return '<div class="card hero goal" style="margin-top:22px"><div><div class="goal-label">' + (ar ? "الامتحان الجاي" : "NEXT EXAM") + "</div>" +
+    var when = T(e.day) + " · " + (cm ? cm.start + (cm.end ? " – " + cm.end : "") : T(e.time));
+    var where = cm ? (ar ? "معمل " : "Lab ") + cm.lab + " · " + (ar ? "رقم " : "No. ") + cm.n : T(e.room);
+    var left = soon ? (ar ? "فاضل " + hours + " ساعة على الامتحان" : hours + " hours to go")
+                    : (ar ? "فاضل " + days + " يوم على الامتحان" : days + " days to go");
+    var sid = subjForExam(e), sObj = sid ? D.subjects.filter(function (s) { return s.id === sid; })[0] : null;
+    var cta = sObj ? '<button class="btn btn-primary btn-sm" data-go="subject/' + sid + '">' + (ar ? "افتح مادة " + T(sObj.short) : "Open the material") + " " + I.arrow + "</button>" : "";
+    return '<div class="card hero goal" style="margin-top:22px"><div>' +
+      '<div class="goal-label">' + (ar ? "امتحانك الجاي" : "YOUR NEXT EXAM") + "</div>" +
       "<h2>" + T(e.name) + "</h2>" +
-      '<p>' + line + "</p>" +
-      '<div><button class="btn btn-primary btn-sm" data-go="exams">' + (ar ? "الجدول كله" : "Full schedule") + " " + I.arrow + "</button></div></div>" +
-      '<div class="goal-num"><b>' + big + "</b><span>" + label + "</span>" + (left ? '<div class="goal-sub">' + left + "</div>" : "") + "</div></div>";
+      '<ul class="goal-lines">' +
+        '<li><span class="gl-k">' + (ar ? "امتى" : "When") + '</span><span class="gl-v">' + when + "</span></li>" +
+        '<li><span class="gl-k">' + (ar ? "فين" : "Where") + '</span><span class="gl-v">' + where + "</span></li>" +
+        '<li><span class="gl-k">' + (ar ? "الباقي" : "Left") + '</span><span class="gl-v"><b>' + left + "</b></span></li>" +
+      "</ul>" +
+      '<div class="goal-cta">' + cta +
+        '<button class="btn btn-sm" data-go="exams">' + (ar ? "الجدول كله" : "Full schedule") + " " + I.arrow + "</button>" +
+      "</div></div></div>";
   }
 
   function homeSections(ar) {
@@ -228,10 +248,11 @@
     var week = weekStrip(ar);
     return '<div class="eyebrow">' + (ar ? "مساحة الدراسة" : "STUDY SPACE") + "</div>" +
       '<h1 class="h">' + T(g) + '</h1>' +
-      '<p class="sub">' + (ar ? "ست مواد. خطوة واحدة واضحة كل مرة." : "Six subjects. One clear next step at a time.") + "</p>" +
+      '<p class="sub">' + (ar ? "تحت: امتحانك الجاي، امتى وفين، والباقي عليه كام — وزرار يوديك لمادة الامتحان على طول." : "Below: your next exam, when and where, how long is left, and a button that opens that subject.") + "</p>" +
       nextExamCard(ar) +
-      '<div class="section-head"><h2>' + (ar ? "موادك" : "YOUR SUBJECTS") + '</h2><span class="meta">' + (ar ? "ست مواد، في التركيز" : "Six subjects, in focus") + "</span></div>" +
+      '<div class="section-head"><h2>' + (ar ? "موادك" : "YOUR SUBJECTS") + '</h2><span class="meta">' + (ar ? "التقدّم من علاماتك إنت" : "Progress from your own ticks") + "</span></div>" +
       '<div class="grid-3">' + subjects + "</div>" +
+      '<p class="prog-note">' + (ar ? "النسبة اللي تحت كل مادة هي اللي علّمتها بنفسك. افتح المحاضرة أو السكشن، وعلّم عليه لما تخلصه." : "The percentage under each subject is only what you ticked yourself. Open a lecture or a section and tick it when you finish.") + "</p>" +
       homeSections(ar) +
       pickUpCard(ar) +
       '<div class="section-head"><h2>' + (ar ? "الأسبوع ده" : "THIS WEEK") + '</h2><span class="meta">' + (ar ? "امتحانات الأسبوع من الجدول" : "Exam days this week, from the schedule") + "</span></div>" +
@@ -493,17 +514,30 @@
 
 
   /* ---------- exam seating lists: parsed rows only, no guessing ---------- */
+  /* Name normalisation: fold the Arabic presentation forms PDFs copy out,
+     drop tashkeel, tatweel, bidi controls and zero-width marks, unify the
+     alef / ya / ta-marbuta variants, then compare token by token. */
   function normAr(s) {
-    return String(s).toLowerCase()
-      .replace(/[\u064B-\u065F\u0670\u0640\u200e\u200f]/g, "")
-      .replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/ؤ/g, "و").replace(/ئ/g, "ي")
+    var t = String(s == null ? "" : s);
+    if (t.normalize) { try { t = t.normalize("NFKC"); } catch (e) {} }
+    return t.toLowerCase()
+      .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, "")
+      .replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF\u00A0\u061C\u00AD]/g, " ")
+      .replace(/[\u0622\u0623\u0625\u0671\u0672\u0673\u0675]/g, "\u0627")
+      .replace(/[\u0649\u064A\u06CC]/g, "\u064A")
+      .replace(/\u0629/g, "\u0647")
+      .replace(/\u0624/g, "\u0648")
+      .replace(/\u0626/g, "\u064A")
       .replace(/[^\u0621-\u064A0-9a-z\s]/g, " ")
       .replace(/\s+/g, " ").trim();
+  }
+  function nameTokens(s) {
+    return normAr(s).split(" ").filter(function (t) { return t && !/^[0-9]+$/.test(t); });
   }
   function hasLists() { return typeof EXAM_LISTS !== "undefined" && EXAM_LISTS; }
   function searchLists(q) {
     if (!hasLists()) return [];
-    var toks = normAr(q).split(" ").filter(Boolean);
+    var toks = nameTokens(q);
     if (!toks.length) return [];
     var out = [];
     Object.keys(EXAM_LISTS).forEach(function (k) {
@@ -511,11 +545,20 @@
       L2.blocks.forEach(function (b) {
         b.s.forEach(function (row) {
           var nm = normAr(row[0]);
-          var ok = toks.every(function (t) { return nm.indexOf(t) > -1; });
-          if (ok) out.push({ key: k, examName: L2.name, date: L2.date, lab: b.lab, start: b.start, end: b.end, n: row[1], name: row[0] });
+          var nt = nm.split(" ");
+          var hit = 0;
+          toks.forEach(function (t) {
+            var found = nm.indexOf(t) > -1 || nt.some(function (w) { return w.indexOf(t) === 0 && t.length >= 3; });
+            if (found) hit++;
+          });
+          // every word of the query matches, or a strong majority does
+          // (a pasted row can carry a label or a seat number the name lacks)
+          var ok = hit === toks.length || (hit >= 2 && hit / toks.length >= 0.6);
+          if (ok) out.push({ key: k, examName: L2.name, date: L2.date, lab: b.lab, start: b.start, end: b.end, n: row[1], name: row[0], score: hit / toks.length });
         });
       });
     });
+    out.sort(function (a, b) { return b.score - a.score; });
     return out;
   }
   function myRows(listKey) {
@@ -914,7 +957,7 @@
       return '<div class="chat-msg ' + m.r + '">' + t.replace(/\n/g, "<br>") + (acts ? '<div class="chat-acts">' + acts + "</div>" : "") + "</div>";
     }).join("") + (st.chatTyping ? '<div class="chat-msg a typing"><i></i><i></i><i></i></div>' : "");
     root.innerHTML =
-      '<button class="chat-fab' + (st.chatOpen ? " hide" : "") + '" data-chat="toggle" aria-label="' + (ar ? "اسأل الهاب" : "Ask the hub") + '">' + I.chat + "</button>" +
+      '<button class="chat-fab' + (st.chatOpen ? " hide" : "") + '" data-chat="toggle" aria-label="' + (ar ? "اسأل الهاب" : "Ask the hub") + '">' + I.chat + '<span class="fab-t">' + (ar ? "اسألني" : "Ask me") + "</span></button>" +
       '<div class="chat-panel' + (st.chatOpen ? " open" : "") + '" role="dialog" aria-label="' + (ar ? "مساعد الهاب" : "Hub assistant") + '">' +
       '<div class="chat-head"><span class="chat-av">MNU</span><span class="chat-who"><b>' + (ar ? "مساعد الهاب" : "Hub assistant") + "</b><span>" + (ar ? "من ملفات هابك بس" : "From your hub files only") + "</span></span>" +
       '<button class="chat-x" data-chat="close" aria-label="' + (ar ? "إغلاق" : "Close") + '">' + I.x + "</button></div>" +
@@ -924,7 +967,7 @@
     var list = document.getElementById("chatList");
     if (list) list.scrollTop = list.scrollHeight;
     var fab2 = root.querySelector('[data-chat="toggle"]');
-    if (fab2) fab2.onclick = function () { st.chatOpen = true; save(); renderChat(); var i0 = document.getElementById("chatInput"); if (i0) i0.focus(); };
+    if (fab2) fab2.onclick = function () { st.chatOpen = true; st.chatSeen = true; save(); renderChat(); var i0 = document.getElementById("chatInput"); if (i0) i0.focus(); };
     var cx2 = root.querySelector('[data-chat="close"]');
     if (cx2) cx2.onclick = function () { st.chatOpen = false; save(); renderChat(); };
     var f2 = root.querySelector("#chatForm");
@@ -1032,7 +1075,7 @@
       };
     });
     var fab = document.querySelector('[data-chat="toggle"]');
-    if (fab) fab.onclick = function () { st.chatOpen = true; save(); renderChat(); wireChatActs(); var i0 = document.getElementById("chatInput"); if (i0) i0.focus(); };
+    if (fab) fab.onclick = function () { st.chatOpen = true; st.chatSeen = true; save(); renderChat(); wireChatActs(); var i0 = document.getElementById("chatInput"); if (i0) i0.focus(); };
     var cxl = document.querySelector('[data-chat="close"]');
     if (cxl) cxl.onclick = function () { st.chatOpen = false; save(); renderChat(); };
     var cf = document.getElementById("chatForm");

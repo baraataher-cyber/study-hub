@@ -679,25 +679,25 @@ const SUBJ_CONTENT = [
    {
     "n": 1,
     "title": "Section 1",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/network/Section 1 Computer Network.pdf",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/Section%201%20Computer%20Network.pdf",
     "sum": null
    },
    {
     "n": 2,
     "title": "Section 2",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/network/Section 2 Computer Network.pdf",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/Section%202%20Computer%20Network.pdf",
     "sum": null
    },
    {
     "n": 3,
     "title": "Section 3",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/network/Section 3 Computer Network .pdf",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/Section%203%20Computer%20Network%20.pdf",
     "sum": null
    },
    {
     "n": 4,
     "title": "Section 4",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/network/Section 4 Computer Network.pdf",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/Section%204%20Computer%20Network.pdf",
     "sum": null
    }
   ]
