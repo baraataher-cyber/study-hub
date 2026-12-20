@@ -1181,12 +1181,12 @@
         var cmm = next.committee;
         return { t: T2({ en: "Your committee from the list: Lab " + cmm.lab + " · number " + cmm.n + " · " + cmm.start + (cmm.end ? "–" + cmm.end : "") + ".\n" + T(next.name) + ", " + T(next.day) + ".", ar: "مقعدك في الامتحان: معمل " + cmm.lab + " · رقم " + cmm.n + " · " + cmm.start + (cmm.end ? "–" + cmm.end : "") + ".\n" + T(next.name) + "، " + T(next.day) + "." }), acts: [openExams] };
       }
-      return { t: T2({ en: "Next exam room: " + T(next.room) + (next.seat ? " · your seat: " + next.seat : "") + ".\n" + T(next.name) + ", " + T(next.day) + ", " + T(next.time) + ".", ar: "قاعة الامتحان الجاي: " + T(next.room) + (next.seat ? " · رقمك: " + next.seat : "") + ".\n" + T(next.name) + "، " + T(next.day) + "، " + T(next.time) + "." }), acts: [openExams] };
+      return { t: T2({ en: "Next exam room: " + T(next.room) + (next.seat && signedIn() ? " · your seat: " + next.seat : "") + ".\n" + T(next.name) + ", " + T(next.day) + ", " + T(next.time) + ".", ar: "قاعة الامتحان الجاي: " + T(next.room) + (next.seat && signedIn() ? " · رقمك: " + next.seat : "") + ".\n" + T(next.name) + "، " + T(next.day) + "، " + T(next.time) + "." }), acts: [openExams] };
     }
     if (has("next exam", "next", "الجاي", "القادم", "امتى", "إمتى", "متى", "when", "امتحاني", "exam")) {
       if (!next) return { t: T2({ en: "No upcoming exam on the schedule right now.", ar: "مفيش امتحان جاي في الجدول دلوقتي." }), acts: [openExams] };
       var dd = daysTo(next.date);
-      return { t: T2({ en: "Next exam: " + T(next.name) + "\n" + T(next.day) + " · time: " + T(next.time) + " · room: " + T(next.room) + (next.seat ? " · seat: " + next.seat : "") + "\n" + (dd <= 0 ? "Today." : dd === 1 ? "Tomorrow." : dd + " days left."), ar: "الامتحان الجاي: " + T(next.name) + "\n" + T(next.day) + " · الوقت: " + T(next.time) + " · القاعة: " + T(next.room) + (next.seat ? " · رقمك: " + next.seat : "") + "\n" + (dd <= 0 ? "النهاردة." : dd === 1 ? "بكرة." : "فاضل " + dd + " يوم.") }), acts: [openExams] };
+      return { t: T2({ en: "Next exam: " + T(next.name) + "\n" + T(next.day) + " · time: " + T(next.time) + " · room: " + T(next.room) + (next.seat ? " · seat: " + next.seat : "") + "\n" + (dd <= 0 ? "Today." : dd === 1 ? "Tomorrow." : dd + " days left."), ar: "الامتحان الجاي: " + T(next.name) + "\n" + T(next.day) + " · الوقت: " + T(next.time) + " · القاعة: " + T(next.room) + (next.seat && signedIn() ? " · رقمك: " + next.seat : "") + "\n" + (dd <= 0 ? "النهاردة." : dd === 1 ? "بكرة." : "فاضل " + dd + " يوم.") }), acts: [openExams] };
     }
     if (has("schedule", "جدول", "كل الامتحانات", "all exams", "exams", "امتحانات", "الامتحانات")) {
       var lines2 = all.map(function (x) {
@@ -1292,6 +1292,8 @@
     var root = document.getElementById("chatRoot");
     if (!root) { root = document.createElement("div"); root.id = "chatRoot"; document.body.appendChild(root); }
     chatSeed();
+    var authResolved = !!(window.MNUAUTH && window.MNUAUTH.resolved && window.MNUAUTH.resolved());
+    if (authResolved && !signedIn() && st.chat.length) { st.chat = []; st.chatOpen = false; st.chatTyping = false; try { save(); } catch (e) {} }
     var msgs = st.chat.map(function (m) {
       var t = typeof m.t === "string" ? esc(m.t) : esc(T(m.t));
       var acts = (m.acts || []).map(function (a) { return '<button class="chat-act" data-go="' + a.route + '">' + esc(a.label) + "</button>"; }).join("");
