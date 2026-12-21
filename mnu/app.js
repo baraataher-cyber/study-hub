@@ -126,8 +126,8 @@
     var L2 = L();
     var subj = D.subjects.map(function (s) {
       var on = st.route === "subject/" + s.id;
-      var pd = practicalDone(s);
-      return '<button class="nav-item' + (on ? " active" : "") + '" data-go="subject/' + s.id + '"><span>' + (s.id === "prog2" ? T({ en: "Programming 2", ar: "برمجة 2" }) : T(s.name)) + '</span><span class="count' + (pd ? " done-c" : "") + '">' + (pd ? (L2 === "ar" ? "مكتمل" : "done") : pctOf(s) + "%") + "</span></button>";
+      var fin = contentDone(s);
+      return '<button class="nav-item' + (on ? " active" : "") + '" data-go="subject/' + s.id + '"><span class="sn"><span>' + (s.id === "prog2" ? T({ en: "Programming 2", ar: "\u0628\u0631\u0645\u062c\u0629 2" }) : T(s.name)) + "</span>" + exTag(s, L2 === "ar") + '</span><span class="count' + (fin ? " done-c" : "") + '">' + (fin ? (L2 === "ar" ? "\u0645\u0643\u062a\u0645\u0644" : "done") : pctOf(s) + "%") + "</span></button>";
     }).join("");
     var plan = D.plan.map(function (p) {
       return '<button class="plan-item" data-go="models"><span class="plan-num">' + p.n + '</span><span><span class="plan-t">' + T(p.name) + '</span><br><span class="plan-s">' + T(p.topic) + "</span></span></button>";
@@ -185,10 +185,10 @@
   function renderPhoneMenu() {
     var el = phoneMenuEl(), ar = L() === "ar";
     var subj = D.subjects.map(function (s) {
-      var pd = practicalDone(s);
-      return '<button class="pm-subj' + (st.route === "subject/" + s.id ? " on" : "") + '" data-go="subject/' + s.id + '"><span>' +
-        (s.id === "prog2" ? T({ en: "Programming 2", ar: "\u0628\u0631\u0645\u062c\u0629 2" }) : T(s.name)) + "</span><b>" +
-        (pd ? (ar ? "\u0645\u0643\u062a\u0645\u0644" : "done") : pctOf(s) + "%") + "</b></button>";
+      var fin = contentDone(s);
+      return '<button class="pm-subj' + (st.route === "subject/" + s.id ? " on" : "") + '" data-go="subject/' + s.id + '"><span class="pm-name"><span>' +
+        (s.id === "prog2" ? T({ en: "Programming 2", ar: "\u0628\u0631\u0645\u062c\u0629 2" }) : T(s.name)) + "</span>" + exTag(s, ar) + "</span><b>" +
+        (fin ? (ar ? "\u0645\u0643\u062a\u0645\u0644" : "done") : pctOf(s) + "%") + "</b></button>";
     }).join("");
     var nav = [
       ["home", "home", ar ? "\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629" : "Home"],
@@ -353,7 +353,7 @@
     var first = null, second = null;
     ex.forEach(function (x) {
       var s = subjById(x.sid);
-      if (!s || practicalDone(s)) return;
+      if (!s || subjectOver(s)) return;
       if (!first) first = { x: x, s: s };
       else if (!second && x.sid !== first.s.id) second = { x: x, s: s };
     });
@@ -431,13 +431,13 @@
   function viewHome() {
     var g = greeting(), ar = L() === "ar";
     var subjects = D.subjects.map(function (s) {
-      var n = counts(s), p = pctOf(s), d = doneOf(s), tot = n.l + n.sec, fin = practicalDone(s);
+      var n = counts(s), p = pctOf(s), d = doneOf(s), tot = n.l + n.sec, fin = contentDone(s);
       return '<button class="card subject-card' + (fin ? " complete" : "") + '" data-go="subject/' + s.id + '">' +
         '<div class="sc-top"><span class="kicker">' + T(s.kicker) + '</span><span class="chev">' + (fin ? '<span class="done-tag">' + (ar ? "مكتمل" : "COMPLETED") + "</span>" : "") + I.chev + "</span></div>" +
         "<h3>" + T(s.name) + "</h3>" +
         '<div class="sc-meta"><span>' + n.l + (ar ? " محاضرة" : " lectures") + '</span><i></i><span>' + n.sec + (ar ? " سكشن" : " sections") + "</span></div>" +
         (fin
-          ? '<div class="sc-done-line">' + (ar ? "العملي خلص — مش داخل في حساب التقدّم" : "Practical done — out of the progress count") + "</div>"
+          ? '<div class="sc-bar"><div class="bar"><i style="width:100%"></i></div><b>100%</b><span class="sc-done">' + d + "/" + tot + (ar ? " \u0645\u0643\u062a\u0645\u0644" : " done") + "</span></div>"
           : '<div class="sc-bar"><div class="bar"><i style="width:' + p + '%"></i></div><b>' + p + "%</b><span class=\"sc-done\">" + d + "/" + tot + (ar ? " مكتمل" : " done") + "</span></div>") +
         "</button>";
     }).join("");
@@ -662,7 +662,7 @@
     return '<div class="eyebrow">' + T(s.kicker) + " · " + (ar ? "مادة" : "SUBJECT") + "</div>" +
       '<h1 class="h">' + T(s.name) + "</h1>" +
       '<p class="sub">' + L2.length + (ar ? " محاضرة" : " lectures") + " · " + S.length + (ar ? " سكشن" : " sections") + " · " + (ar ? "الملفات من الموقع" : "files from your own hub") + "</p>" +
-      (practicalDone(s) ? '<div class="done-banner">' + I.check + "<span>" + (ar ? "العملي بتاع المادة دي خلص — الكارت في الرئيسية متعلّم كمكتمل ومش داخل في حساب التقدّم." : "This subject's practical is done — the Home card is marked completed and it is out of the progress count.") + "</span></div>" : "") +
+      (examStatus(s) ? '<div class="ex-line">' + exTag(s, ar) + "</div>" : "") +
       '<div class="subj-actions"><button class="btn btn-sm" data-labfor="' + s.id + '">' + I.code + " " + (ar ? "جرّب كود في المعمل" : "Practice in the coding lab") + "</button></div>" +
       '<div class="card prog"><div class="sc-bar"><div class="bar"><i style="width:' + pctOf(s) + '%"></i></div><b>' + pctOf(s) + '%</b><span class="sc-done">' + doneOf(s) + "/" + (L2.length + S.length) + (ar ? " مكتمل" : " done") + "</span></div>" +
       '<div class="prog-t">' + (ar ? "التقدّم ده بس اللي إنت علّمته بنفسك. علّم على أي محاضرة أو سكشن خلصته." : "This only counts what you tick yourself. Tick a lecture or a section when you finish it.") + "</div></div>" +
@@ -1109,18 +1109,39 @@
   }
 
   /* ---------- subject practical status, from the real schedule ---------- */
+  /* Two different things, kept apart: content progress (his own ticks) and the
+     exam status (from the schedule already on the hub). A passed practical is not
+     "completed" - only the ticks say that. */
+  function contentDone(s) { var n = counts(s), tot = n.l + n.sec; return tot > 0 && doneOf(s) === tot; }
+  function examOf(s, kind) {
+    var list = D.exams[kind] || [];
+    for (var i = 0; i < list.length; i++) if (subjForExam(list[i]) === s.id) return list[i];
+    return null;
+  }
+  function examWhen(e) { return e ? examDateTime(e, committeeFor(e)).getTime() : 0; }
+  function subjectOver(s) { var f = examOf(s, "final"); return !!(f && examWhen(f) < Date.now()); }
+  function examStatus(s) {
+    var fin = examOf(s, "final"), prac = examOf(s, "practical"), now = Date.now();
+    if (fin && examWhen(fin) < now) return { k: "over", ar: "\u0627\u0646\u062a\u0647\u0649", en: "Over" };
+    if (!prac) return null;
+    var w = examWhen(prac);
+    if (w < now) return { k: "prac-over", ar: "\u0627\u0646\u062a\u0647\u0649 \u0627\u0644\u0639\u0645\u0644\u064a", en: "Practical over" };
+    var d = Math.round((Date.parse(cairoDay(w) + "T00:00:00Z") - Date.parse(cairoToday() + "T00:00:00Z")) / 864e5);
+    if (d <= 0) return { k: "prac-today", ar: "\u0627\u0644\u0639\u0645\u0644\u064a \u0627\u0644\u0646\u0647\u0627\u0631\u062f\u0629", en: "Practical today" };
+    if (d === 1) return { k: "prac-tmr", ar: "\u0627\u0644\u0639\u0645\u0644\u064a \u0628\u0643\u0631\u0629", en: "Practical tomorrow" };
+    if (d <= 10) return { k: "prac-in", ar: "\u0627\u0644\u0639\u0645\u0644\u064a \u0628\u0639\u062f " + d + " \u0623\u064a\u0627\u0645", en: "Practical in " + d + " days" };
+    return null;
+  }
+  function exTag(s, ar) {
+    var e = examStatus(s);
+    return e ? '<span class="ex-tag">' + (ar ? e.ar : e.en) + "</span>" : "";
+  }
   function practicalExam(s) {
     var all = D.exams.practical;
     for (var i = 0; i < all.length; i++) if (all[i].subjId === s.id) return all[i];
     return null;
   }
-  function practicalDone(s) {
-    var e = practicalExam(s);
-    if (!e) return false;
-    var cm = committeeFor(e);
-    return examDateTime(e, cm).getTime() < Date.now();
-  }
-  function activeSubjects() { return D.subjects.filter(function (s) { return !practicalDone(s); }); }
+  function activeSubjects() { return D.subjects.filter(function (s) { return !subjectOver(s); }); }
 
   /* ---------- coding lab: real execution ---------- */
   var LAB_LANGS = [
@@ -1267,6 +1288,9 @@
   }
 
   /* ---------- real week strip + real "pick up" card ---------- */
+  function cairoDay(ts) {
+    return new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(ts));
+  }
   function cairoToday() {
     return new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
   }
@@ -1393,7 +1417,7 @@
     lines.push("Subjects, real file counts from his own hub:");
     D.subjects.forEach(function (s2) {
       var k = counts(s2), tot = k.l + k.sec;
-      lines.push("- " + T(s2.name) + ": " + k.l + " lecture files, " + k.sec + " section files, ticked " + doneOf(s2) + "/" + tot + (practicalDone(s2) ? ", practical already done so out of the progress count" : ""));
+      lines.push("- " + T(s2.name) + ": " + k.l + " lecture files, " + k.sec + " section files, ticked " + doneOf(s2) + "/" + tot);
     });
     if (st.whoPick) lines.push("A seating-list row is selected for this exam: Lab " + st.whoPick.lab + " | time " + st.whoPick.start + ". No names or seat numbers are shared with you.");
     lines.push("Pages on the site: Home, Exam schedule (with seating-list search), Coding lab (real compiler runs), six subject pages with PDFs and summaries.");
