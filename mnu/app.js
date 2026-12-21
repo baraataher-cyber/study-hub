@@ -156,7 +156,7 @@
       '<span class="box">' + (on ? I.check : "") + "</span><span>" + (ar ? "خلصت" : "Done") + "</span></button>";
   }
   function navItem(route, icon, label, badge) {
-    var on = st.route === route || (route === "web" && /^(web|models|lab|concepts)$/.test(st.route));
+    var on = st.route === route || (route === "web" && /^(web|models|lab|concepts|quiz)$/.test(st.route));
     return '<button class="nav-item' + (on ? " active" : "") + '" data-go="' + route + '">' + I[icon] + "<span>" + label + "</span>" + (badge != null ? '<span class="count">' + badge + "</span>" : "") + "</button>";
   }
   function renderSidebar() {
@@ -195,6 +195,7 @@
     lab: [{ t: { en: "DAFOUR", ar: "دافور" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "Try code", ar: "جرّب كود" } }],
     board: [{ t: { en: "DAFOUR", ar: "دافور" } }, { t: { en: "Progress", ar: "التقدّم" } }]
     ,ideas: [{ t: { en: "DAFOUR", ar: "دافور" } }, { t: { en: "Suggestions", ar: "اقتراحات" } }]
+    ,quiz: [{ t: { en: "DAFOUR", ar: "دافور" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "Revision quiz", ar: "مراجعة" } }]
   };
   function signedIn() { return !!(window.MNUAUTH && window.MNUAUTH.user && window.MNUAUTH.user()); }
   /* The owner area link exists only for the owner's account. No one else gets a
@@ -705,7 +706,8 @@
       '<h1 class="h">' + T(s.name) + "</h1>" +
       '<p class="sub">' + L2.length + (ar ? " محاضرة" : " lectures") + " · " + S.length + (ar ? " سكشن" : " sections") + " · " + (ar ? "الملفات من الموقع" : "files from your own hub") + "</p>" +
       (examStatus(s) ? '<div class="ex-line">' + exTag(s, ar) + "</div>" : "") +
-      '<div class="subj-actions"><button class="btn btn-sm" data-labfor="' + s.id + '">' + I.code + " " + (ar ? "جرّب كود في المعمل" : "Practice in the coding lab") + "</button></div>" +
+      '<div class="subj-actions"><button class="btn btn-sm" data-labfor="' + s.id + '">' + I.code + " " + (ar ? "جرّب كود في المعمل" : "Practice in the coding lab") + "</button>" +
+        (s.id === "prog2" ? '<button class="btn btn-sm" data-go="quiz">' + (ar ? "امتحن نفسك · " + ((window.MNU_QUIZ_MCQ || []).length) + " سؤال" : "Test yourself · " + ((window.MNU_QUIZ_MCQ || []).length) + " questions") + "</button>" : "") + "</div>" +
       '<div class="card prog"><div class="sc-bar"><div class="bar"><i style="width:' + pctOf(s) + '%"></i></div><b>' + pctOf(s) + '%</b><span class="sc-done">' + doneOf(s) + "/" + (L2.length + S.length) + (ar ? " مكتمل" : " done") + "</span></div>" +
       '<div class="prog-t">' + (ar ? "التقدّم ده بس اللي إنت علّمته بنفسك. علّم على أي محاضرة أو سكشن خلصته." : "This only counts what you tick yourself. Tick a lecture or a section when you finish it.") + "</div></div>" +
       '<div class="section-head"><h2>' + (ar ? "المحاضرات" : "LECTURES") + '</h2><span class="meta">' + L2.length + (ar ? " محاضرة" : " lectures") + "</span></div>" + lecBlock +
@@ -1652,6 +1654,7 @@
     else if (base === "lab") v.innerHTML = viewLab();
     else if (base === "board") v.innerHTML = (window.MNU_XP_VIEW ? window.MNU_XP_VIEW() : viewHome());
     else if (base === "ideas") v.innerHTML = (window.MNU_IDEAS_VIEW ? window.MNU_IDEAS_VIEW() : viewHome());
+    else if (base === "quiz") v.innerHTML = (window.MNU_QUIZ_VIEW ? window.MNU_QUIZ_VIEW() : viewHome());
     else if (base === "subject") v.innerHTML = viewSubject(st.route.split("/")[1]);
     else v.innerHTML = viewHome();
     renderChat();
@@ -1660,6 +1663,7 @@
     ensureSeats();
     if (window.MNU_XP_AFTER_RENDER) { try { window.MNU_XP_AFTER_RENDER(); } catch (e) {} }
     if (window.MNU_IDEAS_AFTER_RENDER) { try { window.MNU_IDEAS_AFTER_RENDER(); } catch (e) {} }
+    if (window.MNU_QUIZ_AFTER_RENDER) { try { window.MNU_QUIZ_AFTER_RENDER(); } catch (e) {} }
     window.scrollTo(0, 0);
   }
 
