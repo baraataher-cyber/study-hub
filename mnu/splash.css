@@ -1,0 +1,16 @@
+/* ---------- the splash: the site waking up, once per session ---------- */
+.splash{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:var(--paper);
+  pointer-events:none;opacity:1;transition:opacity .26s ease}
+.splash.out{opacity:0}
+.splash-in{display:flex;align-items:center;gap:var(--s5);opacity:0;animation:splashIn .24s ease forwards}
+html[dir="rtl"] .splash-in{flex-direction:row-reverse}
+.splash-figure{display:block;height:min(360px,52vh);width:auto}
+.splash-lock{display:flex;flex-direction:column;align-items:center;gap:var(--s2)}
+.splash-mark{width:56px;height:56px;color:var(--green)}
+.splash-mark svg{width:100%;height:100%;display:block}
+.splash-word [lang="en"]{display:none}
+html[dir="ltr"] .splash-word [lang="ar"]{display:none}
+html[dir="ltr"] .splash-word [lang="en"]{display:inline}
+.splash-word{font-family:"Alexandria",var(--sans);font-size:26px;font-weight:600;color:var(--ink);line-height:32px}
+@keyframes splashIn{to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.splash{display:none}.splash-in{animation:none;opacity:1}}
