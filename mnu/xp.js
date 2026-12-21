@@ -68,13 +68,11 @@
   }
   function t(en, a) { return ar() ? a : en; }
   var AR_D = ["\u0660", "\u0661", "\u0662", "\u0663", "\u0664", "\u0665", "\u0666", "\u0667", "\u0668", "\u0669"];
+  /* Western digits, same set as the rest of the site. */
   function num(n) {
-    var s = String(Math.max(0, Math.round(n)));
-    if (!ar()) return s;
-    var out = "", i;
-    for (i = 0; i < s.length; i++) out += AR_D[+s.charAt(i)] || s.charAt(i);
-    return out;
+    return String(Math.max(0, Math.round(n)));
   }
+
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -86,7 +84,7 @@
      Same idea as a counter in a shipped product: the change reads as movement,
      not as a jump. */
   function digitColumn(d, active) {
-    var chars = ar() ? AR_D : ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
+    var chars = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
     var cells = chars.map(function (c) { return '<span class="xpn-s">' + c + "</span>"; }).join("");
     return '<span class="xpn-d" data-d="' + d + '"><span class="xpn-col" style="transform:translateY(' + (-d * 10) + '%)">' + cells + "</span></span>";
   }

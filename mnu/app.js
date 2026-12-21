@@ -75,9 +75,11 @@
     var m = /\.([A-Za-z0-9]+)$/.exec(String(name || "")), e = m ? m[1].toLowerCase() : "";
     return FILE_KINDS[e] || [e ? e.toUpperCase() : "ملف", e ? e.toUpperCase() : "file", 1];
   }
-  function digits(v, ar) {
-    var s = String(v);
-    return ar ? s.replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }) : s;
+  /* One set of digits across the whole site: Western. A few places used to
+     switch to Arabic-Indic (٠١٢٣) while everything else stayed Western, so the
+     page mixed two systems. */
+  function digits(v) {
+    return String(v);
   }
   function bytes(b, ar) {
     var mb = b / 1048576;
