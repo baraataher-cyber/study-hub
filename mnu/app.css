@@ -783,3 +783,6 @@ html[data-theme=dark] .wel-go{color:#10201A}
 .ex-line{margin:8px 0 0}
 .ex-line .ex-tag{font-size:11px;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
 .ex-line .ex-tag:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--green);display:inline-block}
+
+/* lab run: the cancel button sits under the "running" line */
+.out-cancel{margin-top:10px}

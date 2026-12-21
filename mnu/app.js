@@ -595,7 +595,7 @@
     var right = isHtml
       ? '<div class="preview-col"><div class="pv"><div class="pv-top"><div class="dots"><i></i><i></i><i></i></div><span class="url">localhost:3000</span><button class="icon-btn" style="width:22px;height:22px;border:0;background:none" id="reloadPv">' + I.refresh + '</button></div><iframe class="pv-frame" id="pvFrame" sandbox="allow-same-origin"></iframe><div class="pv-foot"><i class="dot"></i>' + (ar ? "معاينة" : "Preview") + '<span class="right">' + I.check + " " + (ar ? "صحّح شغلي" : "Check my work") + "</span></div></div>" +
         '<div class="checks" id="checks"></div>' +
-        '<div class="out" id="labOut"><div class="out-note">' + (ar ? "المعاينة على اليمين بتستخدم HTML و CSS بتوعك." : "The preview on the right uses your own HTML and CSS.") + "</div></div></div>"
+        '<div class="out" id="labOut"><div class="out-note">' + (ar ? "المعاينة على الشمال بتستخدم HTML و CSS بتوعك." : "The preview on the right uses your own HTML and CSS.") + "</div></div></div>"
       : '<div class="preview-col"><div class="out tall" id="labOut"><div class="out-note">' + (ar ? "اضغط تشغيل عشان تشوف الناتج الحقيقي." : "Press Run to see the real output.") + "</div></div>" +
         (id === "sql" ? '<div class="note warn">' + I.info + " " + (ar ? "ده SQLite شغّال في المتصفح، مش SQL Server بتاع الكورس. الـ SQL الأساسي زي ما هو، بس أنواع البيانات وبعض الدوال مختلفة." : "This is SQLite running in your browser, not the SQL Server your course uses. Core SQL is the same, but data types and some functions differ.") + "</div>" : "") +
         "</div>";
@@ -681,7 +681,7 @@
     }).join("");
     var passed = result ? D.checks.filter(function (c) { return c.test(st.lab); }).length : 0;
     if (result && passed === D.checks.length && window.MNU_XP_LAB_PASS) { try { window.MNU_XP_LAB_PASS(String(st.lab.html || "") + "\u0000" + String(st.lab.css || "")); } catch (e) {} }
-    box.innerHTML = '<div class="head">' + I.check + " " + (ar ? "المتطلبات" : "Requirements") + "<b>" + (result ? passed + " / " + D.checks.length : "— / " + D.checks.length) + "</b></div>" + rows;
+    box.innerHTML = '<div class="head">' + I.check + " " + (ar ? "المتطلبات" : "Requirements") + "<b>" + (result ? passed + " / " + D.checks.length : (ar ? "لسه مااتفحصتش" : "not checked yet")) + "</b></div>" + rows;
   }
   function updatePreview() {
     var f = document.getElementById("pvFrame");
@@ -1230,8 +1230,9 @@
     }
     return list.filter(function (x) { return x.language === lang; })[0] || null;
   }
-  function wbRun(spec, code) {
-    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+  var RUN_CTL = null;
+  function wbRun(spec, code, ctlIn) {
+    var ctrl = ctlIn || (typeof AbortController !== "undefined" ? new AbortController() : null);
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 60000) : null;
     return wbList().then(function (list) {
       var comp = wbPick(list, spec.wb);
@@ -1262,16 +1263,31 @@
     if (!out) return;
     var code = labCode(id);
     if (window.MNU_LABKIT && window.MNU_LABKIT.preRun) window.MNU_LABKIT.preRun(code, id, ar);
-    if (spec.wb === null && id !== "sql") { out.innerHTML = '<div class="out-note">' + (ar ? "شوف المعاينة على اليمين." : "Use the preview on the right.") + "</div>"; return; }
+    if (spec.wb === null && id !== "sql") { out.innerHTML = '<div class="out-note">' + (ar ? "شوف المعاينة على الشمال." : "Use the preview on the right.") + "</div>"; return; }
     var t0 = performance.now();
-    out.innerHTML = '<div class="out-note running">' + (ar ? "بيتشغّل…" : "Running…") + "</div>";
-    var p = id === "sql" ? sqlRun(code) : wbRun(spec, code);
+    RUN_CTL = typeof AbortController !== "undefined" ? new AbortController() : null;
+    function stage(txt) { var n = out.querySelector(".out-note"); if (n) n.textContent = txt; }
+    out.innerHTML = '<div class="out-note running">' + (id === "sql"
+      ? (ar ? "بنشغّل الاستعلام على SQLite اللي في المتصفح…" : "Running the query on the SQLite in your browser…")
+      : (ar ? "بنجيب المترجم من Wandbox…" : "Fetching a compiler from Wandbox…")) + "</div>" +
+      '<button type="button" class="btn btn-sm out-cancel" id="labCancel">' + (ar ? "إلغاء التشغيل" : "Cancel the run") + "</button>";
+    var cancelBtn = document.getElementById("labCancel");
+    if (cancelBtn) cancelBtn.onclick = function () {
+      if (RUN_CTL) { try { RUN_CTL.abort(); } catch (e) {} }
+      out.innerHTML = '<div class="out-note">' + (ar ? "اتلغى التشغيل. الكود بتاعك زي ما هو." : "Run cancelled. Your code is exactly as you left it.") + "</div>";
+    };
+    if (id !== "sql") setTimeout(function () {
+      if (!document.getElementById("labCancel")) return;
+      stage(ar ? "بنبعت الكود وبنستنى الناتج… الخدمة بتاخد حوالي 10 لـ 20 ثانية" : "Sending your code and waiting for the result… the service takes about 10 to 20 seconds");
+    }, 2200);
+    var p = id === "sql" ? sqlRun(code) : wbRun(spec, code, RUN_CTL);
     p.then(function (r) {
       var ms = Math.round(performance.now() - t0);
       st.runOut = { id: id, ms: ms, code: r.code };
       renderRunOut(out, id, r, ms, spec);
     }).catch(function (err) {
       var msg = String((err && err.message) || err);
+      if (/abort/i.test(msg)) return; /* the student cancelled it; the message is already there */
       var why = /rate-limited|429/.test(msg)
         ? (ar ? "خدمة التشغيل مشغولة دلوقتي (rate limit). الكود بتاعك محفوظ زي ما هو." : "The run service is rate-limited right now. Your code is kept exactly as you typed it.")
         : (ar ? "مش قادر أوصل لخدمة التشغيل. الكود بتاعك محفوظ زي ما هو." : "Could not reach the run service. Your code is kept exactly as you typed it.");
