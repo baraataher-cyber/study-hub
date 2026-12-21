@@ -527,7 +527,7 @@ const SUBJ_CONTENT = [
     "n": 3,
     "title": "Chapter 3",
     "pdf": "/study-hub/mnu/files/discrete/DS--Ch%233.pdf",
-    "sum": null
+    "sum": "/study-hub/mnu/files/discrete/ch3-summary.html"
    }
   ],
   "sections": []

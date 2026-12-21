@@ -146,7 +146,7 @@
   function markBtn(sid, kind, n, ar) {
     var on = isMarked(sid, kind, n);
     return '<button class="mark' + (on ? " on" : "") + '" data-mark="' + kind + ":" + n + '" aria-pressed="' + (on ? "true" : "false") + '">' +
-      '<span class="box">' + (on ? I.check : "") + "</span><span>" + (ar ? "خلصت" : "Done") + "</span></button>";
+      '<span class="box">' + (on ? I.check : "") + "</span><span>" + (on ? (ar ? "خلصت" : "Done") : (ar ? "علّم خلصت" : "Mark done")) + "</span></button>";
   }
   function navItem(route, icon, label, badge) {
     var on = st.route === route || (route === "web" && /^(web|models|lab|concepts|quiz)$/.test(st.route));
