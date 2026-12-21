@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<meta content="#0a0f1e" name="theme-color"/>
+<title>Lecture 2: ER to Relational Mapping · Study Hub</title>
+<style>
+:root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 64px}
+a{color:var(--accent)}
+.back{display:inline-block;text-decoration:none;color:var(--dim);font-size:.9rem;padding:6px 0}
+.sub{color:var(--dim);font-size:.85rem;margin:10px 0 0}
+h1{font-size:1.45rem;margin:4px 0 0;line-height:1.3}
+h1 small{display:block;font-size:.95rem;color:var(--dim);font-weight:400;margin-top:4px}
+.star{background:var(--goldbg);border:1px solid var(--gold);border-radius:16px;padding:16px;margin:20px 0 8px;box-shadow:0 0 0 4px rgba(251,191,36,.06)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:#0a0f1e;background:var(--gold);border-radius:999px;padding:3px 10px}
+.star .en{font-size:1.08rem;font-weight:600;margin:12px 0 0;color:#fff8e6}
+.ar{direction:rtl;text-align:right;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--dim);margin:6px 0 0}
+.star .ar{color:#f3e2b6;font-size:1rem}
+h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:28px 0 8px}
+ol.pts{list-style:none;counter-reset:p;padding:0;margin:0}
+ol.pts li{counter-increment:p;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 46px;margin:10px 0;position:relative}
+ol.pts li::before{content:counter(p);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.pts b{display:block;font-size:1rem;margin-bottom:2px}
+ol.pts .en{margin:0;font-size:.95rem}
+ol.pts .ar{font-size:.92rem;margin-top:4px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.ex p{margin:6px 0 0;font-size:.95rem}
+.ex .q{color:var(--dim);font-size:.85rem;margin:0}
+.ex .a{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:#0e1730;border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;font-size:.92rem}
+ul.chk{padding:0;margin:0;list-style:none}
+ul.chk li{padding:8px 0 8px 26px;position:relative;border-bottom:1px solid #1b2850;font-size:.95rem}
+ul.chk li:last-child{border-bottom:0}
+ul.chk li::before{content:"☐";position:absolute;left:2px;top:7px;color:var(--accent)}
+footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
+footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
+footer a.hub{background:#1d2b57;color:var(--txt)}
+</style>
+<style id="bil-style">
+/* ---- bilingual separation layer (EN / AR) ---- */
+[data-bil]{unicode-bidi:isolate}
+[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,#fbbf24);
+  background:color-mix(in srgb, var(--bil-ar,#fbbf24) 7%, transparent);
+  padding:9px 12px 9px 10px;border-radius:12px;margin:10px 0}
+[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
+  background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
+  padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
+[data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+[data-bil="en"][data-bil-lab]::before{content:"EN";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.12em;color:var(--bil-en,#4f8cff);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",system-ui,Arial,sans-serif}
+bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8cff) 16%, transparent);
+  border-radius:4px;padding:0 3px;font-style:normal}
+bdi.bil-nw{white-space:nowrap}
+h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
+  font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
+td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
+@media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
+</style></head>
+<body>
+<div class="wrap">
+<a class="back" href="../../index.html">← Study Hub</a>
+<p class="sub" data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">Database Management · </bdi>قواعد البيانات</p>
+<h1>Lecture 2<span class="bil-h-ar" dir="rtl" lang="ar">ER to Relational Mapping المحاضرة 2 · تحويل الـ ERD لجداول</span></h1>
+<section class="star">
+<span class="tag">أهم حاجة في المحاضرة · the one thing</span>
+<p class="en" data-bil="en" data-bil-lab="1">The whole lecture is one rule: 1:N puts the foreign key on the N side, and M:N always creates a new table with both keys in it.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">المحاضرة كلها قاعدة واحدة: في<bdi class="bil-en bil-nw" dir="ltr"> 1:N </bdi>المفتاح الأجنبي بيروح على ناحية الـ<bdi class="bil-en bil-nw" dir="ltr"> N</bdi>، وفي<bdi class="bil-en bil-nw" dir="ltr"> M:N </bdi>لازم جدول جديد فيه مفتاحين الاتنين.</p>
+</section>
+<h2>key points<span class="bil-h-ar" dir="rtl" lang="ar">أهم النقاط</span></h2>
+<ol class="pts">
+<li><b>Regular entities</b><p class="en" data-bil="en" data-bil-lab="1">One table per strong entity, and choose one of its key attributes as the primary key. The PK must be stable and must identify each row uniquely.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">جدول لكل كيان قوي، وواحد من مفاتيحه يبقى<bdi class="bil-en" dir="ltr"> primary key. </bdi>المفتاح لازم يكون ثابت وفريد.</p></li>
+<li><b>Primary vs. foreign key</b><p class="en" data-bil="en" data-bil-lab="1">A primary key identifies a row inside its own table and cannot repeat or be null. A foreign key references a key in another table, and repetition is expected.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الـ<bdi class="bil-en bil-nw" dir="ltr"> PK </bdi>بيعرّف الصف جوه جدوله ومش بيتكرر، والـ<bdi class="bil-en bil-nw" dir="ltr"> FK </bdi>بيشاور على مفتاح في جدول تاني وطبيعي يتكرر.</p></li>
+<li><b>Weak entities</b><p class="en" data-bil="en" data-bil-lab="1">New table, add the owner's key as a foreign key, and the primary key is that foreign key plus the weak entity's partial key.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">جدول جديد + مفتاح المالك كـ<bdi class="bil-en bil-nw" dir="ltr"> FK</bdi>، والـ<bdi class="bil-en" dir="ltr"> PK = </bdi>الـ<bdi class="bil-en" dir="ltr"> FK + </bdi>المفتاح الجزئي.</p></li>
+<li><b>1:1 mapping, three cases</b><p class="en" data-bil="en" data-bil-lab="1">Both sides mandatory: merge into one table. One mandatory and one optional: put the FK in the mandatory table as NOT NULL. Both optional: a third table with both keys.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الاتنين إجباري: دمج. واحد إجباري: الـ<bdi class="bil-en bil-nw" dir="ltr"> FK </bdi>في جدول الإجباري. الاتنين اختياري: جدول تالت.</p></li>
+<li><b>1:N and M:N</b><p class="en" data-bil="en" data-bil-lab="1">1:N: take the PK of the 1 side and add it as an FK to the N side, plus any relationship attributes there. M:N: always a new bridge table with both FKs, and its PK is usually their combination.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">1:N </bdi>الـ<bdi class="bil-en bil-nw" dir="ltr"> FK </bdi>على ناحية<bdi class="bil-en" dir="ltr"> N. M:N </bdi>جدول وسيط فيه المفتاحين، والـ<bdi class="bil-en bil-nw" dir="ltr"> PK </bdi>عادةً الاتنين مع بعض.</p></li>
+<li><b>Multi-valued and N-ary</b><p class="en" data-bil="en" data-bil-lab="1">Never put several values in one column: a multi-valued attribute gets its own table (FK + the value). An N-ary relationship (three or more entities) also gets its own table with every participating key as an FK.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">ممنوع أكتر من قيمة في عمود واحد: جدول خاص للـ<bdi class="bil-en bil-nw" dir="ltr"> multi-valued. </bdi>والعلاقة التلاتية<bdi class="bil-en bil-nw" dir="ltr"> (N-ary) </bdi>برضه جدول خاص بكل المفاتيح.</p></li>
+</ol>
+<h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
+<div class="ex"><p class="q">Map STUDENT M:N COURSE with a grade</p><p class="a">STUDENT(StudentID PK, Name)
+COURSE(CourseID PK, CName)
+ENROLLMENT(StudentID FK, CourseID FK, Grade)
+           PK = (StudentID, CourseID)
+
+The relationship attribute Grade goes into the bridge table.</p></div>
+<h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
+<ul class="chk">
+<li data-bil="ar" dir="rtl" lang="ar">أحوّل<bdi class="bil-en bil-nw" dir="ltr"> 1:N </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> M:N </bdi>لجداول بالـ<bdi class="bil-en bil-nw" dir="ltr"> FK </bdi>في المكان الصح</li>
+<li data-bil="ar" dir="rtl" lang="ar">أحدد الـ<bdi class="bil-en bil-nw" dir="ltr"> PK </bdi>في كيان ضعيف</li>
+<li data-bil="ar" dir="rtl" lang="ar">أقرر إمتى أدمج وإمتى أعمل جدول تالت في 1:1</li>
+</ul>
+<footer>
+<a class="pdf" href="../../files/db/lec2.pdf">محاضرة PDF</a>
+<a class="hub" href="../../index.html">كل المواد</a>
+</footer>
+</div>
+</body>
+</html>
