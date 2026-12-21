@@ -61,7 +61,7 @@
     });
     if (name === 'ideas') loadIdeas();
     if (name === 'seats') loadSeats();
-    if (name === 'live') { renderLive(); startLive(); }
+    if (name === 'live') { renderLive(); startLive(); } else { stopLive(); }
   }
   function bindTab(id, name) {
     const btn = el(id);
@@ -143,7 +143,10 @@
       return li;
     }));
     box.hidden = !live.length;
-    if (empty) empty.hidden = !!live.length;
+    if (empty) {
+      empty.hidden = !!live.length;
+      if (!live.length) empty.textContent = 'مفيش حد لايف دلوقتي · اتأكدنا ' + clock.format(now);
+    }
     text('tabLiveN', live.length ? number.format(live.length) : '');
     paintLiveCount();
   }
@@ -465,6 +468,7 @@
   bindTab('tabStudents', 'students');
   bindTab('tabIdeas', 'ideas');
   bindTab('tabSeats', 'seats');
+  bindTab('tabLive', 'live');
 
   window.MNU_OWNER_PAINT = syncAccount;
   syncAccount();
