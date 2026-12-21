@@ -63,6 +63,25 @@
     return '<div class="ring' + (small ? " small" : "") + '" style="--p:' + pct + '"><div>' + label + "</div></div>";
   }
   function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  /* what a file really is, and whether tapping it opens or downloads it */
+  var FILE_KINDS = { pdf:["ملف PDF","PDF",0], html:["صفحة","page",0], htm:["صفحة","page",0],
+    txt:["ملف نصي","text file",0], jpg:["صورة","image",0], jpeg:["صورة","image",0], png:["صورة","image",0],
+    pkt:["ملف Packet Tracer","Packet Tracer file",1], pkz:["ملف Packet Tracer","Packet Tracer file",1],
+    docx:["مستند Word","Word document",1], doc:["مستند Word","Word document",1],
+    zip:["ملف مضغوط","zip file",1], pptx:["عرض","slides",1] };
+  function kindOf(name) {
+    var m = /\.([A-Za-z0-9]+)$/.exec(String(name || "")), e = m ? m[1].toLowerCase() : "";
+    return FILE_KINDS[e] || [e ? e.toUpperCase() : "ملف", e ? e.toUpperCase() : "file", 1];
+  }
+  function digits(v, ar) {
+    var s = String(v);
+    return ar ? s.replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }) : s;
+  }
+  function bytes(b, ar) {
+    var mb = b / 1048576;
+    var s = mb >= 1 ? (Math.round(mb * 10) / 10) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
+    return digits(s, ar);
+  }
   function cd(iso) {
     var ms = new Date(iso).getTime() - Date.now();
     if (ms <= 0) return null;
@@ -644,10 +663,14 @@
       if (!list.length) return "";
       return '<div class="section-head"><h2>' + title + '</h2><span class="meta">' + list.length + (ar ? " ملف" : " items") + "</span></div>" +
         '<div class="grid-3">' + list.map(function (x) {
-          var isPdf = /\.pdf$/i.test(x.n);
-          return '<a class="card extra-card" href="' + x.u + '" target="_blank" rel="noopener">' +
+          var isPdf = /\.pdf$/i.test(x.n), k = kindOf(x.n);
+          var bits = [ar ? k[0] : k[1]];
+          if (x.s) bits.push(bytes(x.s, ar));
+          if (x.p) bits.push(digits(x.p, ar) + (ar ? " صفحة" : " pages"));
+          if (k[2]) bits.push(ar ? "ينزّل" : "downloads");
+          return '<a class="card extra-card" href="' + x.u + '" target="_blank" rel="noopener"' + (k[2] ? " download" : "") + ">" +
             '<span class="ico">' + (isPdf ? I.file : I.book) + "</span>" +
-            "<span><b>" + esc(x.n) + "</b><i>" + (isPdf ? (ar ? "ملف PDF" : "PDF") : (ar ? "صفحة" : "page")) + "</i></span>" +
+            "<span><b>" + esc(x.n) + "</b><i>" + esc(bits.join(" · ")) + "</i></span>" +
             '<span class="chev">' + I.ext + "</span></a>";
         }).join("") + "</div>";
     }
