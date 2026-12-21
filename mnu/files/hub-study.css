@@ -52,3 +52,6 @@ hr{border-color:var(--line)}
 h1,h2,h3,h4,h5,h6{color:var(--ink)!important}
 .notice,.warn,.alert{color:var(--tan)!important}
 main small,.wrap small,small.lbl{color:var(--muted)!important}
+/* pages that open with a green header band: their header text stays light */
+.top,.top *,.hero,.hero *,.band,.band *{color:#fff!important}
+.top small,.top .muted,.top .sub{color:rgba(255,255,255,.84)!important}
