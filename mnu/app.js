@@ -81,6 +81,27 @@
   function digits(v) {
     return String(v);
   }
+  /* Arabic counts agree with the number: 1 and 2 are the word alone, 3–10 take
+     the plural (محاضرات / ساعات / أيام), 11 and up go back to the singular. */
+  var COUNT_WORDS = {
+    lec: { ar: ["محاضرة", "محاضرتين", "محاضرات", "محاضرة"], en: ["lecture", "lectures"] },
+    sec: { ar: ["سكشن", "سكشنين", "سكاشن", "سكشن"], en: ["section", "sections"] },
+    hr: { ar: ["ساعة", "ساعتين", "ساعات", "ساعة"], en: ["hour", "hours"] },
+    day: { ar: ["يوم", "يومين", "أيام", "يوم"], en: ["day", "days"] }
+  };
+  function countWord(n, kind, isAr) {
+    var w = COUNT_WORDS[kind] || COUNT_WORDS.lec;
+    n = Number(n) || 0;
+    if (!isAr) return n === 1 ? w.en[0] : w.en[1];
+    if (n === 1) return w.ar[0];
+    if (n === 2) return w.ar[1];
+    return n >= 3 && n <= 10 ? w.ar[2] : w.ar[3];
+  }
+  function count(n, kind, isAr) {
+    n = Number(n) || 0;
+    if (isAr && (n === 1 || n === 2)) return countWord(n, kind, true);
+    return digits(n) + " " + countWord(n, kind, isAr);
+  }
   function bytes(b, ar) {
     var mb = b / 1048576;
     var s = mb >= 1 ? (Math.round(mb * 10) / 10) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
@@ -97,7 +118,7 @@
      start time, so those exams count in days only. */
   function timeKnown(e) {
     var t = e && e.time ? T(e.time) : "";
-    return !!t && !/not announced|لم يعلن/i.test(t);
+    return !!t && !/not announced|لم يعلن|متعلنش/i.test(t);
   }
   function hourNow() {
     return Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hour12: false, timeZone: "Africa/Cairo" }).format(new Date()));
@@ -435,7 +456,7 @@
     var rest = !all.length
       ? (ar ? "خلصت كل المحاضرات والسكاشن" : "All lectures and sections ticked")
       : (ar
-        ? "فاضل " + all.length + (nLec && nSec ? " محاضرة وسكشن" : (nLec ? (nLec === 1 ? " محاضرة" : " محاضرات") : (nSec === 1 ? " سكشن" : " سكشن")))
+        ? "فاضل " + (nLec && nSec ? digits(all.length) + " محاضرة وسكشن" : count(nLec || nSec, nLec ? "lec" : "sec", true))
         : all.length + (nLec && nSec ? " lectures and sections left" : (nLec ? (nLec === 1 ? " lecture left" : " lectures left") : (nSec === 1 ? " section left" : " sections left"))));
     var head = '<button class="plan-toggle" data-plan="toggle" aria-expanded="' + (open ? "true" : "false") + '">' +
       '<span class="plan-ico">' + I.check + "</span>" +
@@ -477,8 +498,8 @@
     var when = T(e.day) + " · " + (cm ? "<bdi>" + cm.start + (cm.end ? "–" + cm.end : "") + "</bdi>" : "<bdi>" + T(e.time) + "</bdi>");
     var where = cm ? (ar ? "معمل " : "Lab ") + cm.lab + " · " + (ar ? "رقم " : "No. ") + cm.n : T(e.room);
     var left = (!cm && !timeKnown(e))
-      ? (days <= 0 ? (ar ? "النهاردة" : "Today") : (ar ? "فاضل " + days + " يوم" : days + "d left"))
-      : (soon ? (ar ? "فاضل " + hours + " ساعة" : hours + "h left") : (ar ? "فاضل " + days + " يوم" : days + "d left"));
+      ? (days <= 0 ? (ar ? "النهاردة" : "Today") : (ar ? "فاضل " + count(days, "day", true) : digits(days) + "d left"))
+      : (soon ? (ar ? "فاضل " + count(hours, "hr", true) : digits(hours) + "h left") : (ar ? "فاضل " + count(days, "day", true) : digits(days) + "d left"));
     var sid = subjForExam(e), sObj = sid ? D.subjects.filter(function (s) { return s.id === sid; })[0] : null;
     var cta = sObj ? '<button class="btn btn-primary btn-sm" data-go="subject/' + sid + '">' + (ar ? "افتح مادة " + T(sObj.short) : "Open the material") + " " + I.arrow + "</button>" : "";
     return '<div class="card exam-card" style="margin-top:var(--s5)">' +
@@ -501,7 +522,7 @@
       var n = counts(s), d = doneOf(s), tot = n.l + n.sec, fin = contentDone(s), pct = pctOf(s);
       return '<button class="card subj-row" data-go="subject/' + s.id + '">' +
         '<span class="sr-ico">' + I.book + "</span>" +
-        '<span class="sr-main"><b>' + T(s.name) + "</b><i>" + n.l + (ar ? " محاضرة" : " lectures") + " · " + n.sec + (ar ? " سكشن" : " sections") + " · " +
+        '<span class="sr-main"><b>' + T(s.name) + "</b><i>" + count(n.l, "lec", ar) + " · " + (n.sec ? count(n.sec, "sec", ar) + " · " : "") +
           (fin ? (ar ? "مكتمل" : "complete") : d + "/" + tot + (ar ? " مكتمل" : " done")) +
           (soonIds[s.id] ? ' <span class="sr-tag">' + (ar ? "امتحان قريب" : "exam soon") + "</span>" : "") + "</i></span>" +
         '<span class="sr-pct' + (fin ? " done" : "") + '">' + (fin ? (ar ? "مكتمل" : "done") : pct + "%") + "</span>" +
@@ -618,7 +639,12 @@
       return '<div class="card exam' + (past ? " done" : next ? " next" : "") + '">' +
         '<div class="top"><span class="date">' + I.cal + " " + T(e.day) + '</span><span class="badge">' + badge + "</span></div>" +
         "<h3>" + T(e.name) + "</h3>" +
-        (c ? '<div class="countdown">' + I.clock + " " + label + '<span class="v"><b>' + c.d + '</b><span>' + (ar ? "يوم" : "days") + "</span>" + ((cm || timeKnown(e)) ? '<b>' + c.h + '</b><span>' + (ar ? "ساعة" : "hours") + "</span>" : "") + "</span></div>" : "") +
+        (c ? (function () {
+          var showH = !!(cm || timeKnown(e));
+          var bits = ["<b>" + digits(c.d) + "</b><span>" + countWord(c.d, "day", ar) + "</span>"];
+          if (showH) bits.push((ar ? '<em class="cnt-and">و</em>' : "") + "<b>" + digits(c.h) + "</b><span>" + countWord(c.h, "hr", ar) + "</span>");
+          return '<div class="countdown">' + I.clock + " " + label + '<span class="v">' + bits.join("") + "</span></div>";
+        })() : "") +
         facts + "</div>";
     }).join("");
     return '<div class="eyebrow">' + (ar ? "مواعيد الامتحانات" : "ASSESSMENT CALENDAR") + "</div>" +
@@ -755,7 +781,7 @@
     var lecBlock = L2.length ? '<div class="grid-3">' + lecCards + "</div>" : '<div class="card empty-note">' + I.info + "<p>" + (ar ? "مفيش محاضرات مرفوعة للمادة دي." : "No lecture files for this subject yet.") + "</p></div>";
     return '<div class="eyebrow">' + T(s.kicker) + " · " + (ar ? "مادة" : "SUBJECT") + "</div>" +
       '<h1 class="h">' + T(s.name) + "</h1>" +
-      '<p class="sub">' + L2.length + (ar ? " محاضرة" : " lectures") + " · " + S.length + (ar ? " سكشن" : " sections") + " · " + (ar ? "الملفات من الموقع" : "files from your own hub") + "</p>" +
+      '<p class="sub">' + count(L2.length, "lec", ar) + " · " + (S.length ? count(S.length, "sec", ar) + " · " : "") + (ar ? "الملفات من الموقع" : "files from your own hub") + "</p>" +
       (examStatus(s) ? '<div class="ex-line">' + exTag(s, ar) + "</div>" : "") +
       '<div class="subj-actions"><button class="btn btn-sm" data-labfor="' + s.id + '">' + I.code + " " + (ar ? "جرّب كود في المعمل" : "Practice in the coding lab") + "</button>" +
         (s.id === "prog2" ? '<button class="btn btn-sm" data-go="quiz">' + (ar ? "امتحن نفسك · " + ((window.MNU_QUIZ_MCQ || []).length) + " سؤال" : "Test yourself · " + ((window.MNU_QUIZ_MCQ || []).length) + " questions") + "</button>" +
@@ -766,8 +792,8 @@
       '<div class="prog-t">' + (ar ? "التقدّم ده بس اللي إنت علّمته بنفسك. علّم على أي محاضرة أو سكشن خلصته." : "This only counts what you tick yourself. Tick a lecture or a section when you finish it.") + "</div></div>" +
       subjTip(s, ar) +
       pinnedBlock +
-      '<div class="section-head"><h2>' + (ar ? "المحاضرات" : "LECTURES") + '</h2><span class="meta">' + L2.length + (ar ? " محاضرة" : " lectures") + "</span></div>" + lecBlock +
-      '<div class="section-head"><h2>' + (ar ? "السكاشن" : "SECTIONS") + '</h2><span class="meta">' + S.length + (ar ? " سكشن" : " sections") + "</span></div>" + secBlock +
+      '<div class="section-head"><h2>' + (ar ? "المحاضرات" : "LECTURES") + '</h2>' + (L2.length ? '<span class="meta">' + count(L2.length, "lec", ar) + "</span>" : "") + "</div>" + lecBlock +
+      '<div class="section-head"><h2>' + (ar ? "السكاشن" : "SECTIONS") + '</h2>' + (S.length ? '<span class="meta">' + count(S.length, "sec", ar) + "</span>" : "") + "</div>" + secBlock +
       extrasBlock;
   }
 
@@ -1606,7 +1632,7 @@
     }
 
     return '<div class="section-head"><h2>' + (ar ? (started ? "كمّل من حيث وقفت" : "ابدأ من هنا") : (started ? "CONTINUE WHERE YOU LEFT OFF" : "START HERE")) + "</h2></div>" +
-      '<div class="card continue"><div class="cont-main"><div class="k">' + T(s.name) + " · " + n.l + (ar ? " محاضرة" : " lectures") + " · " + n.sec + (ar ? " سكشن" : " sections") + "</div>" +
+      '<div class="card continue"><div class="cont-main"><div class="k">' + T(s.name) + " · " + count(n.l, "lec", ar) + " · " + (n.sec ? count(n.sec, "sec", ar) : "") + "</div>" +
       "<h3>" + title + "</h3>" +
       '<div class="s">' + sub + "</div></div>" +
       '<div class="right">' + cta +

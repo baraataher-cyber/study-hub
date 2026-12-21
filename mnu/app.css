@@ -951,3 +951,6 @@ html[dir="rtl"] .arw{transform:scaleX(-1)}
   .ask-btn{width:34px;height:34px;padding:0;justify-content:center;border-radius:50%}
   .ask-btn span{display:none}
 }
+
+/* the "and" between the two countdown numbers */
+.countdown .v .cnt-and{font-style:normal;font-size:10px;color:var(--faint);margin:0 1px}
