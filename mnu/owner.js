@@ -61,7 +61,7 @@
     });
     if (name === 'ideas') loadIdeas();
     if (name === 'seats') loadSeats();
-    if (name === 'live') { renderLive(); startLive(); } else stopLive();
+    if (name === 'live') { renderLive(); startLive(); }
   }
   function bindTab(id, name) {
     const btn = el(id);
@@ -83,11 +83,22 @@
   const LIVE_MS = 75000;          /* two and a half heartbeats */
   let liveTimer = null;
   function startLive() {
-    stopLive();
+    if (liveTimer) return;
     liveTimer = setInterval(() => {
-      if (tab !== 'live') { stopLive(); return; }
+      if (document.visibilityState !== 'visible') return;
       if (!loading) refresh();
-    }, 20000);
+    }, 25000);
+  }
+  function liveNow() {
+    const now = Date.now();
+    return rows.filter(r => r.seen && now - r.seen < LIVE_MS).length;
+  }
+  function paintLiveCount() {
+    const box = el('liveCount'), n = el('liveCountN');
+    if (!box || !n) return;
+    const c = liveNow();
+    n.textContent = number.format(c);
+    box.hidden = !c;
   }
   function stopLive() { if (liveTimer) { clearInterval(liveTimer); liveTimer = null; } }
   function renderLive() {
@@ -112,6 +123,7 @@
     box.hidden = !live.length;
     if (empty) empty.hidden = !!live.length;
     text('tabLiveN', live.length ? number.format(live.length) : '');
+    paintLiveCount();
   }
 
   /* ---------- students ---------- */
@@ -166,6 +178,7 @@
   }
   async function refresh() {
     if (!uid || uid !== ownerUid() || loading) return;
+    startLive();
     const currentUid = uid, request = ++serial;
     loading = true; el('refresh').disabled = true; render();
     try {
@@ -190,7 +203,7 @@
     } catch (_) {
       if (currentUid === ownerUid() && request === serial) notice('ما قدرناش نحدّث البيانات. جرّب تاني.', true);
     } finally {
-      if (currentUid === ownerUid() && request === serial) { loading = false; el('refresh').disabled = false; render(); if (tab === 'live') renderLive(); }
+      if (currentUid === ownerUid() && request === serial) { loading = false; el('refresh').disabled = false; render(); paintLiveCount(); if (tab === 'live') renderLive(); }
     }
   }
   function showStudent(row) {
