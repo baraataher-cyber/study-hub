@@ -14,6 +14,23 @@
   var TICK_MS = 15000;
   var IDLE_MS = 60000;
   var FLUSH_MS = 120000;
+  /* The highest XP this device has ever shown for a uid. It is the guarantee
+     that a number he has already seen never goes down, even if the write to
+     the account fails or the tab closes before it lands. */
+  var FLOOR_KEY = "mnu-xp-floor-v1";
+  function floorGet(uid) {
+    if (!uid) return 0;
+    try { var j = JSON.parse(localStorage.getItem(FLOOR_KEY) || "{}"); return (j && j.uid === uid) ? Math.max(0, +j.xp || 0) : 0; } catch (e) { return 0; }
+  }
+  function floorSet(uid, v) {
+    if (!uid || !(v > 0)) return;
+    try { if (v > floorGet(uid)) localStorage.setItem(FLOOR_KEY, JSON.stringify({ uid: uid, xp: Math.round(v) })); } catch (e) {}
+  }
+  var retryTimer = 0;
+  function retrySoon() {
+    if (retryTimer) return;
+    retryTimer = setTimeout(function () { retryTimer = 0; if (S.dirty) flush(true); }, 20000);
+  }
 
   var S = {
     uid: null, xp: 0, t: 0, b: 0, lab: 0,
@@ -191,7 +208,12 @@
       hydrate();
       repaint();
       /* a first document, so the student is on the board straight away */
-      if (!d.exists()) flush(true);
+      if (!d.exists()) { flush(true); return; }
+      /* the account must never pull the number down on a device that already
+         shows more: write the higher of the two back instead of only showing it */
+      var floor = floorGet(uid);
+      var local = Math.max(S.t + S.b, floor);
+      if (local > S.xp) { S.xp = local; S.dirty = true; flush(true); }
     }).catch(function () { S.error = "read"; hydrate(); repaint(); });
   }
 
@@ -199,7 +221,8 @@
     if (!S.uid || !S.db || !S.fs) return;
     var now = Date.now();
     if (!force && now - S.lastFlush < FLUSH_MS) return;
-    var xp = Math.max(S.xp, total());
+    var xp = Math.max(S.xp, total(), floorGet(S.uid));
+    floorSet(S.uid, xp);
     if (!force && xp === S.xp && !S.dirty) return;
     var body = {
       xp: xp, t: S.t, b: S.b, lab: Math.min(S.lab, 40),
@@ -207,7 +230,7 @@
       updatedAt: S.fs.serverTimestamp()
     };
     S.xp = xp; S.dirty = false; S.lastFlush = now;
-    S.fs.setDoc(S.fs.doc(S.db, "mnuXp", S.uid), body, { merge: true }).catch(function () { S.dirty = true; });
+    S.fs.setDoc(S.fs.doc(S.db, "mnuXp", S.uid), body, { merge: true }).catch(function () { S.dirty = true; retrySoon(); });
   }
 
   /* ---------- time on the hub ---------- */
@@ -476,6 +499,7 @@
     var bar = card.querySelector("[data-xp-bar]");
     if (bar) bar.style.width = levelPct(xp) + "%";
     S.shown = xp;
+    floorSet(S.uid, xp);
   }
 
   /* test hook: fires the card on demand, and only on a local build. On the
