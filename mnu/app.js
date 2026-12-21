@@ -1371,22 +1371,29 @@
      empty database instead of answering "table students already exists". */
   var SEED_NAMES = /create\s+table\s+(if\s+not\s+exists\s+)?["'`\[]?(students|courses|enrollments)\b/i;
   function sqlSeedFits(code) { return !SEED_NAMES.test(String(code || "")); }
+  /* SQL Server takes a comma before the closing bracket of a CREATE TABLE and
+     SQLite does not, so course-style DDL would fail here for no reason a student
+     can see. A comma before ")" is never valid SQL, so it is safe to drop. */
+  function sqlTidy(code) {
+    return String(code || "").replace(/,[ \t]*\)/g, ")");
+  }
   function sqlRun(code) {
+    var sql = sqlTidy(code);
     return sqlEngine()
       .then(function (SQL) {
         var out = [], err = "", seeded = false;
         var db = new SQL.Database();
-        if (sqlSeedFits(code)) {
+        if (sqlSeedFits(sql)) {
           try { db.run(SEED_SQL); seeded = true; } catch (e) { /* the sample rows are a convenience, never a reason to fail the run */ }
         }
-        try { out = db.exec(code); } catch (e) { err = String((e && e.message) || e); }
+        try { out = db.exec(sql); } catch (e) { err = String((e && e.message) || e); }
         /* if a name still clashes with a sample table, run it again on its own */
         if (err && seeded && /already exists/i.test(err)) {
           try {
             db.close();
           } catch (e2) {}
           db = new SQL.Database();
-          try { out = db.exec(code); err = ""; } catch (e3) { err = String((e3 && e3.message) || e3); }
+          try { out = db.exec(sql); err = ""; } catch (e3) { err = String((e3 && e3.message) || e3); }
         }
         try { db.close(); } catch (e4) {}
         return { stdout: err ? "" : fmtTable(out), stderr: err, code: err ? 1 : 0, compiler: null };
