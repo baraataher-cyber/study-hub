@@ -1923,7 +1923,15 @@
         var parts = b.getAttribute("data-mark").split(":");
         key = markKey(sid, parts[0], parts[1]);
         if (st.marks[key]) { delete st.marks[key]; } else { st.marks[key] = true; st.lastMark = { sid: sid, kind: parts[0], n: parts[1], ts: Date.now() }; }
+        /* keep the reader where they were and confirm the tick they just pressed */
+        var keepY = window.scrollY;
         save(); render();
+        window.scrollTo(0, keepY);
+        var nb = document.querySelector('[data-mark="' + b.getAttribute("data-mark") + '"]');
+        if (nb) {
+          nb.classList.add("just");
+          setTimeout(function () { nb.classList.remove("just"); }, 1200);
+        }
       };
     });
     document.querySelectorAll("[data-labtab]").forEach(function (b) {

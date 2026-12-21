@@ -935,3 +935,11 @@ html[dir="rtl"] .arw{transform:scaleX(-1)}
 }
 /* the quiz hides the standing notice (it sits right above "سؤال 1 من 40") */
 .is-quiz .site-note{display:none}
+/* a tick answers back: one short pulse and the label flips to "خلصت" */
+.mark.just{animation:markPulse .5s ease}
+@keyframes markPulse{
+  0%{transform:scale(1)}
+  35%{transform:scale(1.06);box-shadow:0 0 0 3px var(--gsoft)}
+  100%{transform:scale(1);box-shadow:0 0 0 0 rgba(0,0,0,0)}
+}
+@media (prefers-reduced-motion:reduce){.mark.just{animation:none}}
