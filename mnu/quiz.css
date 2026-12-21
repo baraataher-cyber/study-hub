@@ -61,3 +61,7 @@
   .qz-score{padding:18px 14px}
   .qz-score-n{font-size:30px}
 }
+
+/* the character, once, at the score */
+.qz-score-t{display:flex;align-items:center;justify-content:center;gap:8px}
+.qz-face{width:26px;height:26px;border-radius:50%;object-fit:cover;flex:0 0 26px}

@@ -127,6 +127,14 @@
         : { en: "Good evening", ar: "مساء الخير" };
     return { en: nm ? g.en + ", " + nm : g.en, ar: nm ? g.ar + " يا " + nm : g.ar };
   }
+  /* the character waves once, on the first visit only */
+  function waveOnce() {
+    try {
+      if (localStorage.getItem("mnu-face-wave")) return "";
+      localStorage.setItem("mnu-face-wave", "1");
+      return '<img class="h-face" src="faces/wave.png" alt="" width="28" height="28">';
+    } catch (e) { return ""; }
+  }
   function modelsDone() { var d = st.done; return (d.m8.every(Boolean) ? 1 : 0) + (d.m9.every(Boolean) ? 1 : 0); }
 
   /* ---------- shell ---------- */
@@ -482,7 +490,7 @@
     }).join("");
     var week = weekStrip(ar);
     return '<div class="eyebrow">' + (ar ? "ابدأ من هنا" : "STUDY SPACE") + "</div>" +
-      '<h1 class="h">' + esc(T(g)) + '</h1>' +
+      '<h1 class="h">' + waveOnce() + esc(T(g)) + '</h1>' +
       '<p class="sub">' + (ar ? "تحت: امتحانك الجاي، امتى وفين، والباقي عليه كام — وزرار يوديك لمادة الامتحان على طول." : "Below: your next exam, when and where, how long is left, and a button that opens that subject.") + "</p>" +
       nextExamCard(ar) +
       (window.MNU_XP_HOME ? window.MNU_XP_HOME() : "") +

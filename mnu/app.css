@@ -803,3 +803,6 @@ html[dir="rtl"] .arw{transform:scaleX(-1)}
   .code-area{direction:ltr;text-align:left;unicode-bidi:plaintext}
 }
 .code-area{direction:ltr;text-align:left}
+
+/* the greeting character: inline, once, no animation */
+.h-face{width:28px;height:28px;border-radius:50%;object-fit:cover;vertical-align:-4px;margin-inline-end:9px}

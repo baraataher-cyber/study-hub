@@ -103,6 +103,8 @@
     var s = state(), n = score(s);
     if (!s.done) { s.done = true; save(s); }
     var pct = Math.round((n / ITEMS.length) * 100);
+    var face = pct >= 80 ? "proud" : pct >= 50 ? "laugh" : "thinking";
+    var faceLine = '<div class="qz-score-t"><img class="qz-face" src="faces/' + face + '.png" alt="" width="26" height="26">' + (ar ? (pct >= 80 ? "جاهز للامتحان." : pct >= 50 ? "تمام، بس راجع اللي غلط." : "لسه محتاج مراجعة، ابدأ باللي غلط.") : (pct >= 80 ? "You're ready." : pct >= 50 ? "Close — review what you missed." : "Worth another pass. Start with what you missed.")) + "</div>";
     var wrong = ITEMS.filter(function (it) { return s.ans[it.id] !== it.a; });
     var list = wrong.length
       ? '<div class="qz-review"><h3>' + (ar ? "راجع دول" : "Review these") + "</h3>" + wrong.map(function (it) {
@@ -113,7 +115,7 @@
     return '<div class="eyebrow">' + (ar ? "ويب · مراجعة" : "WEB · REVISION") + "</div>" +
       '<div class="card qz-score"><div class="qz-score-n" dir="ltr">' + n + " / " + ITEMS.length + "</div>" +
       '<div class="qz-score-p">' + pct + "%</div>" +
-      '<div class="qz-score-t">' + (ar ? (pct >= 80 ? "جاهز للامتحان." : pct >= 50 ? "تمام، بس راجع اللي غلط." : "لسه محتاج مراجعة، ابدأ باللي غلط.") : (pct >= 80 ? "You're ready." : pct >= 50 ? "Close — review what you missed." : "Worth another pass. Start with what you missed.")) + "</div>" +
+      faceLine + "</div>" +
       '<button class="btn btn-primary" id="qzRetry">' + (ar ? "أعد المحاولة" : "Try again") + "</button></div>" +
       list;
   }
