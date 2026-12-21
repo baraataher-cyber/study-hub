@@ -35,7 +35,7 @@
         '<label class="idea-lbl" for="ideaText">' + esc(t("Your suggestion", "\u0627\u0642\u062a\u0631\u0627\u062d\u0643")) + "</label>" +
         '<textarea id="ideaText" class="idea-box" rows="4" maxlength="' + MAX + '" dir="auto" data-idea-text placeholder="' +
           esc(t("Write it here\u2026", "\u0627\u0643\u062a\u0628\u0647 \u0647\u0646\u0627\u2026")) + '"></textarea>' +
-        '<div class="idea-foot"><span class="idea-count" data-idea-count>' + num(0) + " / " + num(MAX) + "</span>" +
+        '<div class="idea-foot"><span class="idea-count" dir="ltr" data-idea-count>' + num(0) + " / " + num(MAX) + "</span>" +
           '<button type="submit" class="idea-send" data-idea-send>' + esc(t("Send", "\u0627\u0628\u0639\u062a")) + "</button></div>" +
         '<p class="idea-msg" data-idea-msg role="status" hidden></p>' +
       "</form>" +
