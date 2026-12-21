@@ -532,38 +532,43 @@ const SUBJ_CONTENT = [
   "ar": "نظم التشغيل",
   "lectures": [
    {
+    "d": 1,
     "n": 1,
     "title": "Lecture 1",
     "pdf": "/study-hub/mnu/files/os/lec1.pdf",
     "sum": "/study-hub/mnu/files/os/lec1-summary.html"
    },
    {
+    "d": 2,
     "n": 2,
     "title": "Lecture 2",
     "pdf": "/study-hub/mnu/files/os/lec2.pdf",
     "sum": "/study-hub/mnu/files/os/lec2-summary.html"
    },
    {
+    "d": 3,
     "n": "3-4",
     "title": "Lectures 3 and 4",
     "pdf": "/study-hub/mnu/files/os/lec3-4.pdf",
     "sum": "/study-hub/mnu/files/os/lec3-4-summary.html"
    },
    {
+    "d": 4,
     "n": 5,
     "title": "Threads",
     "pdf": "/study-hub/mnu/files/os/lec5-threads.pdf",
     "sum": "/study-hub/mnu/files/os/lec5-threads-summary.html"
    },
    {
+    "d": 5,
     "n": 6,
     "title": "CPU Scheduling",
     "pdf": "/study-hub/mnu/files/os/lec5-cpu-scheduling.pdf",
     "sum": "/study-hub/mnu/files/os/lec6-scheduling-summary.html"
    },
    {
-    "n": 7,
     "d": 6,
+    "n": 7,
     "title": "Process Synchronization",
     "pdf": "/study-hub/mnu/files/os/Lab06_OS_Semaphore.pdf",
     "sum": null
