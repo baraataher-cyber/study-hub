@@ -250,3 +250,30 @@ footer p,footer span{color:var(--ink2)!important}
 
 footer a,footer a *{color:var(--ink)!important;-webkit-text-fill-color:currentColor!important}
 footer a.pdf,footer a.pdf *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+
+/* CLASS FIX: the web family's content boxes were literal dark navy surfaces
+   (.ex / .box / .demo / .scope / .preview / .inside / details.answer). They are
+   light cards with hub ink; a code block inside them keeps its dark surface. */
+.ex,.box,.demo,.scope,.preview,.inside,details.answer,details.labdemo{background:var(--card)!important;border-color:var(--line)!important}
+.ex,.ex *,.box,.box *,.demo,.demo *,.scope,.scope *,.preview,.preview *,.inside,.inside *{color:var(--ink)!important;-webkit-text-fill-color:currentColor!important}
+.ex pre,.ex pre *,.box pre,.box pre *,.demo pre,.demo pre *{color:#E6EDF3!important;-webkit-text-fill-color:currentColor!important}
+
+/* inline code sits on a light chip with hub ink; code inside a pre keeps the
+   dark block's light text */
+code:not(pre code){background:var(--card2)!important;color:var(--ink)!important;border-color:var(--line)!important}
+pre code{color:#E6EDF3!important}
+
+/* option rows and checklist tasks were dark rows with ink on them */
+.opt{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+.opt.good,.opt.right{background:#E9F4EE!important;border-color:#3B5B4B!important}
+.opt.bad,.opt.wrong{background:#FBEDEA!important;border-color:#A8322D!important}
+.task{background:var(--card)!important;color:var(--ink)!important;border-color:var(--line)!important}
+.task .file,.task .hint{color:var(--ink2)!important}
+
+/* a footer call-to-action pill and a preview summary were green on green */
+footer a.go{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+details.labdemo>summary,details.answer>summary{color:var(--ink)!important}
+
+.inside pre,.inside pre *,.preview pre,.preview pre *{color:#E6EDF3!important;-webkit-text-fill-color:currentColor!important}
+.skel-demo>*{background:var(--card2)!important;color:var(--ink)!important;border-color:var(--line)!important}
+.preview span,.preview em{background:var(--card2)!important;color:var(--ink)!important;border-color:var(--line)!important}
