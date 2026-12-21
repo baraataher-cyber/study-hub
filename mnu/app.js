@@ -90,6 +90,13 @@
     var h = Math.floor(ms / 36e5), d = Math.floor(h / 24);
     return { d: d, h: h % 24 };
   }
+  /* An exam whose time the university has not announced still carries a placeholder
+     start in the schedule file. Counting hours to that placeholder would invent a
+     start time, so those exams count in days only. */
+  function timeKnown(e) {
+    var t = e && e.time ? T(e.time) : "";
+    return !!t && !/not announced|لم يعلن/i.test(t);
+  }
   function hourNow() {
     return Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hour12: false, timeZone: "Africa/Cairo" }).format(new Date()));
   }
@@ -455,7 +462,9 @@
     var cm = e.committee;
     var when = T(e.day) + " · " + (cm ? "<bdi>" + cm.start + (cm.end ? "–" + cm.end : "") + "</bdi>" : "<bdi>" + T(e.time) + "</bdi>");
     var where = cm ? (ar ? "معمل " : "Lab ") + cm.lab + " · " + (ar ? "رقم " : "No. ") + cm.n : T(e.room);
-    var left = soon ? (ar ? "فاضل " + hours + " ساعة" : hours + "h left") : (ar ? "فاضل " + days + " يوم" : days + "d left");
+    var left = (!cm && !timeKnown(e))
+      ? (days <= 0 ? (ar ? "النهاردة" : "Today") : (ar ? "فاضل " + days + " يوم" : days + "d left"))
+      : (soon ? (ar ? "فاضل " + hours + " ساعة" : hours + "h left") : (ar ? "فاضل " + days + " يوم" : days + "d left"));
     var sid = subjForExam(e), sObj = sid ? D.subjects.filter(function (s) { return s.id === sid; })[0] : null;
     var cta = sObj ? '<button class="btn btn-primary btn-sm" data-go="subject/' + sid + '">' + (ar ? "افتح مادة " + T(sObj.short) : "Open the material") + " " + I.arrow + "</button>" : "";
     return '<div class="card exam-card" style="margin-top:var(--s5)">' +
@@ -595,7 +604,7 @@
       return '<div class="card exam' + (past ? " done" : next ? " next" : "") + '">' +
         '<div class="top"><span class="date">' + I.cal + " " + T(e.day) + '</span><span class="badge">' + badge + "</span></div>" +
         "<h3>" + T(e.name) + "</h3>" +
-        (c ? '<div class="countdown">' + I.clock + " " + label + '<span class="v"><b>' + c.d + '</b><span>' + (ar ? "يوم" : "days") + "</span><b>" + c.h + '</b><span>' + (ar ? "ساعة" : "hours") + "</span></span></div>" : "") +
+        (c ? '<div class="countdown">' + I.clock + " " + label + '<span class="v"><b>' + c.d + '</b><span>' + (ar ? "يوم" : "days") + "</span>" + ((cm || timeKnown(e)) ? '<b>' + c.h + '</b><span>' + (ar ? "ساعة" : "hours") + "</span>" : "") + "</span></div>" : "") +
         facts + "</div>";
     }).join("");
     return '<div class="eyebrow">' + (ar ? "مواعيد الامتحانات" : "ASSESSMENT CALENDAR") + "</div>" +
