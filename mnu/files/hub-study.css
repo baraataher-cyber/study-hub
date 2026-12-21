@@ -19,7 +19,7 @@
   --ok:#3B5B4B; --teal:#3B5B4B; --blue:#3B5B4B; --vio:#5A4A6B;
   --gold:var(--tan); --goldbg:var(--tan-soft); --warn:#8A5E22; --bad:#A6382F; --red:#A6382F;
   --panel:var(--inset); --sunk:var(--inset); --soft:var(--inset); --chip:var(--tan-soft);
-  --code:var(--inset); --line-soft:var(--line2);
+  --code:#1B2118; --line-soft:var(--line2);
 }
 html[data-theme="dark"]{
   --paper:#141812; --card:#1D2219; --card2:#232920; --inset:#232920;
@@ -210,3 +210,43 @@ footer a.hub{background:var(--card)!important;color:var(--ink)!important;border:
 
 /* a strip that scrolls sideways shows a soft edge instead of a hard slice */
 nav.tabs,nav .tabs,.tabs{-webkit-mask-image:linear-gradient(to right,transparent,#000 12px,#000 calc(100% - 12px),transparent);mask-image:linear-gradient(to right,transparent,#000 12px,#000 calc(100% - 12px),transparent)}
+
+/* CLASS FIX: the inline-run ink rules (bdi / bil-* / .sub / .lead) are written
+   after the band rule, so inside a green band they repainted the heading and the
+   sub line in ink. A band's words stay light whatever inline class they carry;
+   white cards and pills inside the band keep their own ink on specificity. */
+.top,.top *,header.hero,.wrap>.hero,.wrap>.hero *,.band,.band *,.hdr,.hdr *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+
+/* CLASS FIX: .card.good / .card.bad were literal dark green and dark red
+   surfaces; the hub ink inside them was dark on dark. Light washes, edge kept. */
+.card.good{background:#E9F4EE!important;border-color:#3B5B4B!important}
+.card.bad{background:#FBEDEA!important;border-color:#A8322D!important}
+.card.good,.card.good *,.card.bad,.card.bad *{color:var(--ink)!important;-webkit-text-fill-color:currentColor!important}
+
+/* CLASS FIX: footer links kept the page's own accent (mint on cream). */
+footer a{color:var(--ink)!important}
+footer a.pdf{color:#fff!important}
+
+/* CLASS FIX: inline code keeps its dark chip but had inherited the hub ink, so
+   the snippet inside the sentence was dark on dark. */
+code.i,.i code,.ar code,.en code{color:#E6EDF3!important;-webkit-text-fill-color:currentColor!important;background:#1B2118!important;border-color:#2C352E!important}
+
+/* CLASS FIX: a .box / .toolbar on the old dark theme; light surfaces, hub ink. */
+.box,.box.accent,.toolbar{background:var(--card)!important;border-color:var(--line)!important}
+.box,.box *,.toolbar,.toolbar *{color:var(--ink)!important;-webkit-text-fill-color:currentColor!important}
+.toolbar button{background:var(--card2)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+.metrics span,.metrics b{color:var(--ink2)!important}
+
+/* CLASS FIX: a .btn filled with the page's green took the hub ink on top of it;
+   every .btn is a light pill with hub ink, like the other controls. */
+button.btn,.btn{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+.btn.primary,.btn[aria-pressed="true"]{background:var(--green)!important;color:#fff!important;border-color:var(--green)!important}
+
+.card.good code.i,.card.bad code.i,.box code.i{color:#E6EDF3!important;-webkit-text-fill-color:currentColor!important}
+/* a tag on a coloured chip keeps hub ink on the chip wash */
+.tag{background:var(--chip)!important;color:var(--ink)!important;border-color:var(--line)!important}
+.box button,.box .btn{background:var(--card2)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+footer p,footer span{color:var(--ink2)!important}
+
+footer a,footer a *{color:var(--ink)!important;-webkit-text-fill-color:currentColor!important}
+footer a.pdf,footer a.pdf *{color:#fff!important;-webkit-text-fill-color:#fff!important}
