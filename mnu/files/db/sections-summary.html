@@ -21,7 +21,7 @@ article.card{background:var(--card);border:1px solid var(--line);border-radius:1
 article.card h3{margin:0 0 8px;font-size:1rem;line-height:1.6}
 article.card.warn{background:var(--tan);border-color:#E4D9BE}
 p.arp{margin:8px 0;font-size:.97rem;line-height:1.95}
-p.arp bdi,li bdi{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:none;padding:0;border-radius:0}
+p.arp bdi,li bdi{font-family:inherit;font-weight:600;background:none;padding:0;border-radius:0}
 pre{direction:ltr;text-align:left;background:#1B2118;color:#E6EDF3;border-radius:10px;padding:10px 12px;margin:8px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;font-family:ui-monospace,Consolas,monospace;font-size:.82rem;line-height:1.6;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 14px),transparent)}
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(to right,transparent,#000 8px,#000 calc(100% - 8px),transparent);mask-image:linear-gradient(to right,transparent,#000 8px,#000 calc(100% - 8px),transparent)}
 table.res{border-collapse:collapse;width:100%;font-size:.8rem;margin:2px 0;direction:ltr}
@@ -48,7 +48,7 @@ FROM Customers;</code></pre></article><article class="card"><h3><bdi dir="ltr">S
 FROM Customers;</code></pre></article><article class="card"><h3><bdi dir="ltr">DISTINCT</bdi> — منع التكرار</h3><p class="arp" dir="rtl">النتيجة: <bdi dir="ltr">Egypt, Germany, France</bdi>، كل دولة مرة واحدة.</p><pre dir="ltr"><code>SELECT DISTINCT Country
 FROM Customers;</code></pre></article><article class="card"><h3><bdi dir="ltr">WHERE</bdi> — تصفية الصفوف</h3><p class="arp" dir="rtl">النتيجة: <bdi dir="ltr">Hans</bdi>، <bdi dir="ltr">Anna</bdi>.</p><pre dir="ltr"><code>SELECT CustomerName, Country
 FROM Customers
-WHERE Country = 'Germany';</code></pre></article><article class="card"><h3><bdi dir="ltr">Comparison operators</bdi> — المقارنة</h3><p class="arp" dir="rtl">النتيجة: <bdi dir="ltr">Book, Bag</bdi>.</p><div class="scroll"><table class="res"><thead><tr><th>الرمز</th><th>معناه</th></tr></thead><tbody><tr><td>=</td><td>يساوي</td></tr><tr><td>&gt;</td><td>أكبر من</td></tr><tr><td>&lt;</td><td>أصغر من</td></tr><tr><td>&gt;=</td><td>أكبر من أو يساوي</td></tr><tr><td>&lt;=</td><td>أصغر من أو يساوي</td></tr><tr><td>&lt;&gt; أو !=</td><td>لا يساوي</td></tr></tbody></table></div><pre dir="ltr"><code>SELECT ProductName
+WHERE Country = 'Germany';</code></pre></article><article class="card"><h3><bdi dir="ltr">Comparison operators</bdi> — المقارنة</h3><p class="arp" dir="rtl">النتيجة: <bdi dir="ltr">Book, Bag</bdi>.</p><div class="scroll"><table class="res"><thead><tr><th>الرمز</th><th>معناه</th></tr></thead><tbody><tr><td>=</td><td>يساوي</td></tr><tr><td>&gt;</td><td>أكبر من</td></tr><tr><td>&lt;</td><td>أصغر من</td></tr><tr><td>&gt;=</td><td>أكبر من أو يساوي</td></tr><tr><td>&lt;=</td><td>أصغر من أو يساوي</td></tr><tr><td>&lt;&gt;، !=</td><td>لا يساوي</td></tr></tbody></table></div><pre dir="ltr"><code>SELECT ProductName
 FROM Products
 WHERE Price &gt;= 20;</code></pre></article><article class="card"><h3><bdi dir="ltr">AND, OR, NOT</bdi> — دمج الشروط</h3><pre dir="ltr"><code>-- AND: الشرطان لازم يتحققوا
 SELECT CustomerName
