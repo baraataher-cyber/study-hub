@@ -582,6 +582,7 @@
     }
     var extrasBlock = assetGroup("sections", ar ? "أسئلة السكاشن وملفاتها" : "SECTION QUESTIONS & FILES") +
       assetGroup("solutions", ar ? "الحلول والموديلات" : "SOLUTIONS & MODELS") +
+      assetGroup("extra", ar ? "قراءة إضافية" : "EXTRA READING") +
       assetGroup("other", ar ? "ملخصات وصفحات وأدوات" : "SUMMARIES & PAGES");
     var secBlock = S.length
       ? '<div class="grid-3">' + secCards + "</div>"
