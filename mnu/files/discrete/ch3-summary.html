@@ -74,7 +74,7 @@ footer a.hub{background:#1d2b57;color:var(--txt)}
 <h3>Definition: binary relation<span>تعريف العلاقة الثنائية</span></h3>
 <p class="en" dir="ltr" lang="en">Let A and B be sets. A binary relation from A to B is a subset of A × B: a set R of ordered pairs where the first element of each pair comes from A and the second comes from B. We write a R b when (a, b) ∈ R.</p>
 <div class="law">R ⊆ A × B
-a R b  ⇔  (a, b) ∈ R</div>
+a R b  means  (a, b) ∈ R</div>
 <div class="ar" dir="rtl" lang="ar"><p>العلاقة بين مجموعتين هي أي مجموعة من الأزواج المرتبة، الزوج الأول بتاعه من المجموعة الأولى والتاني من المجموعة التانية. مفيش أي شرط زيادة: أي مجموعة أزواج مرتبة تعتبر علاقة، حتى لو فاضية.</p><p>الرمز اللي بيقول إن العنصر الأول مرتبط بالتاني هو نفس معنى إن الزوج موجود جوه المجموعة.</p></div>
 <div class="ex">
 <p class="q">مثال ١ من الفصل: المجموعة الأولى {0, 1, 2} والمجموعة التانية {a, b}</p>
@@ -126,7 +126,8 @@ transitive      b = a·k and c = b·l  ⇒  c = a·(k·l) ✔</div>
 <p class="en" dir="ltr" lang="en">Relations are sets, so they combine with union, intersection, difference and symmetric difference. The composite S ∘ R consists of the pairs (a, c) for which some b satisfies (a, b) ∈ R and (b, c) ∈ S. The powers of a relation on a set are defined by R¹ = R and R<sup>n+1</sup> = R<sup>n</sup> ∘ R. A relation is transitive if and only if R<sup>n</sup> ⊆ R for every n ≥ 1.</p>
 <div class="law">S ∘ R = {(a, c) | ∃ b : (a, b) ∈ R and (b, c) ∈ S}
 R¹ = R        R^(n+1) = R^n ∘ R
-R is transitive  ⇔  R^n ⊆ R for n = 1, 2, 3, …</div>
+R is transitive  if and only if  R^n ⊆ R
+for n = 1, 2, 3, …</div>
 <div class="ar" dir="rtl" lang="ar"><p>بما إن العلاقة مجموعة، فكل عمليات المجموعات شغالة عليها: الاتحاد والتقاطع والفرق والفرق المتماثل.</p><p>التركيب معناه تمشي خطوتين: خطوة في العلاقة الأولى وخطوة في التانية، والناتج زوج من أول الطريق لآخره. الترتيب مهم: العلاقة اللي بتتكتب على الشمال بتتنفذ التانية.</p><p>القوى هي إنك تكرر التركيب على نفس العلاقة، والقوة الأولى هي العلاقة نفسها.</p></div>
 <div class="ex">
 <p class="q">مسألة ١٤ من ورقة المراجعة: العلاقة الأولى والثانية على المجموعة من ١ لـ ٤</p>
@@ -161,7 +162,8 @@ R⁴ = R³   so  R^n = R³ for n = 5, 6, 7, …</div>
 <div class="topic">
 <h3>Zero-one matrices<span>مصفوفة الصفر والواحد</span></h3>
 <p class="en" dir="ltr" lang="en">A relation between finite sets can be written as a zero-one matrix. If A = {a₁, …, a_m} and B = {b₁, …, b_n}, the matrix M_R has m rows and n columns, and the entry in row i, column j is 1 exactly when (a_i, b_j) ∈ R.</p>
-<div class="law">M_R = [m_ij]      m_ij = 1  ⇔  (a_i, b_j) ∈ R</div>
+<div class="law">M_R = [m_ij]
+m_ij = 1  exactly when  (a_i, b_j) ∈ R</div>
 <div class="ar" dir="rtl" lang="ar"><p>المصفوفة مجرد طريقة تانية لكتابة نفس الأزواج: الصفوف بتمثل عناصر المجموعة الأولى والأعمدة عناصر المجموعة التانية، والخانة بتتعلّم واحد لو الزوج موجود وصفر لو مش موجود.</p><p>فقراءة المصفوفة رجوع للأزواج: كل واحد في المصفوفة بيبقى زوج، وترتيبه هو رقم الصف ورقم العمود.</p></div>
 <div class="ex">
 <p class="q">مسألة ١٦ من ورقة المراجعة: مصفوفة على المجموعة {1, 2, 3}</p>
@@ -171,7 +173,9 @@ R⁴ = R³   so  R^n = R³ for n = 5, 6, 7, …</div>
 
 R = {(1,1), (1,2), (1,3),
      (2,1), (2,3),
-     (3,1), (3,2), (3,3)}      8 pairs</div>
+     (3,1), (3,2), (3,3)}
+
+8&nbsp;pairs</div>
 <p class="why">الخانة اللي في الصف التاني والعمود التاني صفر، فزوج العنصر التاني مع نفسه مش موجود، وده اللي خلّى العدد ٨ مش ٩.</p>
 </div>
 <div class="aham"><b style="color:#fbbf24">أهم حاجة</b><p>المصفوفة والأزواج والرسم كله نفس المعلومات بثلاث صور. أي سؤال بيطلب التحويل، فحوّل للأزواج الأول وريّح دماغك.</p></div>
@@ -181,7 +185,8 @@ R = {(1,1), (1,2), (1,3),
 <h3>Boolean operations and the Boolean product<span>العمليات المنطقية وحاصل الضرب المنطقي</span></h3>
 <p class="en" dir="ltr" lang="en">Union and intersection of relations are the join (OR) and meet (AND) of their matrices. Composition is the Boolean product: the entry (i, j) of M_{S∘R} is 1 exactly when there is some k with r_ik = 1 and s_kj = 1.</p>
 <div class="law">M_(R ∪ S) = M_R ∨ M_S        M_(R ∩ S) = M_R ∧ M_S
-t_ij = 1  ⇔  r_ik = 1 and s_kj = 1  for some k
+t_ij = 1  exactly when
+r_ik = 1 and s_kj = 1  for some k
 M_(R^n+1) = M_(R^n) ⊙ M_R</div>
 <div class="ar" dir="rtl" lang="ar"><p>الاتحاد بيبقى «أو» على الخانات، والتقاطع «و». يعني الخانة بتتعلّم لو موجودة في أي واحد منهم في حالة الاتحاد، ولو موجودة في الاتنين في حالة التقاطع.</p><p>حاصل الضرب المنطقي هو نفس فكرة التركيب لكن على المصفوفة: بتقارن صف من الأولى بعمود من التانية، وتشوف لو فيه مكان فيهم الاتنين فيهم واحد. لو فيه، الخانة واحد.</p><p>اختصار مفيد في الحساب: الواحدات في صف المصفوفة الأولى بتقولك أنهي صفوف من التانية تتجمع بـ«أو».</p></div>
 <div class="ex">
@@ -273,7 +278,8 @@ symmetric + transitive:
 <div class="topic">
 <h3>Definition<span>التعريف</span></h3>
 <p class="en" dir="ltr" lang="en">A relation on a set A is called an equivalence relation if it is reflexive, symmetric and transitive. The three properties together split the set into groups whose members are all related to each other.</p>
-<div class="law">equivalence relation  ⇔  reflexive  and  symmetric  and  transitive</div>
+<div class="law">equivalence relation  =
+reflexive and symmetric and transitive</div>
 <div class="ar" dir="rtl" lang="ar"><p>علاقة التكافؤ هي العلاقة اللي فيها التلات خواص مع بعض. كل خاصية لوحدها مش كفاية، والتلاتة مع بعض معناهم إن العناصر بتتقسم لمجموعات كل واحد جوه مجموعته مرتبط بكل اللي معاه.</p></div>
 <div class="ex">
 <p class="q">مثال ٢ من الفصل: العلاقة على الأعداد الحقيقية اللي فرقها عدد صحيح</p>
