@@ -94,11 +94,31 @@
     return rows.filter(r => r.seen && now - r.seen < LIVE_MS).length;
   }
   function paintLiveCount() {
-    const box = el('liveCount'), n = el('liveCountN');
+    const box = el('liveCount'), n = el('liveCountN'), who = el('liveWho');
     if (!box || !n) return;
-    const c = liveNow();
-    n.textContent = number.format(c);
-    box.hidden = !c;
+    const now = Date.now();
+    const live = rows.filter(r => r.seen && now - r.seen < LIVE_MS).sort((a, b) => b.seen - a.seen);
+    n.textContent = number.format(live.length);
+    box.hidden = !live.length;
+    if (!who) return;
+    who.replaceChildren(...live.map(r => {
+      const li = make('li');
+      const btn = make('button', 'ow-live-name');
+      btn.type = 'button';
+      btn.setAttribute('aria-haspopup', 'dialog');
+      btn.setAttribute('aria-label', label(r));
+      const ar = make('bdi', 'ow-live-ar', label(r));
+      ar.setAttribute('dir', 'rtl');
+      btn.append(ar);
+      if (r.en && r.ar && r.en !== r.ar) {
+        const en = make('bdi', 'ow-live-en', r.en);
+        en.setAttribute('dir', 'ltr');
+        btn.append(en);
+      }
+      btn.addEventListener('click', () => showStudent(r));
+      li.append(btn);
+      return li;
+    }));
   }
   function stopLive() { if (liveTimer) { clearInterval(liveTimer); liveTimer = null; } }
   function renderLive() {
