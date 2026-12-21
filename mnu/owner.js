@@ -53,7 +53,7 @@
   /* ---------- tabs ---------- */
   function setTab(name) {
     tab = name;
-    [['Students','students'], ['Ideas','ideas'], ['Seats','seats']].forEach(([id, key]) => {
+    [['Students','students'], ['Ideas','ideas'], ['Seats','seats'], ['Live','live']].forEach(([id, key]) => {
       const btn = el('tab' + id), view = el('view' + id);
       const on = key === name;
       if (btn) btn.setAttribute('aria-selected', String(on));
@@ -61,6 +61,7 @@
     });
     if (name === 'ideas') loadIdeas();
     if (name === 'seats') loadSeats();
+    if (name === 'live') { renderLive(); startLive(); } else stopLive();
   }
   function bindTab(id, name) {
     const btn = el(id);
@@ -69,13 +70,48 @@
     btn.addEventListener('keydown', e => {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
       e.preventDefault();
-      const order = ['students','ideas','seats'];
+      const order = ['students','ideas','seats','live'];
       const i = order.indexOf(tab), step = (e.key === 'ArrowRight' ? 1 : -1) * (document.documentElement.dir === 'rtl' ? -1 : 1);
       const next = order[(i + step + order.length) % order.length];
       setTab(next);
       const nb = el('tab' + next.charAt(0).toUpperCase() + next.slice(1));
       if (nb) nb.focus();
     });
+  }
+
+  /* ---------- live: who has the hub open right now ---------- */
+  const LIVE_MS = 75000;          /* two and a half heartbeats */
+  let liveTimer = null;
+  function startLive() {
+    stopLive();
+    liveTimer = setInterval(() => {
+      if (tab !== 'live') { stopLive(); return; }
+      if (!loading) refresh();
+    }, 20000);
+  }
+  function stopLive() { if (liveTimer) { clearInterval(liveTimer); liveTimer = null; } }
+  function renderLive() {
+    if (!uid || uid !== ownerUid()) return;
+    const box = el('live'), empty = el('liveEmpty');
+    if (!box) return;
+    const now = Date.now();
+    const live = rows.filter(r => r.seen && now - r.seen < LIVE_MS).sort((a, b) => b.seen - a.seen);
+    box.replaceChildren(...live.map(r => {
+      const li = make('li'), btn = make('button', 'ow-row'); btn.type = 'button';
+      btn.setAttribute('aria-haspopup', 'dialog');
+      const main = make('span', 'ow-row-main');
+      const line = make('span', 'ow-row-line');
+      line.append(make('bdi', 'ow-row-name', label(r)), make('span', 'ow-badge is-new', 'لايف'));
+      main.append(line, make('bdi', 'ow-row-email', r.email || 'البريد مش مسجّل', r.email ? 'ltr' : 'rtl'));
+      const chev = make('span', 'ow-chevron', '‹'); chev.setAttribute('aria-hidden', 'true');
+      btn.append(main, chev);
+      btn.addEventListener('click', () => showStudent(r));
+      li.append(btn);
+      return li;
+    }));
+    box.hidden = !live.length;
+    if (empty) empty.hidden = !!live.length;
+    text('tabLiveN', live.length ? number.format(live.length) : '');
   }
 
   /* ---------- students ---------- */
@@ -154,7 +190,7 @@
     } catch (_) {
       if (currentUid === ownerUid() && request === serial) notice('ما قدرناش نحدّث البيانات. جرّب تاني.', true);
     } finally {
-      if (currentUid === ownerUid() && request === serial) { loading = false; el('refresh').disabled = false; render(); }
+      if (currentUid === ownerUid() && request === serial) { loading = false; el('refresh').disabled = false; render(); if (tab === 'live') renderLive(); }
     }
   }
   function showStudent(row) {

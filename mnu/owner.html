@@ -51,6 +51,7 @@ try {
       <button type="button" role="tab" id="tabStudents" class="ow-tab" aria-controls="viewStudents" aria-selected="true">الطلاب <span class="ow-tab-n" id="tabStudentsN"></span></button>
       <button type="button" role="tab" id="tabIdeas" class="ow-tab" aria-controls="viewIdeas" aria-selected="false">الاقتراحات <span class="ow-tab-n" id="tabIdeasN"></span></button>
       <button type="button" role="tab" id="tabSeats" class="ow-tab" aria-controls="viewSeats" aria-selected="false">الجلوس</button>
+      <button type="button" role="tab" id="tabLive" class="ow-tab" aria-controls="viewLive" aria-selected="false">لايف <span class="ow-tab-n" id="tabLiveN"></span></button>
     </div>
 
     <section id="viewStudents" role="tabpanel" aria-labelledby="tabStudents" tabindex="0">
@@ -97,6 +98,13 @@ try {
       <ul id="seatResults" class="ow-rows" hidden></ul>
       <p id="seatEmpty" class="ow-empty" role="status" hidden></p>
     </section>
+
+    <section id="viewLive" role="tabpanel" aria-labelledby="tabLive" tabindex="0" hidden>
+      <p class="ow-hint">اللي فاتح الموقع دلوقتي. بيتحدّث كل ٢٠ ثانية، واللي بيقفل الصفحة بيختفي في أقل من دقيقة ونص.</p>
+      <ul id="live" class="ow-rows" hidden></ul>
+      <p id="liveEmpty" class="ow-empty" role="status" hidden>مفيش حد لايف دلوقتي.</p>
+    </section>
+
   </div>
 </main>
 
@@ -139,6 +147,6 @@ try {
 <script src="auth.js?v=44"></script>
 <script src="lists.js?v=28"></script>
 <script src="mark.js?v=1"></script>
-<script src="owner.js?v=7"></script>
+<script src="owner.js?v=8"></script>
 </body>
 </html>
