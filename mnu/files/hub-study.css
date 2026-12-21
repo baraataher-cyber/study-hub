@@ -175,3 +175,9 @@ table{display:block;overflow-x:auto!important}
    scoped to a real header, so this is the one rule that reaches every .hero) */
 .hero,.hero *{color:#fff!important}
 .hero small,.hero .muted{color:rgba(255,255,255,.86)!important}
+
+/* CLASS FIX: a no-wrap Latin run inside an RTL sentence pushes the line past the
+   box and off the screen edge. Let those runs wrap, and let a long word break
+   rather than overflow. */
+bdi,.bil-en,.bil-nw,.ltr{white-space:normal!important}
+[dir="rtl"],[dir="rtl"] p,[dir="rtl"] li,[dir="rtl"] div{overflow-wrap:break-word}
