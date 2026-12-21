@@ -395,17 +395,20 @@
   function planCard(ar) {
     var ex = upcomingExams();
     if (!ex.length) return "";
-    var first = null, second = null;
+    /* One subject at a time. The card names a subject, so the number it shows is
+       that subject's own count — never a total across two subjects under one name. */
+    var first = null, firstAny = null;
     ex.forEach(function (x) {
       var s = subjById(x.sid);
       if (!s || subjectOver(s)) return;
-      if (!first) first = { x: x, s: s };
-      else if (!second && x.sid !== first.s.id) second = { x: x, s: s };
+      var items = unticked(s);
+      if (!firstAny) firstAny = { x: x, s: s, items: items };
+      if (!first && items.length) first = { x: x, s: s, items: items };
     });
-    if (!first) return "";
-    var s1 = first.s, items1 = unticked(s1);
-    var s2 = second ? second.s : null, items2 = s2 ? unticked(s2) : [];
-    var all = items1.map(function (i) { return { i: i, s: s1 }; }).concat(items2.map(function (i) { return { i: i, s: s2 }; }));
+    var pick = first || firstAny;
+    if (!pick) return "";
+    var s1 = pick.s, items1 = pick.items;
+    var all = items1.map(function (i) { return { i: i, s: s1 }; });
     var open = st.planOpen === true;
     var nLec = all.filter(function (o) { return o.i.kind === "L"; }).length, nSec = all.length - nLec;
     var rest = !all.length
@@ -415,7 +418,7 @@
         : all.length + (nLec && nSec ? " lectures and sections left" : (nLec ? (nLec === 1 ? " lecture left" : " lectures left") : (nSec === 1 ? " section left" : " sections left"))));
     var head = '<button class="plan-toggle" data-plan="toggle" aria-expanded="' + (open ? "true" : "false") + '">' +
       '<span class="plan-ico">' + I.check + "</span>" +
-      "<span><b>" + (ar ? "خطة دراستك" : "Your study plan") + "</b><i>" + rest + (all.length ? " · " + T((items1.length ? s1 : (s2 || s1)).short) : "") + "</i></span>" +
+      "<span><b>" + (ar ? "خطة دراستك" : "Your study plan") + "</b><i>" + rest + (all.length ? " · " + T(s1.short) : "") + "</i></span>" +
       '<span class="chev' + (open ? " up" : "") + '">' + I.chev + "</span></button>";
     var body = "";
     if (open) {
@@ -434,7 +437,7 @@
         inner = '<p class="plan-rest">' + (ar ? "كل الملفات متعلمة خلصت" : "Everything is ticked") + "</p>";
       }
       body = '<div class="plan-body">' + inner +
-        '<button class="plan-more" data-go="subject/' + (items1.length ? s1.id : (s2 ? s2.id : s1.id)) + '">' + (ar ? "افتح المادة" : "Open the subject") + " " + I.arrow + "</button></div>";
+        '<button class="plan-more" data-go="subject/' + s1.id + '">' + (ar ? "افتح المادة" : "Open the subject") + " " + I.arrow + "</button></div>";
     }
     return '<section class="card plan-card" id="planCard">' + head + body + "</section>";
   }
