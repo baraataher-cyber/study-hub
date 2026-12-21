@@ -943,3 +943,11 @@ html[dir="rtl"] .arw{transform:scaleX(-1)}
   100%{transform:scale(1);box-shadow:0 0 0 0 rgba(0,0,0,0)}
 }
 @media (prefers-reduced-motion:reduce){.mark.just{animation:none}}
+/* the ask button lives in the header, so nothing floats over a card or the editor */
+.ask-btn{display:inline-flex;align-items:center;gap:var(--s2);height:30px;padding:0 var(--s3);border:1px solid var(--line);border-radius:999px;background:var(--card2);color:var(--ink2);font-family:inherit;font-size:12px;cursor:pointer;transition:border-color .12s,color .12s}
+.ask-btn:hover{border-color:var(--gline);color:var(--green)}
+.ask-btn svg{width:15px;height:15px;color:var(--green)}
+@media (max-width:700px){
+  .ask-btn{width:34px;height:34px;padding:0;justify-content:center;border-radius:50%}
+  .ask-btn span{display:none}
+}

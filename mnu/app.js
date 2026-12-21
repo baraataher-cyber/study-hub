@@ -209,6 +209,12 @@
     sc.onclick = closePhoneMenu; document.body.appendChild(sc);
     return el;
   }
+  /* the ask panel opens from the header now, so nothing floats over the content */
+  function openAsk() {
+    st.chatOpen = true; st.chatSeen = true; save(); renderChat();
+    var i0 = document.getElementById("chatInput");
+    if (i0) i0.focus();
+  }
   function openPhoneMenu() {
     var el = document.getElementById("phoneMenu"), sc = document.getElementById("pmScrim");
     if (el) el.classList.add("open");
@@ -296,14 +302,18 @@
     }).join("");
     if (window.matchMedia("(max-width:700px)").matches) {
       var last = items[items.length - 1];
-      document.getElementById("topbar").innerHTML = '<div class="crumbs"><span class="cur">' + T(last.t) + '</span></div>';
+      document.getElementById("topbar").innerHTML = '<div class="crumbs"><span class="cur">' + T(last.t) + '</span></div>' +
+        '<div class="topbar-right"><button class="ask-btn" id="askBtn" type="button" aria-label="' + (L() === "ar" ? "اسألني" : "Ask me") + '">' + I.chat + "</button></div>";
       var mb = document.getElementById("mnuMenuBtn");
       if (mb) mb.onclick = openPhoneMenu;
+      var abp = document.getElementById("askBtn");
+      if (abp) abp.onclick = openAsk;
       return;
     }
     document.getElementById("topbar").innerHTML =
       '<div class="crumbs">' + crumbs + "</div>" +
       '<div class="topbar-right">' +
+      '<button class="ask-btn" id="askBtn" type="button">' + I.chat + "<span>" + (L() === "ar" ? "اسألني" : "Ask me") + "</span></button>" +
       '<span class="saved" title="' + (signedIn() ? (L() === "ar" ? "بيتحفظ على حسابك" : "Saved to your account") : (L() === "ar" ? "بيتحفظ في المتصفح ده بس" : "Stored in this browser only")) + '"><i class="dot"></i>' + (signedIn() ? (L() === "ar" ? "التقدّم محفوظ على حسابك" : "Progress saved to your account") : (L() === "ar" ? "التقدّم محفوظ على الجهاز ده" : "Progress saved on this device")) + "</span>" +
       (isOwnerNow() ? '<a class="owner-link" href="owner.html" title="' + (L() === "ar" ? "صفحة المالك" : "Owner area") + '"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6l7-3z"/></svg><span>' + (L() === "ar" ? "المالك" : "Owner") + "</span></a>" : "") +
       '<button class="icon-btn" id="themeBtn" aria-label="theme">' + (st.theme === "dark" ? I.sun : I.moon) + "</button>" +
@@ -312,6 +322,8 @@
       "</div>";
     document.getElementById("themeBtn").onclick = function () { st.theme = st.theme === "dark" ? "light" : "dark"; applyTheme(); save(); renderTopbar(); };
     document.getElementById("langBtn").onclick = function () { st.lang = st.lang === "ar" ? "en" : "ar"; save(); applyLang(); render(); if (window.MNU_REBUILD_WELCOME) { try { window.MNU_REBUILD_WELCOME(); } catch (e) {} } };
+    var askD = document.getElementById("askBtn");
+    if (askD) askD.onclick = openAsk;
     var ab = document.getElementById("acctBtn");
     if (ab) ab.onclick = function () { if (window.MNUAUTH) window.MNUAUTH.open(); };
     if (window.MNUAUTH && window.MNUAUTH.paintChip) window.MNUAUTH.paintChip();
@@ -1777,7 +1789,6 @@
       return '<div class="chat-msg ' + m.r + '">' + t.replace(/\n/g, "<br>") + (acts ? '<div class="chat-acts">' + acts + "</div>" : "") + "</div>";
     }).join("") + (st.chatTyping ? '<div class="chat-msg a typing"><i></i><i></i><i></i></div>' : "");
     root.innerHTML =
-      '<button class="chat-fab' + (st.chatOpen ? " hide" : "") + '" data-chat="toggle" aria-label="' + (ar ? "اسألني" : "Ask me") + '">' + I.chat + '<span class="fab-t">' + (ar ? "اسألني" : "Ask me") + "</span></button>" +
       '<div class="chat-panel' + (st.chatOpen ? " open" : "") + '" role="dialog" aria-label="' + (ar ? "مساعد الموقع" : "Site assistant") + '">' +
       '<div class="chat-head"><span class="chat-av">' + markSVG(false) + '</span><span class="chat-who"><b>' + (ar ? "مساعد الموقع" : "Site assistant") + "</b><span>" + (ar ? "من ملفات الموقع بس" : "From this site's files only") + "</span></span>" +
       '<button class="chat-x" data-chat="close" aria-label="' + (ar ? "إغلاق" : "Close") + '">' + I.x + "</button></div>" +
