@@ -370,8 +370,10 @@
     var pass2 = $("mnuPass2") ? $("mnuPass2").value || "" : "";
     var name = ($("mnuName").value || "").trim();
     var up = S.mode === "up", rs = S.mode === "reset";
-    if (!email) { markBad("mnuEmail"); $("mnuErr").textContent = tr("Type your email.", "اكتب الإيميل."); $("mnuEmail").focus(); return; }
-    if (!emailOk(email)) { markBad("mnuEmail"); $("mnuErr").textContent = tr("That email is not a valid address — it needs an @ and a dot.", "الإيميل ده مش صحيح — لازم فيه @ ونقطة بعده."); $("mnuEmail").focus(); return; }
+    ["mnuNameMsg", "mnuEmailMsg", "mnuPassMsg", "mnuPass2Msg"].forEach(function (k) { fmsg(k, ""); });
+    $("mnuErr").textContent = ""; $("mnuErr").className = "mnu-err";
+    if (!email) { markBad("mnuEmail"); fmsg("mnuEmailMsg", tr("Type your email.", "اكتب الإيميل.")); $("mnuEmail").focus(); return; }
+    if (!emailOk(email)) { markBad("mnuEmail"); fmsg("mnuEmailMsg", tr("That email is not a valid address — it needs an @ and a dot.", "الإيميل ده مش صحيح — لازم فيه @ ونقطة بعده.")); $("mnuEmail").focus(); return; }
     if (rs) {
       S.busy = true; $("mnuGo").disabled = true; $("mnuErr").textContent = "";
       try {
@@ -382,11 +384,11 @@
       S.busy = false; $("mnuGo").disabled = false;
       return;
     }
-    if (up && !name) { markBad("mnuName"); $("mnuErr").textContent = tr("Write your name — the account is saved with it.", "اكتب اسمك — الحساب بيتحفظ بيه."); $("mnuName").focus(); return; }
-    if (up && name && !nameOk(name)) { markBad("mnuName"); $("mnuErr").textContent = tr("Write your real name — that one is not accepted.", "اكتب اسمك الحقيقي، الاسم ده مش مقبول."); $("mnuName").focus(); return; }
-    if (!pass) { markBad("mnuPass"); $("mnuErr").textContent = tr("Type your password.", "اكتب كلمة السر."); $("mnuPass").focus(); return; }
-    if (up && pass.length < 6) { markBad("mnuPass"); $("mnuErr").textContent = tr("The password needs at least 6 characters.", "كلمة السر لازم ٦ حروف على الأقل."); $("mnuPass").focus(); return; }
-    if (up && pass !== pass2) { markBad("mnuPass2"); $("mnuErr").textContent = tr("The two passwords do not match.", "كلمتين السر مش زي بعض."); $("mnuPass2").focus(); return; }
+    if (up && !name) { markBad("mnuName"); fmsg("mnuNameMsg", tr("Write your name — the account is saved with it.", "اكتب اسمك — الحساب بيتحفظ بيه.")); $("mnuName").focus(); return; }
+    if (up && name && !nameOk(name)) { markBad("mnuName"); fmsg("mnuNameMsg", tr("Write your real name — that one is not accepted.", "اكتب اسمك الحقيقي، الاسم ده مش مقبول.")); $("mnuName").focus(); return; }
+    if (!pass) { markBad("mnuPass"); fmsg("mnuPassMsg", tr("Type your password.", "اكتب كلمة السر.")); $("mnuPass").focus(); return; }
+    if (up && pass.length < 6) { markBad("mnuPass"); fmsg("mnuPassMsg", tr("The password needs at least 6 characters.", "كلمة السر لازم ٦ حروف على الأقل.")); $("mnuPass").focus(); return; }
+    if (up && pass !== pass2) { markBad("mnuPass2"); fmsg("mnuPass2Msg", tr("The two passwords do not match.", "كلمتين السر مش زي بعض.")); $("mnuPass2").focus(); return; }
     markBad(null);
     S.busy = true;
     $("mnuGo").disabled = true;
