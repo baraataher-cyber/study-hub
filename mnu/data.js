@@ -613,7 +613,14 @@ const SUBJ_CONTENT = [
     "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/db/lec5-6-summary.html"
    }
   ],
-  "sections": []
+  "sections": [
+   {
+    "n": 2,
+    "title": "Lab 2 \u2014 Introduction to SQL",
+    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/db/lab-2-intro-sql.pdf",
+    "sum": null
+   }
+  ]
  },
  {
   "id": "network",
