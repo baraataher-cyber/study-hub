@@ -407,7 +407,7 @@ html[data-theme="light"] .ed-status{background:#1E2024}
   .week{grid-template-columns:repeat(4,1fr)}
   h1.h{font-size:24px}
   .reqs{grid-template-columns:1fr}
-  .code-wrap{grid-template-columns:1fr}
+  .code-wrap{grid-template-columns:minmax(0,1fr)}
   .pane{border-inline-end:0;border-bottom:1px solid var(--line)}
   .steps{overflow-x:auto}
   .step{white-space:nowrap}

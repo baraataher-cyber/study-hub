@@ -623,7 +623,7 @@
       '<div class="section-head"><h2>' + (ar ? "امشي في الحل" : "Walk through the solution") + "</h2><span class=\"meta\">" + pad(st.step + 1) + " / " + pad(m.steps.length) + "</span></div>" +
       '<div class="steps">' + steps + "</div>" +
       '<h3 style="font-size:14px;font-weight:500">' + T(step.name) + '</h3><p class="sub" style="margin-bottom:var(--s3)">' + T(step.sub) + "</p>" +
-      '<div class="code-wrap" style="grid-template-columns:1fr"><div class="pane"><div class="pane-head"><span class="fname">' + I.file + " " + step.file + '</span><span class="right">' + (ar ? "اضغط على أي سطر تعرف وظيفته" : "Click any code line to learn what it does") + '</span></div><div class="code">' + lines + "</div></div></div>" +
+      '<div class="code-wrap" style="grid-template-columns:minmax(0,1fr)"><div class="pane"><div class="pane-head"><span class="fname">' + I.file + " " + step.file + '</span><span class="right">' + (ar ? "اضغط على أي سطر تعرف وظيفته" : "Click any code line to learn what it does") + '</span></div><div class="code">' + lines + "</div></div></div>" +
       '<div class="explain" id="explain"><span class="ico">' + I.info + '</span><div><h4>' + (ar ? "السطر " : "Line ") + pad(1) + "</h4><p>" + T(first.ex) + '</p><div class="why">' + T(first.why) + "</div></div></div>" +
       '<div class="pager"><button class="btn btn-sm" id="prevStep" ' + (st.step === 0 ? "disabled" : "") + ">" + I.chevL + " " + (ar ? "الخطوة السابقة" : "Previous step") + '</button><button class="btn btn-primary btn-sm right" id="nextStep">' + (st.step === m.steps.length - 1 ? (ar ? "خلّصت الموديل" : "Finish model") : (ar ? "الخطوة الجاية" : "Next step")) + " " + I.chev + "</button></div>" +
       "</div>" +
