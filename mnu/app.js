@@ -452,8 +452,6 @@
     function block(title, meta, cards) {
       return '<div class="section-head"><h2>' + title + '</h2><span class="meta">' + meta + '</span></div><div class="grid-2 home-sec">' + cards + "</div>";
     }
-    var web = '<button class="card wide-card" data-go="web"><span class="ico">' + I.code + "</span><span><h3>" + (ar ? "برمجة الويب العملي" : "Web practical") + "</h3><p>" + (ar ? "موديلات د. أسماء والخطة" : "Dr. Asmaa's models and the plan") + '</p></span><span class="chev">' + I.chev + "</span></button>";
-    var html = '<button class="card wide-card" data-go="concepts"><span class="ico">' + I.book + "</span><span><h3>HTML & CSS</h3><p>" + (ar ? "كل خاصية بالسطر" : "Every property, line by line") + '</p></span><span class="chev">' + I.chev + "</span></button>";
     var models = '<button class="card wide-card" data-go="models"><span class="ico">' + I.layers + "</span><span><h3>" + (ar ? "موديلات الامتحان" : "Exam models") + "</h3><p>" + (ar ? "مكتمل " : "Completed ") + modelsDone() + "/2" + '</p></span><span class="chev">' + I.chev + "</span></button>";
     var exams = '<button class="card wide-card" data-go="exams"><span class="ico">' + I.cal + "</span><span><h3>" + (ar ? "جدول الامتحانات" : "Exam schedule") + "</h3><p>" + (ar ? "العملي والنهائي، وكشوف المقاعد" : "Practicals, finals and the seating lists") + '</p></span><span class="chev">' + I.chev + "</span></button>";
     var subs = D.subjects.map(function (s) {
@@ -465,7 +463,6 @@
         '<span class="chev">' + I.chev + "</span></button>";
     }).join("");
     return block(ar ? "المواد" : "SUBJECTS", ar ? "كل مادة وملفاتها" : "Every subject and its files", subs) +
-      block(ar ? "الويب" : "WEB", ar ? "أدوات مادة الويب" : "Web subject tools", web + html) +
       block(ar ? "الامتحانات" : "EXAMS", ar ? "الموديلات والجدول" : "Models and the schedule", models + exams);
   }
 
@@ -702,7 +699,9 @@
       '<p class="sub">' + L2.length + (ar ? " محاضرة" : " lectures") + " · " + S.length + (ar ? " سكشن" : " sections") + " · " + (ar ? "الملفات من الموقع" : "files from your own hub") + "</p>" +
       (examStatus(s) ? '<div class="ex-line">' + exTag(s, ar) + "</div>" : "") +
       '<div class="subj-actions"><button class="btn btn-sm" data-labfor="' + s.id + '">' + I.code + " " + (ar ? "جرّب كود في المعمل" : "Practice in the coding lab") + "</button>" +
-        (s.id === "prog2" ? '<button class="btn btn-sm" data-go="quiz">' + (ar ? "امتحن نفسك · " + ((window.MNU_QUIZ_MCQ || []).length) + " سؤال" : "Test yourself · " + ((window.MNU_QUIZ_MCQ || []).length) + " questions") + "</button>" : "") + "</div>" +
+        (s.id === "prog2" ? '<button class="btn btn-sm" data-go="quiz">' + (ar ? "امتحن نفسك · " + ((window.MNU_QUIZ_MCQ || []).length) + " سؤال" : "Test yourself · " + ((window.MNU_QUIZ_MCQ || []).length) + " questions") + "</button>" +
+          '<button class="btn btn-sm" data-go="web">' + I.code + " " + (ar ? "برمجة الويب العملي" : "Web practical") + "</button>" +
+          '<button class="btn btn-sm" data-go="concepts">' + I.book + " HTML &amp; CSS</button>" : "") + "</div>" +
       '<div class="card prog"><div class="sc-bar"><div class="bar"><i style="width:' + pctOf(s) + '%"></i></div><b>' + pctOf(s) + '%</b><span class="sc-done">' + doneOf(s) + "/" + (L2.length + S.length) + (ar ? " مكتمل" : " done") + "</span></div>" +
       '<div class="prog-t">' + (ar ? "التقدّم ده بس اللي إنت علّمته بنفسك. علّم على أي محاضرة أو سكشن خلصته." : "This only counts what you tick yourself. Tick a lecture or a section when you finish it.") + "</div></div>" +
       subjTip(s, ar) +
