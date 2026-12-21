@@ -414,32 +414,32 @@ const SUBJ_CONTENT = [
    {
     "n": 1,
     "title": "Lecture 1",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/oop/lec1.pdf",
-    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/oop/lec1-summary.html"
+    "pdf": "/study-hub/mnu/files/oop/lec1.pdf",
+    "sum": "/study-hub/mnu/files/oop/lec1-summary.html"
    },
    {
     "n": 2,
     "title": "Lecture 2",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/oop/lec2.pdf",
-    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/oop/lec2-summary.html"
+    "pdf": "/study-hub/mnu/files/oop/lec2.pdf",
+    "sum": "/study-hub/mnu/files/oop/lec2-summary.html"
    },
    {
     "n": 3,
     "title": "Lecture 3",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/oop/lec3.pdf",
-    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/oop/lec3-summary.html"
+    "pdf": "/study-hub/mnu/files/oop/lec3.pdf",
+    "sum": "/study-hub/mnu/files/oop/lec3-summary.html"
    },
    {
     "n": 4,
     "title": "Lecture 4",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/oop/lec4.pdf",
-    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/oop/lec4-summary.html"
+    "pdf": "/study-hub/mnu/files/oop/lec4.pdf",
+    "sum": "/study-hub/mnu/files/oop/lec4-summary.html"
    },
    {
     "n": 5,
     "title": "Lecture 5",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/oop/lec5.pdf",
-    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/oop/lec5-summary.html"
+    "pdf": "/study-hub/mnu/files/oop/lec5.pdf",
+    "sum": "/study-hub/mnu/files/oop/lec5-summary.html"
    }
   ],
   "sections": []
@@ -452,56 +452,56 @@ const SUBJ_CONTENT = [
    {
     "n": 1,
     "title": "Lecture 1",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/lec1.pdf",
-    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/lec1-summary.html"
+    "pdf": "/study-hub/mnu/files/web/lec1.pdf",
+    "sum": "/study-hub/mnu/files/web/lec1-summary.html"
    },
    {
     "n": 2,
     "title": "Lecture 2",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/lec2.pdf",
-    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/lec2-summary.html"
+    "pdf": "/study-hub/mnu/files/web/lec2.pdf",
+    "sum": "/study-hub/mnu/files/web/lec2-summary.html"
    },
    {
     "n": 3,
     "title": "Lecture 3",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/lec3.pdf",
-    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/lec3-summary.html"
+    "pdf": "/study-hub/mnu/files/web/lec3.pdf",
+    "sum": "/study-hub/mnu/files/web/lec3-summary.html"
    },
    {
     "n": 4,
     "title": "Lecture 4",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/lec4.pdf",
-    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/lec4-summary.html"
+    "pdf": "/study-hub/mnu/files/web/lec4.pdf",
+    "sum": "/study-hub/mnu/files/web/lec4-summary.html"
    },
    {
     "n": 5,
     "title": "Lecture 5",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/lec5.pdf",
-    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/lec5-summary.html"
+    "pdf": "/study-hub/mnu/files/web/lec5.pdf",
+    "sum": "/study-hub/mnu/files/web/lec5-summary.html"
    },
    {
     "n": 6,
     "title": "Lecture 6",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/lec6.pdf",
-    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/lec6-summary.html"
+    "pdf": "/study-hub/mnu/files/web/lec6.pdf",
+    "sum": "/study-hub/mnu/files/web/lec6-summary.html"
    },
    {
     "n": 7,
     "title": "Lecture 7: Flexbox Layout",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/Web_Programming_Lecture7 (1) (1).pdf",
-    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/lec7-summary.html"
+    "pdf": "/study-hub/mnu/files/web/Web_Programming_Lecture7%20(1)%20(1).pdf",
+    "sum": "/study-hub/mnu/files/web/lec7-summary.html"
    },
    {
     "n": 8,
     "title": "Lecture 8: CSS Grid Layout",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/Web_Programming_Lecture8.pdf",
-    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/lec8-summary.html"
+    "pdf": "/study-hub/mnu/files/web/Web_Programming_Lecture8.pdf",
+    "sum": "/study-hub/mnu/files/web/lec8-summary.html"
    },
    {
     "n": 9,
     "title": "Lecture 9: JavaScript",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/Web_Programming_Lecture9.pdf",
-    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/web/lec9-summary.html"
+    "pdf": "/study-hub/mnu/files/web/Web_Programming_Lecture9.pdf",
+    "sum": "/study-hub/mnu/files/web/lec9-summary.html"
    }
   ],
   "sections": []
@@ -514,14 +514,14 @@ const SUBJ_CONTENT = [
    {
     "n": 1,
     "title": "Chapter 1",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/discrete/chapter1.pdf",
-    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/discrete/chapter1.html"
+    "pdf": "/study-hub/mnu/files/discrete/chapter1.pdf",
+    "sum": "/study-hub/mnu/files/discrete/chapter1.html"
    },
    {
     "n": 2,
     "title": "Chapter 2",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/discrete/chapter2.pdf",
-    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/discrete/chapter2.html"
+    "pdf": "/study-hub/mnu/files/discrete/chapter2.pdf",
+    "sum": "/study-hub/mnu/files/discrete/chapter2.html"
    }
   ],
   "sections": []
@@ -534,37 +534,37 @@ const SUBJ_CONTENT = [
    {
     "n": 1,
     "title": "Lecture 1",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/os/lec1.pdf",
-    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/os/lec1-summary.html"
+    "pdf": "/study-hub/mnu/files/os/lec1.pdf",
+    "sum": "/study-hub/mnu/files/os/lec1-summary.html"
    },
    {
     "n": 2,
     "title": "Lecture 2",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/os/lec2.pdf",
-    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/os/lec2-summary.html"
+    "pdf": "/study-hub/mnu/files/os/lec2.pdf",
+    "sum": "/study-hub/mnu/files/os/lec2-summary.html"
    },
    {
     "n": "3-4",
     "title": "Lectures 3 and 4",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/os/lec3-4.pdf",
-    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/os/lec3-4-summary.html"
+    "pdf": "/study-hub/mnu/files/os/lec3-4.pdf",
+    "sum": "/study-hub/mnu/files/os/lec3-4-summary.html"
    },
    {
     "n": 5,
     "title": "Lecture 5: Threads",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/os/lec5-threads.pdf",
-    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/os/lec5-threads-summary.html"
+    "pdf": "/study-hub/mnu/files/os/lec5-threads.pdf",
+    "sum": "/study-hub/mnu/files/os/lec5-threads-summary.html"
    },
    {
     "n": 6,
     "title": "Lecture 5/6: CPU Scheduling",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/os/lec5-cpu-scheduling.pdf",
-    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/os/lec6-scheduling-summary.html"
+    "pdf": "/study-hub/mnu/files/os/lec5-cpu-scheduling.pdf",
+    "sum": "/study-hub/mnu/files/os/lec6-scheduling-summary.html"
    },
    {
     "n": 7,
     "title": "Process Synchronization",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/os/Lab06_OS_Semaphore.pdf",
+    "pdf": "/study-hub/mnu/files/os/Lab06_OS_Semaphore.pdf",
     "sum": null
    }
   ],
@@ -572,13 +572,13 @@ const SUBJ_CONTENT = [
    {
     "n": 1,
     "title": "Section: FCFS",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/os/secFCFS_١٠٢٦٠٦.pdf",
+    "pdf": "/study-hub/mnu/files/os/secFCFS_١٠٢٦٠٦.pdf",
     "sum": null
    },
    {
     "n": 2,
     "title": "Section: Semaphore",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/os/sec_semaphore_١٠١٠٣٣.pdf",
+    "pdf": "/study-hub/mnu/files/os/sec_semaphore_١٠١٠٣٣.pdf",
     "sum": null
    }
   ]
@@ -591,33 +591,33 @@ const SUBJ_CONTENT = [
    {
     "n": 1,
     "title": "Lecture 1",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/db/lec1.pdf",
-    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/db/lec1-summary.html"
+    "pdf": "/study-hub/mnu/files/db/lec1.pdf",
+    "sum": "/study-hub/mnu/files/db/lec1-summary.html"
    },
    {
     "n": 2,
     "title": "Lecture 2",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/db/lec2.pdf",
-    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/db/lec2-summary.html"
+    "pdf": "/study-hub/mnu/files/db/lec2.pdf",
+    "sum": "/study-hub/mnu/files/db/lec2-summary.html"
    },
    {
     "n": "3-4",
     "title": "Lectures 3 and 4 (DDL)",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/db/lec3-4-ddl.pdf",
-    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/db/lec3-4-summary.html"
+    "pdf": "/study-hub/mnu/files/db/lec3-4-ddl.pdf",
+    "sum": "/study-hub/mnu/files/db/lec3-4-summary.html"
    },
    {
     "n": "5-6",
     "title": "Lectures 5 and 6 (DML)",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/db/lec5-6-dml.pdf",
-    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/db/lec5-6-summary.html"
+    "pdf": "/study-hub/mnu/files/db/lec5-6-dml.pdf",
+    "sum": "/study-hub/mnu/files/db/lec5-6-summary.html"
    }
   ],
   "sections": [
    {
     "n": 2,
     "title": "Lab 2 \u2014 Introduction to SQL",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/db/lab-2-intro-sql.pdf",
+    "pdf": "/study-hub/mnu/files/db/lab-2-intro-sql.pdf",
     "sum": null
    }
   ]
@@ -630,81 +630,81 @@ const SUBJ_CONTENT = [
    {
     "n": 1,
     "title": "Lecture 1",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec1.pdf",
-    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec1-summary.html"
+    "pdf": "/study-hub/mnu/files/network/lec1.pdf",
+    "sum": "/study-hub/mnu/files/network/lec1-summary.html"
    },
    {
     "n": 2,
     "title": "Lecture 2",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec2.pdf",
-    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec2-summary.html"
+    "pdf": "/study-hub/mnu/files/network/lec2.pdf",
+    "sum": "/study-hub/mnu/files/network/lec2-summary.html"
    },
    {
     "n": 3,
     "title": "Lecture 3",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec3.pdf",
-    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec3-summary.html"
+    "pdf": "/study-hub/mnu/files/network/lec3.pdf",
+    "sum": "/study-hub/mnu/files/network/lec3-summary.html"
    },
    {
     "n": 4,
     "title": "Lecture 4",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec4.pdf",
-    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec4-summary.html"
+    "pdf": "/study-hub/mnu/files/network/lec4.pdf",
+    "sum": "/study-hub/mnu/files/network/lec4-summary.html"
    },
    {
     "n": 5,
     "title": "Lecture 5",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec5.pdf",
-    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec5-summary.html"
+    "pdf": "/study-hub/mnu/files/network/lec5.pdf",
+    "sum": "/study-hub/mnu/files/network/lec5-summary.html"
    },
    {
     "n": 6,
     "title": "Lecture 6",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec6.pdf",
-    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec6-summary.html"
+    "pdf": "/study-hub/mnu/files/network/lec6.pdf",
+    "sum": "/study-hub/mnu/files/network/lec6-summary.html"
    },
    {
     "n": 7,
     "title": "Lecture 7",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec7.pdf",
-    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec7-summary.html"
+    "pdf": "/study-hub/mnu/files/network/lec7.pdf",
+    "sum": "/study-hub/mnu/files/network/lec7-summary.html"
    },
    {
     "n": 8,
     "title": "Lecture 8",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec8.pdf",
-    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec8-summary.html"
+    "pdf": "/study-hub/mnu/files/network/lec8.pdf",
+    "sum": "/study-hub/mnu/files/network/lec8-summary.html"
    },
    {
     "n": 9,
     "title": "Lecture 9",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec9.pdf",
-    "sum": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/lec9-summary.html"
+    "pdf": "/study-hub/mnu/files/network/lec9.pdf",
+    "sum": "/study-hub/mnu/files/network/lec9-summary.html"
    }
   ],
   "sections": [
    {
     "n": 1,
     "title": "Section 1",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/Section%201%20Computer%20Network.pdf",
+    "pdf": "/study-hub/mnu/files/network/Section%201%20Computer%20Network.pdf",
     "sum": null
    },
    {
     "n": 2,
     "title": "Section 2",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/Section%202%20Computer%20Network.pdf",
+    "pdf": "/study-hub/mnu/files/network/Section%202%20Computer%20Network.pdf",
     "sum": null
    },
    {
     "n": 3,
     "title": "Section 3",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/Section%203%20Computer%20Network%20.pdf",
+    "pdf": "/study-hub/mnu/files/network/Section%203%20Computer%20Network%20.pdf",
     "sum": null
    },
    {
     "n": 4,
     "title": "Section 4",
-    "pdf": "https://baraataher-cyber.github.io/Study-GPA-3-/files/network/Section%204%20Computer%20Network.pdf",
+    "pdf": "/study-hub/mnu/files/network/Section%204%20Computer%20Network.pdf",
     "sum": null
    }
   ]
