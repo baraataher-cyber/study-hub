@@ -70,3 +70,16 @@ main small,.wrap small,small.lbl{color:var(--muted)!important}
 .note .sub,.star .sub,.tan .sub{color:var(--ink2)!important}
 #tabs,.tabs{background:var(--card2)!important;border-color:var(--line)!important}
 .tabs .tab,.tabs a,.tabs button{color:var(--ink)!important;background:var(--card)!important;border-color:var(--line)!important}
+/* phone: bands should not open with a field of empty green */
+@media (max-width:700px){
+  .top,.hero,.band,.hdr{padding-top:var(--s4)!important;padding-bottom:var(--s4)!important}
+}
+/* tab strips: the active bar belongs to the green accent */
+.tabs .tab::after,.tabs a::after,.tabs button::after{background:var(--green)!important}
+.tabs .on,.tabs .active,.tabs [aria-selected="true"]{border-color:var(--green)!important;color:var(--green)!important}
+/* discrete family: the Arabic note strips */
+.ar-note{color:var(--ink)!important;background:var(--tan-soft)!important;border-color:var(--gline)!important}
+/* keep band content above any decorative overlay a page puts on its header */
+.top>*,.hero>*,.band>*{position:relative;z-index:2}
+/* a page's decorative header overlay must not sit on top of its own text */
+.top::before,.top::after,.hero::before,.hero::after,.band::before,.band::after{display:none!important}
