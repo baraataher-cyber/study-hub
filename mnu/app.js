@@ -680,7 +680,7 @@
       var lk = ' data-lec="' + s.id + '|L|' + l.n + '"';
       if (l.pdf) links += '<a class="btn btn-sm"' + lk + ' href="' + l.pdf + '" target="_blank" rel="noopener">PDF</a>';
       if (l.sum) links += '<a class="btn btn-sm"' + lk + ' href="' + l.sum + '" target="_blank" rel="noopener">' + (ar ? "ملخص المحاضرة" : "Summary") + "</a>";
-      return '<div class="card lec-card"><div class="sc-top"><span class="kicker">' + (ar ? "محاضرة " : "LECTURE ") + "<bdi>" + pad(l.d || l.n) + "</bdi>" + '</span><span class="chev">' + I.ext + "</span></div>" +
+      return '<div class="card lec-card"><div class="sc-top"><span class="kicker">' + (ar ? "محاضرة " : "LECTURE ") + "<bdi>" + pad(l.d || l.n) + "</bdi>" + '</span></div>' +
         "<h3>" + (l.title || (ar ? "محاضرة " : "Lecture ") + l.n) + "</h3>" +
         '<div class="lec-links">' + links + markBtn(s.id, "L", l.n, ar) + "</div></div>";
     }).join("");
@@ -689,7 +689,7 @@
       var sk = ' data-lec="' + s.id + '|S|' + x.n + '"';
       if (x.pdf) links += '<a class="btn btn-sm"' + sk + ' href="' + x.pdf + '" target="_blank" rel="noopener">PDF</a>';
       if (x.sum) links += '<a class="btn btn-sm"' + sk + ' href="' + x.sum + '" target="_blank" rel="noopener">' + (ar ? "ملخص السكشن" : "Summary") + "</a>";
-      return '<div class="card lec-card"><div class="sc-top"><span class="kicker">' + (ar ? "سكشن " : "SECTION ") + pad(x.n) + '</span><span class="chev">' + I.ext + "</span></div>" +
+      return '<div class="card lec-card"><div class="sc-top"><span class="kicker">' + (ar ? "سكشن " : "SECTION ") + pad(x.n) + '</span></div>' +
         "<h3>" + x.title + "</h3>" +
         '<div class="lec-links">' + links + markBtn(s.id, "S", x.n, ar) + "</div></div>";
     }).join("");
