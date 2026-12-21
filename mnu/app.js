@@ -170,7 +170,7 @@
       return '<button class="plan-item" data-go="models"><span class="plan-num">' + p.n + '</span><span><span class="plan-t">' + T(p.name) + '</span><br><span class="plan-s">' + T(p.topic) + "</span></span></button>";
     }).join("");
     document.getElementById("sidebar").innerHTML =
-      '<div class="brand"><div class="brand-mark">' + markSVG(false) + '</div><div><div class="brand-title">' + (L2 === "ar" ? "دافور" : "DAFOUR") + '</div><div class="brand-sub">' + T(D.brandSub) + "</div></div></div>" +
+      '<div class="brand"><div class="brand-mark">' + markSVG(false) + '</div><div><div class="brand-title">' + (L2 === "ar" ? "دافور" : "DAFOUR") + "</div></div></div>" +
       '<div class="uni"><b>' + T(D.uni) + "</b><span>" + T(D.faculty) + "</span></div>" +
       '<nav class="nav nav-main">' +
       navItem("home", "home", L2 === "ar" ? "الرئيسية" : "Home") +

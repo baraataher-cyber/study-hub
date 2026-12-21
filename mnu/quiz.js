@@ -43,7 +43,7 @@
 
   function bar(st) {
     var n = answered(st), pct = Math.round((n / ITEMS.length) * 100);
-    return '<div class="qz-bar"><div class="qz-bar-l"><i style="width:' + pct + '%"></i></div><span>' + n + " / " + ITEMS.length + "</span></div>";
+    return '<div class="qz-bar"><div class="qz-bar-l"><i style="width:' + pct + '%"></i></div><span dir="ltr">' + n + " / " + ITEMS.length + "</span></div>";
   }
 
   function startView(ar) {
@@ -75,7 +75,7 @@
         else cls += " dim";
       }
       return '<button class="' + cls + '" data-opt="' + k + '"' + (has ? " disabled" : "") + ' aria-pressed="' + (picked === k) + '">' +
-        '<span class="qz-l">' + L[k] + "</span><span class=\"qz-o\">" + esc(o) + "</span>" +
+        '<span class="qz-l">' + L[k] + "</span><span class=\"qz-o\" dir='auto'>" + esc(o) + "</span>" +
         (has && k === it.a ? '<span class="qz-ic">✓</span>' : "") +
         (has && k === picked && k !== it.a ? '<span class="qz-ic x">✕</span>' : "") +
         "</button>";
@@ -93,7 +93,7 @@
     return '<div class="qz-head"><span class="qz-count">' + (ar ? "سؤال " + (s.i + 1) + " من " + ITEMS.length : "Question " + (s.i + 1) + " of " + ITEMS.length) + "</span>" +
       '<button class="qz-quit" id="qzQuit">' + (ar ? "خروج" : "Exit") + "</button></div>" +
       bar(s) +
-      '<h2 class="qz-q">' + esc(it.q) + "</h2>" +
+      '<h2 class="qz-q" dir="auto">' + esc(it.q) + "</h2>" +
       '<div class="qz-opts">' + opts + "</div>" +
       expl +
       (has ? '<div class="qz-actions"><button class="btn btn-primary" id="qzNext">' + (s.i + 1 >= ITEMS.length ? (ar ? "شوف النتيجة" : "See the score") : (ar ? "السؤال اللي بعده" : "Next question")) + "</button></div>" : "");
@@ -111,7 +111,7 @@
         }).join("") + "</div>"
       : '<p class="qz-perfect">' + (ar ? "كلهم صح. مفيش حاجة تراجعها هنا." : "All correct. Nothing to review here.") + "</p>";
     return '<div class="eyebrow">' + (ar ? "ويب · مراجعة" : "WEB · REVISION") + "</div>" +
-      '<div class="card qz-score"><div class="qz-score-n">' + n + " / " + ITEMS.length + "</div>" +
+      '<div class="card qz-score"><div class="qz-score-n" dir="ltr">' + n + " / " + ITEMS.length + "</div>" +
       '<div class="qz-score-p">' + pct + "%</div>" +
       '<div class="qz-score-t">' + (ar ? (pct >= 80 ? "جاهز للامتحان." : pct >= 50 ? "تمام، بس راجع اللي غلط." : "لسه محتاج مراجعة، ابدأ باللي غلط.") : (pct >= 80 ? "You're ready." : pct >= 50 ? "Close — review what you missed." : "Worth another pass. Start with what you missed.")) + "</div>" +
       '<button class="btn btn-primary" id="qzRetry">' + (ar ? "أعد المحاولة" : "Try again") + "</button></div>" +
