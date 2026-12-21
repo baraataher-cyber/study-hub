@@ -88,7 +88,8 @@
     sec: { one: "سكشن واحد", bare: "سكشن", two: "سكشنين", few: "سكاشن", many: "سكشن", en: ["section", "sections"] },
     hr: { one: "ساعة واحدة", bare: "ساعة", two: "ساعتين", few: "ساعات", many: "ساعة", en: ["hour", "hours"] },
     day: { one: "يوم واحد", bare: "يوم", two: "يومين", few: "أيام", many: "يوم", en: ["day", "days"] },
-    file: { one: "ملف واحد", bare: "ملف", two: "ملفين", few: "ملفات", many: "ملف", en: ["file", "files"] }
+    file: { one: "ملف واحد", bare: "ملف", two: "ملفين", few: "ملفات", many: "ملف", en: ["file", "files"] },
+    page: { one: "صفحة واحدة", bare: "صفحة", two: "صفحتين", few: "صفحات", many: "صفحة", en: ["page", "pages"] }
   };
   /* the word on its own, for counters that already print the number */
   function countWord(n, kind, isAr) {
@@ -745,7 +746,7 @@
       if (l.pdf) links += '<a class="btn btn-sm"' + lk + ' href="' + l.pdf + '" target="_blank" rel="noopener">PDF</a>';
       if (l.sum) links += '<a class="btn btn-sm"' + lk + ' href="' + l.sum + '" target="_blank" rel="noopener">' + (ar ? "ملخص المحاضرة" : "Summary") + "</a>";
       return '<div class="card lec-card"><div class="sc-top"><span class="kicker">' + (ar ? "محاضرة " : "LECTURE ") + "<bdi>" + pad(l.d || l.n) + "</bdi>" + '</span></div>' +
-        "<h3>" + (l.title || (ar ? "محاضرة " : "Lecture ") + l.n) + "</h3>" +
+        "<h3><bdi>" + (l.title || (ar ? "محاضرة " : "Lecture ") + l.n) + "</bdi></h3>" +
         '<div class="lec-links">' + links + markBtn(s.id, "L", l.n, ar) + "</div></div>";
     }).join("");
     var secCards = S.map(function (x) {
@@ -754,7 +755,7 @@
       if (x.pdf) links += '<a class="btn btn-sm"' + sk + ' href="' + x.pdf + '" target="_blank" rel="noopener">PDF</a>';
       if (x.sum) links += '<a class="btn btn-sm"' + sk + ' href="' + x.sum + '" target="_blank" rel="noopener">' + (ar ? "ملخص السكشن" : "Summary") + "</a>";
       return '<div class="card lec-card"><div class="sc-top"><span class="kicker">' + (ar ? "سكشن " : "SECTION ") + pad(x.n) + '</span></div>' +
-        "<h3>" + x.title + "</h3>" +
+        "<h3><bdi>" + x.title + "</bdi></h3>" +
         '<div class="lec-links">' + links + markBtn(s.id, "S", x.n, ar) + "</div></div>";
     }).join("");
     var A = (typeof SUBJ_ASSETS !== "undefined" && SUBJ_ASSETS[s.id]) || { sections: [], solutions: [], other: [] };
@@ -767,11 +768,11 @@
           var href = isTxt ? "text.html?f=" + encodeURIComponent(String(x.u).replace("/study-hub/mnu/", "")) : x.u;
           var bits = [ar ? k[0] : k[1]];
           if (x.s) bits.push(bytes(x.s, ar));
-          if (x.p) bits.push(digits(x.p, ar) + (ar ? " صفحة" : " pages"));
+          if (x.p) bits.push(count(x.p, "page", ar));
           if (k[2]) bits.push(ar ? "ينزّل" : "downloads");
           return '<a class="card extra-card" href="' + href + '" target="_blank" rel="noopener"' + (k[2] && !isTxt ? " download" : "") + ">" +
             '<span class="ico">' + (isPdf ? I.file : I.book) + "</span>" +
-            "<span><b>" + esc(x.n) + "</b><i>" + esc(bits.join(" · ")) + "</i></span>" +
+            "<span><b><bdi>" + esc(x.n) + "</bdi></b><i>" + esc(bits.join(" · ")) + "</i></span>" +
             '<span class="chev">' + I.ext + "</span></a>";
         }).join("") + "</div>";
     }
@@ -786,7 +787,7 @@
       ? '<div class="grid-3">' + secCards + "</div>"
       : '<div class="card empty-note">' + I.info + "<p>" + (ar ? "مفيش ملفات سكشن للمادة دي على الموقع لحد دلوقتي." : "No section files for this subject on the hub yet.") + "</p></div>";
     var lecBlock = L2.length ? '<div class="grid-3">' + lecCards + "</div>" : '<div class="card empty-note">' + I.info + "<p>" + (ar ? "مفيش محاضرات مرفوعة للمادة دي." : "No lecture files for this subject yet.") + "</p></div>";
-    return '<div class="eyebrow">' + T(s.kicker) + " · " + (ar ? "مادة" : "SUBJECT") + "</div>" +
+    return '<div class="eyebrow"><bdi>' + T(s.kicker) + "</bdi> · " + (ar ? "مادة" : "SUBJECT") + "</div>" +
       '<h1 class="h">' + T(s.name) + "</h1>" +
       '<p class="sub">' + count(L2.length, "lec", ar) + " · " + (S.length ? count(S.length, "sec", ar) + " · " : "") + (ar ? "الملفات من الموقع" : "files from your own hub") + "</p>" +
       (examStatus(s) ? '<div class="ex-line">' + exTag(s, ar) + "</div>" : "") +
