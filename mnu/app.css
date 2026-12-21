@@ -793,6 +793,8 @@ html[data-theme=dark] .wel-go{color:#10201A}
   .pm-subj.on{border-color:var(--gline);background:var(--gsoft)}
   .pm-subj b{font-weight:500;font-size:11px;color:var(--faint);flex:0 0 auto}
   .pm-foot{margin-top:var(--s1);border-top:1px solid var(--line2);padding-top:var(--s3);font-size:11px;color:var(--faint);line-height:16px}
+  .pm-fig{display:flex;justify-content:center;padding:0 0 var(--s2)}
+  .pm-fig img{height:64px;width:auto;display:block}
   .pm-foot b{color:var(--ink2);font-weight:500}
   .content{padding-top:var(--s3)}
 }
@@ -912,4 +914,13 @@ html[dir="rtl"] .arw{transform:scaleX(-1)}
 @media (min-width:900px){
   .h-face{width:42px;height:42px;vertical-align:-9px}
   .subj-face{width:34px;height:34px;flex:0 0 34px}
+}
+
+/* ---------- brand presence: the standing figure and the heading faces ---------- */
+.side-fig{margin-top:auto;padding:var(--s4) 0 0;display:flex;justify-content:center}
+.side-fig img{height:86px;width:auto;display:block}
+.sh-i{width:16px;height:16px;border-radius:50%;object-fit:cover;vertical-align:-3px;margin-inline-end:7px}
+@media (max-width:700px){
+  .side-fig{display:none}
+  .sh-i{width:14px;height:14px;vertical-align:-2px;margin-inline-end:6px}
 }

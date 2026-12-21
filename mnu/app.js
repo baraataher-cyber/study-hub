@@ -174,7 +174,8 @@
       '<div class="side-label plan-label">' + (L2 === "ar" ? "خطة دراستك" : "Your study plan") + "</div>" +
       '<div class="plan"><button class="plan-item" data-go="home"><span class="plan-num">' + I.check + '</span><span><span class="plan-t">' + (L2 === "ar" ? "خطة المذاكرة" : "Study plan") + '</span><br><span class="plan-s">' + (L2 === "ar" ? "اللي فاضل قبل الامتحان الجاي" : "What is left before your next exam") + "</span></span></button></div>" +
       '<button class="side-idea' + (st.route === "ideas" ? " active" : "") + '" data-go="ideas">' + I.idea + "<span>" + (L2 === "ar" ? "اقتراحات" : "Suggestions") + "</span></button>" +
-      '<div class="night-card"><span class="moon">' + I.moon + "</span><p>" + (L2 === "ar" ? "شوية تقدّم كل يوم بيوصلوا بعيد." : "A little progress goes a long way.") + '</p><span class="tiny">' + (L2 === "ar" ? "إنت قدها" : "You've got this") + "</span></div>";
+      '<div class="night-card"><span class="moon">' + I.moon + "</span><p>" + (L2 === "ar" ? "شوية تقدّم كل يوم بيوصلوا بعيد." : "A little progress goes a long way.") + '</p><span class="tiny">' + (L2 === "ar" ? "إنت قدها" : "You've got this") + "</span></div>" +
+      '<div class="side-fig"><img src="faces/dafor-standing.png" alt="" width="120" height="284" loading="lazy" decoding="async"></div>';
   }
 
   var CRUMBS = {
@@ -240,7 +241,7 @@
       '<button class="pm-btn" id="pmAcct">' + I.user + "<span>" + (signedIn() ? (ar ? "\u062d\u0633\u0627\u0628\u064a" : "My account") : (ar ? "\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644" : "Sign in")) + "</span></button>" +
       (isOwnerNow() ? '<a class="pm-btn" href="owner.html">' + (ar ? "\u0635\u0641\u062d\u0629 \u0627\u0644\u0645\u0627\u0644\u0643" : "Owner area") + "</a>" : "") +
       "</div></div>" +
-      '<div class="pm-foot"><b>' + T(D.uni) + "</b><br>" + T(D.faculty) + "<br>" +
+      '<div class="pm-foot"><div class="pm-fig"><img src="faces/dafor-standing.png" alt="" width="120" height="284" loading="lazy" decoding="async"></div><b>' + T(D.uni) + "</b><br>" + T(D.faculty) + "<br>" +
       (signedIn() ? (ar ? "\u0627\u0644\u062a\u0642\u062f\u0651\u0645 \u0645\u062d\u0641\u0648\u0638 \u0639\u0644\u0649 \u062d\u0633\u0627\u0628\u0643." : "Progress saved to your account.") : (ar ? "\u0627\u0644\u062a\u0642\u062f\u0651\u0645 \u0645\u062d\u0641\u0648\u0638 \u0639\u0644\u0649 \u0627\u0644\u062c\u0647\u0627\u0632 \u062f\u0647 \u0628\u0633." : "Progress saved on this device only.")) + "</div>" +
       "</div>";
     var cl = document.getElementById("pmClose");
@@ -460,8 +461,8 @@
   }
 
   function homeSections(ar) {
-    function block(title, meta, cards) {
-      return '<div class="section-head"><h2>' + title + '</h2><span class="meta">' + meta + '</span></div><div class="grid-2 home-sec">' + cards + "</div>";
+    function block(title, meta, cards, face) {
+      return '<div class="section-head"><h2>' + (face ? '<img class="sh-i" src="faces/' + face + '.png" alt="">' : "") + title + '</h2><span class="meta">' + meta + '</span></div><div class="grid-2 home-sec">' + cards + "</div>";
     }
     var soonIds = {};
     upcomingExams().forEach(function (x) { if (x.when - Date.now() < 7 * 864e5) soonIds[x.sid] = true; });
@@ -476,8 +477,8 @@
         '<span class="chev">' + I.chev + "</span></button>";
     }).join("");
     var exams = '<button class="card subj-row exam-row" data-go="exams"><span class="sr-ico">' + I.cal + '</span><span class="sr-main"><b>' + (ar ? "جدول الامتحانات" : "Exam schedule") + "</b><i>" + (ar ? "العملي والنهائي، وكشوف المقاعد" : "Practicals, finals and the seating lists") + '</i></span><span class="chev">' + I.chev + "</span></button>";
-    return block(ar ? "المواد" : "SUBJECTS", ar ? "كل مادة وملفاتها" : "Every subject and its files", subs) +
-      block(ar ? "الامتحانات" : "EXAMS", ar ? "الجدول" : "The schedule", exams);
+    return block(ar ? "المواد" : "SUBJECTS", ar ? "كل مادة وملفاتها" : "Every subject and its files", subs, "calm") +
+      block(ar ? "الامتحانات" : "EXAMS", ar ? "الجدول" : "The schedule", exams, "determined");
   }
 
   function viewHome() {
