@@ -44,6 +44,10 @@
   /* ---------- levels ---------- */
   var NEED = [0, 80, 200, 380, 620, 920, 1280, 1700, 2180, 2720];
   function need(l) { return l <= 9 ? NEED[l] : 2720 + (l - 9) * 600; }
+  function hintText(card, left, lv) {
+    if (card && card.hasAttribute("data-xp-row")) return t(left + " left", "\u0628\u0627\u0642\u064a " + num(left));
+    return t(left + " XP to level " + (lv + 1), "\u0628\u0627\u0642\u064a " + num(left) + " XP \u0644\u0644\u0645\u0633\u062a\u0648\u0649 " + num(lv + 1));
+  }
   function levelOf(xp) { var l = 1; while (l < 99 && xp >= need(l)) l++; return l; }
   function levelBase(xp) { var l = levelOf(xp); return l > 1 ? need(l - 1) : 0; }
   function levelNext(xp) { return need(levelOf(xp)); }
@@ -313,7 +317,7 @@
     var xp = Math.max(S.xp, total());
     var lv = levelOf(xp), pct = levelPct(xp), left = Math.max(0, levelNext(xp) - xp);
     var signed = !!S.uid;
-    return '<div class="xp-row" data-xp>' +
+    return '<div class="xp-row" data-xp data-xp-row>' +
       '<span class="xp-row-lvl"><span class="xp-lvl-t">' + t("LEVEL", "\u0627\u0644\u0645\u0633\u062a\u0648\u0649") + "</span>" + lvlHTML(lv) + "</span>" +
       '<span class="xp-row-bar"><i data-xp-bar style="width:' + pct + '%"></i></span>' +
       '<span class="xp-row-xp"><b data-xp-xp>' + numHTML(xp) + '</b><span class="xp-xpu">XP</span></span>' +
@@ -442,7 +446,7 @@
     var hint = card.querySelector("[data-xp-hint]");
     if (hint && !card.classList.contains("xp-up")) {
       var left = Math.max(0, levelNext(xp) - xp);
-      hint.textContent = t(left + " XP to level " + (lv + 1), "\u0628\u0627\u0642\u064a " + num(left) + " XP \u0644\u0644\u0645\u0633\u062a\u0648\u0649 " + num(lv + 1));
+      hint.textContent = hintText(card, left, lv);
     }
   }
 
