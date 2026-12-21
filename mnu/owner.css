@@ -20,7 +20,8 @@ html[data-theme="dark"] .owner-page{
 .ow-band{background:var(--green);color:var(--paper)}
 .ow-band-in{max-width:896px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
 .ow-brand{display:flex;align-items:center;gap:9px;color:inherit;text-decoration:none;min-height:44px}
-.ow-mark{display:grid;place-items:center;background:var(--paper);color:var(--green);width:30px;height:30px;border-radius:8px;font:600 10px/1 var(--sans);letter-spacing:.04em}
+.ow-mark{display:grid;place-items:center;width:32px;height:32px;color:var(--green)}
+.ow-mark svg{width:100%;height:100%;display:block}
 .ow-brand-t{font-size:13px;font-weight:600;letter-spacing:.01em}
 .ow-band-nav{margin-inline-start:auto;display:flex;align-items:center;gap:6px}
 .ow-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;border-radius:var(--rs);font-size:12.5px;font-weight:500;color:inherit;text-decoration:none;border:1px solid rgba(255,255,255,.28);background:none;font-family:inherit;cursor:pointer}

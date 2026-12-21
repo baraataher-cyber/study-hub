@@ -63,6 +63,24 @@
     return '<div class="ring' + (small ? " small" : "") + '" style="--p:' + pct + '"><div>' + label + "</div></div>";
   }
   function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  /* the Dafour mark: the D, its window, the 3x3 grid with one tan cell, the folder tab */
+  var MARK_D = "M15 5h13a27 27 0 0 1 0 54H15A7 7 0 0 1 8 52V12a7 7 0 0 1 7-7z";
+  var MARK_WIN = "M18 12h10a20 20 0 0 1 0 40H18a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3z";
+  var MARK_FOLDER = "M42 31h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H42a3 3 0 0 1-3-3v-7a3 3 0 0 1 3-3z";
+  var MARK_TAB = "M42 29.6a2.6 2.6 0 0 1 2.6-2.6h2.4l1.8 2.6h4.6a2.4 2.4 0 0 1 2.4 2.4v.4H42z";
+  function markSVG(onGreen) {
+    var fg = onGreen ? "var(--paper)" : "currentColor";
+    var bg = onGreen ? "currentColor" : "var(--card)";
+    var cells = [[17.5,18],[25.5,18],[33.5,18],[17.5,26],[25.5,26],[17.5,34],[25.5,34],[33.5,34]]
+      .map(function (c) { return '<rect x="' + c[0] + '" y="' + c[1] + '" width="6" height="6" rx="1.3"/>'; }).join("");
+    return '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">' +
+      '<path fill="' + fg + '" d="' + MARK_D + '"/>' +
+      '<path fill="' + bg + '" d="' + MARK_WIN + '"/>' +
+      '<g fill="' + fg + '">' + cells + "</g>" +
+      '<rect x="33.5" y="26" width="6" height="6" rx="1.3" fill="var(--tan-fill)"/>' +
+      '<path fill="var(--tan-fill)" d="' + MARK_FOLDER + '"/>' +
+      '<path fill="var(--tan-fill)" d="' + MARK_TAB + '"/></svg>';
+  }
   /* what a file really is, and whether tapping it opens or downloads it */
   var FILE_KINDS = { pdf:["ملف PDF","PDF",0], html:["صفحة","page",0], htm:["صفحة","page",0],
     txt:["ملف نصي","text file",0], jpg:["صورة","image",0], jpeg:["صورة","image",0], png:["صورة","image",0],
@@ -152,7 +170,7 @@
       return '<button class="plan-item" data-go="models"><span class="plan-num">' + p.n + '</span><span><span class="plan-t">' + T(p.name) + '</span><br><span class="plan-s">' + T(p.topic) + "</span></span></button>";
     }).join("");
     document.getElementById("sidebar").innerHTML =
-      '<div class="brand"><div class="brand-mark">MNU</div><div><div class="brand-title">' + (L2 === "ar" ? "MNU مركز الدراسة" : "MNU STUDY HUB") + '</div><div class="brand-sub">' + T(D.brandSub) + "</div></div></div>" +
+      '<div class="brand"><div class="brand-mark">' + markSVG(false) + '</div><div><div class="brand-title">' + (L2 === "ar" ? "دافور" : "DAFOUR") + '</div><div class="brand-sub">' + T(D.brandSub) + "</div></div></div>" +
       '<div class="uni"><b>' + T(D.uni) + "</b><span>" + T(D.faculty) + "</span></div>" +
       '<nav class="nav nav-main">' +
       navItem("home", "home", L2 === "ar" ? "الرئيسية" : "Home") +
