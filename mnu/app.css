@@ -539,8 +539,8 @@ html[data-theme="light"] .ed-status{background:#1E2024}
 .count.done-c{color:var(--green2)}
 .done-banner{display:flex;align-items:center;gap:var(--s2);font-size:11px;color:var(--green2);background:var(--gsoft);border:1px solid var(--gline);border-radius:var(--rs);padding:var(--s2) var(--s3);margin-top:var(--s3)}
 .done-banner svg{flex:0 0 12px}
-.subj-actions{display:flex;gap:var(--s2);margin-top:var(--s3)}
-.subj-actions .btn{text-decoration:none}
+.subj-actions{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
+.subj-actions .btn{text-decoration:none;max-width:100%}
 
 /* ---------- coding lab: languages + output ---------- */
 .lang-tabs{display:flex;flex-wrap:wrap;gap:var(--s1);margin:var(--s4) 0 var(--s2)}
