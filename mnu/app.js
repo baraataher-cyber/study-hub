@@ -625,7 +625,7 @@
       var lk = ' data-lec="' + s.id + '|L|' + l.n + '"';
       if (l.pdf) links += '<a class="btn btn-sm"' + lk + ' href="' + l.pdf + '" target="_blank" rel="noopener">PDF</a>';
       if (l.sum) links += '<a class="btn btn-sm"' + lk + ' href="' + l.sum + '" target="_blank" rel="noopener">' + (ar ? "ملخص المحاضرة" : "Summary") + "</a>";
-      return '<div class="card lec-card"><div class="sc-top"><span class="kicker">' + (ar ? "محاضرة " : "LECTURE ") + pad(l.n) + '</span><span class="chev">' + I.ext + "</span></div>" +
+      return '<div class="card lec-card"><div class="sc-top"><span class="kicker">' + (ar ? "محاضرة " : "LECTURE ") + pad(l.d || l.n) + '</span><span class="chev">' + I.ext + "</span></div>" +
         "<h3>" + (l.title || (ar ? "محاضرة " : "Lecture ") + l.n) + "</h3>" +
         '<div class="lec-links">' + links + markBtn(s.id, "L", l.n, ar) + "</div></div>";
     }).join("");

@@ -413,31 +413,31 @@ const SUBJ_CONTENT = [
   "lectures": [
    {
     "n": 1,
-    "title": "Lecture 1",
+    "title": "Structures",
     "pdf": "/study-hub/mnu/files/oop/lec1.pdf",
     "sum": "/study-hub/mnu/files/oop/lec1-summary.html"
    },
    {
     "n": 2,
-    "title": "Lecture 2",
+    "title": "Why OOP: what structured programming cannot do",
     "pdf": "/study-hub/mnu/files/oop/lec2.pdf",
     "sum": "/study-hub/mnu/files/oop/lec2-summary.html"
    },
    {
     "n": 3,
-    "title": "Lecture 3",
+    "title": "Creating a class and an object",
     "pdf": "/study-hub/mnu/files/oop/lec3.pdf",
     "sum": "/study-hub/mnu/files/oop/lec3-summary.html"
    },
    {
     "n": 4,
-    "title": "Lecture 4",
+    "title": "Objects and instantiation",
     "pdf": "/study-hub/mnu/files/oop/lec4.pdf",
     "sum": "/study-hub/mnu/files/oop/lec4-summary.html"
    },
    {
     "n": 5,
-    "title": "Lecture 5",
+    "title": "Constructors",
     "pdf": "/study-hub/mnu/files/oop/lec5.pdf",
     "sum": "/study-hub/mnu/files/oop/lec5-summary.html"
    }
@@ -551,18 +551,19 @@ const SUBJ_CONTENT = [
    },
    {
     "n": 5,
-    "title": "Lecture 5: Threads",
+    "title": "Threads",
     "pdf": "/study-hub/mnu/files/os/lec5-threads.pdf",
     "sum": "/study-hub/mnu/files/os/lec5-threads-summary.html"
    },
    {
     "n": 6,
-    "title": "Lecture 5/6: CPU Scheduling",
+    "title": "CPU Scheduling",
     "pdf": "/study-hub/mnu/files/os/lec5-cpu-scheduling.pdf",
     "sum": "/study-hub/mnu/files/os/lec6-scheduling-summary.html"
    },
    {
     "n": 7,
+    "d": 6,
     "title": "Process Synchronization",
     "pdf": "/study-hub/mnu/files/os/Lab06_OS_Semaphore.pdf",
     "sum": null
