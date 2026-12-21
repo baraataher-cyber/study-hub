@@ -69,6 +69,15 @@
     var cells = chars.map(function (c) { return '<span class="xpn-s">' + c + "</span>"; }).join("");
     return '<span class="xpn-d" data-d="' + d + '"><span class="xpn-col" style="transform:translateY(' + (-d * 10) + '%)">' + cells + "</span></span>";
   }
+  /* a lone Arabic-Indic ١ is the shape of an exclamation mark: small levels
+     are written as words so nobody has to read a digit as a value. */
+  var LVL_WORDS = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر"];
+  function lvlWord(lv) { return (ar() && lv >= 1 && lv <= LVL_WORDS.length) ? LVL_WORDS[lv - 1] : null; }
+  function lvlHTML(lv) {
+    var w = lvlWord(lv);
+    if (w) return '<span class="xp-lvl-n xp-lvl-w" data-v="' + lv + '">' + w + "</span>";
+    return '<span class="xp-lvl-n">' + numHTML(lv) + "</span>";
+  }
   function numHTML(v) {
     var s = String(Math.max(0, Math.round(v))), out = "", i;
     for (i = 0; i < s.length; i++) out += digitColumn(+s.charAt(i), true);
@@ -240,7 +249,7 @@
     return '<div class="xp-card' + (opts && opts.board ? " xp-card-board" : "") + '" data-xp>' +
       '<div class="xp-head">' +
         '<span class="xp-lvl" data-xp-lvlwrap><span class="xp-lvl-t">' + t("LEVEL", "\u0627\u0644\u0645\u0633\u062a\u0648\u0649") + "</span>" +
-        '<span class="xp-lvl-n">' + numHTML(lv) + "</span></span>" +
+        lvlHTML(lv) + "</span>" +
         '<span class="xp-xpn"><span data-xp-xp>' + numHTML(xp) + '</span><span class="xp-xpu">XP</span></span>' +
       "</div>" +
       '<div class="xp-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="' + esc(t("Progress to the next level", "\u0627\u0644\u062a\u0642\u062f\u0645 \u0644\u0644\u0645\u0633\u062a\u0648\u0649 \u0627\u0644\u062c\u0627\u064a")) + '"><i data-xp-bar style="width:' + pct + '%"></i></div>' +
@@ -361,6 +370,12 @@
     var lv = levelOf(xp), pct = levelPct(xp);
     var lvlEl = card.querySelector(".xp-lvl-n .xpn");
     if (lvlEl && lvlEl.getAttribute("data-v") !== String(lv)) { numRoll(card.querySelector(".xp-lvl-n"), lv); levelMoment(card, lv); noteLevel(lv); }
+    var lvlW = card.querySelector(".xp-lvl-w");
+    if (lvlW && lvlW.getAttribute("data-v") !== String(lv)) {
+      var nw = lvlWord(lv);
+      if (nw) { lvlW.textContent = nw; lvlW.setAttribute("data-v", String(lv)); levelMoment(card, lv); noteLevel(lv); }
+      else { lvlW.parentNode.innerHTML = lvlHTML(lv); levelMoment(card, lv); noteLevel(lv); }
+    }
     var xpEl = card.querySelector("[data-xp-xp] .xpn");
     if (xpEl) numRoll(card.querySelector("[data-xp-xp]"), xp);
     var bar = card.querySelector("[data-xp-bar]");
