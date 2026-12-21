@@ -1,14 +1,14 @@
 {
-  "name": "Mnu Study Hub",
-  "short_name": "Mnu Study Hub",
-  "description": "Lecture summaries, PDFs and exercises for the batch.",
+  "name": "دافور · مركز الدراسة",
+  "short_name": "دافور",
+  "description": "منصة مذاكرة متكاملة لطلبة حاسبات جامعة المنيا: المحاضرات، الملفات، جدول الامتحانات، وخطة المذاكرة.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#EEF3F8",
-  "theme_color": "#EEF3F8",
+  "background_color": "#EFF2EB",
+  "theme_color": "#EFF2EB",
   "icons": [
     {
       "src": "icon-192.png",

@@ -187,14 +187,14 @@
   }
 
   var CRUMBS = {
-    home: [{ t: { en: "MNU Study Hub", ar: "مركز الدراسة" } }],
-    web: [{ t: { en: "MNU Study Hub", ar: "مركز الدراسة" } }, { t: { en: "Programming 2 · Web", ar: "برمجة 2 · ويب" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }],
-    concepts: [{ t: { en: "MNU Study Hub", ar: "مركز الدراسة" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "HTML & CSS", ar: "HTML & CSS" } }],
-    exams: [{ t: { en: "MNU Study Hub", ar: "مركز الدراسة" } }, { t: { en: "Exam schedule", ar: "جدول الامتحانات" } }],
-    models: [{ t: { en: "MNU Study Hub", ar: "مركز الدراسة" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "Exam models", ar: "موديلات الامتحان" } }],
-    lab: [{ t: { en: "MNU Study Hub", ar: "مركز الدراسة" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "Try code", ar: "جرّب كود" } }],
-    board: [{ t: { en: "MNU Study Hub", ar: "مركز الدراسة" } }, { t: { en: "Progress", ar: "التقدّم" } }]
-    ,ideas: [{ t: { en: "MNU Study Hub", ar: "مركز الدراسة" } }, { t: { en: "Suggestions", ar: "اقتراحات" } }]
+    home: [{ t: { en: "DAFOUR", ar: "دافور" } }],
+    web: [{ t: { en: "DAFOUR", ar: "دافور" } }, { t: { en: "Programming 2 · Web", ar: "برمجة 2 · ويب" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }],
+    concepts: [{ t: { en: "DAFOUR", ar: "دافور" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "HTML & CSS", ar: "HTML & CSS" } }],
+    exams: [{ t: { en: "DAFOUR", ar: "دافور" } }, { t: { en: "Exam schedule", ar: "جدول الامتحانات" } }],
+    models: [{ t: { en: "DAFOUR", ar: "دافور" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "Exam models", ar: "موديلات الامتحان" } }],
+    lab: [{ t: { en: "DAFOUR", ar: "دافور" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "Try code", ar: "جرّب كود" } }],
+    board: [{ t: { en: "DAFOUR", ar: "دافور" } }, { t: { en: "Progress", ar: "التقدّم" } }]
+    ,ideas: [{ t: { en: "DAFOUR", ar: "دافور" } }, { t: { en: "Suggestions", ar: "اقتراحات" } }]
   };
   function signedIn() { return !!(window.MNUAUTH && window.MNUAUTH.user && window.MNUAUTH.user()); }
   /* The owner area link exists only for the owner's account. No one else gets a
