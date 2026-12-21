@@ -92,6 +92,12 @@
     ".mnu-hide{display:none!important}",
     ".mnu-err{font-size:11.5px;color:#B4433B;min-height:15px;line-height:1.45}",
     "html[data-theme=dark] .mnu-err{color:#E39A93}",
+    ".mnu-err.ok{color:var(--green)}",
+    ".mnu-pw{position:relative;display:block}",
+    ".mnu-pw input{padding-inline-end:64px}",
+    ".mnu-eye{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);font-size:10.5px;padding:4px 8px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer}",
+    ".mnu-hint{font-size:10px;color:var(--faint);min-height:0}",
+    ".mnu-f input.mnu-bad{border-color:#B4433B;box-shadow:0 0 0 2px rgba(180,67,59,.12)}",
     ".mnu-go{height:36px;border-radius:9px;background:var(--green);color:#fff;font-size:12.5px;font-weight:500}",
     "html[data-theme=dark] .mnu-go{color:#10201A}",
     ".mnu-go[disabled]{opacity:.6}",
@@ -136,10 +142,14 @@
         '<form class="mnu-f" id="mnuForm" novalidate>' +
           '<label id="mnuNameL">' + tr("Your name", "اسمك") + '<input id="mnuName" type="text" autocomplete="name"></label>' +
           '<label>' + tr("Email", "الإيميل") + '<input id="mnuEmail" type="email" autocomplete="email" inputmode="email"></label>' +
-          '<label>' + tr("Password", "كلمة السر") + '<input id="mnuPass" type="password" autocomplete="current-password"></label>' +
+          '<label id="mnuPassL">' + tr("Password", "كلمة السر") + '<span class="mnu-pw"><input id="mnuPass" type="password" autocomplete="current-password">' +
+            '<button type="button" class="mnu-eye" id="mnuEye" aria-label="' + tr("Show password", "إظهار كلمة السر") + '">' + tr("Show", "إظهار") + '</button></span>' +
+            '<span class="mnu-hint" id="mnuPassHint"></span></label>' +
+          '<label class="mnu-hide" id="mnuPass2L">' + tr("Repeat the password", "كرّر كلمة السر") + '<input id="mnuPass2" type="password" autocomplete="new-password"></label>' +
           '<div class="mnu-err" id="mnuErr" role="alert"></div>' +
           '<button type="submit" class="mnu-go" id="mnuGo"></button>' +
           '<button type="button" class="mnu-link" id="mnuForgot"></button>' +
+          '<button type="button" class="mnu-link mnu-hide" id="mnuBack">' + tr("Back to sign in", "رجوع لتسجيل الدخول") + '</button>' +
         '</form>' +
 
         '<div class="mnu-or" id="mnuOr"></div>' +
@@ -163,15 +173,14 @@
     $("mnuForm").onsubmit = submit;
     $("mnuSignOut").onclick = function () { signOut(); };
     $("mnuGoogle").onclick = doGoogle;
-    $("mnuForgot").onclick = async function () {
-      var email = ($("mnuEmail").value || "").trim();
-      if (!email) { $("mnuErr").textContent = tr("Type your email first.", "اكتب الإيميل الأول."); return; }
-      try {
-        await sendReset(email);
-        $("mnuErr").textContent = tr("Reset link sent to that email. Check your inbox.", "بعتنالك رابط تغيير كلمة السر على الإيميل. بص في الإنبوكس.");
-      } catch (e) {
-        $("mnuErr").textContent = msg(e);
-      }
+    $("mnuForgot").onclick = function () { setMode("reset"); if ($("mnuEmail")) $("mnuEmail").focus(); };
+    $("mnuBack").onclick = function () { setMode("in"); };
+    $("mnuEye").onclick = function () {
+      var el = $("mnuPass"), on = el.type === "password";
+      el.type = on ? "text" : "password";
+      $("mnuEye").textContent = on ? tr("Hide", "إخفاء") : tr("Show", "إظهار");
+      $("mnuEye").setAttribute("aria-label", on ? tr("Hide password", "إخفاء كلمة السر") : tr("Show password", "إظهار كلمة السر"));
+      el.focus();
     };
     buildNameStep();
     $("mnuSaveNames").onclick = function () {
@@ -191,13 +200,32 @@
 
   function setMode(m) {
     S.mode = m;
-    var up = m === "up";
+    var up = m === "up", rs = m === "reset";
     $("mnuTabIn").className = up ? "" : "on";
     $("mnuTabUp").className = up ? "on" : "";
     $("mnuNameL").className = up ? "" : "mnu-hide";
-    $("mnuGo").textContent = up ? tr("Create account", "اعمل حساب") : tr("Sign in", "تسجيل الدخول");
+    if ($("mnuPass2L")) $("mnuPass2L").className = up ? "" : "mnu-hide";
+    if ($("mnuPassL")) $("mnuPassL").className = rs ? "mnu-hide" : "";
+    if ($("mnuPassHint")) $("mnuPassHint").textContent = up ? tr("At least 6 characters.", "٦ حروف على الأقل.") : "";
+    if ($("mnuForgot")) $("mnuForgot").className = up ? "mnu-link mnu-hide" : "mnu-link";
+    if ($("mnuBack")) $("mnuBack").className = rs ? "mnu-link" : "mnu-link mnu-hide";
+    if ($("mnuOr")) $("mnuOr").className = rs ? "mnu-or mnu-hide" : "mnu-or";
+    if ($("mnuGoogle")) $("mnuGoogle").className = rs ? "mnu-g mnu-hide" : "mnu-g";
+    $("mnuGo").textContent = rs ? tr("Send the reset link", "ابعت رابط التغيير") : up ? tr("Create account", "اعمل حساب") : tr("Sign in", "تسجيل الدخول");
     $("mnuPass").setAttribute("autocomplete", up ? "new-password" : "current-password");
+    $("mnuTitle").textContent = rs ? tr("Reset your password", "تغيير كلمة السر") : tr("Your account", "حسابك");
+    $("mnuSub").textContent = rs
+      ? tr("Type the email on the account and we send you a link to set a new password.", "اكتب الإيميل اللي على الحساب وهنبعتلك رابط تعمل بيه كلمة سر جديدة.")
+      : tr("Sign in so your ticks and progress load on any device.", "سجّل دخول عشان تقدّمك يتحمّل على أي جهاز تفتح منه.");
     $("mnuErr").textContent = "";
+    markBad(null);
+  }
+  function markBad(id) {
+    ["mnuName", "mnuEmail", "mnuPass", "mnuPass2"].forEach(function (k) {
+      var el = $(k);
+      if (el) el.className = el.className.replace(/ ?mnu-bad/g, "");
+    });
+    if (id && $(id)) $(id).className += " mnu-bad";
   }
 
   function fillTexts() {
@@ -280,15 +308,33 @@
     return (e && e.message) ? e.message : tr("Something went wrong. Try again.", "حصلت مشكلة. جرب تاني.");
   }
 
+  function emailOk(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || "")); }
   async function submit(ev) {
     ev.preventDefault();
     if (S.busy) return;
     var email = ($("mnuEmail").value || "").trim();
     var pass = $("mnuPass").value || "";
+    var pass2 = $("mnuPass2") ? $("mnuPass2").value || "" : "";
     var name = ($("mnuName").value || "").trim();
-    if (!email || !pass) { $("mnuErr").textContent = tr("Email and password are both needed.", "الإيميل وكلمة السر مطلوبين."); return; }
-    if (S.mode === "up" && pass.length < 6) { $("mnuErr").textContent = tr("Use at least 6 characters for the password.", "كلمة السر لازم ٦ حروف على الأقل."); return; }
-    if (S.mode === "up" && name && !nameOk(name)) { $("mnuErr").textContent = tr("Write your real name — that one is not accepted.", "اكتب اسمك الحقيقي — الاسم ده مش مقبول."); return; }
+    var up = S.mode === "up", rs = S.mode === "reset";
+    if (!email) { markBad("mnuEmail"); $("mnuErr").textContent = tr("Type your email.", "اكتب الإيميل."); $("mnuEmail").focus(); return; }
+    if (!emailOk(email)) { markBad("mnuEmail"); $("mnuErr").textContent = tr("That email is not a valid address — it needs an @ and a dot.", "الإيميل ده مش صحيح — لازم فيه @ ونقطة بعده."); $("mnuEmail").focus(); return; }
+    if (rs) {
+      S.busy = true; $("mnuGo").disabled = true; $("mnuErr").textContent = "";
+      try {
+        await sendReset(email);
+        $("mnuErr").textContent = tr("Reset link sent to " + email + ". Check your inbox.", "بعتنا رابط تغيير كلمة السر على " + email + ". بص في الإنبوكس.");
+        $("mnuErr").className = "mnu-err ok";
+      } catch (e) { $("mnuErr").className = "mnu-err"; $("mnuErr").textContent = msg(e); }
+      S.busy = false; $("mnuGo").disabled = false;
+      return;
+    }
+    if (up && !name) { markBad("mnuName"); $("mnuErr").textContent = tr("Write your name — the account is saved with it.", "اكتب اسمك — الحساب بيتحفظ بيه."); $("mnuName").focus(); return; }
+    if (up && name && !nameOk(name)) { markBad("mnuName"); $("mnuErr").textContent = tr("Write your real name — that one is not accepted.", "اكتب اسمك الحقيقي — الاسم ده مش مقبول."); $("mnuName").focus(); return; }
+    if (!pass) { markBad("mnuPass"); $("mnuErr").textContent = tr("Type your password.", "اكتب كلمة السر."); $("mnuPass").focus(); return; }
+    if (up && pass.length < 6) { markBad("mnuPass"); $("mnuErr").textContent = tr("The password needs at least 6 characters.", "كلمة السر لازم ٦ حروف على الأقل."); $("mnuPass").focus(); return; }
+    if (up && pass !== pass2) { markBad("mnuPass2"); $("mnuErr").textContent = tr("The two passwords do not match.", "كلمتين السر مش زي بعض."); $("mnuPass2").focus(); return; }
+    markBad(null);
     S.busy = true;
     $("mnuGo").disabled = true;
     $("mnuErr").textContent = "";
