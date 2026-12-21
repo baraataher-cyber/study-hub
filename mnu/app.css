@@ -827,3 +827,6 @@ html[dir="rtl"] .arw{transform:scaleX(-1)}
 .subj-tip{display:flex;align-items:flex-start;gap:var(--s2);padding:var(--s2) var(--s3);margin:var(--s3) 0 var(--s1)}
 .subj-tip p{font-size:13px;line-height:20px;color:var(--ink2);margin:0}
 .subj-face{width:24px;height:24px;border-radius:50%;object-fit:cover;flex:0 0 24px;margin-top:var(--s1)}
+
+/* one small face beside a line of text, never a block of its own */
+.face-i{width:20px;height:20px;border-radius:50%;object-fit:cover;flex:0 0 20px;display:inline-block;vertical-align:-5px;margin-inline-end:6px}

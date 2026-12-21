@@ -409,7 +409,7 @@
         ? (ar ? "لسه " + items1.length + " ملف في " + T(s1.short) + " — علّم على اللي تخلصه." : items1.length + " items still open in " + T(s1.short) + " — tick each one as you finish it.")
         : (ar ? "خلصت كل حاجة في " + T(s1.short) + " ✓" + (s2 && items2.length ? " — الجاي بعد كده " + T(s2.short) + " وفيه " + items2.length + " ملف." : ".")
                 : "Everything in " + T(s1.short) + " is ticked ✓" + (s2 && items2.length ? " — next is " + T(s2.short) + " with " + items2.length + " open." : "."));
-      body = '<div class="plan-body"><p class="plan-intro">' + intro + "</p>" +
+      body = '<div class="plan-body"><p class="plan-intro">' + (items1.length ? "" : faceImg("calm")) + intro + "</p>" +
         (shown.length ? '<ul class="plan-list">' + shown.map(function (o) {
           var lbl = (o.i.kind === "L" ? (ar ? "محاضرة " : "Lecture ") : (ar ? "سكشن " : "Section ")) + "<bdi>" + pad(o.i.n) + "</bdi>";
           var generic = /^lecture \d+$/i.test(String(o.i.title || ""));
@@ -1134,7 +1134,7 @@
           "</div>";
       }).join("") + "</div>";
     } else if (q) {
-      out = '<div class="who-note">' + I.info + "<p>" + (ar ? "الاسم ده مش موجود في الكشوف المنشورة. مش هخمّن لجنة ولا ميعاد." : "That name is not in the published lists. I will not guess a committee or a time.") + "</p></div>";
+      out = '<div class="who-note">' + faceImg("thinking") + I.info + "<p>" + (ar ? "الاسم ده مش موجود في الكشوف المنشورة. مش هخمّن لجنة ولا ميعاد." : "That name is not in the published lists. I will not guess a committee or a time.") + "</p></div>";
     }
     var missing = D.exams.practical.filter(function (e) { return !e.listKey; }).map(function (e) {
       return '<div class="who-row muted"><span class="who-name">' + T(e.name) + '</span><span class="who-note-t">' + (ar ? "الكشف لسه مش منشور" : "List not published yet") + "</span></div>";
@@ -1413,6 +1413,9 @@
     }
     return out;
   }
+  function faceImg(n) {
+    return '<img class="face-i" src="faces/' + n + '.png" alt="" width="20" height="20" loading="lazy" decoding="async">';
+  }
   function pickUpCard(ar) {
     var s = null;
     if (st.lastMark) s = D.subjects.filter(function (x) { return x.id === st.lastMark.sid; })[0] || null;
@@ -1424,7 +1427,7 @@
     return '<div class="section-head"><h2>' + (ar ? (started ? "كمّل من حيث وقفت" : "ابدأ من هنا") : (started ? "CONTINUE WHERE YOU LEFT OFF" : "START HERE")) + "</h2></div>" +
       '<div class="card continue"><div><div class="k">' + T(s.name) + " · " + n.l + (ar ? " محاضرة" : " lectures") + " · " + n.sec + (ar ? " سكشن" : " sections") + "</div>" +
       "<h3>" + done + " / " + tot + " " + (ar ? "مكتمل" : "done") + "</h3>" +
-      '<div class="s">' + (started ? (ar ? "التقدّم اللي علّمته بنفسك" : "Progress you ticked yourself") : (ar ? "لسه مفيش حاجة متعلّمة" : "Nothing ticked yet")) + "</div></div>" +
+      '<div class="s">' + (started ? (ar ? "التقدّم اللي علّمته بنفسك" : "Progress you ticked yourself") : faceImg("thinking") + (ar ? "لسه مفيش حاجة متعلّمة" : "Nothing ticked yet")) + "</div></div>" +
       '<div class="right"><button class="btn btn-primary" data-go="subject/' + s.id + '">' + (ar ? "افتح المادة" : "Open subject") + " " + I.arrow + "</button></div></div>";
   }
 
