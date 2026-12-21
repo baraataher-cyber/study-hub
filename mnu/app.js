@@ -1968,6 +1968,7 @@
         var keepY = window.scrollY;
         save(); render();
         window.scrollTo(0, keepY);
+        if (!signedIn() && !st.welcomeSeen && window.MNU_SHOW_WELCOME) { try { window.MNU_SHOW_WELCOME(); } catch (e) {} }
         var nb = document.querySelector('[data-mark="' + b.getAttribute("data-mark") + '"]');
         if (nb) {
           nb.classList.add("just");
@@ -2075,8 +2076,8 @@
       '<div class="wel-card" role="dialog" aria-modal="true" aria-labelledby="welTitle">' +
         '<button class="wel-x" id="welClose" aria-label="' + (ar ? "إغلاق" : "Close") + '">&times;</button>' +
         '<div class="wel-mark"><span lang="ar">دافور</span><span lang="en">DAFOUR</span></div>' +
-        '<div class="wel-kicker">' + (ar ? "قبل ما تبدأ" : "BEFORE YOU START") + "</div>" +
-        '<h2 id="welTitle">' + (ar ? "سجّل دخولك الأول" : "Sign in first") + "</h2>" +
+        '<div class="wel-kicker">' + (ar ? "تقدّمك بيتحفظ" : "SAVE YOUR PROGRESS") + "</div>" +
+        '<h2 id="welTitle">' + (ar ? "سجّل دخولك عشان تقدّمك يفضل معاك" : "Sign in so your progress stays with you") + "</h2>" +
         '<p class="wel-sub">' + (ar ? "تقدّمك بيتحفظ على حسابك، وتلاقيه على أي جهاز تفتح منه." : "Your progress saves to your account, so it is there on any device you open.") + "</p>" +
         '<p class="wel-name">' + (ar ? "واكتب اسمك الحقيقي زي ما هو مكتوب في كشف اللجان — البحث في الكشوف بالاسم." : "Use your real name, exactly as it is written in the seating list — the search goes by name.") + "</p>" +
         '<button class="wel-go" id="welSignIn">' + (ar ? "تسجيل الدخول أو حساب جديد" : "Sign in or create an account") + "</button>" +
@@ -2097,8 +2098,9 @@
       var a = window.MNUAUTH;
       var settled = !a || ((!a.ready || a.ready()) && (!a.resolved || a.resolved()));
       if (!settled && tries++ < 30) return setTimeout(tick, 200);
-      if (signedIn()) { st.welcomeSeen = true; save(); return; }
-      showWelcome();
+      /* a guest walks straight in: the sign-in ask comes after the first tick,
+         when an account actually buys him something (progress that follows him) */
+      if (signedIn()) { st.welcomeSeen = true; save(); }
     })();
   }
   /* Signing out, or signing in as a different student, must not leave the previous
@@ -2115,6 +2117,7 @@
     try { render(); } catch (e) {}
   };
 
+  window.MNU_SHOW_WELCOME = showWelcome;
   window.MNU_REBUILD_WELCOME = function () {
     var w = document.getElementById("welcomeWrap");
     if (!w || w.className.indexOf("on") < 0) return;
