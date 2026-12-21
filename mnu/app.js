@@ -663,12 +663,13 @@
       if (!list.length) return "";
       return '<div class="section-head"><h2>' + title + '</h2><span class="meta">' + list.length + (ar ? " ملف" : " items") + "</span></div>" +
         '<div class="grid-3">' + list.map(function (x) {
-          var isPdf = /\.pdf$/i.test(x.n), k = kindOf(x.n);
+          var isPdf = /\.pdf$/i.test(x.n), k = kindOf(x.n), isTxt = /\.txt$/i.test(x.n);
+          var href = isTxt ? "text.html?f=" + encodeURIComponent(String(x.u).replace("/study-hub/mnu/", "")) : x.u;
           var bits = [ar ? k[0] : k[1]];
           if (x.s) bits.push(bytes(x.s, ar));
           if (x.p) bits.push(digits(x.p, ar) + (ar ? " صفحة" : " pages"));
           if (k[2]) bits.push(ar ? "ينزّل" : "downloads");
-          return '<a class="card extra-card" href="' + x.u + '" target="_blank" rel="noopener"' + (k[2] ? " download" : "") + ">" +
+          return '<a class="card extra-card" href="' + href + '" target="_blank" rel="noopener"' + (k[2] && !isTxt ? " download" : "") + ">" +
             '<span class="ico">' + (isPdf ? I.file : I.book) + "</span>" +
             "<span><b>" + esc(x.n) + "</b><i>" + esc(bits.join(" · ")) + "</i></span>" +
             '<span class="chev">' + I.ext + "</span></a>";
@@ -1281,6 +1282,15 @@
       });
     }).catch(function (e) { if (timer) clearTimeout(timer); throw e; });
   }
+  /* one quiet retry, because the free service drops the odd request */
+  function withRetry(fn, onRetry) {
+    return fn().catch(function (e) {
+      var msg = String((e && e.message) || e);
+      if (/abort/i.test(msg) || /rate-limited|429/.test(msg)) throw e;
+      if (onRetry) onRetry();
+      return new Promise(function (res) { setTimeout(res, 1200); }).then(fn);
+    });
+  }
   function runLab() {
     var id = defaultLabLang(), spec = langSpec(id), out = document.getElementById("labOut"), ar = L() === "ar";
     if (!out) return;
@@ -1303,7 +1313,8 @@
       if (!document.getElementById("labCancel")) return;
       stage(ar ? "بنبعت الكود وبنستنى الناتج… الخدمة بتاخد حوالي 10 لـ 20 ثانية" : "Sending your code and waiting for the result… the service takes about 10 to 20 seconds");
     }, 2200);
-    var p = id === "sql" ? sqlRun(code) : wbRun(spec, code, RUN_CTL);
+    var p = id === "sql" ? sqlRun(code)
+      : withRetry(function () { return wbRun(spec, code, RUN_CTL); }, function () { stage(ar ? "ما جاش رد، بنحاول مرة كمان…" : "No answer yet, trying once more…"); });
     p.then(function (r) {
       var ms = Math.round(performance.now() - t0);
       st.runOut = { id: id, ms: ms, code: r.code };
@@ -1314,7 +1325,7 @@
       var why = /rate-limited|429/.test(msg)
         ? (ar ? "خدمة التشغيل مشغولة دلوقتي (rate limit). الكود بتاعك محفوظ زي ما هو." : "The run service is rate-limited right now. Your code is kept exactly as you typed it.")
         : (ar ? "مش قادر أوصل لخدمة التشغيل. الكود بتاعك محفوظ زي ما هو." : "Could not reach the run service. Your code is kept exactly as you typed it.");
-      out.innerHTML = '<div class="out-err">' + esc(why) + '<div class="out-detail">' + esc(msg) + "</div></div>";
+      out.innerHTML = '<div class="out-err">' + esc(why) + "</div>";
     });
   }
   function renderRunOut(out, id, r, ms, spec) {

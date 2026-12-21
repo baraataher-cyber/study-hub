@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>ملف نصي | MNU</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../icon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=Noto+Sans+Arabic:wght@300..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=36">
+<script>
+try { var s = JSON.parse(localStorage.getItem("mnu-hub-v1") || "{}"); if (s && s.theme === "dark") document.documentElement.setAttribute("data-theme", "dark"); } catch (e) {}
+</script>
+<style>
+  .tx-wrap{max-width:896px;margin:0 auto;padding:16px 16px 48px}
+  .tx-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+  .tx-head h1{margin:0;font-size:17px;font-weight:600;line-height:1.4;overflow-wrap:anywhere;direction:ltr;text-align:start}
+  .tx-back,.tx-dl{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:var(--rs);background:var(--card);color:var(--ink);font-size:13px;text-decoration:none;font-family:inherit}
+  .tx-back:hover,.tx-dl:hover{background:var(--card2)}
+  .tx-head .tx-dl{margin-inline-start:auto}
+  .tx-body{margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--ink);
+    font-family:var(--mono);font-size:12.5px;line-height:1.75;direction:ltr;text-align:left;white-space:pre;overflow-x:auto;tab-size:4}
+  .tx-note{margin:10px 0 0;font-size:11.5px;color:var(--muted)}
+  .tx-err{padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--ink2);font-size:13px}
+</style>
+</head>
+<body>
+<main class="tx-wrap">
+  <div class="tx-head">
+    <a class="tx-back" href="./">الرجوع للمركز</a>
+    <h1 id="name">…</h1>
+    <a class="tx-dl" id="dl" href="#" download>نزّل الملف</a>
+  </div>
+  <p class="tx-note" id="note">بنجيب الملف…</p>
+  <pre class="tx-body" id="body" hidden></pre>
+</main>
+<script>
+(function () {
+  "use strict";
+  var body = document.getElementById("body"), note = document.getElementById("note"), nameEl = document.getElementById("name"), dl = document.getElementById("dl");
+  var raw = new URLSearchParams(location.search).get("f") || "";
+  /* only files that live inside the hub's own folder */
+  var ok = /^files\/[A-Za-z0-9._\-\/%]+\.txt$/.test(raw) && raw.indexOf("..") === -1;
+  if (!ok) {
+    note.className = "tx-err";
+    note.textContent = "الرابط مش صح. ارجع للمركز وافتح الملف من مكانه.";
+    dl.hidden = true;
+    return;
+  }
+  var file = raw.split("/").pop();
+  nameEl.textContent = decodeURIComponent(file);
+  dl.setAttribute("href", raw);
+  fetch(raw, { cache: "no-cache" }).then(function (r) {
+    if (!r.ok) throw new Error(r.status);
+    return r.text();
+  }).then(function (t) {
+    body.textContent = t.replace(/\r\n?/g, "\n");
+    body.hidden = false;
+    note.textContent = "لو عايز تشوفه على جهازك، زرار «نزّل الملف» فوق.";
+  }).catch(function () {
+    note.className = "tx-err";
+    note.textContent = "ما قدرناش نجيب الملف ده. جرّب تحدّث الصفحة، أو نزّله من الزرار اللي فوق.";
+  });
+})();
+</script>
+</body>
+</html>
