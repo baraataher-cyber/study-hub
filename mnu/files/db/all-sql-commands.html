@@ -37,6 +37,11 @@ details.schema>summary{cursor:pointer;font-weight:600;font-size:.95rem}
 .tcard h4{margin:0 0 4px;font-size:.85rem;color:var(--hub)}
 .tap{display:block;margin-top:2px;font-size:.74rem;font-weight:500;color:var(--ink2)}
 .fk{margin:8px 0 0;font-size:.8rem;line-height:1.8;color:var(--ink2)}
+p.jump{margin:0 0 10px}
+p.jump button{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;font-size:.92rem;font-weight:600;color:var(--hub);cursor:pointer}
+ol.diffs{margin:8px 0 0;padding-inline-start:20px;font-size:.95rem;line-height:1.9}
+ol.diffs li{margin:4px 0}
+table.map td:first-child{font-family:inherit;direction:rtl;text-align:right}
 p.expl{margin:10px 0 0;font-size:.98rem;line-height:1.9;color:var(--ink);border-inline-start:3px solid var(--hub);padding-inline-start:9px;white-space:pre-line}
 footer{color:var(--ink2);font-size:.82rem;text-align:center;padding:20px 12px 40px}
 @media(max-width:480px){pre{font-size:.76rem}}
@@ -50,9 +55,10 @@ footer{color:var(--ink2);font-size:.82rem;text-align:center;padding:20px 12px 40
   <p>كل أمر ظهر في محاضرات الداتابيز والسكشن والواجبات، بالصيغة ومثال على جداول الطلبة والكورسات والتسجيل، وبالناتج اللي بيطلعه.</p>
 </header>
 <nav class="tabs" id="tabs">
-<button class="tabbtn on" data-t="sel" type="button">أساسيات الاستعلام</button><button class="tabbtn" data-t="alias" type="button">الأسماء البديلة (Aliases)</button><button class="tabbtn" data-t="filt" type="button">التصفية</button><button class="tabbtn" data-t="sort" type="button">الترتيب</button><button class="tabbtn" data-t="agg" type="button">الدوال التجميعية</button><button class="tabbtn" data-t="grp" type="button">التجميع</button><button class="tabbtn" data-t="join" type="button">الربط</button><button class="tabbtn" data-t="dml" type="button">تعديل البيانات</button><button class="tabbtn" data-t="ddl" type="button">البنية والقيود</button>
+<button class="tabbtn on" data-t="sel" type="button">أساسيات الاستعلام</button><button class="tabbtn" data-t="alias" type="button">الأسماء البديلة (Aliases)</button><button class="tabbtn" data-t="filt" type="button">التصفية</button><button class="tabbtn" data-t="sort" type="button">الترتيب</button><button class="tabbtn" data-t="agg" type="button">الدوال التجميعية</button><button class="tabbtn" data-t="grp" type="button">التجميع</button><button class="tabbtn" data-t="join" type="button">الربط</button><button class="tabbtn" data-t="dml" type="button">تعديل البيانات</button><button class="tabbtn" data-t="ddl" type="button">البنية والقيود</button><button class="tabbtn" data-t="rev" type="button">مراجعة قبل العملي</button>
 </nav>
 <main>
+<p class="jump"><button type="button" data-t="rev">ابدأ من «مراجعة قبل العملي» ←</button></p>
 
 <details class="schema">
 <summary>قاعدة البيانات اللي كل الأمثلة شغالة عليها — Students ٦ صفوف · Courses ٤ · Enrollments ١٢ <span class="tap">اعرض الجداول</span></summary>
@@ -918,6 +924,67 @@ FROM Students;</code></pre>
 غلطة شائعة: الاعتقاد إن SELECT INTO بينسخ كل القيود والعلاقات والـIndexes؛ هو بينشئ الأعمدة وينسخ البيانات، لكنه لا ينسخ كل خصائص الجدول الأصلية.</p>
 </article>
 </section>
+<section class="pane" id="p-rev">
+<article class="card">
+  <h3>لو السؤال بيقول… استخدم</h3>
+  <div class="scroll"><table class="res map"><thead><tr><th>لو السؤال بيقول</th><th>استخدم</th></tr></thead><tbody>
+  <tr><td>اعرض البيانات</td><td>SELECT</td></tr>
+  <tr><td>اعرض من غير تكرار</td><td>DISTINCT</td></tr>
+  <tr><td>شرط على الصفوف</td><td>WHERE</td></tr>
+  <tr><td>ترتيب النتائج</td><td>ORDER BY</td></tr>
+  <tr><td>احسب عدد أو متوسط أو مجموع</td><td>COUNT / AVG / SUM</td></tr>
+  <tr><td>اجمع حسب مدينة أو مادة</td><td>GROUP BY</td></tr>
+  <tr><td>شرط على نتيجة التجميع</td><td>HAVING</td></tr>
+  <tr><td>بيانات من جدولين</td><td>INNER JOIN</td></tr>
+  <tr><td>بيانات من 3 جداول</td><td>INNER JOIN مرتين</td></tr>
+  <tr><td>أضف بيانات</td><td>INSERT</td></tr>
+  <tr><td>عدّل بيانات</td><td>UPDATE</td></tr>
+  <tr><td>احذف صفوف</td><td>DELETE</td></tr>
+  </tbody></table></div>
+</article>
+<article class="card">
+  <h3>٨ فروق لازم متتلخبطش فيهم</h3>
+  <ol class="diffs">
+    <li>WHERE قبل التجميع، وHAVING بعد التجميع.</li>
+    <li>COUNT(*) بيحسب الصفوف، وCOUNT(column) بيتجاهل NULL.</li>
+    <li>DELETE بيحذف صفوف، وDROP TABLE بيحذف الجدول.</li>
+    <li>DELETE من غير WHERE بيمسح كل الصفوف، وTRUNCATE بيفرّغ الجدول.</li>
+    <li>PRIMARY KEY يضمن التميّز، وFOREIGN KEY يضمن صحة العلاقة.</li>
+    <li>INNER JOIN بيرجع الصفوف المتطابقة فقط.</li>
+    <li>BETWEEN شامل الحدين.</li>
+    <li>NULL لازم تتعامل معاه باستخدام IS NULL أو IS NOT NULL.</li>
+  </ol>
+</article>
+<article class="card">
+  <h3>نموذج الاستعلام اللي يجمع التلات جداول</h3>
+  <p class="lbl">لو جالك سؤال: اعرض اسم الطالب، واسم المادة، والدرجة، للطلاب اللي درجاتهم أكبر من 80، ورتّب حسب الدرجة تنازليًا</p>
+  <pre><code>SELECT
+    S.StudentName,
+    C.CourseName,
+    E.Grade
+FROM Students AS S
+INNER JOIN Enrollments AS E
+    ON S.StudentID = E.StudentID
+INNER JOIN Courses AS C
+    ON E.CourseID = C.CourseID
+WHERE E.Grade &gt; 80
+ORDER BY E.Grade DESC;</code></pre>
+  <p class="lbl">الناتج على بيانات الصفحة</p>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>CourseName</th><th>Grade</th></tr></thead>
+  <tbody><tr><td>Mona</td><td>Database</td><td>95</td></tr><tr><td>Mona</td><td>Networking</td><td>92</td></tr><tr><td>Ahmed</td><td>Database</td><td>90</td></tr><tr><td>Sara</td><td>Python</td><td>88</td></tr><tr><td>Ahmed</td><td>Python</td><td>85</td></tr><tr><td>Nour</td><td>Math</td><td>84</td></tr><tr><td>… و 2 صفوف كمان</td><td></td><td></td></tr></tbody></table></div>
+  <p class="lbl">ترتيب التفكير</p>
+  <ol class="diffs">
+    <li>SELECT — إيه الأعمدة المطلوبة؟</li>
+    <li>FROM — هبدأ من أنهي جدول؟</li>
+    <li>JOIN — هربط الجداول إزاي؟</li>
+    <li>WHERE — هفلتر بإيه؟</li>
+    <li>GROUP BY لو فيه تجميع.</li>
+    <li>HAVING لو فيه شرط على التجميع.</li>
+    <li>ORDER BY — هرتب إزاي؟</li>
+  </ol>
+</article>
+</section>
+
 </main>
 <footer>Made by Baraa Taher · دافور</footer>
 <script>
@@ -925,6 +992,7 @@ FROM Students;</code></pre>
   var tabs=document.getElementById('tabs');
   tabs.addEventListener('click',function(e){
     var b=e.target.closest('button[data-t]'); if(!b) return;
+    e.preventDefault();
     var id=b.getAttribute('data-t');
     document.querySelectorAll('nav.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});
     document.querySelectorAll('section.pane').forEach(function(p){p.classList.toggle('on',p.id==='p-'+id)});
