@@ -383,6 +383,7 @@
     uid = owner;
     setTab(tab);
     refresh();
+    loadIdeas();
   }
 
   bindTab('tabStudents', 'students');
