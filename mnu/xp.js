@@ -152,13 +152,19 @@
     return n.replace(/\s+/g, " ").trim().slice(0, 60);
   }
 
+  /* The view is rendered before Firebase has restored the session, so the board
+     and the level card can be painted as if nobody were signed in. Once the real
+     session lands, repaint whatever page is open. */
+  function repaint() {
+    try { if (typeof window.MNU_RENDER === "function") window.MNU_RENDER(); } catch (e) {}
+  }
   function onAuth() {
     var u = user();
     var uid = u ? u.uid : null;
     if (uid === S.uid) return;
     S.uid = uid;
     S.xp = 0; S.t = 0; S.b = 0; S.lab = 0; S.dirty = false; S.shown = null; S.board = null; S.boardAt = 0;
-    if (!uid) { hydrate(); return; }
+    if (!uid) { hydrate(); repaint(); return; }
     if (!S.db) { connect(); return; }
     S.fs.getDoc(S.fs.doc(S.db, "mnuXp", uid)).then(function (d) {
       var v = d.exists() ? (d.data() || {}) : {};
@@ -168,6 +174,7 @@
       S.b = Math.max(bonus(), +v.b || 0);
       S.lvl = levelOf(S.xp);
       hydrate();
+      repaint();
       /* a first document, so the student is on the board straight away */
       if (!d.exists()) flush(true);
     }).catch(function () { S.error = "read"; hydrate(); });

@@ -1951,6 +1951,7 @@
     try { render(); } finally { rtBusy = false; }
   };
   window.MNU_RENDER_TOPBAR = renderTopbar;
+  window.MNU_RENDER = function () { render(); };  /* repaint the open page, e.g. once the session lands */
   setInterval(function () {
     if (st.route.split("/")[0] === "exams") render();
     if (greetStale()) render();
