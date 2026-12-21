@@ -920,11 +920,10 @@ html[dir="rtl"] .arw{transform:scaleX(-1)}
 .side-fig{padding:var(--s3) 0 0;display:flex;justify-content:center}
 .side-fig img{height:96px;width:auto;display:block}
 .sh-i{width:15px;height:15px;border-radius:50%;object-fit:cover;vertical-align:-3px;margin-inline-end:6px}
-/* on a laptop the subject list scrolls inside the column, so the figure stays put
-   at the bottom of the sidebar instead of sitting below the fold */
+/* on a laptop the column is taller than the screen, so the figure sticks to the
+   bottom edge of the sidebar instead of sitting below the fold */
 @media (min-width:701px){
-  .sidebar{overflow:hidden}
-  .nav-subj{overflow-y:auto;flex:1 1 auto;min-height:0;scrollbar-width:thin}
+  .side-fig{position:sticky;bottom:0;margin-top:auto;background:var(--paper);box-shadow:0 -10px 14px -10px rgba(20,20,15,.10)}
 }
 @media (max-width:700px){
   .side-fig{display:none}
