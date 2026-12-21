@@ -22,9 +22,19 @@ h2{background:#dce6f2;color:#1f3a5f;padding:7px 10px;border-radius:6px;font-size
 .exp{display:none;margin-top:7px;background:#fff6e0;border-radius:6px;padding:6px 9px;font-size:13px;text-align:right}
 .card.answered .exp{display:block}
 .note{background:#fdeaea;border:1px solid #e5a9a9;border-radius:6px;padding:6px 9px;font-size:13px;margin:8px 0}
+
+/* page-local: this page's header band and callout are its own dark surfaces,
+   with no shared class to hang them on. */
+body>header{background:#3B5B4B!important;color:#fff!important}
+body>header,body>header *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+body>header button{background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.35)!important;color:#fff!important}
+.callout[style],div[class*="call"]{background:#E9F4EE!important}
+.callout[style],.callout[style] *{color:var(--ink)!important}
+.callout{background:#E9F4EE!important;border-color:#3B5B4B!important}
+.callout,.callout *{color:var(--ink)!important;-webkit-text-fill-color:currentColor!important}
 </style>
 </head>
-<link rel="stylesheet" href="../hub-study.css?v=24">
+<link rel="stylesheet" href="../hub-study.css?v=25">
 <body>
 <header>
 <h1>Discrete Oral Practice (Ch1 + Ch2)</h1>

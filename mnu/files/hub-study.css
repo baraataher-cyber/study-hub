@@ -295,3 +295,16 @@ th{background:var(--card2)!important;color:var(--ink)!important;border-color:var
 /* CLASS FIX: a muted progress line ("Done: 0/6") kept the page's pale slate on
    cream; it takes the hub's secondary ink. */
 .sub span.pr,span.pr{color:var(--ink2)!important}
+
+/* CLASS FIX: inside a green band the back link sits on its own white pill, so
+   the band's white words made it white on white. */
+.top a.back,.top a.back *{color:var(--green)!important;-webkit-text-fill-color:currentColor!important}
+/* CLASS FIX: a question card's own navy chips - the number badge and the
+   "Show solution" button - carried hub ink on navy. */
+.q .solve,.q .qn,.q .qfoot button{background:var(--card2)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+/* CLASS FIX: a filter chip's small count was a muted green on the green chip. */
+.fchip small{color:inherit!important;opacity:.85}
+/* CLASS FIX: .card.ex is the page's dark exercise box; hub ink inside it. */
+.card.ex{background:var(--card)!important;border-color:var(--line)!important}
+.card.ex,.card.ex *{color:var(--ink)!important;-webkit-text-fill-color:currentColor!important}
+.given{background:transparent!important;color:var(--ink)!important;border-color:var(--line)!important}
