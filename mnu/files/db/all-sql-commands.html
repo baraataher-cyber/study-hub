@@ -23,7 +23,7 @@ article.card h3 .num{display:inline-flex;align-items:center;justify-content:cent
 article.card h3 .en{font-size:.76rem;color:var(--ink2);background:var(--card2);border-radius:999px;padding:2px 9px;font-weight:500}
 p.lbl{margin:9px 0 3px;font-size:.72rem;letter-spacing:.05em;color:var(--ink2);font-weight:600}
 pre{direction:ltr;text-align:left;background:#1B2118;color:#E6EDF3;border-radius:10px;padding:10px 12px;margin:0;overflow-x:auto;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 14px),transparent);font-family:ui-monospace,Consolas,monospace;font-size:.82rem;line-height:1.6}
-pre.syn{background:#232B24}
+pre.syn{background:#232B24;white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:visible;-webkit-mask-image:none;mask-image:none}
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(to right,transparent,#000 8px,#000 calc(100% - 8px),transparent);mask-image:linear-gradient(to right,transparent,#000 8px,#000 calc(100% - 8px),transparent)}
 table.res{border-collapse:collapse;width:100%;font-size:.78rem;margin:2px 0;direction:ltr}
 table.res th,table.res td{border:1px solid var(--line);padding:5px 7px;text-align:left;white-space:nowrap}
@@ -997,6 +997,7 @@ ORDER BY E.Grade DESC;</code></pre>
     document.querySelectorAll('nav.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});
     document.querySelectorAll('section.pane').forEach(function(p){p.classList.toggle('on',p.id==='p-'+id)});
     b.scrollIntoView({inline:'center',block:'nearest'});
+    var j=document.querySelector('p.jump'); if(j) j.style.display=(id==='rev'?'none':'');
     window.scrollTo({top:0,behavior:'smooth'});
   });
 })();
