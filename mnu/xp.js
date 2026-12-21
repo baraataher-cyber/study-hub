@@ -320,7 +320,7 @@
       (signed
         ? '<span class="xp-hint xp-row-left" data-xp-hint>' + esc(t(left + " XP to level " + (lv + 1), "\u0628\u0627\u0642\u064a " + num(left) + " XP \u0644\u0644\u0645\u0633\u062a\u0648\u0649 " + num(lv + 1))) + "</span>"
         : '<button type="button" class="xp-row-signin" onclick="if(window.MNUAUTH)window.MNUAUTH.open()">' + esc(t("Sign in", "\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644")) + "</button>") +
-      '<button class="xp-row-link" data-go="board">' + esc(t("Progress board", "\u0644\u0648\u062d\u0629 \u0627\u0644\u062a\u0642\u062f\u0645")) + "</button>" +
+      '<button class="xp-row-link" data-go="board" aria-label="' + esc(t("Progress board", "\u0644\u0648\u062d\u0629 \u0627\u0644\u062a\u0642\u062f\u0645")) + '" title="' + esc(t("Progress board", "\u0644\u0648\u062d\u0629 \u0627\u0644\u062a\u0642\u062f\u0645")) + '">\u2190</button>' +
       "</div>";
   };
 

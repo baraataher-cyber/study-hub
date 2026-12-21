@@ -155,8 +155,8 @@ html[dir="rtl"] .lb-row.lb-me{box-shadow:inset -3px 0 0 var(--green)}
 .xp-row-bar > i{display:block;height:100%;width:0;border-radius:999px;background:var(--green);transition:width .7s cubic-bezier(.2,.8,.2,1)}
 .xp-row-xp{display:inline-flex;align-items:baseline;gap:4px;font-variant-numeric:tabular-nums}
 .xp-row-xp b{font-size:13px;font-weight:600;color:var(--ink)}
-.xp-row-left{flex:1 1 100%;margin:0}
-.xp-row-link{margin-inline-start:auto;font-size:11.5px;color:var(--green);background:none;border:0;padding:6px 2px;min-height:32px;cursor:pointer;white-space:nowrap}
+.xp-row-left{flex:0 1 auto;margin:0;font-size:11px;line-height:15px}
+.xp-row-link{margin-inline-start:auto;display:grid;place-items:center;width:34px;height:34px;font-size:15px;line-height:1;color:var(--green);background:var(--card3);border:0;border-radius:999px;cursor:pointer}
 .xp-row-link:hover{text-decoration:underline}
 .xp-row-signin{font-size:11.5px;color:var(--green);background:none;border:0;padding:6px 2px;min-height:32px;cursor:pointer;text-decoration:underline}
 @media (max-width:767px){.xp-row{margin-top:var(--s3);padding:9px var(--s3)}}
