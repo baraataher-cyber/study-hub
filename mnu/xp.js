@@ -229,7 +229,10 @@
       nameAr: displayName("ar"), nameEn: displayName("en"),
       updatedAt: S.fs.serverTimestamp()
     };
+    var grew = xp !== S.xp;
     S.xp = xp; S.dirty = false; S.lastFlush = now;
+    /* the card is the thing he reads: never leave it on an older number */
+    if (grew && document.querySelector("[data-xp]")) { try { repaint(); } catch (e) {} }
     S.fs.setDoc(S.fs.doc(S.db, "mnuXp", S.uid), body, { merge: true }).catch(function () { S.dirty = true; retrySoon(); });
   }
 
