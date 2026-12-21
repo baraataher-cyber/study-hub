@@ -5,7 +5,7 @@ const D = {
   brandSub: { en: "WEB PROGRAMMING · PRACTICAL", ar: "برمجة الويب · العملي" },
 
   subjects: [
-    { id: "oop", kicker: { en: "JAVA", ar: "جافا" }, name: { en: "Object-Oriented Programming", ar: "البرمجة الكائنية" }, short: { en: "OOP", ar: "OOP" } },
+    { id: "oop", kicker: { en: "C++", ar: "C++" }, name: { en: "Object-Oriented Programming", ar: "البرمجة الكائنية" }, short: { en: "OOP", ar: "OOP" } },
     { id: "prog2", kicker: { en: "WEB", ar: "ويب" }, name: { en: "Programming 2 · Web", ar: "برمجة 2 · ويب" }, short: { en: "Programming 2", ar: "برمجة 2" }, manifestId: "web" },
     { id: "discrete", kicker: { en: "MATH", ar: "رياضة" }, name: { en: "Discrete Structure", ar: "التركيب المتقطع" }, short: { en: "Discrete", ar: "المتقطعة" } },
     { id: "os", kicker: { en: "SYSTEMS", ar: "أنظمة" }, name: { en: "Operating System", ar: "نظم التشغيل" }, short: { en: "Operating System", ar: "نظم التشغيل" } },
