@@ -232,6 +232,7 @@ html[data-theme="dark"] .btn-primary{color:#12201A}
 .split{display:grid;grid-template-columns:230px 1fr;gap:var(--s5);align-items:start}
 /* the exam model reads in one column on a phone; the preview side card stacks under it */
 .split-model{grid-template-columns:minmax(0,1fr)}
+.split-model>*{min-width:0}
 @media (min-width:701px){.split-model{grid-template-columns:minmax(0,1fr) 300px}}
 .concept-list{display:flex;flex-direction:column;gap:var(--s1)}
 .concept-item{
@@ -243,7 +244,7 @@ html[data-theme="dark"] .btn-primary{color:#12201A}
 .concept-item:hover{background:var(--card3)}
 .concept-item.on{background:var(--card);border-color:var(--line);color:var(--ink);box-shadow:var(--shadow)}
 .concept-item.on .tag{color:var(--green)}
-.code-wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:var(--rs);overflow:hidden;background:var(--card2)}
+.code-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:var(--rs);overflow:hidden;background:var(--card2)}
 .pane-head{
   display:flex;align-items:center;gap:var(--s1);padding:var(--s2) var(--s3);border-bottom:1px solid var(--line);
   background:var(--card);font-size:10px;color:var(--muted);
