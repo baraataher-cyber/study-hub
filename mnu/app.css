@@ -324,7 +324,7 @@ html[data-theme="dark"] .tk-p{color:#9DB4C2}
 .ed-tab{padding:7px 12px;font-size:10.5px;color:var(--muted);display:flex;align-items:center;gap:6px;border-inline-end:1px solid var(--line)}
 .ed-tab.on{background:#1D1C17;color:#E8E3D6}
 html[data-theme="light"] .ed-tab.on{background:#1E2024;color:#E6E8EB}
-.ed-body{position:relative;display:flex;background:#1D1C17}
+.ed-body{position:relative;display:flex;background:#1D1C17;direction:ltr}
 html[data-theme="light"] .ed-body{background:#1E2024}
 .gutter{
   padding:10px 6px 10px 10px;font-family:var(--mono);font-size:11px;line-height:1.65;
@@ -474,7 +474,7 @@ html[data-theme="light"] .ed-status{background:#1E2024}
 .chat-who{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
 .chat-who b{font-size:12px;font-weight:500}
 .chat-who span{font-size:9.5px;color:var(--faint)}
-.chat-x{border:0;background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center;padding:5px;border-radius:7px}
+.chat-x{border:0;background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center;padding:5px;border-radius:7px;width:44px;height:44px;min-width:44px;flex:0 0 44px}
 .chat-x:hover{background:var(--card3);color:var(--ink)}
 .chat-list{flex:1;overflow-y:auto;padding:13px;display:flex;flex-direction:column;gap:9px;background:var(--paper)}
 .chat-msg{font-size:11.5px;line-height:1.6;padding:9px 12px;border-radius:12px;max-width:89%;white-space:normal}
@@ -792,3 +792,14 @@ html[data-theme=dark] .wel-go{color:#10201A}
 
 /* the forward arrow is drawn pointing right; in RTL it must point left */
 html[dir="rtl"] .arw{transform:scaleX(-1)}
+
+/* phone QA round 2: thumb-sized rows and the menu on the thumb side */
+@media (max-width:700px){
+  .topbar .topbar-right{margin-inline-start:0;margin-inline-end:0}
+  .topbar .crumbs{margin-inline-start:auto;max-width:52vw}
+  .plan-row{min-height:44px;padding:8px 10px}
+  .plan-row .mark{min-height:36px;padding:8px 10px}
+  .xp-link{min-height:44px;display:inline-flex;align-items:center;padding:0 10px}
+  .code-area{direction:ltr;text-align:left;unicode-bidi:plaintext}
+}
+.code-area{direction:ltr;text-align:left}

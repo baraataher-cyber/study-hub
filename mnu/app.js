@@ -233,6 +233,7 @@
       ["exams", "cal", ar ? "\u0627\u0644\u0627\u0645\u062a\u062d\u0627\u0646\u0627\u062a" : "Exams"],
       ["lab", "flask", ar ? "\u062c\u0631\u0651\u0628 \u0643\u0648\u062f" : "Try code"],
       ["board", "board", ar ? "\u0627\u0644\u062a\u0642\u062f\u0651\u0645" : "Progress"],
+      ["home", "check", ar ? "\u062e\u0637\u0629 \u062f\u0631\u0627\u0633\u062a\u0643" : "Study plan"],
       ["ideas", "idea", ar ? "\u0627\u0642\u062a\u0631\u0627\u062d\u0627\u062a" : "Suggestions"]
     ].map(function (n) {
       return '<button class="pm-btn' + (st.route === n[0] ? " on" : "") + '" data-go="' + n[0] + '">' + I[n[1]] + "<span>" + n[2] + "</span></button>";
@@ -282,8 +283,8 @@
     }).join("");
     if (window.matchMedia("(max-width:700px)").matches) {
       var last = items[items.length - 1];
-      document.getElementById("topbar").innerHTML = '<div class="crumbs"><span class="cur">' + T(last.t) + '</span></div>' +
-        '<div class="topbar-right"><button class="icon-btn" id="mnuMenuBtn" aria-label="' + (L() === "ar" ? "القائمة" : "Menu") + '">' + I.menu + "</button></div>";
+      document.getElementById("topbar").innerHTML = '<div class="topbar-right"><button class="icon-btn" id="mnuMenuBtn" aria-label="' + (L() === "ar" ? "القائمة" : "Menu") + '">' + I.menu + "</button></div>" +
+        '<div class="crumbs"><span class="cur">' + T(last.t) + '</span></div>';
       document.getElementById("mnuMenuBtn").onclick = openPhoneMenu;
       return;
     }
@@ -399,7 +400,7 @@
     var s1 = first.s, items1 = unticked(s1);
     var s2 = second ? second.s : null, items2 = s2 ? unticked(s2) : [];
     var ms = first.x.when - Date.now();
-    var hrs = Math.max(1, Math.round(ms / 36e5)), days = Math.floor(ms / 864e5);
+    var hrs = Math.max(1, Math.floor(ms / 36e5)), days = Math.floor(ms / 864e5);
     var left = ms < 864e5 ? (ar ? "فاضل " + hrs + " ساعة" : hrs + " hours to go") : (ar ? "فاضل " + days + " يوم" : days + " days to go");
     var open = st.planOpen !== false;
     var head = '<button class="plan-toggle" data-plan="toggle" aria-expanded="' + (open ? "true" : "false") + '">' +
@@ -435,7 +436,7 @@
     var days = Math.floor(ms / 864e5), hours = Math.max(1, Math.floor(ms / 36e5));
     var soon = ms < 864e5;
     var cm = e.committee;
-    var when = T(e.day) + " · " + (cm ? cm.start + (cm.end ? " – " + cm.end : "") : T(e.time));
+    var when = T(e.day) + " · " + (cm ? '<bdi dir="ltr">' + cm.start + (cm.end ? " – " + cm.end : "") + "</bdi>" : T(e.time));
     var where = cm ? (ar ? "معمل " : "Lab ") + cm.lab + " · " + (ar ? "رقم " : "No. ") + cm.n : T(e.room);
     var left = soon ? (ar ? "فاضل " + hours + " ساعة على الامتحان" : hours + " hours to go")
                     : (ar ? "فاضل " + days + " يوم على الامتحان" : days + " days to go");
@@ -549,6 +550,11 @@
 
   function viewExams() {
     var ar = L() === "ar", list = D.exams[st.tab] || D.exams.practical;
+    list = list.slice().sort(function (x, y) {
+      var cx = cd(x.date), cy = cd(y.date), px = cx === null, py = cy === null;
+      if (px !== py) return px ? 1 : -1;
+      return px ? (new Date(y.date) - new Date(x.date)) : (new Date(x.date) - new Date(y.date));
+    });
     var nextIdx = -1;
     for (var i = 0; i < list.length; i++) { if (cd(list[i].date)) { nextIdx = i; break; } }
     var cards = list.map(function (e, idx) {
@@ -556,7 +562,7 @@
       var badge = past ? (ar ? "مكتمل" : "Done") : next ? (ar ? "الجاي" : "Next up") : (ar ? "قادم" : "Upcoming");
       var label = next ? (ar ? "الوقت للامتحان" : "Time to exam") : (ar ? "لحد تاريخ الامتحان" : "Until exam date");
       var cm = committeeFor(e);
-      var showTime = cm ? (cm.start + (cm.end ? " – " + cm.end : "")) : T(e.time);
+      var showTime = cm ? ('<bdi dir="ltr">' + cm.start + (cm.end ? " – " + cm.end : "") + "</bdi>") : T(e.time);
       var showRoom = cm ? ((ar ? "معمل " : "Lab ") + cm.lab) : T(e.room);
       var showSeat = cm ? String(cm.n) : (signedIn() ? e.seat : null);
       var facts = '<div class="facts">' +
@@ -645,7 +651,7 @@
       '<div class="lab lab-with-ref">' +
       '<div class="editor"><div class="ed-top"><div class="dots"><i></i><i></i><i></i></div><span class="file">' + I.file + " " + spec.file + '</span><span class="right"><bdi>' + spec.label + "</bdi></span></div>" +
       edTabs +
-      '<div class="ed-body"><div class="gutter" id="gutter">' + gutter + '</div><textarea class="code-area" id="codeArea" spellcheck="false">' + esc(code) + "</textarea></div>" +
+      '<div class="ed-body"><div class="gutter" id="gutter">' + gutter + '</div><textarea class="code-area" id="codeArea" dir="ltr" spellcheck="false">' + esc(code) + "</textarea></div>" +
       '<div class="ed-status"><span id="labStatus">' + (ar ? "جاهز" : "Ready") + "</span><span>" + spec.label + '</span><span>UTF-8</span><span class="right" id="lnCount">Ln ' + code.split("\n").length + "</span></div></div>" +
       '<aside class="lab-ref" id="labRef"></aside>' +
       right + "</div>" +
