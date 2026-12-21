@@ -37,7 +37,7 @@ details.schema>summary{cursor:pointer;font-weight:600;font-size:.95rem}
 .tcard h4{margin:0 0 4px;font-size:.85rem;color:var(--hub)}
 .tap{display:block;margin-top:2px;font-size:.74rem;font-weight:500;color:var(--ink2)}
 .fk{margin:8px 0 0;font-size:.8rem;line-height:1.8;color:var(--ink2)}
-p.expl{margin:10px 0 0;font-size:1rem;line-height:1.85;color:var(--ink);border-inline-start:3px solid var(--hub);padding-inline-start:9px}
+p.expl{margin:10px 0 0;font-size:.98rem;line-height:1.9;color:var(--ink);border-inline-start:3px solid var(--hub);padding-inline-start:9px;white-space:pre-line}
 footer{color:var(--ink2);font-size:.82rem;text-align:center;padding:20px 12px 40px}
 @media(max-width:480px){pre{font-size:.76rem}}
 </style>
@@ -79,7 +79,9 @@ footer{color:var(--ink2);font-size:.82rem;text-align:center;padding:20px 12px 40
   <pre class="codeex"><code>SELECT * FROM Students;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>StudentID</th><th>StudentName</th><th>Age</th><th>City</th><th>Level</th></tr></thead><tbody><tr><td>1</td><td>Ahmed</td><td>20</td><td>Cairo</td><td>2</td></tr><tr><td>2</td><td>Mona</td><td>22</td><td>Giza</td><td>3</td></tr><tr><td>3</td><td>Ali</td><td>19</td><td>Cairo</td><td>2</td></tr><tr><td>4</td><td>Sara</td><td>21</td><td>Minya</td><td>1</td></tr><tr><td>5</td><td>Omar</td><td>23</td><td>Assiut</td><td>3</td></tr><tr><td>6</td><td>Nour</td><td>20</td><td>Cairo</td><td>2</td></tr></tbody></table></div></div>
-  <p class="expl">النجمة معناها «هات كل الأعمدة». أسهل أمر في المادة وأكتر واحد بيجي في أول سؤال، بس في الامتحان لو طلب أعمدة معينة متكتبش النجمة.</p>
+  <p class="expl">بيعمل إيه؟ بيجيب كل الأعمدة من الجدول.
+إمتى تستخدمه؟ لما تكون عايز تشوف كل بيانات الجدول، خصوصًا أثناء التدريب.
+غلطة شائعة: كتابة SELECT من غير * أو أسماء الأعمدة.</p>
 </article>
 <article class="card cmd" id="sel-2">
   <h3><span class="num">2</span> جلب أعمدة معينة <span class="en">SELECT column list</span></h3>
@@ -90,7 +92,9 @@ footer{color:var(--ink2);font-size:.82rem;text-align:center;padding:20px 12px 40
 FROM Students;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>Age</th></tr></thead><tbody><tr><td>Ahmed</td><td>20</td></tr><tr><td>Mona</td><td>22</td></tr><tr><td>Ali</td><td>19</td></tr><tr><td>Sara</td><td>21</td></tr><tr><td>Omar</td><td>23</td></tr><tr><td>Nour</td><td>20</td></tr></tbody></table></div></div>
-  <p class="expl">بتحدد الأعمدة بالاسم وبالترتيب اللي تكتبه، والترتيب في الناتج بيمشي زي ما كتبته مش زي الجدول.</p>
+  <p class="expl">بيعمل إيه؟ بيجيب الأعمدة اللي أنت بتحددها بس.
+إمتى تستخدمه؟ لما السؤال يطلب أسماء الطلبة وأعمارهم فقط مثلًا.
+غلطة شائعة: نسيان الفاصلة , بين أسماء الأعمدة.</p>
 </article>
 <article class="card cmd" id="sel-3">
   <h3><span class="num">3</span> إزالة التكرار <span class="en">SELECT DISTINCT</span></h3>
@@ -101,7 +105,9 @@ FROM Students;</code></pre>
 FROM Students;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>City</th></tr></thead><tbody><tr><td>Cairo</td></tr><tr><td>Giza</td></tr><tr><td>Minya</td></tr><tr><td>Assiut</td></tr></tbody></table></div></div>
-  <p class="expl">DISTINCT بيشيل الصفوف المكررة في الأعمدة اللي اخترتها. القاهرة متكررة مرتين فبتظهر مرة واحدة. لو حطيت DISTINCT على أكتر من عمود، التكرار بيتحسب على مجموعهم.</p>
+  <p class="expl">بيعمل إيه؟ بيشيل الصفوف المتكررة من النتيجة حسب العمود أو الأعمدة المحددة.
+إمتى تستخدمه؟ لما عايز تعرف المدن الموجودة من غير تكرار.
+غلطة شائعة: الاعتقاد إن DISTINCT بيحذف البيانات من الجدول. هو بيغير نتيجة العرض فقط.</p>
 </article>
 <article class="card cmd" id="sel-4">
   <h3><span class="num">4</span> أول عدد من الصفوف <span class="en">SELECT TOP n</span></h3>
@@ -112,7 +118,9 @@ FROM Students;</code></pre>
 FROM Students;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>Age</th></tr></thead><tbody><tr><td>Ahmed</td><td>20</td></tr><tr><td>Mona</td><td>22</td></tr></tbody></table></div></div>
-  <p class="expl">TOP في SQL Server بترجع أول عدد صفوف. من غير ORDER BY الترتيب مش مضمون، فالأصح تكتب ORDER BY معاها لو الناتج مهم.</p>
+  <p class="expl">بيعمل إيه؟ بيرجع أول عدد محدد من الصفوف.
+إمتى تستخدمه؟ لما السؤال يطلب أول 5 طلاب مثلًا.
+غلطة شائعة: استخدام LIMIT بدل TOP في SQL Server. ولو عايز أول 5 حسب ترتيب معين، لازم تستخدم ORDER BY.</p>
 </article>
 </section><section class="pane" id="p-alias">
 <article class="card cmd" id="alias-1">
@@ -124,7 +132,9 @@ FROM Students;</code></pre>
 FROM Students;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>Student</th><th>Years</th><th>Town</th></tr></thead><tbody><tr><td>Ahmed</td><td>20</td><td>Cairo</td></tr><tr><td>Mona</td><td>22</td><td>Giza</td></tr><tr><td>Ali</td><td>19</td><td>Cairo</td></tr><tr><td>Sara</td><td>21</td><td>Minya</td></tr><tr><td>Omar</td><td>23</td><td>Assiut</td></tr><tr><td>Nour</td><td>20</td><td>Cairo</td></tr></tbody></table></div></div>
-  <p class="expl">AS بتغيّر اسم العمود في الناتج بس، مش في الجدول. الاسم لو فيه مسافة يتحط بين أقواس مربعة أو علامات تنصيص. والكلمة AS نفسها اختيارية.</p>
+  <p class="expl">بيعمل إيه؟ بيغير اسم العمود في نتيجة الاستعلام فقط، مش اسم العمود الأصلي في الجدول.
+إمتى تستخدمه؟ لما تحب تخلي عنوان النتيجة أوضح.
+غلطة شائعة: الاعتقاد إن AS Name بيغير اسم العمود في الداتابيز.</p>
 </article>
 <article class="card cmd" id="alias-2">
   <h3><span class="num">2</span> اسم بديل للجدول <span class="en">Table alias</span></h3>
@@ -135,7 +145,9 @@ FROM Students;</code></pre>
 FROM Students AS s;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>CourseID</th><th>Students</th><th>AvgGrade</th></tr></thead><tbody><tr><td>101</td><td>5</td><td>82</td></tr><tr><td>102</td><td>3</td><td>79.33</td></tr><tr><td>103</td><td>3</td><td>76.67</td></tr><tr><td>104</td><td>1</td><td>84</td></tr></tbody></table></div></div>
-  <p class="expl">اسم بديل للجدول نفسه، وبيفيد جداً في الربط لما تكتب s.StudentID بدل Students.StudentID. ده اللي بيخلي سؤال الربط التلات جداول مقروء.</p>
+  <p class="expl">بيعمل إيه؟ بيدي اسم مختصر للجدول داخل الاستعلام.
+إمتى تستخدمه؟ خصوصًا في الاستعلامات اللي فيها أكتر من جدول.
+غلطة شائعة: تعريف alias واستخدام اسم مختلف عنه بعد كده.</p>
 </article>
 <article class="card cmd" id="alias-3">
   <h3><span class="num">3</span> ليه الاسم البديل موجود <span class="en">Why aliases exist</span></h3>
@@ -147,7 +159,9 @@ FROM Students;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>CourseName</th><th>Grade</th></tr></thead><tbody><tr><td>Ahmed</td><td>Database</td><td>90</td></tr><tr><td>Ahmed</td><td>Python</td><td>85</td></tr><tr><td>Ahmed</td><td>Networking</td><td>78</td></tr><tr><td>Mona</td><td>Database</td><td>95</td></tr><tr><td>Mona</td><td>Networking</td><td>92</td></tr></tbody></table></div></div>
 <p class="msg">وبدون اسم بديل للجدول، نفس الاستعلام لازم يتكتب فيه اسم الجدول كامل كل مرة، والعمود المشترك StudentID بيبقى غامض والاستعلام يفشل بـ Ambiguous column name.</p>
-  <p class="expl">الاسم البديل بيغيّر عنوان العمود في الناتج بس، الجدول نفسه ما بيتغيرش. الفايدة إن التقرير يطلع بعنوان مفهوم بدل اسم عمود خام. من غيره الناتج بيطلع بعنوان العمود الأصلي، ولو العمود محسوب بيطلع (No column name) وده اللي بيخلي الشكل غير مقروء.</p>
+  <p class="expl">بيعمل إيه؟ بيختصر أسماء الجداول والأعمدة وبيخلي الاستعلام أسهل في القراءة.
+إمتى تستخدمه؟ لما الاستعلام طويل أو فيه جداول متعددة.
+غلطة شائعة: استخدام alias كأنه اسم جدول جديد موجود فعلًا في الداتابيز.</p>
 </article>
 <article class="card cmd" id="alias-4">
   <h3><span class="num">4</span> اسم بديل لنتيجة دالة <span class="en">Alias on an aggregate</span></h3>
@@ -159,7 +173,9 @@ FROM Enrollments
 GROUP BY CourseID;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>CourseID</th><th>Students</th><th>AvgGrade</th></tr></thead><tbody><tr><td>101</td><td>2</td><td>92.5</td></tr><tr><td>102</td><td>1</td><td>85</td></tr></tbody></table></div></div>
-  <p class="expl">من غير AS، العمود المحسوب بيطلع من غير اسم خالص، ومينفعش ترتب بيه ولا تعرضه في تقرير. سؤال الامتحان لما يقول «using suitable column aliases» بيقصد السطر ده بالظبط.</p>
+  <p class="expl">بيعمل إيه؟ بيدي اسمًا واضحًا لنتيجة دالة تجميعية.
+إمتى تستخدمه؟ لما تعرض عدد الطلاب أو متوسط الدرجات.
+غلطة شائعة: نسيان AS أو كتابة اسم الـalias داخل الأقواس بتاعة الدالة.</p>
 </article>
 <article class="card cmd" id="alias-5">
   <h3><span class="num">5</span> الاسم البديل في الربط <span class="en">Alias inside a JOIN</span></h3>
@@ -173,7 +189,9 @@ JOIN Courses c     ON e.CourseID  = c.CourseID;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>CourseName</th><th>Grade</th></tr></thead><tbody><tr><td>Ahmed</td><td>Database</td><td>90</td></tr><tr><td>Ahmed</td><td>Python</td><td>85</td></tr><tr><td>Mona</td><td>Database</td><td>95</td></tr></tbody></table></div></div>
 <p class="msg">وبدون اسم بديل للجدول، نفس الاستعلام لازم يتكتب فيه اسم الجدول كامل كل مرة، والعمود المشترك StudentID بيبقى غامض والاستعلام يفشل بـ Ambiguous column name.</p>
-  <p class="expl">في الربط الاسم البديل مش رفاهية: من غيره لازم تكتب Students.StudentID و Enrollments.StudentID كل مرة، والاستعلام يبقى طويل وسهل الغلط. الأهم إن StudentID موجود في جدولين، فلو كتبته من غير اسم الجدول هيبقى غامض والـ SQL Server هيرفضه.</p>
+  <p class="expl">بيعمل إيه؟ بيسهّل كتابة أسماء الجداول والأعمدة وقت الربط.
+إمتى تستخدمه؟ لما تربط Students وEnrollments وCourses.
+غلطة شائعة: نسيان كتابة alias قبل اسم العمود أو استخدام alias غير معرّف.</p>
 </article>
 <article class="card cmd" id="alias-6">
   <h3><span class="num">6</span> إيه اللي بيتكسر من غير الاسم البديل <span class="en">What breaks without it</span></h3>
@@ -185,7 +203,9 @@ FROM Students JOIN Enrollments
   ON Students.StudentID = Enrollments.StudentID;</code></pre>
   <p class="lbl">الناتج</p>
   <p class="msg">Ambiguous column name 'StudentID'.|السبب: العمود موجود في الجدولين فمش عارف تجيب أنهي واحد</p>
-  <p class="expl">ده الفرق العملي: في الربط، العمود المشترك لازم يتكتب باسم الجدول أو باسمه البديل، وإلا الاستعلام بيفشل برسالة Ambiguous column name. ولو كتبت اسم بديل للجدول ونسيت تستخدمه، نفس الغلط بيرجع.</p>
+  <p class="expl">بيعمل إيه؟ الاسم البديل بيحل مشكلة تكرار أسماء الأعمدة، وبيوضح العمود تابع لأنهي جدول.
+إمتى تستخدمه؟ لما يكون عندك أعمدة مشتركة في الجداول زي StudentID.
+غلطة شائعة: كتابة StudentID لوحده في استعلام فيه جدولين عندهم نفس العمود؛ ممكن يحصل Ambiguous column name.</p>
 </article>
 </section><section class="pane" id="p-filt">
 <article class="card cmd" id="filt-1">
@@ -198,7 +218,9 @@ FROM Students
 WHERE City = 'Cairo';</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>City</th></tr></thead><tbody><tr><td>Ahmed</td><td>Cairo</td></tr><tr><td>Ali</td><td>Cairo</td></tr><tr><td>Nour</td><td>Cairo</td></tr></tbody></table></div></div>
-  <p class="expl">WHERE بتفلتر الصفوف. النص بين علامات تنصيص مفردة، والأرقام من غيرها. علامة = في SQL معناها مقارنة مش إسناد.</p>
+  <p class="expl">بيعمل إيه؟ بيعرض الصفوف اللي قيمة العمود فيها تساوي قيمة محددة.
+إمتى تستخدمه؟ لما السؤال يطلب طالب من مدينة معينة.
+غلطة شائعة: نسيان علامات الاقتباس حول النصوص. النص 'Minia'، أما الأرقام زي 20 فلا تحتاج اقتباسًا.</p>
 </article>
 <article class="card cmd" id="filt-2">
   <h3><span class="num">2</span> أكبر وأصغر <span class="en">WHERE &gt; &lt; &gt;= &lt;=</span></h3>
@@ -210,7 +232,9 @@ FROM Students
 WHERE Age &gt;= 20;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>Age</th></tr></thead><tbody><tr><td>Ahmed</td><td>20</td></tr><tr><td>Mona</td><td>22</td></tr><tr><td>Sara</td><td>21</td></tr><tr><td>Omar</td><td>23</td></tr><tr><td>Nour</td><td>20</td></tr></tbody></table></div></div>
-  <p class="expl">المقارنات: &gt; أكبر، &lt; أصغر، &gt;= أكبر أو يساوي، &lt;= أصغر أو يساوي، &lt;&gt; أو != لا يساوي.</p>
+  <p class="expl">بيعمل إيه؟ بيقارن القيم باستخدام أكبر من، أصغر من، أكبر من أو يساوي، وأصغر من أو يساوي.
+إمتى تستخدمه؟ لما السؤال يطلب الطلاب الأكبر من 20 سنة.
+غلطة شائعة: الخلط بين &gt; و&gt;=. الأولى لا تشمل الرقم نفسه، والثانية بتشمله.</p>
 </article>
 <article class="card cmd" id="filt-3">
   <h3><span class="num">3</span> شرطان مع بعض <span class="en">AND</span></h3>
@@ -222,7 +246,9 @@ FROM Students
 WHERE City = 'Cairo' AND Age &gt; 19;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>Age</th><th>City</th></tr></thead><tbody><tr><td>Ahmed</td><td>20</td><td>Cairo</td></tr><tr><td>Nour</td><td>20</td><td>Cairo</td></tr></tbody></table></div></div>
-  <p class="expl">AND معناها لازم الشرطين يتحققوا مع بعض. لو واحد بس اتحقق الصف مبيظهرش.</p>
+  <p class="expl">بيعمل إيه؟ بيطلب تحقق الشرط الأول والتاني معًا.
+إمتى تستخدمه؟ لما عايز طلاب من مدينة معينة وعمرهم أكبر من 20.
+غلطة شائعة: استخدام AND لما المطلوب يكفي فيه تحقق شرط واحد.</p>
 </article>
 <article class="card cmd" id="filt-4">
   <h3><span class="num">4</span> أي شرط <span class="en">OR</span></h3>
@@ -234,7 +260,9 @@ FROM Students
 WHERE City = 'Giza' OR Age = 19;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>Age</th><th>City</th></tr></thead><tbody><tr><td>Mona</td><td>22</td><td>Giza</td></tr><tr><td>Ali</td><td>19</td><td>Cairo</td></tr></tbody></table></div></div>
-  <p class="expl">OR معناها يكفي شرط واحد. خد بالك: AND أقوى من OR في التنفيذ، فلو خلطت الاتنين حط الأقواس.</p>
+  <p class="expl">بيعمل إيه؟ بيعرض الصفوف لو شرط واحد على الأقل اتحقق.
+إمتى تستخدمه؟ لما عايز طلاب من Minia أو Cairo.
+غلطة شائعة: استخدام OR بدل AND في سؤال لازم الشرطين يتحققوا فيه.</p>
 </article>
 <article class="card cmd" id="filt-5">
   <h3><span class="num">5</span> نفي الشرط <span class="en">NOT</span></h3>
@@ -246,7 +274,9 @@ FROM Students
 WHERE NOT City = 'Cairo';</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>City</th></tr></thead><tbody><tr><td>Mona</td><td>Giza</td></tr><tr><td>Sara</td><td>Minya</td></tr><tr><td>Omar</td><td>Assiut</td></tr></tbody></table></div></div>
-  <p class="expl">NOT بتقلب الشرط. نفس نتيجة &lt;&gt; بالظبط في حالة المقارنة الواحدة.</p>
+  <p class="expl">بيعمل إيه؟ بيعكس نتيجة الشرط.
+إمتى تستخدمه؟ لما عايز كل الطلاب ما عدا مدينة معينة.
+غلطة شائعة: الاعتقاد إن NOT بيشمل القيم الفارغة NULL.</p>
 </article>
 <article class="card cmd" id="filt-6">
   <h3><span class="num">6</span> بين قيمتين <span class="en">BETWEEN</span></h3>
@@ -258,7 +288,9 @@ FROM Students
 WHERE Age BETWEEN 19 AND 21;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>Age</th></tr></thead><tbody><tr><td>Ali</td><td>19</td></tr><tr><td>Ahmed</td><td>20</td></tr><tr><td>Nour</td><td>20</td></tr><tr><td>Sara</td><td>21</td></tr></tbody></table></div></div>
-  <p class="expl">BETWEEN بتشمل الطرفين. نفس معنى Age &gt;= 19 AND Age &lt;= 21، بس أقصر. وبتشتغل مع التواريخ والنصوص كمان.</p>
+  <p class="expl">بيعمل إيه؟ بيختبر هل القيمة داخل نطاق بين حدين، والحدين نفسهم داخلين في النتيجة.
+إمتى تستخدمه؟ لما السؤال يطلب الطلاب من سن 18 إلى 22.
+غلطة شائعة: نسيان إن BETWEEN شامل أول وآخر قيمة.</p>
 </article>
 <article class="card cmd" id="filt-7">
   <h3><span class="num">7</span> ضمن قائمة قيم <span class="en">IN</span></h3>
@@ -270,7 +302,9 @@ FROM Students
 WHERE City IN ('Cairo', 'Giza');</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>City</th></tr></thead><tbody><tr><td>Ahmed</td><td>Cairo</td></tr><tr><td>Mona</td><td>Giza</td></tr><tr><td>Ali</td><td>Cairo</td></tr><tr><td>Nour</td><td>Cairo</td></tr></tbody></table></div></div>
-  <p class="expl">IN معناها القيمة في القائمة. بديل مختصر لسلسلة OR متكررة، وبتقبل أرقام أو نصوص.</p>
+  <p class="expl">بيعمل إيه؟ بيختبر هل القيمة موجودة ضمن مجموعة قيم.
+إمتى تستخدمه؟ بدل ما تكتب شروط OR كتير.
+غلطة شائعة: نسيان الفواصل بين القيم أو علامات الاقتباس للنصوص.</p>
 </article>
 <article class="card cmd" id="filt-8">
   <h3><span class="num">8</span> بحث بنمط <span class="en">LIKE</span></h3>
@@ -282,7 +316,9 @@ FROM Students
 WHERE StudentName LIKE 'A%';</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>StudentName</th></tr></thead><tbody><tr><td>Ahmed</td></tr><tr><td>Ali</td></tr></tbody></table></div></div>
-  <p class="expl">LIKE بتبحث بنمط: % معناها أي عدد حروف، _ معناها حرف واحد. 'A%' يعني يبدأ بحرف A، '%a%' يعني فيه a في أي مكان.</p>
+  <p class="expl">بيعمل إيه؟ بيدور على نص مطابق لنمط معين باستخدام رموز زي % و_.
+إمتى تستخدمه؟ لما السؤال يطلب أسماء تبدأ بحرف A.
+غلطة شائعة: نسيان معنى الرموز:</p>
 </article>
 <article class="card cmd" id="filt-9">
   <h3><span class="num">9</span> قيمة فاضية <span class="en">IS NULL</span></h3>
@@ -294,7 +330,9 @@ FROM Enrollments
 WHERE Grade IS NULL;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>EnrollmentID</th><th>StudentID</th><th>Grade</th></tr></thead><tbody><tr><td>(لا صفوف — كل الـ 12 تسجيل فيهم درجة)</td></tr></tbody></table></div></div>
-  <p class="expl">NULL مش قيمة، فمينفعش تكتب = NULL. لازم IS NULL أو IS NOT NULL. دي نقطة بتتسأل كتير في الامتحان.</p>
+  <p class="expl">بيعمل إيه؟ بيختبر إن العمود قيمته NULL، يعني مفيش قيمة مسجلة.
+إمتى تستخدمه؟ لما عايز تعرف التسجيلات اللي مفيهاش Grade.
+غلطة شائعة: كتابة Grade = NULL. المقارنة الصحيحة هي IS NULL.</p>
 </article>
 <article class="card cmd" id="filt-10">
   <h3><span class="num">10</span> قيمة مش فاضية <span class="en">IS NOT NULL</span></h3>
@@ -306,7 +344,9 @@ FROM Enrollments
 WHERE Grade IS NOT NULL;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>EnrollmentID</th><th>Grade</th></tr></thead><tbody><tr><td>1</td><td>90</td></tr><tr><td>2</td><td>85</td></tr><tr><td>3</td><td>95</td></tr><tr><td>4</td><td>70</td></tr><tr><td>… و 8 صفوف كمان</td></tr></tbody></table></div></div>
-  <p class="expl">عكس IS NULL: بترجع الصفوف اللي فيها قيمة فعلاً.</p>
+  <p class="expl">بيعمل إيه؟ بيجيب الصفوف اللي العمود فيها له قيمة فعلية مش NULL.
+إمتى تستخدمه؟ لما عايز التسجيلات اللي درجاتها موجودة.
+غلطة شائعة: كتابة &lt;&gt; NULL بدل IS NOT NULL.</p>
 </article>
 </section><section class="pane" id="p-sort">
 <article class="card cmd" id="sort-1">
@@ -319,7 +359,9 @@ FROM Students
 ORDER BY Age;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>Age</th></tr></thead><tbody><tr><td>Ali</td><td>19</td></tr><tr><td>Ahmed</td><td>20</td></tr><tr><td>Nour</td><td>20</td></tr><tr><td>Sara</td><td>21</td></tr><tr><td>Mona</td><td>22</td></tr><tr><td>Omar</td><td>23</td></tr></tbody></table></div></div>
-  <p class="expl">ASC هي الافتراضي فمش لازم تكتبها. الترتيب بيجي آخر الاستعلام بعد WHERE.</p>
+  <p class="expl">بيعمل إيه؟ بيرتب النتائج من الأصغر للأكبر أو أبجديًا من A إلى Z.
+إمتى تستخدمه؟ لما السؤال يطلب ترتيب الطلاب حسب العمر تصاعديًا.
+غلطة شائعة: نسيان ASC مش خطأ في SQL Server؛ لأنها الافتراضية، لكن اكتبيها لو السؤال طالبها صراحة.</p>
 </article>
 <article class="card cmd" id="sort-2">
   <h3><span class="num">2</span> ترتيب تنازلي <span class="en">ORDER BY DESC</span></h3>
@@ -331,7 +373,9 @@ FROM Students
 ORDER BY Age DESC;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>Age</th></tr></thead><tbody><tr><td>Omar</td><td>23</td></tr><tr><td>Mona</td><td>22</td></tr><tr><td>Sara</td><td>21</td></tr><tr><td>Ahmed</td><td>20</td></tr><tr><td>Nour</td><td>20</td></tr><tr><td>Ali</td><td>19</td></tr></tbody></table></div></div>
-  <p class="expl">DESC بتقلب الترتيب. في أسئلة الامتحان بتتكتب «Sort ... in descending order» ودي إشارتها.</p>
+  <p class="expl">بيعمل إيه؟ بيرتب النتائج من الأكبر للأصغر أو من Z إلى A.
+إمتى تستخدمه؟ لما السؤال يطلب أعلى الدرجات أولًا.
+غلطة شائعة: الخلط بين ASC وDESC.</p>
 </article>
 <article class="card cmd" id="sort-3">
   <h3><span class="num">3</span> ترتيب بأكتر من عمود <span class="en">ORDER BY multiple columns</span></h3>
@@ -343,7 +387,9 @@ FROM Students
 ORDER BY City ASC, Age DESC;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>City</th><th>Age</th></tr></thead><tbody><tr><td>Omar</td><td>Assiut</td><td>23</td></tr><tr><td>Ahmed</td><td>Cairo</td><td>20</td></tr><tr><td>Nour</td><td>Cairo</td><td>20</td></tr><tr><td>Ali</td><td>Cairo</td><td>19</td></tr><tr><td>Mona</td><td>Giza</td><td>22</td></tr><tr><td>Sara</td><td>Minya</td><td>21</td></tr></tbody></table></div></div>
-  <p class="expl">بيترتب بالعمود الأول، ولو فيه تعادل بيستخدم التاني. في المثال: القاهرة الأول (أبجدي)، وجواها الأكبر سناً الأول.</p>
+  <p class="expl">بيعمل إيه؟ بيرتب حسب عمود أول، ولو فيه تعادل يرتب حسب العمود التاني.
+إمتى تستخدمه؟ لما السؤال يطلب الترتيب حسب المدينة ثم العمر.
+غلطة شائعة: نسيان إن ترتيب العمود الأول له الأولوية.</p>
 </article>
 <article class="card cmd" id="sort-4">
   <h3><span class="num">4</span> ترتيب باسم بديل <span class="en">ORDER BY alias</span></h3>
@@ -355,7 +401,9 @@ FROM Students
 ORDER BY Name;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>Name</th><th>Age</th></tr></thead><tbody><tr><td>Ahmed</td><td>20</td></tr><tr><td>Ali</td><td>19</td></tr><tr><td>Mona</td><td>22</td></tr><tr><td>Nour</td><td>20</td></tr><tr><td>Omar</td><td>23</td></tr><tr><td>Sara</td><td>21</td></tr></tbody></table></div></div>
-  <p class="expl">في SQL Server ينفع ترتب بالاسم البديل اللي كتبته في SELECT.</p>
+  <p class="expl">بيعمل إيه؟ بيسمح لك ترتب باستخدام الاسم البديل اللي عرّفته في SELECT.
+إمتى تستخدمه؟ لما تعمل عملية حسابية أو دالة وتدي نتيجتها اسمًا بديلًا.
+غلطة شائعة: استخدام اسم alias غير مطابق للاسم اللي كتبته في SELECT.</p>
 </article>
 </section><section class="pane" id="p-agg">
 <article class="card cmd" id="agg-1">
@@ -367,7 +415,9 @@ ORDER BY Name;</code></pre>
 FROM Students;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>TotalStudents</th></tr></thead><tbody><tr><td>6</td></tr></tbody></table></div></div>
-  <p class="expl">COUNT(*) بتعد كل الصفوف. لو حطيت اسم عمود جواها بتعد الصفوف اللي فيها قيمة مش NULL بس.</p>
+  <p class="expl">بيعمل إيه؟ بيحسب عدد الصفوف كلها.
+إمتى تستخدمه؟ لما السؤال يسأل عن عدد الطلاب أو التسجيلات.
+غلطة شائعة: الاعتقاد إن COUNT(*) بيتجاهل الصفوف اللي فيها NULL. هو بيحسب الصف كاملًا.</p>
 </article>
 <article class="card cmd" id="agg-2">
   <h3><span class="num">2</span> عدد القيم غير الفاضية <span class="en">COUNT(column)</span></h3>
@@ -378,7 +428,9 @@ FROM Students;</code></pre>
 FROM Enrollments;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>Graded</th></tr></thead><tbody><tr><td>12</td></tr></tbody></table></div></div>
-  <p class="expl">الفرق بينها وبين COUNT(*) إنها بتتجاهل NULL. في جدول فيه درجة فاضية الرقمين هيختلفوا.</p>
+  <p class="expl">بيعمل إيه؟ بيحسب عدد القيم الموجودة في عمود معين، وبيتجاهل NULL.
+إمتى تستخدمه؟ لما عايز تعرف عدد التسجيلات اللي اتسجلت لها درجة.
+غلطة شائعة: الخلط بين COUNT(*) وCOUNT(Grade).</p>
 </article>
 <article class="card cmd" id="agg-3">
   <h3><span class="num">3</span> عدد القيم المختلفة <span class="en">COUNT(DISTINCT column)</span></h3>
@@ -389,7 +441,9 @@ FROM Enrollments;</code></pre>
 FROM Students;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>Cities</th></tr></thead><tbody><tr><td>4</td></tr></tbody></table></div></div>
-  <p class="expl">بتعد القيم المختلفة بس. عندنا القاهرة والجيزة = 2، مع إن الطلبة 3.</p>
+  <p class="expl">بيعمل إيه؟ بيحسب عدد القيم المختلفة في العمود، من غير تكرار، وبيتجاهل NULL.
+إمتى تستخدمه؟ لما عايز تعرف عدد المدن المختلفة للطلاب.
+غلطة شائعة: نسيان DISTINCT، فيتحسب كل تكرار كقيمة جديدة.</p>
 </article>
 <article class="card cmd" id="agg-4">
   <h3><span class="num">4</span> المجموع <span class="en">SUM()</span></h3>
@@ -400,7 +454,9 @@ FROM Students;</code></pre>
 FROM Courses;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>TotalHours</th></tr></thead><tbody><tr><td>12</td></tr></tbody></table></div></div>
-  <p class="expl">SUM بتجمع الأرقام. بتتجاهل NULL، ولو مفيش صفوف خالص الناتج NULL مش صفر.</p>
+  <p class="expl">بيعمل إيه؟ بيجمع القيم الرقمية في عمود.
+إمتى تستخدمه؟ لما السؤال يطلب مجموع ساعات المواد.
+غلطة شائعة: استخدام SUM() مع عمود نصي بدل عمود رقمي.</p>
 </article>
 <article class="card cmd" id="agg-5">
   <h3><span class="num">5</span> المتوسط <span class="en">AVG()</span></h3>
@@ -411,7 +467,9 @@ FROM Courses;</code></pre>
 FROM Students;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>AvgAge</th></tr></thead><tbody><tr><td>20.83</td></tr></tbody></table></div></div>
-  <p class="expl">AVG = المجموع ÷ العدد. (20+22+19)/3 = 20.33 وبتظهر مربعة أو عشرية حسب نوع العمود.</p>
+  <p class="expl">بيعمل إيه؟ بيحسب المتوسط الحسابي للقيم الرقمية، مع تجاهل NULL.
+إمتى تستخدمه؟ لما السؤال يطلب متوسط درجات التسجيلات.
+غلطة شائعة: الخلط بين المتوسط والمجموع؛ AVG مش SUM.</p>
 </article>
 <article class="card cmd" id="agg-6">
   <h3><span class="num">6</span> أصغر وأكبر قيمة <span class="en">MIN() / MAX()</span></h3>
@@ -422,7 +480,9 @@ FROM Students;</code></pre>
 FROM Students;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>Youngest</th><th>Oldest</th></tr></thead><tbody><tr><td>19</td><td>23</td></tr></tbody></table></div></div>
-  <p class="expl">MIN و MAX بيشتغلوا على الأرقام والتواريخ والنصوص. وبيتجاهلوا NULL برضه.</p>
+  <p class="expl">بيعمل إيه؟ MIN() بترجع أصغر قيمة، وMAX() بترجع أكبر قيمة.
+إمتى تستخدمه؟ لما السؤال يطلب أقل وأعلى درجة.
+غلطة شائعة: تبديل MIN وMAX أو استخدامها على عمود مش مناسب للسؤال.</p>
 </article>
 <article class="card cmd" id="agg-7">
   <h3><span class="num">7</span> دوال مع بعض في سطر <span class="en">Multiple aggregates</span></h3>
@@ -433,7 +493,9 @@ FROM Students;</code></pre>
 FROM Enrollments;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>Cnt</th><th>AvgGrade</th><th>Top</th></tr></thead><tbody><tr><td>12</td><td>80.17</td><td>95</td></tr></tbody></table></div></div>
-  <p class="expl">ينفع أكتر من دالة تجميعية في نفس الاستعلام، وكل واحدة باسم بديل عشان الناتج يبقى مفهوم.</p>
+  <p class="expl">بيعمل إيه؟ بيسمح باستخدام أكتر من دالة تجميعية في نفس الاستعلام.
+إمتى تستخدمه؟ لما السؤال يطلب عدد التسجيلات ومتوسط وأعلى درجة في نفس الوقت.
+غلطة شائعة: نسيان الفاصلة بين الدوال.</p>
 </article>
 </section><section class="pane" id="p-grp">
 <article class="card cmd" id="grp-1">
@@ -446,7 +508,9 @@ FROM Students
 GROUP BY City;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>City</th><th>Students</th></tr></thead><tbody><tr><td>Cairo</td><td>3</td></tr><tr><td>Giza</td><td>1</td></tr><tr><td>Minya</td><td>1</td></tr><tr><td>Assiut</td><td>1</td></tr></tbody></table></div></div>
-  <p class="expl">GROUP BY بتقسم الصفوف لمجموعات حسب قيمة العمود، وكل دالة تجميعية بتتحسب جوه كل مجموعة لوحدها.</p>
+  <p class="expl">بيعمل إيه؟ بيقسم الصفوف لمجموعات حسب قيمة عمود، وبعدها تقدر تحسب دالة تجميعية لكل مجموعة.
+إمتى تستخدمه؟ لما السؤال يطلب عدد الطلاب في كل مدينة.
+غلطة شائعة: كتابة City في SELECT من غير ما تكون في GROUP BY أو داخل دالة تجميعية.</p>
 </article>
 <article class="card cmd" id="grp-2">
   <h3><span class="num">2</span> تجميع بأكتر من عمود <span class="en">GROUP BY multiple columns</span></h3>
@@ -458,7 +522,9 @@ FROM Enrollments
 GROUP BY StudentID, CourseID;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>StudentID</th><th>CourseID</th><th>AvgGrade</th></tr></thead><tbody><tr><td>1</td><td>101</td><td>90</td></tr><tr><td>1</td><td>102</td><td>85</td></tr><tr><td>1</td><td>103</td><td>78</td></tr><tr><td>2</td><td>101</td><td>95</td></tr><tr><td>2</td><td>103</td><td>92</td></tr></tbody></table></div></div>
-  <p class="expl">لما تجمّع بعمودين، المجموعة بتبقى كل تركيبة منهم. وكل عمود في SELECT لازم يكون في GROUP BY أو جوه دالة تجميعية.</p>
+  <p class="expl">بيعمل إيه؟ بيقسم الصفوف لمجموعات حسب مجموعة أعمدة مع بعض.
+إمتى تستخدمه؟ لما عايز عدد الطلاب في كل مدينة ولكل مستوى.
+غلطة شائعة: تجميع عمود واحد ونسيان العمود التاني الموجود في SELECT.</p>
 </article>
 <article class="card cmd" id="grp-3">
   <h3><span class="num">3</span> تصفية المجموعات <span class="en">HAVING</span></h3>
@@ -471,7 +537,9 @@ GROUP BY CourseID
 HAVING COUNT(*) &gt; 1;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>CourseID</th><th>Cnt</th></tr></thead><tbody><tr><td>101</td><td>5</td></tr><tr><td>102</td><td>3</td></tr><tr><td>103</td><td>3</td></tr></tbody></table></div></div>
-  <p class="expl">HAVING بتفلتر المجموعات بعد التجميع، وWHERE بتفلتر الصفوف قبله. الترتيب: WHERE ثم GROUP BY ثم HAVING ثم ORDER BY.</p>
+  <p class="expl">بيعمل إيه؟ بيصفي المجموعات بعد تنفيذ GROUP BY باستخدام شرط على نتيجة المجموعة.
+إمتى تستخدمه؟ لما السؤال يطلب المدن اللي عدد طلابها أكبر من 5.
+غلطة شائعة: استخدام WHERE COUNT(*) &gt; 5. الدوال التجميعية مكانها هنا HAVING، مش WHERE.</p>
 </article>
 <article class="card cmd" id="grp-4">
   <h3><span class="num">4</span> HAVING على المتوسط <span class="en">HAVING with AVG</span></h3>
@@ -484,7 +552,9 @@ GROUP BY CourseID
 HAVING AVG(Grade) &gt; 80;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>CourseID</th><th>AvgGrade</th></tr></thead><tbody><tr><td>101</td><td>82</td></tr><tr><td>104</td><td>84</td></tr></tbody></table></div></div>
-  <p class="expl">لو حطيت AVG في WHERE هيطلع خطأ، لأن الدوال التجميعية بتتحسب بعد التجميع فمكانها HAVING.</p>
+  <p class="expl">بيعمل إيه؟ بيصفي المجموعات بناءً على متوسط القيم.
+إمتى تستخدمه؟ لما السؤال يطلب المواد اللي متوسط درجاتها أكبر من 80.
+غلطة شائعة: وضع شرط المتوسط في WHERE بدل HAVING.</p>
 </article>
 <article class="card cmd" id="grp-5">
   <h3><span class="num">5</span> اسم بديل للدالة <span class="en">Alias on aggregate</span></h3>
@@ -496,7 +566,9 @@ FROM Enrollments
 GROUP BY CourseID;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>CourseID</th><th>Students</th><th>AvgGrade</th></tr></thead><tbody><tr><td>101</td><td>5</td><td>82</td></tr><tr><td>102</td><td>3</td><td>79.33</td></tr><tr><td>103</td><td>3</td><td>76.67</td></tr><tr><td>104</td><td>1</td><td>84</td></tr></tbody></table></div></div>
-  <p class="expl">سؤال الامتحان بيقول «using suitable column aliases» فاكتب AS. من غيرها الناتج بيطلع بعنوان غريب زي (No column name).</p>
+  <p class="expl">بيعمل إيه؟ بيدي اسمًا لنتيجة دالة تجميعية داخل الاستعلام.
+إمتى تستخدمه؟ لما تعرض متوسط الدرجات باسم واضح.
+غلطة شائعة: نسيان GROUP BY مع CourseID، أو كتابة العمود في SELECT من غير تجميع.</p>
 </article>
 </section><section class="pane" id="p-join">
 <article class="card cmd" id="join-1">
@@ -510,7 +582,9 @@ INNER JOIN Enrollments AS e
   ON s.StudentID = e.StudentID;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>CourseID</th></tr></thead><tbody><tr><td>Ahmed</td><td>101</td></tr><tr><td>Ahmed</td><td>102</td></tr><tr><td>Ahmed</td><td>103</td></tr><tr><td>Mona</td><td>101</td></tr><tr><td>Mona</td><td>103</td></tr><tr><td>… و 7 صفوف كمان</td></tr></tbody></table></div></div>
-  <p class="expl">INNER JOIN بيرجع الصفوف اللي ليها تطابق في الجدولين بس. شرط الربط بيتكتب بعد ON، وده أهم سطر في السؤال.</p>
+  <p class="expl">بيعمل إيه؟ بيربط صفوف جدولين بناءً على شرط تطابق، وبيرجع الصفوف اللي ليها تطابق في الجدولين فقط.
+إمتى تستخدمه؟ لما السؤال يطلب اسم الطالب مع درجاته.
+غلطة شائعة: نسيان ON أو كتابة شرط ربط على أعمدة مش مرتبطة ببعض.</p>
 </article>
 <article class="card cmd" id="join-2">
   <h3><span class="num">2</span> ربط تلات جداول <span class="en">Three-table JOIN</span></h3>
@@ -523,7 +597,9 @@ JOIN Enrollments AS e ON s.StudentID = e.StudentID
 JOIN Courses AS c     ON e.CourseID  = c.CourseID;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>CourseName</th><th>Grade</th></tr></thead><tbody><tr><td>Ahmed</td><td>Database</td><td>90</td></tr><tr><td>Ahmed</td><td>Python</td><td>85</td></tr><tr><td>Ahmed</td><td>Networking</td><td>78</td></tr><tr><td>Mona</td><td>Database</td><td>95</td></tr><tr><td>Mona</td><td>Networking</td><td>92</td></tr><tr><td>… و 7 صفوف كمان</td></tr></tbody></table></div></div>
-  <p class="expl">الجدول اللي في النص هو حلقة الوصل: Enrollments فيها مفتاحين خارجيين. تربطها بالطلبة مرة وبالكورسات مرة، وتاخد من كل جدول الأعمدة اللي محتاجها.</p>
+  <p class="expl">بيعمل إيه؟ بيربط أكتر من جدول باستخدام علاقات الـForeign Keys.
+إمتى تستخدمه؟ لما السؤال يطلب اسم الطالب واسم المادة والدرجة.
+غلطة شائعة: ربط Students بـCourses مباشرة؛ العلاقة في تصميمنا بتمر من خلال Enrollments.</p>
 </article>
 <article class="card cmd" id="join-3">
   <h3><span class="num">3</span> ربط مع شرط <span class="en">JOIN + WHERE</span></h3>
@@ -538,7 +614,9 @@ WHERE e.Grade &gt; 85
 ORDER BY e.Grade DESC;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>CourseName</th><th>Grade</th></tr></thead><tbody><tr><td>Mona</td><td>Database</td><td>95</td></tr><tr><td>Mona</td><td>Networking</td><td>92</td></tr><tr><td>Ahmed</td><td>Database</td><td>90</td></tr><tr><td>Sara</td><td>Python</td><td>88</td></tr></tbody></table></div></div>
-  <p class="expl">الشرط العادي بيتحط في WHERE حتى لو الاستعلام فيه JOIN. والترتيب بعد كده بـ ORDER BY على العمود اللي فيه الدرجة.</p>
+  <p class="expl">بيعمل إيه؟ بيربط الجداول الأول منطقيًا، وبعدها بيصفي الصفوف بشرط WHERE.
+إمتى تستخدمه؟ لما السؤال يطلب أسماء الطلاب اللي درجاتهم أكبر من 80.
+غلطة شائعة: وضع شرط الربط في WHERE بدل ON في سؤال بيطلب JOIN صراحة.</p>
 </article>
 <article class="card cmd" id="join-4">
   <h3><span class="num">4</span> ربط مع تجميع <span class="en">JOIN + GROUP BY</span></h3>
@@ -551,7 +629,9 @@ JOIN Enrollments AS e ON c.CourseID = e.CourseID
 GROUP BY c.CourseName;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>CourseName</th><th>Students</th><th>AvgGrade</th></tr></thead><tbody><tr><td>Database</td><td>5</td><td>82</td></tr><tr><td>Python</td><td>3</td><td>79.33</td></tr><tr><td>Networking</td><td>3</td><td>76.67</td></tr><tr><td>Math</td><td>1</td><td>84</td></tr></tbody></table></div></div>
-  <p class="expl">لو محتاج اسم الكورس مع العدّ، لازم تربط الأول وبعدين تجمّع على عمود الاسم.</p>
+  <p class="expl">بيعمل إيه؟ بيربط الجداول وبعدها بيجمع النتائج حسب عمود أو أكثر.
+إمتى تستخدمه؟ لما السؤال يطلب متوسط درجات كل مادة باسمها.
+غلطة شائعة: نسيان GROUP BY C.CourseName مع وجوده في SELECT خارج الدالة التجميعية.</p>
 </article>
 </section><section class="pane" id="p-dml">
 <article class="card cmd" id="dml-1">
@@ -565,7 +645,9 @@ VALUES (7, 'Layla', 22, 'Cairo', 1);</code></pre>
   <p class="lbl2">قبل|table:StudentID,StudentName,Age,City,Level|1,Ahmed,20,Cairo,2|2,Mona,22,Giza,3|3,Ali,19,Cairo,2|4,Sara,21,Minya,1|5,Omar,23,Assiut,3|6,Nour,20,Cairo,2</p>
 <p class="lbl2">بعد|table:StudentID,StudentName,Age,City,Level|1,Ahmed,20,Cairo,2|2,Mona,22,Giza,3|3,Ali,19,Cairo,2|4,Sara,21,Minya,1|5,Omar,23,Assiut,3|6,Nour,20,Cairo,2|7,Layla,22,Cairo,1</p>
 <p class="msg">1 row affected — الصف السابع اتضاف</p>
-  <p class="expl">INSERT بتضيف صف جديد. بتكتب الأعمدة بالترتيب وبعدها القيم بنفس الترتيب. لو العمود Primary Key و Identity متكتبهوش، قاعدة البيانات بتولّده.</p>
+  <p class="expl">بيعمل إيه؟ بيضيف صف جديد للجدول.
+إمتى تستخدمه؟ لما السؤال يطلب إضافة طالب جديد.
+غلطة شائعة: اختلاف عدد القيم عن عدد الأعمدة، أو كتابة نص من غير اقتباس.</p>
 </article>
 <article class="card cmd" id="dml-2">
   <h3><span class="num">2</span> إضافة أكتر من صف <span class="en">INSERT multiple rows</span></h3>
@@ -579,7 +661,9 @@ VALUES (7, 'Layla', 22, 'Cairo', 1),
   <p class="lbl2">قبل|table:StudentID,StudentName,Age,City,Level|1,Ahmed,20,Cairo,2|2,Mona,22,Giza,3|3,Ali,19,Cairo,2|4,Sara,21,Minya,1|5,Omar,23,Assiut,3|6,Nour,20,Cairo,2</p>
 <p class="lbl2">بعد|table:StudentID,StudentName,Age,City,Level|1,Ahmed,20,Cairo,2|2,Mona,22,Giza,3|3,Ali,19,Cairo,2|4,Sara,21,Minya,1|5,Omar,23,Assiut,3|6,Nour,20,Cairo,2|7,Layla,22,Cairo,1|8,Hany,24,Sohag,4</p>
 <p class="msg">2 rows affected — صفين اتضافوا بأمر واحد</p>
-  <p class="expl">في SQL Server ينفع تحط أكتر من مجموعة قيم مفصولة بفاصلة. لو القيم كلها بنفس ترتيب أعمدة الجدول ينفع تسيب أسماء الأعمدة.</p>
+  <p class="expl">بيعمل إيه؟ بيضيف أكتر من صف في أمر INSERT واحد.
+إمتى تستخدمه؟ لما السؤال يطلب إدخال أكتر من طالب مرة واحدة.
+غلطة شائعة: نسيان الفاصلة بين مجموعات القيم، أو وضع ; بعد أول مجموعة بدل آخر واحدة.</p>
 </article>
 <article class="card cmd" id="dml-3">
   <h3><span class="num">3</span> تعديل صف <span class="en">UPDATE</span></h3>
@@ -593,7 +677,9 @@ WHERE StudentID = 2;</code></pre>
   <p class="lbl2">قبل|table:StudentID,StudentName,Age|2,Mona,22</p>
 <p class="lbl2">بعد|table:StudentID,StudentName,Age|2,Mona,23</p>
 <p class="msg">1 row affected — عمر منى اتغير من 22 لـ 23</p>
-  <p class="expl">UPDATE بتغيّر قيم أعمدة في الصفوف اللي تحقق الشرط. لو نسيت WHERE، التعديل هيمشي على كل الصفوف في الجدول.</p>
+  <p class="expl">بيعمل إيه؟ بيعدّل قيمة أو أكثر في صفوف موجودة.
+إمتى تستخدمه؟ لما السؤال يطلب تعديل مدينة طالب معين.
+غلطة شائعة: نسيان WHERE؛ ساعتها كل صفوف الجدول ممكن تتعدل.</p>
 </article>
 <article class="card cmd" id="dml-4">
   <h3><span class="num">4</span> حذف صفوف <span class="en">DELETE with WHERE</span></h3>
@@ -606,7 +692,9 @@ WHERE StudentID = 3;</code></pre>
   <p class="lbl2">قبل|table:StudentID,StudentName,Age,City,Level|1,Ahmed,20,Cairo,2|2,Mona,22,Giza,3|3,Ali,19,Cairo,2|4,Sara,21,Minya,1|5,Omar,23,Assiut,3|6,Nour,20,Cairo,2</p>
 <p class="lbl2">بعد|table:StudentID,StudentName,Age,City,Level|1,Ahmed,20,Cairo,2|2,Mona,22,Giza,3|4,Sara,21,Minya,1|5,Omar,23,Assiut,3|6,Nour,20,Cairo,2</p>
 <p class="msg">1 row affected — علي (3) اتشال</p>
-  <p class="expl">DELETE بتحذف صفوف كاملة، مش أعمدة. الشرط هو اللي بيحدد مين يتمسح. من غيره الجدول بيفضل موجود وفاضي.</p>
+  <p class="expl">بيعمل إيه؟ بيحذف الصفوف اللي بتحقق الشرط.
+إمتى تستخدمه؟ لما السؤال يطلب حذف تسجيل معين.
+غلطة شائعة: كتابة شرط غير صحيح أو نسيان WHERE.</p>
 </article>
 <article class="card cmd" id="dml-5">
   <h3><span class="num">5</span> حذف كل الصفوف <span class="en">DELETE without WHERE</span></h3>
@@ -618,7 +706,9 @@ WHERE StudentID = 3;</code></pre>
   <p class="lbl2">قبل|table:StudentID,StudentName,Age,City,Level|1,Ahmed,20,Cairo,2|2,Mona,22,Giza,3|3,Ali,19,Cairo,2|4,Sara,21,Minya,1|5,Omar,23,Assiut,3|6,Nour,20,Cairo,2</p>
 <p class="lbl2">بعد|table:StudentID,StudentName,Age,City,Level|(الجدول فاضي)</p>
 <p class="msg">6 rows affected — الجدول موجود بس مفيش صفوف</p>
-  <p class="expl">DELETE من غير WHERE بتفضي الجدول ويسجل كل صف في الـ log، وده الفرق بينها وبين TRUNCATE.</p>
+  <p class="expl">بيعمل إيه؟ بيحذف كل الصفوف من الجدول، لكن الجدول نفسه بيفضل موجود.
+إمتى تستخدمه؟ لما السؤال يطلب حذف كل البيانات من جدول.
+غلطة شائعة: الخلط بين حذف الصفوف وحذف الجدول نفسه. الأمر ده لا يحذف بنية الجدول.</p>
 </article>
 <article class="card cmd" id="dml-6">
   <h3><span class="num">6</span> تفريغ الجدول <span class="en">TRUNCATE TABLE</span></h3>
@@ -630,7 +720,9 @@ WHERE StudentID = 3;</code></pre>
   <p class="lbl2">قبل|table:StudentID,StudentName,Age,City,Level|1,Ahmed,20,Cairo,2|2,Mona,22,Giza,3|3,Ali,19,Cairo,2|4,Sara,21,Minya,1|5,Omar,23,Assiut,3|6,Nour,20,Cairo,2</p>
 <p class="lbl2">بعد|table:StudentID,StudentName,Age,City,Level|(الجدول فاضي)</p>
 <p class="msg">الجدول اتفضى — الهيكل والقيود زي ما هي</p>
-  <p class="expl">TRUNCATE بتشيل كل الصفوف بسرعة وبتحافظ على تعريف الجدول. مينفعش معاها WHERE، وبتمسح الجدول اللي بيتعمله reference من جدول تاني بيرفض العملية.</p>
+  <p class="expl">بيعمل إيه؟ بيفرّغ الجدول من كل صفوفه باستخدام عملية أسرع عادةً من DELETE، من غير شرط.
+إمتى تستخدمه؟ لما المطلوب تفريغ جدول كامل، والأمر مسموح مع قيوده.
+غلطة شائعة: محاولة TRUNCATE لجدول مشار إليه بمفتاح خارجي FOREIGN KEY؛ SQL Server يمنع العملية في الحالة دي حتى لو الجدول المرتبط فاضي.</p>
 </article>
 <article class="card cmd" id="dml-7">
   <h3><span class="num">7</span> تحديث بأكتر من عمود <span class="en">UPDATE multiple columns</span></h3>
@@ -644,7 +736,9 @@ WHERE StudentID = 2;</code></pre>
   <p class="lbl2">قبل|table:StudentID,Age,City|2,22,Giza</p>
 <p class="lbl2">بعد|table:StudentID,Age,City|2,24,Cairo</p>
 <p class="msg">1 row affected — العمر والمدينة اتغيروا في نفس الصف</p>
-  <p class="expl">SET بتاخد أكتر من إسناد مفصولين بفاصلة. التغيير بيحصل مرة واحدة على الصف، مش أمر لكل عمود.</p>
+  <p class="expl">بيعمل إيه؟ بيعدّل أكتر من عمود في نفس الصف أو الصفوف.
+إمتى تستخدمه؟ لما السؤال يطلب تغيير عمر الطالب ومستواه معًا.
+غلطة شائعة: استخدام AND بين التعديلات بدل الفاصلة ,، أو نسيان WHERE.</p>
 </article>
 </section><section class="pane" id="p-ddl">
 <article class="card cmd" id="ddl-1">
@@ -657,7 +751,9 @@ GO
 USE UniversityDB;</code></pre>
   <p class="lbl">الناتج</p>
   <p class="msg">Commands completed successfully.|قاعدة البيانات اتعملت واتفتحت</p>
-  <p class="expl">CREATE DATABASE بتعمل وعاء جديد. USE بعدها بتخلي الأوامر الجاية تشتغل جواه، وإلا هتشتغل في القاعدة الافتراضية.</p>
+  <p class="expl">بيعمل إيه؟ بينشئ قاعدة بيانات جديدة باسم تحدده.
+إمتى تستخدمه؟ لما السؤال يطلب إنشاء Database جديدة.
+غلطة شائعة: محاولة إنشاء قاعدة بنفس الاسم وهي موجودة بالفعل.</p>
 </article>
 <article class="card cmd" id="ddl-2">
   <h3><span class="num">2</span> إنشاء جدول <span class="en">CREATE TABLE</span></h3>
@@ -672,7 +768,9 @@ USE UniversityDB;</code></pre>
 );</code></pre>
   <p class="lbl">الناتج</p>
   <p class="msg">Commands completed successfully.|الجدول اتعمل بالأعمدة والأنواع دي</p>
-  <p class="expl">CREATE TABLE بترسم شكل البيانات قبل ما تدخلها: اسم كل عمود ونوعه. النوع بيحدد المساحة والقيم المسموحة، والـ INT مش هيقبل نص.</p>
+  <p class="expl">بيعمل إيه؟ بينشئ جدول جديد وبتحدد فيه الأعمدة وأنواع البيانات.
+إمتى تستخدمه؟ لما السؤال يطلب إنشاء جدول للطلاب أو المواد.
+غلطة شائعة: نسيان الفاصلة بين تعريف الأعمدة أو كتابة نوع بيانات غير مناسب.</p>
 </article>
 <article class="card cmd" id="ddl-3">
   <h3><span class="num">3</span> مفتاح أساسي <span class="en">PRIMARY KEY</span></h3>
@@ -685,7 +783,9 @@ USE UniversityDB;</code></pre>
 );</code></pre>
   <p class="lbl">الناتج</p>
   <p class="msg">Commands completed successfully.|StudentID بقى مميز وغير فاضي</p>
-  <p class="expl">المفتاح الأساسي بيمنع التكرار ويمنع NULL، وبكده كل صف ليه هوية. الجدول مسموح له بمفتاح أساسي واحد بس.</p>
+  <p class="expl">بيعمل إيه؟ بيحدد عمودًا أو مجموعة أعمدة تميز كل صف، ومينفعش تتكرر أو تكون NULL.
+إمتى تستخدمه؟ لما تنشئ جدول وعايز لكل سجل رقم مميز.
+غلطة شائعة: إدخال رقم طالب مكرر أو قيمة NULL في المفتاح الأساسي.</p>
 </article>
 <article class="card cmd" id="ddl-4">
   <h3><span class="num">4</span> مفتاح خارجي <span class="en">FOREIGN KEY</span></h3>
@@ -702,7 +802,9 @@ USE UniversityDB;</code></pre>
 );</code></pre>
   <p class="lbl">الناتج</p>
   <p class="msg">Commands completed successfully.|مينفعش تسجل طالب مش موجود في Students</p>
-  <p class="expl">المفتاح الخارجي بيربط الجدولين ويحمي العلاقة: قيمة StudentID لازم تكون موجودة في Students. ده اللي بيمنع صف «يتيم» في جدول التسجيل.</p>
+  <p class="expl">بيعمل إيه؟ بيربط جدول بجدول تاني، وبيمنع تسجيل قيمة مرجعية مش موجودة في الجدول الأصلي.
+إمتى تستخدمه؟ لما تنشئ علاقة بين Enrollments والطلاب والمواد.
+غلطة شائعة: محاولة تسجيل StudentID أو CourseID مش موجود في الجدول المرجعي.</p>
 </article>
 <article class="card cmd" id="ddl-5">
   <h3><span class="num">5</span> شرط على القيمة <span class="en">CHECK</span></h3>
@@ -715,7 +817,9 @@ USE UniversityDB;</code></pre>
 );</code></pre>
   <p class="lbl">الناتج</p>
   <p class="msg">Commands completed successfully.|أي عمر بره 18-23 هيترفض</p>
-  <p class="expl">CHECK بيحط قاعدة على القيم المقبولة في العمود. لو حاولت تدخل 15، الأمر بيفشل والصف ما بيتضافش.</p>
+  <p class="expl">بيعمل إيه؟ بيفرض شرطًا لازم القيمة تحققه قبل إدخالها أو تعديلها.
+إمتى تستخدمه؟ لما السؤال يطلب إن العمر يكون أكبر من أو يساوي 18.
+غلطة شائعة: كتابة شرط غير منطقي أو نسيان الأقواس حول الشرط.</p>
 </article>
 <article class="card cmd" id="ddl-6">
   <h3><span class="num">6</span> قيمة افتراضية <span class="en">DEFAULT</span></h3>
@@ -728,7 +832,9 @@ USE UniversityDB;</code></pre>
 );</code></pre>
   <p class="lbl">الناتج</p>
   <p class="msg">Commands completed successfully.|لو مضفتش مدينة، بتتسجل Cairo</p>
-  <p class="expl">DEFAULT بيشتغل لما تتجاهل العمود في INSERT. لو كتبت قيمة، هي اللي بتتسجل والقيمة الافتراضية ما بتستخدمش.</p>
+  <p class="expl">بيعمل إيه؟ بيحدد قيمة تلقائية للعمود لو ما قدمتش له قيمة عند الإدخال.
+إمتى تستخدمه؟ لما عايز المستوى الافتراضي للطالب يكون 1.
+غلطة شائعة: الاعتقاد إن DEFAULT بيستبدل أي قيمة NULL تدخلها صراحةً؛ هو بيشتغل لما العمود يُترك أو تستخدم DEFAULT.</p>
 </article>
 <article class="card cmd" id="ddl-7">
   <h3><span class="num">7</span> ترقيم تلقائي <span class="en">IDENTITY</span></h3>
@@ -741,7 +847,9 @@ USE UniversityDB;</code></pre>
 );</code></pre>
   <p class="lbl">الناتج</p>
   <p class="msg">Commands completed successfully.|الرقم بيتزود لوحده 1،2،3</p>
-  <p class="expl">IDENTITY بيخلي قاعدة البيانات تولّد الرقم بدل ما تكتبه. (1,1) يعني يبدأ من 1 ويزيد 1 كل صف.</p>
+  <p class="expl">بيعمل إيه؟ بيخلي SQL Server يولّد أرقامًا تلقائيًا للصفوف الجديدة.
+إمتى تستخدمه؟ لما عايز رقم التسجيل يتولد تلقائيًا.
+غلطة شائعة: محاولة إدخال قيمة يدويًا في عمود IDENTITY من غير تفعيل IDENTITY_INSERT.</p>
 </article>
 <article class="card cmd" id="ddl-8">
   <h3><span class="num">8</span> إضافة عمود <span class="en">ALTER TABLE ADD</span></h3>
@@ -752,7 +860,9 @@ USE UniversityDB;</code></pre>
 ADD Email VARCHAR(60);</code></pre>
   <p class="lbl">الناتج</p>
   <p class="msg">Commands completed successfully.|العمود اتضاف وقيمته NULL للصفوف القديمة</p>
-  <p class="expl">ALTER TABLE بتعدل هيكل جدول موجود من غير ما تمسح بياناته. ADD بتضيف عمود جديد.</p>
+  <p class="expl">بيعمل إيه؟ بيضيف عمودًا جديدًا لجدول موجود بالفعل.
+إمتى تستخدمه؟ لما السؤال يطلب إضافة عمود جديد للطلاب.
+غلطة شائعة: استخدام CREATE TABLE بدل ALTER TABLE؛ الأول ينشئ جدولًا جديدًا والتاني يعدّل جدولًا موجودًا.</p>
 </article>
 <article class="card cmd" id="ddl-9">
   <h3><span class="num">9</span> حذف عمود <span class="en">ALTER TABLE DROP COLUMN</span></h3>
@@ -763,7 +873,9 @@ ADD Email VARCHAR(60);</code></pre>
 DROP COLUMN Email;</code></pre>
   <p class="lbl">الناتج</p>
   <p class="msg">Commands completed successfully.|العمود وبياناته اتشالوا</p>
-  <p class="expl">DROP COLUMN بتشيل العمود وكل قيمه نهائياً. مش ممكن ترجعها إلا من نسخة احتياطية.</p>
+  <p class="expl">بيعمل إيه؟ بيحذف عمودًا من الجدول نهائيًا.
+إمتى تستخدمه؟ لما السؤال يطلب حذف عمود غير مطلوب.
+غلطة شائعة: الخلط بين حذف عمود وحذف صف. DROP COLUMN للعمود، وDELETE للصفوف.</p>
 </article>
 <article class="card cmd" id="ddl-10">
   <h3><span class="num">10</span> تغيير نوع عمود <span class="en">ALTER TABLE ALTER COLUMN</span></h3>
@@ -774,7 +886,9 @@ DROP COLUMN Email;</code></pre>
 ALTER COLUMN City VARCHAR(60) NOT NULL;</code></pre>
   <p class="lbl">الناتج</p>
   <p class="msg">Commands completed successfully.|طول العمود اتغير والقيود اتطبقت</p>
-  <p class="expl">ALTER COLUMN بتغيّر نوع العمود أو طوله أو تسمح بـ NULL من عدمه. لو الجدول فيه NULL في العمود، الأمر هيفشل لما تضيف NOT NULL.</p>
+  <p class="expl">بيعمل إيه؟ بيغير نوع بيانات عمود موجود أو حجمه.
+إمتى تستخدمه؟ لما السؤال يطلب تغيير حجم عمود الاسم.
+غلطة شائعة: كتابة MODIFY بدل ALTER COLUMN؛ صيغة SQL Server هي ALTER COLUMN. كمان لازم تتأكد إن البيانات الحالية متوافقة مع النوع الجديد.</p>
 </article>
 <article class="card cmd" id="ddl-11">
   <h3><span class="num">11</span> حذف جدول <span class="en">DROP TABLE</span></h3>
@@ -785,7 +899,9 @@ ALTER COLUMN City VARCHAR(60) NOT NULL;</code></pre>
 DROP TABLE Students;</code></pre>
   <p class="lbl">الناتج</p>
   <p class="msg">Commands completed successfully.|الجدول نفسه اتشال من القاعدة</p>
-  <p class="expl">DROP TABLE بتشيل الجدول بتعريفه وبياناته. لو جدول تاني بيربط بيه بمفتاح خارجي، لازم تمسح التابع الأول.</p>
+  <p class="expl">بيعمل إيه؟ بيحذف الجدول نفسه، بما فيه البيانات والبنية.
+إمتى تستخدمه؟ لما السؤال يطلب حذف جدول بالكامل.
+غلطة شائعة: محاولة حذف Students أو Courses قبل حذف العلاقات التي تعتمد عليهما؛ الـForeign Keys ممكن تمنع العملية.</p>
 </article>
 <article class="card cmd" id="ddl-12">
   <h3><span class="num">12</span> نسخة من جدول <span class="en">SELECT INTO</span></h3>
@@ -797,7 +913,9 @@ INTO StudentsCopy
 FROM Students;</code></pre>
   <p class="lbl">الناتج</p>
   <p class="msg">Commands completed successfully.|جدول جديد اتعمل بالصفوف دي</p>
-  <p class="expl">SELECT INTO بتعمل جدول جديد من نتيجة استعلام. بتنسخ البيانات، لكن القيود والمفاتيح مش بتنتقل.</p>
+  <p class="expl">بيعمل إيه؟ بينشئ جدولًا جديدًا ويحط فيه نتيجة SELECT من جدول موجود.
+إمتى تستخدمه؟ لما السؤال يطلب إنشاء نسخة من بيانات الطلاب في جدول جديد.
+غلطة شائعة: الاعتقاد إن SELECT INTO بينسخ كل القيود والعلاقات والـIndexes؛ هو بينشئ الأعمدة وينسخ البيانات، لكنه لا ينسخ كل خصائص الجدول الأصلية.</p>
 </article>
 </section>
 </main>
