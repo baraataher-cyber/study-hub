@@ -308,3 +308,8 @@ th{background:var(--card2)!important;color:var(--ink)!important;border-color:var
 .card.ex{background:var(--card)!important;border-color:var(--line)!important}
 .card.ex,.card.ex *{color:var(--ink)!important;-webkit-text-fill-color:currentColor!important}
 .given{background:transparent!important;color:var(--ink)!important;border-color:var(--line)!important}
+
+/* CLASS FIX: a page that injects its own <style> after ours wins the tie on
+   equal specificity, so the callout surface is pinned with a doubled class. */
+.callout.callout{background:#E9F4EE!important;border-color:#3B5B4B!important}
+.callout.callout,.callout.callout *{color:var(--ink)!important;-webkit-text-fill-color:currentColor!important}
