@@ -48,4 +48,5 @@ html[data-theme=dark] .idea-send{color:#10201A}
 .ow-idea-text{margin:0;font-size:13px;line-height:1.7;color:var(--ink2);white-space:pre-wrap;word-break:break-word}
 .ow-idea-meta{margin-top:6px;font-size:11px;color:var(--faint)}
 .ow-idea-acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.ow-idea-acts .ow-btn{height:28px;font-size:11.5px}
+.ow-idea-acts .ow-btn{height:28px;font-size:11.5px;width:auto;flex:0 0 auto}
+.ow-idea-acts .ow-btn[data-armed="1"]{background:#8A2B2B;border-color:#8A2B2B;color:#fff}

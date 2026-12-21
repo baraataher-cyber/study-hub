@@ -202,7 +202,19 @@
       read.onclick = () => { read.disabled = true; Promise.resolve(window.MNU_IDEA_MARK(it.id, !it.read)).then(loadIdeas).catch(() => { read.disabled = false; }); };
       const del = make('button', 'ow-btn ow-danger-outline', 'حذف');
       del.type = 'button';
-      del.onclick = () => { del.disabled = true; Promise.resolve(window.MNU_IDEA_DELETE(it.id)).then(loadIdeas).catch(() => { del.disabled = false; }); };
+      let armed = null;
+      del.onclick = () => {
+        if (del.getAttribute('data-armed') !== '1') {
+          del.setAttribute('data-armed', '1');
+          del.textContent = 'متأكد؟ اضغط تاني';
+          clearTimeout(armed);
+          armed = setTimeout(() => { del.removeAttribute('data-armed'); del.textContent = 'حذف'; }, 5000);
+          return;
+        }
+        clearTimeout(armed);
+        del.disabled = true;
+        Promise.resolve(window.MNU_IDEA_DELETE(it.id)).then(loadIdeas).catch(() => { del.disabled = false; });
+      };
       acts.append(read, del);
       li.append(top, body, meta, acts);
       return li;
