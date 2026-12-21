@@ -59,3 +59,14 @@ main small,.wrap small,small.lbl{color:var(--muted)!important}
 .ar{background:var(--gsoft)!important;border-color:var(--gline)!important;color:var(--ink)!important}
 .crow{background:var(--card)!important;border-color:var(--line)!important;color:var(--ink)!important}
 .crow div[style*="color:"]{color:var(--muted)!important}
+/* bands stay green so their light text always has a background to sit on */
+.top,.hero,.band,.hdr{background:var(--green)!important;border-color:var(--green)!important}
+/* os family: labels, buttons and inline code that were painted for a dark page */
+.bil-h-ar,.bil-en,.sub,.lead,b,strong{color:var(--ink)!important}
+.sub,.lead{color:var(--ink2)!important}
+.btn{color:var(--ink)!important;border-color:var(--line)!important}
+.ltr,code.ltr,pre.ltr{color:var(--ink)!important}
+#ovtxt,.ov,.ovtxt{color:var(--ink)!important}
+.note .sub,.star .sub,.tan .sub{color:var(--ink2)!important}
+#tabs,.tabs{background:var(--card2)!important;border-color:var(--line)!important}
+.tabs .tab,.tabs a,.tabs button{color:var(--ink)!important;background:var(--card)!important;border-color:var(--line)!important}
