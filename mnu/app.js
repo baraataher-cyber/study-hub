@@ -725,6 +725,7 @@
         (s.id === "prog2" ? '<button class="btn btn-sm" data-go="quiz">' + (ar ? "امتحن نفسك · " + ((window.MNU_QUIZ_MCQ || []).length) + " سؤال" : "Test yourself · " + ((window.MNU_QUIZ_MCQ || []).length) + " questions") + "</button>" : "") + "</div>" +
       '<div class="card prog"><div class="sc-bar"><div class="bar"><i style="width:' + pctOf(s) + '%"></i></div><b>' + pctOf(s) + '%</b><span class="sc-done">' + doneOf(s) + "/" + (L2.length + S.length) + (ar ? " مكتمل" : " done") + "</span></div>" +
       '<div class="prog-t">' + (ar ? "التقدّم ده بس اللي إنت علّمته بنفسك. علّم على أي محاضرة أو سكشن خلصته." : "This only counts what you tick yourself. Tick a lecture or a section when you finish it.") + "</div></div>" +
+      subjTip(s, ar) +
       '<div class="section-head"><h2>' + (ar ? "المحاضرات" : "LECTURES") + '</h2><span class="meta">' + L2.length + (ar ? " محاضرة" : " lectures") + "</span></div>" + lecBlock +
       '<div class="section-head"><h2>' + (ar ? "السكاشن" : "SECTIONS") + '</h2><span class="meta">' + S.length + (ar ? " سكشن" : " sections") + "</span></div>" + secBlock +
       extrasBlock;
@@ -1201,6 +1202,21 @@
     return null;
   }
   function activeSubjects() { return D.subjects.filter(function (s) { return !subjectOver(s); }); }
+
+  /* ---------- one tip per subject, his words, with the face that fits ---------- */
+  var SUBJ_TIPS = {
+    oop: { face: "thinking", ar: "\u0627\u0644\u0643\u0648\u062f \u0632\u064a \u0627\u0644\u0648\u0627\u0642\u0639: \u0643\u0644 \u0643\u0644\u0627\u0633 \u062d\u0627\u062c\u0629 \u062d\u0642\u064a\u0642\u064a\u0629. \u0627\u0633\u0623\u0644 \u0646\u0641\u0633\u0643 \u0645\u064a\u0646 \u0628\u064a\u0639\u0645\u0644 \u0625\u064a\u0647\u060c \u0628\u062f\u0644 \u0645\u0627 \u062a\u062d\u0641\u0638 \u0627\u0644\u0633\u0637\u0648\u0631." },
+    prog2: { face: "wave", ar: "\u0645\u0634 \u062d\u0641\u0638 \u062a\u0627\u062c\u0627\u062a. \u0627\u0641\u062a\u0643\u0631 \u0627\u0644\u0634\u0643\u0644: \u0627\u0644\u0635\u0641\u062d\u0629 \u0645\u062d\u062a\u0648\u0649 \u0648 \u0644\u0628\u0633\u060c \u0648\u0627\u0646\u062a \u0627\u0644\u0644\u064a \u0628\u062a\u0644\u0628\u0651\u0633\u0647\u0627." },
+    discrete: { face: "thinking", ar: "\u0643\u0644 \u0645\u0633\u0623\u0644\u0629 \u062e\u0637\u0648\u062a\u064a\u0646: \u0627\u0641\u0647\u0645 \u0627\u0644\u0645\u0637\u0644\u0648\u0628 \u0627\u0644\u0623\u0648\u0644\u060c \u0648\u0628\u0639\u062f\u064a\u0646 \u0637\u0628\u0651\u0642 \u0627\u0644\u0642\u0627\u0639\u062f\u0629. \u0627\u0644\u0642\u0627\u0639\u062f\u0629 \u0644\u0648\u062d\u062f\u0647\u0627 \u0645\u0634 \u0643\u0641\u0627\u064a\u0629." },
+    os: { face: "stuck", ar: "\u0627\u0631\u0633\u0645 \u0627\u0644\u0639\u0645\u0644\u064a\u0629 \u0639\u0644\u0649 \u0648\u0631\u0642 \u0642\u0628\u0644 \u0645\u0627 \u062a\u062d\u0644. \u0627\u0644\u0631\u0633\u0645 \u0628\u064a\u0648\u0635\u0644\u0643 \u0623\u0633\u0631\u0639 \u0645\u0646 \u0627\u0644\u0643\u0644\u0627\u0645." },
+    db: { face: "determined", ar: "\u0642\u0628\u0644 \u0623\u064a \u0627\u0633\u062a\u0639\u0644\u0627\u0645 \u0627\u0633\u0623\u0644: \u0645\u064a\u0646 \u0628\u064a\u0645\u0633\u0643 \u0645\u064a\u0646\u061f \u0627\u0644\u062c\u062f\u0627\u0648\u0644 \u0639\u0644\u0627\u0642\u0627\u062a \u0645\u0634 \u0623\u0639\u0645\u062f\u0629." },
+    net: { face: "thinking", ar: "\u0645\u0646 \u0641\u0648\u0642 \u0644\u062a\u062d\u062a. \u0643\u0644 \u0637\u0628\u0642\u0629 \u0628\u062a\u0637\u0644\u0628 \u0645\u0646 \u0627\u0644\u0644\u064a \u062a\u062d\u062a\u0647\u0627\u060c \u0648\u0645\u062d\u062f\u0634 \u0628\u064a\u0642\u0641\u0632 \u0641\u0648\u0642 \u062d\u062f." }
+  };
+  function subjTip(s, ar) {
+    var tp = SUBJ_TIPS[s.id];
+    if (!tp || !ar) return "";
+    return '<div class="card subj-tip"><img class="subj-face" src="faces/' + tp.face + '.png" alt="" width="24" height="24"><p>' + tp.ar + "</p></div>";
+  }
 
   /* ---------- coding lab: real execution ---------- */
   var LAB_LANGS = [
