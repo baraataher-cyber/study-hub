@@ -55,3 +55,7 @@ main small,.wrap small,small.lbl{color:var(--muted)!important}
 /* pages that open with a green header band: their header text stays light */
 .top,.top *,.hero,.hero *,.band,.band *{color:#fff!important}
 .top small,.top .muted,.top .sub{color:rgba(255,255,255,.84)!important}
+/* network family: the Arabic note block and the row cards */
+.ar{background:var(--gsoft)!important;border-color:var(--gline)!important;color:var(--ink)!important}
+.crow{background:var(--card)!important;border-color:var(--line)!important;color:var(--ink)!important}
+.crow div[style*="color:"]{color:var(--muted)!important}
