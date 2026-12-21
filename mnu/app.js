@@ -456,23 +456,22 @@
     var html = '<button class="card wide-card" data-go="concepts"><span class="ico">' + I.book + "</span><span><h3>HTML & CSS</h3><p>" + (ar ? "كل خاصية بالسطر" : "Every property, line by line") + '</p></span><span class="chev">' + I.chev + "</span></button>";
     var models = '<button class="card wide-card" data-go="models"><span class="ico">' + I.layers + "</span><span><h3>" + (ar ? "موديلات الامتحان" : "Exam models") + "</h3><p>" + (ar ? "مكتمل " : "Completed ") + modelsDone() + "/2" + '</p></span><span class="chev">' + I.chev + "</span></button>";
     var exams = '<button class="card wide-card" data-go="exams"><span class="ico">' + I.cal + "</span><span><h3>" + (ar ? "جدول الامتحانات" : "Exam schedule") + "</h3><p>" + (ar ? "العملي والنهائي، وكشوف المقاعد" : "Practicals, finals and the seating lists") + '</p></span><span class="chev">' + I.chev + "</span></button>";
-    return block(ar ? "برمجة الويب" : "WEB SUBJECT", ar ? "كل حاجة الويب من هنا" : "Everything for the Web subject", web + html) +
+    var subs = D.subjects.map(function (s) {
+      var n = counts(s), d = doneOf(s), tot = n.l + n.sec, fin = contentDone(s);
+      return '<button class="card wide-card" data-go="subject/' + s.id + '">' +
+        '<span class="ico">' + I.book + "</span>" +
+        "<span><h3>" + T(s.name) + "</h3><p>" + n.l + (ar ? " محاضرة" : " lectures") + " \u00b7 " + n.sec + (ar ? " سكشن" : " sections") + " \u00b7 " +
+        (fin ? (ar ? "مكتمل" : "complete") : d + "/" + tot + (ar ? " مكتمل" : " done")) + "</p></span>" +
+        '<span class="chev">' + I.chev + "</span></button>";
+    }).join("");
+    return block(ar ? "المواد" : "SUBJECTS", ar ? "كل مادة وملفاتها" : "Every subject and its files", subs) +
+      block(ar ? "الويب" : "WEB", ar ? "أدوات مادة الويب" : "Web subject tools", web + html) +
       block(ar ? "الامتحانات" : "EXAMS", ar ? "الموديلات والجدول" : "Models and the schedule", models + exams);
   }
 
   function viewHome() {
     var g = greeting(), ar = L() === "ar";
-    var subjects = D.subjects.map(function (s) {
-      var n = counts(s), p = pctOf(s), d = doneOf(s), tot = n.l + n.sec, fin = contentDone(s);
-      return '<button class="card subject-card' + (fin ? " complete" : "") + '" data-go="subject/' + s.id + '">' +
-        '<div class="sc-top"><span class="kicker">' + T(s.kicker) + '</span><span class="chev">' + (fin ? '<span class="done-tag">' + (ar ? "مكتمل" : "COMPLETED") + "</span>" : "") + I.chev + "</span></div>" +
-        "<h3>" + T(s.name) + "</h3>" +
-        '<div class="sc-meta"><span>' + n.l + (ar ? " محاضرة" : " lectures") + '</span><i></i><span>' + n.sec + (ar ? " سكشن" : " sections") + "</span></div>" +
-        (fin
-          ? '<div class="sc-bar"><div class="bar"><i style="width:100%"></i></div><b>100%</b><span class="sc-done">' + d + "/" + tot + (ar ? " \u0645\u0643\u062a\u0645\u0644" : " done") + "</span></div>"
-          : '<div class="sc-bar"><div class="bar"><i style="width:' + p + '%"></i></div><b>' + p + "%</b><span class=\"sc-done\">" + d + "/" + tot + (ar ? " مكتمل" : " done") + "</span></div>") +
-        "</button>";
-    }).join("");
+
     var week = weekStrip(ar);
     return '<div class="eyebrow">' + (ar ? "ابدأ من هنا" : "STUDY SPACE") + "</div>" +
       '<h1 class="h">' + waveOnce() + esc(T(g)) + '</h1>' +
@@ -480,9 +479,6 @@
       nextExamCard(ar) +
       (window.MNU_XP_HOME ? window.MNU_XP_HOME() : "") +
       planCard(ar) +
-      '<div class="section-head"><h2>' + (ar ? "موادك" : "YOUR SUBJECTS") + '</h2><span class="meta">' + (ar ? "التقدّم من علاماتك إنت" : "Progress from your own ticks") + "</span></div>" +
-      '<div class="grid-3">' + subjects + "</div>" +
-      '<p class="prog-note">' + (ar ? "النسبة اللي تحت كل مادة هي اللي علّمتها بنفسك. افتح المحاضرة أو السكشن، وعلّم عليه لما تخلصه." : "The percentage under each subject is only what you ticked yourself. Open a lecture or a section and tick it when you finish.") + "</p>" +
       homeSections(ar) +
       pickUpCard(ar) +
       '<div class="section-head"><h2>' + (ar ? "الأسبوع ده" : "THIS WEEK") + '</h2><span class="meta">' + (ar ? "امتحانات الأسبوع من الجدول" : "Exam days this week, from the schedule") + "</span></div>" +
