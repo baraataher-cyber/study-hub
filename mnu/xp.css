@@ -132,7 +132,7 @@ html[dir="rtl"] .lb-row.lb-me{box-shadow:inset -3px 0 0 var(--green)}
   background:var(--card);border:1px solid var(--gline);border-radius:var(--r);
   box-shadow:0 6px 24px rgba(24,32,26,.12);padding:var(--s2) var(--s3);
   animation:lvupIn .26s ease}
-.lvup-face{width:40px;height:40px;flex:0 0 40px;border-radius:50%;display:block}
+.lvup-face{width:52px;height:52px;flex:0 0 52px;border-radius:50%;display:block}
 .lvup-t{display:flex;flex-direction:column;min-width:0}
 .lvup-t b{font-size:13px;line-height:20px;font-weight:600;color:var(--ink)}
 .lvup-t span{font-size:11px;line-height:16px;color:var(--muted)}

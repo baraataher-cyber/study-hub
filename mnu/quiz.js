@@ -85,7 +85,7 @@
       var right = picked === it.a;
       var main = ar ? it.ar : it.en, alt = ar ? it.en : it.ar;
       expl = '<div class="qz-exp' + (right ? " ok" : " no") + '">' +
-        '<div class="qz-exp-h">' + '<img class="qz-face qz-face-s" src="faces/' + (right ? "laugh" : "stuck") + '.png" alt="" width="20" height="20" loading="lazy" decoding="async">' + (right ? (ar ? "صح" : "Correct") : (ar ? "الإجابة الصح: " + L[it.a] : "The right answer is " + L[it.a])) + "</div>" +
+        '<div class="qz-exp-h">' + '<img class="qz-face qz-face-s" src="faces/' + (right ? "laugh" : "stuck") + '.png" alt="" width="28" height="28" loading="lazy" decoding="async">' + (right ? (ar ? "صح" : "Correct") : (ar ? "الإجابة الصح: " + L[it.a] : "The right answer is " + L[it.a])) + "</div>" +
         (main ? '<p' + (ar ? ' dir="rtl" lang="ar"' : "") + ">" + esc(main) + "</p>" : "") +
         (alt ? '<p class="qz-alt"' + (ar ? ' dir="ltr" lang="en"' : ' dir="rtl" lang="ar"') + ">" + esc(alt) + "</p>" : "") +
         "</div>";
@@ -104,7 +104,7 @@
     if (!s.done) { s.done = true; save(s); }
     var pct = Math.round((n / ITEMS.length) * 100);
     var face = pct >= 80 ? "proud" : pct >= 50 ? "laugh" : "thinking";
-    var faceLine = '<div class="qz-score-t"><img class="qz-face" src="faces/' + face + '.png" alt="" width="26" height="26">' + (ar ? (pct >= 80 ? "جاهز للامتحان." : pct >= 50 ? "تمام، بس راجع اللي غلط." : "لسه محتاج مراجعة، ابدأ باللي غلط.") : (pct >= 80 ? "You're ready." : pct >= 50 ? "Close — review what you missed." : "Worth another pass. Start with what you missed.")) + "</div>";
+    var faceLine = '<div class="qz-score-t"><img class="qz-face" src="faces/' + face + '.png" alt="" width="34" height="34">' + (ar ? (pct >= 80 ? "جاهز للامتحان." : pct >= 50 ? "تمام، بس راجع اللي غلط." : "لسه محتاج مراجعة، ابدأ باللي غلط.") : (pct >= 80 ? "You're ready." : pct >= 50 ? "Close — review what you missed." : "Worth another pass. Start with what you missed.")) + "</div>";
     var wrong = ITEMS.filter(function (it) { return s.ans[it.id] !== it.a; });
     var list = wrong.length
       ? '<div class="qz-review"><h3>' + (ar ? "راجع دول" : "Review these") + "</h3>" + wrong.map(function (it) {

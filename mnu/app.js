@@ -117,7 +117,7 @@
     try {
       if (localStorage.getItem("mnu-face-wave")) return "";
       localStorage.setItem("mnu-face-wave", "1");
-      return '<img class="h-face" src="faces/wave.png" alt="" width="28" height="28">';
+      return '<img class="h-face" src="faces/wave.png" alt="" width="34" height="34">';
     } catch (e) { return ""; }
   }
   function modelsDone() { var d = st.done; return (d.m8.every(Boolean) ? 1 : 0) + (d.m9.every(Boolean) ? 1 : 0); }
@@ -1221,7 +1221,7 @@
   function subjTip(s, ar) {
     var tp = SUBJ_TIPS[s.id];
     if (!tp || !ar) return "";
-    return '<div class="card subj-tip"><img class="subj-face" src="faces/' + tp.face + '.png" alt="" width="24" height="24"><p>' + tp.ar + "</p></div>";
+    return '<div class="card subj-tip"><img class="subj-face" src="faces/' + tp.face + '.png" alt="" width="30" height="30"><p>' + tp.ar + "</p></div>";
   }
 
   /* ---------- coding lab: real execution ---------- */
@@ -1499,7 +1499,7 @@
       "</div>";
   }
   function faceImg(n) {
-    return '<img class="face-i" src="faces/' + n + '.png" alt="" width="20" height="20" loading="lazy" decoding="async">';
+    return '<img class="face-i" src="faces/' + n + '.png" alt="" width="28" height="28" loading="lazy" decoding="async">';
   }
   function pickUpCard(ar) {
     var s = null;

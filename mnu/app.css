@@ -824,7 +824,7 @@ html[dir="rtl"] .arw{transform:scaleX(-1)}
 .code-area{direction:ltr;text-align:left}
 
 /* the greeting character: inline, once, no animation */
-.h-face{width:28px;height:28px;border-radius:50%;object-fit:cover;vertical-align:-4px;margin-inline-end:var(--s2)}
+.h-face{width:34px;height:34px;border-radius:50%;object-fit:cover;vertical-align:-7px;margin-inline-end:var(--s2)}
 
 /* the menu button lives in the brand row, on the thumb side */
 .brand-menu{width:40px;height:40px;min-width:40px;flex:0 0 auto;border-radius:var(--r);margin-inline-end:var(--s2)}
@@ -833,10 +833,10 @@ html[dir="rtl"] .arw{transform:scaleX(-1)}
 /* the subject tip: one line, one face, nothing else */
 .subj-tip{display:flex;align-items:flex-start;gap:var(--s2);padding:var(--s2) var(--s3);margin:var(--s3) 0 var(--s1)}
 .subj-tip p{font-size:13px;line-height:20px;color:var(--ink2);margin:0}
-.subj-face{width:24px;height:24px;border-radius:50%;object-fit:cover;flex:0 0 24px;margin-top:var(--s1)}
+.subj-face{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:0 0 30px;margin-top:var(--s1)}
 
 /* one small face beside a line of text, never a block of its own */
-.face-i{width:20px;height:20px;border-radius:50%;object-fit:cover;flex:0 0 20px;display:inline-block;vertical-align:-5px;margin-inline-end:6px}
+.face-i{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:0 0 28px;display:inline-block;vertical-align:-8px;margin-inline-end:8px}
 
 /* ---------- the compact next-exam card ---------- */
 .exam-card{padding:var(--s3) var(--s3)}

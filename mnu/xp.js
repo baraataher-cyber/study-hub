@@ -481,7 +481,7 @@
     el.className = "lvup";
     el.setAttribute("role", "status");
     el.innerHTML =
-      '<img class="lvup-face" src="faces/proud.png" alt="" width="40" height="40">' +
+      '<img class="lvup-face" src="faces/proud.png" alt="" width="52" height="52">' +
       '<div class="lvup-t"><b>' + esc(t("Level " + lv, "\u0627\u0644\u0645\u0633\u062a\u0648\u0649 " + num(lv))) + "</b>" +
       "<span>" + esc(t("You moved up. Keep going.", "\u0637\u0644\u0639\u062a \u0645\u0633\u062a\u0648\u0649 \u062c\u062f\u064a\u062f. \u0643\u0645\u0651\u0644.")) + "</span></div>" +
       '<button class="lvup-x" type="button" aria-label="' + esc(t("Close", "\u0625\u063a\u0644\u0627\u0642")) + '">\u00d7</button>';
