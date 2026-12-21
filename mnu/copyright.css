@@ -1,4 +1,4 @@
-.mnu-copyright{display:block;margin-top:3px;font-size:11px;line-height:1.55}
+.mnu-copyright{display:block;margin-top:var(--s1);font-size:11px;line-height:16px}
 html:not([lang="en"]) .mnu-copyright-en,html[lang="en"] .mnu-copyright-ar{display:none}
-.ow-site-credit{max-width:896px;margin:0 auto;padding:0 16px 24px;color:var(--ow-2);font-size:12px;text-align:start}
-@media(min-width:640px){.ow-site-credit{padding-inline:32px}}
+.ow-site-credit{max-width:896px;margin:0 auto;padding:0 var(--s4) var(--s5);color:var(--ow-2);font-size:12px;text-align:start}
+@media(min-width:640px){.ow-site-credit{padding-inline:var(--s6)}}
