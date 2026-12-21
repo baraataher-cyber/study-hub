@@ -1375,7 +1375,7 @@
      SQLite does not, so course-style DDL would fail here for no reason a student
      can see. A comma before ")" is never valid SQL, so it is safe to drop. */
   function sqlTidy(code) {
-    return String(code || "").replace(/,[ \t]*\)/g, ")");
+    return String(code || "").replace(/,[ \t]*\r?\n[ \t]*\)/g, "\n)").replace(/,[ \t]*\)/g, ")");
   }
   function sqlRun(code) {
     var sql = sqlTidy(code);
