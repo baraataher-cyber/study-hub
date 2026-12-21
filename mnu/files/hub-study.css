@@ -198,3 +198,15 @@ bdi,.bil-en,.bil-nw,.ltr{white-space:normal!important}
 .tip{background:#EAF4EE!important;border-color:var(--line)!important}
 .story,.story *,.warn,.warn *,.tip,.tip *{color:var(--ink)!important;-webkit-text-fill-color:currentColor!important}
 .story b.t,.warn b.t,.tip b.t{color:#8A6A12!important}
+
+/* CLASS FIX: the exercise code block is dark by design, but its text colour came
+   from the page's own dark theme, so the hub ink made it dark on dark. A dark
+   code surface keeps light code text; it is never given the page ink. */
+.ex .a,.pv-code,.essay-a pre{color:#E6EDF3!important;-webkit-text-fill-color:currentColor!important}
+
+/* CLASS FIX: the "all subjects" footer link was a navy pill whose text is now
+   the hub ink. It becomes a light pill like every other control. */
+footer a.hub{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+
+/* a strip that scrolls sideways shows a soft edge instead of a hard slice */
+nav.tabs,nav .tabs,.tabs{-webkit-mask-image:linear-gradient(to right,transparent,#000 12px,#000 calc(100% - 12px),transparent);mask-image:linear-gradient(to right,transparent,#000 12px,#000 calc(100% - 12px),transparent)}
