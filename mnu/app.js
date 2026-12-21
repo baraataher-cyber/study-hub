@@ -412,7 +412,7 @@
       if (!firstAny) firstAny = { x: x, s: s, items: items };
       if (!first && items.length) first = { x: x, s: s, items: items };
     });
-    var pick = first || firstAny;
+    var pick = firstAny || first;
     if (!pick) return "";
     var s1 = pick.s, items1 = pick.items;
     var all = items1.map(function (i) { return { i: i, s: s1 }; });
@@ -425,7 +425,7 @@
         : all.length + (nLec && nSec ? " lectures and sections left" : (nLec ? (nLec === 1 ? " lecture left" : " lectures left") : (nSec === 1 ? " section left" : " sections left"))));
     var head = '<button class="plan-toggle" data-plan="toggle" aria-expanded="' + (open ? "true" : "false") + '">' +
       '<span class="plan-ico">' + I.check + "</span>" +
-      "<span><b>" + (ar ? "خطة دراستك" : "Your study plan") + "</b><i>" + rest + (all.length ? " · " + T(s1.short) : "") + "</i></span>" +
+      "<span><b>" + (ar ? "خطة دراستك" : "Your study plan") + "</b><i>" + rest + " · " + T(s1.short) + "</i></span>" +
       '<span class="chev' + (open ? " up" : "") + '">' + I.chev + "</span></button>";
     var body = "";
     if (open) {
@@ -728,10 +728,13 @@
             '<span class="chev">' + I.ext + "</span></a>";
         }).join("") + "</div>";
     }
+    /* the Database page is read the night before the practical: the one file that
+       gathers everything goes first, above the lectures, not at the bottom */
+    var pinnedBlock = s.id === "db" ? assetGroup("other", ar ? "ملخصات وصفحات وأدوات" : "SUMMARIES & PAGES") : "";
     var extrasBlock = assetGroup("sections", ar ? "أسئلة السكاشن وملفاتها" : "SECTION QUESTIONS & FILES") +
       assetGroup("solutions", ar ? "الحلول والموديلات" : "SOLUTIONS & MODELS") +
       assetGroup("extra", ar ? "قراءة إضافية" : "EXTRA READING") +
-      assetGroup("other", ar ? "ملخصات وصفحات وأدوات" : "SUMMARIES & PAGES");
+      (s.id === "db" ? "" : assetGroup("other", ar ? "ملخصات وصفحات وأدوات" : "SUMMARIES & PAGES"));
     var secBlock = S.length
       ? '<div class="grid-3">' + secCards + "</div>"
       : '<div class="card empty-note">' + I.info + "<p>" + (ar ? "مفيش ملفات سكشن للمادة دي على الموقع لحد دلوقتي." : "No section files for this subject on the hub yet.") + "</p></div>";
@@ -748,6 +751,7 @@
       '<div class="card prog"><div class="sc-bar"><div class="bar"><i style="width:' + pctOf(s) + '%"></i></div><b>' + pctOf(s) + '%</b><span class="sc-done">' + doneOf(s) + "/" + (L2.length + S.length) + (ar ? " مكتمل" : " done") + "</span></div>" +
       '<div class="prog-t">' + (ar ? "التقدّم ده بس اللي إنت علّمته بنفسك. علّم على أي محاضرة أو سكشن خلصته." : "This only counts what you tick yourself. Tick a lecture or a section when you finish it.") + "</div></div>" +
       subjTip(s, ar) +
+      pinnedBlock +
       '<div class="section-head"><h2>' + (ar ? "المحاضرات" : "LECTURES") + '</h2><span class="meta">' + L2.length + (ar ? " محاضرة" : " lectures") + "</span></div>" + lecBlock +
       '<div class="section-head"><h2>' + (ar ? "السكاشن" : "SECTIONS") + '</h2><span class="meta">' + S.length + (ar ? " سكشن" : " sections") + "</span></div>" + secBlock +
       extrasBlock;
@@ -1517,12 +1521,21 @@
   function faceImg(n) {
     return '<img class="face-i" src="faces/' + n + '.png" alt="" width="28" height="28" loading="lazy" decoding="async">';
   }
+  /* the subject the next exam is about, so the home page gives one answer, not two */
+  function nextExamSubject() {
+    var ex = upcomingExams();
+    for (var i = 0; i < ex.length; i++) {
+      var sj = subjById(ex[i].sid);
+      if (sj && !subjectOver(sj)) return sj;
+    }
+    return null;
+  }
   function pickUpCard(ar) {
     var s = null;
     if (st.lastMark) s = D.subjects.filter(function (x) { return x.id === st.lastMark.sid; })[0] || null;
     var pool = activeSubjects();
     if (!pool.length) pool = D.subjects;
-    if (!s) s = pool.filter(function (x) { return doneOf(x) > 0; })[0] || pool[0];
+    if (!s) s = pool.filter(function (x) { return doneOf(x) > 0; })[0] || nextExamSubject() || pool[0];
     var n = counts(s), done = doneOf(s), tot = n.l + n.sec;
     var started = done > 0;
     var c = contentOf(s);
@@ -1565,7 +1578,7 @@
     if (doneAll) {
       title = ar ? "خلصت كل حاجة في " + T(s.short) : "Everything in " + T(s.short) + " is ticked";
       sub = done + " / " + tot + " " + (ar ? "مكتمل" : "done");
-      cta = '<button class="btn btn-primary btn-sm" data-go="subject/' + s.id + '">' + (ar ? "افتح المادة" : "Open subject") + " " + I.arrow + "</button>";
+      cta = '<button class="btn btn-sm" data-go="subject/' + s.id + '">' + (ar ? "افتح المادة" : "Open subject") + " " + I.arrow + "</button>";
     } else if (target) {
       title = labelOf(target, targetKind);
       sub = (note ? note + " · " : "") + done + " / " + tot + " " + (ar ? "مكتمل في " + T(s.short) : "done in " + T(s.short));
@@ -1575,7 +1588,7 @@
     } else {
       title = ar ? "لسه مبدأتش مذاكرة" : "You have not started yet";
       sub = ar ? "اختار مادة وابدأ من أول ملف" : "Pick a subject and start with its first file";
-      cta = '<button class="btn btn-primary btn-sm" data-go="subject/' + s.id + '">' + (ar ? "اختار مادة" : "Choose a subject") + " " + I.arrow + "</button>";
+      cta = '<button class="btn btn-sm" data-go="subject/' + s.id + '">' + (ar ? "اختار مادة" : "Choose a subject") + " " + I.arrow + "</button>";
     }
 
     return '<div class="section-head"><h2>' + (ar ? (started ? "كمّل من حيث وقفت" : "ابدأ من هنا") : (started ? "CONTINUE WHERE YOU LEFT OFF" : "START HERE")) + "</h2></div>" +
