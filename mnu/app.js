@@ -245,9 +245,9 @@
   /* suggestions: only real files that are already on that subject page, tied to the
      format the schedule file records. Networks' format was never confirmed. */
   function planSuggest(s, ar) {
-    var id = s.id, A = (typeof SUBJ_ASSETS !== "undefined" && SUBJ_ASSETS[id]) || { practice: [], exams: [] };
+    var id = s.id, A = (typeof SUBJ_ASSETS !== "undefined" && SUBJ_ASSETS[id]) || { sections: [], solutions: [], other: [] };
     function asset(re) {
-      var pool = (A.practice || []).concat(A.exams || []);
+      var pool = [].concat(A.sections || [], A.solutions || [], A.other || [], A.practice || [], A.exams || []);
       for (var i = 0; i < pool.length; i++) if (re.test(pool[i].n)) return pool[i];
       return null;
     }
@@ -567,7 +567,7 @@
         "<h3>" + x.title + "</h3>" +
         '<div class="lec-links">' + links + markBtn(s.id, "S", x.n, ar) + "</div></div>";
     }).join("");
-    var A = (typeof SUBJ_ASSETS !== "undefined" && SUBJ_ASSETS[s.id]) || { practice: [], exams: [], other: [] };
+    var A = (typeof SUBJ_ASSETS !== "undefined" && SUBJ_ASSETS[s.id]) || { sections: [], solutions: [], other: [] };
     function assetGroup(key, title) {
       var list = A[key] || [];
       if (!list.length) return "";
@@ -580,9 +580,9 @@
             '<span class="chev">' + I.ext + "</span></a>";
         }).join("") + "</div>";
     }
-    var extrasBlock = assetGroup("practice", ar ? "مذاكرة ومراجعة" : "PRACTICE") +
-      assetGroup("exams", ar ? "امتحانات" : "EXAMS") +
-      assetGroup("other", ar ? "ملفات تانية" : "OTHER FILES");
+    var extrasBlock = assetGroup("sections", ar ? "أسئلة السكاشن وملفاتها" : "SECTION QUESTIONS & FILES") +
+      assetGroup("solutions", ar ? "الحلول والموديلات" : "SOLUTIONS & MODELS") +
+      assetGroup("other", ar ? "ملخصات وصفحات وأدوات" : "SUMMARIES & PAGES");
     var secBlock = S.length
       ? '<div class="grid-3">' + secCards + "</div>"
       : '<div class="card empty-note">' + I.info + "<p>" + (ar ? "مفيش ملفات سكشن للمادة دي على الموقع لحد دلوقتي." : "No section files for this subject on the hub yet.") + "</p></div>";
@@ -594,9 +594,9 @@
       '<div class="subj-actions"><button class="btn btn-sm" data-labfor="' + s.id + '">' + I.code + " " + (ar ? "جرّب كود في المعمل" : "Practice in the coding lab") + "</button></div>" +
       '<div class="card prog"><div class="sc-bar"><div class="bar"><i style="width:' + pctOf(s) + '%"></i></div><b>' + pctOf(s) + '%</b><span class="sc-done">' + doneOf(s) + "/" + (L2.length + S.length) + (ar ? " مكتمل" : " done") + "</span></div>" +
       '<div class="prog-t">' + (ar ? "التقدّم ده بس اللي إنت علّمته بنفسك. علّم على أي محاضرة أو سكشن خلصته." : "This only counts what you tick yourself. Tick a lecture or a section when you finish it.") + "</div></div>" +
-      extrasBlock +
       '<div class="section-head"><h2>' + (ar ? "المحاضرات" : "LECTURES") + '</h2><span class="meta">' + L2.length + (ar ? " محاضرة" : " lectures") + "</span></div>" + lecBlock +
-      '<div class="section-head"><h2>' + (ar ? "السكاشن" : "SECTIONS") + '</h2><span class="meta">' + S.length + (ar ? " سكشن" : " sections") + "</span></div>" + secBlock;
+      '<div class="section-head"><h2>' + (ar ? "السكاشن" : "SECTIONS") + '</h2><span class="meta">' + S.length + (ar ? " سكشن" : " sections") + "</span></div>" + secBlock +
+      extrasBlock;
   }
 
   /* ---------- lab behaviour ---------- */
