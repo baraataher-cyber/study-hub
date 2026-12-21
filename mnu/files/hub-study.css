@@ -87,3 +87,17 @@ main small,.wrap small,small.lbl{color:var(--muted)!important}
 /* gradient-clipped headings inside a band would paint their gradient (now green)
    on a green band and disappear: force the glyph fill back to white */
 .top *,.hero *,.band *,.hdr *{-webkit-text-fill-color:#fff!important}
+
+/* a light card that sits inside a band keeps dark ink (the band rule above
+   would otherwise paint its label white on white) */
+.top #overall,.hero #overall,.band #overall,.top .card,.hero .card,.band .card{background:#fff!important;border-color:var(--line)!important}
+.top #overall,.hero #overall,.band #overall,.top #overall *,.hero #overall *,.band #overall *,
+.top .card *,.hero .card *,.band .card *{color:#3B5B4B!important;-webkit-text-fill-color:currentColor!important}
+
+/* tab strips: progress track light, fill on the green accent, active tab glows green */
+.tabs .tab .p,.tab .p{background:#E4E7DC!important}
+.tabs .tab .p>div,.tab .p>div{background:var(--green)!important}
+.tabs .tab.active,.tabs .tab.on{box-shadow:0 0 18px rgba(59,91,75,.18)!important}
+
+/* progress tracks read as a light groove on cream, never a navy bar */
+.bar,#overall .bar,.tab .p{background:#E4E7DC!important}
