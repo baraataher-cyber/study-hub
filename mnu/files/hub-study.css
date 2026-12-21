@@ -291,3 +291,7 @@ th{background:var(--card2)!important;color:var(--ink)!important;border-color:var
 .pane pre span.g,.term span.g{color:#7FD6A6!important}
 .pane pre span.r,.term span.r{color:#F0A6A1!important}
 .pane pre span.y,.term span.y{color:#F2CF7A!important}
+
+/* CLASS FIX: a muted progress line ("Done: 0/6") kept the page's pale slate on
+   cream; it takes the hub's secondary ink. */
+.sub span.pr,span.pr{color:var(--ink2)!important}
