@@ -416,7 +416,7 @@
                 : "Everything in " + T(s1.short) + " is ticked ✓" + (s2 && items2.length ? " — next is " + T(s2.short) + " with " + items2.length + " open." : "."));
       body = '<div class="plan-body"><p class="plan-intro">' + intro + "</p>" +
         (shown.length ? '<ul class="plan-list">' + shown.map(function (o) {
-          var lbl = (o.i.kind === "L" ? (ar ? "محاضرة " : "Lecture ") : (ar ? "سكشن " : "Section ")) + pad(o.i.n);
+          var lbl = (o.i.kind === "L" ? (ar ? "محاضرة " : "Lecture ") : (ar ? "سكشن " : "Section ")) + "<bdi>" + pad(o.i.n) + "</bdi>";
           var generic = /^lecture \d+$/i.test(String(o.i.title || ""));
           return '<li class="plan-row">' + (generic ? "" : '<span class="plan-lbl">' + lbl + "</span>") +
             '<span class="plan-t">' + (generic ? lbl : esc(o.i.title || lbl)) + "</span>" +
@@ -662,7 +662,7 @@
       var lk = ' data-lec="' + s.id + '|L|' + l.n + '"';
       if (l.pdf) links += '<a class="btn btn-sm"' + lk + ' href="' + l.pdf + '" target="_blank" rel="noopener">PDF</a>';
       if (l.sum) links += '<a class="btn btn-sm"' + lk + ' href="' + l.sum + '" target="_blank" rel="noopener">' + (ar ? "ملخص المحاضرة" : "Summary") + "</a>";
-      return '<div class="card lec-card"><div class="sc-top"><span class="kicker">' + (ar ? "محاضرة " : "LECTURE ") + pad(l.d || l.n) + '</span><span class="chev">' + I.ext + "</span></div>" +
+      return '<div class="card lec-card"><div class="sc-top"><span class="kicker">' + (ar ? "محاضرة " : "LECTURE ") + "<bdi>" + pad(l.d || l.n) + "</bdi>" + '</span><span class="chev">' + I.ext + "</span></div>" +
         "<h3>" + (l.title || (ar ? "محاضرة " : "Lecture ") + l.n) + "</h3>" +
         '<div class="lec-links">' + links + markBtn(s.id, "L", l.n, ar) + "</div></div>";
     }).join("");
