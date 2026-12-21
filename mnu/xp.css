@@ -123,3 +123,19 @@ html[dir="rtl"] .lb-row.lb-me{box-shadow:inset -3px 0 0 var(--green)}
 
 /* phone: the progress-board link is a thumb target */
 @media (max-width:700px){.xp-link{min-height:44px;display:inline-flex;align-items:center;padding:0 var(--s2)}}
+
+/* ---------- the level-up card: small, near the top, never in the way ---------- */
+.lvup{position:fixed;z-index:260;inset-inline:0;top:calc(env(safe-area-inset-top,0px) + 68px);margin-inline:auto;
+  width:min(320px,calc(100% - 40px));display:flex;align-items:center;gap:var(--s2);
+  background:var(--card);border:1px solid var(--gline);border-radius:var(--r);
+  box-shadow:0 6px 24px rgba(24,32,26,.12);padding:var(--s2) var(--s3);
+  animation:lvupIn .26s ease}
+.lvup-face{width:40px;height:40px;flex:0 0 40px;border-radius:50%;display:block}
+.lvup-t{display:flex;flex-direction:column;min-width:0}
+.lvup-t b{font-size:13px;line-height:20px;font-weight:600;color:var(--ink)}
+.lvup-t span{font-size:11px;line-height:16px;color:var(--muted)}
+.lvup-x{margin-inline-start:auto;width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;
+  font-size:18px;line-height:1;color:var(--muted);border-radius:var(--rs)}
+.lvup-out{opacity:0;transition:opacity .24s ease}
+@keyframes lvupIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.lvup{animation:none}.lvup-out{transition:none}}

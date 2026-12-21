@@ -19,7 +19,7 @@
     uid: null, xp: 0, t: 0, b: 0, lab: 0,
     db: null, fs: null, ready: false,
     acc: 0, lastInput: 0, lastFlush: 0, dirty: false,
-    shown: null, lvl: 0, upUntil: 0,
+    shown: null, lvl: 0, seenLvl: null,
     board: null, boardAt: 0, loading: false, error: null,
     opens: null, bound: false
   };
@@ -352,7 +352,7 @@
     var xp = Math.max(S.xp, total());
     var lv = levelOf(xp), pct = levelPct(xp);
     var lvlEl = card.querySelector(".xp-lvl-n .xpn");
-    if (lvlEl && lvlEl.getAttribute("data-v") !== String(lv)) { numRoll(card.querySelector(".xp-lvl-n"), lv); levelMoment(card, lv); }
+    if (lvlEl && lvlEl.getAttribute("data-v") !== String(lv)) { numRoll(card.querySelector(".xp-lvl-n"), lv); levelMoment(card, lv); noteLevel(lv); }
     var xpEl = card.querySelector("[data-xp-xp] .xpn");
     if (xpEl) numRoll(card.querySelector("[data-xp-xp]"), xp);
     var bar = card.querySelector("[data-xp-bar]");
@@ -367,6 +367,49 @@
   /* the level-up moment, inline and quiet: the numeral has already rolled,
      the ring pulses once, and the line under the bar says the level for a
      couple of seconds before it goes back to the usual hint. */
+  /* ---------- the level-up card ----------
+     One small card near the top when the level actually changes during the
+     session. Not a takeover: no backdrop, pointer-events only on the card,
+     tap it or its x to dismiss, and it leaves on its own. It never fires for
+     a level the student already had before this page load, and never twice
+     for the same level on this device. */
+  var LS_LVL = "mnu.xp.levelup.v1";
+  var upEl = null, upTimer = 0;
+  function celebrated() {
+    try { return Math.max(0, parseInt(localStorage.getItem(LS_LVL) || "0", 10) || 0); } catch (e) { return 0; }
+  }
+  function setCelebrated(l) { try { localStorage.setItem(LS_LVL, String(l)); } catch (e) {} }
+  function hideLevelUp() {
+    if (!upEl) return;
+    var el = upEl; upEl = null;
+    if (upTimer) { clearTimeout(upTimer); upTimer = 0; }
+    el.classList.add("lvup-out");
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 260);
+  }
+  function showLevelUp(lv) {
+    lv = Math.round(+lv || 0);
+    if (lv < 1 || lv <= celebrated()) return;
+    setCelebrated(lv);
+    hideLevelUp();
+    var el = document.createElement("div");
+    el.className = "lvup";
+    el.setAttribute("role", "status");
+    el.innerHTML =
+      '<img class="lvup-face" src="faces/proud.png" alt="" width="40" height="40">' +
+      '<div class="lvup-t"><b>' + esc(t("Level " + lv, "\u0627\u0644\u0645\u0633\u062a\u0648\u0649 " + num(lv))) + "</b>" +
+      "<span>" + esc(t("You moved up. Keep going.", "\u0637\u0644\u0639\u062a \u0645\u0633\u062a\u0648\u0649 \u062c\u062f\u064a\u062f. \u0643\u0645\u0651\u0644.")) + "</span></div>" +
+      '<button class="lvup-x" type="button" aria-label="' + esc(t("Close", "\u0625\u063a\u0644\u0627\u0642")) + '">\u00d7</button>';
+    document.body.appendChild(el);
+    upEl = el;
+    el.addEventListener("click", hideLevelUp);
+    upTimer = setTimeout(hideLevelUp, 4200);
+  }
+  function noteLevel(lv) {
+    if (S.seenLvl == null) { S.seenLvl = lv; return; }   /* first paint of this page load: say nothing */
+    if (lv > S.seenLvl) { S.seenLvl = lv; showLevelUp(lv); }
+    else S.seenLvl = lv;
+  }
+
   function levelMoment(card, lv) {
     if (Date.now() < (S.momentUntil || 0)) return;
     S.momentUntil = Date.now() + 2400;
@@ -399,12 +442,18 @@
         numSet(card.querySelector(".xp-lvl-n .xpn"), oldLv, false);
         requestAnimationFrame(function () { numSet(card.querySelector(".xp-lvl-n .xpn"), lv, true); });
         levelMoment(card, lv);
+        noteLevel(lv);
       }
     }
     var bar = card.querySelector("[data-xp-bar]");
     if (bar) bar.style.width = levelPct(xp) + "%";
     S.shown = xp;
   }
+
+  document.addEventListener("mnu:levelup", function (e) {
+    var d = (e && e.detail) || {};
+    if (d.level) showLevelUp(+d.level);
+  });
 
   window.MNU_XP_AFTER_RENDER = function () {
     hydrate();
