@@ -84,23 +84,29 @@
   /* Arabic counts agree with the number: 1 and 2 are the word alone, 3–10 take
      the plural (محاضرات / ساعات / أيام), 11 and up go back to the singular. */
   var COUNT_WORDS = {
-    lec: { ar: ["محاضرة", "محاضرتين", "محاضرات", "محاضرة"], en: ["lecture", "lectures"] },
-    sec: { ar: ["سكشن", "سكشنين", "سكاشن", "سكشن"], en: ["section", "sections"] },
-    hr: { ar: ["ساعة", "ساعتين", "ساعات", "ساعة"], en: ["hour", "hours"] },
-    day: { ar: ["يوم", "يومين", "أيام", "يوم"], en: ["day", "days"] }
+    lec: { one: "محاضرة واحدة", bare: "محاضرة", two: "محاضرتين", few: "محاضرات", many: "محاضرة", en: ["lecture", "lectures"] },
+    sec: { one: "سكشن واحد", bare: "سكشن", two: "سكشنين", few: "سكاشن", many: "سكشن", en: ["section", "sections"] },
+    hr: { one: "ساعة واحدة", bare: "ساعة", two: "ساعتين", few: "ساعات", many: "ساعة", en: ["hour", "hours"] },
+    day: { one: "يوم واحد", bare: "يوم", two: "يومين", few: "أيام", many: "يوم", en: ["day", "days"] },
+    file: { one: "ملف واحد", bare: "ملف", two: "ملفين", few: "ملفات", many: "ملف", en: ["file", "files"] }
   };
+  /* the word on its own, for counters that already print the number */
   function countWord(n, kind, isAr) {
     var w = COUNT_WORDS[kind] || COUNT_WORDS.lec;
     n = Number(n) || 0;
     if (!isAr) return n === 1 ? w.en[0] : w.en[1];
-    if (n === 1) return w.ar[0];
-    if (n === 2) return w.ar[1];
-    return n >= 3 && n <= 10 ? w.ar[2] : w.ar[3];
+    if (n === 1) return w.bare;
+    if (n === 2) return w.two;
+    return n >= 3 && n <= 10 ? w.few : w.many;
   }
+  /* number and word together, for running text */
   function count(n, kind, isAr) {
+    var w = COUNT_WORDS[kind] || COUNT_WORDS.lec;
     n = Number(n) || 0;
-    if (isAr && (n === 1 || n === 2)) return countWord(n, kind, true);
-    return digits(n) + " " + countWord(n, kind, isAr);
+    if (!isAr) return digits(n) + " " + (n === 1 ? w.en[0] : w.en[1]);
+    if (n === 1) return w.one;
+    if (n === 2) return w.two;
+    return digits(n) + " " + (n >= 3 && n <= 10 ? w.few : w.many);
   }
   function bytes(b, ar) {
     var mb = b / 1048576;
@@ -641,8 +647,9 @@
         "<h3>" + T(e.name) + "</h3>" +
         (c ? (function () {
           var showH = !!(cm || timeKnown(e));
-          var bits = ["<b>" + digits(c.d) + "</b><span>" + countWord(c.d, "day", ar) + "</span>"];
-          if (showH) bits.push((ar ? '<em class="cnt-and">و</em>' : "") + "<b>" + digits(c.h) + "</b><span>" + countWord(c.h, "hr", ar) + "</span>");
+          var bits = [];
+          if (c.d > 0) bits.push(c.d === 1 ? "<span>" + countWord(1, "day", ar) + "</span>" : "<b>" + digits(c.d) + "</b><span>" + countWord(c.d, "day", ar) + "</span>");
+          if (showH && c.h > 0) bits.push((bits.length && ar ? '<em class="cnt-and">و</em>' : "") + "<b>" + digits(c.h) + "</b><span>" + countWord(c.h, "hr", ar) + "</span>");
           return '<div class="countdown">' + I.clock + " " + label + '<span class="v">' + bits.join("") + "</span></div>";
         })() : "") +
         facts + "</div>";
@@ -754,7 +761,7 @@
     function assetGroup(key, title) {
       var list = A[key] || [];
       if (!list.length) return "";
-      return '<div class="section-head"><h2>' + title + '</h2><span class="meta">' + list.length + (ar ? " ملف" : " items") + "</span></div>" +
+      return '<div class="section-head"><h2>' + title + '</h2><span class="meta">' + (ar ? count(list.length, "file", true) : digits(list.length) + (list.length === 1 ? " item" : " items")) + "</span></div>" +
         '<div class="grid-3">' + list.map(function (x) {
           var isPdf = /\.pdf$/i.test(x.n), k = kindOf(x.n), isTxt = /\.txt$/i.test(x.n);
           var href = isTxt ? "text.html?f=" + encodeURIComponent(String(x.u).replace("/study-hub/mnu/", "")) : x.u;
