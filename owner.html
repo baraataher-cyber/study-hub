@@ -55,7 +55,7 @@
 <div class="wrap">
   <header class="top">
     <div class="brand">
-      <span class="brand-mark"><span class="nt">د</span></span>
+      <span class="brand-mark" data-mnu-mark data-mnu-mark-bg="var(--surface)" data-mnu-mark-tan="#C8A878" aria-hidden="true"></span>
       <span class="brand-t"><span class="brand-n"><span class="nt">دافور</span></span><span class="brand-s"><span class="en">Batch edition</span><span class="ar" lang="ar" dir="rtl">نسخة الدفعة</span></span></span>
     </div>
     <div class="tools">
@@ -156,5 +156,6 @@ function apply(t){if(t)root.setAttribute('data-theme',t);if(btn)btn.innerHTML=(w
 apply(localStorage.getItem(KEY));
 if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';localStorage.setItem(KEY,n);apply(n);});})();
 </script>
+<script src="mnu/mark.js?v=1"></script>
 </body>
 </html>

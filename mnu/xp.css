@@ -12,7 +12,7 @@
 .xp-lvl-t{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .xp-lvl-n{font-size:22px;font-weight:600;line-height:20px;color:var(--ink);position:relative;font-variant-numeric:tabular-nums}
 .xp-lvl-n::after{
-  content:"";position:absolute;inset:-6px -7px;border-radius:9px;
+  content:"";position:absolute;inset:-6px -7px;border-radius:var(--rs);
   border:1px solid var(--green);opacity:0;pointer-events:none;
 }
 .xp-card.xp-up .xp-lvl-n::after{animation:xpRing 1.5s cubic-bezier(.2,.8,.2,1) 1}
@@ -37,7 +37,7 @@
 .xp-hint{font-size:11px;color:var(--muted);line-height:16px}
 .xp-hint-up{color:var(--green);font-weight:600}
 .xp-link{
-  font-size:12px;color:var(--green);padding:var(--s1) var(--s1);border-radius:6px;
+  font-size:12px;color:var(--green);padding:var(--s1) var(--s1);border-radius:var(--rs);
   white-space:nowrap;min-height:32px;
 }
 .xp-link:hover{text-decoration:underline}
@@ -63,7 +63,7 @@
 }
 .lb-list{margin:0;padding:0}
 .lb-row{
-  min-height:50px;padding:var(--s1) var(--s2);border-bottom:1px solid var(--line2);
+  min-height:48px;padding:var(--s1) var(--s2);border-bottom:1px solid var(--line2);
   background:transparent;
 }
 .lb-row:last-child{border-bottom:0}
@@ -95,7 +95,7 @@ html[dir="rtl"] .lb-row.lb-me{box-shadow:inset -3px 0 0 var(--green)}
 
 /* loading rows */
 .lb-skel{opacity:.55}
-.lb-skel span{display:block;height:9px;border-radius:6px;background:var(--card3)}
+.lb-skel span{display:block;height:9px;border-radius:var(--rs);background:var(--card3)}
 .lb-skel span:nth-child(1){width:14px}
 .lb-skel span:nth-child(2){width:26px;height:26px;border-radius:50%}
 .lb-skel span:nth-child(3){width:62%}
@@ -107,7 +107,7 @@ html[dir="rtl"] .lb-row.lb-me{box-shadow:inset -3px 0 0 var(--green)}
   .xp-lvl-n{font-size:20px}
   .xp-xpn > span:first-child{font-size:13px}
   .lb-head,.lb-row{grid-template-columns:22px 28px minmax(0,1fr) 34px 52px;gap:var(--s2)}
-  .lb-row{min-height:52px;padding:var(--s1) var(--s2)}
+  .lb-row{min-height:48px;padding:var(--s1) var(--s2)}
   .lb-head{padding:0 var(--s2) var(--s2)}
   .lb-name{font-size:13px}
   .lb-xp{font-size:12px}

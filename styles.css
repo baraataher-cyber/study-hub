@@ -45,6 +45,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:16p
 .brand{display:flex;align-items:center;gap:8px;min-width:0}
 .brand-mark{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;
   font-size:13px;font-weight:600;color:var(--accent);background:var(--surface);flex:0 0 auto}
+.brand-mark svg{width:22px;height:22px;display:block}
 .brand-t{display:flex;flex-direction:column;line-height:1.15;min-width:0}
 .brand-n{font-size:15px;line-height:16px;font-weight:600;white-space:nowrap}
 .brand-s{font-size:11px;line-height:16px;color:var(--ink-2);margin-top:2px;white-space:nowrap}

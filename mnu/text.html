@@ -13,12 +13,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=Alexandria:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=42">
+<link rel="stylesheet" href="app.css?v=49">
 <script>
 try { var s = JSON.parse(localStorage.getItem("mnu-hub-v1") || "{}"); if (s && s.theme === "dark") document.documentElement.setAttribute("data-theme", "dark"); } catch (e) {}
 </script>
 <style>
-  .tx-wrap{max-width:896px;margin:0 auto;padding:16px 16px 48px}
+  .tx-wrap{max-width:896px;margin:0 auto;padding:var(--s4) var(--s4) var(--s8)}
+  .tx-brand{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;margin:0 0 var(--s2);color:var(--green)}
+  .tx-brand .tx-mark{display:grid;place-items:center;width:var(--s6);height:var(--s6);border-radius:var(--rs);background:var(--gsoft)}
+  .tx-brand .tx-mark svg{width:22px;height:22px;display:block}
+  .tx-brand b{font-size:var(--fs-7);font-weight:600;letter-spacing:0}
   .tx-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
   .tx-head h1{margin:0;font-size:17px;font-weight:600;line-height:1.4;overflow-wrap:anywhere;direction:ltr;text-align:start}
   .tx-back,.tx-dl{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:var(--rs);background:var(--card);color:var(--ink);font-size:13px;text-decoration:none;font-family:inherit}
@@ -32,6 +36,7 @@ try { var s = JSON.parse(localStorage.getItem("mnu-hub-v1") || "{}"); if (s && s
 </head>
 <body>
 <main class="tx-wrap">
+  <a class="tx-brand" href="./"><span class="tx-mark" aria-hidden="true" data-mnu-mark></span><b>دافور</b></a>
   <div class="tx-head">
     <a class="tx-back" href="./">الرجوع للمركز</a>
     <h1 id="name">…</h1>
@@ -40,6 +45,7 @@ try { var s = JSON.parse(localStorage.getItem("mnu-hub-v1") || "{}"); if (s && s
   <p class="tx-note" id="note">بنجيب الملف…</p>
   <pre class="tx-body" id="body" hidden></pre>
 </main>
+<script src="mark.js?v=1"></script>
 <script>
 (function () {
   "use strict";
