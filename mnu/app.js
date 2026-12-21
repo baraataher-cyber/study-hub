@@ -532,13 +532,15 @@
         "</div>";
     return '<div class="eyebrow">' + (ar ? "جرّب كود · تشغيل حقيقي" : "CODING LAB · REAL EXECUTION") + "</div>" +
       '<div class="lab-head"><div><h1 class="h">' + (ar ? "اكتب، شغّل، وشوف الناتج." : "Write it, run it, see the output.") + '</h1><p class="sub">' + (ar ? "تشغيل حقيقي على محرك حقيقي. لو الخدمة وقعت، الكود بتاعك بيفضل زي ما هو." : "Real execution on a real engine. If the service is down, your code stays exactly as you typed it.") + "</p></div>" +
-      '<div class="actions"><button class="btn btn-sm" id="resetLab">' + I.refresh + " " + (ar ? "رجّع البداية" : "Reset code") + '</button><button class="btn btn-primary btn-sm" id="runLab">' + I.arrow + " " + (ar ? "شغّل" : "Run") + "</button></div></div>" +
+      '<div class="actions"><button class="btn btn-sm ref-btn" id="labRefBtn">' + I.book + " " + (ar ? "المرجع" : "Reference") + '</button><button class="btn btn-sm" id="resetLab">' + I.refresh + " " + (ar ? "رجّع البداية" : "Reset code") + '</button><button class="btn btn-primary btn-sm" id="runLab">' + I.arrow + " " + (ar ? "شغّل" : "Run") + "</button></div></div>" +
       '<div class="lang-tabs">' + tabs + "</div>" +
-      '<div class="lab">' +
+      '<div class="lab-warn" id="labWarn"></div>' +
+      '<div class="lab lab-with-ref">' +
       '<div class="editor"><div class="ed-top"><div class="dots"><i></i><i></i><i></i></div><span class="file">' + I.file + " " + spec.file + '</span><span class="right">' + spec.label + "</span></div>" +
       edTabs +
       '<div class="ed-body"><div class="gutter" id="gutter">' + gutter + '</div><textarea class="code-area" id="codeArea" spellcheck="false">' + esc(code) + "</textarea></div>" +
       '<div class="ed-status"><span id="labStatus">' + (ar ? "جاهز" : "Ready") + "</span><span>" + spec.label + '</span><span>UTF-8</span><span class="right" id="lnCount">Ln ' + code.split("\n").length + "</span></div></div>" +
+      '<aside class="lab-ref" id="labRef"></aside>' +
       right + "</div>" +
       '<div class="note">' + I.code + " " + (ar ? "C++ و C# و JavaScript بيتشغلوا على Wandbox (مجاني، بدون مفتاح). SQL بيشتغل بـ SQLite جوه المتصفح." : "C++, C# and JavaScript compile and run on Wandbox (free, no key). SQL runs in the browser with SQLite.") + "</div>";
   }
@@ -623,14 +625,7 @@
     if (!ta) return;
     var id = defaultLabLang(), isHtml = id === "html";
     ta.value = labCode(id);
-    ta.oninput = function () {
-      setLabCode(id, ta.value);
-      var g = document.getElementById("gutter");
-      if (g) g.innerHTML = ta.value.split("\n").map(function (_, i) { return i + 1; }).join("<br>");
-      var lc = document.getElementById("lnCount");
-      if (lc) lc.textContent = "Ln " + ta.value.split("\n").length;
-      if (isHtml) { updatePreview(); renderChecks(false); }
-    };
+    ta.oninput = function () { labSync(ta.value, id, isHtml); };
     ta.onkeydown = function (e) {
       if (e.key === "Tab") {
         e.preventDefault();
@@ -643,10 +638,34 @@
     };
     ta.onscroll = function () { var g = document.getElementById("gutter"); if (g) g.scrollTop = ta.scrollTop; };
     if (isHtml) { updatePreview(); renderChecks(false); }
+    mountLabKit(id, ta, isHtml);
   }
-
-
-
+  function labSync(v, id, isHtml) {
+    setLabCode(id, v);
+    var g = document.getElementById("gutter");
+    if (g) g.innerHTML = v.split("\n").map(function (_, i) { return i + 1; }).join("<br>");
+    var lc = document.getElementById("lnCount");
+    if (lc) lc.textContent = "Ln " + v.split("\n").length;
+    if (isHtml) { updatePreview(); renderChecks(false); }
+  }
+  /* reference panel + autocomplete + pre-run checks: labkit.js, loaded on first lab open */
+  var LABKIT_P = null;
+  function mountLabKit(id, ta, isHtml) {
+    if (!LABKIT_P) LABKIT_P = new Promise(function (res) {
+      var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "labkit.css?v=1"; document.head.appendChild(l);
+      var s2 = document.createElement("script"); s2.src = "labkit.js?v=1"; s2.onload = res; s2.onerror = res; document.head.appendChild(s2);
+    });
+    LABKIT_P.then(function () {
+      if (!window.MNU_LABKIT || !document.getElementById("codeArea")) return;
+      var spec = langSpec(id);
+      window.MNU_LABKIT.mount({ lang: id, langTab: st.labTab, isAr: L() === "ar",
+        label: spec.label + (id === "html" ? " \u00b7 " + (st.labTab === "css" ? "style.css" : "index.html") : ""),
+        code: labCode(id), starter: id === "html" ? (st.labTab === "css" ? D.lab.css : D.lab.html) : (spec.sample || ""),
+        panel: document.getElementById("labRef"), warn: document.getElementById("labWarn"),
+        editorBody: document.querySelector(".ed-body"), textarea: ta,
+        sync: function (v) { labSync(v, id, isHtml); }, save: save });
+    });
+  }
   /* ---------- exam seating lists: parsed rows only, no guessing ---------- */
   /* Name normalisation: fold the Arabic presentation forms PDFs copy out,
      drop tashkeel, tatweel, bidi controls and zero-width marks, unify the
@@ -1152,6 +1171,7 @@
     var id = defaultLabLang(), spec = langSpec(id), out = document.getElementById("labOut"), ar = L() === "ar";
     if (!out) return;
     var code = labCode(id);
+    if (window.MNU_LABKIT && window.MNU_LABKIT.preRun) window.MNU_LABKIT.preRun(code, id, ar);
     if (spec.wb === null && id !== "sql") { out.innerHTML = '<div class="out-note">' + (ar ? "شوف المعاينة على اليمين." : "Use the preview on the right.") + "</div>"; return; }
     var t0 = performance.now();
     out.innerHTML = '<div class="out-note running">' + (ar ? "بيتشغّل…" : "Running…") + "</div>";
