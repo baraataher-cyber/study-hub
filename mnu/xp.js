@@ -450,10 +450,22 @@
     S.shown = xp;
   }
 
-  document.addEventListener("mnu:levelup", function (e) {
-    var d = (e && e.detail) || {};
-    if (d.level) showLevelUp(+d.level);
-  });
+  /* test hook: fires the card on demand, and only on a local build. On the
+     live site the hostname is not local and no flag is set, so no listener
+     is attached at all. */
+  var TEST_HOOK = (function () {
+    try {
+      var h = location.hostname;
+      if (h === "localhost" || h === "127.0.0.1" || h === "::1" || h === "" || location.protocol === "file:") return true;
+      return window.MNU_LEVELUP_TEST === true;
+    } catch (e) { return false; }
+  })();
+  if (TEST_HOOK) {
+    document.addEventListener("mnu:levelup", function (e) {
+      var d = (e && e.detail) || {};
+      if (d.level) showLevelUp(+d.level);
+    });
+  }
 
   window.MNU_XP_AFTER_RENDER = function () {
     hydrate();
