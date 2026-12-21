@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>كل أوامر SQL في المادة · دافور</title>
+<style>
+:root{--hub:#3B5B4B;--paper:#EFF2EB;--card:#FFFFFF;--card2:#E9EDE3;--line:#D5DCCC;--ink:#1F2A24;--ink2:#41544A;--tan:#F5EFDD}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Alexandria","DM Sans",system-ui,sans-serif;line-height:1.75;font-size:16px}
+a.back{display:inline-flex;align-items:center;gap:8px;margin:10px 14px 0;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink2);text-decoration:none;font-size:.9rem}
+header.hero{background:var(--hub);color:#fff;padding:22px 16px 18px;margin-top:10px}
+header.hero h1{margin:0 0 6px;font-size:1.35rem;line-height:1.5}
+header.hero p{margin:0;color:#E7EDE4;font-size:.92rem}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 10px;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+nav.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:6px 12px;font:inherit;font-size:.86rem;margin-inline-end:6px;cursor:pointer}
+nav.tabs button.on{background:var(--hub)!important;border-color:var(--hub)!important;color:#fff!important;font-weight:600}
+main{padding:14px 14px 60px;max-width:900px;margin:0 auto}
+section.pane{display:none} section.pane.on{display:block}
+article.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+article.card h3{margin:0 0 8px;font-size:1.02rem;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+article.card h3 .num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:8px;background:var(--card2);color:var(--ink2);font-size:.8rem}
+article.card h3 .en{font-size:.76rem;color:var(--ink2);background:var(--card2);border-radius:999px;padding:2px 9px;font-weight:500}
+p.lbl{margin:10px 0 4px;font-size:.74rem;letter-spacing:.06em;color:var(--ink2);font-weight:600}
+pre{direction:ltr;text-align:left;background:#1B2118;color:#E6EDF3;border-radius:10px;padding:10px 12px;margin:0;overflow-x:auto;font-family:ui-monospace,Consolas,monospace;font-size:.82rem;line-height:1.6}
+pre.syn{background:#232B24}
+.scroll{overflow-x:auto}
+table.res{border-collapse:collapse;width:100%;font-size:.82rem;margin:2px 0}
+table.res th,table.res td{border:1px solid var(--line);padding:6px 8px;text-align:right}
+table.res th{background:var(--card2);font-weight:600}
+table.res td{font-family:ui-monospace,Consolas,monospace;direction:ltr;text-align:left}
+p.msg{margin:0;background:var(--tan);border:1px solid #E4D9BE;border-radius:10px;padding:8px 10px;font-size:.84rem}
+p.expl{margin:12px 0 0;font-size:.92rem;color:var(--ink);border-inline-start:3px solid var(--hub);padding-inline-start:10px}
+footer{color:var(--ink2);font-size:.82rem;text-align:center;padding:20px 12px 40px}
+@media(max-width:480px){pre{font-size:.76rem}}
+</style>
+<link rel="stylesheet" href="../hub-study.css?v=23"/>
+</head>
+<body>
+<a class="back" href="../../"><span dir="ltr">← دافور</span></a>
+<header class="hero">
+  <h1>كل أوامر SQL في المادة</h1>
+  <p>كل أمر ظهر في محاضرات الداتابيز والسكشن والواجبات، بالصيغة ومثال على جداول الطلبة والكورسات والتسجيل، وبالناتج اللي بيطلعه.</p>
+</header>
+<nav class="tabs" id="tabs">
+<button class="tabbtn on" data-t="sel" type="button">أساسيات الاستعلام</button><button class="tabbtn" data-t="alias" type="button">الأسماء البديلة (Aliases)</button><button class="tabbtn" data-t="filt" type="button">التصفية</button><button class="tabbtn" data-t="sort" type="button">الترتيب</button><button class="tabbtn" data-t="agg" type="button">الدوال التجميعية</button><button class="tabbtn" data-t="grp" type="button">التجميع</button><button class="tabbtn" data-t="join" type="button">الربط</button><button class="tabbtn" data-t="dml" type="button">تعديل البيانات</button><button class="tabbtn" data-t="ddl" type="button">البنية والقيود</button>
+</nav>
+<main>
+<section class="pane on" id="p-sel">
+<article class="card cmd" id="sel-1">
+  <h3><span class="num">1</span> جلب كل الأعمدة <span class="en">SELECT *</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT * FROM Students;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT * FROM Students;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentID</th><th>StudentName</th><th>Age</th><th>City</th></tr></thead><tbody><tr><td>1</td><td>Ahmed</td><td>20</td><td>Cairo</td></tr><tr><td>2</td><td>Mona</td><td>22</td><td>Giza</td></tr><tr><td>3</td><td>Ali</td><td>19</td><td>Cairo</td></tr></tbody></table></div>
+  <p class="expl">النجمة معناها «هات كل الأعمدة». أسهل أمر في المادة وأكتر واحد بيجي في أول سؤال، بس في الامتحان لو طلب أعمدة معينة متكتبش النجمة.</p>
+</article>
+<article class="card cmd" id="sel-2">
+  <h3><span class="num">2</span> جلب أعمدة معينة <span class="en">SELECT column list</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT StudentName, Age FROM Students;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT StudentName, Age
+FROM Students;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>Age</th></tr></thead><tbody><tr><td>Ahmed</td><td>20</td></tr><tr><td>Mona</td><td>22</td></tr><tr><td>Ali</td><td>19</td></tr></tbody></table></div>
+  <p class="expl">بتحدد الأعمدة بالاسم وبالترتيب اللي تكتبه، والترتيب في الناتج بيمشي زي ما كتبته مش زي الجدول.</p>
+</article>
+<article class="card cmd" id="sel-3">
+  <h3><span class="num">3</span> إزالة التكرار <span class="en">SELECT DISTINCT</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT DISTINCT City FROM Students;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT DISTINCT City
+FROM Students;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>City</th></tr></thead><tbody><tr><td>Cairo</td></tr><tr><td>Giza</td></tr></tbody></table></div>
+  <p class="expl">DISTINCT بيشيل الصفوف المكررة في الأعمدة اللي اخترتها. القاهرة متكررة مرتين فبتظهر مرة واحدة. لو حطيت DISTINCT على أكتر من عمود، التكرار بيتحسب على مجموعهم.</p>
+</article>
+<article class="card cmd" id="sel-4">
+  <h3><span class="num">4</span> أول عدد من الصفوف <span class="en">SELECT TOP n</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT TOP 3 * FROM Students;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT TOP 2 StudentName, Age
+FROM Students;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>Age</th></tr></thead><tbody><tr><td>Ahmed</td><td>20</td></tr><tr><td>Mona</td><td>22</td></tr></tbody></table></div>
+  <p class="expl">TOP في SQL Server بترجع أول عدد صفوف. من غير ORDER BY الترتيب مش مضمون، فالأصح تكتب ORDER BY معاها لو الناتج مهم.</p>
+</article>
+</section><section class="pane" id="p-alias">
+<article class="card cmd" id="alias-1">
+  <h3><span class="num">1</span> اسم بديل للعمود <span class="en">Column alias (AS)</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT StudentName AS Name, Age AS Years FROM Students;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT StudentName AS Name, Age AS Years
+FROM Students;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>Name</th><th>Years</th></tr></thead><tbody><tr><td>Ahmed</td><td>20</td></tr><tr><td>Mona</td><td>22</td></tr><tr><td>Ali</td><td>19</td></tr></tbody></table></div>
+  <p class="expl">AS بتغيّر اسم العمود في الناتج بس، مش في الجدول. الاسم لو فيه مسافة يتحط بين أقواس مربعة أو علامات تنصيص. والكلمة AS نفسها اختيارية.</p>
+</article>
+<article class="card cmd" id="alias-2">
+  <h3><span class="num">2</span> اسم بديل للجدول <span class="en">Table alias</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT s.StudentName FROM Students AS s;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT s.StudentName, s.City
+FROM Students AS s;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>City</th></tr></thead><tbody><tr><td>Ahmed</td><td>Cairo</td></tr><tr><td>Mona</td><td>Giza</td></tr><tr><td>Ali</td><td>Cairo</td></tr></tbody></table></div>
+  <p class="expl">اسم بديل للجدول نفسه، وبيفيد جداً في الربط لما تكتب s.StudentID بدل Students.StudentID. ده اللي بيخلي سؤال الربط التلات جداول مقروء.</p>
+</article>
+<article class="card cmd" id="alias-3">
+  <h3><span class="num">3</span> ليه الاسم البديل موجود <span class="en">Why aliases exist</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT StudentName AS Student, Age AS Years FROM Students;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT StudentName AS Student, Age AS Years, City AS Town
+FROM Students;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>Student</th><th>Years</th><th>Town</th></tr></thead><tbody><tr><td>Ahmed</td><td>20</td><td>Cairo</td></tr><tr><td>Mona</td><td>22</td><td>Giza</td></tr><tr><td>Ali</td><td>19</td><td>Cairo</td></tr></tbody></table></div>
+  <p class="expl">الاسم البديل بيغيّر عنوان العمود في الناتج بس، الجدول نفسه ما بيتغيرش. الفايدة إن التقرير يطلع بعنوان مفهوم بدل اسم عمود خام. من غيره الناتج بيطلع بعنوان العمود الأصلي، ولو العمود محسوب بيطلع (No column name) وده اللي بيخلي الشكل غير مقروء.</p>
+</article>
+<article class="card cmd" id="alias-4">
+  <h3><span class="num">4</span> اسم بديل لنتيجة دالة <span class="en">Alias on an aggregate</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT COUNT(*) AS Students, AVG(Grade) AS AvgGrade FROM Enrollments;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT CourseID, COUNT(*) AS Students, AVG(Grade) AS AvgGrade
+FROM Enrollments
+GROUP BY CourseID;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>CourseID</th><th>Students</th><th>AvgGrade</th></tr></thead><tbody><tr><td>101</td><td>2</td><td>92.5</td></tr><tr><td>102</td><td>1</td><td>85</td></tr></tbody></table></div>
+  <p class="expl">من غير AS، العمود المحسوب بيطلع من غير اسم خالص، ومينفعش ترتب بيه ولا تعرضه في تقرير. سؤال الامتحان لما يقول «using suitable column aliases» بيقصد السطر ده بالظبط.</p>
+</article>
+<article class="card cmd" id="alias-5">
+  <h3><span class="num">5</span> الاسم البديل في الربط <span class="en">Alias inside a JOIN</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT s.StudentName, c.CourseName FROM Students s JOIN Enrollments e ON s.StudentID=e.StudentID JOIN Courses c ON e.CourseID=c.CourseID;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT s.StudentName, c.CourseName, e.Grade
+FROM Students s
+JOIN Enrollments e ON s.StudentID = e.StudentID
+JOIN Courses c     ON e.CourseID  = c.CourseID;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>CourseName</th><th>Grade</th></tr></thead><tbody><tr><td>Ahmed</td><td>Database</td><td>90</td></tr><tr><td>Ahmed</td><td>Python</td><td>85</td></tr><tr><td>Mona</td><td>Database</td><td>95</td></tr></tbody></table></div>
+<p class="msg">وبدون اسم بديل للجدول، نفس الاستعلام لازم يتكتب فيه اسم الجدول كامل كل مرة، والعمود المشترك StudentID بيبقى غامض والاستعلام يفشل بـ Ambiguous column name.</p>
+  <p class="expl">في الربط الاسم البديل مش رفاهية: من غيره لازم تكتب Students.StudentID و Enrollments.StudentID كل مرة، والاستعلام يبقى طويل وسهل الغلط. الأهم إن StudentID موجود في جدولين، فلو كتبته من غير اسم الجدول هيبقى غامض والـ SQL Server هيرفضه.</p>
+</article>
+<article class="card cmd" id="alias-6">
+  <h3><span class="num">6</span> إيه اللي بيتكسر من غير الاسم البديل <span class="en">What breaks without it</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT StudentID FROM Students JOIN Enrollments ON Students.StudentID = Enrollments.StudentID;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT StudentID  -- خطأ: العمود موجود في الجدولين
+FROM Students JOIN Enrollments
+  ON Students.StudentID = Enrollments.StudentID;</code></pre>
+  <p class="lbl">الناتج</p>
+  <p class="msg">Ambiguous column name 'StudentID'.|السبب: العمود موجود في الجدولين فمش عارف تجيب أنهي واحد</p>
+  <p class="expl">ده الفرق العملي: في الربط، العمود المشترك لازم يتكتب باسم الجدول أو باسمه البديل، وإلا الاستعلام بيفشل برسالة Ambiguous column name. ولو كتبت اسم بديل للجدول ونسيت تستخدمه، نفس الغلط بيرجع.</p>
+</article>
+</section><section class="pane" id="p-filt">
+<article class="card cmd" id="filt-1">
+  <h3><span class="num">1</span> شرط يساوي <span class="en">WHERE =</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT * FROM Students WHERE City = 'Cairo';</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT StudentName, City
+FROM Students
+WHERE City = 'Cairo';</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>City</th></tr></thead><tbody><tr><td>Ahmed</td><td>Cairo</td></tr><tr><td>Ali</td><td>Cairo</td></tr></tbody></table></div>
+  <p class="expl">WHERE بتفلتر الصفوف. النص بين علامات تنصيص مفردة، والأرقام من غيرها. علامة = في SQL معناها مقارنة مش إسناد.</p>
+</article>
+<article class="card cmd" id="filt-2">
+  <h3><span class="num">2</span> أكبر وأصغر <span class="en">WHERE &gt; &lt; &gt;= &lt;=</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT * FROM Students WHERE Age &gt;= 20;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT StudentName, Age
+FROM Students
+WHERE Age &gt;= 20;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>Age</th></tr></thead><tbody><tr><td>Ahmed</td><td>20</td></tr><tr><td>Mona</td><td>22</td></tr></tbody></table></div>
+  <p class="expl">المقارنات: &gt; أكبر، &lt; أصغر، &gt;= أكبر أو يساوي، &lt;= أصغر أو يساوي، &lt;&gt; أو != لا يساوي.</p>
+</article>
+<article class="card cmd" id="filt-3">
+  <h3><span class="num">3</span> شرطان مع بعض <span class="en">AND</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT * FROM Students WHERE City = 'Cairo' AND Age &gt; 19;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT StudentName, Age, City
+FROM Students
+WHERE City = 'Cairo' AND Age &gt; 19;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>Age</th><th>City</th></tr></thead><tbody><tr><td>Ahmed</td><td>20</td><td>Cairo</td></tr></tbody></table></div>
+  <p class="expl">AND معناها لازم الشرطين يتحققوا مع بعض. لو واحد بس اتحقق الصف مبيظهرش.</p>
+</article>
+<article class="card cmd" id="filt-4">
+  <h3><span class="num">4</span> أي شرط <span class="en">OR</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT * FROM Students WHERE City = 'Giza' OR Age = 19;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT StudentName, Age, City
+FROM Students
+WHERE City = 'Giza' OR Age = 19;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>Age</th><th>City</th></tr></thead><tbody><tr><td>Mona</td><td>22</td><td>Giza</td></tr><tr><td>Ali</td><td>19</td><td>Cairo</td></tr></tbody></table></div>
+  <p class="expl">OR معناها يكفي شرط واحد. خد بالك: AND أقوى من OR في التنفيذ، فلو خلطت الاتنين حط الأقواس.</p>
+</article>
+<article class="card cmd" id="filt-5">
+  <h3><span class="num">5</span> نفي الشرط <span class="en">NOT</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT * FROM Students WHERE NOT City = 'Cairo';</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT StudentName, City
+FROM Students
+WHERE NOT City = 'Cairo';</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>City</th></tr></thead><tbody><tr><td>Mona</td><td>Giza</td></tr></tbody></table></div>
+  <p class="expl">NOT بتقلب الشرط. نفس نتيجة &lt;&gt; بالظبط في حالة المقارنة الواحدة.</p>
+</article>
+<article class="card cmd" id="filt-6">
+  <h3><span class="num">6</span> بين قيمتين <span class="en">BETWEEN</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT * FROM Students WHERE Age BETWEEN 19 AND 21;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT StudentName, Age
+FROM Students
+WHERE Age BETWEEN 19 AND 21;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>Age</th></tr></thead><tbody><tr><td>Ahmed</td><td>20</td></tr><tr><td>Ali</td><td>19</td></tr></tbody></table></div>
+  <p class="expl">BETWEEN بتشمل الطرفين. نفس معنى Age &gt;= 19 AND Age &lt;= 21، بس أقصر. وبتشتغل مع التواريخ والنصوص كمان.</p>
+</article>
+<article class="card cmd" id="filt-7">
+  <h3><span class="num">7</span> ضمن قائمة قيم <span class="en">IN</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT * FROM Students WHERE City IN ('Cairo','Giza');</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT StudentName, City
+FROM Students
+WHERE City IN ('Cairo', 'Giza');</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>City</th></tr></thead><tbody><tr><td>Ahmed</td><td>Cairo</td></tr><tr><td>Mona</td><td>Giza</td></tr><tr><td>Ali</td><td>Cairo</td></tr></tbody></table></div>
+  <p class="expl">IN معناها القيمة في القائمة. بديل مختصر لسلسلة OR متكررة، وبتقبل أرقام أو نصوص.</p>
+</article>
+<article class="card cmd" id="filt-8">
+  <h3><span class="num">8</span> بحث بنمط <span class="en">LIKE</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT * FROM Students WHERE StudentName LIKE 'A%';</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT StudentName
+FROM Students
+WHERE StudentName LIKE 'A%';</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th></tr></thead><tbody><tr><td>Ahmed</td></tr><tr><td>Ali</td></tr></tbody></table></div>
+  <p class="expl">LIKE بتبحث بنمط: % معناها أي عدد حروف، _ معناها حرف واحد. 'A%' يعني يبدأ بحرف A، '%a%' يعني فيه a في أي مكان.</p>
+</article>
+<article class="card cmd" id="filt-9">
+  <h3><span class="num">9</span> قيمة فاضية <span class="en">IS NULL</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT * FROM Enrollments WHERE Grade IS NULL;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT EnrollmentID, StudentID, Grade
+FROM Enrollments
+WHERE Grade IS NULL;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>EnrollmentID</th><th>StudentID</th><th>Grade</th></tr></thead><tbody><tr><td>(لا صفوف — كل الدرجات مسجلة)</td></tr></tbody></table></div>
+  <p class="expl">NULL مش قيمة، فمينفعش تكتب = NULL. لازم IS NULL أو IS NOT NULL. دي نقطة بتتسأل كتير في الامتحان.</p>
+</article>
+<article class="card cmd" id="filt-10">
+  <h3><span class="num">10</span> قيمة مش فاضية <span class="en">IS NOT NULL</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT * FROM Enrollments WHERE Grade IS NOT NULL;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT EnrollmentID, Grade
+FROM Enrollments
+WHERE Grade IS NOT NULL;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>EnrollmentID</th><th>Grade</th></tr></thead><tbody><tr><td>1</td><td>90</td></tr><tr><td>2</td><td>85</td></tr><tr><td>3</td><td>95</td></tr></tbody></table></div>
+  <p class="expl">عكس IS NULL: بترجع الصفوف اللي فيها قيمة فعلاً.</p>
+</article>
+</section><section class="pane" id="p-sort">
+<article class="card cmd" id="sort-1">
+  <h3><span class="num">1</span> ترتيب تصاعدي <span class="en">ORDER BY ASC</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT * FROM Students ORDER BY Age;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT StudentName, Age
+FROM Students
+ORDER BY Age;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>Age</th></tr></thead><tbody><tr><td>Ali</td><td>19</td></tr><tr><td>Ahmed</td><td>20</td></tr><tr><td>Mona</td><td>22</td></tr></tbody></table></div>
+  <p class="expl">ASC هي الافتراضي فمش لازم تكتبها. الترتيب بيجي آخر الاستعلام بعد WHERE.</p>
+</article>
+<article class="card cmd" id="sort-2">
+  <h3><span class="num">2</span> ترتيب تنازلي <span class="en">ORDER BY DESC</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT * FROM Students ORDER BY Age DESC;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT StudentName, Age
+FROM Students
+ORDER BY Age DESC;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>Age</th></tr></thead><tbody><tr><td>Mona</td><td>22</td></tr><tr><td>Ahmed</td><td>20</td></tr><tr><td>Ali</td><td>19</td></tr></tbody></table></div>
+  <p class="expl">DESC بتقلب الترتيب. في أسئلة الامتحان بتتكتب «Sort ... in descending order» ودي إشارتها.</p>
+</article>
+<article class="card cmd" id="sort-3">
+  <h3><span class="num">3</span> ترتيب بأكتر من عمود <span class="en">ORDER BY multiple columns</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT * FROM Students ORDER BY City, Age DESC;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT StudentName, City, Age
+FROM Students
+ORDER BY City ASC, Age DESC;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>City</th><th>Age</th></tr></thead><tbody><tr><td>Ahmed</td><td>Cairo</td><td>20</td></tr><tr><td>Ali</td><td>Cairo</td><td>19</td></tr><tr><td>Mona</td><td>Giza</td><td>22</td></tr></tbody></table></div>
+  <p class="expl">بيترتب بالعمود الأول، ولو فيه تعادل بيستخدم التاني. في المثال: القاهرة الأول (أبجدي)، وجواها الأكبر سناً الأول.</p>
+</article>
+<article class="card cmd" id="sort-4">
+  <h3><span class="num">4</span> ترتيب باسم بديل <span class="en">ORDER BY alias</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT StudentName AS Name, Age FROM Students ORDER BY Name;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT StudentName AS Name, Age
+FROM Students
+ORDER BY Name;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>Name</th><th>Age</th></tr></thead><tbody><tr><td>Ahmed</td><td>20</td></tr><tr><td>Ali</td><td>19</td></tr><tr><td>Mona</td><td>22</td></tr></tbody></table></div>
+  <p class="expl">في SQL Server ينفع ترتب بالاسم البديل اللي كتبته في SELECT.</p>
+</article>
+</section><section class="pane" id="p-agg">
+<article class="card cmd" id="agg-1">
+  <h3><span class="num">1</span> عدد الصفوف <span class="en">COUNT(*)</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT COUNT(*) FROM Students;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT COUNT(*) AS TotalStudents
+FROM Students;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>TotalStudents</th></tr></thead><tbody><tr><td>3</td></tr></tbody></table></div>
+  <p class="expl">COUNT(*) بتعد كل الصفوف. لو حطيت اسم عمود جواها بتعد الصفوف اللي فيها قيمة مش NULL بس.</p>
+</article>
+<article class="card cmd" id="agg-2">
+  <h3><span class="num">2</span> عدد القيم غير الفاضية <span class="en">COUNT(column)</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT COUNT(Grade) FROM Enrollments;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT COUNT(Grade) AS Graded
+FROM Enrollments;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>Graded</th></tr></thead><tbody><tr><td>3</td></tr></tbody></table></div>
+  <p class="expl">الفرق بينها وبين COUNT(*) إنها بتتجاهل NULL. في جدول فيه درجة فاضية الرقمين هيختلفوا.</p>
+</article>
+<article class="card cmd" id="agg-3">
+  <h3><span class="num">3</span> عدد القيم المختلفة <span class="en">COUNT(DISTINCT column)</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT COUNT(DISTINCT City) FROM Students;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT COUNT(DISTINCT City) AS Cities
+FROM Students;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>Cities</th></tr></thead><tbody><tr><td>2</td></tr></tbody></table></div>
+  <p class="expl">بتعد القيم المختلفة بس. عندنا القاهرة والجيزة = 2، مع إن الطلبة 3.</p>
+</article>
+<article class="card cmd" id="agg-4">
+  <h3><span class="num">4</span> المجموع <span class="en">SUM()</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT SUM(Hours) FROM Courses;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT SUM(Hours) AS TotalHours
+FROM Courses;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>TotalHours</th></tr></thead><tbody><tr><td>9</td></tr></tbody></table></div>
+  <p class="expl">SUM بتجمع الأرقام. بتتجاهل NULL، ولو مفيش صفوف خالص الناتج NULL مش صفر.</p>
+</article>
+<article class="card cmd" id="agg-5">
+  <h3><span class="num">5</span> المتوسط <span class="en">AVG()</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT AVG(Age) FROM Students;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT AVG(Age) AS AvgAge
+FROM Students;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>AvgAge</th></tr></thead><tbody><tr><td>20</td></tr></tbody></table></div>
+  <p class="expl">AVG = المجموع ÷ العدد. (20+22+19)/3 = 20.33 وبتظهر مربعة أو عشرية حسب نوع العمود.</p>
+</article>
+<article class="card cmd" id="agg-6">
+  <h3><span class="num">6</span> أصغر وأكبر قيمة <span class="en">MIN() / MAX()</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT MIN(Age), MAX(Age) FROM Students;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT MIN(Age) AS Youngest, MAX(Age) AS Oldest
+FROM Students;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>Youngest</th><th>Oldest</th></tr></thead><tbody><tr><td>19</td><td>22</td></tr></tbody></table></div>
+  <p class="expl">MIN و MAX بيشتغلوا على الأرقام والتواريخ والنصوص. وبيتجاهلوا NULL برضه.</p>
+</article>
+<article class="card cmd" id="agg-7">
+  <h3><span class="num">7</span> دوال مع بعض في سطر <span class="en">Multiple aggregates</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT COUNT(*), AVG(Grade) FROM Enrollments;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT COUNT(*) AS Cnt, AVG(Grade) AS AvgGrade, MAX(Grade) AS Top
+FROM Enrollments;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>Cnt</th><th>AvgGrade</th><th>Top</th></tr></thead><tbody><tr><td>3</td><td>90</td><td>95</td></tr></tbody></table></div>
+  <p class="expl">ينفع أكتر من دالة تجميعية في نفس الاستعلام، وكل واحدة باسم بديل عشان الناتج يبقى مفهوم.</p>
+</article>
+</section><section class="pane" id="p-grp">
+<article class="card cmd" id="grp-1">
+  <h3><span class="num">1</span> تجميع بعمود <span class="en">GROUP BY</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT City, COUNT(*) FROM Students GROUP BY City;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT City, COUNT(*) AS Students
+FROM Students
+GROUP BY City;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>City</th><th>Students</th></tr></thead><tbody><tr><td>Cairo</td><td>2</td></tr><tr><td>Giza</td><td>1</td></tr></tbody></table></div>
+  <p class="expl">GROUP BY بتقسم الصفوف لمجموعات حسب قيمة العمود، وكل دالة تجميعية بتتحسب جوه كل مجموعة لوحدها.</p>
+</article>
+<article class="card cmd" id="grp-2">
+  <h3><span class="num">2</span> تجميع بأكتر من عمود <span class="en">GROUP BY multiple columns</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT StudentID, CourseID, COUNT(*) FROM Enrollments GROUP BY StudentID, CourseID;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT StudentID, CourseID, AVG(Grade) AS AvgGrade
+FROM Enrollments
+GROUP BY StudentID, CourseID;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentID</th><th>CourseID</th><th>AvgGrade</th></tr></thead><tbody><tr><td>1</td><td>101</td><td>90</td></tr><tr><td>1</td><td>102</td><td>85</td></tr><tr><td>2</td><td>101</td><td>95</td></tr></tbody></table></div>
+  <p class="expl">لما تجمّع بعمودين، المجموعة بتبقى كل تركيبة منهم. وكل عمود في SELECT لازم يكون في GROUP BY أو جوه دالة تجميعية.</p>
+</article>
+<article class="card cmd" id="grp-3">
+  <h3><span class="num">3</span> تصفية المجموعات <span class="en">HAVING</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT CourseID, COUNT(*) FROM Enrollments GROUP BY CourseID HAVING COUNT(*) &gt; 1;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT CourseID, COUNT(*) AS Cnt
+FROM Enrollments
+GROUP BY CourseID
+HAVING COUNT(*) &gt; 1;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>CourseID</th><th>Cnt</th></tr></thead><tbody><tr><td>101</td><td>2</td></tr></tbody></table></div>
+  <p class="expl">HAVING بتفلتر المجموعات بعد التجميع، وWHERE بتفلتر الصفوف قبله. الترتيب: WHERE ثم GROUP BY ثم HAVING ثم ORDER BY.</p>
+</article>
+<article class="card cmd" id="grp-4">
+  <h3><span class="num">4</span> HAVING على المتوسط <span class="en">HAVING with AVG</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT CourseID, AVG(Grade) FROM Enrollments GROUP BY CourseID HAVING AVG(Grade) &gt; 88;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT CourseID, AVG(Grade) AS AvgGrade
+FROM Enrollments
+GROUP BY CourseID
+HAVING AVG(Grade) &gt; 88;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>CourseID</th><th>AvgGrade</th></tr></thead><tbody><tr><td>101</td><td>92.5</td></tr></tbody></table></div>
+  <p class="expl">لو حطيت AVG في WHERE هيطلع خطأ، لأن الدوال التجميعية بتتحسب بعد التجميع فمكانها HAVING.</p>
+</article>
+<article class="card cmd" id="grp-5">
+  <h3><span class="num">5</span> اسم بديل للدالة <span class="en">Alias on aggregate</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT CourseID, COUNT(*) AS Students FROM Enrollments GROUP BY CourseID;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT CourseID, COUNT(*) AS Students, AVG(Grade) AS AvgGrade
+FROM Enrollments
+GROUP BY CourseID;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>CourseID</th><th>Students</th><th>AvgGrade</th></tr></thead><tbody><tr><td>101</td><td>2</td><td>92.5</td></tr><tr><td>102</td><td>1</td><td>85</td></tr></tbody></table></div>
+  <p class="expl">سؤال الامتحان بيقول «using suitable column aliases» فاكتب AS. من غيرها الناتج بيطلع بعنوان غريب زي (No column name).</p>
+</article>
+</section><section class="pane" id="p-join">
+<article class="card cmd" id="join-1">
+  <h3><span class="num">1</span> ربط جدولين <span class="en">INNER JOIN</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT * FROM Students INNER JOIN Enrollments ON Students.StudentID = Enrollments.StudentID;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT s.StudentName, e.CourseID
+FROM Students AS s
+INNER JOIN Enrollments AS e
+  ON s.StudentID = e.StudentID;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>CourseID</th></tr></thead><tbody><tr><td>Ahmed</td><td>101</td></tr><tr><td>Ahmed</td><td>102</td></tr><tr><td>Mona</td><td>101</td></tr></tbody></table></div>
+  <p class="expl">INNER JOIN بيرجع الصفوف اللي ليها تطابق في الجدولين بس. شرط الربط بيتكتب بعد ON، وده أهم سطر في السؤال.</p>
+</article>
+<article class="card cmd" id="join-2">
+  <h3><span class="num">2</span> ربط تلات جداول <span class="en">Three-table JOIN</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT * FROM Students s JOIN Enrollments e ON s.StudentID=e.StudentID JOIN Courses c ON e.CourseID=c.CourseID;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT s.StudentName, c.CourseName, e.Grade
+FROM Students AS s
+JOIN Enrollments AS e ON s.StudentID = e.StudentID
+JOIN Courses AS c     ON e.CourseID  = c.CourseID;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>CourseName</th><th>Grade</th></tr></thead><tbody><tr><td>Ahmed</td><td>Database</td><td>90</td></tr><tr><td>Ahmed</td><td>Python</td><td>85</td></tr><tr><td>Mona</td><td>Database</td><td>95</td></tr></tbody></table></div>
+  <p class="expl">الجدول اللي في النص هو حلقة الوصل: Enrollments فيها مفتاحين خارجيين. تربطها بالطلبة مرة وبالكورسات مرة، وتاخد من كل جدول الأعمدة اللي محتاجها.</p>
+</article>
+<article class="card cmd" id="join-3">
+  <h3><span class="num">3</span> ربط مع شرط <span class="en">JOIN + WHERE</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT ... FROM Students s JOIN Enrollments e ON s.StudentID=e.StudentID WHERE e.Grade &gt; 85;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT s.StudentName, c.CourseName, e.Grade
+FROM Students s
+JOIN Enrollments e ON s.StudentID = e.StudentID
+JOIN Courses c     ON e.CourseID  = c.CourseID
+WHERE e.Grade &gt; 85
+ORDER BY e.Grade DESC;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>CourseName</th><th>Grade</th></tr></thead><tbody><tr><td>Mona</td><td>Database</td><td>95</td></tr><tr><td>Ahmed</td><td>Database</td><td>90</td></tr></tbody></table></div>
+  <p class="expl">الشرط العادي بيتحط في WHERE حتى لو الاستعلام فيه JOIN. والترتيب بعد كده بـ ORDER BY على العمود اللي فيه الدرجة.</p>
+</article>
+<article class="card cmd" id="join-4">
+  <h3><span class="num">4</span> ربط مع تجميع <span class="en">JOIN + GROUP BY</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT c.CourseName, COUNT(*) FROM Courses c JOIN Enrollments e ON c.CourseID=e.CourseID GROUP BY c.CourseName;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT c.CourseName, COUNT(*) AS Students, AVG(e.Grade) AS AvgGrade
+FROM Courses AS c
+JOIN Enrollments AS e ON c.CourseID = e.CourseID
+GROUP BY c.CourseName;</code></pre>
+  <p class="lbl">الناتج</p>
+  <div class="scroll"><table class="res"><thead><tr><th>CourseName</th><th>Students</th><th>AvgGrade</th></tr></thead><tbody><tr><td>Database</td><td>2</td><td>92.5</td></tr><tr><td>Python</td><td>1</td><td>85</td></tr></tbody></table></div>
+  <p class="expl">لو محتاج اسم الكورس مع العدّ، لازم تربط الأول وبعدين تجمّع على عمود الاسم.</p>
+</article>
+</section><section class="pane" id="p-dml">
+<article class="card cmd" id="dml-1">
+  <h3><span class="num">1</span> إضافة صف <span class="en">INSERT INTO ... VALUES</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>INSERT INTO Students (StudentID, StudentName, Age, City) VALUES (4, 'Sara', 21, 'Minya');</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>INSERT INTO Students (StudentID, StudentName, Age, City)
+VALUES (4, 'Sara', 21, 'Minya');</code></pre>
+  <p class="lbl">الناتج</p>
+  <p class="msg">1 row affected|الصف بقى موجود في الجدول</p>
+  <p class="expl">INSERT بتضيف صف جديد. بتكتب الأعمدة بالترتيب وبعدها القيم بنفس الترتيب. لو العمود Primary Key و Identity متكتبهوش، قاعدة البيانات بتولّده.</p>
+</article>
+<article class="card cmd" id="dml-2">
+  <h3><span class="num">2</span> إضافة أكتر من صف <span class="en">INSERT multiple rows</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>INSERT INTO Students VALUES (4,'Sara',21,'Minya'), (5,'Omar',23,'Assiut');</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>INSERT INTO Students (StudentID, StudentName, Age, City)
+VALUES (4, 'Sara', 21, 'Minya'),
+       (5, 'Omar', 23, 'Assiut');</code></pre>
+  <p class="lbl">الناتج</p>
+  <p class="msg">2 rows affected|صفين اتضافوا بأمر واحد</p>
+  <p class="expl">في SQL Server ينفع تحط أكتر من مجموعة قيم مفصولة بفاصلة. لو القيم كلها بنفس ترتيب أعمدة الجدول ينفع تسيب أسماء الأعمدة.</p>
+</article>
+<article class="card cmd" id="dml-3">
+  <h3><span class="num">3</span> تعديل صف <span class="en">UPDATE</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>UPDATE Students SET Age = 23 WHERE StudentID = 2;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>UPDATE Students
+SET Age = 23
+WHERE StudentID = 2;</code></pre>
+  <p class="lbl">الناتج</p>
+  <p class="msg">1 row affected|عمر منى بقى 23</p>
+  <p class="expl">UPDATE بتغيّر قيم أعمدة في الصفوف اللي تحقق الشرط. لو نسيت WHERE، التعديل هيمشي على كل الصفوف في الجدول.</p>
+</article>
+<article class="card cmd" id="dml-4">
+  <h3><span class="num">4</span> حذف صفوف <span class="en">DELETE with WHERE</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>DELETE FROM Students WHERE StudentID = 3;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>DELETE FROM Students
+WHERE StudentID = 3;</code></pre>
+  <p class="lbl">الناتج</p>
+  <p class="msg">1 row affected|علي اتشال من الجدول</p>
+  <p class="expl">DELETE بتحذف صفوف كاملة، مش أعمدة. الشرط هو اللي بيحدد مين يتمسح. من غيره الجدول بيفضل موجود وفاضي.</p>
+</article>
+<article class="card cmd" id="dml-5">
+  <h3><span class="num">5</span> حذف كل الصفوف <span class="en">DELETE without WHERE</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>DELETE FROM Students;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>DELETE FROM Students;</code></pre>
+  <p class="lbl">الناتج</p>
+  <p class="msg">3 rows affected|الجدول موجود بس فاضي</p>
+  <p class="expl">DELETE من غير WHERE بتفضي الجدول ويسجل كل صف في الـ log، وده الفرق بينها وبين TRUNCATE.</p>
+</article>
+<article class="card cmd" id="dml-6">
+  <h3><span class="num">6</span> تفريغ الجدول <span class="en">TRUNCATE TABLE</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>TRUNCATE TABLE Students;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>TRUNCATE TABLE Students;</code></pre>
+  <p class="lbl">الناتج</p>
+  <p class="msg">الجدول اتفضى|الهيكل والقيود زي ما هي</p>
+  <p class="expl">TRUNCATE بتشيل كل الصفوف بسرعة وبتحافظ على تعريف الجدول. مينفعش معاها WHERE، وبتمسح الجدول اللي بيتعمله reference من جدول تاني بيرفض العملية.</p>
+</article>
+<article class="card cmd" id="dml-7">
+  <h3><span class="num">7</span> تحديث بأكتر من عمود <span class="en">UPDATE multiple columns</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>UPDATE Students SET Age = 24, City = 'Cairo' WHERE StudentID = 2;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>UPDATE Students
+SET Age = 24, City = 'Cairo'
+WHERE StudentID = 2;</code></pre>
+  <p class="lbl">الناتج</p>
+  <p class="msg">1 row affected|العمودين اتغيروا في نفس الصف</p>
+  <p class="expl">SET بتاخد أكتر من إسناد مفصولين بفاصلة. التغيير بيحصل مرة واحدة على الصف، مش أمر لكل عمود.</p>
+</article>
+</section><section class="pane" id="p-ddl">
+<article class="card cmd" id="ddl-1">
+  <h3><span class="num">1</span> إنشاء قاعدة بيانات <span class="en">CREATE DATABASE</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>CREATE DATABASE UniversityDB;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>CREATE DATABASE UniversityDB;
+GO
+USE UniversityDB;</code></pre>
+  <p class="lbl">الناتج</p>
+  <p class="msg">Commands completed successfully.|قاعدة البيانات اتعملت واتفتحت</p>
+  <p class="expl">CREATE DATABASE بتعمل وعاء جديد. USE بعدها بتخلي الأوامر الجاية تشتغل جواه، وإلا هتشتغل في القاعدة الافتراضية.</p>
+</article>
+<article class="card cmd" id="ddl-2">
+  <h3><span class="num">2</span> إنشاء جدول <span class="en">CREATE TABLE</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>CREATE TABLE Students (StudentID INT PRIMARY KEY, StudentName VARCHAR(50));</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>CREATE TABLE Students (
+  StudentID   INT PRIMARY KEY,
+  StudentName VARCHAR(50) NOT NULL,
+  Age         INT,
+  City        VARCHAR(30)
+);</code></pre>
+  <p class="lbl">الناتج</p>
+  <p class="msg">Commands completed successfully.|الجدول اتعمل بالأعمدة والأنواع دي</p>
+  <p class="expl">CREATE TABLE بترسم شكل البيانات قبل ما تدخلها: اسم كل عمود ونوعه. النوع بيحدد المساحة والقيم المسموحة، والـ INT مش هيقبل نص.</p>
+</article>
+<article class="card cmd" id="ddl-3">
+  <h3><span class="num">3</span> مفتاح أساسي <span class="en">PRIMARY KEY</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>CREATE TABLE Students (StudentID INT PRIMARY KEY, StudentName VARCHAR(50));</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>CREATE TABLE Students (
+  StudentID INT CONSTRAINT PK_Students PRIMARY KEY,
+  StudentName VARCHAR(50)
+);</code></pre>
+  <p class="lbl">الناتج</p>
+  <p class="msg">Commands completed successfully.|StudentID بقى مميز وغير فاضي</p>
+  <p class="expl">المفتاح الأساسي بيمنع التكرار ويمنع NULL، وبكده كل صف ليه هوية. الجدول مسموح له بمفتاح أساسي واحد بس.</p>
+</article>
+<article class="card cmd" id="ddl-4">
+  <h3><span class="num">4</span> مفتاح خارجي <span class="en">FOREIGN KEY</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>FOREIGN KEY (StudentID) REFERENCES Students(StudentID)</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>CREATE TABLE Enrollments (
+  EnrollmentID INT PRIMARY KEY,
+  StudentID INT,
+  CourseID INT,
+  Grade INT,
+  FOREIGN KEY (StudentID) REFERENCES Students(StudentID),
+  FOREIGN KEY (CourseID)  REFERENCES Courses(CourseID)
+);</code></pre>
+  <p class="lbl">الناتج</p>
+  <p class="msg">Commands completed successfully.|مينفعش تسجل طالب مش موجود في Students</p>
+  <p class="expl">المفتاح الخارجي بيربط الجدولين ويحمي العلاقة: قيمة StudentID لازم تكون موجودة في Students. ده اللي بيمنع صف «يتيم» في جدول التسجيل.</p>
+</article>
+<article class="card cmd" id="ddl-5">
+  <h3><span class="num">5</span> شرط على القيمة <span class="en">CHECK</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>CHECK (Age BETWEEN 18 AND 23)</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>CREATE TABLE Students (
+  StudentID INT PRIMARY KEY,
+  Age INT CHECK (Age BETWEEN 18 AND 23)
+);</code></pre>
+  <p class="lbl">الناتج</p>
+  <p class="msg">Commands completed successfully.|أي عمر بره 18-23 هيترفض</p>
+  <p class="expl">CHECK بيحط قاعدة على القيم المقبولة في العمود. لو حاولت تدخل 15، الأمر بيفشل والصف ما بيتضافش.</p>
+</article>
+<article class="card cmd" id="ddl-6">
+  <h3><span class="num">6</span> قيمة افتراضية <span class="en">DEFAULT</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>DEFAULT 'Cairo'</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>CREATE TABLE Students (
+  StudentID INT PRIMARY KEY,
+  City VARCHAR(30) DEFAULT 'Cairo'
+);</code></pre>
+  <p class="lbl">الناتج</p>
+  <p class="msg">Commands completed successfully.|لو مضفتش مدينة، بتتسجل Cairo</p>
+  <p class="expl">DEFAULT بيشتغل لما تتجاهل العمود في INSERT. لو كتبت قيمة، هي اللي بتتسجل والقيمة الافتراضية ما بتستخدمش.</p>
+</article>
+<article class="card cmd" id="ddl-7">
+  <h3><span class="num">7</span> ترقيم تلقائي <span class="en">IDENTITY</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>StudentID INT IDENTITY(1,1) PRIMARY KEY</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>CREATE TABLE Students (
+  StudentID INT IDENTITY(1,1) PRIMARY KEY,
+  StudentName VARCHAR(50)
+);</code></pre>
+  <p class="lbl">الناتج</p>
+  <p class="msg">Commands completed successfully.|الرقم بيتزود لوحده 1،2،3</p>
+  <p class="expl">IDENTITY بيخلي قاعدة البيانات تولّد الرقم بدل ما تكتبه. (1,1) يعني يبدأ من 1 ويزيد 1 كل صف.</p>
+</article>
+<article class="card cmd" id="ddl-8">
+  <h3><span class="num">8</span> إضافة عمود <span class="en">ALTER TABLE ADD</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>ALTER TABLE Students ADD Email VARCHAR(60);</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>ALTER TABLE Students
+ADD Email VARCHAR(60);</code></pre>
+  <p class="lbl">الناتج</p>
+  <p class="msg">Commands completed successfully.|العمود اتضاف وقيمته NULL للصفوف القديمة</p>
+  <p class="expl">ALTER TABLE بتعدل هيكل جدول موجود من غير ما تمسح بياناته. ADD بتضيف عمود جديد.</p>
+</article>
+<article class="card cmd" id="ddl-9">
+  <h3><span class="num">9</span> حذف عمود <span class="en">ALTER TABLE DROP COLUMN</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>ALTER TABLE Students DROP COLUMN Email;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>ALTER TABLE Students
+DROP COLUMN Email;</code></pre>
+  <p class="lbl">الناتج</p>
+  <p class="msg">Commands completed successfully.|العمود وبياناته اتشالوا</p>
+  <p class="expl">DROP COLUMN بتشيل العمود وكل قيمه نهائياً. مش ممكن ترجعها إلا من نسخة احتياطية.</p>
+</article>
+<article class="card cmd" id="ddl-10">
+  <h3><span class="num">10</span> تغيير نوع عمود <span class="en">ALTER TABLE ALTER COLUMN</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>ALTER TABLE Students ALTER COLUMN City VARCHAR(60);</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>ALTER TABLE Students
+ALTER COLUMN City VARCHAR(60) NOT NULL;</code></pre>
+  <p class="lbl">الناتج</p>
+  <p class="msg">Commands completed successfully.|طول العمود اتغير والقيود اتطبقت</p>
+  <p class="expl">ALTER COLUMN بتغيّر نوع العمود أو طوله أو تسمح بـ NULL من عدمه. لو الجدول فيه NULL في العمود، الأمر هيفشل لما تضيف NOT NULL.</p>
+</article>
+<article class="card cmd" id="ddl-11">
+  <h3><span class="num">11</span> حذف جدول <span class="en">DROP TABLE</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>DROP TABLE Students;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>DROP TABLE Enrollments;
+DROP TABLE Students;</code></pre>
+  <p class="lbl">الناتج</p>
+  <p class="msg">Commands completed successfully.|الجدول نفسه اتشال من القاعدة</p>
+  <p class="expl">DROP TABLE بتشيل الجدول بتعريفه وبياناته. لو جدول تاني بيربط بيه بمفتاح خارجي، لازم تمسح التابع الأول.</p>
+</article>
+<article class="card cmd" id="ddl-12">
+  <h3><span class="num">12</span> نسخة من جدول <span class="en">SELECT INTO</span></h3>
+  <p class="lbl">الصيغة</p>
+  <pre class="syn"><code>SELECT * INTO StudentsCopy FROM Students;</code></pre>
+  <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
+  <pre class="codeex"><code>SELECT StudentName, Age
+INTO StudentsCopy
+FROM Students;</code></pre>
+  <p class="lbl">الناتج</p>
+  <p class="msg">Commands completed successfully.|جدول جديد اتعمل بالصفوف دي</p>
+  <p class="expl">SELECT INTO بتعمل جدول جديد من نتيجة استعلام. بتنسخ البيانات، لكن القيود والمفاتيح مش بتنتقل.</p>
+</article>
+</section>
+</main>
+<footer>Made by Baraa Taher · دافور</footer>
+<script>
+(function(){
+  var tabs=document.getElementById('tabs');
+  tabs.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-t]'); if(!b) return;
+    var id=b.getAttribute('data-t');
+    document.querySelectorAll('nav.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});
+    document.querySelectorAll('section.pane').forEach(function(p){p.classList.toggle('on',p.id==='p-'+id)});
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
