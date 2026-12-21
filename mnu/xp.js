@@ -151,7 +151,12 @@
       S.db = m[1].getFirestore(apps[0]);
       S.ready = true;
       onAuth();
-    }).catch(function () {});
+    }).catch(function () {
+      /* the data module never arrived: keep the student signed in on screen
+         instead of falling back to the signed-out wall */
+      S.error = "net"; S.pending = false;
+      try { hydrate(); repaint(); } catch (e) {}
+    });
   }
 
   function user() { try { return (window.MNUAUTH && window.MNUAUTH.user()) ? window.MNUAUTH.user() : null; } catch (e) { return null; } }
@@ -187,7 +192,7 @@
       repaint();
       /* a first document, so the student is on the board straight away */
       if (!d.exists()) flush(true);
-    }).catch(function () { S.error = "read"; hydrate(); });
+    }).catch(function () { S.error = "read"; hydrate(); repaint(); });
   }
 
   function flush(force) {
