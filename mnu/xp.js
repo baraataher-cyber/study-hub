@@ -509,7 +509,9 @@
       try { ready = !!(window.MNUAUTH && window.MNUAUTH.ready && window.MNUAUTH.ready()); } catch (e) {}
       if (u && !S.db) connect();
       onAuth();
-      if ((!u && !ready) && tries++ < 60) { setTimeout(wait, 400); return; }
+      /* keep watching for the session even after the auth module is ready: it is
+         restored a moment later, and the page has already been painted by then */
+      if (!u && tries++ < 75) { setTimeout(wait, 400); return; }
       if (u) { connect(); }
     })();
   }
