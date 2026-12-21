@@ -97,6 +97,9 @@
     ".mnu-pw input{padding-inline-end:64px}",
     ".mnu-eye{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);font-size:10.5px;padding:4px 8px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer}",
     ".mnu-hint{font-size:10px;color:var(--faint);min-height:0}",
+    ".mnu-fmsg{display:none;font-size:10.5px;color:#B4433B;line-height:1.35}",
+    ".mnu-fmsg.on{display:block}",
+    "html[data-theme=dark] .mnu-fmsg{color:#E39A93}",
     ".mnu-f input.mnu-bad{border-color:#B4433B;box-shadow:0 0 0 2px rgba(180,67,59,.12)}",
     ".mnu-go{height:36px;border-radius:9px;background:var(--green);color:#fff;font-size:12.5px;font-weight:500}",
     "html[data-theme=dark] .mnu-go{color:#10201A}",
@@ -140,12 +143,12 @@
         '<p class="mnu-sub" id="mnuSub"></p>' +
         '<div class="mnu-tabs"><button type="button" id="mnuTabIn"></button><button type="button" id="mnuTabUp"></button></div>' +
         '<form class="mnu-f" id="mnuForm" novalidate>' +
-          '<label id="mnuNameL">' + tr("Your name", "اسمك") + '<input id="mnuName" type="text" autocomplete="name"></label>' +
-          '<label>' + tr("Email", "الإيميل") + '<input id="mnuEmail" type="email" autocomplete="email" inputmode="email"></label>' +
+          '<label id="mnuNameL">' + tr("Your name", "اسمك") + '<input id="mnuName" type="text" autocomplete="name"><span class="mnu-fmsg" id="mnuNameMsg" aria-live="polite"></span></label>' +
+          '<label>' + tr("Email", "الإيميل") + '<input id="mnuEmail" type="email" autocomplete="email" inputmode="email"><span class="mnu-fmsg" id="mnuEmailMsg" aria-live="polite"></span></label>' +
           '<label id="mnuPassL">' + tr("Password", "كلمة السر") + '<span class="mnu-pw"><input id="mnuPass" type="password" autocomplete="current-password">' +
             '<button type="button" class="mnu-eye" id="mnuEye" aria-label="' + tr("Show password", "إظهار كلمة السر") + '">' + tr("Show", "إظهار") + '</button></span>' +
-            '<span class="mnu-hint" id="mnuPassHint"></span></label>' +
-          '<label class="mnu-hide" id="mnuPass2L">' + tr("Repeat the password", "كرّر كلمة السر") + '<input id="mnuPass2" type="password" autocomplete="new-password"></label>' +
+            '<span class="mnu-hint" id="mnuPassHint"></span><span class="mnu-fmsg" id="mnuPassMsg" aria-live="polite"></span></label>' +
+          '<label class="mnu-hide" id="mnuPass2L">' + tr("Repeat the password", "كرّر كلمة السر") + '<input id="mnuPass2" type="password" autocomplete="new-password"><span class="mnu-fmsg" id="mnuPass2Msg" aria-live="polite"></span></label>' +
           '<div class="mnu-err" id="mnuErr" role="alert"></div>' +
           '<button type="submit" class="mnu-go" id="mnuGo"></button>' +
           '<button type="button" class="mnu-link" id="mnuForgot"></button>' +
@@ -171,6 +174,7 @@
     $("mnuTabIn").onclick = function () { setMode("in"); };
     $("mnuTabUp").onclick = function () { setMode("up"); };
     $("mnuForm").onsubmit = submit;
+    wireInline();
     $("mnuSignOut").onclick = function () { signOut(); };
     $("mnuGoogle").onclick = doGoogle;
     $("mnuForgot").onclick = function () { setMode("reset"); if ($("mnuEmail")) $("mnuEmail").focus(); };
@@ -187,7 +191,7 @@
       var ar = ($("mnuNameAr").value || "").trim(), en = ($("mnuNameEn").value || "").trim();
       if ((ar && !nameOk(ar)) || (en && !nameOk(en))) {
         var n0 = $("mnuNote");
-        if (n0) n0.textContent = tr("Write your real name — that one is not accepted.", "اكتب اسمك الحقيقي — الاسم ده مش مقبول.");
+        if (n0) n0.textContent = tr("Write your real name — that one is not accepted.", "اكتب اسمك الحقيقي، الاسم ده مش مقبول.");
         return;
       }
       saveNames({ nameAr: ar, nameEn: en }).then(function (ok) {
@@ -219,6 +223,55 @@
       : tr("Sign in so your ticks and progress load on any device.", "سجّل دخول عشان تقدّمك يتحمّل على أي جهاز تفتح منه.");
     $("mnuErr").textContent = "";
     markBad(null);
+    ["mnuNameMsg", "mnuEmailMsg", "mnuPassMsg", "mnuPass2Msg"].forEach(function (k) { fmsg(k, ""); });
+  }
+  /* inline, per-field messages: a student sees what is wrong under the field
+     he just left, not one line at the bottom of the form */
+  function fmsg(id, text) {
+    var el = $(id);
+    if (!el) return;
+    el.textContent = text || "";
+    el.className = "mnu-fmsg" + (text ? " on" : "");
+  }
+  function checkField(which) {
+    var up = S.mode === "up";
+    if (which === "email") {
+      var v = ($("mnuEmail") ? $("mnuEmail").value || "" : "").trim();
+      if (!v) { fmsg("mnuEmailMsg", tr("Type your email.", "اكتب الإيميل.")); return false; }
+      if (!emailOk(v)) { fmsg("mnuEmailMsg", tr("That is not a full address - it needs an @ and a dot after it.", "ده مش إيميل كامل، لازم فيه @ ونقطة بعده.")); return false; }
+      fmsg("mnuEmailMsg", ""); return true;
+    }
+    if (which === "name") {
+      if (!up) return true;
+      var n = ($("mnuName") ? $("mnuName").value || "" : "").trim();
+      if (!n) { fmsg("mnuNameMsg", tr("Write your name.", "اكتب اسمك.")); return false; }
+      if (!nameOk(n)) { fmsg("mnuNameMsg", tr("Write your real name - that one is not accepted.", "اكتب اسمك الحقيقي، الاسم ده مش مقبول.")); return false; }
+      fmsg("mnuNameMsg", ""); return true;
+    }
+    if (which === "pass") {
+      if (!up) return true;
+      var p = $("mnuPass") ? $("mnuPass").value || "" : "";
+      if (!p) { fmsg("mnuPassMsg", tr("Type a password.", "اكتب كلمة سر.")); return false; }
+      if (p.length < 6) { fmsg("mnuPassMsg", tr("At least 6 characters.", "٦ حروف على الأقل.")); return false; }
+      fmsg("mnuPassMsg", ""); return true;
+    }
+    if (which === "pass2") {
+      if (!up) return true;
+      var a = $("mnuPass") ? $("mnuPass").value || "" : "";
+      var b = $("mnuPass2") ? $("mnuPass2").value || "" : "";
+      if (b && a !== b) { fmsg("mnuPass2Msg", tr("The two passwords do not match.", "كلمتين السر مش زي بعض.")); return false; }
+      fmsg("mnuPass2Msg", ""); return true;
+    }
+    return true;
+  }
+  function wireInline() {
+    [["mnuEmail", "email", "mnuEmailMsg"], ["mnuName", "name", "mnuNameMsg"], ["mnuPass", "pass", "mnuPassMsg"], ["mnuPass2", "pass2", "mnuPass2Msg"]].forEach(function (p) {
+      var el = $(p[0]);
+      if (!el || el.getAttribute("data-inline") === "1") return;
+      el.setAttribute("data-inline", "1");
+      el.addEventListener("blur", function () { checkField(p[1]); });
+      el.addEventListener("input", function () { fmsg(p[2], ""); if (p[1] === "pass") fmsg("mnuPass2Msg", ""); });
+    });
   }
   function markBad(id) {
     ["mnuName", "mnuEmail", "mnuPass", "mnuPass2"].forEach(function (k) {
@@ -330,7 +383,7 @@
       return;
     }
     if (up && !name) { markBad("mnuName"); $("mnuErr").textContent = tr("Write your name — the account is saved with it.", "اكتب اسمك — الحساب بيتحفظ بيه."); $("mnuName").focus(); return; }
-    if (up && name && !nameOk(name)) { markBad("mnuName"); $("mnuErr").textContent = tr("Write your real name — that one is not accepted.", "اكتب اسمك الحقيقي — الاسم ده مش مقبول."); $("mnuName").focus(); return; }
+    if (up && name && !nameOk(name)) { markBad("mnuName"); $("mnuErr").textContent = tr("Write your real name — that one is not accepted.", "اكتب اسمك الحقيقي، الاسم ده مش مقبول."); $("mnuName").focus(); return; }
     if (!pass) { markBad("mnuPass"); $("mnuErr").textContent = tr("Type your password.", "اكتب كلمة السر."); $("mnuPass").focus(); return; }
     if (up && pass.length < 6) { markBad("mnuPass"); $("mnuErr").textContent = tr("The password needs at least 6 characters.", "كلمة السر لازم ٦ حروف على الأقل."); $("mnuPass").focus(); return; }
     if (up && pass !== pass2) { markBad("mnuPass2"); $("mnuErr").textContent = tr("The two passwords do not match.", "كلمتين السر مش زي بعض."); $("mnuPass2").focus(); return; }
@@ -443,7 +496,7 @@
   function saveStep() {
     var ar = ($("mnuStepAr").value || "").trim(), en = ($("mnuStepEn").value || "").trim();
     if (!ar && !en) { $("mnuStepErr").textContent = tr("Write your name first.", "اكتب اسمك الأول."); return; }
-    if ((ar && !nameOk(ar)) || (en && !nameOk(en))) { $("mnuStepErr").textContent = tr("Write your real name — that one is not accepted.", "اكتب اسمك الحقيقي — الاسم ده مش مقبول."); return; }
+    if ((ar && !nameOk(ar)) || (en && !nameOk(en))) { $("mnuStepErr").textContent = tr("Write your real name — that one is not accepted.", "اكتب اسمك الحقيقي، الاسم ده مش مقبول."); return; }
     $("mnuStepSave").disabled = true;
     saveNames({ nameAr: ar, nameEn: en }).then(function (ok) {
       $("mnuStepSave").disabled = false;
