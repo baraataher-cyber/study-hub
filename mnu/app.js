@@ -458,8 +458,8 @@
       return '<button class="card subj-row" data-go="subject/' + s.id + '">' +
         '<span class="sr-ico">' + I.book + "</span>" +
         '<span class="sr-main"><b>' + T(s.name) + "</b><i>" + n.l + (ar ? " محاضرة" : " lectures") + " · " + n.sec + (ar ? " سكشن" : " sections") + " · " +
-          (fin ? (ar ? "مكتمل" : "complete") : d + "/" + tot + (ar ? " مكتمل" : " done")) + "</i></span>" +
-        (soonIds[s.id] ? '<span class="sr-tag">' + (ar ? "امتحان قريب" : "exam soon") + "</span>" : "") +
+          (fin ? (ar ? "مكتمل" : "complete") : d + "/" + tot + (ar ? " مكتمل" : " done")) +
+          (soonIds[s.id] ? ' <span class="sr-tag">' + (ar ? "امتحان قريب" : "exam soon") + "</span>" : "") + "</i></span>" +
         '<span class="sr-pct' + (fin ? " done" : "") + '">' + (fin ? (ar ? "مكتمل" : "done") : pct + "%") + "</span>" +
         '<span class="chev">' + I.chev + "</span></button>";
     }).join("");

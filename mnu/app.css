@@ -172,7 +172,7 @@ html[data-theme="dark"] .btn-primary{color:#12201A}
 .bar{height:3px;border-radius:2px;background:var(--line2);overflow:hidden}
 .bar>i{display:block;height:100%;background:var(--green);border-radius:2px}
 /* continue card */
-.continue{display:flex;align-items:center;gap:var(--s4);padding:var(--s3) var(--s4)}
+.continue{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4)}
 .continue .cont-main{flex:1;min-width:0}
 .continue h3{font-size:14.5px;line-height:21px}
 .continue .right{display:flex;gap:var(--s2);flex-wrap:wrap;align-items:center}
@@ -865,7 +865,7 @@ html[dir="rtl"] .arw{transform:scaleX(-1)}
 .subj-row .sr-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .subj-row .sr-main b{font-size:13.5px;font-weight:600;color:var(--ink);line-height:19px}
 .subj-row .sr-main i{font-style:normal;font-size:11.5px;color:var(--muted);line-height:16px}
-.subj-row .sr-tag{font-size:10px;line-height:16px;padding:1px 7px;border-radius:999px;background:var(--tan-fill);color:var(--ink);white-space:nowrap;flex:0 0 auto}
+.subj-row .sr-tag{display:inline-block;font-size:9.5px;line-height:14px;padding:0 6px;border-radius:999px;background:var(--tan-fill);color:var(--ink);white-space:nowrap;vertical-align:1px}
 .subj-row .sr-pct{font-size:11.5px;color:var(--muted);min-width:32px;text-align:center;flex:0 0 auto}
 .subj-row .sr-pct.done{color:var(--green);font-weight:600}
 .subj-row .chev{flex:0 0 auto;color:var(--faint)}
