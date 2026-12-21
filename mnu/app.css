@@ -789,3 +789,6 @@ html[data-theme=dark] .wel-go{color:#10201A}
 
 /* lab run: the cancel button sits under the "running" line */
 .out-cancel{margin-top:10px}
+
+/* the forward arrow is drawn pointing right; in RTL it must point left */
+html[dir="rtl"] .arw{transform:scaleX(-1)}

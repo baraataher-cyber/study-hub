@@ -43,7 +43,7 @@
     file: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>',
     refresh: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/></svg>',
     ext: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v6H4V6h6"/></svg>',
-    arrow: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><polyline points="12 5 19 12 12 19"/></svg>',
+    arrow: '<svg class="arw" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><polyline points="12 5 19 12 12 19"/></svg>',
     chat: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H8l-4 3v-5.5A8 8 0 0 1 4 12a8 8 0 0 1 8-8h1a8 8 0 0 1 8 8z"/><path d="M9 11h6M9 14.5h4"/></svg>',
     send: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><polyline points="13 6 19 12 13 18"/></svg>'
   };
@@ -1167,7 +1167,7 @@
     if (fin && examWhen(fin) < now) return { k: "over", ar: "\u0627\u0646\u062a\u0647\u0649", en: "Over" };
     if (!prac) return null;
     var w = examWhen(prac);
-    if (w < now) return { k: "prac-over", ar: "\u0627\u0646\u062a\u0647\u0649 \u0627\u0644\u0639\u0645\u0644\u064a", en: "Practical over" };
+    if (w < now) return null;  /* a practical that already happened says nothing useful under the title */
     var d = Math.round((Date.parse(cairoDay(w) + "T00:00:00Z") - Date.parse(cairoToday() + "T00:00:00Z")) / 864e5);
     if (d <= 0) return { k: "prac-today", ar: "\u0627\u0644\u0639\u0645\u0644\u064a \u0627\u0644\u0646\u0647\u0627\u0631\u062f\u0629", en: "Practical today" };
     if (d === 1) return { k: "prac-tmr", ar: "\u0627\u0644\u0639\u0645\u0644\u064a \u0628\u0643\u0631\u0629", en: "Practical tomorrow" };
