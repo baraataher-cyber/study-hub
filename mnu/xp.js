@@ -37,7 +37,14 @@
   }
 
   /* ---------- text ---------- */
-  function ar() { return document.documentElement.getAttribute("dir") === "rtl"; }
+  function ar() {
+    /* the stored language is the truth; the DOM attribute can lag the first paint */
+    try {
+      var raw = localStorage.getItem("mnu-hub-v1");
+      if (raw) { var s = JSON.parse(raw); if (s && s.lang) return s.lang !== "en"; }
+    } catch (e) {}
+    return document.documentElement.getAttribute("dir") === "rtl";
+  }
   function t(en, a) { return ar() ? a : en; }
   var AR_D = ["\u0660", "\u0661", "\u0662", "\u0663", "\u0664", "\u0665", "\u0666", "\u0667", "\u0668", "\u0669"];
   function num(n) {
