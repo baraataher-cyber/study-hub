@@ -83,3 +83,7 @@ main small,.wrap small,small.lbl{color:var(--muted)!important}
 .top>*,.hero>*,.band>*{position:relative;z-index:2}
 /* a page's decorative header overlay must not sit on top of its own text */
 .top::before,.top::after,.hero::before,.hero::after,.band::before,.band::after{display:none!important}
+
+/* gradient-clipped headings inside a band would paint their gradient (now green)
+   on a green band and disappear: force the glyph fill back to white */
+.top *,.hero *,.band *,.hdr *{-webkit-text-fill-color:#fff!important}
