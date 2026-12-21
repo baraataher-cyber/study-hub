@@ -107,7 +107,7 @@
     var list = wrong.length
       ? '<div class="qz-review"><h3>' + (ar ? "راجع دول" : "Review these") + "</h3>" + wrong.map(function (it) {
           var k = ITEMS.indexOf(it) + 1;
-          return '<div class="qz-row"><span class="qz-row-n">' + k + "</span><div><b>" + esc(it.q) + "</b><i>" + (ar ? "الصح: " : "Right: ") + esc(it.o[it.a]) + "</i></div></div>";
+          return '<div class="qz-row"><span class="qz-row-n">' + k + "</span><div><b dir=\"auto\">" + esc(it.q) + "</b><i dir=\"auto\">" + (ar ? "الصح: " : "Right: ") + esc(it.o[it.a]) + "</i></div></div>";
         }).join("") + "</div>"
       : '<p class="qz-perfect">' + (ar ? "كلهم صح. مفيش حاجة تراجعها هنا." : "All correct. Nothing to review here.") + "</p>";
     return '<div class="eyebrow">' + (ar ? "ويب · مراجعة" : "WEB · REVISION") + "</div>" +
