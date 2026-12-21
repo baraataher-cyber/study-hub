@@ -27,6 +27,8 @@
       return head + '<div class="card idea-empty">' +
         esc(t("Sign in first, so the suggestion carries your name and I can answer you.",
           "\u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644\u0643 \u0627\u0644\u0623\u0648\u0644\u060c \u0639\u0634\u0627\u0646 \u0627\u0644\u0627\u0642\u062a\u0631\u0627\u062d \u064a\u0648\u0635\u0644 \u0628\u0627\u0633\u0645\u0643 \u0648\u0623\u0642\u062f\u0631 \u0623\u0631\u062f \u0639\u0644\u064a\u0643.")) +
+        '<button type="button" class="btn btn-primary btn-sm idea-signin" onclick="if(window.MNUAUTH)window.MNUAUTH.open()">' +
+          esc(t("Sign in", "\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644")) + "</button>" +
         "</div>";
     }
 

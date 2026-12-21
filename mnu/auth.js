@@ -217,6 +217,7 @@
   function open() {
     injectCss();
     buildDialog();
+    if (!dlgPushed) { try { history.pushState({ mnuDlg: 1 }, ""); dlgPushed = true; } catch (e) {} }
     fillTexts();
     var u = S.user;
     $("mnuForm").className = u ? "mnu-f mnu-hide" : "mnu-f";
@@ -245,7 +246,12 @@
     $("mnuAcctWrap").className = "mnu-wrap on";
     if (!u) setTimeout(function () { var f = $("mnuEmail"); if (f) f.focus(); }, 40);
   }
-  function close() { if ($("mnuAcctWrap")) $("mnuAcctWrap").className = "mnu-wrap"; }
+  var dlgPushed = false;
+  function close(keepEntry) {
+    if ($("mnuAcctWrap")) $("mnuAcctWrap").className = "mnu-wrap";
+    if (dlgPushed) { dlgPushed = false; if (!keepEntry) { try { history.back(); } catch (e) {} } }
+  }
+  window.addEventListener("popstate", function () { if (dlgPushed) close(true); });
 
   function msg(e) {
     var c = (e && e.code) || "";

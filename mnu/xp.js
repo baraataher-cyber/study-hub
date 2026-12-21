@@ -232,7 +232,8 @@
       '<div class="xp-foot">' +
         (signed
           ? '<span class="xp-hint" data-xp-hint>' + esc(t(left + " XP to level " + (lv + 1), "\u0628\u0627\u0642\u064a " + num(left) + " XP \u0644\u0644\u0645\u0633\u062a\u0648\u0649 " + num(lv + 1))) + "</span>"
-          : '<span class="xp-hint">' + esc(t("Sign in so your XP is saved and shows on the board.", "\u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644\u0643 \u0639\u0634\u0627\u0646 \u0646\u0642\u0627\u0637\u0643 \u062a\u062a\u062d\u0641\u0638 \u0648\u062a\u0638\u0647\u0631 \u0641\u064a \u0627\u0644\u0644\u0648\u062d\u0629.")) + "</span>") +
+          : '<span class="xp-hint">' + esc(t("Sign in so your XP is saved and shows on the board.", "\u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644\u0643 \u0639\u0634\u0627\u0646 \u0646\u0642\u0627\u0637\u0643 \u062a\u062a\u062d\u0641\u0638 \u0648\u062a\u0638\u0647\u0631 \u0641\u064a \u0627\u0644\u0644\u0648\u062d\u0629.")) + "</span>" +
+            '<button type="button" class="btn btn-sm xp-signin" onclick="if(window.MNUAUTH)window.MNUAUTH.open()">' + esc(t("Sign in", "\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644")) + "</button>") +
         (opts && opts.board ? "" : '<button class="xp-link" data-go="board">' + esc(t("Progress board", "\u0644\u0648\u062d\u0629 \u0627\u0644\u062a\u0642\u062f\u0645")) + "</button>") +
       "</div>" +
       "</div>";
@@ -266,7 +267,8 @@
   window.MNU_XP_VIEW = function () {
     var signed = !!S.uid;
     var body = !signed
-      ? '<div class="card xp-empty">' + esc(t("Sign in to see the board and start collecting XP.", "\u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644\u0643 \u0639\u0634\u0627\u0646 \u062a\u0634\u0648\u0641 \u0627\u0644\u0644\u0648\u062d\u0629 \u0648\u062a\u0628\u062f\u0623 \u062a\u062c\u0645\u0639 \u0646\u0642\u0627\u0637.")) + "</div>"
+      ? '<div class="card xp-empty">' + esc(t("Sign in to see the board and start collecting XP.", "\u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644\u0643 \u0639\u0634\u0627\u0646 \u062a\u0634\u0648\u0641 \u0627\u0644\u0644\u0648\u062d\u0629 \u0648\u062a\u0628\u062f\u0623 \u062a\u062c\u0645\u0639 \u0646\u0642\u0627\u0637.")) +
+          '<button type="button" class="btn btn-primary btn-sm xp-signin" onclick="if(window.MNUAUTH)window.MNUAUTH.open()">' + esc(t("Sign in", "\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644")) + "</button></div>"
       : (S.loading && !S.board
         ? '<div class="lb-list" data-lb>' + skeleton() + "</div>"
         : (S.board && S.board.length

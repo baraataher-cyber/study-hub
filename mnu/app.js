@@ -584,7 +584,7 @@
     var ar = L() === "ar", id = defaultLabLang(), spec = langSpec(id);
     if (!st.lab) st.lab = { html: D.lab.html, css: D.lab.css };
     var tabs = LAB_LANGS.map(function (l) {
-      return '<button class="lang-tab' + (l.id === id ? " on" : "") + '" data-lang="' + l.id + '">' + l.label + "</button>";
+      return '<button class="lang-tab' + (l.id === id ? " on" : "") + '" data-lang="' + l.id + '"><bdi>' + l.label + "</bdi></button>";
     }).join("");
     var isHtml = id === "html";
     var code = labCode(id);
@@ -605,7 +605,7 @@
       '<div class="lang-tabs">' + tabs + "</div>" +
       '<div class="lab-warn" id="labWarn"></div>' +
       '<div class="lab lab-with-ref">' +
-      '<div class="editor"><div class="ed-top"><div class="dots"><i></i><i></i><i></i></div><span class="file">' + I.file + " " + spec.file + '</span><span class="right">' + spec.label + "</span></div>" +
+      '<div class="editor"><div class="ed-top"><div class="dots"><i></i><i></i><i></i></div><span class="file">' + I.file + " " + spec.file + '</span><span class="right"><bdi>' + spec.label + "</bdi></span></div>" +
       edTabs +
       '<div class="ed-body"><div class="gutter" id="gutter">' + gutter + '</div><textarea class="code-area" id="codeArea" spellcheck="false">' + esc(code) + "</textarea></div>" +
       '<div class="ed-status"><span id="labStatus">' + (ar ? "جاهز" : "Ready") + "</span><span>" + spec.label + '</span><span>UTF-8</span><span class="right" id="lnCount">Ln ' + code.split("\n").length + "</span></div></div>" +
@@ -1484,7 +1484,7 @@
     if (!root) { root = document.createElement("div"); root.id = "chatRoot"; document.body.appendChild(root); }
     chatSeed();
     var authResolved = !!(window.MNUAUTH && window.MNUAUTH.resolved && window.MNUAUTH.resolved());
-    if (authResolved && !signedIn() && st.chat.length) { st.chat = []; st.chatOpen = false; st.chatTyping = false; try { save(); } catch (e) {} }
+    if (authResolved && !signedIn() && st.chat.length > 1) { st.chat = st.chat.slice(0, 1); st.chatTyping = false; try { save(); } catch (e) {} }
     /* A visitor without an account never sees a previous student's chat, even on a
        shared phone: only the greeting is shown until someone signs in. */
     var shownChat = signedIn() ? st.chat : st.chat.slice(0, 1);
@@ -1740,11 +1740,15 @@
   };
 
   /* ---------- first-visit sign-in prompt ---------- */
-  function closeWelcome(seen) {
+  var welPushed = false;
+  function closeWelcome(seen, keepEntry) {
     var w = document.getElementById("welcomeWrap");
     if (w) w.parentNode.removeChild(w);
     if (seen) { st.welcomeSeen = true; save(); }
+    if (welPushed) { welPushed = false; if (!keepEntry) { try { history.back(); } catch (e) {} } }
   }
+  /* Back closes the dialog instead of moving the page behind it. */
+  window.addEventListener("popstate", function () { if (welPushed) closeWelcome(false, true); });
   function showWelcome() {
     if (st.welcomeSeen || signedIn() || document.getElementById("welcomeWrap")) return;
     if (window.MNUAUTH && window.MNUAUTH.configured && !window.MNUAUTH.configured()) return;
@@ -1764,6 +1768,7 @@
         '<button class="wel-skip" id="welSkip">' + (ar ? "كمّل من غير حساب" : "Continue without an account") + "</button>" +
       "</div>";
     document.body.appendChild(w);
+    if (!welPushed) { try { history.pushState({ mnuWel: 1 }, ""); welPushed = true; } catch (e) {} }
     var go = function () { closeWelcome(true); if (window.MNUAUTH) window.MNUAUTH.open(); };
     document.getElementById("welSignIn").onclick = go;
     document.getElementById("welSkip").onclick = function () { closeWelcome(true); };
