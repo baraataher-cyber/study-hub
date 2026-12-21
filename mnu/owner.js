@@ -99,7 +99,9 @@
     const now = Date.now();
     const live = rows.filter(r => r.seen && now - r.seen < LIVE_MS).sort((a, b) => b.seen - a.seen);
     n.textContent = number.format(live.length);
-    box.hidden = !live.length;
+    box.hidden = false;
+    box.classList.toggle('is-empty', !live.length);
+    text('liveLabel', live.length ? 'لايف دلوقتي' : 'مفيش حد لايف دلوقتي');
     if (!who) return;
     who.replaceChildren(...live.map(r => {
       const li = make('li');
