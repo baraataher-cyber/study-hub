@@ -451,15 +451,19 @@
     function block(title, meta, cards) {
       return '<div class="section-head"><h2>' + title + '</h2><span class="meta">' + meta + '</span></div><div class="grid-2 home-sec">' + cards + "</div>";
     }
+    var soonIds = {};
+    upcomingExams().forEach(function (x) { if (x.when - Date.now() < 7 * 864e5) soonIds[x.sid] = true; });
     var subs = D.subjects.map(function (s) {
-      var n = counts(s), d = doneOf(s), tot = n.l + n.sec, fin = contentDone(s);
-      return '<button class="card wide-card" data-go="subject/' + s.id + '">' +
-        '<span class="ico">' + I.book + "</span>" +
-        "<span><h3>" + T(s.name) + "</h3><p>" + n.l + (ar ? " محاضرة" : " lectures") + " \u00b7 " + n.sec + (ar ? " سكشن" : " sections") + " \u00b7 " +
-        (fin ? (ar ? "مكتمل" : "complete") : d + "/" + tot + (ar ? " مكتمل" : " done")) + "</p></span>" +
+      var n = counts(s), d = doneOf(s), tot = n.l + n.sec, fin = contentDone(s), pct = pctOf(s);
+      return '<button class="card subj-row" data-go="subject/' + s.id + '">' +
+        '<span class="sr-ico">' + I.book + "</span>" +
+        '<span class="sr-main"><b>' + T(s.name) + "</b><i>" + n.l + (ar ? " محاضرة" : " lectures") + " · " + n.sec + (ar ? " سكشن" : " sections") + " · " +
+          (fin ? (ar ? "مكتمل" : "complete") : d + "/" + tot + (ar ? " مكتمل" : " done")) + "</i></span>" +
+        (soonIds[s.id] ? '<span class="sr-tag">' + (ar ? "امتحان قريب" : "exam soon") + "</span>" : "") +
+        '<span class="sr-pct' + (fin ? " done" : "") + '">' + (fin ? (ar ? "مكتمل" : "done") : pct + "%") + "</span>" +
         '<span class="chev">' + I.chev + "</span></button>";
     }).join("");
-    var exams = '<button class="card wide-card" data-go="exams"><span class="ico">' + I.cal + "</span><span><h3>" + (ar ? "جدول الامتحانات" : "Exam schedule") + "</h3><p>" + (ar ? "العملي والنهائي، وكشوف المقاعد" : "Practicals, finals and the seating lists") + '</p></span><span class="chev">' + I.chev + "</span></button>";
+    var exams = '<button class="card subj-row exam-row" data-go="exams"><span class="sr-ico">' + I.cal + '</span><span class="sr-main"><b>' + (ar ? "جدول الامتحانات" : "Exam schedule") + "</b><i>" + (ar ? "العملي والنهائي، وكشوف المقاعد" : "Practicals, finals and the seating lists") + '</i></span><span class="chev">' + I.chev + "</span></button>";
     return block(ar ? "المواد" : "SUBJECTS", ar ? "كل مادة وملفاتها" : "Every subject and its files", subs) +
       block(ar ? "الامتحانات" : "EXAMS", ar ? "الجدول" : "The schedule", exams);
   }
@@ -470,7 +474,6 @@
     var week = weekStrip(ar);
     return '<div class="eyebrow">' + (ar ? "ابدأ من هنا" : "STUDY SPACE") + "</div>" +
       '<h1 class="h">' + waveOnce() + esc(T(g)) + '</h1>' +
-      '<p class="sub">' + (ar ? "تحت: امتحانك الجاي، امتى وفين، والباقي عليه كام — وزرار يوديك لمادة الامتحان على طول." : "Below: your next exam, when and where, how long is left, and a button that opens that subject.") + "</p>" +
       nextExamCard(ar) +
       (window.MNU_XP_HOME ? window.MNU_XP_HOME() : "") +
       planCard(ar) +
@@ -1418,11 +1421,66 @@
     if (!s) s = pool.filter(function (x) { return doneOf(x) > 0; })[0] || pool[0];
     var n = counts(s), done = doneOf(s), tot = n.l + n.sec;
     var started = done > 0;
+    var c = contentOf(s);
+
+    function findItem(kind, num) {
+      var list = kind === "L" ? c.lectures : c.sections;
+      for (var i = 0; i < list.length; i++) if (String(list[i].n) === String(num)) return list[i];
+      return null;
+    }
+    function hrefOf(it, kind) {
+      if (!it) return "";
+      if (kind === "S" && it.sum) return it.sum;
+      return it.pdf || it.sum || "";
+    }
+    function labelOf(it, kind) {
+      if (!it) return "";
+      var base = (kind === "L" ? (ar ? "محاضرة " : "Lecture ") : (ar ? "سكشن " : "Section ")) + pad(it.n);
+      var generic = /^(lecture|section) \d+$/i.test(String(it.title || ""));
+      return generic || !it.title ? base : base + " · " + esc(it.title);
+    }
+
+    var last = st.lastMark ? findItem(st.lastMark.kind, st.lastMark.n) : null;
+    var lastKind = st.lastMark ? st.lastMark.kind : "L";
+    var target = null, targetKind = lastKind, note = "", doneAll = false;
+
+    if (last && !isMarked(s.id, lastKind, last.n)) {
+      target = last;
+    } else if (last) {
+      var open = unticked(s);
+      if (open.length) { target = findItem(open[0].kind, open[0].n); targetKind = open[0].kind; note = ar ? "اللي بعدها" : "Next one"; }
+      else doneAll = true;
+    } else {
+      var open0 = unticked(s);
+      if (open0.length) { target = findItem(open0[0].kind, open0[0].n); targetKind = open0[0].kind; }
+      else doneAll = true;
+    }
+
+    var href = target ? hrefOf(target, targetKind) : "";
+    var title, sub, cta;
+    if (doneAll) {
+      title = ar ? "خلصت كل حاجة في " + T(s.short) : "Everything in " + T(s.short) + " is ticked";
+      sub = done + " / " + tot + " " + (ar ? "مكتمل" : "done");
+      cta = '<button class="btn btn-primary btn-sm" data-go="subject/' + s.id + '">' + (ar ? "افتح المادة" : "Open subject") + " " + I.arrow + "</button>";
+    } else if (target) {
+      title = labelOf(target, targetKind);
+      sub = (note ? note + " · " : "") + done + " / " + tot + " " + (ar ? "مكتمل في " + T(s.short) : "done in " + T(s.short));
+      cta = href
+        ? '<a class="btn btn-primary btn-sm" href="' + href + '" target="_blank" rel="noopener">' + (ar ? "افتح الملف" : "Open the file") + " " + I.arrow + "</a>"
+        : '<button class="btn btn-primary btn-sm" data-go="subject/' + s.id + '">' + (ar ? "افتح المادة" : "Open subject") + " " + I.arrow + "</button>";
+    } else {
+      title = ar ? "لسه مبدأتش مذاكرة" : "You have not started yet";
+      sub = ar ? "اختار مادة وابدأ من أول ملف" : "Pick a subject and start with its first file";
+      cta = '<button class="btn btn-primary btn-sm" data-go="subject/' + s.id + '">' + (ar ? "اختار مادة" : "Choose a subject") + " " + I.arrow + "</button>";
+    }
+
     return '<div class="section-head"><h2>' + (ar ? (started ? "كمّل من حيث وقفت" : "ابدأ من هنا") : (started ? "CONTINUE WHERE YOU LEFT OFF" : "START HERE")) + "</h2></div>" +
-      '<div class="card continue"><div><div class="k">' + T(s.name) + " · " + n.l + (ar ? " محاضرة" : " lectures") + " · " + n.sec + (ar ? " سكشن" : " sections") + "</div>" +
-      "<h3>" + done + " / " + tot + " " + (ar ? "مكتمل" : "done") + "</h3>" +
-      '<div class="s">' + (started ? (ar ? "التقدّم اللي علّمته بنفسك" : "Progress you ticked yourself") : faceImg("thinking") + (ar ? "لسه مفيش حاجة متعلّمة" : "Nothing ticked yet")) + "</div></div>" +
-      '<div class="right"><button class="btn btn-primary" data-go="subject/' + s.id + '">' + (ar ? "افتح المادة" : "Open subject") + " " + I.arrow + "</button></div></div>";
+      '<div class="card continue"><div class="cont-main"><div class="k">' + T(s.name) + " · " + n.l + (ar ? " محاضرة" : " lectures") + " · " + n.sec + (ar ? " سكشن" : " sections") + "</div>" +
+      "<h3>" + title + "</h3>" +
+      '<div class="s">' + sub + "</div></div>" +
+      '<div class="right">' + cta +
+        (target && href ? '<button class="btn btn-sm" data-go="subject/' + s.id + '">' + (ar ? "المادة" : "Subject") + "</button>" : "") +
+      "</div></div>";
   }
 
   /* ---------- chat assistant: answers from the site's own data only ---------- */
