@@ -1862,7 +1862,7 @@
     w.innerHTML =
       '<div class="wel-card" role="dialog" aria-modal="true" aria-labelledby="welTitle">' +
         '<button class="wel-x" id="welClose" aria-label="' + (ar ? "إغلاق" : "Close") + '">&times;</button>' +
-        '<div class="wel-mark">MNU</div>' +
+        '<div class="wel-mark"><span lang="ar">دافور</span><span lang="en">DAFOUR</span></div>' +
         '<div class="wel-kicker">' + (ar ? "قبل ما تبدأ" : "BEFORE YOU START") + "</div>" +
         '<h2 id="welTitle">' + (ar ? "سجّل دخولك الأول" : "Sign in first") + "</h2>" +
         '<p class="wel-sub">' + (ar ? "تقدّمك بيتحفظ على حسابك، وتلاقيه على أي جهاز تفتح منه." : "Your progress saves to your account, so it is there on any device you open.") + "</p>" +
