@@ -233,7 +233,22 @@
     S.xp = xp; S.dirty = false; S.lastFlush = now;
     /* the card is the thing he reads: never leave it on an older number */
     if (grew && document.querySelector("[data-xp]")) { try { repaint(); } catch (e) {} }
-    S.fs.setDoc(S.fs.doc(S.db, "mnuXp", S.uid), body, { merge: true }).catch(function () { S.dirty = true; retrySoon(); });
+    /* the write is a max against what the account holds right now, inside a
+       transaction: a second tab that loaded an older number can never pull the
+       account back down */
+    var ref = S.fs.doc(S.db, "mnuXp", S.uid);
+    S.fs.runTransaction(S.db, function (tx) {
+      return tx.get(ref).then(function (cur) {
+        var d = cur.exists() ? (cur.data() || {}) : {};
+        tx.set(ref, {
+          xp: Math.max(Math.max(0, +d.xp || 0), body.xp),
+          t: Math.max(Math.max(0, +d.t || 0), body.t),
+          b: Math.max(Math.max(0, +d.b || 0), body.b),
+          lab: Math.min(40, Math.max(Math.max(0, +d.lab || 0), body.lab)),
+          nameAr: body.nameAr, nameEn: body.nameEn, updatedAt: S.fs.serverTimestamp()
+        }, { merge: true });
+      });
+    }).catch(function () { S.dirty = true; retrySoon(); });
   }
 
   /* ---------- time on the hub ---------- */
