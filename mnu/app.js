@@ -17,6 +17,9 @@
 
   /* ---------- icons ---------- */
   var I = {
+    menu: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+    user: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4S18.3 16.4 19.5 20"/></svg>',
+    close: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     home: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></svg>',
     code: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 7 4 12 9 17"/><polyline points="15 7 20 12 15 17"/></svg>',
     book: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 18.5V5.5"/></svg>',
@@ -160,6 +163,65 @@
   /* The owner area link exists only for the owner's account. No one else gets a
      link to it, and the page itself still checks the account server-side. */
   function isOwnerNow() { try { return !!(window.MNUAUTH && window.MNUAUTH.isOwner && window.MNUAUTH.isOwner()); } catch (e) { return false; } }
+  function phoneMenuEl() {
+    var el = document.getElementById("phoneMenu");
+    if (el) return el;
+    el = document.createElement("div"); el.id = "phoneMenu"; el.className = "phone-menu";
+    document.body.appendChild(el);
+    var sc = document.createElement("div"); sc.id = "pmScrim"; sc.className = "pm-scrim";
+    sc.onclick = closePhoneMenu; document.body.appendChild(sc);
+    return el;
+  }
+  function openPhoneMenu() {
+    var el = document.getElementById("phoneMenu"), sc = document.getElementById("pmScrim");
+    if (el) el.classList.add("open");
+    if (sc) sc.classList.add("open");
+  }
+  function closePhoneMenu() {
+    var el = document.getElementById("phoneMenu"), sc = document.getElementById("pmScrim");
+    if (el) el.classList.remove("open");
+    if (sc) sc.classList.remove("open");
+  }
+  function renderPhoneMenu() {
+    var el = phoneMenuEl(), ar = L() === "ar";
+    var subj = D.subjects.map(function (s) {
+      var pd = practicalDone(s);
+      return '<button class="pm-subj' + (st.route === "subject/" + s.id ? " on" : "") + '" data-go="subject/' + s.id + '"><span>' +
+        (s.id === "prog2" ? T({ en: "Programming 2", ar: "\u0628\u0631\u0645\u062c\u0629 2" }) : T(s.name)) + "</span><b>" +
+        (pd ? (ar ? "\u0645\u0643\u062a\u0645\u0644" : "done") : pctOf(s) + "%") + "</b></button>";
+    }).join("");
+    var nav = [
+      ["home", "home", ar ? "\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629" : "Home"],
+      ["exams", "cal", ar ? "\u0627\u0644\u0627\u0645\u062a\u062d\u0627\u0646\u0627\u062a" : "Exams"],
+      ["lab", "flask", ar ? "\u062c\u0631\u0651\u0628 \u0643\u0648\u062f" : "Try code"],
+      ["board", "board", ar ? "\u0627\u0644\u062a\u0642\u062f\u0651\u0645" : "Progress"],
+      ["ideas", "idea", ar ? "\u0627\u0642\u062a\u0631\u0627\u062d\u0627\u062a" : "Suggestions"]
+    ].map(function (n) {
+      return '<button class="pm-btn' + (st.route === n[0] ? " on" : "") + '" data-go="' + n[0] + '">' + I[n[1]] + "<span>" + n[2] + "</span></button>";
+    }).join("");
+    el.innerHTML =
+      '<div class="pm-head"><span>' + (ar ? "\u0627\u0644\u0642\u0627\u0626\u0645\u0629" : "MENU") + '</span><button class="pm-x" id="pmClose" aria-label="' + (ar ? "\u0642\u0641\u0644" : "Close") + '">' + I.close + "</button></div>" +
+      '<div class="pm-body">' +
+      '<div><div class="pm-lbl">' + (ar ? "\u0631\u0648\u062d \u0644\u064a\u0646" : "GO TO") + '</div><div class="pm-grid">' + nav + "</div></div>" +
+      '<div><div class="pm-lbl">' + (ar ? "\u0627\u0644\u0645\u0648\u0627\u062f" : "SUBJECTS") + '</div><div class="pm-subjlist">' + subj + "</div></div>" +
+      '<div><div class="pm-lbl">' + (ar ? "\u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a" : "SETTINGS") + '</div><div class="pm-grid">' +
+      '<button class="pm-btn" id="pmTheme">' + (st.theme === "dark" ? I.sun : I.moon) + "<span>" + (ar ? "\u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0644\u064a\u0644\u064a" : "Dark mode") + "</span></button>" +
+      '<button class="pm-btn" id="pmLang">' + I.globe + "<span>" + (ar ? "English" : "\u0627\u0644\u0639\u0631\u0628\u064a\u0629") + "</span></button>" +
+      '<button class="pm-btn" id="pmAcct">' + I.user + "<span>" + (signedIn() ? (ar ? "\u062d\u0633\u0627\u0628\u064a" : "My account") : (ar ? "\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644" : "Sign in")) + "</span></button>" +
+      (isOwnerNow() ? '<a class="pm-btn" href="owner.html">' + (ar ? "\u0635\u0641\u062d\u0629 \u0627\u0644\u0645\u0627\u0644\u0643" : "Owner area") + "</a>" : "") +
+      "</div></div>" +
+      '<div class="pm-foot"><b>' + T(D.uni) + "</b><br>" + T(D.faculty) + "<br>" +
+      (signedIn() ? (ar ? "\u0627\u0644\u062a\u0642\u062f\u0651\u0645 \u0645\u062d\u0641\u0648\u0638 \u0639\u0644\u0649 \u062d\u0633\u0627\u0628\u0643." : "Progress saved to your account.") : (ar ? "\u0627\u0644\u062a\u0642\u062f\u0651\u0645 \u0645\u062d\u0641\u0648\u0638 \u0639\u0644\u0649 \u0627\u0644\u062c\u0647\u0627\u0632 \u062f\u0647 \u0628\u0633." : "Progress saved on this device only.")) + "</div>" +
+      "</div>";
+    var cl = document.getElementById("pmClose");
+    if (cl) cl.onclick = closePhoneMenu;
+    var th = document.getElementById("pmTheme");
+    if (th) th.onclick = function () { st.theme = st.theme === "dark" ? "light" : "dark"; applyTheme(); save(); renderTopbar(); renderPhoneMenu(); };
+    var lg = document.getElementById("pmLang");
+    if (lg) lg.onclick = function () { st.lang = st.lang === "ar" ? "en" : "ar"; save(); applyLang(); render(); if (window.MNU_REBUILD_WELCOME) { try { window.MNU_REBUILD_WELCOME(); } catch (e) {} } };
+    var ac = document.getElementById("pmAcct");
+    if (ac) ac.onclick = function () { closePhoneMenu(); if (window.MNUAUTH) window.MNUAUTH.open(); };
+  }
   function layoutChrome() {
     var sb = document.getElementById("sidebar"), main = document.querySelector(".main"), view = document.getElementById("view");
     if (!sb || !main || !view) return;
@@ -180,6 +242,13 @@
     var crumbs = items.map(function (c, i) {
       return (i ? '<span class="sep">' + I.chev + "</span>" : "") + '<span class="' + (i === items.length - 1 ? "cur" : "") + '">' + T(c.t) + "</span>";
     }).join("");
+    if (window.matchMedia("(max-width:700px)").matches) {
+      var last = items[items.length - 1];
+      document.getElementById("topbar").innerHTML = '<div class="crumbs"><span class="cur">' + T(last.t) + '</span></div>' +
+        '<div class="topbar-right"><button class="icon-btn" id="mnuMenuBtn" aria-label="' + (L() === "ar" ? "القائمة" : "Menu") + '">' + I.menu + "</button></div>";
+      document.getElementById("mnuMenuBtn").onclick = openPhoneMenu;
+      return;
+    }
     document.getElementById("topbar").innerHTML =
       '<div class="crumbs">' + crumbs + "</div>" +
       '<div class="topbar-right">' +
@@ -1481,7 +1550,7 @@
   /* ---------- render ---------- */
   function render() {
     var base = st.route.split("/")[0];
-    renderSidebar(); layoutChrome(); renderTopbar();
+    renderSidebar(); layoutChrome(); renderTopbar(); renderPhoneMenu();
     var v = document.getElementById("view");
     if (base === "home") v.innerHTML = viewHome();
     else if (base === "web") v.innerHTML = viewWeb();
@@ -1502,7 +1571,7 @@
     window.scrollTo(0, 0);
   }
 
-  function go(route) { st.route = route; if (route.indexOf("subject/") === 0) st.lastSubject = route.split("/")[1]; save(); if (location.hash !== "#/" + route) location.hash = "#/" + route; else render(); }
+  function go(route) { closePhoneMenu(); st.route = route; if (route.indexOf("subject/") === 0) st.lastSubject = route.split("/")[1]; save(); if (location.hash !== "#/" + route) location.hash = "#/" + route; else render(); }
 
   function wire() {
     document.querySelectorAll("[data-go]").forEach(function (b) {
