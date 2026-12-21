@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>ملخص سكاشن الداتابيز · دافور</title>
+<style>
+:root{--hub:#3B5B4B;--paper:#EFF2EB;--card:#FFFFFF;--card2:#E9EDE3;--line:#D5DCCC;--ink:#1F2A24;--ink2:#41544A;--tan:#F5EFDD}
+*{box-sizing:border-box}
+body{margin:0;max-width:100%;overflow-x:clip;background:var(--paper);color:var(--ink);font-family:"Alexandria","DM Sans",system-ui,sans-serif;line-height:1.75;font-size:16px}
+a.back{display:inline-flex;align-items:center;gap:8px;margin:10px 14px 0;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink2);text-decoration:none;font-size:.9rem}
+header.hero{background:var(--hub);color:#fff;padding:16px 14px 14px;margin-top:8px}
+header.hero h1{margin:0 0 4px;font-size:1.18rem;line-height:1.45}
+header.hero p{margin:0;color:#E7EDE4;font-size:.85rem;line-height:1.7}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding:7px 8px;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(to right,transparent,#000 10px,#000 calc(100% - 10px),transparent);mask-image:linear-gradient(to right,transparent,#000 10px,#000 calc(100% - 10px),transparent)}
+nav.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:6px 12px;font:inherit;font-size:.86rem;margin-inline-end:6px;cursor:pointer}
+nav.tabs button.on{background:var(--hub)!important;border-color:var(--hub)!important;color:#fff!important;font-weight:600}
+main{padding:10px 12px 50px;max-width:900px;margin:0 auto;min-width:0;overflow-x:clip}
+section.pane{display:none} section.pane.on{display:block}
+article.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 14px;margin:12px 0;min-width:0}
+article.card h3{margin:0 0 8px;font-size:1rem;line-height:1.6}
+article.card.warn{background:var(--tan);border-color:#E4D9BE}
+p.arp{margin:8px 0;font-size:.97rem;line-height:1.95}
+p.arp bdi,li bdi{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:none;padding:0;border-radius:0}
+pre{direction:ltr;text-align:left;background:#1B2118;color:#E6EDF3;border-radius:10px;padding:10px 12px;margin:8px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;font-family:ui-monospace,Consolas,monospace;font-size:.82rem;line-height:1.6;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 14px),transparent)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(to right,transparent,#000 8px,#000 calc(100% - 8px),transparent);mask-image:linear-gradient(to right,transparent,#000 8px,#000 calc(100% - 8px),transparent)}
+table.res{border-collapse:collapse;width:100%;font-size:.8rem;margin:2px 0;direction:ltr}
+table.res th,table.res td{border:1px solid var(--line);padding:5px 7px;text-align:left;white-space:nowrap}
+table.res th{background:var(--card2);font-weight:600}
+table.res.map td:first-child{font-family:inherit;direction:rtl;text-align:right;white-space:normal}
+ul{margin:6px 0;padding-inline-start:20px}
+li{margin:5px 0;font-size:.95rem;line-height:1.9}
+
+p.note{margin-top:10px;font-size:.85rem;color:var(--ink2);border-top:1px solid var(--line);padding-top:8px}
+footer{color:var(--ink2);font-size:.82rem;text-align:center;padding:20px 12px 40px}
+</style>
+<link rel="stylesheet" href="../hub-study.css?v=26"/>
+</head>
+<body>
+<a class="back" href="../../"><span dir="ltr">← دافور</span></a>
+<header class="hero">
+  <h1>ملخص سكاشن الداتابيز</h1>
+  <p>خمس سكاشن: القراءة والتصفية، التعديل، الدوال والتجميع، الربط، وALTER — كل أمر بكوده وبشرحه بالمصري.</p>
+</header>
+<nav class="tabs" id="tabs"><button class="tabbtn on" data-t="s1" type="button">SELECT &amp; التصفية</button><button class="tabbtn" data-t="s2" type="button">DML</button><button class="tabbtn" data-t="s3" type="button">الدوال والتجميع</button><button class="tabbtn" data-t="s4" type="button">INNER JOIN</button><button class="tabbtn" data-t="s5" type="button">ALTER (DDL)</button><button class="tabbtn" data-t="quick" type="button">مراجعة سريعة</button></nav>
+<main><section class="pane on" id="p-s1"><article class="card"><h3>الفكرة</h3><p class="arp" dir="rtl">تخيّل إن جدول <bdi dir="ltr">Customers</bdi> عبارة عن ورقة فيها بيانات العملاء. أمر <bdi dir="ltr">SELECT</bdi> بيحدد الأعمدة اللي عايز تشوفها، و<bdi dir="ltr">WHERE</bdi> بيحدد الصفوف اللي عايز تظهر.</p><p class="arp" dir="rtl">يعني:</p><p class="arp" dir="rtl"><bdi dir="ltr">SELECT</bdi> بيختار الأعمدة.</p><p class="arp" dir="rtl"><bdi dir="ltr">WHERE</bdi> بيختار الصفوف.</p><p class="arp" dir="rtl"><bdi dir="ltr">DISTINCT</bdi> بيمنع تكرار القيم في النتيجة.</p></article><article class="card"><h3><bdi dir="ltr">SELECT</bdi> — اختيار الأعمدة</h3><p class="arp" dir="rtl">بيجيب اسم العميل والمدينة بس.</p><pre dir="ltr"><code>SELECT CustomerName, City
+FROM Customers;</code></pre></article><article class="card"><h3><bdi dir="ltr">SELECT</bdi> * — كل الأعمدة</h3><p class="arp" dir="rtl">النجمة معناها كل الأعمدة.</p><pre dir="ltr"><code>SELECT *
+FROM Customers;</code></pre></article><article class="card"><h3><bdi dir="ltr">DISTINCT</bdi> — منع التكرار</h3><p class="arp" dir="rtl">النتيجة: <bdi dir="ltr">Egypt, Germany, France</bdi>، كل دولة مرة واحدة.</p><pre dir="ltr"><code>SELECT DISTINCT Country
+FROM Customers;</code></pre></article><article class="card"><h3><bdi dir="ltr">WHERE</bdi> — تصفية الصفوف</h3><p class="arp" dir="rtl">النتيجة: <bdi dir="ltr">Hans</bdi> و<bdi dir="ltr">Anna</bdi>.</p><pre dir="ltr"><code>SELECT CustomerName, Country
+FROM Customers
+WHERE Country = 'Germany';</code></pre></article><article class="card"><h3><bdi dir="ltr">Comparison operators</bdi> — المقارنة</h3><p class="arp" dir="rtl">النتيجة: <bdi dir="ltr">Book, Bag</bdi>.</p><div class="scroll"><table class="res"><thead><tr><th>الرمز</th><th>معناه</th></tr></thead><tbody><tr><td>=</td><td>يساوي</td></tr><tr><td>&gt;</td><td>أكبر من</td></tr><tr><td>&lt;</td><td>أصغر من</td></tr><tr><td>&gt;=</td><td>أكبر من أو يساوي</td></tr><tr><td>&lt;=</td><td>أصغر من أو يساوي</td></tr><tr><td>&lt;&gt; أو !=</td><td>لا يساوي</td></tr><tr><td>مثال:</td><td>SQL</td></tr><tr><td>SELECT ProductName</td><td>FROM Products</td></tr><tr><td>WHERE Price &gt;= 20;</td><td></td></tr></tbody></table></div></article><article class="card"><h3><bdi dir="ltr">AND, OR, NOT</bdi> — دمج الشروط</h3><pre dir="ltr"><code>-- AND: الشرطان لازم يتحققوا
+SELECT CustomerName
+FROM Customers
+WHERE Country = 'Egypt'
+AND City = 'Cairo';</code></pre><pre dir="ltr"><code>-- OR: يكفي شرط واحد
+SELECT CustomerName
+FROM Customers
+WHERE Country = 'Egypt'
+OR Country = 'France';</code></pre><pre dir="ltr"><code>-- NOT: عكس الشرط
+SELECT CustomerName
+FROM Customers
+WHERE NOT Country = 'Germany';</code></pre></article><article class="card"><h3><bdi dir="ltr">ORDER BY</bdi> — ترتيب النتائج</h3><p class="arp" dir="rtl">بيرتب حسب الدولة تصاعديًا، ولو فيه تعادل يرتب أسماء العملاء تنازليًا.</p><pre dir="ltr"><code>SELECT CustomerName, Country
+FROM Customers
+ORDER BY Country ASC, CustomerName DESC;</code></pre></article><article class="card"><h3><bdi dir="ltr">LIKE</bdi> — البحث بالنمط</h3><p class="arp" dir="rtl"><bdi dir="ltr">WHERE CustomerName LIKE 'A</bdi>%';</p><p class="arp" dir="rtl">النتيجة: <bdi dir="ltr">Ahmed, Anna</bdi>.</p><div class="scroll"><table class="res"><thead><tr><th>النمط</th><th>معناه</th></tr></thead><tbody><tr><td>'A%'</td><td>يبدأ بـ A</td></tr><tr><td>'%a'</td><td>ينتهي بـ a</td></tr><tr><td>'%r%'</td><td>يحتوي على r</td></tr><tr><td>'_a%'</td><td>الحرف الثاني a</td></tr><tr><td>NOT LIKE 'A%'</td><td>لا يبدأ بـ A</td></tr><tr><td>مثال:</td><td>SQL</td></tr><tr><td>SELECT CustomerName</td><td>FROM Customers</td></tr></tbody></table></div></article><article class="card"><h3><bdi dir="ltr">IN</bdi> — البحث ضمن قائمة</h3><pre dir="ltr"><code>SELECT CustomerName, Country
+FROM Customers
+WHERE Country IN ('Egypt', 'France');</code></pre><div class="scroll"><table class="res"><thead><tr><th>نفس فكرة:</th><th>SQL</th></tr></thead><tbody><tr><td>WHERE Country = 'Egypt'</td><td>OR Country = 'France';</td></tr></tbody></table></div></article><article class="card"><h3><bdi dir="ltr">BETWEEN</bdi> — نطاق بين قيمتين</h3><p class="arp" dir="rtl">النتيجة: <bdi dir="ltr">Book</bdi> بسعر 20.</p><p class="arp" dir="rtl">ملحوظة: الحد الأول والحد الأخير داخلين في النطاق.</p><pre dir="ltr"><code>SELECT ProductName, Price
+FROM Products
+WHERE Price BETWEEN 10 AND 20;</code></pre></article><article class="card warn"><h3>غلطات تتجنبها</h3><ul><li dir="rtl">النصوص بين ' '، لكن الأرقام من غير اقتباس.</li><li dir="rtl"><bdi dir="ltr">DISTINCT</bdi> بيشيل التكرار من النتيجة، مش من الجدول.</li><li dir="rtl"><bdi dir="ltr">AND</bdi> لازم كل شروطه تتحقق، أما <bdi dir="ltr">OR</bdi> فيكفي شرط واحد.</li><li dir="rtl"><bdi dir="ltr">BETWEEN</bdi> شامل الحدين.</li><li dir="rtl"><bdi dir="ltr">LIKE 'A</bdi>%' غير <bdi dir="ltr">LIKE</bdi> '%<bdi dir="ltr">A</bdi>'.</li><li dir="rtl"><bdi dir="ltr">ORDER BY</bdi> بيقدر يرتب بأكتر من عمود، والعمود الأول له الأولوية.</li></ul></article></section><section class="pane" id="p-s2"><article class="card"><h3>الفكرة</h3><p class="arp" dir="rtl">السكشن ده بيتكلم عن التعامل مع البيانات الموجودة: تقراها، تضيف صف، تعدّل صف، أو تحذف صف.</p><p class="arp" dir="rtl">الفرق المهم: أوامر <bdi dir="ltr">DML</bdi> هنا بتتعامل مع البيانات نفسها، مش تصميم الجدول.</p></article><article class="card"><h3><bdi dir="ltr">SELECT</bdi> — قراءة البيانات</h3><p class="arp" dir="rtl">بيقرأ بيانات العملاء.</p><pre dir="ltr"><code>SELECT CustomerName, City
+FROM Customers;</code></pre></article><article class="card"><h3><bdi dir="ltr">INSERT INTO</bdi> — إضافة صف</h3><p class="arp" dir="rtl">بيضيف عميل جديد.</p><p class="arp" dir="rtl">النتيجة حسب الملف: العميل الجديد رقمه 6، و<bdi dir="ltr">Address</bdi> قيمته <bdi dir="ltr">NULL</bdi> لأنه لم يتم تحديده ومسموح بتركه فارغًا.</p><pre dir="ltr"><code>INSERT INTO Customers
+(CustomerName, City, Country)
+VALUES ('Omar', 'Giza', 'Egypt');</code></pre></article><article class="card"><h3><bdi dir="ltr">INSERT INTO</bdi> من غير أسماء الأعمدة</h3><p class="arp" dir="rtl">لازم تكتب قيمة لكل عمود وبنفس ترتيب أعمدة الجدول.</p><pre dir="ltr"><code>INSERT INTO Customers
+VALUES (6, 'Omar', 'Giza', 'Egypt', NULL);</code></pre></article><article class="card"><h3><bdi dir="ltr">NULL</bdi> — قيمة غير موجودة</h3><p class="arp" dir="rtl">النتيجة: <bdi dir="ltr">Sara</bdi> و<bdi dir="ltr">Anna</bdi>.</p><p class="arp" dir="rtl"><bdi dir="ltr">SELECT CustomerName, Address FROM Customers WHERE Address IS NOT NULL</bdi>;</p><pre dir="ltr"><code>SELECT CustomerName, Address
+FROM Customers
+WHERE Address IS NULL;</code></pre><div class="scroll"><table class="res"><thead><tr><th>ولعرض القيم الموجودة:</th><th>SQL</th></tr></thead><tbody></tbody></table></div></article><article class="card"><h3><bdi dir="ltr">UPDATE</bdi> — تعديل البيانات</h3><p class="arp" dir="rtl">النتيجة: مدينة <bdi dir="ltr">Ahmed</bdi> تتغير إلى <bdi dir="ltr">Giza</bdi>.</p><p class="arp" dir="rtl"><bdi dir="ltr">WHERE CustomerName = 'Pierre</bdi>';</p><p class="arp" dir="rtl">النتيجة: حذف صف <bdi dir="ltr">Pierre</bdi> فقط.</p><pre dir="ltr"><code>UPDATE Customers
+SET City = 'Giza'
+WHERE CustomerID = 1;</code></pre><div class="scroll"><table class="res"><thead><tr><th>تقدر تعدل أكتر من عمود:</th><th>SQL</th></tr></thead><tbody><tr><td>UPDATE Customers</td><td>SET City = 'Giza',</td></tr><tr><td>Country = 'Egypt'</td><td>WHERE CustomerID = 1;</td></tr><tr><td>6. DELETE — حذف صف</td><td>SQL</td></tr><tr><td>DELETE FROM Customers</td><td></td></tr></tbody></table></div></article><article class="card warn"><h3>غلطات تتجنبها</h3><ul><li dir="rtl">أخطر 3 غلطات في السكشن</li><li dir="rtl">نسيان <bdi dir="ltr">WHERE</bdi> في <bdi dir="ltr">UPDATE</bdi> بيعدّل كل الصفوف.</li><li dir="rtl">نسيان <bdi dir="ltr">WHERE</bdi> في <bdi dir="ltr">DELETE</bdi> بيحذف كل الصفوف، لكن الجدول نفسه يفضل موجود.</li><li dir="rtl">كتابة <bdi dir="ltr">Address = NULL</bdi> غلط؛ الصح <bdi dir="ltr">Address IS NULL</bdi>.</li><li dir="rtl">في <bdi dir="ltr">INSERT</bdi> عدد القيم لازم يطابق الأعمدة المذكورة.</li><li dir="rtl">النصوص بين علامات اقتباس مفردة.</li><li dir="rtl">لتفريغ قيمة استخدم <bdi dir="ltr">SET column = NULL</bdi>، مش <bdi dir="ltr">IS NULL</bdi>.</li><li dir="rtl">العمود اللي مش بتذكره في <bdi dir="ltr">INSERT</bdi> بياخد <bdi dir="ltr">NULL</bdi> لو مسموح.</li></ul></article></section><section class="pane" id="p-s3"><article class="card"><h3>الفكرة</h3><p class="arp" dir="rtl">بدل ما تعرض كل صف لوحده، الدوال التجميعية بتحسب نتيجة واحدة من مجموعة صفوف، زي عدد العملاء أو متوسط السعر أو مجموع الأسعار.</p><p class="arp" dir="rtl"><bdi dir="ltr">GROUP BY</bdi> بيقسم الصفوف لمجموعات، و<bdi dir="ltr">HAVING</bdi> بيصفي المجموعات بعد التجميع.</p></article><article class="card"><h3><bdi dir="ltr">MIN()</bdi> و<bdi dir="ltr">MAX()</bdi> — أصغر وأكبر قيمة</h3><p class="arp" dir="rtl"><bdi dir="ltr">AVG</bdi> و<bdi dir="ltr">SUM</bdi> بيشتغلوا على الأعمدة الرقمية.</p><pre dir="ltr"><code>SELECT
+    MIN(Price) AS Cheapest,
+    MAX(Price) AS Expensive
+FROM Products;</code></pre><div class="scroll"><table class="res"><thead><tr><th>النتيجة:</th><th>Cheapest</th></tr></thead><tbody><tr><td>Expensive</td><td>5</td></tr><tr><td>50</td><td>2. COUNT(*) — عدد الصفوف</td></tr><tr><td>3. AVG() — المتوسط</td><td>4. SUM() — المجموع</td></tr><tr><td>SQL</td><td>SELECT</td></tr><tr><td>COUNT(*) AS Total,</td><td>AVG(Price) AS Average,</td></tr><tr><td>SUM(Price) AS Sum_Price</td><td>FROM Products;</td></tr><tr><td>النتيجة:</td><td>Total</td></tr><tr><td>Average</td><td>Sum_Price</td></tr><tr><td>3</td><td>25</td></tr><tr><td>75</td><td></td></tr></tbody></table></div></article><article class="card"><h3><bdi dir="ltr">COUNT(column)</bdi></h3><p class="arp" dir="rtl"><bdi dir="ltr">COUNT(*)</bdi> بيحسب كل الصفوف، لكن <bdi dir="ltr">COUNT(column)</bdi> بيتجاهل الصفوف اللي العمود فيها <bdi dir="ltr">NULL</bdi>.</p></article><article class="card"><h3><bdi dir="ltr">AS</bdi> — <bdi dir="ltr">Alias</bdi></h3><p class="arp" dir="rtl"><bdi dir="ltr">Customer</bdi> اسم بديل للعمود.</p><p class="arp" dir="rtl"><bdi dir="ltr">c</bdi> اسم بديل للجدول.</p><p class="arp" dir="rtl">الأسماء البديلة مؤقتة للاستعلام، مش بتغير أسماء الجدول الأصلية.</p><pre dir="ltr"><code>SELECT CustomerName AS Customer,
+       City AS Town
+FROM Customers AS c;</code></pre></article><article class="card"><h3><bdi dir="ltr">GROUP BY</bdi> — تجميع الصفوف</h3><p class="arp" dir="rtl">أي عمود في <bdi dir="ltr">SELECT</bdi> مش داخل دالة تجميعية لازم يظهر في <bdi dir="ltr">GROUP BY</bdi>.</p><pre dir="ltr"><code>SELECT Country,
+       COUNT(CustomerID) AS Total
+FROM Customers
+GROUP BY Country;</code></pre><div class="scroll"><table class="res"><thead><tr><th>النتيجة:</th><th>Country</th></tr></thead><tbody><tr><td>Total</td><td>Egypt</td></tr><tr><td>2</td><td>Germany</td></tr><tr><td>2</td><td>France</td></tr><tr><td>1</td><td></td></tr></tbody></table></div></article><article class="card"><h3><bdi dir="ltr">HAVING</bdi> — تصفية المجموعات</h3><p class="arp" dir="rtl">النتيجة: <bdi dir="ltr">Egypt</bdi> و<bdi dir="ltr">Germany</bdi>.</p><pre dir="ltr"><code>SELECT Country,
+       COUNT(CustomerID) AS Total
+FROM Customers
+GROUP BY Country
+HAVING COUNT(CustomerID) &gt;= 2;</code></pre></article><article class="card"><h3><bdi dir="ltr">HAVING</bdi> مع <bdi dir="ltr">WHERE</bdi></h3><p class="arp" dir="rtl">هنا:</p><p class="arp" dir="rtl"><bdi dir="ltr">WHERE</bdi> بيصفي الصفوف قبل التجميع.</p><p class="arp" dir="rtl"><bdi dir="ltr">HAVING</bdi> بيصفي المجموعات بعد التجميع.</p><p class="arp" dir="rtl"><bdi dir="ltr">ORDER BY</bdi> بيرتب النتيجة.</p><p class="arp" dir="rtl">ترتيب كتابة أجزاء الاستعلام</p><p class="arp" dir="rtl">مش لازم تستخدم كل الأجزاء، لكن ترتيبها ثابت لما تستخدمها.</p><pre dir="ltr"><code>SELECT Country,
+       COUNT(CustomerID) AS Total
+FROM Customers
+WHERE City &lt;&gt; 'Paris'
+GROUP BY Country
+HAVING COUNT(CustomerID) &gt;= 2
+ORDER BY Country;</code></pre><pre dir="ltr"><code>SELECT
+FROM
+WHERE
+GROUP BY
+HAVING
+ORDER BY;</code></pre></article><article class="card warn"><h3>غلطات تتجنبها</h3><ul><li dir="rtl"><bdi dir="ltr">COUNT(*)</bdi> غير <bdi dir="ltr">COUNT(column)</bdi> في التعامل مع <bdi dir="ltr">NULL</bdi>.</li><li dir="rtl"><bdi dir="ltr">AVG</bdi> و<bdi dir="ltr">SUM</bdi> للأعمدة الرقمية.</li><li dir="rtl">أي عمود غير تجميعي في <bdi dir="ltr">SELECT</bdi> لازم يكون في <bdi dir="ltr">GROUP BY</bdi>.</li><li dir="rtl">متستخدمش <bdi dir="ltr">WHERE</bdi> لشرط على <bdi dir="ltr">COUNT</bdi> أو <bdi dir="ltr">SUM</bdi> أو <bdi dir="ltr">AVG</bdi>؛ استخدم <bdi dir="ltr">HAVING</bdi>.</li><li dir="rtl"><bdi dir="ltr">AS</bdi> لا يغير الاسم الأصلي في الجدول.</li></ul></article></section><section class="pane" id="p-s4"><article class="card"><h3>الفكرة</h3><p class="arp" dir="rtl">أحيانًا المعلومة اللي عايزها بتكون موزعة على جدولين. <bdi dir="ltr">INNER JOIN</bdi> بيربطهم عن طريق عمود مشترك، وبيرجع الصفوف اللي ليها تطابق في الجدولين بس.</p><p class="arp" dir="rtl">في مثال الملف:</p><p class="arp" dir="rtl"><bdi dir="ltr">Customers</bdi> فيه بيانات العملاء.</p><p class="arp" dir="rtl"><bdi dir="ltr">Orders</bdi> فيه الطلبات.</p><p class="arp" dir="rtl"><bdi dir="ltr">CustomerID</bdi> هو العمود المشترك بينهم.</p></article><article class="card"><h3><bdi dir="ltr">INNER JOIN</bdi> — ربط جدولين</h3><p class="arp" dir="rtl">النتيجة: اسم العميل ورقم الطلب وقيمته، للطلبات اللي ليها عميل مطابق.</p><pre dir="ltr"><code>SELECT C.CustomerName,
+       O.OrderID,
+       O.TotalAmount
+FROM Customers C
+INNER JOIN Orders O
+    ON C.CustomerID = O.CustomerID;</code></pre></article><article class="card"><h3><bdi dir="ltr">JOIN</bdi> و<bdi dir="ltr">INNER JOIN</bdi></h3><p class="arp" dir="rtl">في <bdi dir="ltr">SQL Server</bdi> تقدر تكتب <bdi dir="ltr">JOIN</bdi> بدل <bdi dir="ltr">INNER JOIN</bdi>، والمعنى واحد حسب الملف.</p></article><article class="card"><h3><bdi dir="ltr">ON</bdi> — شرط الربط</h3><p class="arp" dir="rtl">بيحدد إزاي الصفوف من الجدولين تتطابق.</p><pre dir="ltr"><code>ON C.CustomerID = O.CustomerID</code></pre></article><article class="card"><h3><bdi dir="ltr">JOIN</bdi> مع <bdi dir="ltr">WHERE</bdi></h3><p class="arp" dir="rtl">بيربط الجدولين، وبعدها يعرض الطلبات اللي قيمتها أكبر من 1500.</p><pre dir="ltr"><code>SELECT C.CustomerName,
+       O.TotalAmount
+FROM Customers C
+INNER JOIN Orders O
+    ON C.CustomerID = O.CustomerID
+WHERE O.TotalAmount &gt; 1500;</code></pre></article><article class="card"><h3><bdi dir="ltr">JOIN</bdi> مع <bdi dir="ltr">ORDER BY</bdi></h3><p class="arp" dir="rtl">بيرتب الطلبات من الأعلى قيمة للأقل.</p><pre dir="ltr"><code>SELECT C.CustomerName,
+       O.TotalAmount
+FROM Customers C
+INNER JOIN Orders O
+    ON C.CustomerID = O.CustomerID
+ORDER BY O.TotalAmount DESC;</code></pre></article><article class="card"><h3><bdi dir="ltr">JOIN</bdi> مع <bdi dir="ltr">GROUP BY</bdi> و<bdi dir="ltr">COUNT</bdi></h3><p class="arp" dir="rtl">بيحسب عدد الطلبات لكل عميل.</p><pre dir="ltr"><code>SELECT C.CustomerName,
+       COUNT(O.OrderID) AS OrderCount
+FROM Customers C
+INNER JOIN Orders O
+    ON C.CustomerID = O.CustomerID
+GROUP BY C.CustomerName;</code></pre></article><article class="card"><h3><bdi dir="ltr">JOIN</bdi> مع <bdi dir="ltr">HAVING</bdi></h3><p class="arp" dir="rtl">بيظهر العملاء اللي عندهم أكتر من طلب، ويرتبهم حسب عدد الطلبات تنازليًا.</p><p class="arp" dir="rtl">نقطة مهمة في نتيجة <bdi dir="ltr">INNER JOIN</bdi></p><p class="arp" dir="rtl">العميل رقم 5 في بيانات المثال (<bdi dir="ltr">Mason)</bdi> معندوش طلب مطابق؛ عشان كده مش هيظهر في نتيجة <bdi dir="ltr">INNER JOIN</bdi>.</p><p class="arp" dir="rtl">ترتيب تنفيذ أجزاء الربط حسب الملف</p><pre dir="ltr"><code>SELECT C.CustomerName,
+       COUNT(O.OrderID) AS OrderCount
+FROM Customers C
+INNER JOIN Orders O
+    ON C.CustomerID = O.CustomerID
+GROUP BY C.CustomerName
+HAVING COUNT(O.OrderID) &gt; 1
+ORDER BY OrderCount DESC;</code></pre><pre dir="ltr"><code>FROM
+JOIN
+ON
+WHERE
+GROUP BY
+HAVING
+SELECT
+ORDER BY</code></pre></article><article class="card warn"><h3>غلطات تتجنبها</h3><ul><li dir="rtl">نسيان <bdi dir="ltr">ON</bdi> أو كتابة شرط ربط غير صحيح.</li><li dir="rtl">الخلط بين اسم الجدول والـ<bdi dir="ltr">alias</bdi> المختصر.</li><li dir="rtl">توقع ظهور العملاء اللي معندهمش طلبات؛ <bdi dir="ltr">INNER JOIN</bdi> بيرجع المتطابق بس.</li><li dir="rtl">استخدام <bdi dir="ltr">WHERE</bdi> بدل <bdi dir="ltr">HAVING</bdi> لتصفية نتائج التجميع.</li><li dir="rtl">نسيان <bdi dir="ltr">GROUP BY</bdi> مع الأعمدة العادية الموجودة في <bdi dir="ltr">SELECT</bdi>.</li></ul></article></section><section class="pane" id="p-s5"><article class="card"><h3>الفكرة في كام سطر</h3><p class="arp" dir="rtl"><bdi dir="ltr">ALTER</bdi> أمر من أوامر <bdi dir="ltr">DDL (Data Definition Language)</bdi>، وبيُستخدم لتغيير تصميم جدول موجود بالفعل، زي إضافة أو تعديل أو حذف أعمدة وقيود (<bdi dir="ltr">Constraints)</bdi>.</p><p class="arp" dir="rtl">الفرق المهم: <bdi dir="ltr">UPDATE</bdi> بيغيّر البيانات الموجودة داخل الجدول، لكن <bdi dir="ltr">ALTER</bdi> بيغيّر هيكل الجدول نفسه، وبيسيب الصفوف الموجودة كما هي.</p></article><article class="card"><h3>الأوامر والقواعد اللي بيغطيها الملف</h3><p class="arp" dir="rtl">إضافة <bdi dir="ltr">Column</bdi> جديد للجدول.</p><p class="arp" dir="rtl"><bdi dir="ltr">ALTER TABLE ... ALTER COLUMN</bdi></p><p class="arp" dir="rtl">تغيير نوع بيانات عمود موجود، مع تحديد <bdi dir="ltr">NULL</bdi> أو <bdi dir="ltr">NOT NULL</bdi>.</p><p class="arp" dir="rtl"><bdi dir="ltr">ALTER TABLE ... DROP COLUMN</bdi></p><p class="arp" dir="rtl">حذف عمود من الجدول.</p><p class="arp" dir="rtl"><bdi dir="ltr">sp_rename</bdi></p><p class="arp" dir="rtl">إعادة تسمية <bdi dir="ltr">Column</bdi> أو <bdi dir="ltr">Table</bdi>.</p><p class="arp" dir="rtl"><bdi dir="ltr">ADD CONSTRAINT</bdi></p><p class="arp" dir="rtl">إضافة <bdi dir="ltr">Constraint</bdi> للجدول.</p><p class="arp" dir="rtl"><bdi dir="ltr">PRIMARY KEY</bdi></p><p class="arp" dir="rtl">إضافة مفتاح أساسي.</p><p class="arp" dir="rtl"><bdi dir="ltr">UNIQUE</bdi></p><p class="arp" dir="rtl">ضمان عدم تكرار القيم.</p><p class="arp" dir="rtl"><bdi dir="ltr">FOREIGN KEY</bdi></p><p class="arp" dir="rtl">ربط عمود بعمود في جدول آخر باستخدام <bdi dir="ltr">REFERENCES</bdi>.</p><p class="arp" dir="rtl"><bdi dir="ltr">CHECK</bdi></p><p class="arp" dir="rtl">إضافة شرط على القيم، مثل <bdi dir="ltr">age</bdi> &<bdi dir="ltr">gt</bdi>;= 16.</p><p class="arp" dir="rtl"><bdi dir="ltr">DEFAULT</bdi></p><p class="arp" dir="rtl">تحديد قيمة افتراضية للعمود.</p><p class="arp" dir="rtl"><bdi dir="ltr">DROP CONSTRAINT</bdi></p><p class="arp" dir="rtl">حذف <bdi dir="ltr">Constraint</bdi> موجود.</p><p class="arp" dir="rtl">أمثلة الملف:</p><p class="arp" dir="rtl">إضافة <bdi dir="ltr">Constraints</bdi>:</p><pre dir="ltr"><code>-- Add a column
+ALTER TABLE students
+ADD email VARCHAR(100);</code></pre><pre dir="ltr"><code>-- Change a data type
+ALTER TABLE students
+ALTER COLUMN email VARCHAR(150) NOT NULL;</code></pre><pre dir="ltr"><code>-- Drop a column
+ALTER TABLE students
+DROP COLUMN email;</code></pre><pre dir="ltr"><code>-- Rename a column
+EXEC sp_rename
+'students.email',
+'contact_email',
+'COLUMN';</code></pre><pre dir="ltr"><code>-- Rename a table
+EXEC sp_rename
+'students',
+'learners';</code></pre><pre dir="ltr"><code>-- PRIMARY KEY
+ALTER TABLE students
+ADD CONSTRAINT pk_students
+PRIMARY KEY (id);</code></pre><pre dir="ltr"><code>-- UNIQUE
+ALTER TABLE students
+ADD CONSTRAINT uq_email
+UNIQUE (email);</code></pre><pre dir="ltr"><code>-- FOREIGN KEY
+ALTER TABLE students
+ADD CONSTRAINT fk_class
+FOREIGN KEY (class_id)
+REFERENCES classes (id);</code></pre><pre dir="ltr"><code>-- CHECK
+ALTER TABLE students
+ADD CONSTRAINT chk_age
+CHECK (age &gt;= 16);</code></pre><pre dir="ltr"><code>-- DEFAULT
+ALTER TABLE students
+ADD CONSTRAINT df_status
+DEFAULT 'active' FOR status;</code></pre><pre dir="ltr"><code>-- Drop a constraint
+ALTER TABLE students
+DROP CONSTRAINT uq_email;</code></pre><div class="scroll"><table class="res"><thead><tr><th>الأمر / القاعدة</th><th>الاستخدام</th></tr></thead><tbody><tr><td>ALTER TABLE ... ADD</td><td></td></tr></tbody></table></div></article><article class="card warn"><h3>غلطات تتجنبها</h3><ul><li dir="rtl">خلط <bdi dir="ltr">ALTER</bdi> مع <bdi dir="ltr">UPDATE</bdi>: الأول لتغيير <bdi dir="ltr">Structure</bdi> الجدول، والثاني لتغيير البيانات.</li><li dir="rtl">نسيان <bdi dir="ltr">NULL</bdi> أو <bdi dir="ltr">NOT NULL</bdi>: عند تغيير نوع العمود، الملف ينبه إنك تعيد تحديد قابلية العمود لقبول <bdi dir="ltr">NULL</bdi> أو لا.</li><li dir="rtl">تغيير نوع البيانات بدون الانتباه للمحتوى: تصغير حجم العمود أو تحويل النص لأرقام ممكن يفشل أو يسبب فقد بيانات.</li><li dir="rtl">نسيان تأثير إضافة عمود على الصفوف القديمة: العمود الجديد بيكون <bdi dir="ltr">NULL</bdi> للصفوف الموجودة، إلا لو أضفت <bdi dir="ltr">DEFAULT</bdi>.</li><li dir="rtl">استخدام <bdi dir="ltr">ALTER</bdi> لإعادة التسمية: إعادة التسمية في <bdi dir="ltr">SQL Server</bdi> بتستخدم <bdi dir="ltr">sp_rename</bdi>، مش <bdi dir="ltr">ALTER</bdi>.</li><li dir="rtl">إضافة <bdi dir="ltr">Foreign Key</bdi> قبل التأكد من البيانات: العمود في الجدول الأب لازم يكون <bdi dir="ltr">PRIMARY KEY</bdi> أو <bdi dir="ltr">UNIQUE</bdi>، ونوع بياناته يكون مطابقًا لعمود الجدول الابن. والقيم الموجودة بالفعل في عمود <bdi dir="ltr">class_id</bdi> لازم تكون موجودة في جدول <bdi dir="ltr">classes</bdi>، وإلا الأمر هيفشل.</li><li dir="rtl"><bdi dir="ltr">db-sections-text-0aaa1761.txt</bdi></li></ul></article></section><section class="pane" id="p-quick"><article class="card"><h3>لو السؤال بيقول… استخدم</h3><div class="scroll"><table class="res map"><thead><tr><th>لو المطلوب في السؤال</th><th>فكّر في</th></tr></thead><tbody><tr><td>أعمدة معينة</td><td><bdi dir="ltr">SELECT</bdi></td></tr><tr><td>منع تكرار</td><td><bdi dir="ltr">DISTINCT</bdi></td></tr><tr><td>تصفية صفوف</td><td><bdi dir="ltr">WHERE</bdi></td></tr><tr><td>ترتيب</td><td><bdi dir="ltr">ORDER BY</bdi></td></tr><tr><td>إضافة صف</td><td><bdi dir="ltr">INSERT</bdi></td></tr><tr><td>تعديل بيانات</td><td><bdi dir="ltr">UPDATE</bdi></td></tr><tr><td>حذف صفوف</td><td><bdi dir="ltr">DELETE</bdi></td></tr><tr><td>عدد أو متوسط أو مجموع</td><td><bdi dir="ltr">COUNT / AVG / SUM</bdi></td></tr><tr><td>أصغر أو أكبر</td><td><bdi dir="ltr">MIN / MAX</bdi></td></tr><tr><td>تجميع</td><td><bdi dir="ltr">GROUP BY</bdi></td></tr><tr><td>شرط على مجموعة</td><td><bdi dir="ltr">HAVING</bdi></td></tr><tr><td>ربط عميل بطلباته</td><td><bdi dir="ltr">INNER JOIN</bdi></td></tr></tbody></table></div><p class="arp note" dir="rtl">ملحوظة على حدود الملخص: الملفات المجمّعة فيها كمان مواد عن <bdi dir="ltr">ALTER TABLE</bdi> وموضوعات أخرى، لكن ما خلطتهاش مع السكاشن الأربعة اللي لخصتها هنا. كمان أمثلة <bdi dir="ltr">INNER JOIN</bdi> في الملف بتستخدم <bdi dir="ltr">Customers</bdi> و<bdi dir="ltr">Orders</bdi>، بينما سكشن القراءة والتعديل والتجميع بيستخدم <bdi dir="ltr">Customers</bdi> و<bdi dir="ltr">Products</bdi>، فحافظت على جداول كل مثال زي ما وردت في الـ<bdi dir="ltr">PDF</bdi>.</p></article></section></main>
+<footer>Made by Baraa Taher · دافور</footer>
+<script>
+(function(){
+  var tabs=document.getElementById('tabs');
+  tabs.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-t]'); if(!b) return;
+    e.preventDefault();
+    var id=b.getAttribute('data-t');
+    document.querySelectorAll('nav.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});
+    document.querySelectorAll('section.pane').forEach(function(p){p.classList.toggle('on',p.id==='p-'+id)});
+    b.scrollIntoView({inline:'center',block:'nearest'});
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
