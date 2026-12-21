@@ -53,14 +53,14 @@ h1,h2,h3,h4,h5,h6{color:var(--ink)!important}
 .notice,.warn,.alert{color:var(--tan)!important}
 main small,.wrap small,small.lbl{color:var(--muted)!important}
 /* pages that open with a green header band: their header text stays light */
-.top,.top *,.hero,.hero *,.band,.band *{color:#fff!important}
+.top,.top *,header.hero,.wrap>.hero,header.hero,.wrap>.hero *,.band,.band *{color:#fff!important}
 .top small,.top .muted,.top .sub{color:rgba(255,255,255,.84)!important}
 /* network family: the Arabic note block and the row cards */
 .ar{background:var(--gsoft)!important;border-color:var(--gline)!important;color:var(--ink)!important}
 .crow{background:var(--card)!important;border-color:var(--line)!important;color:var(--ink)!important}
 .crow div[style*="color:"]{color:var(--muted)!important}
 /* bands stay green so their light text always has a background to sit on */
-.top,.hero,.band,.hdr{background:var(--green)!important;border-color:var(--green)!important}
+.top,header.hero,.wrap>.hero,.band,.hdr{background:var(--green)!important;border-color:var(--green)!important}
 /* os family: labels, buttons and inline code that were painted for a dark page */
 .bil-h-ar,.bil-en,.sub,.lead,b,strong{color:var(--ink)!important}
 .sub,.lead{color:var(--ink2)!important}
@@ -72,7 +72,7 @@ main small,.wrap small,small.lbl{color:var(--muted)!important}
 .tabs .tab,.tabs a,.tabs button{color:var(--ink)!important;background:var(--card)!important;border-color:var(--line)!important}
 /* phone: bands should not open with a field of empty green */
 @media (max-width:700px){
-  .top,.hero,.band,.hdr{padding-top:var(--s4)!important;padding-bottom:var(--s4)!important}
+  .top,header.hero,.wrap>.hero,.band,.hdr{padding-top:var(--s4)!important;padding-bottom:var(--s4)!important}
 }
 /* tab strips: the active bar belongs to the green accent */
 .tabs .tab::after,.tabs a::after,.tabs button::after{background:var(--green)!important}
@@ -80,19 +80,19 @@ main small,.wrap small,small.lbl{color:var(--muted)!important}
 /* discrete family: the Arabic note strips */
 .ar-note{color:var(--ink)!important;background:var(--tan-soft)!important;border-color:var(--gline)!important}
 /* keep band content above any decorative overlay a page puts on its header */
-.top>*,.hero>*,.band>*{position:relative;z-index:2}
+.top>*,header.hero,.wrap>.hero>*,.band>*{position:relative;z-index:2}
 /* a page's decorative header overlay must not sit on top of its own text */
-.top::before,.top::after,.hero::before,.hero::after,.band::before,.band::after{display:none!important}
+.top::before,.top::after,header.hero,.wrap>.hero::before,header.hero,.wrap>.hero::after,.band::before,.band::after{display:none!important}
 
 /* gradient-clipped headings inside a band would paint their gradient (now green)
    on a green band and disappear: force the glyph fill back to white */
-.top *,.hero *,.band *,.hdr *{-webkit-text-fill-color:#fff!important}
+.top *,header.hero,.wrap>.hero *,.band *,.hdr *{-webkit-text-fill-color:#fff!important}
 
 /* a light card that sits inside a band keeps dark ink (the band rule above
    would otherwise paint its label white on white) */
-.top #overall,.hero #overall,.band #overall,.top .card,.hero .card,.band .card{background:#fff!important;border-color:var(--line)!important}
-.top #overall,.hero #overall,.band #overall,.top #overall *,.hero #overall *,.band #overall *,
-.top .card *,.hero .card *,.band .card *{color:#3B5B4B!important;-webkit-text-fill-color:currentColor!important}
+.top #overall,header.hero,.wrap>.hero #overall,.band #overall,.top .card,header.hero,.wrap>.hero .card,.band .card{background:#fff!important;border-color:var(--line)!important}
+.top #overall,header.hero,.wrap>.hero #overall,.band #overall,.top #overall *,header.hero,.wrap>.hero #overall *,.band #overall *,
+.top .card *,header.hero,.wrap>.hero .card *,.band .card *{color:#3B5B4B!important;-webkit-text-fill-color:currentColor!important}
 
 /* tab strips: progress track light, fill on the green accent, active tab glows green */
 .tabs .tab .p,.tab .p{background:#E4E7DC!important}
@@ -103,25 +103,25 @@ main small,.wrap small,small.lbl{color:var(--muted)!important}
 .bar,#overall .bar,.tab .p{background:#E4E7DC!important}
 
 /* bilingual edge markers inside a band: a white hairline, not a floating tan curve */
-.top [data-bil="ar"],.hero [data-bil="ar"],.band [data-bil="ar"],
-.top [data-bil="en"],.hero [data-bil="en"],.band [data-bil="en"]{border-color:rgba(255,255,255,.38)!important;background:transparent!important}
+.top [data-bil="ar"],header.hero,.wrap>.hero [data-bil="ar"],.band [data-bil="ar"],
+.top [data-bil="en"],header.hero,.wrap>.hero [data-bil="en"],.band [data-bil="en"]{border-color:rgba(255,255,255,.38)!important;background:transparent!important}
 
 /* controls that sit in a band: white pill, green ink (the band's white text rule
    was painting them white on white); the chosen one keeps green with white ink */
-.top button,.hero button,.band button,.top .btn,.hero .btn,.band .btn{
+.top button,header.hero,.wrap>.hero button,.band button,.top .btn,header.hero,.wrap>.hero .btn,.band .btn{
   background:#fff!important;color:#3B5B4B!important;-webkit-text-fill-color:currentColor!important;
   border-color:rgba(255,255,255,.65)!important}
-.top button *,.hero button *,.band button *,.top .btn *,.hero .btn *,.band .btn *{
+.top button *,header.hero,.wrap>.hero button *,.band button *,.top .btn *,header.hero,.wrap>.hero .btn *,.band .btn *{
   color:#3B5B4B!important;-webkit-text-fill-color:currentColor!important}
-.top button.active,.hero button.active,.band button.active,
-.top button.on,.hero button.on,.band button.on,
-.top button[aria-pressed="true"],.hero button[aria-pressed="true"],.band button[aria-pressed="true"]{
+.top button.active,header.hero,.wrap>.hero button.active,.band button.active,
+.top button.on,header.hero,.wrap>.hero button.on,.band button.on,
+.top button[aria-pressed="true"],header.hero,.wrap>.hero button[aria-pressed="true"],.band button[aria-pressed="true"]{
   background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:#fff!important}
-.top button.active *,.hero button.active *,.band button.active *,
-.top button.on *,.hero button.on *,.band button.on *{color:#fff!important}
+.top button.active *,header.hero,.wrap>.hero button.active *,.band button.active *,
+.top button.on *,header.hero,.wrap>.hero button.on *,.band button.on *{color:#fff!important}
 
 /* the bilingual edge marker belongs on the cream body, not floating inside a band */
-.top [data-bil],.hero [data-bil],.band [data-bil]{border-width:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}
+.top [data-bil],header.hero,.wrap>.hero [data-bil],.band [data-bil]{border-width:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}
 
 /* CLASS FIX: gradient-clipped text. A heading painted with background-clip:text
    and a transparent fill turns into a gradient-on-gradient smear the moment its
@@ -131,24 +131,24 @@ h1,h2,h3,h4,h5,h6,.kicker,.grad{-webkit-text-fill-color:currentColor!important}
 
 /* CLASS FIX: anything inside a band that is a control, a link or a light chip
    keeps its own readable surface. Only running text takes the band's white. */
-.top a,.hero a,.band a,.hdr a{color:#fff!important;-webkit-text-fill-color:currentColor!important;text-decoration:underline!important}
-.top .pill,.hero .pill,.band .pill,.top .chip,.hero .chip,.band .chip,
-.top .tag,.hero .tag,.band .tag,.top .badge,.hero .badge,.band .badge,
-.top .stat,.hero .stat,.band .stat,
-.top input,.hero input,.band input,.top select,.hero select,.band select,
-.top textarea,.hero textarea,.band textarea{
+.top a,header.hero,.wrap>.hero a,.band a,.hdr a{color:#fff!important;-webkit-text-fill-color:currentColor!important;text-decoration:underline!important}
+.top .pill,header.hero,.wrap>.hero .pill,.band .pill,.top .chip,header.hero,.wrap>.hero .chip,.band .chip,
+.top .tag,header.hero,.wrap>.hero .tag,.band .tag,.top .badge,header.hero,.wrap>.hero .badge,.band .badge,
+.top .stat,header.hero,.wrap>.hero .stat,.band .stat,
+.top input,header.hero,.wrap>.hero input,.band input,.top select,header.hero,.wrap>.hero select,.band select,
+.top textarea,header.hero,.wrap>.hero textarea,.band textarea{
   background:#fff!important;color:#3B5B4B!important;-webkit-text-fill-color:currentColor!important;
   border-color:rgba(59,91,75,.18)!important}
-.top .pill *,.hero .pill *,.band .pill *,.top .chip *,.hero .chip *,.band .chip *,
-.top .tag *,.hero .tag *,.band .tag *,.top .badge *,.hero .badge *,.band .badge *,
-.top .stat *,.hero .stat *,.band .stat *{color:#3B5B4B!important;-webkit-text-fill-color:currentColor!important}
+.top .pill *,header.hero,.wrap>.hero .pill *,.band .pill *,.top .chip *,header.hero,.wrap>.hero .chip *,.band .chip *,
+.top .tag *,header.hero,.wrap>.hero .tag *,.band .tag *,.top .badge *,header.hero,.wrap>.hero .badge *,.band .badge *,
+.top .stat *,header.hero,.wrap>.hero .stat *,.band .stat *{color:#3B5B4B!important;-webkit-text-fill-color:currentColor!important}
 
 /* nothing paints outside a band's edge, and the chosen control reads by its
    wash rather than a white ring that shows as a sliver at the band's rim */
-.top,.hero,.band,.hdr{overflow-x:clip}
-.top button.active,.hero button.active,.band button.active,
-.top button.on,.hero button.on,.band button.on,
-.top button[aria-pressed="true"],.hero button[aria-pressed="true"],.band button[aria-pressed="true"]{
+.top,header.hero,.wrap>.hero,.band,.hdr{overflow-x:clip}
+.top button.active,header.hero,.wrap>.hero button.active,.band button.active,
+.top button.on,header.hero,.wrap>.hero button.on,.band button.on,
+.top button[aria-pressed="true"],header.hero,.wrap>.hero button[aria-pressed="true"],.band button[aria-pressed="true"]{
   background:rgba(255,255,255,.16)!important;border-color:transparent!important;color:#fff!important}
 
 /* CLASS FIX: long code and wide tables were widening the whole document on a
@@ -161,3 +161,12 @@ table{display:block;overflow-x:auto!important}
 /* CLASS FIX: a page whose .wrap carries no side padding lets RTL text run off
    both edges on a phone; every wrap keeps a 16px gutter */
 .wrap{padding-left:16px!important;padding-right:16px!important}
+
+/* the page's deck cards are coloured panels, not header bands: whatever their
+   own palette, the words inside them stay light */
+.cards .hero,.cards .hero *,.cards .card,.cards .card *{color:#fff!important;-webkit-text-fill-color:currentColor!important}
+
+/* a .hero is always a dark panel, header band or deck card: its words are light.
+   Cards that sit inside it (progress, notes) still win on specificity above. */
+.hero,.hero *{color:#fff!important}
+.hero small,.hero .muted,.hero .sub{color:rgba(255,255,255,.86)!important}
