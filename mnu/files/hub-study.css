@@ -101,3 +101,24 @@ main small,.wrap small,small.lbl{color:var(--muted)!important}
 
 /* progress tracks read as a light groove on cream, never a navy bar */
 .bar,#overall .bar,.tab .p{background:#E4E7DC!important}
+
+/* bilingual edge markers inside a band: a white hairline, not a floating tan curve */
+.top [data-bil="ar"],.hero [data-bil="ar"],.band [data-bil="ar"],
+.top [data-bil="en"],.hero [data-bil="en"],.band [data-bil="en"]{border-color:rgba(255,255,255,.38)!important;background:transparent!important}
+
+/* controls that sit in a band: white pill, green ink (the band's white text rule
+   was painting them white on white); the chosen one keeps green with white ink */
+.top button,.hero button,.band button,.top .btn,.hero .btn,.band .btn{
+  background:#fff!important;color:#3B5B4B!important;-webkit-text-fill-color:currentColor!important;
+  border-color:rgba(255,255,255,.65)!important}
+.top button *,.hero button *,.band button *,.top .btn *,.hero .btn *,.band .btn *{
+  color:#3B5B4B!important;-webkit-text-fill-color:currentColor!important}
+.top button.active,.hero button.active,.band button.active,
+.top button.on,.hero button.on,.band button.on,
+.top button[aria-pressed="true"],.hero button[aria-pressed="true"],.band button[aria-pressed="true"]{
+  background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:#fff!important}
+.top button.active *,.hero button.active *,.band button.active *,
+.top button.on *,.hero button.on *,.band button.on *{color:#fff!important}
+
+/* the bilingual edge marker belongs on the cream body, not floating inside a band */
+.top [data-bil],.hero [data-bil],.band [data-bil]{border-width:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}
