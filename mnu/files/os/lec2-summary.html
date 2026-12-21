@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<meta content="#0a0f1e" name="theme-color"/>
+<title>Lecture 2: System Types, Services, Modes and Structure · Study Hub</title>
+<style>
+:root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 64px}
+a{color:var(--accent)}
+.back{display:inline-block;text-decoration:none;color:var(--dim);font-size:.9rem;padding:6px 0}
+.sub{color:var(--dim);font-size:.85rem;margin:10px 0 0}
+h1{font-size:1.45rem;margin:4px 0 0;line-height:1.3}
+h1 small{display:block;font-size:.95rem;color:var(--dim);font-weight:400;margin-top:4px}
+.star{background:var(--goldbg);border:1px solid var(--gold);border-radius:16px;padding:16px;margin:20px 0 8px;box-shadow:0 0 0 4px rgba(251,191,36,.06)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:#0a0f1e;background:var(--gold);border-radius:999px;padding:3px 10px}
+.star .en{font-size:1.08rem;font-weight:600;margin:12px 0 0;color:#fff8e6}
+.ar{direction:rtl;text-align:right;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--dim);margin:6px 0 0}
+.star .ar{color:#f3e2b6;font-size:1rem}
+h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:28px 0 8px}
+ol.pts{list-style:none;counter-reset:p;padding:0;margin:0}
+ol.pts li{counter-increment:p;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 46px;margin:10px 0;position:relative}
+ol.pts li::before{content:counter(p);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.pts b{display:block;font-size:1rem;margin-bottom:2px}
+ol.pts .en{margin:0;font-size:.95rem}
+ol.pts .ar{font-size:.92rem;margin-top:4px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.ex p{margin:6px 0 0;font-size:.95rem}
+.ex .q{color:var(--dim);font-size:.85rem;margin:0}
+.ex .a{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:#0e1730;border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;font-size:.92rem}
+ul.chk{padding:0;margin:0;list-style:none}
+ul.chk li{padding:8px 0 8px 26px;position:relative;border-bottom:1px solid #1b2850;font-size:.95rem}
+ul.chk li:last-child{border-bottom:0}
+ul.chk li::before{content:"☐";position:absolute;left:2px;top:7px;color:var(--accent)}
+footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
+footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
+footer a.hub{background:#1d2b57;color:var(--txt)}
+</style>
+<style id="bil-style">
+/* ---- bilingual separation layer (EN / AR) ---- */
+[data-bil]{unicode-bidi:isolate}
+[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,#fbbf24);
+  background:color-mix(in srgb, var(--bil-ar,#fbbf24) 7%, transparent);
+  padding:9px 12px 9px 10px;border-radius:12px;margin:10px 0}
+[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
+  background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
+  padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
+[data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+[data-bil="en"][data-bil-lab]::before{content:"EN";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.12em;color:var(--bil-en,#4f8cff);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",system-ui,Arial,sans-serif}
+bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8cff) 16%, transparent);
+  border-radius:4px;padding:0 3px;font-style:normal}
+bdi.bil-nw{white-space:nowrap}
+h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
+  font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
+td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
+@media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
+</style></head>
+<body>
+<div class="wrap">
+<a class="back" href="../../index.html">← Study Hub</a>
+<p class="sub" data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">Operating System · </bdi>نظم التشغيل</p>
+<h1>Lecture 2<span class="bil-h-ar" dir="rtl" lang="ar">System Types, Services, Modes and Structure المحاضرة 2 · أنواع الأنظمة والخدمات والـ mode bit وبنية النظام</span></h1>
+<section class="star">
+<span class="tag">أهم حاجة في المحاضرة · the one thing</span>
+<p class="en" data-bil="en" data-bil-lab="1">A system call is the only door from user mode into kernel mode: the mode bit decides, and privileged instructions run only in kernel mode.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الـ<bdi class="bil-en" dir="ltr"> system call </bdi>هو الباب الوحيد من<bdi class="bil-en" dir="ltr"> user mode </bdi>لـ<bdi class="bil-en" dir="ltr"> kernel mode. </bdi>الـ<bdi class="bil-en" dir="ltr"> mode bit </bdi>هو اللي بيحدد، والـ<bdi class="bil-en" dir="ltr"> privileged instructions </bdi>مش بتشتغل غير في<bdi class="bil-en" dir="ltr"> kernel mode.</bdi></p>
+</section>
+<h2>key points<span class="bil-h-ar" dir="rtl" lang="ar">أهم النقاط</span></h2>
+<ol class="pts">
+<li><b>Mainframe systems</b><p class="en" data-bil="en" data-bil-lab="1">Batch (jobs queued, no interaction) → multiprogrammed (several jobs in memory, CPU switches when one waits for I/O) → time-sharing (CPU multiplexed and jobs swapped to disk, so the user gets a prompt back).</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">batch: </bdi>وظايف بالطابور<bdi class="bil-en" dir="ltr">. multiprogrammed: </bdi>أكتر من وظيفة في الذاكرة والـ<bdi class="bil-en bil-nw" dir="ltr"> CPU </bdi>بينقل لما واحدة تستنى<bdi class="bil-en" dir="ltr"> I/O. time-sharing: </bdi>مشاركة زمنية والمستخدم بياخد رد فوري.</p></li>
+<li><b>Parallel, distributed, clustered</b><p class="en" data-bil="en" data-bil-lab="1">Multiprocessor = more than one CPU sharing memory and a clock (throughput, economy, reliability). Distributed = loosely coupled nodes over a network (resource sharing, speed-up, reliability). Clustered = systems sharing storage for high availability.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">multiprocessor </bdi>بيتشارك الذاكرة،<bdi class="bil-en bil-nw" dir="ltr"> distributed </bdi>كل عقدة ليها ذاكرتها وبيتواصلوا شبكة،<bdi class="bil-en bil-nw" dir="ltr"> clustered </bdi>بيتشاركوا التخزين للاعتمادية.</p></li>
+<li><b>Real-time: hard vs. soft</b><p class="en" data-bil="en" data-bil-lab="1">Hard real-time must meet every deadline (a missed deadline is catastrophic). Soft real-time only needs tight, not absolute, response times. Ask: is a missed deadline catastrophic or a quality drop?</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">السؤال الحاسم: لو الـ<bdi class="bil-en bil-nw" dir="ltr"> deadline </bdi>اتفوّت، كارثة ولا مجرد جودة أقل؟ كارثة<bdi class="bil-en" dir="ltr"> = hard</bdi>، جودة<bdi class="bil-en" dir="ltr"> = soft.</bdi></p></li>
+<li><b>OS services, two categories</b><p class="en" data-bil="en" data-bil-lab="1">For the user: UI, program execution, I/O, file system, communication, error detection. For efficiency: resource allocation, accounting, protection and security, logging.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">خدمات للمستخدم (واجهة، تشغيل برامج، ملفات، اتصال، أخطاء) وخدمات لكفاءة النظام (توزيع موارد، محاسبة، حماية،<bdi class="bil-en bil-nw" dir="ltr"> logging).</bdi></p></li>
+<li><b>Dual mode and system calls</b><p class="en" data-bil="en" data-bil-lab="1">The mode bit separates user mode from kernel mode. A privileged instruction (I/O, interrupt control, mode change) in user mode traps to the OS. open, read, write, fork, exec are system calls.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">لو برنامج في<bdi class="bil-en" dir="ltr"> user mode </bdi>حاول ينفذ<bdi class="bil-en" dir="ltr"> privileged instruction</bdi>، بيحصل<bdi class="bil-en bil-nw" dir="ltr"> trap. </bdi>والـ<bdi class="bil-en bil-nw" dir="ltr"> syscalls </bdi>أنواع<bdi class="bil-en" dir="ltr">: process, file, device, information, communication, protection.</bdi></p></li>
+<li><b>OS structures</b><p class="en" data-bil="en" data-bil-lab="1">Monolithic (everything in one kernel: fast, hard to maintain), layered (easy to debug, slower), microkernel (only essentials in the kernel, drivers in user space: reliable, slower messages), loadable modules, hybrid (Windows NT, macOS).</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">monolithic </bdi>سريع بس أي<bdi class="bil-en bil-nw" dir="ltr"> bug </bdi>بيسقط النظام،<bdi class="bil-en bil-nw" dir="ltr"> microkernel </bdi>أأمن بس أبطأ بسبب الرسايل، والحديث<bdi class="bil-en bil-nw" dir="ltr"> hybrid </bdi>زي<bdi class="bil-en bil-nw" dir="ltr"> Windows </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> macOS.</bdi></p></li>
+</ol>
+<h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
+<div class="ex"><p class="q">What happens on a system call?</p><p class="a">user program (mode bit = 1, user mode)
+   -&gt; system call / trap
+kernel runs the service (mode bit = 0, kernel mode)
+   -&gt; returns the result
+user program continues in user mode</p></div>
+<h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
+<ul class="chk">
+<li data-bil="ar" dir="rtl" lang="ar">أفرّق<bdi class="bil-en bil-nw" dir="ltr"> batch </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> multiprogrammed </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> time-sharing </bdi>في سطر لكل واحد</li>
+<li data-bil="ar" dir="rtl" lang="ar">أصنّف نظام معين<bdi class="bil-en bil-nw" dir="ltr"> hard </bdi>أو<bdi class="bil-en" dir="ltr"> soft real-time </bdi>وأقول ليه</li>
+<li data-bil="ar" dir="rtl" lang="ar">أعدّد أنواع الـ<bdi class="bil-en bil-nw" dir="ltr"> syscalls </bdi>وأدّي مثال لكل نوع</li>
+</ul>
+<footer>
+<a class="pdf" href="../../files/os/lec2.pdf">محاضرة PDF</a>
+<a class="hub" href="../../index.html">كل المواد</a>
+</footer>
+</div>
+</body>
+</html>

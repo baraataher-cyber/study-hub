@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<meta content="#0a0f1e" name="theme-color"/>
+<title>Lecture 9: JavaScript · Study Hub</title>
+<style>
+:root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110;--ok:#22c55e;--bad:#f87171;--info:#3b5bb5}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 64px}
+a{color:var(--accent)}
+.back{display:inline-block;text-decoration:none;color:var(--dim);font-size:.9rem;padding:6px 0}
+.sub{color:var(--dim);font-size:.85rem;margin:10px 0 0}
+h1{font-size:1.45rem;margin:4px 0 0;line-height:1.3}
+h1 small{display:block;font-size:.95rem;color:var(--dim);font-weight:400;margin-top:4px}
+.star{background:var(--goldbg);border:1px solid var(--gold);border-radius:16px;padding:16px;margin:20px 0 8px;box-shadow:0 0 0 4px rgba(251,191,36,.06)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:#0a0f1e;background:var(--gold);border-radius:999px;padding:3px 10px}
+.star .en{font-size:1.06rem;font-weight:600;margin:12px 0 0;color:#fff8e6}
+.ar{direction:rtl;text-align:right;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--dim);margin:6px 0 0}
+.star .ar{color:#f3e2b6;font-size:1rem}
+.scope{background:#131c38;border:1px solid var(--info);border-radius:14px;padding:14px;margin:16px 0 0}
+.scope b{display:block;font-size:.9rem;color:#dbe6ff;margin-bottom:4px}
+.scope .ar{margin-top:4px;font-size:.92rem}
+h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:28px 0 8px}
+ol.pts{list-style:none;counter-reset:p;padding:0;margin:0}
+ol.pts li{counter-increment:p;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 46px;margin:10px 0;position:relative}
+ol.pts li::before{content:counter(p);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+code{direction:ltr;unicode-bidi:isolate;font-size:.9em;background:#0e1730;border-radius:5px;padding:1px 4px;overflow-wrap:break-word}
+ol.pts b{display:block;font-size:1rem;margin-bottom:2px}
+ol.pts .en{margin:0;font-size:.95rem}
+ol.pts .ar{font-size:.92rem;margin-top:4px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.ex p{margin:6px 0 0;font-size:.95rem}
+.ex .q{color:var(--dim);font-size:.85rem;margin:0}
+.ex .a{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:#0e1730;border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;font-size:.88rem;line-height:1.5;overflow-wrap:break-word}
+.demo{background:#0e1730;border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0 4px}
+.demo .lbl{font-size:.78rem;color:var(--dim);margin:0 0 8px}
+.demo iframe{width:100%;border:0;border-radius:8px;background:#fff;display:block}
+table.rules{width:100%;border-collapse:collapse;font-size:.9rem;margin:6px 0 0}
+table.rules th,table.rules td{border-bottom:1px solid #1b2850;padding:9px 6px;text-align:left;vertical-align:top}
+table.rules th{color:var(--dim);font-size:.76rem;text-transform:uppercase;letter-spacing:.05em}
+table.rules td code{font-size:.85rem;background:#0e1730;border-radius:6px;padding:1px 5px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.box h3{font-size:.95rem;margin:0 0 8px;color:#fff}
+ol.steps{padding:0 22px 0 0;margin:0;direction:rtl;text-align:right}
+ol.steps li{margin:8px 0;font-size:.94rem}
+ul.mem{list-style:none;padding:0;margin:0}
+ul.mem li{padding:8px 0 8px 24px;position:relative;border-bottom:1px solid #1b2850;font-size:.93rem}
+ul.mem li:last-child{border-bottom:0}
+ul.mem li::before{content:"\2605";position:absolute;left:2px;top:8px;color:var(--gold);font-size:.8rem}
+ul.err{list-style:none;padding:0;margin:0}
+ul.err li{padding:8px 0 8px 24px;position:relative;border-bottom:1px solid #1b2850;font-size:.93rem}
+ul.err li:last-child{border-bottom:0}
+ul.err li::before{content:"\2717";position:absolute;left:4px;top:8px;color:var(--bad);font-weight:700}
+ul.chk{padding:0;margin:0;list-style:none}
+ul.chk li{padding:8px 0 8px 26px;position:relative;border-bottom:1px solid #1b2850;font-size:.95rem}
+ul.chk li:last-child{border-bottom:0}
+ul.chk li::before{content:"\2610";position:absolute;left:2px;top:7px;color:var(--accent)}
+footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
+footer a.go{background:var(--accent);border-color:var(--accent);color:#fff}
+footer a.hub{background:#1d2b57;color:var(--txt)}
+
+.cheat{margin:4px 0 0}
+.cheat-intro{margin:0 0 4px;font-size:.9rem;color:var(--dim)}
+.cheat .cg{margin:13px 0 0}
+.cheat .cgt{margin:0 0 4px;font-size:.76rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gold)}
+.cheat .crow{display:grid;align-items:start;grid-template-columns:minmax(0,208px) minmax(0,1fr);gap:4px 12px;padding:9px 0;border-bottom:1px solid #1b2850}
+.cheat .crow:last-child{border-bottom:0}
+.cheat .crow code{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:.79rem;line-height:1.35;background:#0e1730;border:1px solid #2b3b6b;border-radius:7px;padding:3px 7px;color:#c5d8ff;overflow-wrap:anywhere;justify-self:start}
+.cheat .cw{margin:0;font-size:.92rem}
+.cheat .ca{margin:3px 0 0;font-size:.9rem}
+.cheat .pick{margin:14px 0 0;padding:12px 14px;border:1px solid var(--gold);border-radius:14px;background:var(--goldbg)}
+.cheat .pick .cgt{color:var(--gold);margin-bottom:2px}
+.cheat .pick p{margin:8px 0 0;font-size:.92rem}
+.cheat .pick .pl{color:var(--txt);font-weight:700}
+.cheat .pick code{font-family:ui-monospace,Consolas,monospace;font-size:.82rem;background:#0e1730;border:1px solid #2b3b6b;border-radius:6px;padding:1px 5px;color:#ffe6b8}
+@media(max-width:560px){.cheat .crow{grid-template-columns:1fr;gap:5px}.cheat .crow code{justify-self:start}}
+
+/* preview buttons for the cheat sheet */
+.pv{grid-column:1/-1;margin:3px 0 0}
+.pv-btn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid #3b5bdb;background:#17203a;color:#c7d7ff;font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pv-btn:hover{background:#1e2a4a}
+.pv-btn[aria-expanded="true"]{background:#3b5bdb;color:#fff;border-color:#3b5bdb}
+.pv-slot{margin:9px 0 2px}
+.pv-in{border:1px solid var(--line);border-radius:14px;padding:11px;background:#0b1224}
+.pv-hint{margin:0 0 8px;font-size:.92rem;color:#dbe6ff;font-weight:600;line-height:1.5}
+.pv-code{margin:0 0 9px;font-family:ui-monospace,Consolas,monospace;font-size:.78rem;line-height:1.5;background:#0e1730;border:1px solid #2b3b6b;border-radius:8px;padding:8px 10px;color:#c5d8ff;white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left}
+.pv-fw{border-radius:10px;overflow:hidden;background:#fff}
+.pv-frame{display:block;width:100%;border:0;height:210px;background:#fff;overflow:auto}
+@media(max-width:560px){.pv-btn{min-height:38px}.pv-hint{font-size:.9rem}}
+</style>
+<style id="bil-style">
+/* ---- bilingual separation layer (EN / AR) ---- */
+[data-bil]{unicode-bidi:isolate}
+[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,#fbbf24);
+  background:color-mix(in srgb, var(--bil-ar,#fbbf24) 7%, transparent);
+  padding:9px 12px 9px 10px;border-radius:12px;margin:10px 0}
+[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
+  background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
+  padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
+[data-bil="rtl"]{direction:rtl;text-align:right;unicode-bidi:isolate}
+[data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+[data-bil="en"][data-bil-lab]::before{content:"EN";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.12em;color:var(--bil-en,#4f8cff);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",system-ui,Arial,sans-serif}
+bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8cff) 16%, transparent);
+  border-radius:4px;padding:0 3px;font-style:normal}
+bdi.bil-nw{white-space:nowrap}
+.bil-h-ar{display:block;direction:rtl;text-align:right;margin-top:3px}
+h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
+  font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
+.cgt .bil-h-ar{font-size:1em;letter-spacing:0;text-transform:none;margin-top:2px}
+td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
+@media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
+</style></head>
+<body>
+<div class="wrap">
+<a class="back" href="../../index.html">← Study Hub</a>
+<p class="sub" data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">Programming 2 (Web) · </bdi>برمجة 2 (ويب)</p>
+<h1>Lecture 9<span class="bil-h-ar" dir="rtl" lang="ar">JavaScript المحاضرة 9 · جافاسكريبت · تخلي الصفحة تتفاعل</span></h1>
+<section class="star">
+<span class="tag">أهم حاجة في المحاضرة · the one thing</span>
+<p class="en" data-bil="en" data-bil-lab="1">Every interaction is the same three steps: find the element, listen for an event, then change it. And the script goes at the end of &lt;body&gt;, so the elements exist before the code looks for them.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">أي تفاعل هو نفس التلات خطوات: لاقي العنصر، اسمع للحدث، وبعدين غيّره. والسكريبت بيتحط آخر الـ<bdi class="bil-en bil-nw" dir="ltr"> body </bdi>عشان العناصر تكون موجودة قبل ما الكود يدوّر عليها.</p>
+</section>
+<div class="scope">
+<b>مدى المنهج · scope</b>
+<p data-bil="ar" dir="rtl" lang="ar" style="margin:0;font-size:.92rem">المحاضرة 9 موجودة في المحاضرات اللي بعتها وفي ملف المراجعة. اللي مش مؤكد: هل الـ<bdi class="bil-en bil-nw" dir="ltr"> JavaScript </bdi>داخل في العملي ولا لأ. كويز الدكتورة اللي عندنا 80 سؤال على المحاضرات <span dir="ltr">1–8</span>، وأسئلة الـ<bdi class="bil-en bil-nw" dir="ltr"> JS </bdi>هنا تدريب مش من الكويز. ذاكرها بعد ما تخلص <span dir="ltr">1–8</span>.</p>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">الخلاصة: المحاضرة نفسها مادة حقيقية، لكن أسئلة الكويز الرسمي اللي عندنا مش فيها<bdi class="bil-en" dir="ltr"> JS — </bdi>فالجزء ده مراجعة إضافية.</p>
+</div>
+<h2>key points<span class="bil-h-ar" dir="rtl" lang="ar">أهم النقاط</span></h2>
+<ol class="pts">
+<li><b>Three layers, three jobs</b>
+<p class="en" data-bil="en" data-bil-lab="1">HTML is the skeleton (structure), CSS is the clothes (style), JavaScript is the muscles (behavior). A page with HTML and CSS can look finished and still be dead: it cannot react to anything.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">HTML </bdi>الهيكل،<bdi class="bil-en bil-nw" dir="ltr"> CSS </bdi>الشكل،<bdi class="bil-en bil-nw" dir="ltr"> JavaScript </bdi>الحركة والتفاعل. صفحة بـ<bdi class="bil-en bil-nw" dir="ltr"> HTML </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> CSS </bdi>بس ممكن تبقى حلوة وميتة: مش بتتفاعل مع أي حاجة.</p></li>
+<li><b>Where the code goes</b>
+<p class="en" data-bil="en" data-bil-lab="1">Three ways: inline <code>onclick</code> (avoid), internal <code>&lt;script&gt;…&lt;/script&gt;</code>, or external <code>&lt;script src="app.js"&gt;&lt;/script&gt;</code> — use the external one, placed at the end of <code>&lt;body&gt;</code>. JS runs top to bottom, so in <code>&lt;head&gt;</code> the elements do not exist yet: <code>querySelector</code> returns null and the console says "Cannot read properties of null".</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">التلات طرق<bdi class="bil-en" dir="ltr">: inline (</bdi>بلاش)، جوه<bdi class="bil-en bil-nw" dir="ltr"> script</bdi>، أو ملف خارجي — والأخير هو الصح، وآخر الـ<bdi class="bil-en bil-nw" dir="ltr"> body. </bdi>الكود بيشتغل من فوق لتحت، فلو في الـ<bdi class="bil-en bil-nw" dir="ltr"> head </bdi>العناصر لسه مش موجودة و<bdi class="bil-en bil-nw" dir="ltr"> querySelector </bdi>بيرجّع<bdi class="bil-en bil-nw" dir="ltr"> null.</bdi></p></li>
+<li><b>Variables: const by default</b>
+<p class="en" data-bil="en" data-bil-lab="1">A variable is a labeled box: <code>let name = "Ada";</code> (string), <code>let age = 36;</code> (number), <code>let isOn = true;</code> (boolean). <code>const</code> cannot be reassigned, so use it by default; <code>let</code> only when the value changes; <code>var</code> is old code, don't use it. Template literal: <code>`Hello ${name}`</code> with backticks.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">المتغير صندوق ليه اسم<bdi class="bil-en" dir="ltr">. const </bdi>للقيمة اللي مش هتتغير (ده الأساس)، و<bdi class="bil-en bil-nw" dir="ltr"> let </bdi>لما القيمة بتتغير، و<bdi class="bil-en bil-nw" dir="ltr"> var </bdi>قديم بلاش. والـ<bdi class="bil-en" dir="ltr"> template literal </bdi>بالباك تيك بيحط المتغير جوه النص.</p></li>
+<li><b>Functions and decisions</b>
+<p class="en" data-bil="en" data-bil-lab="1"><code>function greet(name) { … }</code> groups actions, then <code>greet("Adam")</code> runs them. The arrow form <code>const greet2 = (name) =&gt; …</code> is the same thing. <code>if / else</code> decides, comparing with <code>===</code>, <code>!==</code>, <code>&gt;</code>, <code>&lt;</code>. Use <code>===</code> (three equals): <code>==</code> converts types and surprises you, and <code>=</code> assigns, it does not compare.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الدالة بتجمع أكشنات وتستخدمها باسمها. الـ<bdi class="bil-en bil-nw" dir="ltr"> arrow </bdi>نفس الحاجة بشكل أقصر. والـ<bdi class="bil-en bil-nw" dir="ltr"> if </bdi>بياخد قرار بـ <span dir="ltr">===</span> — مش <span dir="ltr">==</span> (بيحوّل النوع) ومش <span dir="ltr">=</span> (ده إسناد).</p></li>
+<li><b>The DOM and querySelector</b>
+<p class="en" data-bil="en" data-bil-lab="1">The DOM is the tree the browser builds from your HTML, and JS can reach into it. <code>document.querySelector()</code> takes the same selectors as CSS: <code>"h1"</code> by tag, <code>"#btn"</code> by id, <code>".card"</code> by class. It returns the first match.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الـ<bdi class="bil-en bil-nw" dir="ltr"> DOM </bdi>هو الشجرة اللي المتصفح بيعملها من الـ<bdi class="bil-en" dir="ltr"> HTML. querySelector </bdi>بياخد نفس محددات<bdi class="bil-en bil-nw" dir="ltr"> CSS: </bdi><span dir="ltr">#</span> للـ<bdi class="bil-en bil-nw" dir="ltr"> id</bdi>، والنقطة <span dir="ltr">.</span> للكلاس، والاسم لوحده للوسم، وبيرجّع أول عنصر لاقاه.</p></li>
+<li><b>textContent, .value, classList</b>
+<p class="en" data-bil="en" data-bil-lab="1"><code>textContent</code> reads or sets the text inside an element; <code>.value</code> is for form inputs only. You <i>can</i> set styles from JS but don't: change a class with <code>classList.add / remove / toggle</code> and let CSS own the look.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">textContent </bdi>للنص جوه العنصر، و<bdi class="bil-en bil-nw" dir="ltr"> .value </bdi>للـ<bdi class="bil-en bil-nw" dir="ltr"> inputs </bdi>بس. تقدر تغيّر الستايل من<bdi class="bil-en bil-nw" dir="ltr"> JS </bdi>بس متعملش كده: غيّر الكلاس بـ<bdi class="bil-en bil-nw" dir="ltr"> classList </bdi>وسيب الشكل لـ<bdi class="bil-en bil-nw" dir="ltr"> CSS.</bdi></p></li>
+<li><b>Events: find, listen, act</b>
+<p class="en" data-bil="en" data-bil-lab="1">You bind an event to a function with <code>addEventListener</code>: the element, the event name as a string, then the function to run when it happens. The four events you need: <code>"click"</code>, <code>"input"</code> (every keystroke), <code>"submit"</code> (form sent), <code>"mouseover"</code>. This is how a page stops being a picture and starts reacting.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">addEventListener </bdi>بيربط حدث بدالة. الأربع اللي محتاجهم<bdi class="bil-en" dir="ltr">: click</bdi>،<bdi class="bil-en" dir="ltr"> input (</bdi>مع كل حرف)،<bdi class="bil-en" dir="ltr"> submit (</bdi>الفورم اتبعت)،<bdi class="bil-en bil-nw" dir="ltr"> mouseover. </bdi>ده اللي بيحوّل الصفحة من صورة لحاجة بتتفاعل.</p></li>
+</ol>
+<h2>find it and change it (live)<span class="bil-h-ar" dir="rtl" lang="ar">مثال 1</span></h2>
+<div class="demo">
+<p class="lbl" data-bil="ar" dir="rtl" lang="ar">👁 المعاينة — دوس الزرار</p>
+<iframe height="96" sandbox="allow-scripts" srcdoc='&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;style&gt;body{font-family:system-ui,Arial;padding:12px;margin:0;color:#222}button{font:inherit;padding:8px 14px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;button id="btn"&gt;Click me&lt;/button&gt;
+&lt;script&gt;
+const btn = document.querySelector("#btn");
+btn.addEventListener("click", function () {
+  btn.textContent = "You clicked me!";
+});
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;' title="click demo"></iframe>
+</div>
+<div class="ex"><p class="q">app.js — find → listen → act</p><p class="a">const btn = document.querySelector("#btn");
+
+btn.addEventListener("click", function () {
+  btn.textContent = "You clicked me!";
+});</p></div>
+<h2>live typing · .value in, textContent out (live)<span class="bil-h-ar" dir="rtl" lang="ar">مثال 2</span></h2>
+<div class="demo">
+<p class="lbl" data-bil="ar" dir="rtl" lang="ar">👁 المعاينة — اكتب اسمك</p>
+<iframe height="118" sandbox="allow-scripts" srcdoc='&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;style&gt;body{font-family:system-ui,Arial;padding:12px;margin:0;color:#222}input{font:inherit;padding:6px 8px;width:70%}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;input id="nameInput" placeholder="Type your name"&gt;
+&lt;p id="output"&gt;&lt;/p&gt;
+&lt;script&gt;
+const input = document.querySelector("#nameInput");
+const out = document.querySelector("#output");
+input.addEventListener("input", function () {
+  out.textContent = "Hello, " + input.value;
+});
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;' title="typing demo"></iframe>
+</div>
+<div class="ex"><p class="q">app.js</p><p class="a">const input = document.querySelector("#nameInput");
+const out   = document.querySelector("#output");
+
+input.addEventListener("input", function () {
+  out.textContent = "Hello, " + input.value;
+});</p></div>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar" style="font-size:.92rem">حدث<bdi class="bil-en bil-nw" dir="ltr"> input </bdi>بيشتغل مع كل حرف. لو عكستهم<bdi class="bil-en" dir="ltr"> — value </bdi>على<bdi class="bil-en bil-nw" dir="ltr"> h1 </bdi>أو<bdi class="bil-en bil-nw" dir="ltr"> textContent </bdi>على<bdi class="bil-en" dir="ltr"> input — </bdi>مفيش حاجة هتظهر.</p>
+<h2>show and hide with one class (live)<span class="bil-h-ar" dir="rtl" lang="ar">مثال 3</span></h2>
+<div class="demo">
+<p class="lbl" data-bil="ar" dir="rtl" lang="ar">👁 المعاينة — دوس للتبديل</p>
+<iframe height="130" sandbox="allow-scripts" srcdoc='&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;style&gt;body{font-family:system-ui,Arial;padding:12px;margin:0;color:#222}button{font:inherit;padding:8px 14px}.hidden{display:none}.panel{background:#f0f0f0;padding:10px;border-radius:6px;margin-top:10px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;button id="toggle"&gt;Show / hide&lt;/button&gt;
+&lt;div class="panel"&gt;This panel is hidden by one class.&lt;/div&gt;
+&lt;script&gt;
+const btn = document.querySelector("#toggle");
+const panel = document.querySelector(".panel");
+btn.addEventListener("click", function () {
+  panel.classList.toggle("hidden");
+});
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;' title="toggle demo"></iframe>
+</div>
+<div class="ex"><p class="q">style.css + app.js</p><p class="a">.hidden { display: none; }
+
+const btn = document.querySelector("#toggle");
+const panel = document.querySelector(".panel");
+
+btn.addEventListener("click", function () {
+  panel.classList.toggle("hidden");
+});</p></div>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar" style="font-size:.92rem">الـ<bdi class="bil-en bil-nw" dir="ltr"> JS </bdi>مقالش إزاي يخفي — قال بس "بدّل الكلاس"، والـ<bdi class="bil-en bil-nw" dir="ltr"> CSS </bdi>هو اللي عارف<bdi class="bil-en" dir="ltr"> display: none. </bdi>نفس الفكرة في الدارك مود: <code>document.body.classList.toggle("dark")</code>.</p>
+<section class="cheat" id="cheatsheet">
+<h2>cheat sheet<span class="bil-h-ar" dir="rtl" lang="ar">شيت سريع</span></h2>
+<p class="cheat-intro">The JavaScript you need for the practical: where the code goes, how to grab an element, and the three steps every interaction follows.</p>
+<p class="cheat-intro ca" data-bil="ar" dir="rtl" lang="ar">الجافاسكريبت اللي محتاجه للعملي: الكود بيتحط فين، إزاي تمسك عنصر، والتلات خطوات اللي كل تفاعل بيمشي عليها.</p><p class="cheat-intro" data-bil="ar" dir="rtl" lang="ar" style="margin-top:6px"><b style="color:#fbbf24"><bdi class="bil-en bil-nw" dir="ltr">Preview</bdi></b> تحت أي سطر يفتح الشكل الحقيقي ليه: كود صغير + النتيجة مرسومة. وفي المحاضرات ٧ و ٨ و ٩ فيه أمثلة بتتغيّر قدامك.</p>
+<div class="cg">
+<p class="cgt">where the code goes<span class="bil-h-ar" dir="rtl" lang="ar">مكان الكود</span></p>
+<div class="crow">
+<code>&lt;script src="app.js"&gt;&lt;/script&gt;</code>
+<div>
+<p class="cw" data-bil="en" data-bil-lab="1">External script, placed at the very end of body. The elements exist by then, so querySelector finds them.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">سكريبت خارجي، بيتحط آخر الـ<bdi class="bil-en bil-nw" dir="ltr"> body </bdi>بالظبط. وقتها العناصر موجودة، فـ<bdi class="bil-en bil-nw" dir="ltr"> querySelector </bdi>بيلاقيها.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="0" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
+<div class="crow">
+<code>&lt;script&gt; … &lt;/script&gt;</code>
+<div>
+<p class="cw" data-bil="en" data-bil-lab="1">Internal script in the page. Fine for a quick test; the external file is what you hand in.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">سكريبت جوه الصفحة. مقبول لتجربة سريعة، والملف الخارجي هو اللي بتسلّمه.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="1" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
+<div class="crow">
+<code>onclick="doIt()"</code>
+<div>
+<p class="cw" data-bil="en" data-bil-lab="1">Inline handler on the tag. It works and it mixes behaviour into the HTML; avoid it, use addEventListener.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">هاندلر جوه التاج. شغال، بس بيخلط السلوك في الـ<bdi class="bil-en bil-nw" dir="ltr"> HTML</bdi>؛ بلاش واستخدم<bdi class="bil-en bil-nw" dir="ltr"> addEventListener.</bdi></p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="2" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
+</div>
+<div class="cg">
+<p class="cgt">values and functions<span class="bil-h-ar" dir="rtl" lang="ar">القيم والدوال</span></p>
+<div class="crow">
+<code>const name = "Ada";</code>
+<div>
+<p class="cw" data-bil="en" data-bil-lab="1">A box whose value will not be reassigned. The default choice for everything.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">صندوق قيمته مش هتتغير. الاختيار الافتراضي لكل حاجة.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="3" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
+<div class="crow">
+<code>let score = 0;</code>
+<div>
+<p class="cw" data-bil="en" data-bil-lab="1">A box that will change later: counters, totals, anything you reassign.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">صندوق هيتغير بعدين: عدادات، مجاميع، أي حاجة هتعيد إسنادها.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="4" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
+<div class="crow">
+<code>var</code>
+<div>
+<p class="cw" data-bil="en" data-bil-lab="1">Old JavaScript. It still runs and you should not write new code with it.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">جافاسكريبت قديمة. لسه شغالة، ومينفعش تكتب بيها كود جديد.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="5" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
+<div class="crow">
+<code>`Hello ${name}`</code>
+<div>
+<p class="cw" data-bil="en" data-bil-lab="1">Template literal with backticks: puts a variable inside a string without plus signs.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">تمبليت لترال بالباك تيك: بيحط متغير جوه نص من غير علامات زائد.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="6" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
+<div class="crow">
+<code>function greet(n) { … }</code>
+<div>
+<p class="cw" data-bil="en" data-bil-lab="1">A named block of actions you run by name: greet("Adam").</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بلوك أكشنات ليه اسم، بتشغله باسمه<bdi class="bil-en" dir="ltr">: greet("Adam").</bdi></p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="7" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
+<div class="crow">
+<code>const greet = (n) =&gt; …</code>
+<div>
+<p class="cw" data-bil="en" data-bil-lab="1">The arrow form. Same job, shorter, and the usual style in modern examples.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الشكل السهمي. نفس الشغل، أقصر، وهو الشكل الشائع في الأمثلة الحديثة.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="8" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
+<div class="crow">
+<code>if (score &gt;= 50) { … } else { … }</code>
+<div>
+<p class="cw" data-bil="en" data-bil-lab="1">A decision. Compare with ===, !==, &gt;, &lt;, never with a single =.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">قرار. قارن بـ === و !== و &gt; و &lt;، ومينفعش بعلامة = واحدة.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="9" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
+</div>
+<div class="cg">
+<p class="cgt">find, listen, change<span class="bil-h-ar" dir="rtl" lang="ar">الـ DOM</span></p>
+<div class="crow">
+<code>document.querySelector("#btn")</code>
+<div>
+<p class="cw" data-bil="en" data-bil-lab="1">Finds the first match using the same selectors as CSS: # for id, . for class, the bare name for a tag.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيلاقي أول عنصر مطابق بنفس محددات<bdi class="bil-en" dir="ltr"> CSS: # </bdi>للـ<bdi class="bil-en bil-nw" dir="ltr"> id</bdi>، والنقطة للكلاس، والاسم لوحده للوسم.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="10" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
+<div class="crow">
+<code>el.textContent</code>
+<div>
+<p class="cw" data-bil="en" data-bil-lab="1">Reads or writes the text inside an element. Use it for h1, p, span, button.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيقرا أو بيكتب النص اللي جوه العنصر. استخدمه مع<bdi class="bil-en bil-nw" dir="ltr"> h1 </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> p </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> span </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> button.</bdi></p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="11" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
+<div class="crow">
+<code>input.value</code>
+<div>
+<p class="cw" data-bil="en" data-bil-lab="1">The text the user typed into a form field. For inputs only, never on a heading.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">النص اللي المستخدم كتبه في خانة الفورم. للـ<bdi class="bil-en bil-nw" dir="ltr"> inputs </bdi>بس، ومينفعش على عنوان.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="12" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
+<div class="crow">
+<code>el.classList.add / remove / toggle</code>
+<div>
+<p class="cw" data-bil="en" data-bil-lab="1">Changes a class instead of writing styles from JS, so CSS keeps owning the look. toggle is show and hide in one call.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيغيّر كلاس بدل ما تكتب ستايل من الـ<bdi class="bil-en bil-nw" dir="ltr"> JS</bdi>، فالـ<bdi class="bil-en bil-nw" dir="ltr"> CSS </bdi>يفضل ماسك الشكل. و<bdi class="bil-en bil-nw" dir="ltr"> toggle </bdi>بيوري ويخفي في نداء واحد.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="13" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
+<div class="crow">
+<code>el.addEventListener("click", fn)</code>
+<div>
+<p class="cw" data-bil="en" data-bil-lab="1">Binds an event to a function: the element, the event name as a string, then what to run.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيربط حدث بدالة: العنصر، واسم الحدث كنص، وبعده اللي يتنفذ.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="14" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
+<div class="crow">
+<code>"click" · "input" · "submit" · "mouseover"</code>
+<div>
+<p class="cw" data-bil="en" data-bil-lab="1">The four events you need: a click, every keystroke, a form sent, the mouse entering.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الأربع أحداث اللي محتاجهم: دوسة، كل حرف، إرسال فورم، دخول الماوس.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="15" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
+</div>
+<div class="pick">
+<p class="cgt">which one<span class="bil-h-ar" dir="rtl" lang="ar">متى تختار إيه؟</span></p>
+<p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">const </bdi>ولا<bdi class="bil-en bil-nw" dir="ltr"> let</bdi>؟</p>
+<p class="cw" data-bil="en" data-bil-lab="1">Ask one question: will this value be reassigned? No: const. Yes: let. When unsure, const, and the error will tell you.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">اسأل سؤال واحد: القيمة دي هتتعاد كتابتها؟ لأ<bdi class="bil-en" dir="ltr"> → const. </bdi>أيوه<bdi class="bil-en" dir="ltr"> → let. </bdi>ولو مش متأكد،<bdi class="bil-en bil-nw" dir="ltr"> const</bdi>، والخطأ هيقولك.</p>
+<p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">textContent </bdi>ولا<bdi class="bil-en bil-nw" dir="ltr"> .value</bdi>؟</p>
+<p class="cw" data-bil="en" data-bil-lab="1">The text inside an element: textContent. What the user typed in a field: value. Swap them and nothing appears.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">النص اللي جوه العنصر<bdi class="bil-en" dir="ltr"> → textContent. </bdi>اللي المستخدم كتبه في خانة<bdi class="bil-en" dir="ltr"> → value. </bdi>لو بدّلتهم مش هيظهر حاجة.</p>
+<p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">classList </bdi>ولا<bdi class="bil-en bil-nw" dir="ltr"> style</bdi>؟</p>
+<p class="cw" data-bil="en" data-bil-lab="1">A look that CSS already describes: classList. A one-off number computed in code (a width from a calculation): style. Class first, always.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">شكل موجود أصلًا في<bdi class="bil-en" dir="ltr"> CSS → classList. </bdi>رقم محسوب في الكود لحظة بلحظة (عرض من عملية حسابية<bdi class="bil-en" dir="ltr">) → style. </bdi>والكلاس هو الأول دايمًا.</p>
+<p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">السكريبت فين؟</p>
+<p class="cw" data-bil="en" data-bil-lab="1">End of body, external file. In the head it runs before the elements exist, querySelector returns null, and the console says cannot read properties of null.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">آخر الـ<bdi class="bil-en bil-nw" dir="ltr"> body</bdi>، وملف خارجي. في الـ<bdi class="bil-en bil-nw" dir="ltr"> head </bdi>بيشتغل قبل ما العناصر تتعمل، فـ<bdi class="bil-en bil-nw" dir="ltr"> querySelector </bdi>بيرجع<bdi class="bil-en bil-nw" dir="ltr"> null </bdi>والكونسول بيقول<bdi class="bil-en" dir="ltr"> cannot read properties of null.</bdi></p>
+</div>
+</section>
+<h2>exam-style check<span class="bil-h-ar" dir="rtl" lang="ar">أسئلة زي الامتحان</span></h2>
+<div class="ex" data-bil="ar" dir="rtl" lang="ar"><p class="q" data-bil="ar" dir="rtl" lang="ar">1) إيه اللي بيحصل لو حطيت <code>&lt;script src="app.js"&gt;</code> جوه <code>&lt;head&gt;</code>؟</p><p data-bil="ar" dir="rtl" lang="ar">الكود بيشتغل قبل ما الزر يتعمل، فـ<bdi class="bil-en bil-nw" dir="ltr"> querySelector </bdi>بيرجّع<bdi class="bil-en bil-nw" dir="ltr"> null </bdi>والكونسول بيقول <span dir="ltr"><bdi class="bil-en" dir="ltr">"Cannot read properties of null"</bdi></span>. الحل: السكريبت آخر الـ<bdi class="bil-en bil-nw" dir="ltr"> body.</bdi></p></div>
+<div class="ex" data-bil="ar" dir="rtl" lang="ar"><p class="q" data-bil="ar" dir="rtl" lang="ar">2) <code>const score = 0;</code> بعدها <code>score = score + 10;</code> — إيه الغلط؟</p><p data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">const </bdi>مينفعش يتغير بعد التعريف. لو القيمة هتتغير استخدم<bdi class="bil-en bil-nw" dir="ltr"> let.</bdi></p></div>
+<div class="ex" data-bil="ar" dir="rtl" lang="ar"><p class="q" data-bil="ar" dir="rtl" lang="ar">3) إزاي تختار الـ <span dir="ltr"><bdi class="bil-en bil-nw" dir="ltr">#btn</bdi></span>؟</p><p data-bil="ar" dir="rtl" lang="ar"><code>document.querySelector("#btn")</code> — الـ <span dir="ltr">#</span> للـ<bdi class="bil-en bil-nw" dir="ltr"> id</bdi>، والنقطة للكلاس، والاسم لوحده للوسم.</p></div>
+<div class="ex" data-bil="ar" dir="rtl" lang="ar"><p class="q" data-bil="ar" dir="rtl" lang="ar">4) إيه الفرق بين <code>textContent</code> و <code>.value</code>؟</p><p data-bil="ar" dir="rtl" lang="ar"><code>textContent</code> للنص جوه أي عنصر (زي <code>h1</code>)، و <code>.value</code> للـ<bdi class="bil-en" dir="ltr"> inputs — </bdi>اللي المستخدم كتبه في الخانة.</p></div>
+<h2>how to study and remember<span class="bil-h-ar" dir="rtl" lang="ar">إزاي تذاكرها وتفتكرها</span></h2>
+<div class="box">
+<h3>خطة 30 دقيقة</h3>
+<ol class="steps">
+<li data-bil="ar" dir="rtl" lang="ar"><b>5 دقايق قراية:</b> النقط السبعة مرة واحدة، وافهم التلات خطوات: لاقي، اسمع، غيّر.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>10 دقايق كتابة من الدماغ:</b> اكتب من غير ما تبص: (1) سطر<bdi class="bil-en bil-nw" dir="ltr"> script </bdi>الصح ومكانه، (2) سطر<bdi class="bil-en bil-nw" dir="ltr"> querySelector </bdi>لـ<bdi class="bil-en bil-nw" dir="ltr"> id </bdi>وكلاس، (3) مثال كامل: زرار بيغيّر النص بتاعه، (4) مثال<bdi class="bil-en bil-nw" dir="ltr"> input </bdi>بيعرض اللي بيتكتب،<bdi class="bil-en" dir="ltr"> (5) toggle </bdi>لكلاس. لو عرفت تكتبهم، خلاص.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>10 دقايق تجربة حقيقية:</b> افتح أي صفحة عندك،<bdi class="bil-en bil-nw" dir="ltr"> F12</bdi>، واكتب في الكونسول: <code>document.body.classList.toggle("x")</code> وشوف الصفحة بتترعش. جرّب <code>document.querySelector("h1").textContent</code> الأول، وبعدها غيّره.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>5 دقايق أسئلة:</b> حل أسئلة<bdi class="bil-en bil-nw" dir="ltr"> JS </bdi>العشرة في صفحة المراجعة، وبعدين اقرا سبب كل إجابة.</li>
+</ol>
+</div>
+<div class="box">
+<h3>memorize verbatim<span class="bil-h-ar" dir="rtl" lang="ar">حاجات تتحفظ صم</span></h3>
+<ul class="mem">
+<li data-bil="ar" dir="rtl" lang="ar"><code>&lt;script src="app.js"&gt;&lt;/script&gt;</code> — آخر الـ<bdi class="bil-en bil-nw" dir="ltr"> body</bdi></li>
+<li><code>const el = document.querySelector("#btn");</code></li>
+<li><code>el.addEventListener("click", function () { … });</code></li>
+<li data-bil="ar" dir="rtl" lang="ar"><code>el.textContent = "…";</code> — و <code>input.value</code> للـ<bdi class="bil-en bil-nw" dir="ltr"> inputs</bdi></li>
+<li><code>el.classList.toggle("dark");</code></li>
+<li data-bil="ar" dir="rtl" lang="ar"><code>const</code> للثابت، <code>let</code> للمتغير، و <code>===</code> للمقارنة</li>
+</ul>
+</div>
+<div class="box">
+<h3>memory hooks<span class="bil-h-ar" dir="rtl" lang="ar">روابط للفهم</span></h3>
+<ul class="mem">
+<li data-bil="ar" dir="rtl" lang="ar"><b>لاقي، اسمع، غيّر:</b> نفس التلات خطوات في كل مثال. أي كود<bdi class="bil-en bil-nw" dir="ltr"> JS </bdi>تفاعلي = الجملة دي.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b><bdi class="bil-en" dir="ltr"># = id </bdi>و<bdi class="bil-en" dir="ltr"> . = class:</bdi></b> نفس اللي في<bdi class="bil-en bil-nw" dir="ltr"> CSS </bdi>بالظبط. لو عرفت تكتب<bdi class="bil-en bil-nw" dir="ltr"> selector </bdi>في<bdi class="bil-en bil-nw" dir="ltr"> CSS</bdi>، عرفت في<bdi class="bil-en bil-nw" dir="ltr"> JS.</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar"><b><bdi class="bil-en" dir="ltr">textContent = </bdi>اللي جوه العنصر،<bdi class="bil-en" dir="ltr"> value = </bdi>اللي مكتوب في الخانة:</b> العنصر مالوش خانة، والخانة مالهاش "جوه".</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b><bdi class="bil-en" dir="ltr">const = </bdi>مقفول،<bdi class="bil-en" dir="ltr"> let = </bdi>بيتغير:</b> السؤال اللي في دماغك: هل القيمة دي هتتغير بعدين؟ لو أيوه<bdi class="bil-en bil-nw" dir="ltr"> let.</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar"><b><bdi class="bil-en bil-nw" dir="ltr">JS </bdi>يقلب المفتاح،<bdi class="bil-en bil-nw" dir="ltr"> CSS </bdi>ماسك الشكل:</b> إحنا بنضيف كلاس مش بنحط لون.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>آخر الـ<bdi class="bil-en" dir="ltr"> body = </bdi>الصفحة اتبنت:</b> الكود بيشتغل بعد ما العناصر تبقى موجودة.</li>
+</ul>
+</div>
+<div class="box">
+<h3>common mistakes<span class="bil-h-ar" dir="rtl" lang="ar">أخطاء بتتكرر</span></h3>
+<ul class="err">
+<li data-bil="ar" dir="rtl" lang="ar">السكريبت في الـ<bdi class="bil-en" dir="ltr"> head → "Cannot read properties of null"</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar">إعادة إسناد قيمة لـ<bdi class="bil-en bil-nw" dir="ltr"> const</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar">استخدام == بدل ===</li>
+<li data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">querySelector("btn") </bdi>من غير # — مش هيلاقي حاجة</li>
+<li data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">.value </bdi>على<bdi class="bil-en bil-nw" dir="ltr"> h1 </bdi>أو<bdi class="bil-en bil-nw" dir="ltr"> textContent </bdi>على<bdi class="bil-en bil-nw" dir="ltr"> input</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar">تغيير الستايل مباشرة بدل تبديل كلاس</li>
+<li data-bil="ar" dir="rtl" lang="ar">نسيان إن الدالة بتتنفذ وقت الحدث، مش وقت التحميل</li>
+</ul>
+</div>
+<h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
+<ul class="chk">
+<li data-bil="ar" dir="rtl" lang="ar">أكتب من الذاكرة مثال الزرار كامل<bdi class="bil-en" dir="ltr"> (find → listen → act)</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar">أعرف أشرح ليه السكريبت آخر الـ<bdi class="bil-en bil-nw" dir="ltr"> body</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar">أفرّق بين<bdi class="bil-en bil-nw" dir="ltr"> const </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> let </bdi>في جملة</li>
+<li data-bil="ar" dir="rtl" lang="ar">أكتب<bdi class="bil-en bil-nw" dir="ltr"> selector </bdi>بالـ<bdi class="bil-en bil-nw" dir="ltr"> id </bdi>وبالكلاس من غير ما أفكر</li>
+<li data-bil="ar" dir="rtl" lang="ar">أقول الفرق بين<bdi class="bil-en bil-nw" dir="ltr"> textContent </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> .value</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar">أعرف الأربع أحداث<bdi class="bil-en" dir="ltr">: click, input, submit, mouseover</bdi></li>
+</ul>
+<footer>
+<a class="go" href="2-pl2-practical-prep.html">صفحة المراجعة الكاملة (L1–L9)</a>
+<a class="hub" href="../../index.html">كل المواد</a>
+</footer>
+</div>
+<script>
+(function(){
+  var BASE = "\n*{box-sizing:border-box}\nbody{margin:0;padding:12px;background:#fff;color:#14181f;font:14px/1.5 -apple-system,\"Segoe UI\",Roboto,Arial,sans-serif}\n.ba{display:grid;gap:8px}\n.pane{border:1px solid #e3e8f2;border-radius:10px;padding:10px;background:#fbfcff}\n.lbl{font:700 10px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;color:#8492a6;margin:0 0 6px}\n.tbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}\n.tbar button{font:600 12px/1 inherit;padding:7px 9px;border-radius:8px;border:1px solid #c9d6ef;background:#eef3ff;color:#1d3b7a;cursor:pointer}\n.tbar button.on{background:#1d3b7a;color:#fff;border-color:#1d3b7a}\n.box{background:#e8efff;border:1px solid #b9cdf5;border-radius:8px;padding:8px 10px}\n.it{background:#e8efff;border:1px solid #b9cdf5;border-radius:8px;padding:8px 10px;font-size:13px}\n.note{font-size:12px;color:#5d6b80;margin:8px 0 0}\n.mono{font-family:ui-monospace,Consolas,monospace}\n.demo-lnk{color:#1d4ed8;text-decoration:underline;cursor:pointer}\n.src{font:12px/1.6 ui-monospace,Consolas,monospace;background:#0f172a;color:#dbe4ff;border-radius:10px;padding:10px 12px;white-space:pre-wrap;margin:0}\n.src .cm{color:#7c8aa8}\n.win{border:1px solid #c9d4e6;border-radius:10px;overflow:hidden;background:#fff}\n.win-bar{display:flex;align-items:center;gap:6px;padding:6px 8px;background:#eef1f7;border-bottom:1px solid #dbe2ee;font-size:11px;color:#5d6b80}\n.dot{width:8px;height:8px;border-radius:50%;background:#cbd5e1}\n.tab{background:#fff;border:1px solid #dbe2ee;border-bottom:none;border-radius:7px 7px 0 0;padding:4px 9px;font-size:11px;color:#1f2937;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.tag{display:inline-block;font:600 11px/1 ui-monospace,monospace;background:#eef3ff;border:1px solid #c9d6ef;color:#1d3b7a;border-radius:6px;padding:3px 6px}\n.vis{outline:2px dashed #ef4444;outline-offset:2px}\n";
+  var D = [
+    {h:"جرب الزرارين: السكريبت في آخر body بيلاقي العناصر، وفي الـ head بيلاقيها لسه مش موجودة.",c:"<\u0073cript src=\"app.js\"><\/script>",p:260,b:"<div class=\"ba\"><div class=\"pane\"><p class=\"lbl\">script في آخر body ✓<\/p><iframe title=\"script at end\" style=\"width:100%;height:96px;border:1px solid #dbe2ee;border-radius:8px\" srcdoc=\"&lt;p style=&quot;font:13px sans-serif;margin:0 0 6px&quot; id=&quot;o&quot;&gt;اضغط الزرار&lt;/p&gt;&lt;button onclick=&quot;document.getElementById('o').textContent='اشتغل ✓'&quot; style=&quot;padding:6px 10px&quot;&gt;Click me&lt;/button&gt;\"><\/iframe><\/div><div class=\"pane\"><p class=\"lbl\">script في الـ head ✗<\/p><iframe title=\"script in head\" style=\"width:100%;height:96px;border:1px solid #dbe2ee;border-radius:8px\" srcdoc=\"&lt;script&gt;document.getElementById('o2').onclick=function(){this.textContent='x'};&lt;/script&gt;&lt;p style=&quot;font:13px sans-serif;margin:0 0 6px&quot;&gt;اضغط الزرار&lt;/p&gt;&lt;button id=&quot;o2&quot; style=&quot;padding:6px 10px&quot;&gt;Click me&lt;/button&gt;\"><\/iframe><p class=\"note\" style=\"margin:6px 0 0\">السكريبت اشتغل قبل ما الزرار يتولد، فضرب خطأ ومفيش أي رد.<\/p><\/div><\/div>"},
+    {h:"سكريبت جوه الصفحة نفسها: كويس للتجربة، والملف الخارجي هو اللي بيتسلّم.",c:"<\u0073cript> … <\/script>",p:220,b:"<div class=\"pane\"><pre class=\"src\">&lt;p id=\"out\"&gt;—&lt;/p&gt;\n&lt;script&gt;\n  document.getElementById(\"out\").textContent = 2 + 3;\n&lt;/script&gt;<\/pre><p id=\"out\" style=\"margin:10px 0 0;font-size:15px\">—<\/p><p class=\"note\">السطر ده اشتغل وانت بتقرا: الرقم اللي فوق اتكتب بالجافاسكريبت.<\/p><\/div><\u0073cript>document.getElementById(\"out\").textContent=\"5\";<\/script>"},
+    {h:"جرب: onclick على التاج بيدوّر على دالة بالاسم في السكريبت.",c:"onclick=\"doIt()\"",p:190,b:"<div class=\"pane\"><button type=\"button\" onclick=\"document.getElementById('oc').textContent='doIt() اشتغلت'\" style=\"padding:8px 12px;border-radius:8px;border:1px solid #1d3b7a;background:#1d3b7a;color:#fff;font-size:13px\">اضغط<\/button><p id=\"oc\" style=\"margin:10px 0 0;font-size:13px;color:#334155\">—<\/p><p class=\"note\">شغال، بس بيخلط السلوك في الـ HTML. الأفضل: addEventListener في السكريبت.<\/p><\/div>"},
+    {h:"const: القيمة مش بتتغيّر. جرب تعيد التعيين وشوف الخطأ.",c:"const name = \"Ada\";",p:250,b:"<div class=\"tbar\"><button type=\"button\" class=\"on\" onclick=\"cx(0)\">const (خطأ)<\/button><button type=\"button\" class=\"\" onclick=\"cx(1)\">let (شغال)<\/button><\/div><div class=\"pane\"><pre class=\"src\" id=\"cx\">const name = \"Ada\";\nname = \"Omar\";   // ← جرّب<\/pre><p class=\"note\" id=\"cxn\">—<\/p><\/div><\u0073cript>function cx(isLet){var c=document.getElementById(\"cx\"),n=document.getElementById(\"cxn\");if(isLet){c.innerHTML='<span style=\"color:#7dd3fc\">let<\/span> name = \"Ada\";\\nname = \"Omar\";   <span style=\"color:#86efac\">// ✓<\/span>';n.textContent=\"let بيسمح بإعادة التعيين: name بقى Omar.\";}else{c.innerHTML='<span style=\"color:#fca5a5\">const<\/span> name = \"Ada\";\\nname = \"Omar\";   <span style=\"color:#fca5a5\">// ✗<\/span>';n.textContent=\"Uncaught TypeError: Assignment to constant variable — السكريبت بيقف عند السطر ده.\";}}<\/script>"},
+    {h:"let: قيمة هتتغيّر بعدين. جرب العدّاد.",c:"let score = 0;",p:200,b:"<div class=\"pane\"><button type=\"button\" onclick=\"document.getElementById('sc').textContent=++score\" style=\"padding:8px 12px;border-radius:8px;border:1px solid #1d3b7a;background:#1d3b7a;color:#fff;font-size:13px\">+1<\/button><p style=\"margin:10px 0 0;font-size:13px\">score = <b id=\"sc\">0<\/b><\/p><p class=\"note\">كل ضغطة بتعيد التعيين على نفس المتغير — ده بالظبط شغل let.<\/p><\/div><\u0073cript>var score=0;<\/script>"},
+    {h:"var: قديم. ليه مشاكل، وأشهرها إن قيمته قبل السطر بتطلع undefined مش خطأ.",c:"var",p:240,b:"<div class=\"pane\"><pre class=\"src\">console.log(x);  // undefined (مش خطأ!)\nvar x = 5;\nconsole.log(x);  // 5<\/pre><p style=\"margin:10px 0 0;font-size:13px\">النتيجة: <b id=\"vr\">undefined<\/b><\/p><p class=\"note\">مع let نفس الكود بيرمي ReferenceError — وده أوضح وأأمن. متكتبش var في كود جديد.<\/p><\/div><\u0073cript>document.getElementById(\"vr\").textContent=typeof x;<\/script>"},
+    {h:"قالب النص: بتحط المتغير جوّه النص من غير علامات +.",c:"`Hello ${name}`",p:260,b:"<div class=\"pane\"><p style=\"margin:0 0 6px;font-size:13px\">الاسم: <input id=\"tn\" value=\"Baraa\" oninput=\"tl()\" style=\"padding:6px 8px;border:1px solid #c9d4e6;border-radius:8px;width:120px\"><\/p><pre class=\"src\" id=\"tc\"><\/pre><p style=\"margin:10px 0 0;font-size:13px\">النتيجة: <b id=\"tr\"><\/b><\/p><\/div><\u0073cript>function tl(){var n=document.getElementById(\"tn\").value;document.getElementById(\"tc\").textContent='const name = \"'+n+'\";\\n\"Hello \" + name          // ' + ('\"Hello \" + ' + n) + '\\n`Hello ${name}`            // template';document.getElementById(\"tr\").textContent=\"Hello \"+n;}tl();<\/script>"},
+    {h:"دالة باسم: بتتكتب مرة وتتنادى بالاسم. جرب تناديها.",c:"function greet(n) { … }",p:220,b:"<div class=\"pane\"><div style=\"display:flex;gap:8px;flex-wrap:wrap;align-items:center\"><input id=\"gn\" value=\"Adam\" style=\"padding:6px 8px;border:1px solid #c9d4e6;border-radius:8px;width:120px\"><button type=\"button\" onclick=\"document.getElementById('go').textContent=greet(document.getElementById('gn').value)\" style=\"padding:7px 11px;border-radius:8px;border:1px solid #1d3b7a;background:#1d3b7a;color:#fff;font-size:12.5px\">greet()<\/button><\/div><p id=\"go\" style=\"margin:10px 0 0;font-size:14px\">—<\/p><p class=\"note\">n هو الـ parameter. القيمة اللي بتبعتها اسمها argument.<\/p><\/div><\u0073cript>function greet(n){return \"Hello, \"+n+\"!\";}<\/script>"},
+    {h:"نفس الدالة بشكل arrow: أقصر، ونفس النتيجة.",c:"const greet = (n) => …",p:250,b:"<div class=\"pane\"><pre class=\"src\" style=\"margin:0 0 10px\">const greet = (n) => \"Hello, \" + n + \"!\";<\/pre><div style=\"display:flex;gap:8px;flex-wrap:wrap;align-items:center\"><input id=\"an\" value=\"Adam\" style=\"padding:6px 8px;border:1px solid #c9d4e6;border-radius:8px;width:120px\"><button type=\"button\" onclick=\"document.getElementById('ao').textContent=greet2(document.getElementById('an').value)\" style=\"padding:7px 11px;border-radius:8px;border:1px solid #1d3b7a;background:#1d3b7a;color:#fff;font-size:12.5px\">greet()<\/button><\/div><p id=\"ao\" style=\"margin:10px 0 0;font-size:14px\">—<\/p><\/div><\u0073cript>const greet2=(n)=>\"Hello, \"+n+\"!\";<\/script>"},
+    {h:"جرب: حرّك الدرجة وشوف الشرط بيقرر.",c:"if (score >= 50) { … } else { … }",p:220,b:"<div class=\"pane\"><input type=\"range\" min=\"0\" max=\"100\" value=\"72\" oninput=\"gd(this.value)\" style=\"width:100%\"><p style=\"margin:10px 0 0;font-size:14px\">score = <b id=\"gv\">72<\/b> → <b id=\"gr\">—<\/b><\/p><p class=\"note\">قارن بـ === أو &gt;= . علامة = واحدة دي تعيين، مش مقارنة.<\/p><\/div><\u0073cript>function gd(v){document.getElementById(\"gv\").textContent=v;var g=+v;var r=g>=85?\"A\":g>=75?\"B\":g>=65?\"C\":g>=50?\"D\":\"F\";document.getElementById(\"gr\").textContent=r;if(g<50){document.getElementById(\"gr\").style.color=\"#dc2626\"}else{document.getElementById(\"gr\").style.color=\"#15803d\"}}gd(72);<\/script>"},
+    {h:"جرب: نفس السيلكتور اللي بتكتبه في CSS، بس بيدوّر على أول عنصر بس.",c:"document.querySelector(\"#btn\")",p:320,b:"<div class=\"pane\"><div style=\"display:flex;gap:8px;align-items:center;margin:0 0 8px\"><input id=\"qs\" value=\".hl\" oninput=\"qsr()\" style=\"padding:6px 8px;border:1px solid #c9d4e6;border-radius:8px;width:120px;font-family:monospace\"><span class=\"note\" id=\"qsn\" style=\"margin:0\">—<\/span><\/div><div id=\"qsw\" style=\"border:1px dashed #cbd5e1;border-radius:8px;padding:8px;font-size:12.5px\"><p id=\"a1\" style=\"margin:0 0 4px\">#a1 · first paragraph<\/p><p class=\"hl\" style=\"margin:0 0 4px\">.hl · second paragraph<\/p><p class=\"hl\" style=\"margin:0\">.hl · third paragraph<\/p><\/div><p class=\"note\">جرّب .hl · #a1 · p · .nope — querySelectorAll بيرجّع الكل.<\/p><\/div><\u0073cript>function qsr(){var sel=document.getElementById(\"qs\").value;document.querySelectorAll(\"#qsw p\").forEach(function(p){p.style.background=\"\";p.style.fontWeight=\"\"});var e=null;try{e=document.querySelector(sel)}catch(x){e=null}if(e&&document.getElementById(\"qsw\").contains(e)){e.style.background=\"#fef08a\";e.style.fontWeight=\"700\";document.getElementById(\"qsn\").textContent=\"لقى: \"+(e.id?\"#\"+e.id:e.className||e.tagName.toLowerCase());}else{document.getElementById(\"qsn\").textContent=\"مفيش عنصر مطابق (null)\";}}qsr();<\/script>"},
+    {h:"جرب: textContent بيكتب نص، مش HTML. وده أأمن وأبسط.",c:"el.textContent",p:230,b:"<div class=\"pane\"><div style=\"display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px\"><button type=\"button\" onclick=\"document.getElementById('tx').textContent='Hello'\" style=\"padding:6px 10px;border-radius:8px;border:1px solid #1d3b7a;background:#1d3b7a;color:#fff;font-size:12.5px\">نص عادي<\/button><button type=\"button\" onclick=\"document.getElementById('tx').textContent='<b>bold<\/b>'\" style=\"padding:6px 10px;border-radius:8px;border:1px solid #c9d6ef;background:#eef3ff;color:#1d3b7a;font-size:12.5px\">نص فيه تاجات<\/button><\/div><p id=\"tx\" style=\"margin:0;font-size:14px;background:#f8fafc;border-radius:8px;padding:8px\">—<\/p><p class=\"note\">التاجات ظهرت كنص. لو عايزها تتفسر: innerHTML — بس متستخدمهاش مع نص جاي من المستخدم.<\/p><\/div>"},
+    {h:"جرب: input.value بيقرا اللي المستخدم كتبه، و textContent بيقرا نص عنصر.",c:"input.value",p:210,b:"<div class=\"pane\"><input id=\"iv\" placeholder=\"اكتب اسمك\" oninput=\"document.getElementById('ivv').textContent=this.value||'—'\" style=\"padding:7px 9px;border:1px solid #c9d4e6;border-radius:8px;width:100%\"><p style=\"margin:10px 0 0;font-size:13px\">value = <b id=\"ivv\">—<\/b><\/p><p class=\"note\">الـ input قيمته في value. الـ h1 أو p قيمتهم في textContent. تخلط بينهم = undefined.<\/p><\/div>"},
+    {h:"جرب: classList.toggle بيضيف ويشيل كلاس، والـ CSS هو اللي بيتغيّر.",c:"el.classList.add / remove / toggle",p:230,b:"<style>.dm{background:#fff;border:1px solid #dbe2ee;border-radius:10px;padding:12px;transition:background .2s,color .2s}.dm.dark{background:#0f172a;color:#e2e8f0;border-color:#334155}<\/style><div class=\"pane\"><div id=\"dm\" class=\"dm\"><p style=\"margin:0 0 8px;font-size:13px\">الستايل بيتغيّر من كلاس واحد.<\/p><button type=\"button\" onclick=\"document.getElementById('dm').classList.toggle('dark')\" style=\"padding:7px 11px;border-radius:8px;border:1px solid #1d3b7a;background:#1d3b7a;color:#fff;font-size:12.5px\">classList.toggle(\"dark\")<\/button><\/div><p class=\"note\">من غير ما تكتب أي لون في الجافاسكريبت: الجافاسكريبت بتضيف كلاس، والـ CSS بتظبط الشكل.<\/p><\/div>"},
+    {h:"جرب: addEventListener بيربط حدث بدالة. تقدر تربط أكتر من واحدة.",c:"el.addEventListener(\"click\", fn)",p:220,b:"<div class=\"pane\"><button type=\"button\" id=\"ct\" style=\"padding:8px 12px;border-radius:8px;border:1px solid #1d3b7a;background:#1d3b7a;color:#fff;font-size:13px\">Click me<\/button><p style=\"margin:10px 0 0;font-size:13px\">عدد الضغطات: <b id=\"cn\">0<\/b><\/p><p class=\"note\">مستمع بيزوّد العدد، ومستمع تاني بيكتب في الـ console. الاتنين بيشتغلوا على نفس الضغطة.<\/p><\/div><\u0073cript>var n=0;document.getElementById(\"ct\").addEventListener(\"click\",function(){n++;document.getElementById(\"cn\").textContent=n;});document.getElementById(\"ct\").addEventListener(\"click\",function(){console.log(\"clicked\",n)});<\/script>"},
+    {h:"جرب الأربع أحداث: كل واحد بيشتغل في لحظة مختلفة.",c:"\"click\" · \"input\" · \"submit\" · \"mouseover\"",p:320,b:"<div class=\"pane\" style=\"font-size:13px\"><p style=\"margin:0 0 6px\">click → <b id=\"e1\">—<\/b><\/p><p style=\"margin:0 0 6px\">input → <b id=\"e2\">—<\/b><\/p><p style=\"margin:0 0 6px\">submit → <b id=\"e3\">—<\/b><\/p><p style=\"margin:0 0 10px\">mouseover → <b id=\"e4\">—<\/b><\/p><button type=\"button\" id=\"eb\" style=\"padding:7px 11px;border-radius:8px;border:1px solid #1d3b7a;background:#1d3b7a;color:#fff;font-size:12.5px\">اضغط أو مرّر فوقي<\/button><form id=\"ef\" onsubmit=\"document.getElementById('e3').textContent='form submitted';return false\" style=\"margin:10px 0 0\"><input placeholder=\"اكتب حرف\" style=\"padding:6px 8px;border:1px solid #c9d4e6;border-radius:8px;width:100%\"><\/form><\/div><\u0073cript>var b=document.getElementById(\"eb\");b.addEventListener(\"click\",function(){document.getElementById(\"e1\").textContent=\"اتضغط\"});b.addEventListener(\"mouseover\",function(){document.getElementById(\"e4\").textContent=\"الماوس دخل\"});document.querySelector(\"#ef input\").addEventListener(\"input\",function(e){document.getElementById(\"e2\").textContent=e.target.value||\"—\"});<\/script>"}
+  ];
+  function esc(s){return String(s).replace(/<\/script/gi,'<\\/script');}
+  function makeFrame(i){
+    var f=document.createElement('iframe');
+    f.className='pv-frame';
+    f.setAttribute('title','preview example');
+    f.setAttribute('data-pv',i);
+    var minh=(D[i].p||210);
+    f.style.height=minh+'px';
+    function fit(){try{var h=Math.ceil(f.contentDocument.body.getBoundingClientRect().height);if(h){f.style.height=Math.max(90,Math.min(1200,h+12))+'px';}}catch(e){}}
+    f.addEventListener('load',function(){fit();setTimeout(fit,250);setTimeout(fit,900);});
+    f.srcdoc='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>'+BASE+'</style></head><body>'+D[i].b+
+      '<scr'+'ipt>function pvh(){try{parent.postMessage({pv:'+i+',h:Math.ceil(document.body.getBoundingClientRect().height)},'*')}catch(e){}}'+
+      'window.addEventListener("load",pvh);document.addEventListener("click",function(){setTimeout(pvh,60)});'+
+      'document.addEventListener("input",function(){setTimeout(pvh,60)});setInterval(pvh,700);</scr'+'ipt></body></html>';
+    return f;
+  }
+  window.addEventListener('message',function(e){
+    var d=e.data; if(!d||typeof d.pv==='undefined'||typeof d.h!=='number') return;
+    var f=document.querySelector('iframe.pv-frame[data-pv="'+d.pv+'"]');
+    if(f){var idx=+f.getAttribute('data-pv'); var h=Math.max(90,Math.min(1200,d.h+4)); f.style.height=h+'px';}
+  });
+  var btns=document.querySelectorAll('.pv-btn');
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener('click',function(){
+      var b=this, idx=+b.getAttribute('data-pv');
+      var slot=b.parentNode.querySelector('.pv-slot');
+      var open=b.getAttribute('aria-expanded')==='true';
+      if(open){b.setAttribute('aria-expanded','false');b.innerHTML='\u25B6 Preview';slot.hidden=true;slot.innerHTML='';return;}
+      b.setAttribute('aria-expanded','true');b.innerHTML='\u25B2 Preview';
+      var box=document.createElement('div'); box.className='pv-in';
+      var hint=document.createElement('p'); hint.className='pv-hint'; hint.textContent='\u25B8 '+D[idx].h;
+      var code=document.createElement('pre'); code.className='pv-code'; code.textContent=D[idx].c;
+      var fw=document.createElement('div'); fw.className='pv-fw';
+      fw.appendChild(makeFrame(idx));
+      box.appendChild(hint); box.appendChild(code); box.appendChild(fw);
+      slot.innerHTML=''; slot.appendChild(box); slot.hidden=false;
+    });
+  }
+})();
+</script>
+</body>
+</html>

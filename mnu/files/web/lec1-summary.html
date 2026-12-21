@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<meta content="#0a0f1e" name="theme-color"/>
+<title>Lecture 1: How the Web Works &amp; Your First HTML Page · Study Hub</title>
+<style>
+:root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 64px}
+a{color:var(--accent)}
+.back{display:inline-block;text-decoration:none;color:var(--dim);font-size:.9rem;padding:6px 0}
+.sub{color:var(--dim);font-size:.85rem;margin:10px 0 0}
+h1{font-size:1.45rem;margin:4px 0 0;line-height:1.3}
+h1 small{display:block;font-size:.95rem;color:var(--dim);font-weight:400;margin-top:4px}
+.star{background:var(--goldbg);border:1px solid var(--gold);border-radius:16px;padding:16px;margin:20px 0 8px;box-shadow:0 0 0 4px rgba(251,191,36,.06)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:#0a0f1e;background:var(--gold);border-radius:999px;padding:3px 10px}
+.star .en{font-size:1.08rem;font-weight:600;margin:12px 0 0;color:#fff8e6}
+.ar{direction:rtl;text-align:right;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--dim);margin:6px 0 0}
+.star .ar{color:#f3e2b6;font-size:1rem}
+h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:28px 0 8px}
+ol.pts{list-style:none;counter-reset:p;padding:0;margin:0}
+ol.pts li{counter-increment:p;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 46px;margin:10px 0;position:relative}
+ol.pts li::before{content:counter(p);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.pts b{display:block;font-size:1rem;margin-bottom:2px}
+ol.pts .en{margin:0;font-size:.95rem}
+ol.pts .ar{font-size:.92rem;margin-top:4px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.ex p{margin:6px 0 0;font-size:.95rem}
+.ex .q{color:var(--dim);font-size:.85rem;margin:0}
+.ex .a{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:#0e1730;border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;font-size:.92rem}
+ul.chk{padding:0;margin:0;list-style:none}
+ul.chk li{padding:8px 0 8px 26px;position:relative;border-bottom:1px solid #1b2850;font-size:.95rem}
+ul.chk li:last-child{border-bottom:0}
+ul.chk li::before{content:"☐";position:absolute;left:2px;top:7px;color:var(--accent)}
+footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
+footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
+footer a.hub{background:#1d2b57;color:var(--txt)}
+
+.cheat{margin:4px 0 0}
+.cheat-intro{margin:0 0 4px;font-size:.9rem;color:var(--dim)}
+.cheat .cg{margin:13px 0 0}
+.cheat .cgt{margin:0 0 4px;font-size:.76rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gold)}
+.cheat .crow{display:grid;align-items:start;grid-template-columns:minmax(0,208px) minmax(0,1fr);gap:4px 12px;padding:9px 0;border-bottom:1px solid #1b2850}
+.cheat .crow:last-child{border-bottom:0}
+.cheat .crow code{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:.79rem;line-height:1.35;background:#0e1730;border:1px solid #2b3b6b;border-radius:7px;padding:3px 7px;color:#c5d8ff;overflow-wrap:anywhere;justify-self:start}
+.cheat .cw{margin:0;font-size:.92rem}
+.cheat .ca{margin:3px 0 0;font-size:.9rem}
+.cheat .pick{margin:14px 0 0;padding:12px 14px;border:1px solid var(--gold);border-radius:14px;background:var(--goldbg)}
+.cheat .pick .cgt{color:var(--gold);margin-bottom:2px}
+.cheat .pick p{margin:8px 0 0;font-size:.92rem}
+.cheat .pick .pl{color:var(--txt);font-weight:700}
+.cheat .pick code{font-family:ui-monospace,Consolas,monospace;font-size:.82rem;background:#0e1730;border:1px solid #2b3b6b;border-radius:6px;padding:1px 5px;color:#ffe6b8}
+@media(max-width:560px){.cheat .crow{grid-template-columns:1fr;gap:5px}.cheat .crow code{justify-self:start}}
+
+/* preview buttons for the cheat sheet */
+.pv{grid-column:1/-1;margin:3px 0 0}
+.pv-btn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid #3b5bdb;background:#17203a;color:#c7d7ff;font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pv-btn:hover{background:#1e2a4a}
+.pv-btn[aria-expanded="true"]{background:#3b5bdb;color:#fff;border-color:#3b5bdb}
+.pv-slot{margin:9px 0 2px}
+.pv-in{border:1px solid var(--line);border-radius:14px;padding:11px;background:#0b1224}
+.pv-hint{margin:0 0 8px;font-size:.92rem;color:#dbe6ff;font-weight:600;line-height:1.5}
+.pv-code{margin:0 0 9px;font-family:ui-monospace,Consolas,monospace;font-size:.78rem;line-height:1.5;background:#0e1730;border:1px solid #2b3b6b;border-radius:8px;padding:8px 10px;color:#c5d8ff;white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left}
+.pv-fw{border-radius:10px;overflow:hidden;background:#fff}
+.pv-frame{display:block;width:100%;border:0;height:210px;background:#fff;overflow:auto}
+@media(max-width:560px){.pv-btn{min-height:38px}.pv-hint{font-size:.9rem}}
+</style>
+<style id="bil-style">
+/* ---- bilingual separation layer (EN / AR) ---- */
+[data-bil]{unicode-bidi:isolate}
+[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,#fbbf24);
+  background:color-mix(in srgb, var(--bil-ar,#fbbf24) 7%, transparent);
+  padding:9px 12px 9px 10px;border-radius:12px;margin:10px 0}
+[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
+  background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
+  padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
+[data-bil="rtl"]{direction:rtl;text-align:right;unicode-bidi:isolate}
+[data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+[data-bil="en"][data-bil-lab]::before{content:"EN";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.12em;color:var(--bil-en,#4f8cff);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",system-ui,Arial,sans-serif}
+bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8cff) 16%, transparent);
+  border-radius:4px;padding:0 3px;font-style:normal}
+bdi.bil-nw{white-space:nowrap}
+.bil-h-ar{display:block;direction:rtl;text-align:right;margin-top:3px}
+h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
+  font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
+.cgt .bil-h-ar{font-size:1em;letter-spacing:0;text-transform:none;margin-top:2px}
+td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
+@media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
+</style></head>
+<body>
+<div class="wrap">
+<a class="back" href="../../index.html">← Study Hub</a>
+<p class="sub" data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">Programming 2 (Web) · </bdi>برمجة 2 (ويب)</p>
+<h1>Lecture 1<span class="bil-h-ar" dir="rtl" lang="ar">How the Web Works &amp; Your First HTML Page المحاضرة 1 · إزاي الويب شغال وأول صفحة HTML</span></h1>
+<section class="star">
+<span class="tag">أهم حاجة في المحاضرة · the one thing</span>
+<p class="en" data-bil="en" data-bil-lab="1">The web is one conversation: the browser (client) sends a request, the server sends a response, and DNS turns the name you typed into the IP address it actually goes to.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الويب كله محادثة واحدة: المتصفح<bdi class="bil-en bil-nw" dir="ltr"> (client) </bdi>يبعت<bdi class="bil-en bil-nw" dir="ltr"> request</bdi>، والسيرفر يرد<bdi class="bil-en bil-nw" dir="ltr"> response</bdi>، والـ<bdi class="bil-en bil-nw" dir="ltr"> DNS </bdi>بيحوّل الاسم اللي كتبته لعنوان<bdi class="bil-en bil-nw" dir="ltr"> IP. </bdi>أي حاجة بعد كده تفاصيل فوق الفكرة دي.</p>
+</section>
+<h2>key points<span class="bil-h-ar" dir="rtl" lang="ar">أهم النقاط</span></h2>
+<ol class="pts">
+<li><b>Internet vs. the Web</b><p class="en" data-bil="en" data-bil-lab="1">The Internet is the physical network: cables, routers, satellites. The Web is a service running on top of it: pages linked together. Email and WhatsApp calls use the Internet but are not the Web.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الإنترنت هي الشبكة نفسها (كابلات وراوترات)، والويب خدمة شغالة فوقها. الإيميل والواتساب بيستخدموا الإنترنت بس مش ويب.</p></li>
+<li><b>Client and server</b><p class="en" data-bil="en" data-bil-lab="1">The client (your laptop or phone) asks for things, the server stores the site and answers. Request then response, every time.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الـ<bdi class="bil-en bil-nw" dir="ltr"> client </bdi>بيطلب، والـ<bdi class="bil-en bil-nw" dir="ltr"> server </bdi>بيرد. الطلب والرد هما أساس كل حاجة على الويب.</p></li>
+<li><b>URL = protocol + domain + path</b><p class="en" data-bil="en" data-bil-lab="1">https://www.example.com/products/shoes.html — https is the protocol, www.example.com the server, /products/shoes.html the file on it.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">اللينك تلات أجزاء: البروتوكول<bdi class="bil-en bil-nw" dir="ltr"> (https)</bdi>، والدومين (اسم السيرفر)، والمسار (الملف). زي العنوان البريدي بالظبط.</p></li>
+<li><b>DNS</b><p class="en" data-bil="en" data-bil-lab="1">Computers talk in IP addresses, people talk in names. DNS translates google.com into the server's IP so the browser can connect.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الكمبيوتر بيفهم أرقام<bdi class="bil-en bil-nw" dir="ltr"> (IP) </bdi>والبني آدم بيفهم أسماء. الـ<bdi class="bil-en bil-nw" dir="ltr"> DNS </bdi>هو دفتر التليفونات اللي بيحوّل الاسم لرقم.</p></li>
+<li><b>HTTP verbs and status codes</b><p class="en" data-bil="en" data-bil-lab="1">GET retrieves a page, POST sends data. 200 OK, 404 not found, 500 server error.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">GET </bdi>بيجيب صفحة،<bdi class="bil-en bil-nw" dir="ltr"> POST </bdi>بيبعت بيانات. 200 تمام، 404 الملف مش موجود، 500 السيرفر نفسه وقع.</p></li>
+<li><b>The HTML skeleton</b><p class="en" data-bil="en" data-bil-lab="1">&lt;!DOCTYPE html&gt; first, then &lt;html lang="en"&gt;, then exactly one &lt;head&gt; (charset UTF-8 and &lt;title&gt;) and exactly one &lt;body&gt; with everything the user sees.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">ابدأ بـ<bdi class="bil-en" dir="ltr"> &lt;!DOCTYPE html&gt;</bdi>، وبعدها<bdi class="bil-en bil-nw" dir="ltr"> &lt;html&gt;</bdi>، وجوّاها<bdi class="bil-en" dir="ltr"> head (</bdi>اللي مش بيتشاف) و<bdi class="bil-en" dir="ltr"> body (</bdi>اللي بيتشاف). واحد بس من كل واحد.</p></li>
+<li><b>Tags, attributes, id and class</b><p class="en" data-bil="en" data-bil-lab="1">Tags come in pairs. Attributes live inside the opening tag as name="value". id is unique on the page, class is shared by many elements.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">التاج ليه فتح وقفل. الـ<bdi class="bil-en bil-nw" dir="ltr"> attribute </bdi>جوه تاج الفتح بالشكل<bdi class="bil-en bil-nw" dir="ltr"> name="value". </bdi>الـ<bdi class="bil-en bil-nw" dir="ltr"> id </bdi>فريد، والـ<bdi class="bil-en bil-nw" dir="ltr"> class </bdi>بيتكرر.</p></li>
+</ol>
+<h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
+<div class="ex"><p class="q">The smallest correct page, and where each part goes</p><p class="a">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;My First Page&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Welcome&lt;/h1&gt;
+    &lt;p&gt;This text is visible.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</p></div>
+<section class="cheat" id="cheatsheet">
+<h2>cheat sheet<span class="bil-h-ar" dir="rtl" lang="ar">شيت سريع</span></h2>
+<p class="cheat-intro">Every tag and attribute from this lecture: what it does, how to write it, and when to pick it over the other one.</p>
+<p class="cheat-intro ca" data-bil="ar" dir="rtl" lang="ar">كل تاج و<bdi class="bil-en bil-nw" dir="ltr"> attribute </bdi>في المحاضرة دي: بيعمل إيه، بتكتبه إزاي، وامتى تختاره بدل التاني.</p><p class="cheat-intro" data-bil="ar" dir="rtl" lang="ar" style="margin-top:6px"><b style="color:#fbbf24"><bdi class="bil-en bil-nw" dir="ltr">Preview</bdi></b> تحت أي سطر يفتح الشكل الحقيقي ليه: كود صغير + النتيجة مرسومة. وفي المحاضرات ٧ و ٨ و ٩ فيه أمثلة بتتغيّر قدامك.</p>
+<div class="cg">
+<p class="cgt">the skeleton<span class="bil-h-ar" dir="rtl" lang="ar">الهيكل</span></p>
+<div class="crow">
+<code>&lt;!DOCTYPE html&gt;</code>
+<div>
+<p class="cw" data-bil="en" data-bil-lab="1">First line of every page. Puts the browser in HTML5 mode instead of old quirks mode. Type it exactly.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">أول سطر في أي صفحة. بيخلّي المتصفح يشتغل بقواعد<bdi class="bil-en bil-nw" dir="ltr"> HTML5 </bdi>مش الوضع القديم. بيتكتب بالحرف كده.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="0" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
+<div class="crow">
+<code>&lt;html lang="en"&gt;</code>
+<div>
+<p class="cw" data-bil="en" data-bil-lab="1">The root that holds everything, one per page. lang tells screen readers which language to pronounce; an Arabic page uses lang="ar" dir="rtl".</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الجذر اللي شايل كل حاجة، واحد بس في الصفحة<bdi class="bil-en" dir="ltr">. lang </bdi>بيقول للقارئ الصوتي اللغة، والصفحة العربي بتبقى<bdi class="bil-en" dir="ltr"> lang="ar" dir="rtl".</bdi></p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="1" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
+<div class="crow">
+<code>&lt;head&gt;</code>
+<div>
+<p class="cw" data-bil="en" data-bil-lab="1">The invisible part: title, charset, links to CSS. First child of html, one per page, never shown on screen.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الجزء اللي مش بيتشاف: العنوان والترميز ولينكات الـ<bdi class="bil-en bil-nw" dir="ltr"> CSS. </bdi>أول حاجة جوه<bdi class="bil-en bil-nw" dir="ltr"> html</bdi>، وواحد بس، ومش بيظهر على الشاشة.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="2" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
+<div class="crow">
+<code>&lt;meta charset="UTF-8"&gt;</code>
+<div>
+<p class="cw" data-bil="en" data-bil-lab="1">Tells the browser how to read the letters. Without it Arabic and accents come out as garbage like Ã©.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيقول للمتصفح يقرا الحروف إزاي. من غيره العربي والحروف المشددة بتطلع رموز غريبة زي Ã©.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="3" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
+<div class="crow">
+<code>&lt;title&gt;</code>
+<div>
+<p class="cw" data-bil="en" data-bil-lab="1">The text on the browser tab and the name Google shows. One per page, and it is not the page heading.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">النص اللي على تاب المتصفح والاسم اللي جوجل بيوريه. واحد في الصفحة، ومش بديل عن عنوان الصفحة اللي جواها.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="4" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
+<div class="crow">
+<code>&lt;body&gt;</code>
+<div>
+<p class="cw" data-bil="en" data-bil-lab="1">Everything the user sees. Second child of html, one per page.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">كل حاجة المستخدم بيشوفها. تاني حاجة جوه<bdi class="bil-en bil-nw" dir="ltr"> html</bdi>، وواحد بس.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="5" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
+</div>
+<div class="cg">
+<p class="cgt">page content<span class="bil-h-ar" dir="rtl" lang="ar">محتوى الصفحة</span></p>
+<div class="crow">
+<code>&lt;h1&gt; … &lt;h6&gt;</code>
+<div>
+<p class="cw" data-bil="en" data-bil-lab="1">Headings by importance level, not by size. One h1 for the page title, h2 for sections, h3 inside them. Size is CSS's job.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">عناوين بمستوى الأهمية مش بالمقاس<bdi class="bil-en" dir="ltr">. h1 </bdi>واحد لعنوان الصفحة، و<bdi class="bil-en bil-nw" dir="ltr"> h2 </bdi>للأقسام، و<bdi class="bil-en bil-nw" dir="ltr"> h3 </bdi>جواها. المقاس شغل<bdi class="bil-en bil-nw" dir="ltr"> CSS </bdi>مش<bdi class="bil-en bil-nw" dir="ltr"> HTML.</bdi></p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="6" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
+<div class="crow">
+<code>&lt;p&gt;</code>
+<div>
+<p class="cw" data-bil="en" data-bil-lab="1">One paragraph of text. Block: starts on a new line and gets space above and below by default.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">فقرة نص واحدة. بلوك: بتبدأ سطر جديد وبيبقى فيه مسافة فوقها وتحت.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="7" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
+<div class="crow">
+<code>&lt;br&gt;</code>
+<div>
+<p class="cw" data-bil="en" data-bil-lab="1">A single line break inside the same paragraph: an address, a poem, a signature.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">نقلة سطر واحدة جوه نفس الفقرة: عنوان بريدي، بيت شعر، توقيع.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="8" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
+<div class="crow">
+<code>&lt;hr&gt;</code>
+<div>
+<p class="cw" data-bil="en" data-bil-lab="1">A thematic break between two parts of the page. Draws a line and says the topic changed.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">فاصل موضوعي بين جزئين في الصفحة. بيرسم خط ومعناه إن الموضوع اتغير.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="9" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
+<div class="crow">
+<code>&lt;!-- note --&gt;</code>
+<div>
+<p class="cw" data-bil="en" data-bil-lab="1">A comment for humans. The browser ignores it completely, and visitors never see it.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">ملاحظة للبني آدم. المتصفح بيتجاهلها تمامًا والزائر مش بيشوفها.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="10" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
+</div>
+<div class="cg">
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">الـ<bdi class="bil-en" dir="ltr"> attributes · id </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> class</bdi></p>
+<div class="crow">
+<code>id="top"</code>
+<div>
+<p class="cw" data-bil="en" data-bil-lab="1">A unique name for exactly one element. Used by #anchor links, label for=, and JavaScript. Never repeat it on a page.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">اسم فريد لعنصر واحد بس. بيستخدمه لينك الـ # والـ<bdi class="bil-en bil-nw" dir="ltr"> label </bdi>والـ<bdi class="bil-en bil-nw" dir="ltr"> JavaScript. </bdi>ميتكررش في نفس الصفحة.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="11" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
+<div class="crow">
+<code>class="intro"</code>
+<div>
+<p class="cw" data-bil="en" data-bil-lab="1">A shared label that many elements can carry, so one CSS rule styles them all at once.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">لافتة مشتركة ممكن أكتر من عنصر ياخدها، فقاعدة<bdi class="bil-en bil-nw" dir="ltr"> CSS </bdi>واحدة تظبطهم كلهم.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="12" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
+<div class="crow">
+<code>&lt;!-- --&gt;</code>
+<div>
+<p class="cw" data-bil="en" data-bil-lab="1">Wrap any part of the page to disable it while testing, without deleting it.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">لو عايز تعطّل جزء وانت بتجرب من غير ما تمسحه، حطه بينهم.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="13" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
+</div>
+<div class="pick">
+<p class="cgt">which one<span class="bil-h-ar" dir="rtl" lang="ar">متى تختار إيه؟</span></p>
+<p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><code>&lt;br&gt;</code> ولا <code>&lt;p&gt;</code>؟</p>
+<p class="cw" data-bil="en" data-bil-lab="1">Same idea needs one more line: br. A new idea needs its own paragraph: p. Spacing between blocks is margin, not a pile of br.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">نفس الفكرة وعايز نقلة سطر<bdi class="bil-en" dir="ltr"> → br. </bdi>فكرة جديدة<bdi class="bil-en" dir="ltr"> → p </bdi>جديد. والمسافة بين البلوكات شغل<bdi class="bil-en bil-nw" dir="ltr"> margin </bdi>مش سطر<bdi class="bil-en bil-nw" dir="ltr"> br </bdi>ورا سطر.</p>
+<p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">id </bdi>ولا<bdi class="bil-en bil-nw" dir="ltr"> class</bdi>؟</p>
+<p class="cw" data-bil="en" data-bil-lab="1">One element that something points at (#link, label for, JS): id. Many elements sharing a look: class. When in doubt, class.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">عنصر واحد في حاجة بتشاور عليه (#لينك،<bdi class="bil-en bil-nw" dir="ltr"> label</bdi>،<bdi class="bil-en" dir="ltr"> JS) → id. </bdi>أكتر من عنصر بنفس الشكل<bdi class="bil-en" dir="ltr"> → class. </bdi>ولو مش متأكد،<bdi class="bil-en bil-nw" dir="ltr"> class.</bdi></p>
+<p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><code>&lt;title&gt;</code> ولا <code>&lt;h1&gt;</code>؟</p>
+<p class="cw" data-bil="en" data-bil-lab="1">They are different jobs and a page needs both: title is the tab, h1 is the big heading the visitor reads.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">اتنين شغل مختلف والصفحة محتاجة الاتنين<bdi class="bil-en" dir="ltr">: title </bdi>اسم التاب، و<bdi class="bil-en bil-nw" dir="ltr"> h1 </bdi>العنوان الكبير اللي الزائر بيقراه.</p>
+</div>
+</section>
+<h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
+<ul class="chk">
+<li data-bil="ar" dir="rtl" lang="ar">أفرّق بين<bdi class="bil-en bil-nw" dir="ltr"> Internet </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> Web </bdi>في سطر</li>
+<li data-bil="ar" dir="rtl" lang="ar">أفكك أي<bdi class="bil-en bil-nw" dir="ltr"> URL </bdi>لتلات أجزاء وأقول كل جزء بيعمل إيه</li>
+<li data-bil="ar" dir="rtl" lang="ar">أكتب صفحة<bdi class="bil-en bil-nw" dir="ltr"> HTML </bdi>كاملة من الذاكرة من غير ما أنسى<bdi class="bil-en bil-nw" dir="ltr"> DOCTYPE </bdi>أو<bdi class="bil-en bil-nw" dir="ltr"> charset</bdi></li>
+</ul>
+<footer>
+<a class="pdf" href="../../files/web/lec1.pdf">محاضرة PDF</a>
+<a class="hub" href="../../index.html">كل المواد</a>
+</footer>
+</div>
+<script>
+(function(){
+  var BASE = "\n*{box-sizing:border-box}\nbody{margin:0;padding:12px;background:#fff;color:#14181f;font:14px/1.5 -apple-system,\"Segoe UI\",Roboto,Arial,sans-serif}\n.ba{display:grid;gap:8px}\n.pane{border:1px solid #e3e8f2;border-radius:10px;padding:10px;background:#fbfcff}\n.lbl{font:700 10px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;color:#8492a6;margin:0 0 6px}\n.tbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}\n.tbar button{font:600 12px/1 inherit;padding:7px 9px;border-radius:8px;border:1px solid #c9d6ef;background:#eef3ff;color:#1d3b7a;cursor:pointer}\n.tbar button.on{background:#1d3b7a;color:#fff;border-color:#1d3b7a}\n.box{background:#e8efff;border:1px solid #b9cdf5;border-radius:8px;padding:8px 10px}\n.it{background:#e8efff;border:1px solid #b9cdf5;border-radius:8px;padding:8px 10px;font-size:13px}\n.note{font-size:12px;color:#5d6b80;margin:8px 0 0}\n.mono{font-family:ui-monospace,Consolas,monospace}\n.demo-lnk{color:#1d4ed8;text-decoration:underline;cursor:pointer}\n.src{font:12px/1.6 ui-monospace,Consolas,monospace;background:#0f172a;color:#dbe4ff;border-radius:10px;padding:10px 12px;white-space:pre-wrap;margin:0}\n.src .cm{color:#7c8aa8}\n.win{border:1px solid #c9d4e6;border-radius:10px;overflow:hidden;background:#fff}\n.win-bar{display:flex;align-items:center;gap:6px;padding:6px 8px;background:#eef1f7;border-bottom:1px solid #dbe2ee;font-size:11px;color:#5d6b80}\n.dot{width:8px;height:8px;border-radius:50%;background:#cbd5e1}\n.tab{background:#fff;border:1px solid #dbe2ee;border-bottom:none;border-radius:7px 7px 0 0;padding:4px 9px;font-size:11px;color:#1f2937;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.tag{display:inline-block;font:600 11px/1 ui-monospace,monospace;background:#eef3ff;border:1px solid #c9d6ef;color:#1d3b7a;border-radius:6px;padding:3px 6px}\n.vis{outline:2px dashed #ef4444;outline-offset:2px}\n";
+  var D = [
+    {h:"شوف الفرق بين standards mode والـ quirks mode، والفرق في حساب عرض الصندوق.",c:"<!DOCTYPE html>",p:190,b:"<div class=\"ba\"><div class=\"pane\"><p class=\"lbl\">with <!DOCTYPE html><\/p><div class=\"win\"><div class=\"win-bar\"><span class=\"dot\"><\/span><b style=\"font-size:11px\">standards mode ✓<\/b><\/div><div style=\"padding:10px\"><div style=\"width:120px;padding:16px;border:1px solid #1d4ed8;background:#e8efff;font-size:12px\">width:120px<br>+ padding 16<\/div><p class=\"note\" style=\"margin:6px 0 0\">الصندوق بقى 152px: العرض + الـ padding.<\/p><\/div><\/div><\/div><div class=\"pane\"><p class=\"lbl\">without it (quirks)<\/p><div class=\"win\"><div class=\"win-bar\"><span class=\"dot\"><\/span><b style=\"font-size:11px\">quirks mode ✗<\/b><\/div><div style=\"padding:10px\"><div style=\"width:120px;padding:16px;border:1px solid #b91c1c;background:#fee2e2;font-size:12px;box-sizing:border-box\">width:120px<br>+ padding 16<\/div><p class=\"note\" style=\"margin:6px 0 0\">نفس الكود، بس الـ padding بياكل من الـ 120px.<\/p><\/div><\/div><\/div><\/div>"},
+    {h:"جرب بنفسك: نفس الجملة بلغتين. لاحظ اتجاه النص لما تضيف dir.",c:"<html lang=\"en\">  /  <html lang=\"ar\" dir=\"rtl\">",p:170,b:"<div class=\"tbar\"><button type=\"button\" class=\"on\" onclick=\"d1('en')\">English<\/button><button type=\"button\" class=\"\" onclick=\"d1('ar')\">العربية<\/button><\/div><div id=\"d1\" class=\"pane\" lang=\"en\" dir=\"ltr\" style=\"font-size:17px\"><p class=\"lbl\" id=\"d1l\">lang=\"en\"<\/p>Welcome to the lecture: the page starts here.<\/div><p class=\"note\">الـ lang بيقول للـ screen reader ينطق بأنهي لغة، و dir بيقلب اتجاه السطر. الكود اللي فوق أول سطر في الصفحة.<\/p><\u0073cript>function d1(x){var e=document.getElementById(\"d1\"),l=document.getElementById(\"d1l\");if(x==\"ar\"){e.lang=\"ar\";e.dir=\"rtl\";e.style.textAlign=\"right\";l.textContent='lang=\"ar\" dir=\"rtl\"';e.lastChild.textContent=\"أهلاً بيك في المحاضرة: الصفحة بتبدأ من هنا.\";}else{e.lang=\"en\";e.dir=\"ltr\";e.style.textAlign=\"left\";l.textContent='lang=\"en\"';e.lastChild.textContent=\"Welcome to the lecture: the page starts here.\";}}<\/script>"},
+    {h:"الـ head مش بيظهر على الصفحة. شوف هو فين وبيروح فين كل حاجة جواه.",c:"<head> … <\/head>",p:250,b:"<div class=\"win\"><div class=\"win-bar\"><span class=\"dot\"><\/span><span class=\"dot\"><\/span><span class=\"dot\"><\/span><span class=\"tab\">My first page<\/span><\/div><div style=\"padding:0\"><div style=\"border-bottom:1px dashed #ef4444;background:#fff7f7;padding:10px\"><p class=\"lbl\" style=\"color:#b91c1c\">head · invisible<\/p><span class=\"tag\">&lt;title&gt;<\/span> <span class=\"tag\">&lt;meta charset&gt;<\/span> <span class=\"tag\">&lt;link css&gt;<\/span><p class=\"note\" style=\"margin:6px 0 0\">كل دول بيشتغلوا في الخلفية: عنوان التاب، ترميز الحروف، وملف الستايل.<\/p><\/div><div style=\"padding:10px\"><p class=\"lbl\">body · visible<\/p><h1 style=\"margin:0;font-size:20px\">Hello<\/h1><p style=\"margin:6px 0 0\">Everything here is on the page.<\/p><\/div><\/div><\/div>"},
+    {h:"شوف الحروف بتتكسر إزاي من غير charset، وبترجع صح لما تضيفه.",c:"<meta charset=\"UTF-8\">",p:170,b:"<div class=\"ba\"><div class=\"pane\"><p class=\"lbl\">before<\/p><p class=\"lbl\">without it<\/p><div class=\"mono\" style=\"font-size:16px\">Ù…Ø±ØØ¨Ø§ Â· cafÃ©<\/div><p class=\"note\">البايتات اتقرت بترميز غلط، فطلع رموز غريبة.<\/p><\/div><div class=\"pane\"><p class=\"lbl\">after<\/p><p class=\"lbl\">with &lt;meta charset=\"UTF-8\"&gt;<\/p><div style=\"font-size:16px\">مرحبا · café · naïve<\/div><p class=\"note\">نفس الملف، بس المتصفح عرف يقرأ العربي والأكسنت صح.<\/p><\/div><\/div>"},
+    {h:"شوف عنوان الصفحة مكانه فين: على التاب، ومش جوه الصفحة.",c:"<title>Lecture 1 — HTML basics<\/title>",p:160,b:"<div class=\"win\"><div class=\"win-bar\"><span class=\"dot\"><\/span><span class=\"dot\"><\/span><span class=\"dot\"><\/span><span class=\"tab\" style=\"border-color:#1d4ed8\">Lecture 1 — HTML basics<\/span><span style=\"font-size:11px;color:#8492a6\">+ New tab<\/span><\/div><div style=\"padding:12px\"><h2 style=\"margin:0;font-size:18px\">Welcome<\/h2><p class=\"note\">نفس النص ده هو اللي جوجل بيحطه كعنوان أزرق في نتايج البحث.<\/p><\/div><\/div>"},
+    {h:"كل اللي المستخدم شايفه جوه body، وبس.",c:"<body> … <\/body>",p:200,b:"<div class=\"win\"><div class=\"win-bar\"><span class=\"dot\"><\/span><span class=\"dot\"><\/span><span class=\"dot\"><\/span><span class=\"tab\">My page<\/span><\/div><div class=\"vis\" style=\"padding:12px;margin:10px;background:#f8fbff\"><p class=\"lbl\" style=\"color:#b91c1c\">body<\/p><h2 style=\"margin:0;font-size:18px\">Shopping list<\/h2><ul style=\"margin:6px 0 0;padding-left:20px\"><li>Milk<\/li><li>Bread<\/li><\/ul><\/div><p class=\"note\" style=\"margin:0 12px 12px\">أي حاجة تحطها برّه body المتصفح بيرميها أو بيصلّحها لوحده.<\/p><\/div>"},
+    {h:"قارن أحجام h1 لـ h6: المستوى مش الحجم، والمتصفح بيحط الحجم لوحده.",c:"<h1> … <h6>",p:250,b:"<div style=\"padding:2px 0\"><h1 style=\"margin:2px 0\">h1 · Main title<\/h1><h2 style=\"margin:2px 0\">h2 · Section<\/h2><h3 style=\"margin:2px 0\">h3 · Sub-section<\/h3><h4 style=\"margin:2px 0\">h4 · Smaller<\/h4><h5 style=\"margin:2px 0\">h5 · Smaller<\/h5><h6 style=\"margin:2px 0\">h6 · Smallest<\/h6><\/div><p class=\"note\">h1 واحد للصفحة، وبعده h2 للأقسام. متختارش h3 عشان حجمه، اختاره عشان مستواه.<\/p>"},
+    {h:"الـ p بلوك: بيبدأ سطر جديد وبينه وبين اللي بعده مسافة.",c:"<p>",p:190,b:"<div class=\"ba\"><div class=\"pane\"><p class=\"lbl\">before<\/p><p class=\"lbl\">&lt;p&gt; · block<\/p><p style=\"margin:0\">First paragraph.<\/p><p style=\"margin:0\">Second paragraph starts on a new line.<\/p><\/div><div class=\"pane\"><p class=\"lbl\">after<\/p><p class=\"lbl\">&lt;span&gt; · inline, للمقارنة<\/p><span>First paragraph.<\/span><span>Second one continues on the same line.<\/span><\/div><\/div>"},
+    {h:"شوف الـ br بيكسر السطر جوّه نفس الفقرة.",c:"<br>",p:180,b:"<div class=\"ba\"><div class=\"pane\"><p class=\"lbl\">before<\/p><p class=\"lbl\">without br<\/p><p style=\"margin:0\">12 El-Nasr St, Minya, Egypt<\/p><\/div><div class=\"pane\"><p class=\"lbl\">after<\/p><p class=\"lbl\">with &lt;br&gt;<\/p><p style=\"margin:0\">12 El-Nasr St<br>Minya<br>Egypt<\/p><\/div><\/div>"},
+    {h:"الـ hr بيفصل موضوعين بخط، وبيفصلهم دلاليًا كمان.",c:"<hr>",p:190,b:"<h3 style=\"margin:0;font-size:16px\">Lecture notes<\/h3><p style=\"margin:4px 0\">Today we finished HTML forms.<\/p><hr><h3 style=\"margin:0;font-size:16px\">Homework<\/h3><p style=\"margin:4px 0\">Build a page with one form.<\/p><p class=\"note\">الخط ده معناه «الموضوع اتغيّر»، مش مجرد ديكور.<\/p>"},
+    {h:"الكومنت في الملف، ومش في الصفحة. شوف الاتنين جنب بعض.",c:"<\u0021-- note -->",p:180,b:"<div class=\"ba\"><div class=\"pane\"><p class=\"lbl\">before<\/p><p class=\"lbl\">in the file<\/p><pre class=\"src\">&lt;p&gt;Price: 50 EGP&lt;/p&gt;\n<span class=\"cm\">&lt;!-- TODO: check the price before publishing --&gt;<\/span><\/pre><\/div><div class=\"pane\"><p class=\"lbl\">after<\/p><p class=\"lbl\">what the visitor sees<\/p><p style=\"margin:0\">Price: 50 EGP<\/p><p class=\"note\">مفيش أي أثر للكومنت.<\/p><\/div><\/div>"},
+    {h:"جرب اللينك: بيدور على id=jump ويقفز له في نفس الصفحة.",c:"href=\"#jump\"  ·  id=\"jump\"",p:230,b:"<div style=\"height:170px;overflow:auto;border:1px solid #dbe2ee;border-radius:10px;padding:10px;background:#fbfcff\"><a class=\"demo-lnk\" href=\"#jump\">↓ go to #jump<\/a><p style=\"margin:8px 0\">. . . محتوى طويل في النص . . .<\/p><p style=\"margin:8px 0\">. . . محتوى تاني . . .<\/p><p style=\"margin:8px 0\">. . . وكمان . . .<\/p><h3 id=\"jump\" style=\"margin:8px 0;font-size:16px;background:#fef9c3;padding:6px;border-radius:8px\">id=\"jump\" · وصلت هنا<\/h3><p style=\"margin:8px 0\">. . . باقي الصفحة . . .<\/p><\/div><p class=\"note\">نفس الفكرة في زرار «رجوع لفوق»: id في أول الصفحة ولينك href=\"#top\".<\/p>"},
+    {h:"جرب: قاعدة واحدة على class بتغيّر التلاتة كلهم مرة واحدة.",c:"class=\"intro\"  ·  .intro { … }",p:200,b:"<div class=\"tbar\"><button type=\"button\" class=\"on\" onclick=\"document.getElementById('cg').classList.add('on')\">شغّل الـ class<\/button><button type=\"button\" class=\"\" onclick=\"document.getElementById('cg').classList.remove('on')\">شيله<\/button><\/div><style>#cg .c{border:1px solid #dbe2ee;border-radius:10px;padding:10px;margin:0 0 8px;background:#fff}#cg.on .c{border-color:#1d4ed8;background:#eef4ff;box-shadow:0 0 0 3px #dbeafe}<\/style><div id=\"cg\" class=\"on\"><div class=\"c\">Card one<\/div><div class=\"c\">Card two<\/div><div class=\"c\">Card three<\/div><\/div><p class=\"note\">كل كارت عليه class=\"c\" — فقاعدة .c واحدة بتوصل للتلاتة. الـ id مش بيعمل كده، هو لواحد بس.<\/p>"},
+    {h:"شوف إزاي بتقفل جزء من الصفحة بكومنت لحد ما تخلص تعديله.",c:"<\u0021-- <section> … <\/section> -->",p:200,b:"<div class=\"ba\"><div class=\"pane\"><p class=\"lbl\">before<\/p><p class=\"lbl\">in the file<\/p><pre class=\"src\">&lt;p&gt;Visible line&lt;/p&gt;\n<span class=\"cm\">&lt;!-- &lt;p&gt;Draft line, hidden for now&lt;/p&gt; --&gt;<\/span><\/pre><\/div><div class=\"pane\"><p class=\"lbl\">after<\/p><p class=\"lbl\">what the visitor sees<\/p><p style=\"margin:0\">Visible line<\/p><p class=\"note\">السطر التاني اتقفل بالكومنت، فالمتصفح تجاهله تمامًا.<\/p><\/div><\/div>"}
+  ];
+  function esc(s){return String(s).replace(/<\/script/gi,'<\\/script');}
+  function makeFrame(i){
+    var f=document.createElement('iframe');
+    f.className='pv-frame';
+    f.setAttribute('title','preview example');
+    f.setAttribute('data-pv',i);
+    var minh=(D[i].p||210);
+    f.style.height=minh+'px';
+    function fit(){try{var h=Math.ceil(f.contentDocument.body.getBoundingClientRect().height);if(h){f.style.height=Math.max(90,Math.min(1200,h+12))+'px';}}catch(e){}}
+    f.addEventListener('load',function(){fit();setTimeout(fit,250);setTimeout(fit,900);});
+    f.srcdoc='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>'+BASE+'</style></head><body>'+D[i].b+
+      '<scr'+'ipt>function pvh(){try{parent.postMessage({pv:'+i+',h:Math.ceil(document.body.getBoundingClientRect().height)},'*')}catch(e){}}'+
+      'window.addEventListener("load",pvh);document.addEventListener("click",function(){setTimeout(pvh,60)});'+
+      'document.addEventListener("input",function(){setTimeout(pvh,60)});setInterval(pvh,700);</scr'+'ipt></body></html>';
+    return f;
+  }
+  window.addEventListener('message',function(e){
+    var d=e.data; if(!d||typeof d.pv==='undefined'||typeof d.h!=='number') return;
+    var f=document.querySelector('iframe.pv-frame[data-pv="'+d.pv+'"]');
+    if(f){var idx=+f.getAttribute('data-pv'); var h=Math.max(90,Math.min(1200,d.h+4)); f.style.height=h+'px';}
+  });
+  var btns=document.querySelectorAll('.pv-btn');
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener('click',function(){
+      var b=this, idx=+b.getAttribute('data-pv');
+      var slot=b.parentNode.querySelector('.pv-slot');
+      var open=b.getAttribute('aria-expanded')==='true';
+      if(open){b.setAttribute('aria-expanded','false');b.innerHTML='\u25B6 Preview';slot.hidden=true;slot.innerHTML='';return;}
+      b.setAttribute('aria-expanded','true');b.innerHTML='\u25B2 Preview';
+      var box=document.createElement('div'); box.className='pv-in';
+      var hint=document.createElement('p'); hint.className='pv-hint'; hint.textContent='\u25B8 '+D[idx].h;
+      var code=document.createElement('pre'); code.className='pv-code'; code.textContent=D[idx].c;
+      var fw=document.createElement('div'); fw.className='pv-fw';
+      fw.appendChild(makeFrame(idx));
+      box.appendChild(hint); box.appendChild(code); box.appendChild(fw);
+      slot.innerHTML=''; slot.appendChild(box); slot.hidden=false;
+    });
+  }
+})();
+</script>
+</body>
+</html>
