@@ -309,7 +309,20 @@
       "</div>";
   }
 
-  window.MNU_XP_HOME = function () { return cardHTML(null); };
+  window.MNU_XP_HOME = function () {
+    var xp = Math.max(S.xp, total());
+    var lv = levelOf(xp), pct = levelPct(xp), left = Math.max(0, levelNext(xp) - xp);
+    var signed = !!S.uid;
+    return '<div class="xp-row" data-xp>' +
+      '<span class="xp-row-lvl"><span class="xp-lvl-t">' + t("LEVEL", "\u0627\u0644\u0645\u0633\u062a\u0648\u0649") + "</span>" + lvlHTML(lv) + "</span>" +
+      '<span class="xp-row-bar"><i data-xp-bar style="width:' + pct + '%"></i></span>' +
+      '<span class="xp-row-xp"><b data-xp-xp>' + numHTML(xp) + '</b><span class="xp-xpu">XP</span></span>' +
+      (signed
+        ? '<span class="xp-hint xp-row-left" data-xp-hint>' + esc(t(left + " XP to level " + (lv + 1), "\u0628\u0627\u0642\u064a " + num(left) + " XP \u0644\u0644\u0645\u0633\u062a\u0648\u0649 " + num(lv + 1))) + "</span>"
+        : '<button type="button" class="xp-row-signin" onclick="if(window.MNUAUTH)window.MNUAUTH.open()">' + esc(t("Sign in", "\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644")) + "</button>") +
+      '<button class="xp-row-link" data-go="board">' + esc(t("Progress board", "\u0644\u0648\u062d\u0629 \u0627\u0644\u062a\u0642\u062f\u0645")) + "</button>" +
+      "</div>";
+  };
 
   /* the board */
   function rowHTML(r, i, me) {

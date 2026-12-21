@@ -392,60 +392,59 @@
     if (!first) return "";
     var s1 = first.s, items1 = unticked(s1);
     var s2 = second ? second.s : null, items2 = s2 ? unticked(s2) : [];
-    var ms = first.x.when - Date.now();
-    var hrs = Math.max(1, Math.floor(ms / 36e5)), days = Math.floor(ms / 864e5);
-    var left = ms < 864e5 ? (ar ? "فاضل " + hrs + " ساعة" : hrs + " hours to go") : (ar ? "فاضل " + days + " يوم" : days + " days to go");
-    var open = st.planOpen !== false;
+    var all = items1.map(function (i) { return { i: i, s: s1 }; }).concat(items2.map(function (i) { return { i: i, s: s2 }; }));
+    var open = st.planOpen === true;
+    var rest = all.length ? (ar ? "فاضل " + all.length + " ملف" : all.length + " files left") : (ar ? "خلصت كل الملفات" : "All files ticked");
     var head = '<button class="plan-toggle" data-plan="toggle" aria-expanded="' + (open ? "true" : "false") + '">' +
       '<span class="plan-ico">' + I.check + "</span>" +
-      "<span><b>" + (ar ? "خطة دراستك" : "Your study plan") + "</b><i>" +
-      (ar ? "امتحانك الجاي " + T(s1.short) + " · " + left : "Next exam " + T(s1.short) + " · " + left) + "</i></span>" +
+      "<span><b>" + (ar ? "خطة دراستك" : "Your study plan") + "</b><i>" + rest + (all.length ? " · " + T((items1.length ? s1 : (s2 || s1)).short) : "") + "</i></span>" +
       '<span class="chev' + (open ? " up" : "") + '">' + I.chev + "</span></button>";
     var body = "";
     if (open) {
-      var all = items1.map(function (i) { return { i: i, s: s1 }; }).concat(items2.map(function (i) { return { i: i, s: s2 }; }));
-      var shown = all.slice(0, 4);
-      var intro = items1.length
-        ? (ar ? "لسه " + items1.length + " ملف في " + T(s1.short) + " — علّم على اللي تخلصه." : items1.length + " items still open in " + T(s1.short) + " — tick each one as you finish it.")
-        : (ar ? "خلصت كل حاجة في " + T(s1.short) + " ✓" + (s2 && items2.length ? " — الجاي بعد كده " + T(s2.short) + " وفيه " + items2.length + " ملف." : ".")
-                : "Everything in " + T(s1.short) + " is ticked ✓" + (s2 && items2.length ? " — next is " + T(s2.short) + " with " + items2.length + " open." : "."));
-      body = '<div class="plan-body"><p class="plan-intro">' + (items1.length ? "" : faceImg("calm")) + intro + "</p>" +
-        (shown.length ? '<ul class="plan-list">' + shown.map(function (o) {
-          var lbl = (o.i.kind === "L" ? (ar ? "محاضرة " : "Lecture ") : (ar ? "سكشن " : "Section ")) + "<bdi>" + pad(o.i.n) + "</bdi>";
-          var generic = /^lecture \d+$/i.test(String(o.i.title || ""));
-          return '<li class="plan-row">' + (generic ? "" : '<span class="plan-lbl">' + lbl + "</span>") +
-            '<span class="plan-t">' + (generic ? lbl : esc(o.i.title || lbl)) + "</span>" +
-            markBtn(o.s.id, o.i.kind, o.i.n, ar).replace('data-mark="', 'data-mark-subj="' + o.s.id + '" data-mark="') + "</li>";
-        }).join("") + "</ul>" : "") +
-        (all.length > shown.length ? '<button class="plan-more" data-go="subject/' + (items1.length > 4 ? s1.id : (s2 ? s2.id : s1.id)) + '">' + (ar ? "فاضل " + (all.length - shown.length) + " ملف — افتح المادة" : (all.length - shown.length) + " more — open the subject") + " " + I.arrow + "</button>" : "") +
-        planSuggest(s1, ar) + "</div>";
+      var one = all[0];
+      var inner = "";
+      if (one) {
+        var lbl = (one.i.kind === "L" ? (ar ? "محاضرة " : "Lecture ") : (ar ? "سكشن " : "Section ")) + "<bdi>" + pad(one.i.n) + "</bdi>";
+        var generic = /^lecture \d+$/i.test(String(one.i.title || ""));
+        inner = '<div class="plan-next">' +
+          '<span class="plan-next-k">' + (ar ? "اللي بعد كده" : "Next up") + "</span>" +
+          '<span class="plan-t">' + (generic ? lbl : esc(one.i.title || lbl)) + "</span>" +
+          markBtn(one.s.id, one.i.kind, one.i.n, ar).replace('data-mark="', 'data-mark-subj="' + one.s.id + '" data-mark="') +
+          "</div>" +
+          (all.length > 1 ? '<p class="plan-rest">' + (ar ? "وبعد كده فاضل " + (all.length - 1) + " ملف" : (all.length - 1) + " more after this") + "</p>" : "");
+      } else {
+        inner = '<p class="plan-rest">' + (ar ? "كل الملفات متعلمة خلصت" : "Everything is ticked") + "</p>";
+      }
+      body = '<div class="plan-body">' + inner +
+        '<button class="plan-more" data-go="subject/' + (items1.length ? s1.id : (s2 ? s2.id : s1.id)) + '">' + (ar ? "افتح المادة" : "Open the subject") + " " + I.arrow + "</button></div>";
     }
     return '<section class="card plan-card" id="planCard">' + head + body + "</section>";
   }
   function nextExamCard(ar) {
     var e = nextExam(ar);
-    if (!e) return '<div class="card hero goal" style="margin-top:var(--s5)"><div><div class="goal-label">' + (ar ? "امتحانك الجاي" : "YOUR NEXT EXAM") + '</div><h2>' + (ar ? "مفيش امتحانات جاية" : "No upcoming exams") + "</h2></div></div>";
+    if (!e) {
+      return '<div class="card exam-card" style="margin-top:var(--s5)">' +
+        '<div class="ec-top"><span class="goal-label">' + (ar ? "امتحانك الجاي" : "YOUR NEXT EXAM") + "</span></div>" +
+        '<p class="ec-empty">' + (ar ? "مفيش امتحانات قريبة مسجلة" : "No upcoming exams on the schedule") + "</p>" +
+        '<div class="ec-cta"><button class="btn btn-sm" data-go="exams">' + (ar ? "افتح الجدول" : "Open the schedule") + " " + I.arrow + "</button></div></div>";
+    }
     var ms = (e.when || new Date(e.date).getTime()) - Date.now();
     var days = Math.floor(ms / 864e5), hours = Math.max(1, Math.floor(ms / 36e5));
     var soon = ms < 864e5;
     var cm = e.committee;
-    var when = T(e.day) + " · " + (cm ? "<bdi>" + cm.start + (cm.end ? " – " + cm.end : "") + "</bdi>" : "<bdi>" + T(e.time) + "</bdi>");
+    var when = T(e.day) + " · " + (cm ? "<bdi>" + cm.start + (cm.end ? "–" + cm.end : "") + "</bdi>" : "<bdi>" + T(e.time) + "</bdi>");
     var where = cm ? (ar ? "معمل " : "Lab ") + cm.lab + " · " + (ar ? "رقم " : "No. ") + cm.n : T(e.room);
-    var left = soon ? (ar ? "فاضل " + hours + " ساعة على الامتحان" : hours + " hours to go")
-                    : (ar ? "فاضل " + days + " يوم على الامتحان" : days + " days to go");
+    var left = soon ? (ar ? "فاضل " + hours + " ساعة" : hours + "h left") : (ar ? "فاضل " + days + " يوم" : days + "d left");
     var sid = subjForExam(e), sObj = sid ? D.subjects.filter(function (s) { return s.id === sid; })[0] : null;
     var cta = sObj ? '<button class="btn btn-primary btn-sm" data-go="subject/' + sid + '">' + (ar ? "افتح مادة " + T(sObj.short) : "Open the material") + " " + I.arrow + "</button>" : "";
-    return '<div class="card hero goal" style="margin-top:var(--s5)"><div>' +
-      '<div class="goal-label">' + (ar ? "امتحانك الجاي" : "YOUR NEXT EXAM") + "</div>" +
-      "<h2>" + T(e.name) + "</h2>" +
-      '<ul class="goal-lines">' +
-        '<li><span class="gl-k">' + (ar ? "امتى" : "When") + '</span><span class="gl-v">' + when + "</span></li>" +
-        '<li><span class="gl-k">' + (ar ? "فين" : "Where") + '</span><span class="gl-v">' + where + "</span></li>" +
-        '<li><span class="gl-k">' + (ar ? "الباقي" : "Left") + '</span><span class="gl-v"><b>' + left + "</b></span></li>" +
-      "</ul>" +
-      '<div class="goal-cta">' + cta +
+    return '<div class="card exam-card" style="margin-top:var(--s5)">' +
+      '<div class="ec-top"><span class="goal-label">' + (ar ? "امتحانك الجاي" : "YOUR NEXT EXAM") + '</span>' +
+        '<span class="ec-left">' + left + "</span></div>" +
+      '<h2 class="ec-name">' + T(e.name) + "</h2>" +
+      '<p class="ec-meta"><span>' + when + '</span><span class="ec-dot">·</span><span>' + where + "</span></p>" +
+      '<div class="ec-cta">' + cta +
         '<button class="btn btn-sm" data-go="exams">' + (ar ? "الجدول كله" : "Full schedule") + " " + I.arrow + "</button>" +
-      "</div></div></div>";
+      "</div></div>";
   }
 
   function homeSections(ar) {
