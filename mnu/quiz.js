@@ -17,13 +17,14 @@
     });
   }
   function load() {
-    var st = { i: 0, ans: {}, done: false };
+    var st = { i: 0, ans: {}, done: false, started: false };
     try {
       var raw = JSON.parse(localStorage.getItem(KEY) || "null");
       if (raw && typeof raw === "object" && raw.ans && typeof raw.ans === "object") {
         st.i = Math.min(Math.max(0, raw.i | 0), ITEMS.length);
         st.ans = raw.ans;
         st.done = !!raw.done;
+        st.started = !!raw.started || st.i > 0 || Object.keys(st.ans).length > 0;
       }
     } catch (e) {}
     return st;
@@ -122,7 +123,7 @@
     if (!root) return;
     var ar = lang() === "ar";
     var b;
-    if ((b = document.getElementById("qzStart"))) b.onclick = function () { var s = state(); s.done = false; save(s); rerender(); };
+    if ((b = document.getElementById("qzStart"))) b.onclick = function () { var s = state(); s.done = false; s.started = true; save(s); rerender(); };
     root.querySelectorAll("[data-opt]").forEach(function (btn) {
       btn.onclick = function () {
         var s = state(), it = ITEMS[s.i];
@@ -136,7 +137,7 @@
       var s = state(); s.i = Math.min(s.i + 1, ITEMS.length); if (s.i >= ITEMS.length) s.done = true; save(s); rerender();
     };
     if ((b = document.getElementById("qzQuit"))) b.onclick = function () { window.MNU_QUIZ_GO ? window.MNU_QUIZ_GO("subject/prog2") : (location.hash = "#/subject/prog2"); };
-    if ((b = document.getElementById("qzRetry"))) b.onclick = function () { st = { i: 0, ans: {}, done: false }; save(st); rerender(); };
+    if ((b = document.getElementById("qzRetry"))) b.onclick = function () { st = { i: 0, ans: {}, done: false, started: true }; save(st); rerender(); };
   }
 
   function rerender() {
@@ -150,13 +151,13 @@
     var s = state();
     var body;
     if (!ITEMS.length) body = '<p class="sub">' + (ar ? "أسئلة المراجعة مش محمّلة." : "The quiz questions did not load.") + "</p>";
+    else if (!s.started) body = startView(ar);
     else if (s.done) body = doneView(ar);
-    else if (answered(s) === 0 && s.i === 0) body = startView(ar);
     else body = questionView(ar);
     return '<div class="qz" dir="' + (ar ? "rtl" : "ltr") + '">' + body + "</div>";
   }
 
   window.MNU_QUIZ_VIEW = function () { st = load(); return view(); };
   window.MNU_QUIZ_AFTER_RENDER = function () { wire(); };
-  window.MNU_QUIZ_RESET = function () { st = { i: 0, ans: {}, done: false }; save(st); };
+  window.MNU_QUIZ_RESET = function () { st = { i: 0, ans: {}, done: false, started: true }; save(st); };
 })();
