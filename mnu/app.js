@@ -1365,14 +1365,30 @@
     SQL_P.catch(function () { SQL_P = null; });
     return SQL_P;
   }
+  /* The sample tables exist so a student can practise SELECT on real rows. A
+     student who writes their own CREATE TABLE for one of them is not making a
+     mistake, so the sample copy steps aside and their statement runs on an
+     empty database instead of answering "table students already exists". */
+  var SEED_NAMES = /create\s+table\s+(if\s+not\s+exists\s+)?["'`\[]?(students|courses|enrollments)\b/i;
+  function sqlSeedFits(code) { return !SEED_NAMES.test(String(code || "")); }
   function sqlRun(code) {
     return sqlEngine()
       .then(function (SQL) {
+        var out = [], err = "", seeded = false;
         var db = new SQL.Database();
-        db.run(SEED_SQL);
-        var out = [], err = "";
+        if (sqlSeedFits(code)) {
+          try { db.run(SEED_SQL); seeded = true; } catch (e) { /* the sample rows are a convenience, never a reason to fail the run */ }
+        }
         try { out = db.exec(code); } catch (e) { err = String((e && e.message) || e); }
-        db.close();
+        /* if a name still clashes with a sample table, run it again on its own */
+        if (err && seeded && /already exists/i.test(err)) {
+          try {
+            db.close();
+          } catch (e2) {}
+          db = new SQL.Database();
+          try { out = db.exec(code); err = ""; } catch (e3) { err = String((e3 && e3.message) || e3); }
+        }
+        try { db.close(); } catch (e4) {}
         return { stdout: err ? "" : fmtTable(out), stderr: err, code: err ? 1 : 0, compiler: null };
       });
   }
