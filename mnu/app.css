@@ -917,10 +917,16 @@ html[dir="rtl"] .arw{transform:scaleX(-1)}
 }
 
 /* ---------- brand presence: the standing figure and the heading faces ---------- */
-.side-fig{margin-top:auto;padding:var(--s4) 0 0;display:flex;justify-content:center}
-.side-fig img{height:86px;width:auto;display:block}
-.sh-i{width:16px;height:16px;border-radius:50%;object-fit:cover;vertical-align:-3px;margin-inline-end:7px}
+.side-fig{padding:var(--s3) 0 0;display:flex;justify-content:center}
+.side-fig img{height:96px;width:auto;display:block}
+.sh-i{width:15px;height:15px;border-radius:50%;object-fit:cover;vertical-align:-3px;margin-inline-end:6px}
+/* on a laptop the subject list scrolls inside the column, so the figure stays put
+   at the bottom of the sidebar instead of sitting below the fold */
+@media (min-width:701px){
+  .sidebar{overflow:hidden}
+  .nav-subj{overflow-y:auto;flex:1 1 auto;min-height:0;scrollbar-width:thin}
+}
 @media (max-width:700px){
   .side-fig{display:none}
-  .sh-i{width:14px;height:14px;vertical-align:-2px;margin-inline-end:6px}
+  .sh-i{width:13px;height:13px;vertical-align:-2px;margin-inline-end:5px}
 }
