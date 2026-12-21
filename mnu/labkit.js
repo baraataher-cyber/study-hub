@@ -1,4 +1,4 @@
-/* MNU Study Hub — Code Lab kit: quick reference, autocomplete, pre-run checks.
+/* دافور Study Hub — Code Lab kit: quick reference, autocomplete, pre-run checks.
    Loaded lazily, only when the Code Lab opens (see loadLabKit in app.js).
    No build step: plain script, CodeMirror 5 from ./cm5/. */
 (function () {

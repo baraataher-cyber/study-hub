@@ -1,6 +1,6 @@
-# Study Hub: design record
+# دافور: design record
 
-The class study hub. One shelf for a term: what to read next, when the next exam is,
+دافور, the class study hub. One shelf for a term: what to read next, when the next exam is,
 what each subject holds, and a way to ask a question that answers only from the library.
 
 Readers are Egyptian undergraduates on a phone, most often one-handed, often at night,

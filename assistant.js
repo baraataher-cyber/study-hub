@@ -1,4 +1,4 @@
-// Study Hub assistant: answers from the real catalog only, links only to entries that exist.
+// دافور assistant: answers from the real catalog only, links only to entries that exist.
 // Question text only is sent. Rate limited per browser per day.
 (function () {
   var box = document.getElementById('ask');
@@ -75,7 +75,7 @@
       var ai = aiMod.getAI(f.app, { backend: new aiMod.GoogleAIBackend() });
       var model = aiMod.getGenerativeModel(ai, {
         model: 'gemini-3.8-flash',
-        systemInstruction: 'You are the study assistant inside a class study hub. Answer in ' + (window.SHL && SHL.lang() === 'ar' ? 'Arabic (Egyptian, plain and short)' : 'English') + ' only. Use ONLY the resources in the list below; never invent a file, lecture or link. When you mention a resource, put its exact URL on its own line so the page can link it. If the list has nothing that fits, say so plainly and suggest the closest entry. Keep it under 120 words.\n\nRESOURCES:\n' + catalogLines()
+        systemInstruction: 'You are دافور, the study assistant for this class hub. Answer in ' + (window.SHL && SHL.lang() === 'ar' ? 'Arabic (Egyptian, plain and short)' : 'English') + ' only. Use ONLY the resources in the list below; never invent a file, lecture or link. When you mention a resource, put its exact URL on its own line so the page can link it. If the list has nothing that fits, say so plainly and suggest the closest entry. Keep it under 120 words.\n\nRESOURCES:\n' + catalogLines()
       });
       var res = await model.generateContent(q);
       render(res.response.text());

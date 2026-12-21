@@ -1,4 +1,4 @@
-/* MNU Study Hub — student accounts (email + password) with progress saved to the account.
+/* دافور Study Hub — student accounts (email + password) with progress saved to the account.
    Two modes:
      1. No window.FIREBASE_CONFIG -> the hub behaves exactly as before: progress on this device.
      2. Config present           -> create an account / sign in; progress loads and saves through

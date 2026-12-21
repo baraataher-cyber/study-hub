@@ -1,4 +1,4 @@
-/* MNU Study Hub — progress readout: XP, levels, and the progress board.
+/* دافور Study Hub — progress readout: XP, levels, and the progress board.
    Quiet by design: a hairline bar, a number that rolls, and a table that
    reorders itself. No overlay, no confetti, no weekly reset.
 

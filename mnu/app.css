@@ -1,4 +1,4 @@
-/* MNU Study Hub — white study system (light) + night (dark) */
+/* دافور Study Hub — white study system (light) + night (dark) */
 *{box-sizing:border-box}
 :root{
   --paper:#EFF2EB; --card:#FFFFFF; --card2:#E9EDE3; --card3:#E9EDE3; --inset:#E4E9DD;
@@ -477,7 +477,8 @@ html[data-theme="light"] .ed-status{background:#1E2024}
 .chat-panel{position:fixed;inset-inline-end:22px;bottom:22px;width:334px;max-width:calc(100vw - 28px);height:452px;max-height:calc(100vh - 60px);background:var(--card);border:1px solid var(--line);border-radius:16px;display:none;flex-direction:column;box-shadow:0 20px 54px rgba(20,20,15,.24);overflow:hidden}
 .chat-panel.open{display:flex}
 .chat-head{display:flex;align-items:center;gap:var(--s2);padding:var(--s3) var(--s3);border-bottom:1px solid var(--line2);background:var(--card2)}
-.chat-av{width:30px;height:30px;border-radius:9px;background:var(--green);color:var(--card);display:grid;place-items:center;font-size:9px;font-weight:600;letter-spacing:.05em}
+.chat-av{width:var(--s6);height:var(--s6);border-radius:var(--rs);background:var(--gsoft);color:var(--green);display:grid;place-items:center}
+.chat-av svg{width:22px;height:22px;display:block}
 .chat-who{display:flex;flex-direction:column;gap:var(--s1);flex:1;min-width:0}
 .chat-who b{font-size:12px;font-weight:500}
 .chat-who span{font-size:10px;color:var(--faint)}

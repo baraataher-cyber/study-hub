@@ -1,4 +1,4 @@
-/* MNU Study Hub — content. Every string is [English, Arabic]. */
+/* دافور Study Hub — content. Every string is [English, Arabic]. */
 const D = {
   uni: { en: "Minya National University", ar: "جامعة المنيا الوطنية" },
   faculty: { en: "Faculty of Computer Science and Artificial Intelligence", ar: "كلية الحاسبات والذكاء الاصطناعي" },

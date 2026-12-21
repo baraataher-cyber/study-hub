@@ -1,4 +1,4 @@
-/* MNU Study Hub — suggestions.
+/* دافور Study Hub — suggestions.
    One small box at the bottom of the sidebar. What a student writes goes to
    Firestore and only the owner account can read it back. Signed-in only,
    capped, trimmed, and rate limited on the device. */

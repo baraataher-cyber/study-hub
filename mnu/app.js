@@ -1,4 +1,4 @@
-/* MNU Study Hub — app shell, router, views */
+/* دافور Study Hub — app shell, router, views */
 (function () {
   "use strict";
 
@@ -1505,7 +1505,7 @@
   var CHAT_API = "https://mnu-chat.baraataher.workers.dev/";
   function chatContext(q) {
     var ar = L() === "ar", lines = [];
-    lines.push("Site: MNU Study Hub. Faculty of Computer Science and Artificial Intelligence, Minya National University.");
+    lines.push("Site: دافور Study Hub (DAFOUR). Faculty of Computer Science and Artificial Intelligence, Minya National University.");
     var nx = nextExam(ar);
     if (nx) {
       var cm = nx.committee;
@@ -1597,7 +1597,7 @@
     root.innerHTML =
       '<button class="chat-fab' + (st.chatOpen ? " hide" : "") + '" data-chat="toggle" aria-label="' + (ar ? "اسألني" : "Ask me") + '">' + I.chat + '<span class="fab-t">' + (ar ? "اسألني" : "Ask me") + "</span></button>" +
       '<div class="chat-panel' + (st.chatOpen ? " open" : "") + '" role="dialog" aria-label="' + (ar ? "مساعد الموقع" : "Site assistant") + '">' +
-      '<div class="chat-head"><span class="chat-av">MNU</span><span class="chat-who"><b>' + (ar ? "مساعد الموقع" : "Site assistant") + "</b><span>" + (ar ? "من ملفات الموقع بس" : "From this site's files only") + "</span></span>" +
+      '<div class="chat-head"><span class="chat-av">' + markSVG(false) + '</span><span class="chat-who"><b>' + (ar ? "مساعد الموقع" : "Site assistant") + "</b><span>" + (ar ? "من ملفات الموقع بس" : "From this site's files only") + "</span></span>" +
       '<button class="chat-x" data-chat="close" aria-label="' + (ar ? "إغلاق" : "Close") + '">' + I.x + "</button></div>" +
       '<div class="chat-list" id="chatList">' + msgs + "</div>" +
       '<form class="chat-form" id="chatForm" autocomplete="off"><input id="chatInput" type="text" placeholder="' + (ar ? "اكتب سؤالك…" : "Ask about exams, subjects, progress…") + '"><button class="chat-send" type="submit" aria-label="' + (ar ? "إرسال" : "Send") + '">' + I.send + "</button></form>" +
