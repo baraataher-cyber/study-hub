@@ -478,7 +478,7 @@ html[data-theme="light"] .ed-status{background:#1E2024}
 
 /* ---------- chat widget ---------- */
 #chatRoot{position:fixed;inset-inline-end:22px;bottom:22px;z-index:60}
-.chat-fab{width:48px;height:48px;border-radius:50%;background:var(--green);color:var(--card);border:0;display:grid;place-items:center;box-shadow:0 8px 22px rgba(20,20,15,.22);cursor:pointer;transition:background .12s,transform .12s}
+.chat-fab{width:48px;height:48px;border-radius:50%;background:var(--green);color:var(--card);border:0;display:grid;place-items:center;box-shadow:0 8px 22px rgba(20,20,15,.22);cursor:pointer;transition:background .12s,transform .12s,opacity .16s ease}
 .chat-fab:hover{background:var(--green2);transform:translateY(-1px)}
 .chat-fab.hide{display:none}
 .chat-panel{position:fixed;inset-inline-end:22px;bottom:22px;width:334px;max-width:calc(100vw - 28px);height:452px;max-height:calc(100vh - 60px);background:var(--card);border:1px solid var(--line);border-radius:16px;display:none;flex-direction:column;box-shadow:0 20px 54px rgba(20,20,15,.24);overflow:hidden}
@@ -904,3 +904,6 @@ html[dir="rtl"] .arw{transform:scaleX(-1)}
 @media (max-width:700px){
   .content{padding-bottom:calc(var(--s7) + 62px)}
 }
+
+/* the ask button gets out of the way while the page scrolls, and returns when it stops */
+.chat-fab.fab-away{opacity:0;transform:translateY(8px);pointer-events:none}

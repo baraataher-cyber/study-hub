@@ -264,6 +264,20 @@
     else if (tb.parentNode !== main) main.insertBefore(tb, view);
   }
   window.addEventListener("resize", function () { layoutChrome(); renderTopbar(); });
+
+  /* The ask button steps aside while the page is moving and comes back when the
+     scroll stops, so it never sits on top of a row the student is reading. */
+  var fabIdle = 0;
+  function fabAway(on) {
+    var b = document.querySelector(".chat-fab");
+    if (!b) return;
+    if (on) b.classList.add("fab-away"); else b.classList.remove("fab-away");
+  }
+  window.addEventListener("scroll", function () {
+    if (document.querySelector(".chat-fab")) fabAway(true);
+    clearTimeout(fabIdle);
+    fabIdle = setTimeout(function () { fabAway(false); }, 420);
+  }, { passive: true });
   function renderTopbar() {
     var base = st.route.split("/")[0] === "subject" ? "home" : st.route;
     var items = (CRUMBS[base] || CRUMBS.home).slice();
