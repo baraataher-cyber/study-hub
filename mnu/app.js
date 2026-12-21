@@ -766,7 +766,7 @@
   function mountLabKit(id, ta, isHtml) {
     if (!LABKIT_P) LABKIT_P = new Promise(function (res) {
       var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "labkit.css?v=2"; document.head.appendChild(l);
-      var s2 = document.createElement("script"); s2.src = "labkit.js?v=1"; s2.onload = res; s2.onerror = res; document.head.appendChild(s2);
+      var s2 = document.createElement("script"); s2.src = "labkit.js?v=2"; s2.onload = res; s2.onerror = res; document.head.appendChild(s2);
     });
     LABKIT_P.then(function () {
       if (!window.MNU_LABKIT || !document.getElementById("codeArea")) return;
@@ -1258,12 +1258,25 @@
       return [head, rule].concat(rows).join("\n");
     }).join("\n\n");
   }
-  function sqlRun(code) {
-    return loadScript("https://cdn.jsdelivr.net/npm/sql.js@1.10.2/dist/sql-wasm.js")
+  var SQL_P = null;
+  function sqlEngine() {
+    if (SQL_P) return SQL_P;
+    SQL_P = loadScript("../sql-wasm.js")
       .then(function () {
         if (!window.initSqlJs) throw new Error("sql.js did not load");
-        return window.initSqlJs({ locateFile: function (f) { return "https://cdn.jsdelivr.net/npm/sql.js@1.10.2/dist/" + f; } });
+        return window.initSqlJs({ locateFile: function (f) { return "../" + f; } });
       })
+      .catch(function () {
+        return loadScript("https://cdn.jsdelivr.net/npm/sql.js@1.10.2/dist/sql-wasm.js").then(function () {
+          if (!window.initSqlJs) throw new Error("sql.js did not load");
+          return window.initSqlJs({ locateFile: function (f) { return "https://cdn.jsdelivr.net/npm/sql.js@1.10.2/dist/" + f; } });
+        });
+      });
+    SQL_P.catch(function () { SQL_P = null; });
+    return SQL_P;
+  }
+  function sqlRun(code) {
+    return sqlEngine()
       .then(function (SQL) {
         var db = new SQL.Database();
         db.run(SEED_SQL);
@@ -1354,6 +1367,7 @@
       var ms = Math.round(performance.now() - t0);
       st.runOut = { id: id, ms: ms, code: r.code };
       renderRunOut(out, id, r, ms, spec);
+      showOut(out);
     }).catch(function (err) {
       var msg = String((err && err.message) || err);
       if (/abort/i.test(msg)) return; /* the student cancelled it; the message is already there */
@@ -1361,7 +1375,11 @@
         ? (ar ? "خدمة التشغيل مشغولة دلوقتي (rate limit). الكود بتاعك محفوظ زي ما هو." : "The run service is rate-limited right now. Your code is kept exactly as you typed it.")
         : (ar ? "مش قادر أوصل لخدمة التشغيل. الكود بتاعك محفوظ زي ما هو." : "Could not reach the run service. Your code is kept exactly as you typed it.");
       out.innerHTML = '<div class="out-err">' + esc(why) + "</div>";
+      showOut(out);
     });
+  }
+  function showOut(out) {
+    try { if (out && window.matchMedia("(max-width:700px)").matches) out.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
   }
   function renderRunOut(out, id, r, ms, spec) {
     var ar = L() === "ar", ok = r.code === 0;
@@ -1420,7 +1438,15 @@
   function chatSeed() {
     if (!st.chat.length) st.chat.push({ r: "a", t: { en: "Hi. Ask me about your next exam, the full schedule, a subject's lectures and sections, or your own progress. I only answer from your hub files.", ar: "أهلاً. اسألني عن الامتحان الجاي، الجدول كله، محاضرات وسكاشن أي مادة، أو تقدّمك. بجاوب من ملفات الموقع بس." } });
   }
-  function chatSay(role, t, acts) { st.chat.push({ r: role, t: t, acts: acts || [] }); if (st.chat.length > 60) st.chat.shift(); save(); }
+  /* A signed-out visitor's own exchange lives in memory for this visit only: it is
+     shown back to them, and it is never written to the device, so a shared phone
+     cannot show one student's questions to the next one. */
+  var guestChat = null;
+  function chatSay(role, t, acts) {
+    var m = { r: role, t: t, acts: acts || [] };
+    if (!signedIn()) { if (!guestChat) guestChat = st.chat.slice(0, 1); guestChat.push(m); if (guestChat.length > 60) guestChat.shift(); return; }
+    st.chat.push(m); if (st.chat.length > 60) st.chat.shift(); save();
+  }
   function subjFromText(q) {
     var map = [
       ["programming 2", "prog2"], ["برمجة 2", "prog2"], ["web", "prog2"], ["ويب", "prog2"],
@@ -1571,8 +1597,8 @@
     var authResolved = !!(window.MNUAUTH && window.MNUAUTH.resolved && window.MNUAUTH.resolved());
     if (authResolved && !signedIn() && st.chat.length > 1) { st.chat = st.chat.slice(0, 1); st.chatTyping = false; try { save(); } catch (e) {} }
     /* A visitor without an account never sees a previous student's chat, even on a
-       shared phone: only the greeting is shown until someone signs in. */
-    var shownChat = signedIn() ? st.chat : st.chat.slice(0, 1);
+       shared phone: they see the greeting plus what they asked in this visit. */
+    var shownChat = signedIn() ? st.chat : (guestChat || st.chat.slice(0, 1));
     var msgs = shownChat.map(function (m) {
       var t = typeof m.t === "string" ? esc(m.t) : esc(T(m.t));
       var acts = (m.acts || []).map(function (a) { return '<button class="chat-act" data-go="' + a.route + '">' + esc(a.label) + "</button>"; }).join("");

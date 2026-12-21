@@ -214,12 +214,32 @@
   }
 
   function insertAtCursor(txt) {
-    if (CM) { CM.replaceSelection(txt); CM.focus(); return; }
+    /* The sheet promises "inserts at the cursor". CodeMirror keeps a selection even
+       when the editor lost focus, and an untouched editor sits at 0,0, so a plain
+       replaceSelection would paste the snippet in front of the file. Only trust the
+       selection while the editor really has focus; otherwise append at the end. */
+    if (CM) {
+      var focused = !!(CM.hasFocus && CM.hasFocus());
+      if (focused) { CM.replaceSelection(txt); CM.focus(); return; }
+      var doc = CM.getValue();
+      if (!doc.trim()) { CM.setValue(txt); CM.setCursor(CM.posFromIndex(txt.length)); CM.focus(); return; }
+      CM.setCursor(CM.posFromIndex(doc.length));
+      CM.replaceSelection((/\n$/.test(doc) ? "" : "\n") + txt);
+      CM.focus();
+      return;
+    }
     var ta = OPTS.textarea;
     if (!ta) return;
-    var s = ta.selectionStart, e = ta.selectionEnd;
-    ta.value = ta.value.slice(0, s) + txt + ta.value.slice(e);
-    ta.selectionStart = ta.selectionEnd = s + txt.length;
+    if (document.activeElement === ta) {
+      var s = ta.selectionStart, e = ta.selectionEnd;
+      ta.value = ta.value.slice(0, s) + txt + ta.value.slice(e);
+      ta.selectionStart = ta.selectionEnd = s + txt.length;
+    } else {
+      var v = ta.value || "";
+      var pad = !v.trim() ? "" : (/\n$/.test(v) ? "" : "\n");
+      ta.value = v + pad + txt;
+      ta.selectionStart = ta.selectionEnd = ta.value.length;
+    }
     if (ta.oninput) ta.oninput();
     ta.focus();
   }
@@ -229,7 +249,7 @@
     if (!panel) return;
     panel.innerHTML = panelHtml();
     panel.querySelectorAll("[data-ins]").forEach(function (b) {
-      b.onclick = function () { insertAtCursor(b.getAttribute("data-ins")); showNote(b.getAttribute("data-ins")); };
+      b.onclick = function () { insertAtCursor(b.getAttribute("data-ins")); showNote(b.getAttribute("data-ins")); closeSheet(); };
     });
     var ins = document.getElementById("lrIns");
     if (ins) ins.onclick = function () {
