@@ -1,0 +1,54 @@
+/* دافور Study Hub — the shared sheet for the study-material pages.
+   These pages were written at different times, each with its own palette.
+   This sheet maps their own variable names onto the hub's tokens and sets the
+   page face, so a lecture summary looks like the hub it was opened from.
+   It never touches code blocks: those stay as the author styled them. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=Alexandria:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root{
+  /* hub tokens */
+  --paper:#EFF2EB; --card:#FFFFFF; --card2:#E9EDE3; --inset:#E4E9DD;
+  --line:#D5DCCC; --line2:#E3E8DA; --ink:#1F2A24; --ink2:#41544A; --muted:#5A6C61;
+  --green:#3B5B4B; --gsoft:#E2EAD9; --gline:#C3D0BA;
+  --tan:#8A5C27; --tan-fill:#C8A878; --tan-soft:#E7D6BC;
+  /* the names the study pages use */
+  --bg:var(--paper); --bg2:var(--card2); --surface:var(--card);
+  --txt:var(--ink); --tx:var(--ink); --ink-txt:var(--ink);
+  --dim:var(--muted); --mut:var(--muted);
+  --accent:var(--green); --accent2:var(--green); --ac:var(--green); --green2:#4C6B59;
+  --ok:#3B5B4B; --teal:#3B5B4B; --blue:#3B5B4B; --vio:#5A4A6B;
+  --gold:var(--tan); --goldbg:var(--tan-soft); --warn:#8A5E22; --bad:#A6382F; --red:#A6382F;
+  --panel:var(--inset); --sunk:var(--inset); --soft:var(--inset); --chip:var(--tan-soft);
+  --code:var(--inset); --line-soft:var(--line2);
+}
+html[data-theme="dark"]{
+  --paper:#141812; --card:#1D2219; --card2:#232920; --inset:#232920;
+  --line:#333B2F; --line2:#2A3126; --ink:#EDEADE; --ink2:#C3C7B8; --muted:#93998A;
+  --green:#8FC0A0; --gsoft:#22302A; --gline:#33443B;
+  --tan:#D9A96B; --tan-fill:#D9A96B; --tan-soft:#2B2418; --bad:#E8A0A4; --red:#E8A0A4;
+}
+html,body{background:var(--paper)!important}
+body{color:var(--ink)!important;
+  font-family:"Alexandria","DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif!important}
+h1,h2,h3,h4,h5,h6,th,figcaption{font-family:"Alexandria","DM Sans",system-ui,sans-serif!important;color:var(--ink)}
+a{color:var(--green)}
+hr{border-color:var(--line)}
+::selection{background:var(--gsoft)}
+/* a lecture page's own cards and chips follow the hub's lines and radii */
+.card,.box,.panel,.note,.callout,.chip,.tag,.pill,.badge{border-color:var(--line)}
+/* text that a page hard-coded for its own dark theme */
+.en,.en *,li.en{color:var(--ink)!important}
+.ar,.ar *,li.ar{color:var(--ink2)!important}
+.lbl,.eyebrow,.kicker{color:var(--muted)!important}
+.note,.hint,.sub,.dim{color:var(--muted)!important}
+.tag,.pill,.chip,.badge{background:var(--tan)!important;color:#fff!important;border-color:transparent!important}
+.star,.cheat .pick{background:var(--tan-soft)!important;border-color:var(--gline)!important;box-shadow:none!important}
+/* the two-colour EN/AR pairing these pages use: green for English, tan for Arabic */
+:root{--bil-en:var(--green);--bil-en-bg:var(--gsoft);--bil-ar:var(--tan);--bil-ar-bg:var(--tan-soft)}
+/* web family: the gold highlight and inline code inside the tan boxes */
+.g .hi{color:var(--tan)!important;background:var(--tan-soft)!important}
+.cheat .pick code,.star code{color:var(--ink)!important;background:var(--card2)!important}
+/* headings and notices a page painted white for its dark theme */
+h1,h2,h3,h4,h5,h6{color:var(--ink)!important}
+.notice,.warn,.alert{color:var(--tan)!important}
+main small,.wrap small,small.lbl{color:var(--muted)!important}
