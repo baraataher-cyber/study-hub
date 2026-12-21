@@ -231,8 +231,8 @@ html[data-theme="dark"] .btn-primary{color:#12201A}
 /* concepts page */
 .split{display:grid;grid-template-columns:230px 1fr;gap:var(--s5);align-items:start}
 /* the exam model reads in one column on a phone; the preview side card stacks under it */
-.split-model{grid-template-columns:1fr}
-@media (min-width:701px){.split-model{grid-template-columns:1fr 300px}}
+.split-model{grid-template-columns:minmax(0,1fr)}
+@media (min-width:701px){.split-model{grid-template-columns:minmax(0,1fr) 300px}}
 .concept-list{display:flex;flex-direction:column;gap:var(--s1)}
 .concept-item{
   display:flex;align-items:center;gap:var(--s2);padding:var(--s2) var(--s2);border-radius:var(--rs);border:1px solid transparent;
