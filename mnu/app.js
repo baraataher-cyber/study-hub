@@ -120,6 +120,7 @@
       return full ? full.split(/\s+/)[0] : "";
     } catch (e) { return ""; }
   }
+  function isPhone() { try { return window.matchMedia("(max-width:700px)").matches; } catch (e) { return false; } }
   function greeting() {
     var h = hourNow(), nm = acctFirst(), p = greetPart(h);
     var g = p === "morning" ? { en: "Good morning", ar: "صباح الخير" }
@@ -178,7 +179,7 @@
       return '<button class="plan-item" data-go="models"><span class="plan-num">' + p.n + '</span><span><span class="plan-t">' + T(p.name) + '</span><br><span class="plan-s">' + T(p.topic) + "</span></span></button>";
     }).join("");
     document.getElementById("sidebar").innerHTML =
-      '<div class="brand"><div class="brand-mark">' + markSVG(false) + '</div><div><div class="brand-title">' + (L2 === "ar" ? "دافور" : "DAFOUR") + "</div></div></div>" +
+      '<div class="brand">' + (isPhone() ? '<button class="icon-btn brand-menu" id="mnuMenuBtn" aria-label="' + (L2 === "ar" ? "القائمة" : "Menu") + '">' + I.menu + "</button>" : "") + '<div class="brand-mark">' + markSVG(false) + '</div><div><div class="brand-title">' + (L2 === "ar" ? "دافور" : "DAFOUR") + "</div></div></div>" +
       '<div class="uni"><b>' + T(D.uni) + "</b><span>" + T(D.faculty) + "</span></div>" +
       '<nav class="nav nav-main">' +
       navItem("home", "home", L2 === "ar" ? "الرئيسية" : "Home") +
@@ -291,9 +292,9 @@
     }).join("");
     if (window.matchMedia("(max-width:700px)").matches) {
       var last = items[items.length - 1];
-      document.getElementById("topbar").innerHTML = '<div class="topbar-right"><button class="icon-btn" id="mnuMenuBtn" aria-label="' + (L() === "ar" ? "القائمة" : "Menu") + '">' + I.menu + "</button></div>" +
-        '<div class="crumbs"><span class="cur">' + T(last.t) + '</span></div>';
-      document.getElementById("mnuMenuBtn").onclick = openPhoneMenu;
+      document.getElementById("topbar").innerHTML = '<div class="crumbs"><span class="cur">' + T(last.t) + '</span></div>';
+      var mb = document.getElementById("mnuMenuBtn");
+      if (mb) mb.onclick = openPhoneMenu;
       return;
     }
     document.getElementById("topbar").innerHTML =
@@ -444,7 +445,7 @@
     var days = Math.floor(ms / 864e5), hours = Math.max(1, Math.floor(ms / 36e5));
     var soon = ms < 864e5;
     var cm = e.committee;
-    var when = T(e.day) + " · " + (cm ? '<bdi dir="ltr">' + cm.start + (cm.end ? " – " + cm.end : "") + "</bdi>" : T(e.time));
+    var when = T(e.day) + " · " + (cm ? "<bdi>" + cm.start + (cm.end ? " – " + cm.end : "") + "</bdi>" : "<bdi>" + T(e.time) + "</bdi>");
     var where = cm ? (ar ? "معمل " : "Lab ") + cm.lab + " · " + (ar ? "رقم " : "No. ") + cm.n : T(e.room);
     var left = soon ? (ar ? "فاضل " + hours + " ساعة على الامتحان" : hours + " hours to go")
                     : (ar ? "فاضل " + days + " يوم على الامتحان" : days + " days to go");
@@ -570,7 +571,7 @@
       var badge = past ? (ar ? "مكتمل" : "Done") : next ? (ar ? "الجاي" : "Next up") : (ar ? "قادم" : "Upcoming");
       var label = next ? (ar ? "الوقت للامتحان" : "Time to exam") : (ar ? "لحد تاريخ الامتحان" : "Until exam date");
       var cm = committeeFor(e);
-      var showTime = cm ? ('<bdi dir="ltr">' + cm.start + (cm.end ? " – " + cm.end : "") + "</bdi>") : T(e.time);
+      var showTime = cm ? ("<bdi>" + cm.start + (cm.end ? " – " + cm.end : "") + "</bdi>") : "<bdi>" + T(e.time) + "</bdi>";
       var showRoom = cm ? ((ar ? "معمل " : "Lab ") + cm.lab) : T(e.room);
       var showSeat = cm ? String(cm.n) : (signedIn() ? e.seat : null);
       var facts = '<div class="facts">' +

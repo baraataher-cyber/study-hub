@@ -798,7 +798,7 @@ html[dir="rtl"] .arw{transform:scaleX(-1)}
   .topbar .topbar-right{margin-inline-start:0;margin-inline-end:0}
   .topbar .crumbs{margin-inline-start:auto;max-width:52vw}
   .plan-row{min-height:44px;padding:8px 10px}
-  .plan-row .mark{min-height:36px;padding:8px 10px}
+  .plan-row .mark{min-height:44px;padding:8px 12px}
   .xp-link{min-height:44px;display:inline-flex;align-items:center;padding:0 10px}
   .code-area{direction:ltr;text-align:left;unicode-bidi:plaintext}
 }
@@ -806,3 +806,7 @@ html[dir="rtl"] .arw{transform:scaleX(-1)}
 
 /* the greeting character: inline, once, no animation */
 .h-face{width:28px;height:28px;border-radius:50%;object-fit:cover;vertical-align:-4px;margin-inline-end:9px}
+
+/* the menu button lives in the brand row, on the thumb side */
+.brand-menu{width:40px;height:40px;min-width:40px;flex:0 0 auto;border-radius:10px;margin-inline-end:8px}
+@media (max-width:700px){.sidebar .brand{gap:6px}.brand-menu{width:40px;height:40px}}
