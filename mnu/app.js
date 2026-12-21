@@ -1827,6 +1827,8 @@
   /* ---------- render ---------- */
   function render() {
     var base = st.route.split("/")[0];
+    /* the quiz is read in one sitting; the standing notice stays on the ordinary pages */
+    document.body.classList.toggle("is-quiz", base === "quiz");
     renderSidebar(); layoutChrome(); renderTopbar(); renderPhoneMenu();
     var v = document.getElementById("view");
     if (base === "home") v.innerHTML = viewHome();

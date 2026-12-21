@@ -929,3 +929,5 @@ html[dir="rtl"] .arw{transform:scaleX(-1)}
   .side-fig{display:none}
   .sh-i{width:13px;height:13px;vertical-align:-2px;margin-inline-end:5px}
 }
+/* the quiz hides the standing notice (it sits right above "سؤال 1 من 40") */
+.is-quiz .site-note{display:none}

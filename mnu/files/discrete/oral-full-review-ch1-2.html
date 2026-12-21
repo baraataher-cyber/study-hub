@@ -53,5 +53,5 @@ c.innerHTML='<div><b>Q'+(qi+1)+'.</b> <span class="qq"></span> <span class="m">(
 opts.forEach(([o,g])=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>{if(c.classList.contains('done'))return;c.classList.add('done');ans++;if(g)sc++;b.classList.add(g?'good':'bad');c.querySelectorAll('.opt').forEach((x,k)=>{if(opts[k][1])x.classList.add('good')});document.getElementById('sc').textContent=sc+'/'+ans;if(ans==cur.length){document.getElementById('sc').textContent='Final: '+sc+'/'+cur.length}};c.appendChild(b)});
 const w=document.createElement('div');w.className='why';w.textContent='Why: '+q.w;c.appendChild(w);pr.appendChild(c)})}
 menu();go('home');
-</script><script src="../../notice.js?v=2" defer></script>
+</script><script src="../../notice.js?v=3" defer></script>
 </body></html>
