@@ -295,12 +295,17 @@
     s = s.replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[ؤئ]/g,'و').replace(/[^\p{L}\p{N} ]/gu,' ').replace(/\s+/g,' ').trim();
     return s.split(' ').map(w => LATIN[w] || w).join(' ');
   }
+  function nameOf(v) {
+    if (!v) return '';
+    if (typeof v === 'string') return v;
+    return String(v.ar || v.en || '');
+  }
   function seatLists() {
     const out = [];
     if (typeof EXAM_LISTS === 'undefined' || !EXAM_LISTS) return out;
     Object.keys(EXAM_LISTS).forEach(k => {
       const L = EXAM_LISTS[k] || {};
-      if (L && L.blocks) out.push({ key:k, name:L.name || k, date:L.date || '', blocks:L.blocks });
+      if (L && L.blocks) out.push({ key:k, name:nameOf(L.name) || k, date:nameOf(L.date), blocks:L.blocks });
     });
     return out;
   }
