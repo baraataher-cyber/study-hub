@@ -907,3 +907,9 @@ html[dir="rtl"] .arw{transform:scaleX(-1)}
 
 /* the ask button gets out of the way while the page scrolls, and returns when it stops */
 .chat-fab.fab-away{opacity:0;transform:translateY(8px);pointer-events:none}
+
+/* on a wide screen the greeting face carries more of the page, so it grows with it */
+@media (min-width:900px){
+  .h-face{width:42px;height:42px;vertical-align:-9px}
+  .subj-face{width:34px;height:34px;flex:0 0 34px}
+}

@@ -113,12 +113,10 @@
     return { en: nm ? g.en + ", " + nm : g.en, ar: nm ? g.ar + " يا " + nm : g.ar };
   }
   /* the character waves once, on the first visit only */
+  /* The face beside the greeting is the page's one piece of branding, so it is
+     there on every visit rather than only on the first one. */
   function waveOnce() {
-    try {
-      if (localStorage.getItem("mnu-face-wave")) return "";
-      localStorage.setItem("mnu-face-wave", "1");
-      return '<img class="h-face" src="faces/wave.png" alt="" width="34" height="34">';
-    } catch (e) { return ""; }
+    return '<img class="h-face" src="faces/wave.png" alt="" width="34" height="34">';
   }
   function modelsDone() { var d = st.done; return (d.m8.every(Boolean) ? 1 : 0) + (d.m9.every(Boolean) ? 1 : 0); }
 
