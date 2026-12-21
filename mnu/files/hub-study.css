@@ -122,3 +122,42 @@ main small,.wrap small,small.lbl{color:var(--muted)!important}
 
 /* the bilingual edge marker belongs on the cream body, not floating inside a band */
 .top [data-bil],.hero [data-bil],.band [data-bil]{border-width:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}
+
+/* CLASS FIX: gradient-clipped text. A heading painted with background-clip:text
+   and a transparent fill turns into a gradient-on-gradient smear the moment its
+   accent colours map onto the page background. Every heading takes its own text
+   colour as the fill, so this can never render blank again. */
+h1,h2,h3,h4,h5,h6,.kicker,.grad{-webkit-text-fill-color:currentColor!important}
+
+/* CLASS FIX: anything inside a band that is a control, a link or a light chip
+   keeps its own readable surface. Only running text takes the band's white. */
+.top a,.hero a,.band a,.hdr a{color:#fff!important;-webkit-text-fill-color:currentColor!important;text-decoration:underline!important}
+.top .pill,.hero .pill,.band .pill,.top .chip,.hero .chip,.band .chip,
+.top .tag,.hero .tag,.band .tag,.top .badge,.hero .badge,.band .badge,
+.top .stat,.hero .stat,.band .stat,
+.top input,.hero input,.band input,.top select,.hero select,.band select,
+.top textarea,.hero textarea,.band textarea{
+  background:#fff!important;color:#3B5B4B!important;-webkit-text-fill-color:currentColor!important;
+  border-color:rgba(59,91,75,.18)!important}
+.top .pill *,.hero .pill *,.band .pill *,.top .chip *,.hero .chip *,.band .chip *,
+.top .tag *,.hero .tag *,.band .tag *,.top .badge *,.hero .badge *,.band .badge *,
+.top .stat *,.hero .stat *,.band .stat *{color:#3B5B4B!important;-webkit-text-fill-color:currentColor!important}
+
+/* nothing paints outside a band's edge, and the chosen control reads by its
+   wash rather than a white ring that shows as a sliver at the band's rim */
+.top,.hero,.band,.hdr{overflow-x:clip}
+.top button.active,.hero button.active,.band button.active,
+.top button.on,.hero button.on,.band button.on,
+.top button[aria-pressed="true"],.hero button[aria-pressed="true"],.band button[aria-pressed="true"]{
+  background:rgba(255,255,255,.16)!important;border-color:transparent!important;color:#fff!important}
+
+/* CLASS FIX: long code and wide tables were widening the whole document on a
+   phone (the page scrolled sideways and cut text at both edges). Code blocks
+   keep their dark surface but scroll inside themselves; tables do the same. */
+pre,code,table{max-width:100%}
+pre{overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+table{display:block;overflow-x:auto!important}
+
+/* CLASS FIX: a page whose .wrap carries no side padding lets RTL text run off
+   both edges on a phone; every wrap keeps a 16px gutter */
+.wrap{padding-left:16px!important;padding-right:16px!important}
