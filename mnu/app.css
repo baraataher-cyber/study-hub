@@ -883,9 +883,8 @@ html[dir="rtl"] .arw{transform:scaleX(-1)}
 .wk-tab:hover{color:var(--ink)}
 .wk-tab.on{background:var(--gsoft);border-color:var(--green);color:var(--green);font-weight:500}
 .wk-range{margin-inline-start:auto;font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums}
-.wk-strip{display:flex;gap:var(--s2);overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.wk-strip::-webkit-scrollbar{display:none}
-.wk-day{flex:0 0 70px;scroll-snap-align:start;border:1px solid var(--line2);border-radius:9px;background:transparent;padding:var(--s2);min-height:76px;display:flex;flex-direction:column;gap:1px;text-align:start;font:inherit;color:inherit;cursor:default}
+.wk-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
+.wk-day{border:1px solid var(--line2);border-radius:9px;background:transparent;padding:var(--s2);min-height:74px;display:flex;flex-direction:column;gap:1px;text-align:start;font:inherit;color:inherit;cursor:default}
 .wk-day.has{cursor:pointer}
 .wk-day.has:hover{border-color:var(--green)}
 .wk-day.today{border-color:var(--green);background:var(--gsoft)}
