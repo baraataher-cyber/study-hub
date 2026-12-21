@@ -277,3 +277,17 @@ details.labdemo>summary,details.answer>summary{color:var(--ink)!important}
 .inside pre,.inside pre *,.preview pre,.preview pre *{color:#E6EDF3!important;-webkit-text-fill-color:currentColor!important}
 .skel-demo>*{background:var(--card2)!important;color:var(--ink)!important;border-color:var(--line)!important}
 .preview span,.preview em{background:var(--card2)!important;color:var(--ink)!important;border-color:var(--line)!important}
+
+/* CLASS FIX: the practical pages' preview header was a green pill with hub ink
+   on it, and their question cards and table heads were literal dark navy. */
+details.pv>summary{background:var(--green)!important;color:#fff!important;border-color:var(--green)!important}
+.q{background:var(--card)!important;border-color:var(--line)!important}
+.q,.q *{color:var(--ink)!important;-webkit-text-fill-color:currentColor!important}
+.q pre,.q pre *{color:#E6EDF3!important}
+th{background:var(--card2)!important;color:var(--ink)!important;border-color:var(--line)!important}
+.foot a{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+/* a terminal pane is dark on purpose: its reply lines need light ink, not the
+   hub green, or they vanish into the black */
+.pane pre span.g,.term span.g{color:#7FD6A6!important}
+.pane pre span.r,.term span.r{color:#F0A6A1!important}
+.pane pre span.y,.term span.y{color:#F2CF7A!important}
