@@ -615,7 +615,7 @@
     return '<div class="eyebrow">' + (ar ? "موديلات د. أسماء · موديل " : "DR. ASMAA'S EXAM MODELS · MODEL ") + m.n + "</div>" +
       '<div class="row" style="justify-content:space-between;align-items:flex-start"><div><h1 class="h">' + T(m.name) + '</h1><p class="sub">' + (ar ? "حلّها خطوة بخطوة. افهم كل سطر." : "Solve it step by step. Understand every line.") + '</p></div><span class="tag-green">' + m.tool + "</span></div>" +
       '<div class="model-tabs">' + tabs + "</div>" +
-      '<div class="split" style="grid-template-columns:1fr 300px">' +
+      '<div class="split split-model">' +
       "<div>" +
       '<div class="card task-card"><div class="lbl">' + I.info + " " + (ar ? "المطلوب" : "The task") + '</div><blockquote>' + T(m.task) + '</blockquote><div class="by">' + T(m.by) + "</div></div>" +
       '<div class="section-head"><h2>' + (ar ? "المتطلبات" : "Requirements") + '</h2><span class="meta">' + m.reqs.length + (ar ? " بنود" : " items") + "</span></div>" +
