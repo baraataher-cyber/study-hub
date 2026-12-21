@@ -407,7 +407,12 @@
     var s2 = second ? second.s : null, items2 = s2 ? unticked(s2) : [];
     var all = items1.map(function (i) { return { i: i, s: s1 }; }).concat(items2.map(function (i) { return { i: i, s: s2 }; }));
     var open = st.planOpen === true;
-    var rest = all.length ? (ar ? "فاضل " + all.length + " ملف" : all.length + " files left") : (ar ? "خلصت كل الملفات" : "All files ticked");
+    var nLec = all.filter(function (o) { return o.i.kind === "L"; }).length, nSec = all.length - nLec;
+    var rest = !all.length
+      ? (ar ? "خلصت كل المحاضرات والسكاشن" : "All lectures and sections ticked")
+      : (ar
+        ? "فاضل " + all.length + (nLec && nSec ? " محاضرة وسكشن" : (nLec ? (nLec === 1 ? " محاضرة" : " محاضرات") : (nSec === 1 ? " سكشن" : " سكشن")))
+        : all.length + (nLec && nSec ? " lectures and sections left" : (nLec ? (nLec === 1 ? " lecture left" : " lectures left") : (nSec === 1 ? " section left" : " sections left"))));
     var head = '<button class="plan-toggle" data-plan="toggle" aria-expanded="' + (open ? "true" : "false") + '">' +
       '<span class="plan-ico">' + I.check + "</span>" +
       "<span><b>" + (ar ? "خطة دراستك" : "Your study plan") + "</b><i>" + rest + (all.length ? " · " + T((items1.length ? s1 : (s2 || s1)).short) : "") + "</i></span>" +
@@ -424,7 +429,7 @@
           '<span class="plan-t">' + (generic ? lbl : esc(one.i.title || lbl)) + "</span>" +
           markBtn(one.s.id, one.i.kind, one.i.n, ar).replace('data-mark="', 'data-mark-subj="' + one.s.id + '" data-mark="') +
           "</div>" +
-          (all.length > 1 ? '<p class="plan-rest">' + (ar ? "وبعد كده فاضل " + (all.length - 1) + " ملف" : (all.length - 1) + " more after this") + "</p>" : "");
+          (all.length > 1 ? '<p class="plan-rest">' + (ar ? "وبعد كده فاضل " + (all.length - 1) + " كمان" : (all.length - 1) + " more after this") + "</p>" : "");
       } else {
         inner = '<p class="plan-rest">' + (ar ? "كل الملفات متعلمة خلصت" : "Everything is ticked") + "</p>";
       }
