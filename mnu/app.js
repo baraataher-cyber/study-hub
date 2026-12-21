@@ -36,6 +36,7 @@
     clock: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
     pin: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>',
     seat: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 9h16M6 9v9h12V9M8 9V6h8v3"/></svg>',
+    idea: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.4.3.5.7.5 1.1v.5h6v-.5c0-.4.1-.8.5-1.1A6 6 0 0 0 12 3Z"/></svg>',
     file: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>',
     refresh: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/></svg>',
     ext: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v6H4V6h6"/></svg>',
@@ -141,7 +142,8 @@
       '<nav class="nav nav-subj">' + subj + "</nav>" +
       '<div class="side-label plan-label">' + (L2 === "ar" ? "خطة دراستك" : "Your study plan") + "</div>" +
       '<div class="plan"><button class="plan-item" data-go="home"><span class="plan-num">' + I.check + '</span><span><span class="plan-t">' + (L2 === "ar" ? "خطة المذاكرة" : "Study plan") + '</span><br><span class="plan-s">' + (L2 === "ar" ? "اللي فاضل قبل الامتحان الجاي" : "What is left before your next exam") + "</span></span></button></div>" +
-      '<div class="night-card"><span class="moon">' + I.moon + "</span><p>" + (L2 === "ar" ? "شوية تقدّم كل يوم بيوصلوا بعيد." : "A little progress goes a long way.") + '</p><span class="tiny">' + (L2 === "ar" ? "إنت قدها" : "You've got this") + "</span></div>";
+      '<div class="night-card"><span class="moon">' + I.moon + "</span><p>" + (L2 === "ar" ? "شوية تقدّم كل يوم بيوصلوا بعيد." : "A little progress goes a long way.") + '</p><span class="tiny">' + (L2 === "ar" ? "إنت قدها" : "You've got this") + "</span></div>" +
+      '<button class="side-idea' + (st.route === "ideas" ? " active" : "") + '" data-go="ideas">' + I.idea + "<span>" + (L2 === "ar" ? "اقتراحات" : "Suggestions") + "</span></button>";
   }
 
   var CRUMBS = {
@@ -152,6 +154,7 @@
     models: [{ t: { en: "MNU Study Hub", ar: "مركز الدراسة" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "Exam models", ar: "موديلات الامتحان" } }],
     lab: [{ t: { en: "MNU Study Hub", ar: "مركز الدراسة" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "Try code", ar: "جرّب كود" } }],
     board: [{ t: { en: "MNU Study Hub", ar: "مركز الدراسة" } }, { t: { en: "Progress", ar: "التقدّم" } }]
+    ,ideas: [{ t: { en: "MNU Study Hub", ar: "مركز الدراسة" } }, { t: { en: "Suggestions", ar: "اقتراحات" } }]
   };
   function signedIn() { return !!(window.MNUAUTH && window.MNUAUTH.user && window.MNUAUTH.user()); }
   /* The owner area link exists only for the owner's account. No one else gets a
@@ -1466,6 +1469,7 @@
     else if (base === "models") v.innerHTML = viewModels();
     else if (base === "lab") v.innerHTML = viewLab();
     else if (base === "board") v.innerHTML = (window.MNU_XP_VIEW ? window.MNU_XP_VIEW() : viewHome());
+    else if (base === "ideas") v.innerHTML = (window.MNU_IDEAS_VIEW ? window.MNU_IDEAS_VIEW() : viewHome());
     else if (base === "subject") v.innerHTML = viewSubject(st.route.split("/")[1]);
     else v.innerHTML = viewHome();
     renderChat();
@@ -1473,6 +1477,7 @@
     wireChatActs();
     ensureSeats();
     if (window.MNU_XP_AFTER_RENDER) { try { window.MNU_XP_AFTER_RENDER(); } catch (e) {} }
+    if (window.MNU_IDEAS_AFTER_RENDER) { try { window.MNU_IDEAS_AFTER_RENDER(); } catch (e) {} }
     window.scrollTo(0, 0);
   }
 

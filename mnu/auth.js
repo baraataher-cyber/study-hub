@@ -644,6 +644,73 @@
     });
   };
 
+  /* ---------- suggestions: a student writes, only the owner reads ---------- */
+  var IDEA_LAST = "mnu.idea.last.v1";
+  var IDEA_MAX = 600;
+  var IDEA_GAP = 30000;
+
+  function ideaName() {
+    var n = "";
+    try { n = String((nameFor("ar") || nameFor("en") || "")).replace(/\s+/g, " ").trim(); } catch (e) { n = ""; }
+    return n.slice(0, 60);
+  }
+
+  window.MNU_SEND_IDEA = function (text, page) {
+    if (!S.db || !S.user) return Promise.reject(new Error("signed out"));
+    var db = S.m.db;
+    var body = String(text == null ? "" : text).replace(/\s+/g, " ").trim().slice(0, IDEA_MAX);
+    if (body.length < 3) return Promise.reject(new Error("too short"));
+    var last = 0;
+    try { last = +localStorage.getItem(IDEA_LAST) || 0; } catch (e) { last = 0; }
+    if (last && Date.now() - last < IDEA_GAP) return Promise.reject(new Error("slow down"));
+    return db.addDoc(db.collection(S.db, "mnuIdeas"), {
+      uid: S.user.uid,
+      name: ideaName(),
+      text: body,
+      page: String(page == null ? "" : page).slice(0, 200),
+      at: db.serverTimestamp(),
+      read: false
+    }).then(function (ref) {
+      try { localStorage.setItem(IDEA_LAST, String(Date.now())); } catch (e) {}
+      return ref.id;
+    });
+  };
+
+  window.MNU_LIST_IDEAS = function (limit) {
+    if (!S.db || !isOwner()) return Promise.reject(new Error("owner only"));
+    var db = S.m.db;
+    var n = Math.min(200, Math.max(1, +limit || 100));
+    var q = db.query(db.collection(S.db, "mnuIdeas"), db.orderBy("at", "desc"), db.limit(n));
+    return db.getDocs(q).then(function (snap) {
+      var out = [];
+      snap.forEach(function (d) {
+        var v = d.data() || {};
+        out.push({
+          id: d.id,
+          uid: String(v.uid || ""),
+          name: String(v.name || ""),
+          text: String(v.text || ""),
+          page: String(v.page || ""),
+          read: !!v.read,
+          at: v.at && typeof v.at.toMillis === "function" ? v.at.toMillis() : null
+        });
+      });
+      return out;
+    });
+  };
+
+  window.MNU_IDEA_MARK = function (id, read) {
+    if (!S.db || !isOwner() || !id) return Promise.reject(new Error("owner only"));
+    var db = S.m.db;
+    return db.updateDoc(db.doc(S.db, "mnuIdeas", String(id)), { read: !!read });
+  };
+
+  window.MNU_IDEA_DELETE = function (id) {
+    if (!S.db || !isOwner() || !id) return Promise.reject(new Error("owner only"));
+    var db = S.m.db;
+    return db.deleteDoc(db.doc(S.db, "mnuIdeas", String(id)));
+  };
+
   window.MNUAUTH = {
     open: open,
     close: close,

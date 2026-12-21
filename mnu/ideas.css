@@ -1,0 +1,50 @@
+/* MNU Study Hub — suggestions: one quiet box, one send button. */
+.side-idea{
+  display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;padding:9px 10px;
+  border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink2);
+  font:inherit;font-size:12.5px;text-align:start;cursor:pointer;
+}
+.side-idea:hover{background:var(--card3);color:var(--ink)}
+.side-idea.active{background:var(--gsoft);border-color:var(--gline);color:var(--ink)}
+.side-idea svg{flex:none;opacity:.85}
+
+.idea-form{margin:16px 0 0;max-width:560px}
+.idea-lbl{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.idea-box{
+  width:100%;box-sizing:border-box;resize:vertical;min-height:104px;padding:12px 13px;
+  border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);
+  font:inherit;font-size:13.5px;line-height:1.7;
+}
+.idea-box:focus{outline:none;border-color:var(--gline);box-shadow:0 0 0 3px var(--gsoft)}
+.idea-foot{display:flex;align-items:center;gap:12px;margin-top:10px}
+.idea-count{font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums}
+.idea-send{
+  margin-inline-start:auto;height:34px;padding:0 18px;border-radius:8px;border:1px solid var(--green);
+  background:var(--green);color:#fff;font:inherit;font-size:12.5px;cursor:pointer;
+}
+.idea-send[disabled]{opacity:.6;cursor:default}
+html[data-theme=dark] .idea-send{color:#10201A}
+.idea-msg{margin:10px 0 0;font-size:12px;color:var(--green);line-height:1.6}
+.idea-msg.is-bad{color:#B4433A}
+.idea-done{
+  margin-top:16px;padding:14px;border:1px solid var(--gline);border-radius:10px;background:var(--gsoft);
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:560px;
+}
+.idea-done-t{font-size:13px;color:var(--ink);font-weight:600}
+.idea-again{
+  margin-inline-start:auto;height:30px;padding:0 12px;border-radius:7px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink2);font:inherit;font-size:12px;cursor:pointer;
+}
+.idea-empty{margin-top:16px;padding:16px;font-size:12.5px;color:var(--ink2);line-height:1.7}
+
+/* owner page */
+.ow-ideas{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ow-idea{border:1px solid var(--line);border-radius:10px;padding:12px 13px;background:var(--card)}
+.ow-idea.is-read{opacity:.66}
+.ow-idea-top{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.ow-idea-name{font-size:12.5px;font-weight:600;color:var(--ink)}
+.ow-idea-when{margin-inline-start:auto;font-size:11px;color:var(--faint)}
+.ow-idea-text{margin:0;font-size:13px;line-height:1.7;color:var(--ink2);white-space:pre-wrap;word-break:break-word}
+.ow-idea-meta{margin-top:6px;font-size:11px;color:var(--faint)}
+.ow-idea-acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ow-idea-acts .ow-btn{height:28px;font-size:11.5px}

@@ -183,7 +183,41 @@
     if (uid === owner) return;
     uid = owner;
     refresh();
+    loadIdeas();
   }
+  /* ---------- suggestions ---------- */
+  function ideaWhen(msv) { return Number.isFinite(msv) ? clock.format(msv) : 'مش مسجّل'; }
+  function paintIdeas(list) {
+    const box = el('ideas'), empty = el('ideasEmpty');
+    if (!box) return;
+    box.replaceChildren(...list.map(it => {
+      const li = make('li', 'ow-idea' + (it.read ? ' is-read' : ''));
+      const top = make('div', 'ow-idea-top');
+      top.append(make('bdi', 'ow-idea-name', it.name || 'طالب'), make('span', 'ow-idea-when', ideaWhen(it.at)));
+      const body = make('p', 'ow-idea-text', it.text); body.dir = 'auto';
+      const meta = make('div', 'ow-idea-meta', it.page ? 'الصفحة: ' + it.page : 'من غير صفحة');
+      const acts = make('div', 'ow-idea-acts');
+      const read = make('button', 'ow-btn', it.read ? 'رجّعها غير مقروءة' : 'علّم كمقروء');
+      read.type = 'button';
+      read.onclick = () => { read.disabled = true; Promise.resolve(window.MNU_IDEA_MARK(it.id, !it.read)).then(loadIdeas).catch(() => { read.disabled = false; }); };
+      const del = make('button', 'ow-btn ow-danger-outline', 'حذف');
+      del.type = 'button';
+      del.onclick = () => { del.disabled = true; Promise.resolve(window.MNU_IDEA_DELETE(it.id)).then(loadIdeas).catch(() => { del.disabled = false; }); };
+      acts.append(read, del);
+      li.append(top, body, meta, acts);
+      return li;
+    }));
+    box.hidden = !list.length;
+    if (empty) empty.hidden = !!list.length;
+    text('ideasCount', list.length ? number.format(list.filter(x => !x.read).length) + ' جديد من ' + number.format(list.length) : '');
+  }
+  function loadIdeas() {
+    if (!window.MNU_LIST_IDEAS || !ownerUid()) return Promise.resolve();
+    return Promise.resolve(window.MNU_LIST_IDEAS(100)).then(paintIdeas).catch(() => {});
+  }
+  const ideasBtn = el('ideasRefresh');
+  if (ideasBtn) ideasBtn.onclick = () => { ideasBtn.disabled = true; loadIdeas().then(() => { ideasBtn.disabled = false; }); };
+
   window.MNU_OWNER_PAINT = syncAccount;
   syncAccount();
   // Auth handles normal state changes, including sign-out. This fallback handles a failed SDK load.

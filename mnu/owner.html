@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css?v=24">
 <link rel="stylesheet" href="owner.css?v=1">
+<link rel="stylesheet" href="ideas.css?v=1">
 <link rel="stylesheet" href="copyright.css?v=1">
 </head>
 <body class="owner-page">
@@ -35,6 +36,12 @@
         <div><strong id="recent">…</strong><span>انضموا في آخر ٧ أيام</span></div>
       </div>
       <p class="ow-updated" id="updated">لسه البيانات ما اتحمّلتش</p>
+    </section>
+    <section class="ow-directory" aria-labelledby="ideasTitle">
+      <div class="ow-heading ow-directory-title"><h2 id="ideasTitle">الاقتراحات</h2><span id="ideasCount" aria-live="polite"></span>
+        <button class="ow-btn" id="ideasRefresh" type="button" style="margin-inline-start:auto">تحديث</button></div>
+      <ul id="ideas" class="ow-ideas" hidden></ul>
+      <p id="ideasEmpty" class="ow-card ow-empty" role="status" hidden>مفيش اقتراحات لسه.</p>
     </section>
     <section class="ow-directory" aria-labelledby="directoryTitle">
       <div class="ow-heading ow-directory-title"><h2 id="directoryTitle">قائمة الطلاب</h2><span id="count" aria-live="polite"></span></div>
@@ -87,7 +94,7 @@
   </form>
 </dialog>
 <script src="firebase-config.js?v=26"></script>
-<script src="auth.js?v=41"></script>
-<script src="owner.js?v=1"></script>
+<script src="auth.js?v=42"></script>
+<script src="owner.js?v=2"></script>
 </body>
 </html>
