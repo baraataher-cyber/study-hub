@@ -51,4 +51,5 @@ function draw(){tabs();const d=D[cur];document.getElementById('v').innerHTML=`<d
 function cp(b){navigator.clipboard&&navigator.clipboard.writeText(D[cur].code);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)}
 function mark(){done=done.includes(cur)?done.filter(x=>x!=cur):[...done,cur];localStorage.setItem(K,JSON.stringify(done));draw()}
 draw();
-</script></body></html>
+</script><script src="../../notice.js?v=1" defer></script>
+</body></html>

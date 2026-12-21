@@ -800,4 +800,5 @@ function answer(card,picked,restore){var correct=+card.dataset.correct;card.quer
 function save(){try{localStorage.setItem('discrete-v7-answers',JSON.stringify([...document.querySelectorAll('.ex')].map(c=>({first:c.dataset.first,picked:c.dataset.picked}))))}catch(e){}}
 document.addEventListener('click',function(ev){var b=ev.target.closest('button.opt');if(b)answer(b.closest('.ex'),+b.dataset.i,false)});
 try{setLang(localStorage.getItem('discrete-v7-mode')||'ar');var data=JSON.parse(localStorage.getItem('discrete-v7-answers')||'[]');document.querySelectorAll('.ex').forEach(function(c,i){var d=data[i];if(d&&d.first!==undefined){c.dataset.first=d.first;answer(c,+d.picked,true)}})}catch(e){setLang('ar')}
-</script></body></html>
+</script><script src="../../notice.js?v=1" defer></script>
+</body></html>
