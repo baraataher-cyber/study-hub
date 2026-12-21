@@ -875,3 +875,33 @@ html[dir="rtl"] .arw{transform:scaleX(-1)}
   .continue .right{margin-inline-start:0}
   .continue .right .btn{flex:1 1 auto;justify-content:center}
 }
+
+/* ---------- the week block: two weeks, readable cells, a day opens its details ---------- */
+.wk{padding:var(--s3)}
+.wk-seg{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;padding:1px 1px var(--s3)}
+.wk-tab{font:inherit;font-size:12px;padding:5px 11px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--muted);cursor:pointer;transition:background .12s,color .12s,border-color .12s}
+.wk-tab:hover{color:var(--ink)}
+.wk-tab.on{background:var(--gsoft);border-color:var(--green);color:var(--green);font-weight:500}
+.wk-range{margin-inline-start:auto;font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums}
+.wk-strip{display:flex;gap:var(--s2);overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.wk-strip::-webkit-scrollbar{display:none}
+.wk-day{flex:0 0 70px;scroll-snap-align:start;border:1px solid var(--line2);border-radius:9px;background:transparent;padding:var(--s2);min-height:76px;display:flex;flex-direction:column;gap:1px;text-align:start;font:inherit;color:inherit;cursor:default}
+.wk-day.has{cursor:pointer}
+.wk-day.has:hover{border-color:var(--green)}
+.wk-day.today{border-color:var(--green);background:var(--gsoft)}
+.wk-day.on{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.wk-day .wd-dow{font-size:10px;color:var(--faint)}
+.wk-day .wd-num{font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;line-height:19px}
+.wk-day .wd-lbl{font-size:10px;line-height:13px;color:var(--muted);margin-top:auto}
+.wk-day .wd-dash{font-size:11px;color:var(--faint);margin-top:auto}
+.wk-empty,.wk-msg{font-size:12px;color:var(--muted);padding:var(--s3) 2px 0}
+.wk-detail{border-top:1px solid var(--line2);margin-top:var(--s3);padding-top:var(--s3);display:flex;flex-direction:column;gap:var(--s2)}
+.wk-d-row{display:flex;flex-direction:column;gap:1px}
+.wk-d-row b{font-size:12.5px;font-weight:500}
+.wk-d-row span{font-size:11px;color:var(--muted);line-height:15px}
+
+/* the floating ask button must never sit on top of the last row: give the page
+   enough room under its content on phones */
+@media (max-width:700px){
+  .content{padding-bottom:calc(var(--s7) + 62px)}
+}

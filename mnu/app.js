@@ -4,11 +4,11 @@
 
   /* ---------- state ---------- */
   var LS = "mnu-hub-v1";
-  var st = { theme: "light", lang: "ar", route: "home", concept: 0, model: "m8", step: 0, tab: "practical", labTab: "html", done: { m8: [false, false, false], m9: [false, false, false] }, lab: null, marks: {}, lastMark: null, chatOpen: false, chat: [], whoQuery: "", whoPick: null, labLang: "", labCodes: {}, lastSubject: "", runOut: null, chatTyping: false, chatSeen: false };
+  var st = { theme: "light", lang: "ar", route: "home", concept: 0, model: "m8", step: 0, tab: "practical", wk: 0, wkDay: "", labTab: "html", done: { m8: [false, false, false], m9: [false, false, false] }, lab: null, marks: {}, lastMark: null, chatOpen: false, chat: [], whoQuery: "", whoPick: null, labLang: "", labCodes: {}, lastSubject: "", runOut: null, chatTyping: false, chatSeen: false };
   try { var saved = JSON.parse(localStorage.getItem(LS) || "{}"); Object.keys(saved).forEach(function (k) { st[k] = saved[k]; }); } catch (e) {}
   if (!st.marks || typeof st.marks !== "object") st.marks = {};
   if (!Array.isArray(st.chat)) st.chat = [];
-  function save() { try { localStorage.setItem(LS, JSON.stringify({ theme: st.theme, lang: st.lang, concept: st.concept, model: st.model, step: st.step, tab: st.tab, done: st.done, lab: st.lab, marks: st.marks, lastMark: st.lastMark, chatOpen: st.chatOpen, chat: st.chat, labLang: st.labLang, labCodes: st.labCodes, lastSubject: st.lastSubject, chatSeen: st.chatSeen, planOpen: st.planOpen, welcomeSeen: st.welcomeSeen })); } catch (e) {}  if (window.MNUAUTH && window.MNUAUTH.queueSave) { try { window.MNUAUTH.queueSave(progressSnapshot()); } catch (e2) {} }  if (window.MNU_XP_TOUCH) { try { window.MNU_XP_TOUCH(); } catch (e3) {} } }
+  function save() { try { localStorage.setItem(LS, JSON.stringify({ theme: st.theme, lang: st.lang, concept: st.concept, model: st.model, step: st.step, tab: st.tab, done: st.done, lab: st.lab, marks: st.marks, lastMark: st.lastMark, chatOpen: st.chatOpen, chat: st.chat, labLang: st.labLang, labCodes: st.labCodes, lastSubject: st.lastSubject, chatSeen: st.chatSeen, planOpen: st.planOpen, wk: st.wk, wkDay: st.wkDay, welcomeSeen: st.welcomeSeen })); } catch (e) {}  if (window.MNUAUTH && window.MNUAUTH.queueSave) { try { window.MNUAUTH.queueSave(progressSnapshot()); } catch (e2) {} }  if (window.MNU_XP_TOUCH) { try { window.MNU_XP_TOUCH(); } catch (e3) {} } }
   function progressSnapshot() { return { marks: st.marks || {}, done: st.done || {}, labCodes: st.labCodes || {}, labLang: st.labLang || "", lastSubject: st.lastSubject || "" }; }
 
   var L = function () { return st.lang; };
@@ -471,16 +471,27 @@
   function viewHome() {
     var g = greeting(), ar = L() === "ar";
 
-    var week = weekStrip(ar);
+    /* One block failing must not take the page down with it: each one falls back
+       to its own quiet message and a retry, and the rest of the page still shows. */
+    function safe(fn, fb) {
+      try { var h = fn(); if (h) return h; } catch (e) {}
+      return fb;
+    }
+    var retryBtn = '<div><button type="button" class="btn btn-sm" data-retry>' + (ar ? "إعادة المحاولة" : "Try again") + "</button></div>";
     return '<div class="eyebrow">' + (ar ? "ابدأ من هنا" : "STUDY SPACE") + "</div>" +
       '<h1 class="h">' + waveOnce() + esc(T(g)) + '</h1>' +
-      nextExamCard(ar) +
+      safe(function () { return nextExamCard(ar); },
+        '<div class="card ec"><div class="wk-msg">' + (ar ? "تعذر تحميل الامتحان الجاي" : "Could not load the next exam") + "</div>" + retryBtn + "</div>") +
       (window.MNU_XP_HOME ? window.MNU_XP_HOME() : "") +
-      planCard(ar) +
-      homeSections(ar) +
-      pickUpCard(ar) +
-      '<div class="section-head"><h2>' + (ar ? "الأسبوع ده" : "THIS WEEK") + '</h2><span class="meta">' + (ar ? "امتحانات الأسبوع من الجدول" : "Exam days this week, from the schedule") + "</span></div>" +
-      '<div class="card week">' + week + "</div>";
+      safe(function () { return planCard(ar); }, "") +
+      safe(function () { return homeSections(ar); }, "") +
+      safe(function () { return pickUpCard(ar); },
+        '<div class="section-head"><h2>' + (ar ? "كمّل من حيث وقفت" : "CONTINUE WHERE YOU LEFT OFF") + "</h2></div>" +
+        '<div class="card continue"><div class="cont-main"><h3>' + (ar ? "تعذر استرجاع آخر نشاط" : "Could not read your last activity") + "</h3>" +
+        '<div class="s">' + (ar ? "جرّب تاني، أو افتح أي مادة وكمّل عادي." : "Try again, or open any subject and carry on.") + "</div></div>" +
+        '<div class="right">' + retryBtn + "</div></div>") +
+      '<div class="section-head"><h2>' + (ar ? "الأسبوع" : "THE WEEK") + '</h2><span class="meta">' + (ar ? "امتحانات الأسبوعين من الجدول" : "Exam days this week and next, from the schedule") + "</span></div>" +
+      weekBlock(ar);
   }
 
   function viewWeb() {
@@ -1394,21 +1405,84 @@
   function cairoToday() {
     return new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
   }
+  /* ---------- the week block ----------
+     Two weeks (this one and the next), seven readable day cells in a strip that
+     scrolls inside its own card, and a day opens its own exam details. Nothing
+     here is invented: every label comes from the schedule data. */
+  var wkLast = null;
+  var AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+  var EN_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function wkDayLabel(dt, ar) { return dt.getUTCDate() + " " + (ar ? AR_MONTHS[dt.getUTCMonth()] : EN_MONTHS[dt.getUTCMonth()]); }
+  function weekBlock(ar) {
+    var html;
+    try { html = weekStrip(ar); wkLast = html; return html; }
+    catch (e) {
+      if (wkLast) return wkLast;
+      return '<div class="card wk"><div class="wk-msg">' + (ar ? "تعذر تحميل الأسبوع" : "Could not load the week") + '</div>' +
+        '<div><button type="button" class="btn btn-sm" data-retry>' + (ar ? "إعادة المحاولة" : "Try again") + "</button></div></div>";
+    }
+  }
   function weekStrip(ar) {
     var today = cairoToday();
-    var d = new Date(today + "T00:00:00Z");
-    var off = (d.getUTCDay() + 6) % 7;
-    var mon = new Date(d.getTime() - off * 864e5);
-    var names = [{ en: "MON", ar: "الاتنين" }, { en: "TUE", ar: "الثلاثاء" }, { en: "WED", ar: "الأربع" }, { en: "THU", ar: "الخميس" }, { en: "FRI", ar: "الجمعة" }, { en: "SAT", ar: "السبت" }, { en: "SUN", ar: "الحد" }];
+    var d0 = new Date(today + "T00:00:00Z");
+    var off = (d0.getUTCDay() + 6) % 7;
+    var monday = new Date(d0.getTime() - off * 864e5);
+    var which = st.wk === 1 ? 1 : 0;
+    var start = new Date(monday.getTime() + which * 7 * 864e5);
+    var names = [{ en: "Mon", ar: "الاتنين" }, { en: "Tue", ar: "الثلاثاء" }, { en: "Wed", ar: "الأربع" }, { en: "Thu", ar: "الخميس" }, { en: "Fri", ar: "الجمعة" }, { en: "Sat", ar: "السبت" }, { en: "Sun", ar: "الحد" }];
     var all = allExams();
-    var out = "";
+    var subs = {};
+    D.subjects.forEach(function (x) { subs[x.id] = x; });
+    var days = [], total = 0;
     for (var i = 0; i < 7; i++) {
-      var dt = new Date(mon.getTime() + i * 864e5), iso = dt.toISOString().slice(0, 10);
-      var ex = all.filter(function (x) { return x.e.date.slice(0, 10) === iso; });
-      var blk = ex.length ? ex.map(function (x) { return T(x.e.name) + " · " + (x.kind === "final" ? (ar ? "نهائي" : "final") : (ar ? "عملي" : "practical")); }).join(" / ") : "—";
-      out += '<div class="day' + (iso === today ? " today" : "") + '"><span class="dow">' + names[i][ar ? "ar" : "en"] + '</span><span class="num">' + dt.getUTCDate() + '</span><span class="blk">' + blk + "</span></div>";
+      var dt = new Date(start.getTime() + i * 864e5), iso = dt.toISOString().slice(0, 10);
+      var ex = all.filter(function (x) { return String(x.e.date).slice(0, 10) === iso; });
+      total += ex.length;
+      days.push({ dt: dt, iso: iso, ex: ex, i: i });
     }
-    return out;
+    var first = days[0].dt, last = days[6].dt;
+    var rng = wkDayLabel(first, ar) + " – " + wkDayLabel(last, ar);
+    var cells = days.map(function (dd) {
+      var has = dd.ex.length > 0, lbl = "";
+      if (has) {
+        var seen = [];
+        dd.ex.forEach(function (x) {
+          var sb = subs[x.e.subjId];
+          var nm = sb ? T(sb.short) : T(x.e.name);
+          if (seen.indexOf(nm) < 0) seen.push(nm);
+        });
+        lbl = seen.slice(0, 2).join(" · ") + (seen.length > 2 ? " +" + (seen.length - 2) : "");
+      }
+      var cls = "wk-day" + (dd.iso === today ? " today" : "") + (has ? " has" : "") + (st.wkDay === dd.iso && has ? " on" : "");
+      var inner = '<span class="wd-dow">' + names[dd.i][ar ? "ar" : "en"] + '</span><span class="wd-num">' + dd.dt.getUTCDate() + "</span>" +
+        (has ? '<span class="wd-lbl">' + esc(lbl) + "</span>" : '<span class="wd-dash">—</span>');
+      return has
+        ? '<button type="button" class="' + cls + '" data-wkday="' + dd.iso + '" aria-expanded="' + (st.wkDay === dd.iso ? "true" : "false") + '">' + inner + "</button>"
+        : '<div class="' + cls + '">' + inner + "</div>";
+    }).join("");
+    var sel = null;
+    days.forEach(function (dd) { if (st.wkDay === dd.iso && dd.ex.length) sel = dd; });
+    var detail = "";
+    if (sel) {
+      detail = '<div class="wk-detail">' + sel.ex.map(function (x) {
+        var e = x.e, sb = subs[e.subjId];
+        var kind = x.kind === "final" ? (ar ? "نهائي" : "final") : (ar ? "عملي" : "practical");
+        var nm = sb ? T(sb.name) : T(e.name);
+        var meta = [T(e.day), T(e.time), T(e.room)].filter(function (v) { return v && v !== "—"; }).join(" · ");
+        return '<div class="wk-d-row"><b>' + esc(nm) + " · " + kind + "</b><span>" + esc(meta) + "</span></div>";
+      }).join("") +
+        '<div><button type="button" class="btn btn-sm" data-go="exams">' + (ar ? "افتح جدول الامتحانات" : "Open the exam schedule") + " " + I.arrow + "</button></div></div>";
+    }
+    return '<div class="card wk">' +
+      '<div class="wk-seg">' +
+        '<button type="button" class="wk-tab' + (which === 0 ? " on" : "") + '" data-wk="0">' + (ar ? "الأسبوع ده" : "This week") + "</button>" +
+        '<button type="button" class="wk-tab' + (which === 1 ? " on" : "") + '" data-wk="1">' + (ar ? "الأسبوع الجاي" : "Next week") + "</button>" +
+        '<span class="wk-range">' + esc(rng) + "</span>" +
+      "</div>" +
+      '<div class="wk-strip">' + cells + "</div>" +
+      (total ? "" : '<div class="wk-empty">' + (ar ? "مفيش امتحانات الأسبوع ده" : "No exams this week") + "</div>") +
+      detail +
+      "</div>";
   }
   function faceImg(n) {
     return '<img class="face-i" src="faces/' + n + '.png" alt="" width="20" height="20" loading="lazy" decoding="async">';
@@ -1784,6 +1858,15 @@
     });
     document.querySelectorAll("[data-tab]").forEach(function (b) {
       b.onclick = function () { st.tab = b.getAttribute("data-tab"); save(); render(); };
+    });
+    document.querySelectorAll("[data-wk]").forEach(function (b) {
+      b.onclick = function () { st.wk = Number(b.getAttribute("data-wk")) || 0; st.wkDay = ""; save(); render(); };
+    });
+    document.querySelectorAll("[data-wkday]").forEach(function (b) {
+      b.onclick = function () { var iso = b.getAttribute("data-wkday"); st.wkDay = st.wkDay === iso ? "" : iso; save(); render(); };
+    });
+    document.querySelectorAll("[data-retry]").forEach(function (b) {
+      b.onclick = function () { wkLast = null; render(); };
     });
     var wsi = document.getElementById("whoSignIn");
     if (wsi) wsi.onclick = function () { if (window.MNUAUTH) window.MNUAUTH.open(); };
