@@ -452,8 +452,6 @@
     function block(title, meta, cards) {
       return '<div class="section-head"><h2>' + title + '</h2><span class="meta">' + meta + '</span></div><div class="grid-2 home-sec">' + cards + "</div>";
     }
-    var models = '<button class="card wide-card" data-go="models"><span class="ico">' + I.layers + "</span><span><h3>" + (ar ? "موديلات الامتحان" : "Exam models") + "</h3><p>" + (ar ? "مكتمل " : "Completed ") + modelsDone() + "/2" + '</p></span><span class="chev">' + I.chev + "</span></button>";
-    var exams = '<button class="card wide-card" data-go="exams"><span class="ico">' + I.cal + "</span><span><h3>" + (ar ? "جدول الامتحانات" : "Exam schedule") + "</h3><p>" + (ar ? "العملي والنهائي، وكشوف المقاعد" : "Practicals, finals and the seating lists") + '</p></span><span class="chev">' + I.chev + "</span></button>";
     var subs = D.subjects.map(function (s) {
       var n = counts(s), d = doneOf(s), tot = n.l + n.sec, fin = contentDone(s);
       return '<button class="card wide-card" data-go="subject/' + s.id + '">' +
@@ -462,8 +460,7 @@
         (fin ? (ar ? "مكتمل" : "complete") : d + "/" + tot + (ar ? " مكتمل" : " done")) + "</p></span>" +
         '<span class="chev">' + I.chev + "</span></button>";
     }).join("");
-    return block(ar ? "المواد" : "SUBJECTS", ar ? "كل مادة وملفاتها" : "Every subject and its files", subs) +
-      block(ar ? "الامتحانات" : "EXAMS", ar ? "الموديلات والجدول" : "Models and the schedule", models + exams);
+    return block(ar ? "المواد" : "SUBJECTS", ar ? "كل مادة وملفاتها" : "Every subject and its files", subs);
   }
 
   function viewHome() {
@@ -700,6 +697,7 @@
       (examStatus(s) ? '<div class="ex-line">' + exTag(s, ar) + "</div>" : "") +
       '<div class="subj-actions"><button class="btn btn-sm" data-labfor="' + s.id + '">' + I.code + " " + (ar ? "جرّب كود في المعمل" : "Practice in the coding lab") + "</button>" +
         (s.id === "prog2" ? '<button class="btn btn-sm" data-go="quiz">' + (ar ? "امتحن نفسك · " + ((window.MNU_QUIZ_MCQ || []).length) + " سؤال" : "Test yourself · " + ((window.MNU_QUIZ_MCQ || []).length) + " questions") + "</button>" +
+          '<button class="btn btn-sm" data-go="models">' + I.layers + " " + (ar ? "موديلات الامتحان" : "Exam models") + "</button>" +
           '<button class="btn btn-sm" data-go="web">' + I.code + " " + (ar ? "برمجة الويب العملي" : "Web practical") + "</button>" +
           '<button class="btn btn-sm" data-go="concepts">' + I.book + " HTML &amp; CSS</button>" : "") + "</div>" +
       '<div class="card prog"><div class="sc-bar"><div class="bar"><i style="width:' + pctOf(s) + '%"></i></div><b>' + pctOf(s) + '%</b><span class="sc-done">' + doneOf(s) + "/" + (L2.length + S.length) + (ar ? " مكتمل" : " done") + "</span></div>" +
