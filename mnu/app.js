@@ -1952,14 +1952,3 @@
     if (greetStale()) render();
   }, 60000);
 })();
-
-/* notice bar height, so the sticky top bar parks under it on a phone */
-(function () {
-  var n = document.getElementById("siteNote");
-  if (!n) return;
-  function set() { document.documentElement.style.setProperty("--note-h", n.offsetHeight + "px"); }
-  set();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
-  window.addEventListener("resize", set);
-  window.addEventListener("orientationchange", set);
-})();
