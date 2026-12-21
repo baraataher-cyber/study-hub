@@ -21,7 +21,7 @@
     acc: 0, lastInput: 0, lastFlush: 0, dirty: false,
     shown: null, lvl: 0, seenLvl: null,
     board: null, boardAt: 0, loading: false, error: null,
-    opens: null, bound: false
+    opens: null, bound: false, pending: false
   };
 
   /* ---------- levels ---------- */
@@ -161,11 +161,12 @@
   function onAuth() {
     var u = user();
     var uid = u ? u.uid : null;
-    if (uid === S.uid) return;
+    if (uid === S.uid && !S.pending) return;
+    S.pending = false;
     S.uid = uid;
     S.xp = 0; S.t = 0; S.b = 0; S.lab = 0; S.dirty = false; S.shown = null; S.board = null; S.boardAt = 0;
     if (!uid) { hydrate(); repaint(); return; }
-    if (!S.db) { connect(); return; }
+    if (!S.db) { S.pending = true; connect(); return; }
     S.fs.getDoc(S.fs.doc(S.db, "mnuXp", uid)).then(function (d) {
       var v = d.exists() ? (d.data() || {}) : {};
       S.xp = Math.max(0, +v.xp || 0);
