@@ -9,34 +9,35 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:"Alexandria","DM Sans",system-ui,sans-serif;line-height:1.75;font-size:16px}
 a.back{display:inline-flex;align-items:center;gap:8px;margin:10px 14px 0;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink2);text-decoration:none;font-size:.9rem}
-header.hero{background:var(--hub);color:#fff;padding:22px 16px 18px;margin-top:10px}
-header.hero h1{margin:0 0 6px;font-size:1.35rem;line-height:1.5}
-header.hero p{margin:0;color:#E7EDE4;font-size:.92rem}
-nav.tabs{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 10px;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+header.hero{background:var(--hub);color:#fff;padding:16px 14px 14px;margin-top:8px}
+header.hero h1{margin:0 0 4px;font-size:1.18rem;line-height:1.45}
+header.hero p{margin:0;color:#E7EDE4;font-size:.85rem;line-height:1.7}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding:7px 8px;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(to right,transparent,#000 10px,#000 calc(100% - 10px),transparent);mask-image:linear-gradient(to right,transparent,#000 10px,#000 calc(100% - 10px),transparent)}
 nav.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:6px 12px;font:inherit;font-size:.86rem;margin-inline-end:6px;cursor:pointer}
 nav.tabs button.on{background:var(--hub)!important;border-color:var(--hub)!important;color:#fff!important;font-weight:600}
-main{padding:14px 14px 60px;max-width:900px;margin:0 auto}
+main{padding:10px 12px 50px;max-width:900px;margin:0 auto}
 section.pane{display:none} section.pane.on{display:block}
-article.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+article.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 14px;margin:12px 0}
 article.card h3{margin:0 0 8px;font-size:1.02rem;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 article.card h3 .num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:8px;background:var(--card2);color:var(--ink2);font-size:.8rem}
 article.card h3 .en{font-size:.76rem;color:var(--ink2);background:var(--card2);border-radius:999px;padding:2px 9px;font-weight:500}
-p.lbl{margin:10px 0 4px;font-size:.74rem;letter-spacing:.06em;color:var(--ink2);font-weight:600}
-pre{direction:ltr;text-align:left;background:#1B2118;color:#E6EDF3;border-radius:10px;padding:10px 12px;margin:0;overflow-x:auto;font-family:ui-monospace,Consolas,monospace;font-size:.82rem;line-height:1.6}
+p.lbl{margin:9px 0 3px;font-size:.72rem;letter-spacing:.05em;color:var(--ink2);font-weight:600}
+pre{direction:ltr;text-align:left;background:#1B2118;color:#E6EDF3;border-radius:10px;padding:10px 12px;margin:0;overflow-x:auto;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 14px),transparent);font-family:ui-monospace,Consolas,monospace;font-size:.82rem;line-height:1.6}
 pre.syn{background:#232B24}
-.scroll{overflow-x:auto}
-table.res{border-collapse:collapse;width:100%;font-size:.8rem;margin:2px 0}
-table.res th,table.res td{border:1px solid var(--line);padding:6px 8px;text-align:right}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(to right,transparent,#000 8px,#000 calc(100% - 8px),transparent);mask-image:linear-gradient(to right,transparent,#000 8px,#000 calc(100% - 8px),transparent)}
+table.res{border-collapse:collapse;width:100%;font-size:.78rem;margin:2px 0;direction:ltr}
+table.res th,table.res td{border:1px solid var(--line);padding:5px 7px;text-align:left;white-space:nowrap}
 table.res th{background:var(--card2);font-weight:600;white-space:nowrap}
 table.res td{font-family:ui-monospace,Consolas,monospace;direction:ltr;text-align:left}
 p.msg{margin:0;background:var(--tan);border:1px solid #E4D9BE;border-radius:10px;padding:8px 10px;font-size:.84rem}
 .lbl2{margin:10px 0 4px;font-size:.78rem;font-weight:700;color:var(--hub)}
-details.schema{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 16px}
+details.schema{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 12px}
 details.schema>summary{cursor:pointer;font-weight:600;font-size:.95rem}
-.trio{display:grid;gap:10px;margin-top:10px}
+.trio{display:grid;gap:8px;margin-top:8px}
 .tcard h4{margin:0 0 4px;font-size:.85rem;color:var(--hub)}
-.fk{margin:10px 0 0;font-size:.82rem;color:var(--ink2)}
-p.expl{margin:12px 0 0;font-size:.92rem;color:var(--ink);border-inline-start:3px solid var(--hub);padding-inline-start:10px}
+.tap{display:block;margin-top:2px;font-size:.74rem;font-weight:500;color:var(--ink2)}
+.fk{margin:8px 0 0;font-size:.8rem;line-height:1.8;color:var(--ink2)}
+p.expl{margin:10px 0 0;font-size:1rem;line-height:1.85;color:var(--ink);border-inline-start:3px solid var(--hub);padding-inline-start:9px}
 footer{color:var(--ink2);font-size:.82rem;text-align:center;padding:20px 12px 40px}
 @media(max-width:480px){pre{font-size:.76rem}}
 </style>
@@ -53,20 +54,20 @@ footer{color:var(--ink2);font-size:.82rem;text-align:center;padding:20px 12px 40
 </nav>
 <main>
 
-<details class="schema" open>
-<summary>قاعدة البيانات اللي كل الأمثلة شغالة عليها</summary>
+<details class="schema">
+<summary>قاعدة البيانات اللي كل الأمثلة شغالة عليها — Students ٦ صفوف · Courses ٤ · Enrollments ١٢ <span class="tap">اعرض الجداول</span></summary>
 <div class="trio">
   <div class="tcard"><h4>Students</h4>
     <div class="scroll"><table class="res"><thead><tr><th>StudentID</th><th>StudentName</th><th>Age</th><th>City</th><th>Level</th></tr></thead>
-    <tbody><tr><td>1</td><td>Ahmed</td><td>20</td><td>Cairo</td><td>2</td></tr><tr><td>2</td><td>Mona</td><td>22</td><td>Giza</td><td>3</td></tr><tr><td>3</td><td>Ali</td><td>19</td><td>Cairo</td><td>2</td></tr></tbody></table></div></div>
+    <tbody><tr><td>1</td><td>Ahmed</td><td>20</td><td>Cairo</td><td>2</td></tr><tr><td>2</td><td>Mona</td><td>22</td><td>Giza</td><td>3</td></tr><tr><td>3</td><td>Ali</td><td>19</td><td>Cairo</td><td>2</td></tr><tr><td>4</td><td>Sara</td><td>21</td><td>Minya</td><td>1</td></tr><tr><td>5</td><td>Omar</td><td>23</td><td>Assiut</td><td>3</td></tr><tr><td>6</td><td>Nour</td><td>20</td><td>Cairo</td><td>2</td></tr></tbody></table></div></div>
   <div class="tcard"><h4>Courses</h4>
     <div class="scroll"><table class="res"><thead><tr><th>CourseID</th><th>CourseName</th><th>Hours</th><th>Doctor</th></tr></thead>
-    <tbody><tr><td>101</td><td>Database</td><td>3</td><td>Dr. Hassan</td></tr><tr><td>102</td><td>Python</td><td>4</td><td>Dr. Salma</td></tr><tr><td>103</td><td>Networking</td><td>2</td><td>Dr. Adel</td></tr></tbody></table></div></div>
+    <tbody><tr><td>101</td><td>Database</td><td>3</td><td>Dr. Hassan</td></tr><tr><td>102</td><td>Python</td><td>4</td><td>Dr. Salma</td></tr><tr><td>103</td><td>Networking</td><td>2</td><td>Dr. Adel</td></tr><tr><td>104</td><td>Math</td><td>3</td><td>Dr. Fathi</td></tr></tbody></table></div></div>
   <div class="tcard"><h4>Enrollments</h4>
     <div class="scroll"><table class="res"><thead><tr><th>EnrollmentID</th><th>StudentID</th><th>CourseID</th><th>Grade</th></tr></thead>
-    <tbody><tr><td>1</td><td>1</td><td>101</td><td>90</td></tr><tr><td>2</td><td>1</td><td>102</td><td>85</td></tr><tr><td>3</td><td>2</td><td>101</td><td>95</td></tr></tbody></table></div></div>
+    <tbody><tr><td>1</td><td>1</td><td>101</td><td>90</td></tr><tr><td>2</td><td>1</td><td>102</td><td>85</td></tr><tr><td>3</td><td>2</td><td>101</td><td>95</td></tr><tr><td>4</td><td>3</td><td>101</td><td>70</td></tr><tr><td>5</td><td>4</td><td>102</td><td>88</td></tr><tr><td>6</td><td>5</td><td>103</td><td>60</td></tr><tr><td>7</td><td>6</td><td>101</td><td>75</td></tr><tr><td>8</td><td>2</td><td>103</td><td>92</td></tr><tr><td>9</td><td>4</td><td>101</td><td>80</td></tr><tr><td>10</td><td>5</td><td>102</td><td>65</td></tr><tr><td>11</td><td>1</td><td>103</td><td>78</td></tr><tr><td>12</td><td>6</td><td>104</td><td>84</td></tr></tbody></table></div></div>
 </div>
-<p class="fk">Enrollments.StudentID يشاور على Students.StudentID، و Enrollments.CourseID يشاور على Courses.CourseID. ده اللي بيخلي أمثلة الربط حقيقية: كل تسجيل مربوط بطالب وكورس موجودين بالفعل.</p>
+<p class="fk">Enrollments.StudentID بيشاور على Students.StudentID، و Enrollments.CourseID بيشاور على Courses.CourseID. ده اللي بيخلي أمثلة الربط حقيقية: كل تسجيل مربوط بطالب وكورس موجودين بالفعل. الطالب رقم 1 مسجل في تلات كورسات، والكورس 101 عليه 5 تسجيلات.</p>
 </details>
 
 <section class="pane on" id="p-sel">
@@ -77,7 +78,7 @@ footer{color:var(--ink2);font-size:.82rem;text-align:center;padding:20px 12px 40
   <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
   <pre class="codeex"><code>SELECT * FROM Students;</code></pre>
   <p class="lbl">الناتج</p>
-  <div class="scroll"><table class="res"><thead><tr><th>StudentID</th><th>StudentName</th><th>Age</th><th>City</th><th>Level</th></tr></thead><tbody><tr><td>1</td><td>Ahmed</td><td>20</td><td>Cairo</td><td>2</td></tr><tr><td>2</td><td>Mona</td><td>22</td><td>Giza</td><td>3</td></tr><tr><td>3</td><td>Ali</td><td>19</td><td>Cairo</td><td>2</td></tr></tbody></table></div></div>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentID</th><th>StudentName</th><th>Age</th><th>City</th><th>Level</th></tr></thead><tbody><tr><td>1</td><td>Ahmed</td><td>20</td><td>Cairo</td><td>2</td></tr><tr><td>2</td><td>Mona</td><td>22</td><td>Giza</td><td>3</td></tr><tr><td>3</td><td>Ali</td><td>19</td><td>Cairo</td><td>2</td></tr><tr><td>4</td><td>Sara</td><td>21</td><td>Minya</td><td>1</td></tr><tr><td>5</td><td>Omar</td><td>23</td><td>Assiut</td><td>3</td></tr><tr><td>6</td><td>Nour</td><td>20</td><td>Cairo</td><td>2</td></tr></tbody></table></div></div>
   <p class="expl">النجمة معناها «هات كل الأعمدة». أسهل أمر في المادة وأكتر واحد بيجي في أول سؤال، بس في الامتحان لو طلب أعمدة معينة متكتبش النجمة.</p>
 </article>
 <article class="card cmd" id="sel-2">
@@ -88,7 +89,7 @@ footer{color:var(--ink2);font-size:.82rem;text-align:center;padding:20px 12px 40
   <pre class="codeex"><code>SELECT StudentName, Age
 FROM Students;</code></pre>
   <p class="lbl">الناتج</p>
-  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>Age</th></tr></thead><tbody><tr><td>Ahmed</td><td>20</td></tr><tr><td>Mona</td><td>22</td></tr><tr><td>Ali</td><td>19</td></tr></tbody></table></div></div>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>Age</th></tr></thead><tbody><tr><td>Ahmed</td><td>20</td></tr><tr><td>Mona</td><td>22</td></tr><tr><td>Ali</td><td>19</td></tr><tr><td>Sara</td><td>21</td></tr><tr><td>Omar</td><td>23</td></tr><tr><td>Nour</td><td>20</td></tr></tbody></table></div></div>
   <p class="expl">بتحدد الأعمدة بالاسم وبالترتيب اللي تكتبه، والترتيب في الناتج بيمشي زي ما كتبته مش زي الجدول.</p>
 </article>
 <article class="card cmd" id="sel-3">
@@ -99,7 +100,7 @@ FROM Students;</code></pre>
   <pre class="codeex"><code>SELECT DISTINCT City
 FROM Students;</code></pre>
   <p class="lbl">الناتج</p>
-  <div class="scroll"><table class="res"><thead><tr><th>City</th></tr></thead><tbody><tr><td>Cairo</td></tr><tr><td>Giza</td></tr></tbody></table></div></div>
+  <div class="scroll"><table class="res"><thead><tr><th>City</th></tr></thead><tbody><tr><td>Cairo</td></tr><tr><td>Giza</td></tr><tr><td>Minya</td></tr><tr><td>Assiut</td></tr></tbody></table></div></div>
   <p class="expl">DISTINCT بيشيل الصفوف المكررة في الأعمدة اللي اخترتها. القاهرة متكررة مرتين فبتظهر مرة واحدة. لو حطيت DISTINCT على أكتر من عمود، التكرار بيتحسب على مجموعهم.</p>
 </article>
 <article class="card cmd" id="sel-4">
@@ -122,7 +123,7 @@ FROM Students;</code></pre>
   <pre class="codeex"><code>SELECT StudentName AS Name, Age AS Years
 FROM Students;</code></pre>
   <p class="lbl">الناتج</p>
-  <div class="scroll"><table class="res"><thead><tr><th>Name</th><th>Years</th></tr></thead><tbody><tr><td>Ahmed</td><td>20</td></tr><tr><td>Mona</td><td>22</td></tr><tr><td>Ali</td><td>19</td></tr></tbody></table></div></div>
+  <div class="scroll"><table class="res"><thead><tr><th>Student</th><th>Years</th><th>Town</th></tr></thead><tbody><tr><td>Ahmed</td><td>20</td><td>Cairo</td></tr><tr><td>Mona</td><td>22</td><td>Giza</td></tr><tr><td>Ali</td><td>19</td><td>Cairo</td></tr><tr><td>Sara</td><td>21</td><td>Minya</td></tr><tr><td>Omar</td><td>23</td><td>Assiut</td></tr><tr><td>Nour</td><td>20</td><td>Cairo</td></tr></tbody></table></div></div>
   <p class="expl">AS بتغيّر اسم العمود في الناتج بس، مش في الجدول. الاسم لو فيه مسافة يتحط بين أقواس مربعة أو علامات تنصيص. والكلمة AS نفسها اختيارية.</p>
 </article>
 <article class="card cmd" id="alias-2">
@@ -133,7 +134,7 @@ FROM Students;</code></pre>
   <pre class="codeex"><code>SELECT s.StudentName, s.City
 FROM Students AS s;</code></pre>
   <p class="lbl">الناتج</p>
-  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>City</th></tr></thead><tbody><tr><td>Ahmed</td><td>Cairo</td></tr><tr><td>Mona</td><td>Giza</td></tr><tr><td>Ali</td><td>Cairo</td></tr></tbody></table></div></div>
+  <div class="scroll"><table class="res"><thead><tr><th>CourseID</th><th>Students</th><th>AvgGrade</th></tr></thead><tbody><tr><td>101</td><td>5</td><td>82</td></tr><tr><td>102</td><td>3</td><td>79.33</td></tr><tr><td>103</td><td>3</td><td>76.67</td></tr><tr><td>104</td><td>1</td><td>84</td></tr></tbody></table></div></div>
   <p class="expl">اسم بديل للجدول نفسه، وبيفيد جداً في الربط لما تكتب s.StudentID بدل Students.StudentID. ده اللي بيخلي سؤال الربط التلات جداول مقروء.</p>
 </article>
 <article class="card cmd" id="alias-3">
@@ -144,7 +145,8 @@ FROM Students AS s;</code></pre>
   <pre class="codeex"><code>SELECT StudentName AS Student, Age AS Years, City AS Town
 FROM Students;</code></pre>
   <p class="lbl">الناتج</p>
-  <div class="scroll"><table class="res"><thead><tr><th>Student</th><th>Years</th><th>Town</th></tr></thead><tbody><tr><td>Ahmed</td><td>20</td><td>Cairo</td></tr><tr><td>Mona</td><td>22</td><td>Giza</td></tr><tr><td>Ali</td><td>19</td><td>Cairo</td></tr></tbody></table></div></div>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>CourseName</th><th>Grade</th></tr></thead><tbody><tr><td>Ahmed</td><td>Database</td><td>90</td></tr><tr><td>Ahmed</td><td>Python</td><td>85</td></tr><tr><td>Ahmed</td><td>Networking</td><td>78</td></tr><tr><td>Mona</td><td>Database</td><td>95</td></tr><tr><td>Mona</td><td>Networking</td><td>92</td></tr></tbody></table></div></div>
+<p class="msg">وبدون اسم بديل للجدول، نفس الاستعلام لازم يتكتب فيه اسم الجدول كامل كل مرة، والعمود المشترك StudentID بيبقى غامض والاستعلام يفشل بـ Ambiguous column name.</p>
   <p class="expl">الاسم البديل بيغيّر عنوان العمود في الناتج بس، الجدول نفسه ما بيتغيرش. الفايدة إن التقرير يطلع بعنوان مفهوم بدل اسم عمود خام. من غيره الناتج بيطلع بعنوان العمود الأصلي، ولو العمود محسوب بيطلع (No column name) وده اللي بيخلي الشكل غير مقروء.</p>
 </article>
 <article class="card cmd" id="alias-4">
@@ -195,7 +197,7 @@ FROM Students JOIN Enrollments
 FROM Students
 WHERE City = 'Cairo';</code></pre>
   <p class="lbl">الناتج</p>
-  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>City</th></tr></thead><tbody><tr><td>Ahmed</td><td>Cairo</td></tr><tr><td>Ali</td><td>Cairo</td></tr></tbody></table></div></div>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>City</th></tr></thead><tbody><tr><td>Ahmed</td><td>Cairo</td></tr><tr><td>Ali</td><td>Cairo</td></tr><tr><td>Nour</td><td>Cairo</td></tr></tbody></table></div></div>
   <p class="expl">WHERE بتفلتر الصفوف. النص بين علامات تنصيص مفردة، والأرقام من غيرها. علامة = في SQL معناها مقارنة مش إسناد.</p>
 </article>
 <article class="card cmd" id="filt-2">
@@ -207,7 +209,7 @@ WHERE City = 'Cairo';</code></pre>
 FROM Students
 WHERE Age &gt;= 20;</code></pre>
   <p class="lbl">الناتج</p>
-  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>Age</th></tr></thead><tbody><tr><td>Ahmed</td><td>20</td></tr><tr><td>Mona</td><td>22</td></tr></tbody></table></div></div>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>Age</th></tr></thead><tbody><tr><td>Ahmed</td><td>20</td></tr><tr><td>Mona</td><td>22</td></tr><tr><td>Sara</td><td>21</td></tr><tr><td>Omar</td><td>23</td></tr><tr><td>Nour</td><td>20</td></tr></tbody></table></div></div>
   <p class="expl">المقارنات: &gt; أكبر، &lt; أصغر، &gt;= أكبر أو يساوي، &lt;= أصغر أو يساوي، &lt;&gt; أو != لا يساوي.</p>
 </article>
 <article class="card cmd" id="filt-3">
@@ -219,7 +221,7 @@ WHERE Age &gt;= 20;</code></pre>
 FROM Students
 WHERE City = 'Cairo' AND Age &gt; 19;</code></pre>
   <p class="lbl">الناتج</p>
-  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>Age</th><th>City</th></tr></thead><tbody><tr><td>Ahmed</td><td>20</td><td>Cairo</td></tr></tbody></table></div></div>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>Age</th><th>City</th></tr></thead><tbody><tr><td>Ahmed</td><td>20</td><td>Cairo</td></tr><tr><td>Nour</td><td>20</td><td>Cairo</td></tr></tbody></table></div></div>
   <p class="expl">AND معناها لازم الشرطين يتحققوا مع بعض. لو واحد بس اتحقق الصف مبيظهرش.</p>
 </article>
 <article class="card cmd" id="filt-4">
@@ -243,7 +245,7 @@ WHERE City = 'Giza' OR Age = 19;</code></pre>
 FROM Students
 WHERE NOT City = 'Cairo';</code></pre>
   <p class="lbl">الناتج</p>
-  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>City</th></tr></thead><tbody><tr><td>Mona</td><td>Giza</td></tr></tbody></table></div></div>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>City</th></tr></thead><tbody><tr><td>Mona</td><td>Giza</td></tr><tr><td>Sara</td><td>Minya</td></tr><tr><td>Omar</td><td>Assiut</td></tr></tbody></table></div></div>
   <p class="expl">NOT بتقلب الشرط. نفس نتيجة &lt;&gt; بالظبط في حالة المقارنة الواحدة.</p>
 </article>
 <article class="card cmd" id="filt-6">
@@ -255,7 +257,7 @@ WHERE NOT City = 'Cairo';</code></pre>
 FROM Students
 WHERE Age BETWEEN 19 AND 21;</code></pre>
   <p class="lbl">الناتج</p>
-  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>Age</th></tr></thead><tbody><tr><td>Ahmed</td><td>20</td></tr><tr><td>Ali</td><td>19</td></tr></tbody></table></div></div>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>Age</th></tr></thead><tbody><tr><td>Ali</td><td>19</td></tr><tr><td>Ahmed</td><td>20</td></tr><tr><td>Nour</td><td>20</td></tr><tr><td>Sara</td><td>21</td></tr></tbody></table></div></div>
   <p class="expl">BETWEEN بتشمل الطرفين. نفس معنى Age &gt;= 19 AND Age &lt;= 21، بس أقصر. وبتشتغل مع التواريخ والنصوص كمان.</p>
 </article>
 <article class="card cmd" id="filt-7">
@@ -267,7 +269,7 @@ WHERE Age BETWEEN 19 AND 21;</code></pre>
 FROM Students
 WHERE City IN ('Cairo', 'Giza');</code></pre>
   <p class="lbl">الناتج</p>
-  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>City</th></tr></thead><tbody><tr><td>Ahmed</td><td>Cairo</td></tr><tr><td>Mona</td><td>Giza</td></tr><tr><td>Ali</td><td>Cairo</td></tr></tbody></table></div></div>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>City</th></tr></thead><tbody><tr><td>Ahmed</td><td>Cairo</td></tr><tr><td>Mona</td><td>Giza</td></tr><tr><td>Ali</td><td>Cairo</td></tr><tr><td>Nour</td><td>Cairo</td></tr></tbody></table></div></div>
   <p class="expl">IN معناها القيمة في القائمة. بديل مختصر لسلسلة OR متكررة، وبتقبل أرقام أو نصوص.</p>
 </article>
 <article class="card cmd" id="filt-8">
@@ -291,7 +293,7 @@ WHERE StudentName LIKE 'A%';</code></pre>
 FROM Enrollments
 WHERE Grade IS NULL;</code></pre>
   <p class="lbl">الناتج</p>
-  <div class="scroll"><table class="res"><thead><tr><th>EnrollmentID</th><th>StudentID</th><th>Grade</th></tr></thead><tbody><tr><td>(لا صفوف — كل الدرجات مسجلة)</td></tr></tbody></table></div></div>
+  <div class="scroll"><table class="res"><thead><tr><th>EnrollmentID</th><th>StudentID</th><th>Grade</th></tr></thead><tbody><tr><td>(لا صفوف — كل الـ 12 تسجيل فيهم درجة)</td></tr></tbody></table></div></div>
   <p class="expl">NULL مش قيمة، فمينفعش تكتب = NULL. لازم IS NULL أو IS NOT NULL. دي نقطة بتتسأل كتير في الامتحان.</p>
 </article>
 <article class="card cmd" id="filt-10">
@@ -303,7 +305,7 @@ WHERE Grade IS NULL;</code></pre>
 FROM Enrollments
 WHERE Grade IS NOT NULL;</code></pre>
   <p class="lbl">الناتج</p>
-  <div class="scroll"><table class="res"><thead><tr><th>EnrollmentID</th><th>Grade</th></tr></thead><tbody><tr><td>1</td><td>90</td></tr><tr><td>2</td><td>85</td></tr><tr><td>3</td><td>95</td></tr></tbody></table></div></div>
+  <div class="scroll"><table class="res"><thead><tr><th>EnrollmentID</th><th>Grade</th></tr></thead><tbody><tr><td>1</td><td>90</td></tr><tr><td>2</td><td>85</td></tr><tr><td>3</td><td>95</td></tr><tr><td>4</td><td>70</td></tr><tr><td>… و 8 صفوف كمان</td></tr></tbody></table></div></div>
   <p class="expl">عكس IS NULL: بترجع الصفوف اللي فيها قيمة فعلاً.</p>
 </article>
 </section><section class="pane" id="p-sort">
@@ -316,7 +318,7 @@ WHERE Grade IS NOT NULL;</code></pre>
 FROM Students
 ORDER BY Age;</code></pre>
   <p class="lbl">الناتج</p>
-  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>Age</th></tr></thead><tbody><tr><td>Ali</td><td>19</td></tr><tr><td>Ahmed</td><td>20</td></tr><tr><td>Mona</td><td>22</td></tr></tbody></table></div></div>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>Age</th></tr></thead><tbody><tr><td>Ali</td><td>19</td></tr><tr><td>Ahmed</td><td>20</td></tr><tr><td>Nour</td><td>20</td></tr><tr><td>Sara</td><td>21</td></tr><tr><td>Mona</td><td>22</td></tr><tr><td>Omar</td><td>23</td></tr></tbody></table></div></div>
   <p class="expl">ASC هي الافتراضي فمش لازم تكتبها. الترتيب بيجي آخر الاستعلام بعد WHERE.</p>
 </article>
 <article class="card cmd" id="sort-2">
@@ -328,7 +330,7 @@ ORDER BY Age;</code></pre>
 FROM Students
 ORDER BY Age DESC;</code></pre>
   <p class="lbl">الناتج</p>
-  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>Age</th></tr></thead><tbody><tr><td>Mona</td><td>22</td></tr><tr><td>Ahmed</td><td>20</td></tr><tr><td>Ali</td><td>19</td></tr></tbody></table></div></div>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>Age</th></tr></thead><tbody><tr><td>Omar</td><td>23</td></tr><tr><td>Mona</td><td>22</td></tr><tr><td>Sara</td><td>21</td></tr><tr><td>Ahmed</td><td>20</td></tr><tr><td>Nour</td><td>20</td></tr><tr><td>Ali</td><td>19</td></tr></tbody></table></div></div>
   <p class="expl">DESC بتقلب الترتيب. في أسئلة الامتحان بتتكتب «Sort ... in descending order» ودي إشارتها.</p>
 </article>
 <article class="card cmd" id="sort-3">
@@ -340,7 +342,7 @@ ORDER BY Age DESC;</code></pre>
 FROM Students
 ORDER BY City ASC, Age DESC;</code></pre>
   <p class="lbl">الناتج</p>
-  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>City</th><th>Age</th></tr></thead><tbody><tr><td>Ahmed</td><td>Cairo</td><td>20</td></tr><tr><td>Ali</td><td>Cairo</td><td>19</td></tr><tr><td>Mona</td><td>Giza</td><td>22</td></tr></tbody></table></div></div>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>City</th><th>Age</th></tr></thead><tbody><tr><td>Omar</td><td>Assiut</td><td>23</td></tr><tr><td>Ahmed</td><td>Cairo</td><td>20</td></tr><tr><td>Nour</td><td>Cairo</td><td>20</td></tr><tr><td>Ali</td><td>Cairo</td><td>19</td></tr><tr><td>Mona</td><td>Giza</td><td>22</td></tr><tr><td>Sara</td><td>Minya</td><td>21</td></tr></tbody></table></div></div>
   <p class="expl">بيترتب بالعمود الأول، ولو فيه تعادل بيستخدم التاني. في المثال: القاهرة الأول (أبجدي)، وجواها الأكبر سناً الأول.</p>
 </article>
 <article class="card cmd" id="sort-4">
@@ -352,7 +354,7 @@ ORDER BY City ASC, Age DESC;</code></pre>
 FROM Students
 ORDER BY Name;</code></pre>
   <p class="lbl">الناتج</p>
-  <div class="scroll"><table class="res"><thead><tr><th>Name</th><th>Age</th></tr></thead><tbody><tr><td>Ahmed</td><td>20</td></tr><tr><td>Ali</td><td>19</td></tr><tr><td>Mona</td><td>22</td></tr></tbody></table></div></div>
+  <div class="scroll"><table class="res"><thead><tr><th>Name</th><th>Age</th></tr></thead><tbody><tr><td>Ahmed</td><td>20</td></tr><tr><td>Ali</td><td>19</td></tr><tr><td>Mona</td><td>22</td></tr><tr><td>Nour</td><td>20</td></tr><tr><td>Omar</td><td>23</td></tr><tr><td>Sara</td><td>21</td></tr></tbody></table></div></div>
   <p class="expl">في SQL Server ينفع ترتب بالاسم البديل اللي كتبته في SELECT.</p>
 </article>
 </section><section class="pane" id="p-agg">
@@ -364,7 +366,7 @@ ORDER BY Name;</code></pre>
   <pre class="codeex"><code>SELECT COUNT(*) AS TotalStudents
 FROM Students;</code></pre>
   <p class="lbl">الناتج</p>
-  <div class="scroll"><table class="res"><thead><tr><th>TotalStudents</th></tr></thead><tbody><tr><td>3</td></tr></tbody></table></div></div>
+  <div class="scroll"><table class="res"><thead><tr><th>TotalStudents</th></tr></thead><tbody><tr><td>6</td></tr></tbody></table></div></div>
   <p class="expl">COUNT(*) بتعد كل الصفوف. لو حطيت اسم عمود جواها بتعد الصفوف اللي فيها قيمة مش NULL بس.</p>
 </article>
 <article class="card cmd" id="agg-2">
@@ -375,7 +377,7 @@ FROM Students;</code></pre>
   <pre class="codeex"><code>SELECT COUNT(Grade) AS Graded
 FROM Enrollments;</code></pre>
   <p class="lbl">الناتج</p>
-  <div class="scroll"><table class="res"><thead><tr><th>Graded</th></tr></thead><tbody><tr><td>3</td></tr></tbody></table></div></div>
+  <div class="scroll"><table class="res"><thead><tr><th>Graded</th></tr></thead><tbody><tr><td>12</td></tr></tbody></table></div></div>
   <p class="expl">الفرق بينها وبين COUNT(*) إنها بتتجاهل NULL. في جدول فيه درجة فاضية الرقمين هيختلفوا.</p>
 </article>
 <article class="card cmd" id="agg-3">
@@ -386,7 +388,7 @@ FROM Enrollments;</code></pre>
   <pre class="codeex"><code>SELECT COUNT(DISTINCT City) AS Cities
 FROM Students;</code></pre>
   <p class="lbl">الناتج</p>
-  <div class="scroll"><table class="res"><thead><tr><th>Cities</th></tr></thead><tbody><tr><td>2</td></tr></tbody></table></div></div>
+  <div class="scroll"><table class="res"><thead><tr><th>Cities</th></tr></thead><tbody><tr><td>4</td></tr></tbody></table></div></div>
   <p class="expl">بتعد القيم المختلفة بس. عندنا القاهرة والجيزة = 2، مع إن الطلبة 3.</p>
 </article>
 <article class="card cmd" id="agg-4">
@@ -397,7 +399,7 @@ FROM Students;</code></pre>
   <pre class="codeex"><code>SELECT SUM(Hours) AS TotalHours
 FROM Courses;</code></pre>
   <p class="lbl">الناتج</p>
-  <div class="scroll"><table class="res"><thead><tr><th>TotalHours</th></tr></thead><tbody><tr><td>9</td></tr></tbody></table></div></div>
+  <div class="scroll"><table class="res"><thead><tr><th>TotalHours</th></tr></thead><tbody><tr><td>12</td></tr></tbody></table></div></div>
   <p class="expl">SUM بتجمع الأرقام. بتتجاهل NULL، ولو مفيش صفوف خالص الناتج NULL مش صفر.</p>
 </article>
 <article class="card cmd" id="agg-5">
@@ -408,7 +410,7 @@ FROM Courses;</code></pre>
   <pre class="codeex"><code>SELECT AVG(Age) AS AvgAge
 FROM Students;</code></pre>
   <p class="lbl">الناتج</p>
-  <div class="scroll"><table class="res"><thead><tr><th>AvgAge</th></tr></thead><tbody><tr><td>20</td></tr></tbody></table></div></div>
+  <div class="scroll"><table class="res"><thead><tr><th>AvgAge</th></tr></thead><tbody><tr><td>20.83</td></tr></tbody></table></div></div>
   <p class="expl">AVG = المجموع ÷ العدد. (20+22+19)/3 = 20.33 وبتظهر مربعة أو عشرية حسب نوع العمود.</p>
 </article>
 <article class="card cmd" id="agg-6">
@@ -419,7 +421,7 @@ FROM Students;</code></pre>
   <pre class="codeex"><code>SELECT MIN(Age) AS Youngest, MAX(Age) AS Oldest
 FROM Students;</code></pre>
   <p class="lbl">الناتج</p>
-  <div class="scroll"><table class="res"><thead><tr><th>Youngest</th><th>Oldest</th></tr></thead><tbody><tr><td>19</td><td>22</td></tr></tbody></table></div></div>
+  <div class="scroll"><table class="res"><thead><tr><th>Youngest</th><th>Oldest</th></tr></thead><tbody><tr><td>19</td><td>23</td></tr></tbody></table></div></div>
   <p class="expl">MIN و MAX بيشتغلوا على الأرقام والتواريخ والنصوص. وبيتجاهلوا NULL برضه.</p>
 </article>
 <article class="card cmd" id="agg-7">
@@ -430,7 +432,7 @@ FROM Students;</code></pre>
   <pre class="codeex"><code>SELECT COUNT(*) AS Cnt, AVG(Grade) AS AvgGrade, MAX(Grade) AS Top
 FROM Enrollments;</code></pre>
   <p class="lbl">الناتج</p>
-  <div class="scroll"><table class="res"><thead><tr><th>Cnt</th><th>AvgGrade</th><th>Top</th></tr></thead><tbody><tr><td>3</td><td>90</td><td>95</td></tr></tbody></table></div></div>
+  <div class="scroll"><table class="res"><thead><tr><th>Cnt</th><th>AvgGrade</th><th>Top</th></tr></thead><tbody><tr><td>12</td><td>80.17</td><td>95</td></tr></tbody></table></div></div>
   <p class="expl">ينفع أكتر من دالة تجميعية في نفس الاستعلام، وكل واحدة باسم بديل عشان الناتج يبقى مفهوم.</p>
 </article>
 </section><section class="pane" id="p-grp">
@@ -443,7 +445,7 @@ FROM Enrollments;</code></pre>
 FROM Students
 GROUP BY City;</code></pre>
   <p class="lbl">الناتج</p>
-  <div class="scroll"><table class="res"><thead><tr><th>City</th><th>Students</th></tr></thead><tbody><tr><td>Cairo</td><td>2</td></tr><tr><td>Giza</td><td>1</td></tr></tbody></table></div></div>
+  <div class="scroll"><table class="res"><thead><tr><th>City</th><th>Students</th></tr></thead><tbody><tr><td>Cairo</td><td>3</td></tr><tr><td>Giza</td><td>1</td></tr><tr><td>Minya</td><td>1</td></tr><tr><td>Assiut</td><td>1</td></tr></tbody></table></div></div>
   <p class="expl">GROUP BY بتقسم الصفوف لمجموعات حسب قيمة العمود، وكل دالة تجميعية بتتحسب جوه كل مجموعة لوحدها.</p>
 </article>
 <article class="card cmd" id="grp-2">
@@ -455,7 +457,7 @@ GROUP BY City;</code></pre>
 FROM Enrollments
 GROUP BY StudentID, CourseID;</code></pre>
   <p class="lbl">الناتج</p>
-  <div class="scroll"><table class="res"><thead><tr><th>StudentID</th><th>CourseID</th><th>AvgGrade</th></tr></thead><tbody><tr><td>1</td><td>101</td><td>90</td></tr><tr><td>1</td><td>102</td><td>85</td></tr><tr><td>2</td><td>101</td><td>95</td></tr></tbody></table></div></div>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentID</th><th>CourseID</th><th>AvgGrade</th></tr></thead><tbody><tr><td>1</td><td>101</td><td>90</td></tr><tr><td>1</td><td>102</td><td>85</td></tr><tr><td>1</td><td>103</td><td>78</td></tr><tr><td>2</td><td>101</td><td>95</td></tr><tr><td>2</td><td>103</td><td>92</td></tr></tbody></table></div></div>
   <p class="expl">لما تجمّع بعمودين، المجموعة بتبقى كل تركيبة منهم. وكل عمود في SELECT لازم يكون في GROUP BY أو جوه دالة تجميعية.</p>
 </article>
 <article class="card cmd" id="grp-3">
@@ -468,7 +470,7 @@ FROM Enrollments
 GROUP BY CourseID
 HAVING COUNT(*) &gt; 1;</code></pre>
   <p class="lbl">الناتج</p>
-  <div class="scroll"><table class="res"><thead><tr><th>CourseID</th><th>Cnt</th></tr></thead><tbody><tr><td>101</td><td>2</td></tr></tbody></table></div></div>
+  <div class="scroll"><table class="res"><thead><tr><th>CourseID</th><th>Cnt</th></tr></thead><tbody><tr><td>101</td><td>5</td></tr><tr><td>102</td><td>3</td></tr><tr><td>103</td><td>3</td></tr></tbody></table></div></div>
   <p class="expl">HAVING بتفلتر المجموعات بعد التجميع، وWHERE بتفلتر الصفوف قبله. الترتيب: WHERE ثم GROUP BY ثم HAVING ثم ORDER BY.</p>
 </article>
 <article class="card cmd" id="grp-4">
@@ -479,9 +481,9 @@ HAVING COUNT(*) &gt; 1;</code></pre>
   <pre class="codeex"><code>SELECT CourseID, AVG(Grade) AS AvgGrade
 FROM Enrollments
 GROUP BY CourseID
-HAVING AVG(Grade) &gt; 88;</code></pre>
+HAVING AVG(Grade) &gt; 80;</code></pre>
   <p class="lbl">الناتج</p>
-  <div class="scroll"><table class="res"><thead><tr><th>CourseID</th><th>AvgGrade</th></tr></thead><tbody><tr><td>101</td><td>92.5</td></tr></tbody></table></div></div>
+  <div class="scroll"><table class="res"><thead><tr><th>CourseID</th><th>AvgGrade</th></tr></thead><tbody><tr><td>101</td><td>82</td></tr><tr><td>104</td><td>84</td></tr></tbody></table></div></div>
   <p class="expl">لو حطيت AVG في WHERE هيطلع خطأ، لأن الدوال التجميعية بتتحسب بعد التجميع فمكانها HAVING.</p>
 </article>
 <article class="card cmd" id="grp-5">
@@ -493,7 +495,7 @@ HAVING AVG(Grade) &gt; 88;</code></pre>
 FROM Enrollments
 GROUP BY CourseID;</code></pre>
   <p class="lbl">الناتج</p>
-  <div class="scroll"><table class="res"><thead><tr><th>CourseID</th><th>Students</th><th>AvgGrade</th></tr></thead><tbody><tr><td>101</td><td>2</td><td>92.5</td></tr><tr><td>102</td><td>1</td><td>85</td></tr></tbody></table></div></div>
+  <div class="scroll"><table class="res"><thead><tr><th>CourseID</th><th>Students</th><th>AvgGrade</th></tr></thead><tbody><tr><td>101</td><td>5</td><td>82</td></tr><tr><td>102</td><td>3</td><td>79.33</td></tr><tr><td>103</td><td>3</td><td>76.67</td></tr><tr><td>104</td><td>1</td><td>84</td></tr></tbody></table></div></div>
   <p class="expl">سؤال الامتحان بيقول «using suitable column aliases» فاكتب AS. من غيرها الناتج بيطلع بعنوان غريب زي (No column name).</p>
 </article>
 </section><section class="pane" id="p-join">
@@ -507,7 +509,7 @@ FROM Students AS s
 INNER JOIN Enrollments AS e
   ON s.StudentID = e.StudentID;</code></pre>
   <p class="lbl">الناتج</p>
-  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>CourseID</th></tr></thead><tbody><tr><td>Ahmed</td><td>101</td></tr><tr><td>Ahmed</td><td>102</td></tr><tr><td>Mona</td><td>101</td></tr></tbody></table></div></div>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>CourseID</th></tr></thead><tbody><tr><td>Ahmed</td><td>101</td></tr><tr><td>Ahmed</td><td>102</td></tr><tr><td>Ahmed</td><td>103</td></tr><tr><td>Mona</td><td>101</td></tr><tr><td>Mona</td><td>103</td></tr><tr><td>… و 7 صفوف كمان</td></tr></tbody></table></div></div>
   <p class="expl">INNER JOIN بيرجع الصفوف اللي ليها تطابق في الجدولين بس. شرط الربط بيتكتب بعد ON، وده أهم سطر في السؤال.</p>
 </article>
 <article class="card cmd" id="join-2">
@@ -520,7 +522,7 @@ FROM Students AS s
 JOIN Enrollments AS e ON s.StudentID = e.StudentID
 JOIN Courses AS c     ON e.CourseID  = c.CourseID;</code></pre>
   <p class="lbl">الناتج</p>
-  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>CourseName</th><th>Grade</th></tr></thead><tbody><tr><td>Ahmed</td><td>Database</td><td>90</td></tr><tr><td>Ahmed</td><td>Python</td><td>85</td></tr><tr><td>Mona</td><td>Database</td><td>95</td></tr></tbody></table></div></div>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>CourseName</th><th>Grade</th></tr></thead><tbody><tr><td>Ahmed</td><td>Database</td><td>90</td></tr><tr><td>Ahmed</td><td>Python</td><td>85</td></tr><tr><td>Ahmed</td><td>Networking</td><td>78</td></tr><tr><td>Mona</td><td>Database</td><td>95</td></tr><tr><td>Mona</td><td>Networking</td><td>92</td></tr><tr><td>… و 7 صفوف كمان</td></tr></tbody></table></div></div>
   <p class="expl">الجدول اللي في النص هو حلقة الوصل: Enrollments فيها مفتاحين خارجيين. تربطها بالطلبة مرة وبالكورسات مرة، وتاخد من كل جدول الأعمدة اللي محتاجها.</p>
 </article>
 <article class="card cmd" id="join-3">
@@ -535,7 +537,7 @@ JOIN Courses c     ON e.CourseID  = c.CourseID
 WHERE e.Grade &gt; 85
 ORDER BY e.Grade DESC;</code></pre>
   <p class="lbl">الناتج</p>
-  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>CourseName</th><th>Grade</th></tr></thead><tbody><tr><td>Mona</td><td>Database</td><td>95</td></tr><tr><td>Ahmed</td><td>Database</td><td>90</td></tr></tbody></table></div></div>
+  <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>CourseName</th><th>Grade</th></tr></thead><tbody><tr><td>Mona</td><td>Database</td><td>95</td></tr><tr><td>Mona</td><td>Networking</td><td>92</td></tr><tr><td>Ahmed</td><td>Database</td><td>90</td></tr><tr><td>Sara</td><td>Python</td><td>88</td></tr></tbody></table></div></div>
   <p class="expl">الشرط العادي بيتحط في WHERE حتى لو الاستعلام فيه JOIN. والترتيب بعد كده بـ ORDER BY على العمود اللي فيه الدرجة.</p>
 </article>
 <article class="card cmd" id="join-4">
@@ -548,7 +550,7 @@ FROM Courses AS c
 JOIN Enrollments AS e ON c.CourseID = e.CourseID
 GROUP BY c.CourseName;</code></pre>
   <p class="lbl">الناتج</p>
-  <div class="scroll"><table class="res"><thead><tr><th>CourseName</th><th>Students</th><th>AvgGrade</th></tr></thead><tbody><tr><td>Database</td><td>2</td><td>92.5</td></tr><tr><td>Python</td><td>1</td><td>85</td></tr></tbody></table></div></div>
+  <div class="scroll"><table class="res"><thead><tr><th>CourseName</th><th>Students</th><th>AvgGrade</th></tr></thead><tbody><tr><td>Database</td><td>5</td><td>82</td></tr><tr><td>Python</td><td>3</td><td>79.33</td></tr><tr><td>Networking</td><td>3</td><td>76.67</td></tr><tr><td>Math</td><td>1</td><td>84</td></tr></tbody></table></div></div>
   <p class="expl">لو محتاج اسم الكورس مع العدّ، لازم تربط الأول وبعدين تجمّع على عمود الاسم.</p>
 </article>
 </section><section class="pane" id="p-dml">
@@ -557,10 +559,12 @@ GROUP BY c.CourseName;</code></pre>
   <p class="lbl">الصيغة</p>
   <pre class="syn"><code>INSERT INTO Students (StudentID, StudentName, Age, City) VALUES (4, 'Sara', 21, 'Minya');</code></pre>
   <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
-  <pre class="codeex"><code>INSERT INTO Students (StudentID, StudentName, Age, City)
-VALUES (4, 'Sara', 21, 'Minya');</code></pre>
+  <pre class="codeex"><code>INSERT INTO Students (StudentID, StudentName, Age, City, Level)
+VALUES (7, 'Layla', 22, 'Cairo', 1);</code></pre>
   <p class="lbl">الناتج</p>
-  <p class="msg">1 row affected|الصف بقى موجود في الجدول</p>
+  <p class="lbl2">قبل|table:StudentID,StudentName,Age,City,Level|1,Ahmed,20,Cairo,2|2,Mona,22,Giza,3|3,Ali,19,Cairo,2|4,Sara,21,Minya,1|5,Omar,23,Assiut,3|6,Nour,20,Cairo,2</p>
+<p class="lbl2">بعد|table:StudentID,StudentName,Age,City,Level|1,Ahmed,20,Cairo,2|2,Mona,22,Giza,3|3,Ali,19,Cairo,2|4,Sara,21,Minya,1|5,Omar,23,Assiut,3|6,Nour,20,Cairo,2|7,Layla,22,Cairo,1</p>
+<p class="msg">1 row affected — الصف السابع اتضاف</p>
   <p class="expl">INSERT بتضيف صف جديد. بتكتب الأعمدة بالترتيب وبعدها القيم بنفس الترتيب. لو العمود Primary Key و Identity متكتبهوش، قاعدة البيانات بتولّده.</p>
 </article>
 <article class="card cmd" id="dml-2">
@@ -568,11 +572,13 @@ VALUES (4, 'Sara', 21, 'Minya');</code></pre>
   <p class="lbl">الصيغة</p>
   <pre class="syn"><code>INSERT INTO Students VALUES (4,'Sara',21,'Minya'), (5,'Omar',23,'Assiut');</code></pre>
   <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
-  <pre class="codeex"><code>INSERT INTO Students (StudentID, StudentName, Age, City)
-VALUES (4, 'Sara', 21, 'Minya'),
-       (5, 'Omar', 23, 'Assiut');</code></pre>
+  <pre class="codeex"><code>INSERT INTO Students (StudentID, StudentName, Age, City, Level)
+VALUES (7, 'Layla', 22, 'Cairo', 1),
+       (8, 'Hany', 24, 'Sohag', 4);</code></pre>
   <p class="lbl">الناتج</p>
-  <p class="msg">2 rows affected|صفين اتضافوا بأمر واحد</p>
+  <p class="lbl2">قبل|table:StudentID,StudentName,Age,City,Level|1,Ahmed,20,Cairo,2|2,Mona,22,Giza,3|3,Ali,19,Cairo,2|4,Sara,21,Minya,1|5,Omar,23,Assiut,3|6,Nour,20,Cairo,2</p>
+<p class="lbl2">بعد|table:StudentID,StudentName,Age,City,Level|1,Ahmed,20,Cairo,2|2,Mona,22,Giza,3|3,Ali,19,Cairo,2|4,Sara,21,Minya,1|5,Omar,23,Assiut,3|6,Nour,20,Cairo,2|7,Layla,22,Cairo,1|8,Hany,24,Sohag,4</p>
+<p class="msg">2 rows affected — صفين اتضافوا بأمر واحد</p>
   <p class="expl">في SQL Server ينفع تحط أكتر من مجموعة قيم مفصولة بفاصلة. لو القيم كلها بنفس ترتيب أعمدة الجدول ينفع تسيب أسماء الأعمدة.</p>
 </article>
 <article class="card cmd" id="dml-3">
@@ -584,7 +590,9 @@ VALUES (4, 'Sara', 21, 'Minya'),
 SET Age = 23
 WHERE StudentID = 2;</code></pre>
   <p class="lbl">الناتج</p>
-  <p class="msg">1 row affected|عمر منى بقى 23</p>
+  <p class="lbl2">قبل|table:StudentID,StudentName,Age|2,Mona,22</p>
+<p class="lbl2">بعد|table:StudentID,StudentName,Age|2,Mona,23</p>
+<p class="msg">1 row affected — عمر منى اتغير من 22 لـ 23</p>
   <p class="expl">UPDATE بتغيّر قيم أعمدة في الصفوف اللي تحقق الشرط. لو نسيت WHERE، التعديل هيمشي على كل الصفوف في الجدول.</p>
 </article>
 <article class="card cmd" id="dml-4">
@@ -595,7 +603,9 @@ WHERE StudentID = 2;</code></pre>
   <pre class="codeex"><code>DELETE FROM Students
 WHERE StudentID = 3;</code></pre>
   <p class="lbl">الناتج</p>
-  <p class="msg">1 row affected|علي اتشال من الجدول</p>
+  <p class="lbl2">قبل|table:StudentID,StudentName,Age,City,Level|1,Ahmed,20,Cairo,2|2,Mona,22,Giza,3|3,Ali,19,Cairo,2|4,Sara,21,Minya,1|5,Omar,23,Assiut,3|6,Nour,20,Cairo,2</p>
+<p class="lbl2">بعد|table:StudentID,StudentName,Age,City,Level|1,Ahmed,20,Cairo,2|2,Mona,22,Giza,3|4,Sara,21,Minya,1|5,Omar,23,Assiut,3|6,Nour,20,Cairo,2</p>
+<p class="msg">1 row affected — علي (3) اتشال</p>
   <p class="expl">DELETE بتحذف صفوف كاملة، مش أعمدة. الشرط هو اللي بيحدد مين يتمسح. من غيره الجدول بيفضل موجود وفاضي.</p>
 </article>
 <article class="card cmd" id="dml-5">
@@ -605,7 +615,9 @@ WHERE StudentID = 3;</code></pre>
   <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
   <pre class="codeex"><code>DELETE FROM Students;</code></pre>
   <p class="lbl">الناتج</p>
-  <p class="msg">3 rows affected|الجدول موجود بس فاضي</p>
+  <p class="lbl2">قبل|table:StudentID,StudentName,Age,City,Level|1,Ahmed,20,Cairo,2|2,Mona,22,Giza,3|3,Ali,19,Cairo,2|4,Sara,21,Minya,1|5,Omar,23,Assiut,3|6,Nour,20,Cairo,2</p>
+<p class="lbl2">بعد|table:StudentID,StudentName,Age,City,Level|(الجدول فاضي)</p>
+<p class="msg">6 rows affected — الجدول موجود بس مفيش صفوف</p>
   <p class="expl">DELETE من غير WHERE بتفضي الجدول ويسجل كل صف في الـ log، وده الفرق بينها وبين TRUNCATE.</p>
 </article>
 <article class="card cmd" id="dml-6">
@@ -615,7 +627,9 @@ WHERE StudentID = 3;</code></pre>
   <p class="lbl">مثال على جداول الطلبة والكورسات والتسجيل</p>
   <pre class="codeex"><code>TRUNCATE TABLE Students;</code></pre>
   <p class="lbl">الناتج</p>
-  <p class="msg">الجدول اتفضى|الهيكل والقيود زي ما هي</p>
+  <p class="lbl2">قبل|table:StudentID,StudentName,Age,City,Level|1,Ahmed,20,Cairo,2|2,Mona,22,Giza,3|3,Ali,19,Cairo,2|4,Sara,21,Minya,1|5,Omar,23,Assiut,3|6,Nour,20,Cairo,2</p>
+<p class="lbl2">بعد|table:StudentID,StudentName,Age,City,Level|(الجدول فاضي)</p>
+<p class="msg">الجدول اتفضى — الهيكل والقيود زي ما هي</p>
   <p class="expl">TRUNCATE بتشيل كل الصفوف بسرعة وبتحافظ على تعريف الجدول. مينفعش معاها WHERE، وبتمسح الجدول اللي بيتعمله reference من جدول تاني بيرفض العملية.</p>
 </article>
 <article class="card cmd" id="dml-7">
@@ -627,7 +641,9 @@ WHERE StudentID = 3;</code></pre>
 SET Age = 24, City = 'Cairo'
 WHERE StudentID = 2;</code></pre>
   <p class="lbl">الناتج</p>
-  <p class="msg">1 row affected|العمودين اتغيروا في نفس الصف</p>
+  <p class="lbl2">قبل|table:StudentID,Age,City|2,22,Giza</p>
+<p class="lbl2">بعد|table:StudentID,Age,City|2,24,Cairo</p>
+<p class="msg">1 row affected — العمر والمدينة اتغيروا في نفس الصف</p>
   <p class="expl">SET بتاخد أكتر من إسناد مفصولين بفاصلة. التغيير بيحصل مرة واحدة على الصف، مش أمر لكل عمود.</p>
 </article>
 </section><section class="pane" id="p-ddl">
@@ -794,6 +810,7 @@ FROM Students;</code></pre>
     var id=b.getAttribute('data-t');
     document.querySelectorAll('nav.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});
     document.querySelectorAll('section.pane').forEach(function(p){p.classList.toggle('on',p.id==='p-'+id)});
+    b.scrollIntoView({inline:'center',block:'nearest'});
     window.scrollTo({top:0,behavior:'smooth'});
   });
 })();
