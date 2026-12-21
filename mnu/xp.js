@@ -1,0 +1,441 @@
+/* MNU Study Hub — progress readout: XP, levels, and the progress board.
+   Quiet by design: a hairline bar, a number that rolls, and a table that
+   reorders itself. No overlay, no confetti, no weekly reset.
+
+   XP comes from three places:
+   - time actually spent on the hub (tab visible AND a real interaction in the
+     last minute), 1 XP per minute;
+   - the files the student ticks himself, and the exam models he finishes;
+   - the first time he opens a lecture's file.
+   Writes are batched: one Firestore write every couple of minutes at most. */
+(function () {
+  var SDK = "https://www.gstatic.com/firebasejs/11.8.0/";
+  var LS_OPENS = "mnu.xp.opens.v1";
+  var TICK_MS = 15000;
+  var IDLE_MS = 60000;
+  var FLUSH_MS = 120000;
+
+  var S = {
+    uid: null, xp: 0, t: 0, b: 0, lab: 0,
+    db: null, fs: null, ready: false,
+    acc: 0, lastInput: 0, lastFlush: 0, dirty: false,
+    shown: null, lvl: 0, upUntil: 0,
+    board: null, boardAt: 0, loading: false, error: null,
+    opens: null, bound: false
+  };
+
+  /* ---------- levels ---------- */
+  var NEED = [0, 80, 200, 380, 620, 920, 1280, 1700, 2180, 2720];
+  function need(l) { return l <= 9 ? NEED[l] : 2720 + (l - 9) * 600; }
+  function levelOf(xp) { var l = 1; while (l < 99 && xp >= need(l)) l++; return l; }
+  function levelBase(xp) { var l = levelOf(xp); return l > 1 ? need(l - 1) : 0; }
+  function levelNext(xp) { return need(levelOf(xp)); }
+  function levelPct(xp) {
+    var a = levelBase(xp), z = levelNext(xp);
+    if (z <= a) return 100;
+    return Math.max(0, Math.min(100, Math.round((xp - a) / (z - a) * 100)));
+  }
+
+  /* ---------- text ---------- */
+  function ar() { return document.documentElement.getAttribute("dir") === "rtl"; }
+  function t(en, a) { return ar() ? a : en; }
+  var AR_D = ["\u0660", "\u0661", "\u0662", "\u0663", "\u0664", "\u0665", "\u0666", "\u0667", "\u0668", "\u0669"];
+  function num(n) {
+    var s = String(Math.max(0, Math.round(n)));
+    if (!ar()) return s;
+    var out = "", i;
+    for (i = 0; i < s.length; i++) out += AR_D[+s.charAt(i)] || s.charAt(i);
+    return out;
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  /* ---------- the number that rolls ---------- */
+  /* One column per digit, digits stacked, the column slides to the right digit.
+     Same idea as a counter in a shipped product: the change reads as movement,
+     not as a jump. */
+  function digitColumn(d, active) {
+    var chars = ar() ? AR_D : ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
+    var cells = chars.map(function (c) { return '<span class="xpn-s">' + c + "</span>"; }).join("");
+    return '<span class="xpn-d" data-d="' + d + '"><span class="xpn-col" style="transform:translateY(' + (-d * 10) + '%)">' + cells + "</span></span>";
+  }
+  function numHTML(v) {
+    var s = String(Math.max(0, Math.round(v))), out = "", i;
+    for (i = 0; i < s.length; i++) out += digitColumn(+s.charAt(i), true);
+    return '<span class="xpn" dir="ltr" data-v="' + s + '">' + out + "</span>";
+  }
+  function numSet(el, v, animate) {
+    if (!el) return;
+    var s = String(Math.max(0, Math.round(v)));
+    var cols = el.querySelectorAll(".xpn-d");
+    if (cols.length !== s.length) {
+      el.innerHTML = numHTML(v).replace(/^<span class="xpn"[^>]*>/, "").replace(/<\/span>$/, "");
+      cols = el.querySelectorAll(".xpn-d");
+      animate = false;
+    }
+    el.setAttribute("data-v", s);
+    for (var i = 0; i < cols.length; i++) {
+      var d = +s.charAt(i), col = cols[i].querySelector(".xpn-col");
+      if (!col) continue;
+      if (!animate) col.style.transition = "none";
+      col.style.transform = "translateY(" + (-d * 10) + "%)";
+      if (!animate) { void col.offsetHeight; col.style.transition = ""; }
+    }
+  }
+  function numRoll(root, v) {
+    var el = root.querySelector(".xpn");
+    if (!el) return;
+    var prev = el.getAttribute("data-v");
+    if (prev === String(v)) return;
+    if (prev == null || prev === "") { numSet(el, v, false); return; }
+    numSet(el, v, true);
+  }
+
+  /* ---------- what the student has done ---------- */
+  function snap() {
+    try { return (typeof window.MNU_PROGRESS_SNAPSHOT === "function") ? (window.MNU_PROGRESS_SNAPSHOT() || {}) : {}; } catch (e) { return {}; }
+  }
+  function marksCount() { var m = snap().marks || {}, n = 0, k; for (k in m) if (m[k]) n++; return n; }
+  function modelsDone() {
+    var d = snap().done || {}, n = 0;
+    ["m8", "m9"].forEach(function (k) { if (d[k] && d[k].every && d[k].every(Boolean)) n++; });
+    return n;
+  }
+  function opens() {
+    if (S.opens) return S.opens;
+    var arr = [];
+    try { arr = JSON.parse(localStorage.getItem(LS_OPENS) || "[]") || []; } catch (e) { arr = []; }
+    S.opens = {};
+    arr.forEach(function (k) { S.opens[k] = 1; });
+    return S.opens;
+  }
+  function opensCount() { var o = opens(), n = 0, k; for (k in o) if (o[k]) n++; return Math.min(60, n); }
+  function addOpen(key) {
+    var o = opens();
+    if (!key || o[key]) return false;
+    o[key] = 1;
+    try { localStorage.setItem(LS_OPENS, JSON.stringify(Object.keys(o))); } catch (e) {}
+    return true;
+  }
+  function bonus() {
+    return marksCount() * 3 + modelsDone() * 25 + Math.min(S.lab, 40) * 8 + opensCount() * 2;
+  }
+  function total() { return S.t + S.b; }
+
+  /* ---------- firebase (the app is already initialised by auth.js) ---------- */
+  function connect() {
+    if (S.db || S.fs) return;
+    Promise.all([import(SDK + "firebase-app.js"), import(SDK + "firebase-firestore.js")]).then(function (m) {
+      var apps = m[0].getApps();
+      if (!apps.length) return;
+      S.fs = m[1];
+      S.db = m[1].getFirestore(apps[0]);
+      S.ready = true;
+      onAuth();
+    }).catch(function () {});
+  }
+
+  function user() { try { return (window.MNUAUTH && window.MNUAUTH.user()) ? window.MNUAUTH.user() : null; } catch (e) { return null; } }
+  function displayName(lang) {
+    var n = "";
+    try { n = (window.MNUAUTH && window.MNUAUTH.name) ? String(window.MNUAUTH.name(lang) || "") : ""; } catch (e) { n = ""; }
+    return n.replace(/\s+/g, " ").trim().slice(0, 60);
+  }
+
+  function onAuth() {
+    var u = user();
+    var uid = u ? u.uid : null;
+    if (uid === S.uid) return;
+    S.uid = uid;
+    S.xp = 0; S.t = 0; S.b = 0; S.lab = 0; S.dirty = false; S.shown = null; S.board = null; S.boardAt = 0;
+    if (!uid) { hydrate(); return; }
+    if (!S.db) { connect(); return; }
+    S.fs.getDoc(S.fs.doc(S.db, "mnuXp", uid)).then(function (d) {
+      var v = d.exists() ? (d.data() || {}) : {};
+      S.xp = Math.max(0, +v.xp || 0);
+      S.t = Math.max(0, +v.t || 0);
+      S.lab = Math.max(0, +v.lab || 0);
+      S.b = Math.max(bonus(), +v.b || 0);
+      S.lvl = levelOf(S.xp);
+      hydrate();
+      /* a first document, so the student is on the board straight away */
+      if (!d.exists()) flush(true);
+    }).catch(function () { S.error = "read"; hydrate(); });
+  }
+
+  function flush(force) {
+    if (!S.uid || !S.db || !S.fs) return;
+    var now = Date.now();
+    if (!force && now - S.lastFlush < FLUSH_MS) return;
+    var xp = Math.max(S.xp, total());
+    if (!force && xp === S.xp && !S.dirty) return;
+    var body = {
+      xp: xp, t: S.t, b: S.b, lab: Math.min(S.lab, 40),
+      nameAr: displayName("ar"), nameEn: displayName("en"),
+      updatedAt: S.fs.serverTimestamp()
+    };
+    S.xp = xp; S.dirty = false; S.lastFlush = now;
+    S.fs.setDoc(S.fs.doc(S.db, "mnuXp", S.uid), body, { merge: true }).catch(function () { S.dirty = true; });
+  }
+
+  /* ---------- time on the hub ---------- */
+  function markInput() { S.lastInput = Date.now(); }
+  function tick() {
+    if (!S.uid) return;
+    if (document.visibilityState !== "visible") return;
+    var now = Date.now();
+    if (now - S.lastInput > IDLE_MS) return;      /* an open, untouched tab earns nothing */
+    S.acc += TICK_MS;
+    if (S.acc >= 60000) {
+      var m = Math.floor(S.acc / 60000);
+      S.acc -= m * 60000;
+      S.t += m;
+      S.dirty = true;
+      paintLive();
+    }
+    if (S.dirty) flush(false);
+  }
+
+  function bind() {
+    if (S.bound) return;
+    S.bound = true;
+    ["pointerdown", "keydown", "touchstart", "scroll", "mousemove"].forEach(function (ev) {
+      document.addEventListener(ev, markInput, { passive: true, capture: true });
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") { markInput(); }
+      else { flush(true); }
+    });
+    window.addEventListener("pagehide", function () { flush(true); });
+    setInterval(function () { onAuth(); tick(); }, TICK_MS);
+    setInterval(function () { if (S.dirty) flush(false); }, 30000);
+  }
+
+  /* ---------- the readout ---------- */
+  function levelName() { return t("Level ", "\u0627\u0644\u0645\u0633\u062a\u0648\u0649 ") + num(levelOf(Math.max(S.xp, total()))); }
+
+  function cardHTML(opts) {
+    var xp = Math.max(S.xp, total());
+    var lv = levelOf(xp), pct = levelPct(xp), next = levelNext(xp), base = levelBase(xp);
+    var left = Math.max(0, next - xp);
+    var signed = !!S.uid;
+    return '<div class="xp-card' + (opts && opts.board ? " xp-card-board" : "") + '" data-xp>' +
+      '<div class="xp-head">' +
+        '<span class="xp-lvl" data-xp-lvlwrap><span class="xp-lvl-t">' + t("LEVEL", "\u0627\u0644\u0645\u0633\u062a\u0648\u0649") + "</span>" +
+        '<span class="xp-lvl-n">' + numHTML(lv) + "</span></span>" +
+        '<span class="xp-xpn"><span data-xp-xp>' + numHTML(xp) + '</span><span class="xp-xpu">XP</span></span>' +
+      "</div>" +
+      '<div class="xp-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="' + esc(t("Progress to the next level", "\u0627\u0644\u062a\u0642\u062f\u0645 \u0644\u0644\u0645\u0633\u062a\u0648\u0649 \u0627\u0644\u062c\u0627\u064a")) + '"><i data-xp-bar style="width:' + pct + '%"></i></div>' +
+      '<div class="xp-foot">' +
+        (signed
+          ? '<span class="xp-hint" data-xp-hint>' + esc(t(left + " XP to level " + (lv + 1), "\u0628\u0627\u0642\u064a " + num(left) + " XP \u0644\u0644\u0645\u0633\u062a\u0648\u0649 " + num(lv + 1))) + "</span>"
+          : '<span class="xp-hint">' + esc(t("Sign in so your XP is saved and shows on the board.", "\u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644\u0643 \u0639\u0634\u0627\u0646 \u0646\u0642\u0627\u0637\u0643 \u062a\u062a\u062d\u0641\u0638 \u0648\u062a\u0638\u0647\u0631 \u0641\u064a \u0627\u0644\u0644\u0648\u062d\u0629.")) + "</span>") +
+        (opts && opts.board ? "" : '<button class="xp-link" data-go="board">' + esc(t("Progress board", "\u0644\u0648\u062d\u0629 \u0627\u0644\u062a\u0642\u062f\u0645")) + "</button>") +
+      "</div>" +
+      "</div>";
+  }
+
+  window.MNU_XP_HOME = function () { return cardHTML(null); };
+
+  /* the board */
+  function rowHTML(r, i, me) {
+    var lv = levelOf(r.xp);
+    return '<div class="lb-row' + (me ? " lb-me" : "") + '" data-uid="' + esc(r.uid) + '">' +
+      '<span class="lb-rank">' + num(i + 1) + "</span>" +
+      '<span class="lb-av" aria-hidden="true">' + esc((r.name || "?").trim().charAt(0) || "?") + "</span>" +
+      '<span class="lb-name">' + esc(r.name || t("Student", "\u0637\u0627\u0644\u0628")) + (me ? '<b class="lb-you">' + esc(t("you", "\u0623\u0646\u062a")) + "</b>" : "") + "</span>" +
+      '<span class="lb-lvl">' + num(lv) + "</span>" +
+      '<span class="lb-xp">' + num(r.xp) + "</span>" +
+      "</div>";
+  }
+  function boardRows() {
+    var list = (S.board || []).slice();
+    var me = S.uid;
+    list.sort(function (a, b) {
+      var la = levelOf(a.xp), lb = levelOf(b.xp);
+      if (lb !== la) return lb - la;
+      if (b.xp !== a.xp) return b.xp - a.xp;
+      return String(a.name || "").localeCompare(String(b.name || ""));
+    });
+    return list.map(function (r, i) { return rowHTML(r, i, r.uid === me); }).join("");
+  }
+
+  window.MNU_XP_VIEW = function () {
+    var signed = !!S.uid;
+    var body = !signed
+      ? '<div class="card xp-empty">' + esc(t("Sign in to see the board and start collecting XP.", "\u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644\u0643 \u0639\u0634\u0627\u0646 \u062a\u0634\u0648\u0641 \u0627\u0644\u0644\u0648\u062d\u0629 \u0648\u062a\u0628\u062f\u0623 \u062a\u062c\u0645\u0639 \u0646\u0642\u0627\u0637.")) + "</div>"
+      : (S.loading && !S.board
+        ? '<div class="lb-list" data-lb>' + skeleton() + "</div>"
+        : (S.board && S.board.length
+          ? '<div class="lb-list" data-lb>' + boardRows() + "</div>"
+          : '<div class="card xp-empty">' + esc(t("No XP on the board yet.", "\u0644\u0633\u0651\u0647 \u0645\u062d\u062f\u0634 \u062c\u0645\u0639 \u0646\u0642\u0627\u0637.")) + "</div>"));
+    return '<div class="eyebrow">' + esc(t("PROGRESS", "\u0627\u0644\u062a\u0642\u062f\u0645")) + "</div>" +
+      '<h1 class="h">' + esc(t("Progress board", "\u0644\u0648\u062d\u0629 \u0627\u0644\u062a\u0642\u062f\u0645")) + "</h1>" +
+      '<p class="sub">' + esc(t("Sorted by level, then XP. Only the name you saved shows.", "\u0627\u0644\u062a\u0631\u062a\u064a\u0628 \u0628\u0627\u0644\u0645\u0633\u062a\u0648\u0649 \u062b\u0645 \u0627\u0644\u0646\u0642\u0627\u0637. \u0628\u064a\u0638\u0647\u0631 \u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0644\u064a \u062d\u0641\u0638\u062a\u0647 \u0628\u0633.")) + "</p>" +
+      cardHTML({ board: true }) +
+      (signed && S.board && S.board.length
+        ? '<div class="lb-head"><span class="lb-rank">#</span><span class="lb-av"></span><span class="lb-name">' + esc(t("Student", "\u0627\u0644\u0637\u0627\u0644\u0628")) + '</span><span class="lb-lvl">' + esc(t("LVL", "\u0627\u0644\u0645\u0633\u062a\u0648\u0649")) + '</span><span class="lb-xp">XP</span></div>'
+        : "") +
+      body +
+      '<div class="xp-note">' + esc(t("XP comes from the time you actually study on the hub, every file you tick, and every model you finish.", "\u0627\u0644\u0646\u0642\u0627\u0637 \u0628\u062a\u0632\u064a\u062f \u0645\u0639 \u0627\u0644\u0648\u0642\u062a \u0627\u0644\u0644\u064a \u0628\u062a\u0630\u0627\u0643\u0631 \u0641\u064a\u0647 \u0639\u0644\u0649 \u0627\u0644\u0645\u0631\u0643\u0632\u060c \u0648\u0643\u0644 \u0645\u0644\u0641 \u0628\u062a\u0639\u0644\u0651\u0645\u0647\u060c \u0648\u0643\u0644 \u0645\u0648\u062f\u064a\u0644 \u0628\u062a\u062e\u0644\u0651\u0635\u0647.")) + "</div>";
+  };
+
+  function skeleton() {
+    var out = "", i;
+    for (i = 0; i < 6; i++) out += '<div class="lb-row lb-skel"><span></span><span></span><span></span></div>';
+    return out;
+  }
+
+  /* ---------- board data ---------- */
+  function loadBoard(force) {
+    if (!S.uid || !S.db || !S.fs) return;
+    if (!force && S.board && Date.now() - S.boardAt < 60000) return;
+    if (S.loading) return;
+    S.loading = true;
+    var q = S.fs.query(S.fs.collection(S.db, "mnuXp"), S.fs.orderBy("xp", "desc"), S.fs.limit(120));
+    S.fs.getDocs(q).then(function (snap) {
+      var out = [];
+      snap.forEach(function (d) {
+        var v = d.data() || {};
+        out.push({
+          uid: d.id,
+          xp: Math.max(0, +v.xp || 0),
+          name: (ar() ? (v.nameAr || v.nameEn) : (v.nameEn || v.nameAr)) || ""
+        });
+      });
+      S.board = out; S.boardAt = Date.now(); S.loading = false;
+      paintBoard(true);
+    }).catch(function () { S.loading = false; S.error = "board"; paintBoard(false); });
+  }
+
+  /* rows slide to their new place instead of jumping */
+  function paintBoard(animate) {
+    var box = document.querySelector("[data-lb]");
+    if (!box) return;
+    var before = {};
+    if (animate) {
+      box.querySelectorAll(".lb-row[data-uid]").forEach(function (r) {
+        before[r.getAttribute("data-uid")] = r.getBoundingClientRect().top;
+      });
+    }
+    box.innerHTML = boardRows();
+    if (!animate) return;
+    box.querySelectorAll(".lb-row[data-uid]").forEach(function (r) {
+      var id = r.getAttribute("data-uid"), y0 = before[id];
+      if (y0 == null) return;
+      var dy = y0 - r.getBoundingClientRect().top;
+      if (!dy) return;
+      r.style.transition = "none";
+      r.style.transform = "translateY(" + dy + "px)";
+      void r.offsetHeight;
+      r.style.transition = "transform .45s cubic-bezier(.22,.8,.2,1)";
+      r.style.transform = "";
+    });
+  }
+
+  /* ---------- painting what is on screen ---------- */
+  function paintLive() {
+    var card = document.querySelector("[data-xp]");
+    if (!card) return;
+    var xp = Math.max(S.xp, total());
+    var lv = levelOf(xp), pct = levelPct(xp);
+    var lvlEl = card.querySelector(".xp-lvl-n .xpn");
+    if (lvlEl && lvlEl.getAttribute("data-v") !== String(lv)) { numRoll(card.querySelector(".xp-lvl-n"), lv); levelMoment(card, lv); }
+    var xpEl = card.querySelector("[data-xp-xp] .xpn");
+    if (xpEl) numRoll(card.querySelector("[data-xp-xp]"), xp);
+    var bar = card.querySelector("[data-xp-bar]");
+    if (bar) bar.style.width = pct + "%";
+    var hint = card.querySelector("[data-xp-hint]");
+    if (hint && !card.classList.contains("xp-up")) {
+      var left = Math.max(0, levelNext(xp) - xp);
+      hint.textContent = t(left + " XP to level " + (lv + 1), "\u0628\u0627\u0642\u064a " + num(left) + " XP \u0644\u0644\u0645\u0633\u062a\u0648\u0649 " + num(lv + 1));
+    }
+  }
+
+  /* the level-up moment, inline and quiet: the numeral has already rolled,
+     the ring pulses once, and the line under the bar says the level for a
+     couple of seconds before it goes back to the usual hint. */
+  function levelMoment(card, lv) {
+    if (Date.now() < (S.momentUntil || 0)) return;
+    S.momentUntil = Date.now() + 2400;
+    var hint = card.querySelector("[data-xp-hint]");
+    card.classList.add("xp-up");
+    if (hint) {
+      hint.textContent = t("Level " + num(lv), "\u0648\u0635\u0644\u062a \u0644\u0644\u0645\u0633\u062a\u0648\u0649 " + num(lv));
+      hint.classList.add("xp-hint-up");
+    }
+    setTimeout(function () {
+      card.classList.remove("xp-up");
+      if (hint) hint.classList.remove("xp-hint-up");
+      paintLive();
+    }, 2400);
+  }
+
+  /* called after every render of the app shell */
+  function hydrate() {
+    var card = document.querySelector("[data-xp]");
+    if (!card) return;
+    var xp = Math.max(S.xp, total());
+    var lv = levelOf(xp);
+    if (S.shown != null && S.shown !== xp) {
+      /* start the digits at the old value, then roll to the new one */
+      var old = S.shown;
+      numSet(card.querySelector("[data-xp-xp] .xpn"), old, false);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { numSet(card.querySelector("[data-xp-xp] .xpn"), xp, true); }); });
+      var oldLv = levelOf(old);
+      if (oldLv !== lv) {
+        numSet(card.querySelector(".xp-lvl-n .xpn"), oldLv, false);
+        requestAnimationFrame(function () { numSet(card.querySelector(".xp-lvl-n .xpn"), lv, true); });
+        levelMoment(card, lv);
+      }
+    }
+    var bar = card.querySelector("[data-xp-bar]");
+    if (bar) bar.style.width = levelPct(xp) + "%";
+    S.shown = xp;
+  }
+
+  window.MNU_XP_AFTER_RENDER = function () {
+    hydrate();
+    if (location.hash.indexOf("#/board") === 0) loadBoard(false);
+  };
+
+  /* app.js calls this from save(), i.e. on every change of the student's ticks */
+  window.MNU_XP_TOUCH = function () {
+    var b = bonus();
+    if (b !== S.b) { S.b = Math.max(S.b, b); S.dirty = true; flush(false); }
+    if (document.querySelector("[data-xp]")) paintLive();
+  };
+
+  /* a lecture file was opened for the first time */
+  window.MNU_XP_OPEN = function (key) {
+    if (addOpen(key)) { S.dirty = true; window.MNU_XP_TOUCH(); }
+  };
+
+  /* the coding lab passed every check */
+  window.MNU_XP_LAB_PASS = function () {
+    S.lab = Math.min(40, S.lab + 1);
+    S.dirty = true;
+    window.MNU_XP_TOUCH();
+    flush(true);
+  };
+
+  /* ---------- boot ---------- */
+  function boot() {
+    bind();
+    var tries = 0;
+    (function wait() {
+      var u = user();
+      var ready = false;
+      try { ready = !!(window.MNUAUTH && window.MNUAUTH.ready && window.MNUAUTH.ready()); } catch (e) {}
+      if (u && !S.db) connect();
+      onAuth();
+      if ((!u && !ready) && tries++ < 60) { setTimeout(wait, 400); return; }
+      if (u) { connect(); }
+    })();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();

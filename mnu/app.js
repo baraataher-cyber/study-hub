@@ -8,7 +8,7 @@
   try { var saved = JSON.parse(localStorage.getItem(LS) || "{}"); Object.keys(saved).forEach(function (k) { st[k] = saved[k]; }); } catch (e) {}
   if (!st.marks || typeof st.marks !== "object") st.marks = {};
   if (!Array.isArray(st.chat)) st.chat = [];
-  function save() { try { localStorage.setItem(LS, JSON.stringify({ theme: st.theme, lang: st.lang, concept: st.concept, model: st.model, step: st.step, tab: st.tab, done: st.done, lab: st.lab, marks: st.marks, lastMark: st.lastMark, chatOpen: st.chatOpen, chat: st.chat, labLang: st.labLang, labCodes: st.labCodes, lastSubject: st.lastSubject, chatSeen: st.chatSeen, planOpen: st.planOpen, welcomeSeen: st.welcomeSeen })); } catch (e) {}  if (window.MNUAUTH && window.MNUAUTH.queueSave) { try { window.MNUAUTH.queueSave(progressSnapshot()); } catch (e2) {} } }
+  function save() { try { localStorage.setItem(LS, JSON.stringify({ theme: st.theme, lang: st.lang, concept: st.concept, model: st.model, step: st.step, tab: st.tab, done: st.done, lab: st.lab, marks: st.marks, lastMark: st.lastMark, chatOpen: st.chatOpen, chat: st.chat, labLang: st.labLang, labCodes: st.labCodes, lastSubject: st.lastSubject, chatSeen: st.chatSeen, planOpen: st.planOpen, welcomeSeen: st.welcomeSeen })); } catch (e) {}  if (window.MNUAUTH && window.MNUAUTH.queueSave) { try { window.MNUAUTH.queueSave(progressSnapshot()); } catch (e2) {} }  if (window.MNU_XP_TOUCH) { try { window.MNU_XP_TOUCH(); } catch (e3) {} } }
   function progressSnapshot() { return { marks: st.marks || {}, done: st.done || {}, labCodes: st.labCodes || {}, labLang: st.labLang || "", lastSubject: st.lastSubject || "" }; }
 
   var L = function () { return st.lang; };
@@ -22,6 +22,7 @@
     book: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 18.5V5.5"/></svg>',
     cal: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
     layers: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>',
+    board: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="6" cy="7" r="2.1"/><circle cx="6" cy="17" r="2.1"/><path d="M11 7h9M11 17h9"/></svg>',
     flask: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 8.5A2 2 0 0 0 6.7 21h10.6a2 2 0 0 0 1.7-3.5L14 9V3"/><path d="M7.5 15h9"/></svg>',
     moon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',
     sun: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>',
@@ -134,6 +135,7 @@
       navItem("home", "home", L2 === "ar" ? "الرئيسية" : "Home") +
       navItem("exams", "cal", L2 === "ar" ? "الامتحانات" : "Exams") +
       navItem("lab", "flask", L2 === "ar" ? "جرّب كود" : "Try code") +
+      navItem("board", "board", L2 === "ar" ? "التقدّم" : "Progress") +
       "</nav>" +
       '<div class="side-label">' + (L2 === "ar" ? "المواد" : "Subjects") + "</div>" +
       '<nav class="nav nav-subj">' + subj + "</nav>" +
@@ -148,7 +150,8 @@
     concepts: [{ t: { en: "MNU Study Hub", ar: "مركز الدراسة" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "HTML & CSS", ar: "HTML & CSS" } }],
     exams: [{ t: { en: "MNU Study Hub", ar: "مركز الدراسة" } }, { t: { en: "Exam schedule", ar: "جدول الامتحانات" } }],
     models: [{ t: { en: "MNU Study Hub", ar: "مركز الدراسة" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "Exam models", ar: "موديلات الامتحان" } }],
-    lab: [{ t: { en: "MNU Study Hub", ar: "مركز الدراسة" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "Try code", ar: "جرّب كود" } }]
+    lab: [{ t: { en: "MNU Study Hub", ar: "مركز الدراسة" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "Try code", ar: "جرّب كود" } }],
+    board: [{ t: { en: "MNU Study Hub", ar: "مركز الدراسة" } }, { t: { en: "Progress", ar: "التقدّم" } }]
   };
   function signedIn() { return !!(window.MNUAUTH && window.MNUAUTH.user && window.MNUAUTH.user()); }
   /* The owner area link exists only for the owner's account. No one else gets a
@@ -370,7 +373,9 @@
     return '<div class="eyebrow">' + (ar ? "ابدأ من هنا" : "STUDY SPACE") + "</div>" +
       '<h1 class="h">' + esc(T(g)) + '</h1>' +
       '<p class="sub">' + (ar ? "تحت: امتحانك الجاي، امتى وفين، والباقي عليه كام — وزرار يوديك لمادة الامتحان على طول." : "Below: your next exam, when and where, how long is left, and a button that opens that subject.") + "</p>" +
-      nextExamCard(ar) + planCard(ar) +
+      nextExamCard(ar) +
+      (window.MNU_XP_HOME ? window.MNU_XP_HOME() : "") +
+      planCard(ar) +
       '<div class="section-head"><h2>' + (ar ? "موادك" : "YOUR SUBJECTS") + '</h2><span class="meta">' + (ar ? "التقدّم من علاماتك إنت" : "Progress from your own ticks") + "</span></div>" +
       '<div class="grid-3">' + subjects + "</div>" +
       '<p class="prog-note">' + (ar ? "النسبة اللي تحت كل مادة هي اللي علّمتها بنفسك. افتح المحاضرة أو السكشن، وعلّم عليه لما تخلصه." : "The percentage under each subject is only what you ticked yourself. Open a lecture or a section and tick it when you finish.") + "</p>" +
@@ -543,16 +548,18 @@
     var c = contentOf(s), L2 = c.lectures, S = c.sections;
     var lecCards = L2.map(function (l) {
       var links = "";
-      if (l.pdf) links += '<a class="btn btn-sm" href="' + l.pdf + '" target="_blank" rel="noopener">PDF</a>';
-      if (l.sum) links += '<a class="btn btn-sm" href="' + l.sum + '" target="_blank" rel="noopener">' + (ar ? "ملخص المحاضرة" : "Summary") + "</a>";
+      var lk = ' data-lec="' + s.id + '|L|' + l.n + '"';
+      if (l.pdf) links += '<a class="btn btn-sm"' + lk + ' href="' + l.pdf + '" target="_blank" rel="noopener">PDF</a>';
+      if (l.sum) links += '<a class="btn btn-sm"' + lk + ' href="' + l.sum + '" target="_blank" rel="noopener">' + (ar ? "ملخص المحاضرة" : "Summary") + "</a>";
       return '<div class="card lec-card"><div class="sc-top"><span class="kicker">' + (ar ? "محاضرة " : "LECTURE ") + pad(l.n) + '</span><span class="chev">' + I.ext + "</span></div>" +
         "<h3>" + (l.title || (ar ? "محاضرة " : "Lecture ") + l.n) + "</h3>" +
         '<div class="lec-links">' + links + markBtn(s.id, "L", l.n, ar) + "</div></div>";
     }).join("");
     var secCards = S.map(function (x) {
       var links = "";
-      if (x.pdf) links += '<a class="btn btn-sm" href="' + x.pdf + '" target="_blank" rel="noopener">PDF</a>';
-      if (x.sum) links += '<a class="btn btn-sm" href="' + x.sum + '" target="_blank" rel="noopener">' + (ar ? "ملخص السكشن" : "Summary") + "</a>";
+      var sk = ' data-lec="' + s.id + '|S|' + x.n + '"';
+      if (x.pdf) links += '<a class="btn btn-sm"' + sk + ' href="' + x.pdf + '" target="_blank" rel="noopener">PDF</a>';
+      if (x.sum) links += '<a class="btn btn-sm"' + sk + ' href="' + x.sum + '" target="_blank" rel="noopener">' + (ar ? "ملخص السكشن" : "Summary") + "</a>";
       return '<div class="card lec-card"><div class="sc-top"><span class="kicker">' + (ar ? "سكشن " : "SECTION ") + pad(x.n) + '</span><span class="chev">' + I.ext + "</span></div>" +
         "<h3>" + x.title + "</h3>" +
         '<div class="lec-links">' + links + markBtn(s.id, "S", x.n, ar) + "</div></div>";
@@ -598,6 +605,7 @@
       return '<div class="check-row ' + (ok === null ? "" : ok ? "ok" : "no") + '"><span class="st">' + (ok === null ? "" : ok ? I.check : I.x) + "</span>" + T(c) + "</div>";
     }).join("");
     var passed = result ? D.checks.filter(function (c) { return c.test(st.lab); }).length : 0;
+    if (result && passed === D.checks.length && window.MNU_XP_LAB_PASS) { try { window.MNU_XP_LAB_PASS(String(st.lab.html || "") + "\u0000" + String(st.lab.css || "")); } catch (e) {} }
     box.innerHTML = '<div class="head">' + I.check + " " + (ar ? "المتطلبات" : "Requirements") + "<b>" + (result ? passed + " / " + D.checks.length : "— / " + D.checks.length) + "</b></div>" + rows;
   }
   function updatePreview() {
@@ -1457,12 +1465,14 @@
     else if (base === "exams") v.innerHTML = viewExams();
     else if (base === "models") v.innerHTML = viewModels();
     else if (base === "lab") v.innerHTML = viewLab();
+    else if (base === "board") v.innerHTML = (window.MNU_XP_VIEW ? window.MNU_XP_VIEW() : viewHome());
     else if (base === "subject") v.innerHTML = viewSubject(st.route.split("/")[1]);
     else v.innerHTML = viewHome();
     renderChat();
     wire();
     wireChatActs();
     ensureSeats();
+    if (window.MNU_XP_AFTER_RENDER) { try { window.MNU_XP_AFTER_RENDER(); } catch (e) {} }
     window.scrollTo(0, 0);
   }
 
@@ -1517,6 +1527,9 @@
     if (cf) cf.onsubmit = function (e) { e.preventDefault(); sendChat(); };
     document.querySelectorAll("[data-plan]").forEach(function (b) {
       b.onclick = function (e) { e.preventDefault(); st.planOpen = !(st.planOpen !== false); save(); render(); };
+    });
+    document.querySelectorAll("[data-lec]").forEach(function (a) {
+      a.addEventListener("click", function () { if (window.MNU_XP_OPEN) { try { window.MNU_XP_OPEN(a.getAttribute("data-lec")); } catch (e) {} } });
     });
     document.querySelectorAll("[data-mark]").forEach(function (b) {
       b.onclick = function (e) {

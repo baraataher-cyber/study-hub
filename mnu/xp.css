@@ -1,0 +1,122 @@
+/* MNU Study Hub — the progress readout (XP, level, progress board).
+   One hairline bar, one number that rolls, one table that reorders itself.
+   Every colour is an existing token, so light and night both come for free. */
+
+/* ---------- the readout card ---------- */
+.xp-card{
+  margin:16px 0 0;padding:14px 14px 12px;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--r);position:relative;
+}
+.xp-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.xp-lvl{display:flex;align-items:baseline;gap:9px;position:relative}
+.xp-lvl-t{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.xp-lvl-n{font-size:22px;font-weight:600;line-height:1;color:var(--ink);position:relative;font-variant-numeric:tabular-nums}
+.xp-lvl-n::after{
+  content:"";position:absolute;inset:-6px -7px;border-radius:9px;
+  border:1px solid var(--green);opacity:0;pointer-events:none;
+}
+.xp-card.xp-up .xp-lvl-n::after{animation:xpRing 1.5s cubic-bezier(.2,.8,.2,1) 1}
+@keyframes xpRing{
+  0%{opacity:.0;transform:scale(.86)}
+  28%{opacity:.5}
+  100%{opacity:0;transform:scale(1.16)}
+}
+.xp-xpn{display:flex;align-items:baseline;gap:7px;font-variant-numeric:tabular-nums}
+.xp-xpn > span:first-child{font-size:14px;font-weight:600;color:var(--ink)}
+.xp-xpu{font-size:9.5px;letter-spacing:.14em;color:var(--muted)}
+
+.xp-track{
+  height:6px;border-radius:999px;background:var(--card3);
+  margin:11px 0 9px;overflow:hidden;
+}
+.xp-track > i{
+  display:block;height:100%;width:0;border-radius:999px;background:var(--green);
+  transition:width .7s cubic-bezier(.2,.8,.2,1);
+}
+.xp-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.xp-hint{font-size:11px;color:var(--muted);line-height:1.45}
+.xp-hint-up{color:var(--green);font-weight:600}
+.xp-link{
+  font-size:11.5px;color:var(--green);padding:6px 2px;border-radius:6px;
+  white-space:nowrap;min-height:32px;
+}
+.xp-link:hover{text-decoration:underline}
+.xp-link:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+
+/* the board keeps the same card but tighter */
+.xp-card-board{margin-top:14px}
+
+/* ---------- the number that rolls ---------- */
+.xpn{display:inline-flex;overflow:hidden;height:1em;line-height:1;vertical-align:-.06em}
+.xpn-d{display:block;height:1em;width:.6em;overflow:hidden;text-align:center}
+.xpn-col{display:block;transition:transform .52s cubic-bezier(.22,.8,.2,1);will-change:transform}
+.xpn-s{display:block;height:1em}
+
+/* ---------- the board ---------- */
+.lb-head,.lb-row{
+  display:grid;grid-template-columns:26px 30px minmax(0,1fr) 40px 58px;
+  align-items:center;gap:8px;
+}
+.lb-head{
+  margin:18px 0 0;padding:0 10px 7px;font-size:9px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--line);
+}
+.lb-list{margin:0;padding:0}
+.lb-row{
+  min-height:50px;padding:6px 10px;border-bottom:1px solid var(--line2);
+  background:transparent;
+}
+.lb-row:last-child{border-bottom:0}
+.lb-rank{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:center}
+.lb-av{
+  width:26px;height:26px;border-radius:50%;background:var(--card3);color:var(--green);
+  display:grid;place-items:center;font-size:11px;font-weight:600;text-transform:uppercase;
+}
+.lb-name{
+  font-size:13px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  display:flex;align-items:center;gap:6px;
+}
+.lb-you{
+  font-size:9px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--green);background:var(--gsoft);border:1px solid var(--gline);
+  border-radius:999px;padding:1px 6px;flex:0 0 auto;
+}
+.lb-lvl{font-size:11px;color:var(--ink2);text-align:center;font-variant-numeric:tabular-nums}
+.lb-xp{font-size:12.5px;font-weight:600;color:var(--ink);text-align:end;font-variant-numeric:tabular-nums}
+
+.lb-row.lb-me{
+  background:var(--gsoft);border-bottom-color:var(--gline);
+  box-shadow:inset 3px 0 0 var(--green);
+}
+html[dir="rtl"] .lb-row.lb-me{box-shadow:inset -3px 0 0 var(--green)}
+
+.xp-empty{margin-top:14px;font-size:12.5px;color:var(--ink2);line-height:1.6}
+.xp-note{margin:14px 0 0;font-size:11px;line-height:1.6;color:var(--muted);max-width:60ch}
+
+/* loading rows */
+.lb-skel{opacity:.55}
+.lb-skel span{display:block;height:9px;border-radius:6px;background:var(--card3)}
+.lb-skel span:nth-child(1){width:14px}
+.lb-skel span:nth-child(2){width:26px;height:26px;border-radius:50%}
+.lb-skel span:nth-child(3){width:62%}
+@keyframes xpSkel{0%{opacity:.4}50%{opacity:.75}100%{opacity:.4}}
+.lb-skel span{animation:xpSkel 1.4s ease-in-out infinite}
+
+@media (max-width:700px){
+  .xp-card{margin-top:14px;padding:13px 13px 11px}
+  .xp-lvl-n{font-size:20px}
+  .xp-xpn > span:first-child{font-size:13px}
+  .lb-head,.lb-row{grid-template-columns:22px 28px minmax(0,1fr) 34px 52px;gap:7px}
+  .lb-row{min-height:52px;padding:6px 8px}
+  .lb-head{padding:0 8px 7px}
+  .lb-name{font-size:12.5px}
+  .lb-xp{font-size:12px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .xp-track > i{transition:none}
+  .xpn-col{transition:none}
+  .xp-card.xp-up .xp-lvl-n::after{animation:none}
+  .lb-skel span{animation:none}
+  .lb-row{transition:none!important;transform:none!important}
+}
