@@ -158,6 +158,13 @@ pre,code,table{max-width:100%}
 pre{overflow-x:auto!important;-webkit-overflow-scrolling:touch}
 table{display:block;overflow-x:auto!important}
 
+/* CLASS FIX: one cell holding a single long unbreakable token (a code
+   identifier, a slashed compound) sized the whole table to that token, so on a
+   phone the last column sat outside the visible box with no sign it was there.
+   Cells may break a token, but no column drops below a readable floor, so a
+   table that genuinely cannot fit still scrolls inside itself. */
+@media(max-width:640px){td,th{overflow-wrap:anywhere;min-width:64px}}
+
 /* CLASS FIX: a page whose .wrap carries no side padding lets RTL text run off
    both edges on a phone; every wrap keeps a 16px gutter */
 .wrap{padding-left:16px!important;padding-right:16px!important}
@@ -181,3 +188,13 @@ table{display:block;overflow-x:auto!important}
    rather than overflow. */
 bdi,.bil-en,.bil-nw,.ltr{white-space:normal!important}
 [dir="rtl"],[dir="rtl"] p,[dir="rtl"] li,[dir="rtl"] div{overflow-wrap:break-word}
+
+/* CLASS FIX: pages that shipped their own dark palette keep literal dark
+   surfaces the cream token swap cannot reach, so the hub ink placed inside them
+   disappeared (dark on dark). These semantic surfaces become light washes with
+   their accent edge kept. */
+.story{background:#F5EFDD!important;border-color:var(--line)!important}
+.warn{background:#FBEDEA!important;border-color:var(--line)!important}
+.tip{background:#EAF4EE!important;border-color:var(--line)!important}
+.story,.story *,.warn,.warn *,.tip,.tip *{color:var(--ink)!important;-webkit-text-fill-color:currentColor!important}
+.story b.t,.warn b.t,.tip b.t{color:#8A6A12!important}
