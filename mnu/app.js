@@ -89,7 +89,8 @@
     hr: { one: "ساعة واحدة", bare: "ساعة", two: "ساعتين", few: "ساعات", many: "ساعة", en: ["hour", "hours"] },
     day: { one: "يوم واحد", bare: "يوم", two: "يومين", few: "أيام", many: "يوم", en: ["day", "days"] },
     file: { one: "ملف واحد", bare: "ملف", two: "ملفين", few: "ملفات", many: "ملف", en: ["file", "files"] },
-    page: { one: "صفحة واحدة", bare: "صفحة", two: "صفحتين", few: "صفحات", many: "صفحة", en: ["page", "pages"] }
+    page: { one: "صفحة واحدة", bare: "صفحة", two: "صفحتين", few: "صفحات", many: "صفحة", en: ["page", "pages"] },
+    min: { one: "دقيقة واحدة", bare: "دقيقة", two: "دقيقتين", few: "دقائق", many: "دقيقة", en: ["minute", "minutes"] }
   };
   /* the word on its own, for counters that already print the number */
   function countWord(n, kind, isAr) {
@@ -117,8 +118,26 @@
   function cd(iso) {
     var ms = new Date(iso).getTime() - Date.now();
     if (ms <= 0) return null;
-    var h = Math.floor(ms / 36e5), d = Math.floor(h / 24);
-    return { d: d, h: h % 24 };
+    var mins = Math.floor(ms / 6e4);
+    var h = Math.floor(mins / 60), d = Math.floor(h / 24);
+    return { d: d, h: h % 24, m: mins % 60, mi: mins };
+  }
+  /* Under a day a whole-hour countdown stands still, so it counts hours and
+     minutes, and under an hour it counts minutes. A day or more stays in days. */
+  function leftPhrase(ms, ar) {
+    if (ms <= 0) return ar ? "النهاردة" : "Today";
+    if (ms >= 864e5) {
+      var d = Math.floor(ms / 864e5);
+      return ar ? "فاضل " + count(d, "day", true) : digits(d) + "d left";
+    }
+    var h = Math.floor(ms / 36e5), m = Math.floor((ms % 36e5) / 6e4);
+    if (h < 1) {
+      var mm = Math.max(1, m);
+      return ar ? "فاضل " + count(mm, "min", true) : mm + "m left";
+    }
+    if (!ar) return digits(h) + "h " + (m > 0 ? digits(m) + "m " : "") + "left";
+    var hp = h === 1 ? "ساعة" : countWord(h, "hr", true);
+    return "فاضل " + hp + (m > 0 ? " و" + count(m, "min", true) : "");
   }
   /* An exam whose time the university has not announced still carries a placeholder
      start in the schedule file. Counting hours to that placeholder would invent a
@@ -504,14 +523,16 @@
     var cm = e.committee;
     var when = T(e.day) + " · " + (cm ? "<bdi>" + cm.start + (cm.end ? "–" + cm.end : "") + "</bdi>" : "<bdi>" + T(e.time) + "</bdi>");
     var where = cm ? (ar ? "معمل " : "Lab ") + cm.lab + " · " + (ar ? "رقم " : "No. ") + cm.n : T(e.room);
-    var left = (!cm && !timeKnown(e))
-      ? (days <= 0 ? (ar ? "النهاردة" : "Today") : (ar ? "فاضل " + count(days, "day", true) : digits(days) + "d left"))
-      : (soon ? (ar ? "فاضل " + count(hours, "hr", true) : digits(hours) + "h left") : (ar ? "فاضل " + count(days, "day", true) : digits(days) + "d left"));
+    var leftKnown = !!(cm || timeKnown(e));
+    var left = leftKnown
+      ? leftPhrase(ms, ar)
+      : (days <= 0 ? (ar ? "النهاردة" : "Today") : (ar ? "فاضل " + count(days, "day", true) : digits(days) + "d left"));
+    var leftAt = (e.when || new Date(e.date).getTime());
     var sid = subjForExam(e), sObj = sid ? D.subjects.filter(function (s) { return s.id === sid; })[0] : null;
     var cta = sObj ? '<button class="btn btn-primary btn-sm" data-go="subject/' + sid + '">' + (ar ? "افتح مادة " + T(sObj.short) : "Open the material") + " " + I.arrow + "</button>" : "";
     return '<div class="card exam-card" style="margin-top:var(--s5)">' +
       '<div class="ec-top"><span class="goal-label">' + (ar ? "امتحانك الجاي" : "YOUR NEXT EXAM") + '</span>' +
-        '<span class="ec-left">' + left + "</span></div>" +
+        '<span class="ec-left" data-left="' + leftAt + '" data-left-known="' + (leftKnown ? "1" : "0") + '">' + left + "</span></div>" +
       '<h2 class="ec-name">' + T(e.name) + "</h2>" +
       '<p class="ec-meta"><span>' + when + '</span><span class="ec-dot">·</span><span>' + where + "</span></p>" +
       '<div class="ec-cta">' + cta +
@@ -649,9 +670,20 @@
         (c ? (function () {
           var showH = !!(cm || timeKnown(e));
           var bits = [];
-          if (c.d > 0) bits.push(c.d === 1 ? "<span>" + countWord(1, "day", ar) + "</span>" : "<b>" + digits(c.d) + "</b><span>" + countWord(c.d, "day", ar) + "</span>");
-          if (showH && c.h > 0) bits.push((bits.length && ar ? '<em class="cnt-and">و</em>' : "") + "<b>" + digits(c.h) + "</b><span>" + countWord(c.h, "hr", ar) + "</span>");
-          return '<div class="countdown">' + I.clock + " " + label + '<span class="v">' + bits.join("") + "</span></div>";
+          function unit(n, kind) {
+            var w = countWord(n, kind, ar);
+            if (ar && n === 1) return "<span>" + w + "</span>";
+            return "<b>" + digits(n) + "</b><span>" + w + "</span>";
+          }
+          if (c.d > 0) bits.push(unit(c.d, "day"));
+          if (showH) {
+            if (c.d > 0) { if (c.h > 0) bits.push(unit(c.h, "hr")); }
+            else if (c.h > 0) {
+              bits.push(unit(c.h, "hr"));
+              if (c.m > 0) bits.push(unit(c.m, "min"));
+            } else bits.push(unit(Math.max(1, c.mi), "min"));
+          }
+          return '<div class="countdown">' + I.clock + " " + label + '<span class="v">' + bits.join(ar ? '<em class="cnt-and">و</em>' : "") + "</span></div>";
         })() : "") +
         facts + "</div>";
     }).join("");
@@ -2217,4 +2249,20 @@
     if (st.route.split("/")[0] === "exams") render();
     if (greetStale()) render();
   }, 60000);
+  /* the home card counts minutes, so its own line moves every half minute
+     without repainting the page under his finger */
+  function tickExamLeft() {
+    var el = document.querySelector(".ec-left[data-left]");
+    if (!el) return;
+    var at = Number(el.getAttribute("data-left"));
+    if (!at) return;
+    var isAr = L() === "ar", ms = at - Date.now(), txt;
+    if (el.getAttribute("data-left-known") === "1") txt = leftPhrase(ms, isAr);
+    else {
+      var d = Math.floor(ms / 864e5);
+      txt = d <= 0 ? (isAr ? "النهاردة" : "Today") : (isAr ? "فاضل " + count(d, "day", true) : digits(d) + "d left");
+    }
+    if (el.textContent !== txt) el.textContent = txt;
+  }
+  setInterval(tickExamLeft, 20000);
 })();
