@@ -1146,6 +1146,10 @@
           '<button class="btn btn-sm" data-go="models">' + I.layers + " " + (ar ? "موديلات الامتحان" : "Exam models") + "</button>" +
           '<button class="btn btn-sm" data-go="web">' + I.code + " " + (ar ? "برمجة الويب العملي" : "Web practical") + "</button>" +
           '<button class="btn btn-sm" data-go="concepts">' + I.book + " HTML &amp; CSS</button>" : "") + "</div>" +
+      (s.id === "os" ? '<a class="card doc-site" href="https://ali-aahmed.github.io/OperatingSystemsLab/" target="_blank" rel="noopener">' +
+        '<span class="ds-k">' + (ar ? "موقع الدكتور" : "THE DOCTOR'S SITE") + "</span>" +
+        "<b>" + (ar ? "مراجعة نظم التشغيل — شرح تفاعلي وبنك أسئلة لكل محاضرة" : "Operating Systems review — interactive explainers and a question bank per lecture") + "</b>" +
+        '<span class="ds-go">' + (ar ? "افتح الموقع ↗" : "Open the site ↗") + "</span></a>" : "") +
       (s.id === "os" ? '<div class="card oral-note"><span class="on-k">' + (ar ? "امتحان بكرة" : "TOMORROW'S EXAM") + "</span><p>" + T(OS_ORAL) + "</p></div>" : "") +
       '<div class="card prog"><div class="prog-line"><b>' + (ar
         ? "خلصت " + digits(doneOf(s)) + " من " + digits(L2.length + S.length) + " — " + digits(L2.length) + " ملفات محاضرات و" + digits(S.length) + " سكاشن"

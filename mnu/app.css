@@ -1290,3 +1290,10 @@ html[data-theme="dark"] .hero-exam .xe-kind{color:#D6E6D9;background:rgba(214,23
   .code-area{font-size:10px;max-width:100%;padding-inline:var(--s1)}
 }
 @media (max-width:520px){ .code-area{font-size:9.5px} }
+
+/* The doctor's own review site, as one card at the top of the OS page. */
+.card.doc-site{display:flex;flex-direction:column;gap:4px;padding:14px 16px;margin:var(--s4) 0 var(--s1);text-decoration:none;border-inline-start:3px solid var(--green,#3B5B4B);transition:border-color .15s,transform .15s}
+.card.doc-site:hover{border-color:var(--green2,#2F4A3D)}
+.card.doc-site .ds-k{font-size:12px;letter-spacing:.04em;color:var(--muted)}
+.card.doc-site b{font-size:15px;font-weight:600;line-height:1.5;color:var(--ink,#1F2A24)}
+.card.doc-site .ds-go{font-size:13px;color:var(--green2,#2F4A3D);margin-top:2px}
