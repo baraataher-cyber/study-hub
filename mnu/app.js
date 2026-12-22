@@ -1004,12 +1004,12 @@
           '<span class="ld-k">' + (ar ? "محاضرة " : "LECTURE ") + pad(l.n) + "</span>";
         lecDone.push('<div class="lec-done">' +
           (lrev ? '<a class="ld-main"' + lk + ' href="' + lrev + '" target="_blank" rel="noopener">' + lrow + "</a>" : '<span class="ld-main">' + lrow + "</span>") +
-          markBtn(s.id, "L", l.n, ar, true) + "</div>");
+          markBtn(s.id, "L", l.n, ar) + "</div>");
       } else {
         lecOpen.push('<div class="lec-row"><span class="lr-k">' + lkl + '</span>' +
           '<span class="lr-t"><bdi>' + lt + "</bdi></span>" +
           '<span class="lr-links">' + links + (l.sum ? "" : '<span class="lr-none">' + (ar ? "الملخص لسه مش موجود" : "Summary not up yet") + "</span>") + "</span>" +
-          markBtn(s.id, "L", l.n, ar, true) + "</div>");
+          markBtn(s.id, "L", l.n, ar) + "</div>");
       }
     });
     S.forEach(function (x) {
@@ -1024,12 +1024,12 @@
           '<span class="ld-k">' + (ar ? "سكشن " : "SECTION ") + pad(x.n) + "</span>";
         secDone.push('<div class="lec-done">' +
           (srev ? '<a class="ld-main"' + sk + ' href="' + srev + '" target="_blank" rel="noopener">' + srow + "</a>" : '<span class="ld-main">' + srow + "</span>") +
-          markBtn(s.id, "S", x.n, ar, true) + "</div>");
+          markBtn(s.id, "S", x.n, ar) + "</div>");
       } else {
         secOpen.push('<div class="lec-row"><span class="lr-k">' + skl + '</span>' +
           '<span class="lr-t"><bdi>' + x.title + "</bdi></span>" +
           '<span class="lr-links">' + links + (x.sum ? "" : '<span class="lr-none">' + (ar ? "الملخص لسه مش موجود" : "Summary not up yet") + "</span>") + "</span>" +
-          markBtn(s.id, "S", x.n, ar, true) + "</div>");
+          markBtn(s.id, "S", x.n, ar) + "</div>");
       }
     });
     function doneBox(rows, kind, ar, total) {
