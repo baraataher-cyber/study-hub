@@ -14,7 +14,7 @@
 .qz-opt{display:flex;align-items:flex-start;gap:var(--s3);width:100%;text-align:start;padding:var(--s3) var(--s3);border:1px solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:var(--shadow);transition:border-color .12s ease,background .12s ease}
 .qz-opt:hover:not([disabled]){border-color:var(--gline)}
 .qz-opt[disabled]{cursor:default}
-.qz-opt .qz-l{flex:0 0 22px;width:22px;height:22px;border-radius:var(--rs);border:1px solid var(--line);display:grid;place-items:center;font-size:11px;color:var(--muted);margin-top:var(--s1)}
+.qz-opt .qz-l{flex:0 0 24px;width:24px;height:24px;border-radius:var(--rs);border:1px solid var(--line);display:grid;place-items:center;font-size:11px;color:var(--muted);margin-top:var(--s1)}
 .qz-opt .qz-o{flex:1;font-size:14px;line-height:20px;color:var(--ink2)}
 .qz-opt .qz-ic{flex:0 0 auto;font-size:12px;color:var(--green);margin-top:var(--s1)}
 .qz-opt .qz-ic.x{color:var(--bad)}
@@ -50,7 +50,7 @@
 .qz-perfect{font-size:13px;color:var(--muted);padding:var(--s1) var(--s1)}
 .qz-review h3{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--s1)}
 .qz-row{display:flex;gap:var(--s3);padding:var(--s3) var(--s1);border-top:1px solid var(--line2)}
-.qz-row-n{flex:0 0 22px;font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums;padding-top:var(--s1)}
+.qz-row-n{flex:0 0 24px;font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums;padding-top:var(--s1)}
 .qz-row b{display:block;font-size:13px;font-weight:500;line-height:20px;color:var(--ink)}
 .qz-row i{display:block;font-size:12px;font-style:normal;color:var(--green2);margin-top:var(--s1)}
 
@@ -64,6 +64,6 @@
 
 /* the character, once, at the score */
 .qz-score-t{display:flex;align-items:center;justify-content:center;gap:var(--s2)}
-.qz-face{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:0 0 34px}
+.qz-face{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:0 0 40px}
 
-.qz-face-s{width:28px;height:28px;flex:0 0 28px;margin-inline-end:8px;vertical-align:-8px}
+.qz-face-s{width:32px;height:32px;flex:0 0 32px;margin-inline-end:8px;vertical-align:-8px}
