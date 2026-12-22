@@ -2540,6 +2540,14 @@
   /* ---------- accounts: progress that follows the student ---------- */
   window.MNU_RENDER_TOPBAR = renderTopbar;
   window.MNU_PROGRESS_SNAPSHOT = function () { return progressSnapshot(); };
+  /* Marks the account no longer has: cleared on another device, so they go away here
+     too instead of being merged back up from this device's copy. */
+  window.MNU_PROGRESS_DROP = function (keys) {
+    if (!keys || !keys.length) return;
+    var changed = false;
+    keys.forEach(function (k) { if (st.marks[k]) { delete st.marks[k]; changed = true; } });
+    if (changed) { save(); render(); renderTopbar(); }
+  };
   window.MNU_APPLY_PROGRESS = function (p, replace) {
     if (!p) return;
     if (replace) {

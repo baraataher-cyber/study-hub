@@ -12,6 +12,7 @@
   var APPCHECK = window.MNU_APPCHECK_KEY || "";
   var SDK = "https://www.gstatic.com/firebasejs/11.8.0/";
   var LS_UID = "mnu-last-uid";
+  var LS_SYNCED = "mnu-synced-marks";
 
   var S = { user: null, auth: null, db: null, m: null, ready: false, error: null, timer: null, pending: null, appliedFor: null, mode: "in", busy: false, resolved: false, synced: null, profile: { nameAr: "", nameEn: "" } };
 
@@ -596,17 +597,21 @@
       if (S.appliedFor === u.uid) return;
       S.appliedFor = u.uid;
       try { localStorage.setItem(LS_UID, u.uid); } catch (e) {}
+      var acct = (p && p.marks && typeof p.marks === "object") ? p.marks : {};
       S.synced = {};
-      if (p && p.marks && typeof p.marks === "object") {
-        Object.keys(p.marks).forEach(function (k) { if (p.marks[k]) S.synced[k] = true; });
-      }
-      if (foreign) { applyCloud(p || {}, true); return; }
+      Object.keys(acct).forEach(function (k) { if (acct[k]) S.synced[k] = true; });
+      if (foreign) { applyCloud(p || {}, true); rememberSynced(u.uid); return; }
       if (!p) { pushLocal(); return; }
-      /* On a device that has signed in before, the account is the truth: a tick
-         cleared on another device is cleared here too, instead of being merged
-         back up from this device's old copy. A device that has never signed in
-         keeps its own ticks and sends them up. */
-      applyCloud(p, lastUid === u.uid);
+      /* Two different events, told apart by what the account held at the last sync:
+         a tick made on this device while it was signed out was never on the account,
+         so it is an add and goes up; a tick the account had and no longer has was
+         cleared somewhere else, so it goes away here too instead of coming back. */
+      var drop = readSynced(u.uid).filter(function (k) { return !acct[k]; });
+      if (drop.length && typeof window.MNU_PROGRESS_DROP === "function") {
+        try { window.MNU_PROGRESS_DROP(drop); } catch (e) {}
+      }
+      applyCloud(p, false);
+      rememberSynced(u.uid);
     });
   }
 
@@ -652,6 +657,21 @@
     }).catch(function () { return null; });
   }
 
+  /* What the account held at the last sync on this device. It is what lets a tick made
+     while signed out (an add) be told apart from a tick the account has lost (a delete)
+     after a sign-out and a sign-in on the same device. */
+  function readSynced(uid) {
+    if (!uid) return [];
+    try {
+      var j = JSON.parse(localStorage.getItem(LS_SYNCED) || "{}");
+      return (j && j.uid === uid && j.keys && j.keys.length) ? j.keys : [];
+    } catch (e) { return []; }
+  }
+  function rememberSynced(uid) {
+    if (!uid) return;
+    try { localStorage.setItem(LS_SYNCED, JSON.stringify({ uid: uid, keys: Object.keys(S.synced || {}) })); } catch (e) {}
+  }
+
   function write(snap) {
     if (!S.db || !S.user || !snap) return;
     var db = S.m.db;
@@ -673,6 +693,7 @@
     db.setDoc(db.doc(S.db, "mnuProgress", S.user.uid), body, { merge: true }).then(function () {
       S.synced = {};
       Object.keys(marks).forEach(function (k) { if (marks[k] === true) S.synced[k] = true; });
+      rememberSynced(S.user.uid);
     }).catch(function () {});
   }
 
