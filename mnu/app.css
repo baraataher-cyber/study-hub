@@ -1239,3 +1239,14 @@ html[data-theme="dark"] .sr-ico{background:rgba(59,91,75,.28);color:#CFE3D6}
   .home-top{grid-template-columns:minmax(0,1fr) minmax(240px,340px)}
   .ht-side{max-width:340px;justify-self:end;width:100%}
 }
+
+/* a laptop should not open a canyon between the card and the level strip */
+@media (min-width:900px){
+  .home-top{grid-template-columns:minmax(0,1fr) minmax(220px,280px);gap:var(--s5)}
+  .card.hero-exam{max-width:none}
+}
+/* narrow phones: the date and the venue stack instead of leaving a dot hanging */
+@media (max-width:400px){
+  .hero-exam .xe-meta{flex-direction:column;align-items:flex-start;gap:0}
+  .hero-exam .xe-sep{display:none}
+}
