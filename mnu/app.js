@@ -1072,8 +1072,7 @@
           if (x.p) bits.push(count(x.p, "page", ar));
           if (k[2]) bits.push(ar ? "ينزّل" : "downloads");
           return '<a class="card extra-card" href="' + href + '" target="_blank" rel="noopener"' + (k[2] && !isTxt ? " download" : "") + ">" +
-            "<span><b><bdi>" + esc(x.n) + "</bdi></b><i>" + bits.map(function (t) { return "<bdi>" + esc(t) + "</bdi>"; }).join(" · ") + "</i></span>" +
-            '<span class="chev">' + I.ext + "</span></a>";
+            "<span><b><bdi>" + esc(x.n) + "</bdi></b><i>" + bits.map(function (t) { return "<bdi>" + esc(t) + "</bdi>"; }).join(" · ") + "</i></span></a>";
         }).join("") + "</div>";
     }
     /* the Database page is read the night before the practical: the one file that

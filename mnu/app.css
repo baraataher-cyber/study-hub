@@ -1237,7 +1237,7 @@ html[data-theme="dark"] .sr-ico{background:rgba(59,91,75,.28);color:#CFE3D6}
 /* the level strip sits beside the card on a laptop, not stranded at the far edge */
 @media (min-width:900px){
   .home-top{grid-template-columns:minmax(0,1fr) minmax(240px,340px)}
-  .ht-side{max-width:340px;justify-self:end;width:100%}
+  .ht-side{max-width:340px;justify-self:start;width:100%}
 }
 
 /* a laptop should not open a canyon between the card and the level strip */
