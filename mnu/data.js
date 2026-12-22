@@ -556,13 +556,6 @@ const SUBJ_CONTENT = [
     "n": 3,
     "title": "Processes",
     "pdf": "/study-hub/mnu/files/os/Lecture03_Processes.pdf",
-    "sum": null
-   },
-   {
-    "d": 3,
-    "n": "3-4",
-    "title": "Lectures 3 and 4",
-    "pdf": "/study-hub/mnu/files/os/lec3-4.pdf",
     "sum": "/study-hub/mnu/files/os/lec3-4-summary.html"
    },
    {
