@@ -711,9 +711,9 @@
     var kindChip = '<span class="xe-kind">' + (isPrac ? (ar ? "عملي" : "Practical") : (ar ? "نهائي" : "Final")) + "</span>";
     var startsAt = cm ? rangeText(cm.start, cm.end) : T(e.time);
     var startsKnown = !!(cm || timeKnown(e));
-    var when = T(e.day) + " · <bdi>" + (startsKnown ? startsAt : (ar ? "الوقت لسه متعلنش" : "time not announced")) + "</bdi>";
+    var when = T(e.day) + " · <bdi>" + (startsKnown ? startsAt : (roomKnown ? (ar ? "الوقت لسه متعلنش" : "time not announced") : (ar ? "الوقت والقاعة لسه متعلنش" : "time and room not announced"))) + "</bdi>";
     var where = cm ? (ar ? "معمل " : "Lab ") + cm.lab + " · " + (ar ? "رقم " : "No. ") + cm.n
-      : (roomKnown ? T(e.room) : (ar ? "القاعة لسه متعلنش" : "room not announced"));
+      : (roomKnown ? T(e.room) : (startsKnown ? (ar ? "القاعة لسه متعلنش" : "room not announced") : ""));
     var sid = subjForExam(e), sObj = sid ? D.subjects.filter(function (x) { return x.id === sid; })[0] : null;
     return '<section class="card hero-exam" id="nextExamCard">' +
       '<div class="xe-head">' +
