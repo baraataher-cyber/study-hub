@@ -473,6 +473,7 @@
     Object.keys(top.e).forEach(function (k) { out[k] = top.e[k]; });
     out.when = top.when;
     out.committee = top.cm;
+    out.kind = D.exams.practical.indexOf(top.e) > -1 ? "practical" : "final";
     return out;
   }
   function subjForExam(e) {
@@ -706,7 +707,7 @@
     var d = daysAway(leftAt);
     var rel = d <= 0 ? (ar ? "النهارده" : "today") : d === 1 ? (ar ? "بكرة" : "tomorrow")
       : (ar ? "بعد " + digits(d) + " أيام" : "in " + digits(d) + " days");
-    var isPrac = D.exams.practical.indexOf(e) > -1;
+    var isPrac = e.kind ? e.kind === "practical" : D.exams.practical.indexOf(e) > -1;
     var kindChip = '<span class="xe-kind">' + (isPrac ? (ar ? "عملي" : "Practical") : (ar ? "نهائي" : "Final")) + "</span>";
     var startsAt = cm ? rangeText(cm.start, cm.end) : T(e.time);
     var startsKnown = !!(cm || timeKnown(e));
@@ -1028,8 +1029,8 @@
   /* The OS oral, as his class announcement put it: three named lectures, the
      question bank, and true/false in place of multiple choice. */
   var OS_ORAL = {
-    ar: "الشفوي بكرة: Threads، وCPU Scheduling، وProcess Synchronization. بنك الأسئلة هو اللي تذاكره، والاختيارات ممكن تيجي صح/غلط بدل اختيار من متعدد.",
-    en: "Tomorrow's oral: Threads, CPU Scheduling and Process Synchronization. The question bank is what to study, and the choices may come as true/false instead of multiple choice."
+    ar: "بكرة الامتحان جزئين: العملي على السكاشن، والشفوي على محاضرة Threads ومحاضرة CPU Scheduling ومحاضرة Process Synchronization. بنك الأسئلة هو اللي بيتذاكر، والاختيارات ممكن تيجي صح وغلط.",
+    en: "Tomorrow's exam has two parts: the practical on the sections, and the oral on Threads, CPU Scheduling and Process Synchronization. The question bank is what to study, and the choices may come as true/false."
   };
 
   function viewSubject(id) {
@@ -1145,7 +1146,7 @@
           '<button class="btn btn-sm" data-go="models">' + I.layers + " " + (ar ? "موديلات الامتحان" : "Exam models") + "</button>" +
           '<button class="btn btn-sm" data-go="web">' + I.code + " " + (ar ? "برمجة الويب العملي" : "Web practical") + "</button>" +
           '<button class="btn btn-sm" data-go="concepts">' + I.book + " HTML &amp; CSS</button>" : "") + "</div>" +
-      (s.id === "os" ? '<div class="card oral-note"><span class="on-k">' + (ar ? "نطاق الشفوي" : "ORAL SCOPE") + "</span><p>" + T(OS_ORAL) + "</p></div>" : "") +
+      (s.id === "os" ? '<div class="card oral-note"><span class="on-k">' + (ar ? "امتحان بكرة" : "TOMORROW'S EXAM") + "</span><p>" + T(OS_ORAL) + "</p></div>" : "") +
       '<div class="card prog"><div class="prog-line"><b>' + (ar
         ? "خلصت " + digits(doneOf(s)) + " من " + digits(L2.length + S.length) + " — " + digits(L2.length) + " ملفات محاضرات و" + digits(S.length) + " سكاشن"
         : digits(doneOf(s)) + " of " + digits(L2.length + S.length) + " done — " + digits(L2.length) + " lecture files and " + digits(S.length) + (S.length === 1 ? " section" : " sections")) + '</b></div><div class="bar"><i style="width:' + pctOf(s) + '%"></i></div></div>' +
