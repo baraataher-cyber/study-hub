@@ -1138,7 +1138,7 @@
           '<button class="btn btn-sm" data-go="concepts">' + I.book + " HTML &amp; CSS</button>" : "") + "</div>" +
       (s.id === "os" ? '<a class="card focus-list" href="/study-hub/mnu/files/os/os-practical-doctor-list.html?v=5">' +
         '<span class="fl-k">' + (ar ? "امتحان بكرة · من كلام الدكتور" : "TOMORROW'S EXAM · WHAT THE DOCTOR SAID") + "</span>" +
-        "<b>" + (ar ? "العملي — التسعة اللي الدكتور قال عليهم" : "The practical — the nine things the doctor named") + "</b>" +
+        "<b>" + (ar ? "العملي — اللي الدكتور قال عليه" : "The practical — what the doctor named") + "</b>" +
         '<span class="fl-topics">Process · Kill · File write/read · Thread · Semaphore · Paging</span>' +
         '<span class="fl-go">' + (ar ? "افتح الصفحة ↗" : "Open the page ↗") + "</span></a>" : "") +
       (s.id === "os" ? '<a class="card doc-site" href="https://ali-aahmed.github.io/OperatingSystemsLab/" target="_blank" rel="noopener">' +
@@ -1554,6 +1554,14 @@
   function listExams() {
     return D.exams.practical.concat(D.exams.final).filter(function (e) { return e.listKey; });
   }
+  /* only a list whose exam is still ahead can feed the countdown */
+  function examAhead(key) {
+    var all = D.exams.practical.concat(D.exams.final);
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].listKey === key) return examWhen(all[i]) > Date.now();
+    }
+    return false;
+  }
   function listCounts() {
     var out = {};
     if (!hasLists()) return out;
@@ -1596,7 +1604,7 @@
           '<span class="who-time">' + rangeText(r.start, r.end) + "</span>" +
           '<span class="who-exam">' + T(r.examName) + " · " + r.date + "</span>" +
           '<span class="who-name">' + esc(r.name) + "</span>" +
-          '<button class="who-use" data-pick="' + r.key + "|" + r.lab + "|" + r.start + "|" + r.n + '">' + (ar ? "استخدم الميعاد ده في العدّاد" : "Use this row's time in the countdown") + "</button>" +
+          (examAhead(r.key) ? '<button class="who-use" data-pick="' + r.key + "|" + r.lab + "|" + r.start + "|" + r.n + '">' + (ar ? "استخدم الميعاد ده في العدّاد" : "Use this row's time in the countdown") + "</button>" : "") +
           "</div>";
       }).join("") + "</div>";
     } else if (q) {
