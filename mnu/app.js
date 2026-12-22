@@ -1957,7 +1957,14 @@
   }
 
   /* ---------- render ---------- */
+  /* Where he was on each page he has already seen. Coming back from a subject
+     used to drop him at the top of the list he had just scrolled through. */
+  var SCROLL = {};
+  var paintedRoute = null;
   function render() {
+    var hereY = window.scrollY || window.pageYOffset || 0;
+    var samePage = paintedRoute === st.route;
+    if (paintedRoute && !samePage) SCROLL[paintedRoute] = hereY;
     var base = st.route.split("/")[0];
     /* the quiz is read in one sitting; the standing notice stays on the ordinary pages */
     document.body.classList.toggle("is-quiz", base === "quiz");
@@ -1981,7 +1988,12 @@
     if (window.MNU_XP_AFTER_RENDER) { try { window.MNU_XP_AFTER_RENDER(); } catch (e) {} }
     if (window.MNU_IDEAS_AFTER_RENDER) { try { window.MNU_IDEAS_AFTER_RENDER(); } catch (e) {} }
     if (window.MNU_QUIZ_AFTER_RENDER) { try { window.MNU_QUIZ_AFTER_RENDER(); } catch (e) {} }
-    window.scrollTo(0, 0);
+    /* a repaint of the page he is on keeps his place; a page he is coming back
+       to gets the place he left; a page he has not seen opens at the top */
+    var wantY = samePage ? hereY : (SCROLL[st.route] || 0);
+    paintedRoute = st.route;
+    window.scrollTo(0, wantY);
+    if (wantY > 0) requestAnimationFrame(function () { window.scrollTo(0, wantY); });
   }
 
   function go(route) { closePhoneMenu(); st.route = route; if (route.indexOf("subject/") === 0) st.lastSubject = route.split("/")[1]; save(); if (location.hash !== "#/" + route) location.hash = "#/" + route; else render(); }
@@ -2222,6 +2234,7 @@
     var h = (location.hash || "#/home").replace(/^#\/?/, "");
     return h || "home";
   }
+  try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
   window.addEventListener("hashchange", function () { st.route = routeFromHash(); render(); });
   var qp = new URLSearchParams(location.search || "");
   if (qp.get("lang") === "ar" || qp.get("lang") === "en") st.lang = qp.get("lang");
