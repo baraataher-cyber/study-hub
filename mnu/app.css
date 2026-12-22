@@ -472,7 +472,11 @@ html[data-theme="light"] .ed-status{background:#1E2024}
 .lec-card .mark{margin-inline-start:auto}
 /* a lecture whose summary is not written yet says so on the card, so the missing
    button is never a surprise after opening it */
-.lec-nosum{font-size:11px;line-height:14px;color:var(--faint);border:1px dashed var(--line);border-radius:999px;padding:var(--s1) var(--s2);flex:0 0 auto}
+/* the slot for a summary that is not up yet keeps the exact footprint of the
+   button it stands in for — same width, height, radius and place in the row —
+   so a row without a summary still lines up with every other row */
+.lec-links .lec-sum,.lec-links .lec-nosum{min-width:144px;justify-content:center;flex:0 0 auto}
+.lec-nosum{background:none;border:1px dashed var(--line);color:var(--faint);cursor:default;font-size:11px}
 .mark{display:inline-flex;align-items:center;gap:var(--s1);font-size:11px;line-height:12px;padding:var(--s1) var(--s2);border:1px solid var(--line);border-radius:999px;background:var(--card2);color:var(--muted);cursor:pointer;font-family:inherit;transition:background .12s,border-color .12s,color .12s}
 .mark:hover{border-color:var(--muted);color:var(--ink)}
 .mark .box{width:11px;height:11px;border:1px solid var(--line);border-radius:3px;display:grid;place-items:center;background:var(--card)}
@@ -638,6 +642,7 @@ html[data-theme="light"] .ed-status{background:#1E2024}
   /* tap targets >= 42px */
   .btn{height:auto;min-height:44px;padding:0 var(--s4);font-size:13px;border-radius:var(--rs)}
   .btn-sm{height:auto;min-height:44px;font-size:12px;padding:0 var(--s3);border-radius:8px}
+  .lec-links .lec-sum,.lec-links .lec-nosum{min-width:168px}
   .tab{min-height:44px;font-size:12px}
   .mark{min-height:44px;padding:0 var(--s3);font-size:12px}
   .who-form{gap:var(--s2)}

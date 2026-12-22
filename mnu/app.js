@@ -823,21 +823,21 @@
       var links = "";
       var lk = ' data-lec="' + s.id + '|L|' + l.n + '"';
       if (l.pdf) links += '<a class="btn btn-sm"' + lk + ' href="' + l.pdf + '" target="_blank" rel="noopener">PDF</a>';
-      if (l.sum) links += '<a class="btn btn-sm"' + lk + ' href="' + l.sum + '" target="_blank" rel="noopener">' + (ar ? "ملخص المحاضرة" : "Summary") + "</a>";
+      if (l.sum) links += '<a class="btn btn-sm lec-sum"' + lk + ' href="' + l.sum + '" target="_blank" rel="noopener">' + (ar ? "ملخص المحاضرة" : "Summary") + "</a>";
       /* the number on the card is the course's own lecture number, not the card's
          position: one card can cover two lectures, and the two must not drift */
       return '<div class="card lec-card"><div class="sc-top"><span class="kicker">' + (ar ? "محاضرة " : "LECTURE ") + "<bdi>" + pad(l.n) + "</bdi>" + '</span></div>' +
         "<h3><bdi>" + (l.title || (ar ? "محاضرة " : "Lecture ") + l.n) + "</bdi></h3>" +
-        '<div class="lec-links">' + links + (l.sum ? "" : '<span class="lec-nosum">' + (ar ? "الملخص لسه مش موجود" : "Summary not up yet") + "</span>") + markBtn(s.id, "L", l.n, ar) + "</div></div>";
+        '<div class="lec-links">' + links + (l.sum ? "" : '<span class="btn btn-sm lec-nosum">' + (ar ? "الملخص لسه مش موجود" : "Summary not up yet") + "</span>") + markBtn(s.id, "L", l.n, ar) + "</div></div>";
     }).join("");
     var secCards = S.map(function (x) {
       var links = "";
       var sk = ' data-lec="' + s.id + '|S|' + x.n + '"';
       if (x.pdf) links += '<a class="btn btn-sm"' + sk + ' href="' + x.pdf + '" target="_blank" rel="noopener">PDF</a>';
-      if (x.sum) links += '<a class="btn btn-sm"' + sk + ' href="' + x.sum + '" target="_blank" rel="noopener">' + (ar ? "ملخص السكشن" : "Summary") + "</a>";
+      if (x.sum) links += '<a class="btn btn-sm lec-sum"' + sk + ' href="' + x.sum + '" target="_blank" rel="noopener">' + (ar ? "ملخص السكشن" : "Summary") + "</a>";
       return '<div class="card lec-card"><div class="sc-top"><span class="kicker">' + (ar ? "سكشن " : "SECTION ") + pad(x.n) + '</span></div>' +
         "<h3><bdi>" + x.title + "</bdi></h3>" +
-        '<div class="lec-links">' + links + (x.sum ? "" : '<span class="lec-nosum">' + (ar ? "الملخص لسه مش موجود" : "Summary not up yet") + "</span>") + markBtn(s.id, "S", x.n, ar) + "</div></div>";
+        '<div class="lec-links">' + links + (x.sum ? "" : '<span class="btn btn-sm lec-nosum">' + (ar ? "الملخص لسه مش موجود" : "Summary not up yet") + "</span>") + markBtn(s.id, "S", x.n, ar) + "</div></div>";
     }).join("");
     var A = (typeof SUBJ_ASSETS !== "undefined" && SUBJ_ASSETS[s.id]) || { sections: [], solutions: [], other: [] };
     function assetGroup(key, title) {
