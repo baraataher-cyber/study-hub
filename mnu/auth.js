@@ -13,7 +13,7 @@
   var SDK = "https://www.gstatic.com/firebasejs/11.8.0/";
   var LS_UID = "mnu-last-uid";
 
-  var S = { user: null, auth: null, db: null, m: null, ready: false, error: null, timer: null, pending: null, appliedFor: null, mode: "in", busy: false, resolved: false, profile: { nameAr: "", nameEn: "" } };
+  var S = { user: null, auth: null, db: null, m: null, ready: false, error: null, timer: null, pending: null, appliedFor: null, mode: "in", busy: false, resolved: false, synced: null, profile: { nameAr: "", nameEn: "" } };
 
   /* Two name fields, one rule: show the one that matches the interface language,
      otherwise show whichever exists. Never transliterate. */
@@ -592,9 +592,17 @@
       if (S.appliedFor === u.uid) return;
       S.appliedFor = u.uid;
       try { localStorage.setItem(LS_UID, u.uid); } catch (e) {}
+      S.synced = {};
+      if (p && p.marks && typeof p.marks === "object") {
+        Object.keys(p.marks).forEach(function (k) { if (p.marks[k]) S.synced[k] = true; });
+      }
       if (foreign) { applyCloud(p || {}, true); return; }
       if (!p) { pushLocal(); return; }
-      applyCloud(p, false);
+      /* On a device that has signed in before, the account is the truth: a tick
+         cleared on another device is cleared here too, instead of being merged
+         back up from this device's old copy. A device that has never signed in
+         keeps its own ticks and sends them up. */
+      applyCloud(p, lastUid === u.uid);
     });
   }
 
@@ -643,15 +651,25 @@
   function write(snap) {
     if (!S.db || !S.user || !snap) return;
     var db = S.m.db;
+    /* A merge write adds keys but never removes them, so an unticked lecture used to
+       live on in the account and come back on the next load. Any mark this device had
+       synced and no longer has goes up as an explicit delete. */
+    var live = snap.marks || {};
+    var marks = {};
+    Object.keys(live).forEach(function (k) { if (live[k]) marks[k] = true; });
+    Object.keys(S.synced || {}).forEach(function (k) { if (!marks[k]) marks[k] = db.deleteField(); });
     var body = {
-      marks: snap.marks || {},
+      marks: marks,
       done: snap.done || {},
       labCodes: snap.labCodes || {},
       labLang: snap.labLang || "",
       lastSubject: snap.lastSubject || "",
       updatedAt: db.serverTimestamp()
     };
-    db.setDoc(db.doc(S.db, "mnuProgress", S.user.uid), body, { merge: true }).catch(function () {});
+    db.setDoc(db.doc(S.db, "mnuProgress", S.user.uid), body, { merge: true }).then(function () {
+      S.synced = {};
+      Object.keys(marks).forEach(function (k) { if (marks[k] === true) S.synced[k] = true; });
+    }).catch(function () {});
   }
 
   function queueSave(snap) {
