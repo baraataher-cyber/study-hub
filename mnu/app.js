@@ -1618,6 +1618,7 @@
     if (q && rows.length) {
       var shown = rows.slice(0, CAP);
       out = (rows.length > 1 ? '<div class="who-hint">' + (ar ? "دي الأسماء اللي طلعت من الكشوف — اختار اللي مطابق لاسمك بالظبط." : "These are the names the lists returned — pick the one that matches your name exactly.") + "</div>" : "") +
+        (!myToks.length && rows.length > 1 ? '<div class="who-hint warn">' + (ar ? "في أكتر من طالب بنفس الاسم الأول. الكارت مش بيقول أنهي واحد أنت، فبص على الاسم الكامل قبل ما تختار." : "More than one student shares that first name. The cards cannot tell which one is you, so read the full name before picking.") + "</div>" : "") +
         (rows.length > CAP ? '<div class="who-hint">' + (ar ? "ده أول " + CAP + " من " + rows.length + " اسم — كمّل اسمك عشان القايمة تقلّ." : "First " + CAP + " of " + rows.length + " names — add more of your name to narrow it.") + "</div>" : "") +
         '<div class="who-out">' + shown.map(function (r) {
         var picked = st.whoPick && st.whoPick.key === r.key && st.whoPick.n === r.n && st.whoPick.lab === r.lab && st.whoPick.start === r.start;

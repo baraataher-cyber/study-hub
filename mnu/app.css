@@ -573,6 +573,7 @@ html[data-theme="light"] .ed-status{background:#1E2024}
 .out-err{color:#a33;font-family:inherit;font-size:11px}
 .out-detail{margin-top:var(--s1);color:var(--muted);font-size:10px;font-family:"JetBrains Mono",ui-monospace,monospace}
 .note.warn{border-color:var(--gline);background:var(--gsoft);color:var(--green2)}
+.who-hint.warn{color:var(--tan,#B98A5A);border-color:var(--tan,#B98A5A)}
 .who-mine{flex:0 0 auto;font-size:11.5px;font-weight:600;color:#fff;background:var(--green2,#2F4A3D);border-radius:999px;padding:2px 9px;align-self:flex-start}
 .who-other{flex:0 0 auto;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 8px;align-self:flex-start}
 .who-row.mine{border-color:var(--green2,#2F4A3D)}
