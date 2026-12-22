@@ -151,6 +151,26 @@
   /* Under a day a whole-hour countdown stands still, so it counts hours and
      minutes, and under an hour it counts minutes. A day or more stays in days,
      counted on the calendar. */
+  /* One order everywhere: the earlier clock time first, whatever the row or the
+     data says. A range printed backwards is a range printed wrong. */
+  function hmMinutes(t) {
+    var m = /^(\d{1,2}):(\d{2})$/.exec(String(t || ""));
+    return m ? (+m[1]) * 60 + (+m[2]) : -1;
+  }
+  function hmEarly(a, b) {
+    if (!a) return b; if (!b) return a;
+    return hmMinutes(a) <= hmMinutes(b) ? a : b;
+  }
+  function hmLate(a, b) {
+    if (!a) return b; if (!b) return a;
+    return hmMinutes(a) >= hmMinutes(b) ? a : b;
+  }
+  function rangeText(a, b) {
+    if (!a) return "";
+    if (!b) return String(a);
+    return hmEarly(a, b) + " – " + hmLate(a, b);
+  }
+
   function leftFor(at, known, ar) {
     var ms = at - Date.now();
     if (ms <= 0) return ar ? "النهاردة" : "Today";
@@ -681,7 +701,11 @@
     var d = daysAway(leftAt);
     var rel = d <= 0 ? (ar ? "النهارده" : "today") : d === 1 ? (ar ? "بكرة" : "tomorrow")
       : (ar ? "بعد " + digits(d) + " أيام" : "in " + digits(d) + " days");
-    var when = T(e.day) + (leftKnown ? " · <bdi>" + (cm ? cm.start + (cm.end ? "–" + cm.end : "") : T(e.time)) + "</bdi>" : "");
+    var isPrac = D.exams.practical.indexOf(e) > -1;
+    var kindChip = '<span class="xe-kind">' + (isPrac ? (ar ? "عملي" : "Practical") : (ar ? "نهائي" : "Final")) + "</span>";
+    var startsAt = cm ? rangeText(cm.start, cm.end) : T(e.time);
+    var startsKnown = !!(cm || timeKnown(e));
+    var when = T(e.day) + " · <bdi>" + (startsKnown ? startsAt : (ar ? "الوقت لسه متعلنش" : "time not announced")) + "</bdi>";
     var where = cm ? (ar ? "معمل " : "Lab ") + cm.lab + " · " + (ar ? "رقم " : "No. ") + cm.n
       : (roomKnown ? T(e.room) : (ar ? "القاعة لسه متعلنش" : "room not announced"));
     var sid = subjForExam(e), sObj = sid ? D.subjects.filter(function (x) { return x.id === sid; })[0] : null;
@@ -689,7 +713,7 @@
       '<div class="xe-head">' +
         '<div class="xe-top"><span class="xe-k">' + (ar ? "امتحانك الجاي" : "YOUR NEXT EXAM") + '</span>' +
           '<span class="xe-day ec-left" data-left="' + leftAt + '" data-left-known="' + (leftKnown ? "1" : "0") + '">' + rel + "</span></div>" +
-        '<h2 class="xe-name">' + nameHTML(T(e.name)) + "</h2>" +
+        '<h2 class="xe-name">' + nameHTML(T(e.name)) + kindChip + "</h2>" +
         '<div class="xe-meta"><span>' + when + '</span><span class="xe-sep">·</span><span>' + where + "</span></div>" +
         '<div class="xe-foot"><button class="xe-link" data-go="exams">' + (ar ? "الجدول كله" : "The full schedule") + "</button></div>" +
       "</div>" +
@@ -861,7 +885,7 @@
       var c = cdExam(e, cm), past = endOf(e) <= nowMs, next = !!gWhen && e.date === gWhen;
       var badge = past ? (ar ? "مكتمل" : "Done") : next ? (ar ? "الجاي" : "Next up") : (ar ? "قادم" : "Upcoming");
       var label = next ? (ar ? "الوقت للامتحان" : "Time to exam") : (ar ? "لحد تاريخ الامتحان" : "Until exam date");
-      var showTime = cm ? ("<bdi>" + cm.start + (cm.end ? " – " + cm.end : "") + "</bdi>") : "<bdi>" + T(e.time) + "</bdi>";
+      var showTime = cm ? ("<bdi>" + rangeText(cm.start, cm.end) + "</bdi>") : "<bdi>" + T(e.time) + "</bdi>";
       var showRoom = cm ? ((ar ? "معمل " : "Lab ") + cm.lab) : T(e.room);
       var showSeat = cm ? String(cm.n) : (signedIn() ? e.seat : null);
       /* an exam whose time and room are not out yet: the card says the day once and
@@ -881,14 +905,14 @@
           (showSeat ? '<div class="fact"><div class="lbl">' + I.seat + " " + (ar ? "المقعد" : "Seat") + "</div><b>" + showSeat + "</b></div>" : "") +
           "</div>";
       }
-      if (cm) facts += '<div class="cm-line">' + (ar ? "مقعدك في الامتحان: معمل " : "Your committee from the list: Lab ") + cm.lab + " · " + (ar ? "رقم " : "No. ") + cm.n + " · " + cm.start + (cm.end ? " – " + cm.end : "") + "</div>";
+      if (cm) facts += '<div class="cm-line">' + (ar ? "مقعدك في الامتحان: معمل " : "Your committee from the list: Lab ") + cm.lab + " · " + (ar ? "رقم " : "No. ") + cm.n + " · " + rangeText(cm.start, cm.end) + "</div>";
       else if (e.listKey && signedIn()) facts += '<div class="cm-line muted">' + (ar ? "اختار اسمك من كشف المقاعد فوق عشان تشوف مقعدك في الامتحان ده." : "Pick your name in the seating list above to see your seat for this exam.") + "</div>";
       else if (e.listKey) facts += '<div class="cm-line muted">' + (ar ? "كشف المقاعد للطلبة المسجّلين — سجّل دخولك وشوف مقعدك." : "The seating list is for signed-in students — sign in to see your seat.") + "</div>";
       else if (timeUnknown) facts += '<div class="cm-line muted">' + (ar ? "أول ما الوقت والقاعة ينزلوا هيظهروا هنا على الكارت." : "Once the time and room are announced they show up here on this card.") + "</div>";
       return '<div class="card exam' + (past ? " done" : next ? " next" : "") + '">' +
         '<div class="top"><span class="date">' + I.cal + " " + T(e.day) + '</span><span class="badge">' + badge + "</span></div>" +
         "<h3>" + nameHTML(T(e.name)) + "</h3>" +
-        (timeUnknown ? '<div class="countdown">' + I.clock + " " + (ar ? "الامتحان" : "Exam") + '<span class="v">' + leftFor(examDateTime(e, cm).getTime(), false, ar) + "</span></div>" : "") +
+        (timeUnknown && !past ? '<div class="countdown">' + I.clock + " " + (ar ? "الامتحان" : "Exam") + '<span class="v">' + leftFor(examDateTime(e, cm).getTime(), false, ar) + "</span></div>" : "") +
         (!timeUnknown && c ? (function () {
           var showH = !!(cm || timeKnown(e));
           var bits = [];
@@ -1479,7 +1503,7 @@
   function examEndMs(e, row) {
     var day = e.date.slice(0, 10);
     var start = examDateTime(e, row).getTime();
-    var end = row && row.end ? row.end : null;
+    var end = row && row.end ? hmLate(row.start, row.end) : null;
     if (!end) {
       var m = /(\d{1,2}:\d{2})\s*[–—-]\s*(\d{1,2}:\d{2})/.exec(String((e.time && e.time.en) || ""));
       if (m) end = m[2];
@@ -1490,7 +1514,7 @@
   }
   function examDateTime(e, row) {
     var d = e.date.slice(0, 10);
-    var t = row && row.start ? row.start : (e.date.slice(11, 16) || "09:00");
+    var t = row && row.start ? hmEarly(row.start, row.end) : (e.date.slice(11, 16) || "09:00");
     return new Date(d + "T" + t + ":00+02:00");
   }
   function listExams() {
@@ -1535,7 +1559,7 @@
         return '<div class="who-row' + (picked ? " picked" : "") + '">' +
           '<span class="who-lab">' + (ar ? "معمل " : "Lab ") + r.lab + "</span>" +
           '<span class="who-num">' + (ar ? "رقم " : "No. ") + r.n + "</span>" +
-          '<span class="who-time">' + r.start + (r.end ? " – " + r.end : "") + "</span>" +
+          '<span class="who-time">' + rangeText(r.start, r.end) + "</span>" +
           '<span class="who-exam">' + T(r.examName) + " · " + r.date + "</span>" +
           '<span class="who-name">' + esc(r.name) + "</span>" +
           '<button class="who-use" data-pick="' + r.key + "|" + r.lab + "|" + r.start + "|" + r.n + '">' + (ar ? "استخدم الميعاد ده في العدّاد" : "Use this row's time in the countdown") + "</button>" +
@@ -2042,7 +2066,7 @@
       if (!next) return { t: T2({ en: "No upcoming exam on the schedule, so no room to show.", ar: "مفيش امتحان جاي في الجدول، فمفيش قاعة أقولها." }) };
       if (next.committee) {
         var cmm = next.committee;
-        return { t: T2({ en: "Your committee from the list: Lab " + cmm.lab + " · number " + cmm.n + " · " + cmm.start + (cmm.end ? "–" + cmm.end : "") + ".\n" + T(next.name) + ", " + T(next.day) + ".", ar: "مقعدك في الامتحان: معمل " + cmm.lab + " · رقم " + cmm.n + " · " + cmm.start + (cmm.end ? "–" + cmm.end : "") + ".\n" + T(next.name) + "، " + T(next.day) + "." }), acts: [openExams] };
+        return { t: T2({ en: "Your committee from the list: Lab " + cmm.lab + " · number " + cmm.n + " · " + rangeText(cmm.start, cmm.end) + ".\n" + T(next.name) + ", " + T(next.day) + ".", ar: "مقعدك في الامتحان: معمل " + cmm.lab + " · رقم " + cmm.n + " · " + rangeText(cmm.start, cmm.end) + ".\n" + T(next.name) + "، " + T(next.day) + "." }), acts: [openExams] };
       }
       return { t: T2({ en: "Next exam room: " + T(next.room) + (next.seat && signedIn() ? " · your seat: " + next.seat : "") + ".\n" + T(next.name) + ", " + T(next.day) + ", " + T(next.time) + ".", ar: "قاعة الامتحان الجاي: " + T(next.room) + (next.seat && signedIn() ? " · رقمك: " + next.seat : "") + ".\n" + T(next.name) + "، " + T(next.day) + "، " + T(next.time) + "." }), acts: [openExams] };
     }

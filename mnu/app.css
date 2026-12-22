@@ -1268,3 +1268,7 @@ html[data-theme="dark"] .sr-ico{background:rgba(59,91,75,.28);color:#CFE3D6}
   .lec-row .lr-links .btn{padding:0 12px}
   .lec-row .mark{order:4;flex:0 0 auto;margin-inline-start:0;padding:0 12px}
 }
+
+/* the kind of exam, said once on the home card: عملي or نهائي */
+.hero-exam .xe-kind{margin-inline-start:10px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;color:#3B5B4B;background:rgba(59,91,75,.10);vertical-align:middle;white-space:nowrap}
+html[data-theme="dark"] .hero-exam .xe-kind{color:#D6E6D9;background:rgba(214,230,217,.14)}
