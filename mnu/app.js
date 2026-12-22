@@ -581,9 +581,9 @@
       return '<button class="card subj-row" data-go="subject/' + s.id + '">' +
         '<span class="sr-ico">' + I.book + "</span>" +
         '<span class="sr-main"><b>' + T(s.name) + "</b><i>" + count(n.l, "lec", ar) + " · " + (n.sec ? count(n.sec, "sec", ar) + " · " : "") +
-          (fin ? (ar ? "مكتمل" : "complete") : d + "/" + tot + (ar ? " مكتمل" : " done")) +
+          (fin ? (ar ? "خلصت كلها" : "all done") : (ar ? "خلصت " + digits(d) + " من " + digits(tot) : digits(d) + " of " + digits(tot) + " done")) +
           (soonIds[s.id] ? ' <span class="sr-tag">' + (ar ? "امتحان قريب" : "exam soon") + "</span>" : "") + "</i></span>" +
-        '<span class="sr-pct' + (fin ? " done" : "") + '">' + (fin ? (ar ? "مكتمل" : "done") : pct + "%") + "</span>" +
+        '<span class="sr-pct' + (fin ? " done" : "") + '">' + digits(pct) + "%</span>" +
         '<span class="chev">' + I.chev + "</span></button>";
     }).join("");
     var exams = '<button class="card subj-row exam-row" data-go="exams"><span class="sr-ico">' + I.cal + '</span><span class="sr-main"><b>' + (ar ? "جدول الامتحانات" : "Exam schedule") + "</b><i>" + (ar ? "العملي والنهائي، وكشوف المقاعد" : "Practicals, finals and the seating lists") + '</i></span><span class="chev">' + I.chev + "</span></button>";
