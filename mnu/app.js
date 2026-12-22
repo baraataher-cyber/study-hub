@@ -241,7 +241,7 @@
       return '<button class="plan-item" data-go="models"><span class="plan-num">' + p.n + '</span><span><span class="plan-t">' + T(p.name) + '</span><br><span class="plan-s">' + T(p.topic) + "</span></span></button>";
     }).join("");
     document.getElementById("sidebar").innerHTML =
-      '<div class="brand">' + (isPhone() ? '<button class="icon-btn brand-menu" id="mnuMenuBtn" aria-label="' + (L2 === "ar" ? "القائمة" : "Menu") + '">' + I.menu + "</button>" : "") + '<div class="brand-mark">' + markSVG(false) + '</div><div><div class="brand-title">' + (L2 === "ar" ? "دافور" : "DAFOUR") + "</div></div></div>" +
+      '<div class="brand">' + (isPhone() ? '<button class="icon-btn brand-menu" id="mnuMenuBtn" aria-label="' + (L2 === "ar" ? "القائمة" : "Menu") + '">' + I.menu + "</button>" + '<span class="lv-slot" id="lvSlot">' + (window.MNU_XP_HEADER ? window.MNU_XP_HEADER() : "") + "</span>" : "") + '<div class="brand-mark">' + markSVG(false) + '</div><div><div class="brand-title">' + (L2 === "ar" ? "دافور" : "DAFOUR") + "</div></div></div>" +
       '<div class="uni"><b>' + T(D.uni) + "</b><span>" + T(D.faculty) + "</span></div>" +
       '<nav class="nav nav-main">' +
       navItem("home", "home", L2 === "ar" ? "الرئيسية" : "Home") +
@@ -376,14 +376,23 @@
     if (window.matchMedia("(max-width:700px)").matches) {
       var last = items[items.length - 1];
       document.getElementById("topbar").innerHTML = '<div class="crumbs"><span class="cur">' + T(last.t) + '</span></div>' +
-        '<div class="topbar-right">' + (window.MNU_XP_HEADER ? window.MNU_XP_HEADER() : "") +
+        '<div class="topbar-right">' +
         '<button class="ask-btn" id="askBtn" type="button" aria-label="' + (L() === "ar" ? "اسألني" : "Ask me") + '">' + I.chat + "</button></div>";
+      var lvSlot = document.getElementById("lvSlot");
+      if (lvSlot) lvSlot.innerHTML = window.MNU_XP_HEADER ? window.MNU_XP_HEADER() : "";
+      else {
+        /* resized into the phone layout after the sidebar was built: keep the level in the bar */
+        var trp = document.querySelector("#topbar .topbar-right");
+        if (trp) trp.insertAdjacentHTML("afterbegin", window.MNU_XP_HEADER ? window.MNU_XP_HEADER() : "");
+      }
       var mb = document.getElementById("mnuMenuBtn");
       if (mb) mb.onclick = openPhoneMenu;
       var abp = document.getElementById("askBtn");
       if (abp) abp.onclick = openAsk;
       return;
     }
+    var lvSlotW = document.getElementById("lvSlot");
+    if (lvSlotW) lvSlotW.innerHTML = "";
     document.getElementById("topbar").innerHTML =
       '<div class="crumbs">' + crumbs + "</div>" +
       '<div class="topbar-right">' +
