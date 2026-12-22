@@ -66,3 +66,9 @@ li.CodeMirror-hint-active{background:var(--gsoft);color:var(--green2)}
   .ed-body .CodeMirror-scroll{min-height:46vh}
   .CodeMirror-hints{font-size:13px;max-height:180px}
 }
+
+@media (max-width:520px){
+  /* A phone is narrow: at 13px the widest sample line runs past the pane and
+     gets clipped, so the editor drops to 11px, where the longest line fits. */
+  .ed-body .CodeMirror{font-size:11px;line-height:18px}
+}

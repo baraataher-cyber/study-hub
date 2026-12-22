@@ -1207,7 +1207,7 @@
   var LABKIT_P = null;
   function mountLabKit(id, ta, isHtml) {
     if (!LABKIT_P) LABKIT_P = new Promise(function (res) {
-      var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "labkit.css?v=3"; document.head.appendChild(l);
+      var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "labkit.css?v=4"; document.head.appendChild(l);
       var s2 = document.createElement("script"); s2.src = "labkit.js?v=2"; s2.onload = res; s2.onerror = res; document.head.appendChild(s2);
     });
     LABKIT_P.then(function () {
