@@ -1157,6 +1157,11 @@
         "<b>" + (ar ? "الشفوي — 84 سؤال بالتوضيح" : "The oral — 84 questions with explanations") + "</b>" +
         '<span class="bl-topics">Threads · CPU Scheduling · Process Synchronization</span>' +
         '<span class="bl-go">' + (ar ? "ذاكر الأسئلة ↗" : "Practise the questions ↗") + "</span></a>" : "") +
+      (s.id === "os" ? '<a class="card bank-link seat-link" href="/study-hub/mnu/files/os/os-practical-seating.html">' +
+        '<span class="bl-k">' + (ar ? "كشف الجلوس" : "SEATING") + "</span>" +
+        "<b>" + (ar ? "دور على اسمك في كشف العملي — 20 معمل" : "Find your seat in the practical list — 20 labs") + "</b>" +
+        '<span class="bl-topics">Lab 5-8 · 9:00 to 3:30 · 23 Dec</span>' +
+        '<span class="bl-go">' + (ar ? "افتح الكشف ↗" : "Open the list ↗") + "</span></a>" : "") +
       '<div class="section-head"><h2>' + (ar ? "السكاشن" : "SECTIONS") + "</h2></div>" + secBlock +
       extrasBlock;
   }
