@@ -1228,3 +1228,14 @@ html[dir="ltr"] .out .out-note{direction:ltr;text-align:left}
   .card.hero-exam{padding:20px;border-radius:16px}
   .hero-exam .xs-acts{flex-wrap:nowrap}
 }
+
+/* the subject row's icon: a quiet tinted square so it reads as an icon, never as
+   an empty box */
+.sr-ico{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:var(--gsoft);color:var(--green);border:0}
+.sr-ico svg{width:15px;height:15px;display:block;color:inherit;stroke:currentColor}
+html[data-theme="dark"] .sr-ico{background:rgba(59,91,75,.28);color:#CFE3D6}
+/* the level strip sits beside the card on a laptop, not stranded at the far edge */
+@media (min-width:900px){
+  .home-top{grid-template-columns:minmax(0,1fr) minmax(240px,340px)}
+  .ht-side{max-width:340px;justify-self:end;width:100%}
+}

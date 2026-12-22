@@ -682,13 +682,11 @@
     var sid = subjForExam(e), sObj = sid ? D.subjects.filter(function (x) { return x.id === sid; })[0] : null;
     return '<section class="card hero-exam" id="nextExamCard">' +
       '<div class="xe-head">' +
-        '<div class="xe-top"><span class="xe-k">' + (ar ? "امتحانك الجاي" : "YOUR NEXT EXAM") + '</span><span class="xe-day">' + rel + "</span></div>" +
+        '<div class="xe-top"><span class="xe-k">' + (ar ? "امتحانك الجاي" : "YOUR NEXT EXAM") + '</span>' +
+          '<span class="xe-day ec-left" data-left="' + leftAt + '" data-left-known="' + (leftKnown ? "1" : "0") + '">' + rel + "</span></div>" +
         '<h2 class="xe-name">' + nameHTML(T(e.name)) + "</h2>" +
         '<div class="xe-meta"><span>' + when + '</span><span class="xe-sep">·</span><span>' + where + "</span></div>" +
-        '<div class="xe-foot"><span class="ec-left" data-left="' + leftAt + '" data-left-known="' + (leftKnown ? "1" : "0") + '">' + leftFor(leftAt, leftKnown, ar) + "</span>" +
-          '<button class="xe-link" data-go="exams">' + (ar ? "الجدول كله" : "The full schedule") + "</button>" +
-          (sObj ? '<button class="xe-link" data-go="subject/' + sid + '">' + (ar ? "كل ملفات " + T(sObj.short) : "All " + T(sObj.short) + " files") + "</button>" : "") +
-        "</div>" +
+        '<div class="xe-foot"><button class="xe-link" data-go="exams">' + (ar ? "الجدول كله" : "The full schedule") + "</button></div>" +
       "</div>" +
       study +
       "</section>";
