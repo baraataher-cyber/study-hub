@@ -499,7 +499,7 @@
     });
     /* the nearest exam's subject only holds the card while it still has work
        left; once it is finished the card moves to the next subject that has any */
-    var pick = first || firstAny;
+    var pick = first;
     if (!pick) {
       /* nothing left anywhere: say so instead of dropping the card */
       return '<section class="card plan-card" id="planCard"><div class="plan-done">' +
