@@ -572,6 +572,10 @@
     var was = S.user;
     S.user = u || null;
     paint();
+    /* The delete path may only ever remove marks this account actually had, so the
+       list of known marks is dropped the moment the account changes and rebuilt
+       from the account itself. */
+    if (!was || !u || was.uid !== u.uid) S.synced = {};
     if (!u) { S.appliedFor = null; notifySeats(); return; }
     if (was && was.uid !== u.uid) S.appliedFor = null;
     if (!was) {
