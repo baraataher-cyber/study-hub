@@ -1154,3 +1154,48 @@ html[dir="ltr"] .out .out-note{direction:ltr;text-align:left}
 /* progress: one sentence, then the bar under it */
 .prog-line{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2);font-size:13px;margin-bottom:var(--s2)}
 .prog-line span{color:var(--muted)}
+
+/* ---------- home: the first viewport is composed, not stacked ----------
+   Level 1 = the exam card (one dominant surface). The study step and the level
+   are lines on the page ground, not cards, so nothing competes with the exam. */
+.home-lede{margin:var(--s1) 0 0;font-size:13px;color:var(--muted);line-height:20px}
+.home-top{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3);margin-top:var(--s4)}
+.ht-main{display:flex;flex-direction:column;gap:var(--s2);min-width:0}
+.card.hero-exam{margin:0;padding:var(--s4);display:flex;flex-direction:column;gap:var(--s2);background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:none}
+.hero-exam .xe-k{font-size:11px;font-weight:600;color:var(--green)}
+.hero-exam .xe-name{font-size:24px;line-height:1.3;font-weight:700;margin:0;color:var(--ink)}
+.hero-exam .xe-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.hero-exam .xe-sep{color:var(--faint)}
+.hero-exam .xe-left{display:flex;align-items:baseline;gap:var(--s2);margin-top:var(--s1)}
+.hero-exam .xe-left-k{font-size:11px;color:var(--faint)}
+.hero-exam .ec-left{font-size:14px;font-weight:600;color:var(--green);white-space:nowrap}
+.hero-exam .xe-cta{display:flex;align-items:center;justify-content:center;gap:var(--s2);width:100%;min-height:46px;margin-top:var(--s2);border:0;border-radius:14px;background:var(--green);color:#F3F5EE;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.hero-exam .xe-cta svg{width:16px;height:16px;flex:0 0 16px}
+.hero-exam .xe-link{align-self:center;margin-top:2px;padding:4px;background:none;border:0;color:var(--green);font-family:inherit;font-size:12.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px}
+.hero-exam .xe-empty{margin:0;font-size:13px;color:var(--ink2);line-height:20px}
+.study-line{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;padding:0 2px;font-size:12.5px;color:var(--ink2);line-height:20px}
+.study-line .sl-k{font-size:11px;color:var(--faint)}
+.study-line .sl-t{font-weight:600;color:var(--ink)}
+.study-line .sl-n{font-weight:400;color:var(--muted)}
+.study-line .sl-go,.study-line .sl-plan{background:none;border:0;padding:2px 0;color:var(--green);font-family:inherit;font-size:12.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px}
+.study-line .sl-plan{margin-inline-start:auto}
+.home-xp{margin-top:var(--s2)}
+.home-xp .xp-row{padding:0;margin:0;background:none;border:0;box-shadow:none}
+@media (min-width:900px){
+  .home-top{grid-template-columns:minmax(0,1.5fr) minmax(230px,.5fr);gap:var(--s6);align-items:start}
+  .card.hero-exam{max-width:620px}
+  .ht-side{padding-top:var(--s2)}
+}
+@media (max-width:700px){
+  .card.hero-exam{padding:var(--s3)}
+  .hero-exam .xe-name{font-size:21px;line-height:1.35}
+}
+
+/* ---------- subject page: the six fixes ---------- */
+/* the tick is the quietest thing in the row: no fill, no weight, at the end */
+.mark.quiet{background:transparent;border:0;box-shadow:none;border-radius:0;padding:2px 0;min-height:32px;color:var(--muted);font-size:11.5px;font-weight:400;gap:6px;order:9}
+.mark.quiet .box{width:16px;height:16px;border-radius:4px;border:1px solid var(--line);background:transparent;color:transparent}
+.mark.quiet.on{color:var(--green)}
+.mark.quiet.on .box{background:var(--green);border-color:var(--green);color:#F3F5EE}
+/* the meta on a file row keeps its own direction, so "49 KB" cannot flip to "KB 49" */
+.extra-card i{unicode-bidi:isolate}

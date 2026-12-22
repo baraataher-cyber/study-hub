@@ -231,9 +231,9 @@
     return d;
   }
   function pctOf(s) { var t = totalOf(s); return t ? Math.round(doneOf(s) / t * 100) : 0; }
-  function markBtn(sid, kind, n, ar) {
+  function markBtn(sid, kind, n, ar, quiet) {
     var on = isMarked(sid, kind, n);
-    return '<button class="mark' + (on ? " on" : "") + '" data-mark="' + kind + ":" + n + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+    return '<button class="mark' + (quiet ? " quiet" : "") + (on ? " on" : "") + '" data-mark="' + kind + ":" + n + '" aria-pressed="' + (on ? "true" : "false") + '">' +
       '<span class="box">' + (on ? I.check : "") + "</span><span>" + (on ? (ar ? "خلصت" : "Done") : (ar ? "علّم خلصت" : "Mark done")) + "</span></button>";
   }
   function navItem(route, icon, label, badge) {
@@ -614,31 +614,75 @@
     return '<section class="card plan-card nc" id="planCard">' + head + body + "</section>";
   }
   function nextExamCard(ar) {
-    var e = nextExam(ar);
-    if (!e) {
-      return '<div class="card exam-card" style="margin-top:var(--s5)">' +
-        '<div class="ec-top"><span class="goal-label">' + (ar ? "امتحانك الجاي" : "YOUR NEXT EXAM") + "</span></div>" +
-        '<p class="ec-empty">' + (ar ? "مفيش امتحانات قريبة مسجلة" : "No upcoming exams on the schedule") + "</p>" +
-        '<div class="ec-cta"><button class="btn btn-sm" data-go="exams">' + (ar ? "افتح الجدول" : "Open the schedule") + " " + I.arrow + "</button></div></div>";
+    if (!nextExam(ar)) {
+      return '<section class="card hero-exam" id="nextExamCard">' +
+        '<span class="xe-k">' + (ar ? "امتحانك القادم" : "YOUR NEXT EXAM") + "</span>" +
+        '<p class="xe-empty">' + (ar ? "مفيش امتحان جاي على الجدول دلوقتي." : "No upcoming exam on the schedule right now.") + "</p>" +
+        '<button class="xe-link" data-go="exams">' + (ar ? "عرض جدول الامتحانات" : "View the exam schedule") + "</button></section>";
     }
-    var cm = e.committee;
+    var e = nextExam(ar), cm = e.committee;
     var leftAt = (e.when || new Date(e.date).getTime());
     var leftKnown = !!(cm || timeKnown(e));
     var left = leftFor(leftAt, leftKnown, ar);
     var roomKnown = !!(cm || !/متعلنش|not announced/i.test(String((e.room && e.room.en) || "")));
     var when = T(e.day) + (leftKnown ? " · <bdi>" + (cm ? cm.start + (cm.end ? "–" + cm.end : "") : T(e.time)) + "</bdi>" : "");
-    var where = cm ? (ar ? "معمل " : "Lab ") + cm.lab + " · " + (ar ? "رقم " : "No. ") + cm.n
-      : (roomKnown ? T(e.room) : (leftKnown ? (ar ? "القاعة لسه متعلنش" : "room not announced") : (ar ? "لسه متعلنش" : "not announced")));
+    var where = cm ? (ar ? "معمل " : "Lab ") + cm.lab + " · " + (ar ? "رقم " : "No. ") + cm.n : (roomKnown ? T(e.room) : "");
     var sid = subjForExam(e), sObj = sid ? D.subjects.filter(function (s) { return s.id === sid; })[0] : null;
-    var cta = sObj ? '<button class="btn btn-primary btn-sm" data-go="subject/' + sid + '">' + (ar ? "افتح مادة " + T(sObj.short) : "Open the material") + " " + I.arrow + "</button>" : "";
-    return '<div class="card exam-card" style="margin-top:var(--s5)">' +
-      '<div class="ec-top"><span class="goal-label">' + (ar ? "امتحانك الجاي" : "YOUR NEXT EXAM") + '</span>' +
-        '<span class="ec-left" data-left="' + leftAt + '" data-left-known="' + (leftKnown ? "1" : "0") + '">' + left + "</span></div>" +
-      '<h2 class="ec-name">' + nameHTML(T(e.name)) + "</h2>" +
-      '<p class="ec-meta"><span>' + when + '</span><span class="ec-dot">·</span><span>' + where + "</span></p>" +
-      '<div class="ec-cta">' + cta +
-        '<button class="btn btn-sm" data-go="exams">' + (ar ? "الجدول كله" : "Full schedule") + " " + I.arrow + "</button>" +
-      "</div></div>";
+    var cta = sObj
+      ? '<button class="xe-cta" data-go="subject/' + sid + '">' + (ar ? "افتح مادة " + T(sObj.short) : "Open " + T(sObj.name)) + I.arrow + "</button>"
+      : '<button class="xe-cta" data-go="exams">' + (ar ? "افتح الجدول" : "Open the schedule") + I.arrow + "</button>";
+    return '<section class="card hero-exam" id="nextExamCard">' +
+      '<span class="xe-k">' + (ar ? "امتحانك القادم" : "YOUR NEXT EXAM") + "</span>" +
+      '<h2 class="xe-name">' + nameHTML(T(e.name)) + "</h2>" +
+      '<div class="xe-meta"><span>' + when + "</span>" + (where ? '<span class="xe-sep">·</span><span>' + where + "</span>" : "") + "</div>" +
+      '<div class="xe-left"><span class="xe-left-k">' + (ar ? "فاضل على الامتحان" : "TIME LEFT") + '</span><span class="ec-left" data-left="' + leftAt + '" data-left-known="' + (leftKnown ? "1" : "0") + '">' + left + "</span></div>" +
+      cta +
+      '<button class="xe-link" data-go="exams">' + (ar ? "عرض جدول الامتحانات" : "View the exam schedule") + "</button>" +
+      "</section>";
+  }
+
+  /* the study step under the exam card: one quiet line, never a second card */
+  function studyLine(ar) {
+    var ex = upcomingExams(), pick = null;
+    ex.forEach(function (x) {
+      if (pick) return;
+      var s = subjById(x.sid);
+      if (!s) return;
+      var items = unticked(s);
+      if (items.length) pick = { s: s, items: items };
+    });
+    if (!pick) return "";
+    var s = pick.s;
+    function crsNo(i) { return Number(i.d || String(i.n).split("-")[0]) || 0; }
+    var ordered = pick.items.slice().sort(function (a, b) {
+      if (a.kind !== b.kind) return a.kind === "L" ? -1 : 1;
+      return crsNo(a) - crsNo(b);
+    });
+    var one = ordered[0];
+    if (s.id === "os") {
+      var win = contentOf(s).lectures.slice().sort(function (a, b) { return crsNo(a) - crsNo(b); }).slice(-3)
+        .filter(function (l) { return !isMarked(s.id, "L", l.n); })
+        .map(function (l) { return { kind: "L", n: l.n, d: l.d, title: l.title, pdf: l.pdf }; });
+      if (win.length) one = win[0];
+    }
+    var combined = String(one.n).indexOf("-") > -1;
+    var kindWord = one.kind === "L" ? (ar ? (combined ? "محاضرات " : "محاضرة ") : (combined ? "Lectures " : "Lecture "))
+      : (ar ? "سكشن " : "Section ");
+    var title = combined ? "" : (one.title || "");
+    var href = one.pdf || one.sum || "";
+    return '<div class="study-line">' +
+      '<span class="sl-k">' + (ar ? "ذاكر دلوقتي" : "STUDY NOW") + "</span>" +
+      '<span class="sl-t">' + kindWord + "<bdi>" + esc(String(one.n)) + "</bdi>" + (title ? ' <span class="sl-n">· ' + esc(title) + "</span>" : "") + "</span>" +
+      (href ? '<button class="sl-go" data-open-file="' + href + '">' + (ar ? "افتح الملف" : "Open the file") + "</button>" : "") +
+      '<button class="sl-plan" data-go="subject/' + s.id + '">' + (ar ? "خطة " + T(s.short) : "The plan") + "</button>" +
+      "</div>";
+  }
+
+  /* the level strip: the existing values, drawn as a line on the page */
+  function xpStrip() {
+    var f = window.MNU_XP_HOME;
+    if (typeof f !== "function") return "";
+    return '<div class="home-xp">' + f() + "</div>";
   }
 
   function homeSections(ar) {
@@ -672,12 +716,21 @@
       return fb;
     }
     var retryBtn = '<div><button type="button" class="btn btn-sm" data-retry>' + (ar ? "إعادة المحاولة" : "Try again") + "</button></div>";
-    return '<h1 class="h">' + waveOnce() + esc(T(g)) + '</h1>' +
-      safe(function () { return nextExamCard(ar); },
-        '<div class="card ec"><div class="wk-msg">' + (ar ? "تعذر تحميل الامتحان الجاي" : "Could not load the next exam") + "</div>" + retryBtn + "</div>") +
+    /* the first viewport is composed, not stacked: greeting, the exam as the one
+       dominant surface, the study step as a line, the level as a line, then the way
+       into a subject. Everything else waits below it. */
+    return '<h1 class="h">' + waveOnce() + esc(T(g)) + "</h1>" +
+      '<p class="home-lede">' + (ar ? "جاهز تكمّل مذاكرتك؟" : "Ready to keep going?") + "</p>" +
+      '<div class="home-top"><div class="ht-main">' +
+        safe(function () { return nextExamCard(ar); },
+          '<div class="card hero-exam"><div class="wk-msg">' + (ar ? "تعذر تحميل الامتحان الجاي" : "Could not load the next exam") + "</div>" + retryBtn + "</div>") +
+        safe(function () { return studyLine(ar); }, "") +
+      '</div><div class="ht-side">' +
+        safe(function () { return xpStrip(); }, "") +
+      "</div></div>" +
+      safe(function () { return homeSections(ar); }, "") +
       safe(function () { return signInRow(ar); }, "") +
       safe(function () { return planCard(ar); }, "") +
-      safe(function () { return homeSections(ar); }, "") +
       safe(function () { return pickUpCard(ar); },
         '<div class="section-head"><h2>' + (ar ? "كمّل من حيث وقفت" : "CONTINUE WHERE YOU LEFT OFF") + "</h2></div>" +
         '<div class="card continue"><div class="cont-main"><h3>' + (ar ? "تعذر استرجاع آخر نشاط" : "Could not read your last activity") + "</h3>" +
@@ -938,12 +991,12 @@
           '<span class="ld-k">' + (ar ? "محاضرة " : "LECTURE ") + pad(l.n) + "</span>";
         lecDone.push('<div class="lec-done">' +
           (lrev ? '<a class="ld-main"' + lk + ' href="' + lrev + '" target="_blank" rel="noopener">' + lrow + "</a>" : '<span class="ld-main">' + lrow + "</span>") +
-          markBtn(s.id, "L", l.n, ar) + "</div>");
+          markBtn(s.id, "L", l.n, ar, true) + "</div>");
       } else {
         lecOpen.push('<div class="lec-row"><span class="lr-k">' + lkl + '</span>' +
           '<span class="lr-t"><bdi>' + lt + "</bdi></span>" +
           '<span class="lr-links">' + links + (l.sum ? "" : '<span class="lr-none">' + (ar ? "الملخص لسه مش موجود" : "Summary not up yet") + "</span>") + "</span>" +
-          markBtn(s.id, "L", l.n, ar) + "</div>");
+          markBtn(s.id, "L", l.n, ar, true) + "</div>");
       }
     });
     S.forEach(function (x) {
@@ -958,12 +1011,12 @@
           '<span class="ld-k">' + (ar ? "سكشن " : "SECTION ") + pad(x.n) + "</span>";
         secDone.push('<div class="lec-done">' +
           (srev ? '<a class="ld-main"' + sk + ' href="' + srev + '" target="_blank" rel="noopener">' + srow + "</a>" : '<span class="ld-main">' + srow + "</span>") +
-          markBtn(s.id, "S", x.n, ar) + "</div>");
+          markBtn(s.id, "S", x.n, ar, true) + "</div>");
       } else {
         secOpen.push('<div class="lec-row"><span class="lr-k">' + skl + '</span>' +
           '<span class="lr-t"><bdi>' + x.title + "</bdi></span>" +
           '<span class="lr-links">' + links + (x.sum ? "" : '<span class="lr-none">' + (ar ? "الملخص لسه مش موجود" : "Summary not up yet") + "</span>") + "</span>" +
-          markBtn(s.id, "S", x.n, ar) + "</div>");
+          markBtn(s.id, "S", x.n, ar, true) + "</div>");
       }
     });
     function doneBox(rows, kind, ar, total) {
@@ -1006,8 +1059,7 @@
           if (x.p) bits.push(count(x.p, "page", ar));
           if (k[2]) bits.push(ar ? "ينزّل" : "downloads");
           return '<a class="card extra-card" href="' + href + '" target="_blank" rel="noopener"' + (k[2] && !isTxt ? " download" : "") + ">" +
-            '<span class="ico">' + (isPdf ? I.file : I.book) + "</span>" +
-            "<span><b><bdi>" + esc(x.n) + "</bdi></b><i>" + esc(bits.join(" · ")) + "</i></span>" +
+            "<span><b><bdi>" + esc(x.n) + "</bdi></b><i>" + bits.map(function (t) { return "<bdi>" + esc(t) + "</bdi>"; }).join(" · ") + "</i></span>" +
             '<span class="chev">' + I.ext + "</span></a>";
         }).join("") + "</div>";
     }
@@ -1031,12 +1083,11 @@
           '<button class="btn btn-sm" data-go="models">' + I.layers + " " + (ar ? "موديلات الامتحان" : "Exam models") + "</button>" +
           '<button class="btn btn-sm" data-go="web">' + I.code + " " + (ar ? "برمجة الويب العملي" : "Web practical") + "</button>" +
           '<button class="btn btn-sm" data-go="concepts">' + I.book + " HTML &amp; CSS</button>" : "") + "</div>" +
-      '<div class="card prog"><div class="prog-line"><b>' + (ar ? "خلصت " + digits(doneOf(s)) + " من " + digits(L2.length + S.length) : digits(doneOf(s)) + " of " + digits(L2.length + S.length) + " done") + '</b><span>' + digits(pctOf(s)) + '%</span></div><div class="bar"><i style="width:' + pctOf(s) + '%"></i></div>' +
-      '<div class="prog-t">' + (ar ? "التقدّم ده بس اللي إنت علّمته بنفسك. علّم على أي محاضرة أو سكشن خلصته." : "This only counts what you tick yourself. Tick a lecture or a section when you finish it.") + "</div></div>" +
+      '<div class="card prog"><div class="prog-line"><b>' + (ar ? "خلصت " + digits(doneOf(s)) + " من " + digits(L2.length + S.length) : digits(doneOf(s)) + " of " + digits(L2.length + S.length) + " done") + '</b></div><div class="bar"><i style="width:' + pctOf(s) + '%"></i></div></div>' +
       subjTip(s, ar) +
       pinnedBlock +
-      '<div class="section-head"><h2>' + (ar ? "المحاضرات" : "LECTURES") + '</h2>' + (L2.length ? '<span class="meta">' + lectLabel + "</span>" : "") + "</div>" + lecBlock +
-      '<div class="section-head"><h2>' + (ar ? "السكاشن" : "SECTIONS") + '</h2>' + (S.length ? '<span class="meta">' + count(S.length, "sec", ar) + "</span>" : "") + "</div>" + secBlock +
+      '<div class="section-head"><h2>' + (ar ? "المحاضرات" : "LECTURES") + "</h2></div>" + lecBlock +
+      '<div class="section-head"><h2>' + (ar ? "السكاشن" : "SECTIONS") + "</h2></div>" + secBlock +
       extrasBlock;
   }
 
