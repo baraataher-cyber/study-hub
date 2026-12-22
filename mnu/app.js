@@ -6,6 +6,9 @@
   var LS = "mnu-hub-v1";
   var st = { theme: "light", lang: "ar", route: "home", concept: 0, model: "m8", step: 0, tab: "practical", wk: 0, wkDay: "", labTab: "html", done: { m8: [false, false, false], m9: [false, false, false] }, lab: null, marks: {}, lastMark: null, chatOpen: false, chat: [], whoQuery: "", whoPick: null, labLang: "", labCodes: {}, lastSubject: "", runOut: null, chatTyping: false, chatSeen: false };
   try { var saved = JSON.parse(localStorage.getItem(LS) || "{}"); Object.keys(saved).forEach(function (k) { st[k] = saved[k]; }); } catch (e) {}
+  /* the ask panel never opens itself: it was restored open on every visit once it
+     had been opened once, and on a phone it then covered the card underneath */
+  st.chatOpen = false;
   if (!st.marks || typeof st.marks !== "object") st.marks = {};
   if (!Array.isArray(st.chat)) st.chat = [];
   function save() { try { localStorage.setItem(LS, JSON.stringify({ theme: st.theme, lang: st.lang, concept: st.concept, model: st.model, step: st.step, tab: st.tab, done: st.done, lab: st.lab, marks: st.marks, lastMark: st.lastMark, chatOpen: st.chatOpen, chat: st.chat, labLang: st.labLang, labCodes: st.labCodes, lastSubject: st.lastSubject, chatSeen: st.chatSeen, planOpen: st.planOpen, wk: st.wk, wkDay: st.wkDay, welcomeSeen: st.welcomeSeen })); } catch (e) {}  if (window.MNUAUTH && window.MNUAUTH.queueSave) { try { window.MNUAUTH.queueSave(progressSnapshot()); } catch (e2) {} }  if (window.MNU_XP_TOUCH) { try { window.MNU_XP_TOUCH(); } catch (e3) {} } }
@@ -563,7 +566,7 @@
       ? (ar ? (combined ? "محاضرات " : "محاضرة ") : (combined ? "Lectures " : "Lecture "))
       : (ar ? "سكشن " : "Section ")) : "";
     var nextTitle = nextOne ? (combined ? "" : (nextOne.title || (kindWord + pad(nextOne.n)))) : "";
-    var nextKind = nextOne ? (kindWord + "<bdi>" + esc(String(combined ? nextOne.n : pad(nextOne.d || nextOne.n))) + "</bdi>") : "";
+    var nextKind = nextOne ? (kindWord + "<bdi>" + esc(String(combined ? nextOne.n : pad(nextOne.n))) + "</bdi>") : "";
     /* the date has to belong to the exam of the subject this card names, never to
        whichever exam happens to be nearest — the two can be different subjects */
     var pickExam = pick.x.e;
@@ -730,6 +733,30 @@
       "</div></div></div>";
   }
 
+  /* every practical in one list, so the page answers "when are all my practicals"
+     without a tab and without the week strip */
+  function practicalList(ar) {
+    var rows = D.exams.practical.slice().sort(function (a, b) { return examDateTime(a, committeeFor(a)) - examDateTime(b, committeeFor(b)); });
+    if (!rows.length) return "";
+    var body = rows.map(function (e) {
+      var sb = subjById(e.subjId);
+      var nm = sb ? T(sb.name) : T(e.name);
+      var listed = !!(e.listKey || committeeFor(e));
+      var timeKnown2 = !!committeeFor(e) || timeKnown(e);
+      var roomKnown2 = !!committeeFor(e) || !/متعلنش|not announced/i.test(String((e.room && e.room.en) || ""));
+      var state = listed ? (ar ? "كشف المقاعد منشور" : "Seating list published") : (ar ? "الكشف لسه مش منشور" : "Seating list not published");
+      var when = [];
+      if (timeKnown2) when.push(committeeFor(e) ? committeeFor(e).start : T(e.time));
+      if (roomKnown2) when.push(committeeFor(e) ? ((ar ? "معمل " : "Lab ") + committeeFor(e).lab) : T(e.room));
+      if (!when.length) when.push(ar ? "الوقت والقاعة لسه متعلنش" : "Time and room not announced");
+      return '<div class="pl-row"><span class="pl-date">' + esc(T(e.day)) + '</span>' +
+        '<span class="pl-main"><b>' + esc(nm) + '</b><span>' + esc(when.join(" · ")) + '</span></span>' +
+        '<span class="pl-state' + (listed ? " ok" : "") + '">' + esc(state) + '</span></div>';
+    }).join("");
+    return '<div class="card plist"><div class="pl-head"><span class="kicker">' + (ar ? "العملي كله" : "ALL PRACTICALS") + '</span>' +
+      '<h3>' + (ar ? "خمسة عملي، من أول واحد لآخر واحد" : "Every practical, in order") + '</h3></div>' + body + '</div>';
+  }
+
   function viewExams() {
     var ar = L() === "ar", list = D.exams[st.tab] || D.exams.practical;
     var nowMs = Date.now();
@@ -810,6 +837,7 @@
       '<h1 class="h">' + (ar ? "جدول الامتحانات" : "Exam schedule") + "</h1>" +
       '<p class="sub">' + (ar ? "مواعيد العملي والنهائي، مع عدّاد مباشر بتوقيت القاهرة." : "Practical and final dates, with a live countdown in Cairo time.") + "</p>" +
       strip + '<div class="tabs"><button class="tab' + (st.tab === "practical" ? " on" : "") + '" data-tab="practical">' + (ar ? "العملي" : "Practicals") + '<span class="pill">' + D.exams.practical.length + '</span></button><button class="tab' + (st.tab === "final" ? " on" : "") + '" data-tab="final">' + (ar ? "النهائي" : "Finals") + '<span class="pill">' + D.exams.final.length + "</span></button></div>" +
+      practicalList(ar) +
       (signedIn() ? whoCard(ar) : "") +
       '<div class="exam-grid">' + cards + "</div>" +
       (signedIn() ? "" : whoCard(ar));
@@ -1775,7 +1803,7 @@
       var inner = '<span class="wd-dow">' + names[dd.i][ar ? "ar" : "en"] + '</span><span class="wd-num">' + dd.dt.getUTCDate() + "</span>" +
         (has ? '<span class="wd-lbl">' + esc(lbl) + "</span>" : '<span class="wd-dash">—</span>');
       return has
-        ? '<button type="button" class="' + cls + '" data-wkday="' + dd.iso + '" aria-expanded="' + (st.wkDay === dd.iso ? "true" : "false") + '">' + inner + "</button>"
+        ? '<button type="button" class="' + cls + '" data-wkday="' + dd.iso + '" data-wkex="' + (dd.ex[0].kind === "final" ? "final" : "practical") + '">' + inner + "</button>"
         : '<div class="' + cls + '">' + inner + "</div>";
     }).join("");
     var sel = null;
@@ -2262,8 +2290,16 @@
     document.querySelectorAll("[data-wk]").forEach(function (b) {
       b.onclick = function () { st.wk = Number(b.getAttribute("data-wk")) || 0; st.wkDay = ""; save(); render(); };
     });
+    /* a day with an exam opens that exam on the schedule page; a day without one
+       is not a button at all, so no cell looks live and does nothing */
     document.querySelectorAll("[data-wkday]").forEach(function (b) {
-      b.onclick = function () { var iso = b.getAttribute("data-wkday"); st.wkDay = st.wkDay === iso ? "" : iso; save(); render(); };
+      b.onclick = function () {
+        st.wkDay = b.getAttribute("data-wkday");
+        st.tab = b.getAttribute("data-wkex") === "final" ? "final" : "practical";
+        save();
+        go("exams");
+        render();
+      };
     });
     document.querySelectorAll("[data-retry]").forEach(function (b) {
       b.onclick = function () { wkLast = null; render(); };

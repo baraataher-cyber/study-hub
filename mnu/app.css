@@ -1074,3 +1074,16 @@ html[data-theme="dark"] .lec-done:hover{background:rgba(255,255,255,.05)}
 .site-note[hidden]{display:none}
 .site-note-x{position:absolute;top:6px;inset-inline-end:8px;width:24px;height:24px;border:0;background:none;color:inherit;font-size:16px;line-height:1;cursor:pointer;opacity:.6}
 .site-note-x:hover{opacity:1}
+
+/* every practical in one list on the schedule page */
+.plist{margin-top:var(--s3);padding:var(--s3)}
+.pl-head{margin-bottom:var(--s2)}
+.pl-head h3{margin:2px 0 0;font-size:15px;font-weight:700}
+.pl-row{display:flex;align-items:center;gap:var(--s3);padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.pl-date{font-size:12px;color:var(--ink2);min-width:150px}
+.pl-main{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.pl-main b{font-size:14px;font-weight:700}
+.pl-main span{font-size:12px;color:var(--ink2)}
+.pl-state{font-size:11px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.pl-state.ok{color:var(--green);border-color:currentColor}
+@media(max-width:520px){.pl-date{min-width:0;width:100%}}
