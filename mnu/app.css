@@ -20,7 +20,7 @@
 html[data-theme="dark"]{
   --paper:#141812; --card:#1D2219; --card2:#232920; --card3:#232920; --inset:#232920;
   --line:#333B2F; --line2:#2A3126;
-  --ink:#EDEADE; --ink2:#C3C7B8; --muted:#93998A; --faint:#74796C;
+  --ink:#EDEADE; --ink2:#C3C7B8; --muted:#A9AE9F; --faint:#9AA08F;
   --green:#8FC0A0; --green2:#A5CFB4; --gsoft:#22302A; --gline:#33443B;
   --tan:#D9A96B; --tan-fill:#D9A96B; --tan-soft:#2B2418; --warn:#D9BE93; --bad:#E8A0A4;
   --shadow:0 1px 2px rgba(0,0,0,.3);
@@ -116,7 +116,7 @@ html[dir="rtl"] .sidebar{border-right:0;border-left:1px solid var(--line)}
 .foot{
   display:flex;justify-content:space-between;align-items:center;
   border-top:1px solid var(--line2);padding:var(--s3) var(--s8);font-size:10px;line-height:16px;
-  letter-spacing:.16em;color:var(--faint);max-width:1144px;
+  letter-spacing:.16em;color:var(--ink2);max-width:1144px;
   width:100%;margin:0 auto;
 }
 /* ---------- type ---------- */
@@ -894,7 +894,7 @@ html[dir="rtl"] .arw{transform:scaleX(-1)}
 .subj-row .sr-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .subj-row .sr-main b{font-size:13.5px;font-weight:600;color:var(--ink);line-height:19px}
 .subj-row .sr-main i{font-style:normal;font-size:11.5px;color:var(--muted);line-height:16px}
-.subj-row .sr-tag{display:inline-block;font-size:9.5px;line-height:14px;padding:0 4px;border-radius:999px;background:var(--tan-fill);color:var(--ink);white-space:nowrap;vertical-align:1px}
+.subj-row .sr-tag{display:inline-block;font-size:9.5px;line-height:14px;padding:0 4px;border-radius:999px;background:var(--tan-fill);color:#2A2013;white-space:nowrap;vertical-align:1px}
 .subj-row .sr-pct{font-size:11.5px;color:var(--muted);min-width:32px;text-align:center;flex:0 0 auto}
 .subj-row .sr-pct.done{color:var(--green);font-weight:600}
 .subj-row .chev{flex:0 0 auto;color:var(--faint)}
@@ -918,7 +918,7 @@ html[dir="rtl"] .arw{transform:scaleX(-1)}
 .wk-day.has:hover{border-color:var(--green)}
 .wk-day.today{border-color:var(--green);background:var(--gsoft)}
 .wk-day.on{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
-.wk-day .wd-dow{font-size:10px;color:var(--faint)}
+.wk-day .wd-dow{font-size:10px;color:var(--muted)}
 .wk-day .wd-num{font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;line-height:19px}
 .wk-day .wd-lbl{font-size:10px;line-height:13px;color:var(--muted);margin-top:auto}
 .wk-day .wd-dash{font-size:11px;color:var(--faint);margin-top:auto}
@@ -1000,9 +1000,9 @@ html[data-theme="dark"] .plan-card.nc{--nc-bg:#22302A;--nc-fg:var(--ink);box-sha
 .nc-file{display:flex;align-items:baseline;gap:var(--s2);margin:0 0 var(--s3);min-width:0}
 .nc-kind{font-size:11px;font-weight:600;color:var(--nc-fg);opacity:.72;flex:0 0 auto}
 .nc-name{font-size:14px;color:var(--nc-fg);flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.nc-go{display:flex;align-items:center;justify-content:center;gap:var(--s2);width:100%;min-height:56px;border:0;border-radius:16px;background:var(--nc-fg);color:var(--nc-bg);font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.24);transition:transform .08s ease,box-shadow .08s ease}
+.nc-go{display:flex;align-items:center;justify-content:center;gap:var(--s2);width:100%;min-height:56px;border:0;border-radius:16px;background:var(--nc-fg);color:var(--nc-bg);font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:background .12s ease}
 .nc-go svg{width:16px;height:16px;flex:0 0 16px}
-.nc-go:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.24)}
+.nc-go:active{filter:brightness(.97)}
 .nc-done{display:flex;align-items:center;justify-content:center;gap:var(--s2);width:100%;min-height:48px;margin-top:var(--s1);border:1px solid currentColor;border-radius:14px;background:transparent;color:var(--nc-fg);opacity:.9;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:opacity .12s}
 .nc-done:hover,.nc-done:active{opacity:1}
 .nc-more{display:block;width:100%;margin-top:var(--s1);padding:var(--s2) 0 0;border:0;border-top:1px solid rgba(243,245,238,.18);border-radius:0;background:none;color:var(--nc-fg);opacity:.72;font-family:inherit;font-size:12px;text-align:center;cursor:pointer}
@@ -1087,3 +1087,18 @@ html[data-theme="dark"] .lec-done:hover{background:rgba(255,255,255,.05)}
 .pl-state{font-size:11px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 8px;white-space:nowrap}
 .pl-state.ok{color:var(--green);border-color:currentColor}
 @media(max-width:520px){.pl-date{min-width:0;width:100%}}
+
+/* ---------- Arabic type system ----------
+   Arabic is cursive: positive tracking pulls the joins apart and negative tracking
+   collides them, so the Arabic root carries its own spacing and its own leading.
+   The Latin layer keeps the scale it was drawn for. */
+html[dir="rtl"] :is(h1,h2,h3,h4,h5,h6,p,span,b,strong,em,i,small,label,a,button,li,dt,dd,th,td,figcaption,cite,input,textarea,select,.badge,.pill,.tag,.chip,.kicker,.pl-state,.ns-when):not(.eyebrow):not(.eyebrow *){letter-spacing:normal !important}
+html[dir="rtl"] :is(h1,h2,h3,h4,h5,h6,.h,.badge,.pill,.tag,.chip,.kicker,.pl-state){line-height:1.6 !important}
+html[dir="rtl"] .subj-row .sr-tag{line-height:1.6 !important}
+
+/* every tap target reaches 44px without changing how anything looks */
+.lv-chip::after,.site-note-x::after,.brand-menu::after,.ask-btn::after,.wk-tab::after,.chat-send::after,.ed-tab::after{content:"";position:absolute;inset:-6px;border-radius:inherit}
+.lv-chip,.site-note-x,.brand-menu,.ask-btn,.wk-tab,.chat-send,.ed-tab{position:relative}
+.site-note-x{width:32px;height:32px;top:2px;font-size:18px}
+.wk-tab{min-height:28px}
+.chat-send{min-width:44px;min-height:44px}

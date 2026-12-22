@@ -418,7 +418,7 @@
       /* the labels belong to the page, not to the data: drawn with the view so a
          fresh visit never shows a list of numbers with nothing saying what they are */
       (signed
-        ? '<div class="lb-head"><span class="lb-rank">#</span><span class="lb-av"></span><span class="lb-name">' + esc(t("Student", "\u0627\u0644\u0637\u0627\u0644\u0628")) + '</span><span class="lb-lvl">' + esc(t("LVL", "\u0627\u0644\u0645\u0633\u062a\u0648\u0649")) + '</span><span class="lb-xp">XP</span></div>'
+        ? '<div class="lb-head"><span class="lb-rank">' + esc(t("#", "\u0631\u0642\u0645")) + '</span><span class="lb-name">' + esc(t("Student", "\u0627\u0644\u0637\u0627\u0644\u0628")) + '</span><span class="lb-lvl">' + esc(t("LVL", "\u0627\u0644\u0645\u0633\u062a\u0648\u0649")) + '</span><span class="lb-xp">' + esc(t("XP", "\u0627\u0644\u0646\u0642\u0627\u0637")) + '</span></div>'
         : "") +
       body +
       '<div class="xp-note">' + esc(t("XP comes from the time you actually study on the hub, every file you tick, and every model you finish.", "\u0627\u0644\u0646\u0642\u0627\u0637 \u0628\u062a\u0632\u064a\u062f \u0645\u0639 \u0627\u0644\u0648\u0642\u062a \u0627\u0644\u0644\u064a \u0628\u062a\u0630\u0627\u0643\u0631 \u0641\u064a\u0647 \u0639\u0644\u0649 \u0627\u0644\u0645\u0631\u0643\u0632\u060c \u0648\u0643\u0644 \u0645\u0644\u0641 \u0628\u062a\u0639\u0644\u0651\u0645\u0647\u060c \u0648\u0643\u0644 \u0645\u0648\u062f\u064a\u0644 \u0628\u062a\u062e\u0644\u0651\u0635\u0647.")) + "</div>";

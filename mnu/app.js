@@ -65,7 +65,8 @@
   function ring(pct, label, small) {
     return '<div class="ring' + (small ? " small" : "") + '" style="--p:' + pct + '"><div>' + label + "</div></div>";
   }
-  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  /* numbers are written as numbers: «محاضرة 4», not «محاضرة 04» */
+  function pad(n) { return String(n); }
   /* the Dafour mark itself lives in mark.js, one source for every page */
   function markSVG(onGreen) { return window.MNU_MARK_SVG(onGreen); }
   /* what a file really is, and whether tapping it opens or downloads it */
@@ -2173,6 +2174,17 @@
   /* The standing notice belongs to the home page only, and once a student closes
      it, it stays closed: a notice on every page makes a real defect look like the
      notice. */
+  /* A Latin « · » between two Arabic phrases reads as a foreign mark: the Arabic
+     page gets Arabic punctuation in every text node, and attributes are untouched. */
+  function arabicPunct(root) {
+    if (st.lang === "en" || !root) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+      var t = n.nodeValue;
+      if (t && t.indexOf(" \u00b7 ") > -1) n.nodeValue = t.split(" \u00b7 ").join("\u060c ");
+    }
+  }
+
   function paintNote() {
     var n = document.getElementById("siteNote");
     if (!n) return;
@@ -2215,6 +2227,7 @@
     else if (base === "quiz") v.innerHTML = (window.MNU_QUIZ_VIEW ? window.MNU_QUIZ_VIEW() : viewHome());
     else if (base === "subject") v.innerHTML = viewSubject(st.route.split("/")[1]);
     else v.innerHTML = viewHome();
+    arabicPunct(v);
     renderChat();
     wire();
     paintNote();
