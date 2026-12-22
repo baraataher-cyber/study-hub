@@ -581,9 +581,7 @@
           '<button class="nc-go"' + (fileHref ? ' data-open-file="' + fileHref + '"' : ' data-go="subject/' + s1.id + '"') + '>' + (ar ? "افتح الملف" : "Open the file") + " " + I.arrow + "</button>" +
           '<button class="nc-done" data-next-done="' + nextOne.kind + ":" + nextOne.n + '" data-next-subj="' + s1.id + '">' + (ar ? "خلصتها" : "I finished it") + "</button>"
         : '<div class="nc-file"><span class="nc-name">' + (ar ? "مفيش ملف فاضل في المادة دي" : "Nothing left in this subject") + "</span></div>") +
-      '<span class="nc-check" aria-hidden="true">' + I.check + "</span>" +
-      '<button class="plan-more nc-more" data-plan="toggle" aria-expanded="' + (open ? "true" : "false") + '">' +
-        (ar ? "خطة دراستك" : "Your study plan") + " · " + rest + " " + I.chev + "</button>";
+      '<span class="nc-check" aria-hidden="true">' + I.check + "</span>";
     var body = "";
     if (open) {
       var one = all[0];
@@ -735,6 +733,18 @@
   function viewExams() {
     var ar = L() === "ar", list = D.exams[st.tab] || D.exams.practical;
     var nowMs = Date.now();
+    /* the next exam sits above the tabs, whichever tab is open: a visitor should
+       never have to guess which tab holds the exam that is actually coming */
+    var nxAny = null;
+    D.exams.practical.concat(D.exams.final).forEach(function (e) {
+      var cm = committeeFor(e), t = examDateTime(e, cm).getTime();
+      if (examEndMs(e, cm) <= nowMs) return;
+      if (!nxAny || t < nxAny.t) nxAny = { e: e, cm: cm, t: t, k: D.exams.practical.indexOf(e) > -1 ? "practical" : "final" };
+    });
+    var strip = nxAny ? '<button type="button" class="card next-strip" data-tab="' + nxAny.k + '">' +
+      '<span class="ns-k">' + (ar ? "امتحانك الجاي" : "YOUR NEXT EXAM") + "</span>" +
+      '<span class="ns-main"><b>' + esc(T(nxAny.e.name)) + "</b><span>" + esc(T(nxAny.e.day)) + "</span></span>" +
+      '<span class="ns-when">' + leftFor(nxAny.t, !!(nxAny.cm || timeKnown(nxAny.e)), ar) + "</span></button>" : "";
     function endOf(x) { return examEndMs(x, committeeFor(x)); }
     list = list.slice().sort(function (x, y) {
       var ex = endOf(x), ey = endOf(y), px = ex <= nowMs, py = ey <= nowMs;
@@ -799,7 +809,7 @@
     return '<div class="eyebrow">' + (ar ? "مواعيد الامتحانات" : "ASSESSMENT CALENDAR") + "</div>" +
       '<h1 class="h">' + (ar ? "جدول الامتحانات" : "Exam schedule") + "</h1>" +
       '<p class="sub">' + (ar ? "مواعيد العملي والنهائي، مع عدّاد مباشر بتوقيت القاهرة." : "Practical and final dates, with a live countdown in Cairo time.") + "</p>" +
-      '<div class="tabs"><button class="tab' + (st.tab === "practical" ? " on" : "") + '" data-tab="practical">' + (ar ? "العملي" : "Practicals") + '<span class="pill">' + D.exams.practical.length + '</span></button><button class="tab' + (st.tab === "final" ? " on" : "") + '" data-tab="final">' + (ar ? "النهائي" : "Finals") + '<span class="pill">' + D.exams.final.length + "</span></button></div>" +
+      strip + '<div class="tabs"><button class="tab' + (st.tab === "practical" ? " on" : "") + '" data-tab="practical">' + (ar ? "العملي" : "Practicals") + '<span class="pill">' + D.exams.practical.length + '</span></button><button class="tab' + (st.tab === "final" ? " on" : "") + '" data-tab="final">' + (ar ? "النهائي" : "Finals") + '<span class="pill">' + D.exams.final.length + "</span></button></div>" +
       (signedIn() ? whoCard(ar) : "") +
       '<div class="exam-grid">' + cards + "</div>" +
       (signedIn() ? "" : whoCard(ar));
@@ -924,13 +934,17 @@
           '<div class="lec-links">' + links + (x.sum ? "" : '<span class="btn btn-sm lec-nosum">' + (ar ? "الملخص لسه مش موجود" : "Summary not up yet") + "</span>") + markBtn(s.id, "S", x.n, ar) + "</div></div>");
       }
     });
-    function doneBox(rows, kind, ar) {
+    function doneBox(rows, kind, ar, total) {
       if (!rows.length) return "";
-      var openD = st["doneOpen" + kind] === true;
+      /* the list starts open: a student should not have to open a row to find the
+         lectures, and the row counts what is ticked instead of calling it done */
+      var openD = st["doneOpen" + kind] !== false;
+      var ticked = ar ? ("علّمت خلصت " + digits(rows.length) + " من " + digits(total || rows.length) + " " + (kind === "L" ? "محاضرات" : "سكاشن"))
+        : (digits(rows.length) + " of " + digits(total || rows.length) + (kind === "L" ? " lectures" : " sections") + " ticked done");
       return '<div class="lec-done-box">' +
         '<button type="button" class="lec-done-head" data-done-toggle="' + kind + '" aria-expanded="' + (openD ? "true" : "false") + '">' +
           '<span class="ldh-i">' + I.check + "</span>" +
-          '<span class="ldh-t">' + (ar ? "مكتمل" : "Completed") + " · " + count(rows.length, kind === "L" ? "lec" : "sec", ar) + "</span>" +
+          '<span class="ldh-t">' + ticked + "</span>" +
           '<span class="ldh-x">' + (openD ? (ar ? "اخفي" : "Hide") : (ar ? "اعرض" : "Show")) + "</span>" +
           '<span class="chev' + (openD ? " up" : "") + '">' + I.chev + "</span></button>" +
         (openD ? '<div class="lec-done-list">' + rows.join("") + "</div>" : "") +
@@ -962,10 +976,10 @@
       assetGroup("extra", ar ? "قراءة إضافية" : "EXTRA READING") +
       (s.id === "db" ? "" : assetGroup("other", ar ? "ملخصات وصفحات وأدوات" : "SUMMARIES & PAGES"));
     var secBlock = S.length
-      ? (secOpen.length ? '<div class="grid-3">' + secOpen.join("") + "</div>" : "") + doneBox(secDone, "S", ar)
+      ? (secOpen.length ? '<div class="grid-3">' + secOpen.join("") + "</div>" : "") + doneBox(secDone, "S", ar, S.length)
       : '<div class="card empty-note">' + I.info + "<p>" + (ar ? "مفيش ملفات سكشن للمادة دي على الموقع لحد دلوقتي." : "No section files for this subject on the hub yet.") + "</p></div>";
     var lecBlock = L2.length
-      ? (lecOpen.length ? '<div class="grid-3">' + lecOpen.join("") + "</div>" : "") + doneBox(lecDone, "L", ar)
+      ? (lecOpen.length ? '<div class="grid-3">' + lecOpen.join("") + "</div>" : "") + doneBox(lecDone, "L", ar, L2.length)
       : '<div class="card empty-note">' + I.info + "<p>" + (ar ? "مفيش محاضرات مرفوعة للمادة دي." : "No lecture files for this subject yet.") + "</p></div>";
     return '<div class="eyebrow"><bdi>' + T(s.kicker) + "</bdi> · " + (ar ? "مادة" : "SUBJECT") + "</div>" +
       '<h1 class="h">' + T(s.name) + "</h1>" +
@@ -2124,6 +2138,31 @@
      used to drop him at the top of the list he had just scrolled through. */
   var SCROLL = {};
   var paintedRoute = null;
+  /* The standing notice belongs to the home page only, and once a student closes
+     it, it stays closed: a notice on every page makes a real defect look like the
+     notice. */
+  function paintNote() {
+    var n = document.getElementById("siteNote");
+    if (!n) return;
+    var off = false;
+    try { off = localStorage.getItem("mnu-note-off") === "1"; } catch (e) { off = false; }
+    var show = !off && st.route === "home";
+    n.hidden = !show;
+    if (!show) return;
+    if (!n.querySelector(".site-note-x")) {
+      var x = document.createElement("button");
+      x.type = "button";
+      x.className = "site-note-x";
+      x.setAttribute("aria-label", "إغلاق التنبيه");
+      x.textContent = "\u00d7";
+      x.onclick = function () {
+        try { localStorage.setItem("mnu-note-off", "1"); } catch (e) {}
+        n.hidden = true;
+      };
+      n.appendChild(x);
+    }
+  }
+
   function render() {
     var hereY = window.scrollY || window.pageYOffset || 0;
     var samePage = paintedRoute === st.route;
@@ -2146,6 +2185,7 @@
     else v.innerHTML = viewHome();
     renderChat();
     wire();
+    paintNote();
     wireChatActs();
     ensureSeats();
     if (window.MNU_XP_AFTER_RENDER) { try { window.MNU_XP_AFTER_RENDER(); } catch (e) {} }

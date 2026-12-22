@@ -7,6 +7,11 @@
     head: "الموقع شغال عادي",
     body: "بنطوّر حاجات صغيرة في الخلفية، ممكن تلاقي حاجة اتحركت أو شكلها اتغير مؤقتًا. كمّل عادي، كل حاجة بترجع مكانها."
   };
+  /* The notice belongs to the home page only, where it can be closed for good
+     (the siteNote block in index.html, painted by paintNote in app.js). No other
+     page shows it: a notice on every page makes a real defect look like the
+     notice. */
+  if (true) return;
   if (!COPY.head || document.getElementById("siteNote")) return;
   /* Lecture summary pages and the quiz carry their own heading and are read in one
      sitting; the standing notice stays on the ordinary content pages only. */

@@ -1003,7 +1003,7 @@ html[data-theme="dark"] .plan-card.nc{--nc-bg:#22302A;--nc-fg:var(--ink);box-sha
 .nc-go{display:flex;align-items:center;justify-content:center;gap:var(--s2);width:100%;min-height:56px;border:0;border-radius:16px;background:var(--nc-fg);color:var(--nc-bg);font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.24);transition:transform .08s ease,box-shadow .08s ease}
 .nc-go svg{width:16px;height:16px;flex:0 0 16px}
 .nc-go:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.24)}
-.nc-done{display:block;width:100%;min-height:48px;margin-top:var(--s1);border:0;background:none;color:var(--nc-fg);opacity:.85;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:opacity .12s}
+.nc-done{display:flex;align-items:center;justify-content:center;gap:var(--s2);width:100%;min-height:48px;margin-top:var(--s1);border:1px solid currentColor;border-radius:14px;background:transparent;color:var(--nc-fg);opacity:.9;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:opacity .12s}
 .nc-done:hover,.nc-done:active{opacity:1}
 .nc-more{display:block;width:100%;margin-top:var(--s1);padding:var(--s2) 0 0;border:0;border-top:1px solid rgba(243,245,238,.18);border-radius:0;background:none;color:var(--nc-fg);opacity:.72;font-family:inherit;font-size:12px;text-align:center;cursor:pointer}
 html[data-theme="dark"] .nc-more{border-top-color:rgba(237,234,222,.14)}
@@ -1061,3 +1061,16 @@ html[data-theme="dark"] .lec-done:hover{background:rgba(255,255,255,.05)}
   .lec-done .mark{min-height:32px}
   .ld-main{padding:var(--s2) var(--s1)}
 }
+
+/* the next exam, above the tabs on the schedule page */
+.next-strip{display:flex;align-items:center;gap:var(--s3);width:100%;margin:var(--s3) 0 0;padding:12px 14px;text-align:start;border:1px solid var(--line);background:var(--gsoft);color:var(--ink);font-family:inherit;cursor:pointer;flex-wrap:wrap}
+.next-strip .ns-k{font-size:10px;letter-spacing:.08em;color:var(--green);font-weight:700}
+.next-strip .ns-main{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.next-strip .ns-main b{font-size:15px;font-weight:700}
+.next-strip .ns-main span{font-size:12px;color:var(--ink2)}
+.next-strip .ns-when{font-size:12px;font-weight:700;color:var(--green);white-space:nowrap}
+/* the standing notice: home only, and it can be closed */
+.site-note{position:relative}
+.site-note[hidden]{display:none}
+.site-note-x{position:absolute;top:6px;inset-inline-end:8px;width:24px;height:24px;border:0;background:none;color:inherit;font-size:16px;line-height:1;cursor:pointer;opacity:.6}
+.site-note-x:hover{opacity:1}

@@ -337,10 +337,16 @@
      a dead "level one, 0 XP" next to a sign-in button reads as unfinished. */
   window.MNU_XP_HEADER = function () {
     if (!S.uid) return "";
-    var xp = Math.max(S.xp, total()), lv = levelOf(xp);
-    return '<span class="lv-chip" data-lv-chip title="' + esc(t("Level ", "\u0627\u0644\u0645\u0633\u062a\u0648\u0649 ") + lv) + '">' +
+    var xp = Math.max(S.xp, total()), lv = levelOf(xp), pct = levelPct(xp);
+    var left = Math.max(0, levelNext(xp) - xp);
+    /* the chip carries the one number only the board had, and taps through to the
+       board where the rest of it lives */
+    var tip = t("Level " + num(lv) + (left ? " \u00b7 " + num(left) + " XP to level " + num(lv + 1) : ""),
+      "\u0627\u0644\u0645\u0633\u062a\u0648\u0649 " + num(lv) + (left ? " \u00b7 \u0628\u0627\u0642\u064a " + num(left) + " XP \u0644\u0644\u0645\u0633\u062a\u0648\u0649 " + num(lv + 1) : ""));
+    return '<button type="button" class="lv-chip" data-lv-chip data-go="board" title="' + esc(tip) + '" aria-label="' + esc(tip) + '">' +
       '<span class="lv-chip-t">' + esc(t("LEVEL", "\u0627\u0644\u0645\u0633\u062a\u0648\u0649")) + "</span>" +
-      "<b>" + num(lv) + "</b></span>";
+      "<b>" + num(lv) + "</b>" +
+      '<i class="lv-chip-bar" style="width:' + pct + '%"></i></button>';
   };
 
   window.MNU_XP_HOME = function () {
