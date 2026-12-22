@@ -475,7 +475,7 @@ html[data-theme="light"] .ed-status{background:#1E2024}
 /* the slot for a summary that is not up yet keeps the exact footprint of the
    button it stands in for — same width, height, radius and place in the row —
    so a row without a summary still lines up with every other row */
-.lec-links .lec-sum,.lec-links .lec-nosum{min-width:144px;justify-content:center;flex:0 0 auto}
+.lec-links .lec-sum,.lec-links .lec-nosum{min-width:160px;justify-content:center;flex:0 0 auto}
 .lec-nosum{background:none;border:1px dashed var(--line);color:var(--faint);cursor:default;font-size:11px}
 .mark{display:inline-flex;align-items:center;gap:var(--s1);font-size:11px;line-height:12px;padding:var(--s1) var(--s2);border:1px solid var(--line);border-radius:999px;background:var(--card2);color:var(--muted);cursor:pointer;font-family:inherit;transition:background .12s,border-color .12s,color .12s}
 .mark:hover{border-color:var(--muted);color:var(--ink)}
