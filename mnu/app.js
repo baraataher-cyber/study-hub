@@ -1159,7 +1159,8 @@
       '<div class="section-head"><h2>' + (ar ? "المحاضرات" : "LECTURES") + "</h2></div>" + lecBlock +
       (s.id === "os" ? '<a class="card bank-link" href="/study-hub/mnu/files/os/os-question-bank-6-8.html">' +
         '<span class="bl-k">' + (ar ? "بنك أسئلة الدكتور" : "THE DOCTOR'S QUESTION BANK") + "</span>" +
-        "<b>" + (ar ? "الشفوي: Threads وCPU Scheduling وProcess Synchronization — 84 سؤال بالتوضيح" : "The oral: Threads, CPU Scheduling and Process Synchronization — 84 questions with explanations") + "</b>" +
+        "<b>" + (ar ? "الشفوي — 84 سؤال بالتوضيح" : "The oral — 84 questions with explanations") + "</b>" +
+        '<span class="bl-topics">Threads · CPU Scheduling · Process Synchronization</span>' +
         '<span class="bl-go">' + (ar ? "ذاكر الأسئلة ↗" : "Practise the questions ↗") + "</span></a>" : "") +
       '<div class="section-head"><h2>' + (ar ? "السكاشن" : "SECTIONS") + "</h2></div>" + secBlock +
       extrasBlock;
