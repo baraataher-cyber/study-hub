@@ -417,7 +417,10 @@
           name: (ar() ? (v.nameAr || v.nameEn) : (v.nameEn || v.nameAr)) || ""
         });
       });
-      S.board = out; S.boardAt = Date.now(); S.loading = false;
+      /* an empty answer is not an answer: the first query can come back before the
+         session has settled, and trusting that for a minute is what leaves the
+         board saying nobody has points under a card that shows his level */
+      S.board = out; S.boardAt = out.length ? Date.now() : Date.now() - 55000; S.loading = false;
       paintBoard(true);
     }).catch(function () { S.loading = false; S.error = "board"; paintBoard(false); });
   }
