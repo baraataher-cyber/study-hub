@@ -350,6 +350,19 @@
   function boardRows() {
     var list = (S.board || []).slice();
     var me = S.uid;
+    /* The list is the shared mnuXp collection, so a student is only on it once
+       their record has been written there. Until that write lands the card above
+       shows a level the list says does not exist, so his own row is drawn from
+       the same numbers the card uses, and the list can never disagree with it. */
+    if (me) {
+      var mine = Math.max(S.xp, total()), seen = false;
+      list = list.map(function (r) {
+        if (r.uid !== me) return r;
+        seen = true;
+        return { uid: r.uid, name: r.name, xp: Math.max(mine, r.xp) };
+      });
+      if (!seen) list.push({ uid: me, name: displayName(ar() ? "ar" : "en"), xp: mine });
+    }
     list.sort(function (a, b) {
       var la = levelOf(a.xp), lb = levelOf(b.xp);
       if (lb !== la) return lb - la;
@@ -361,19 +374,20 @@
 
   window.MNU_XP_VIEW = function () {
     var signed = !!S.uid;
+    var rows = signed && !(S.loading && !S.board) ? boardRows() : "";
     var body = !signed
       ? '<div class="card xp-empty">' + esc(t("Sign in to see the board and start collecting XP.", "\u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644\u0643 \u0639\u0634\u0627\u0646 \u062a\u0634\u0648\u0641 \u0627\u0644\u0644\u0648\u062d\u0629 \u0648\u062a\u0628\u062f\u0623 \u062a\u062c\u0645\u0639 \u0646\u0642\u0627\u0637.")) +
           '<button type="button" class="btn btn-primary btn-sm xp-signin" onclick="if(window.MNUAUTH)window.MNUAUTH.open()">' + esc(t("Sign in", "\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644")) + "</button></div>"
       : (S.loading && !S.board
         ? '<div class="lb-list" data-lb>' + skeleton() + "</div>"
-        : (S.board && S.board.length
-          ? '<div class="lb-list" data-lb>' + boardRows() + "</div>"
+        : (rows
+          ? '<div class="lb-list" data-lb>' + rows + "</div>"
           : '<div class="card xp-empty">' + esc(t("No XP on the board yet.", "\u0644\u0633\u0651\u0647 \u0645\u062d\u062f\u0634 \u062c\u0645\u0639 \u0646\u0642\u0627\u0637.")) + "</div>"));
     return '<div class="eyebrow">' + esc(t("PROGRESS", "\u0627\u0644\u062a\u0642\u062f\u0645")) + "</div>" +
       '<h1 class="h">' + esc(t("Progress board", "\u0644\u0648\u062d\u0629 \u0627\u0644\u062a\u0642\u062f\u0645")) + "</h1>" +
       '<p class="sub">' + esc(t("Sorted by level, then XP. Only the name you saved shows.", "\u0627\u0644\u062a\u0631\u062a\u064a\u0628 \u0628\u0627\u0644\u0645\u0633\u062a\u0648\u0649 \u062b\u0645 \u0627\u0644\u0646\u0642\u0627\u0637. \u0628\u064a\u0638\u0647\u0631 \u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0644\u064a \u062d\u0641\u0638\u062a\u0647 \u0628\u0633.")) + "</p>" +
       (signed ? cardHTML({ board: true }) : "") +
-      (signed && S.board && S.board.length
+      (signed && rows
         ? '<div class="lb-head"><span class="lb-rank">#</span><span class="lb-av"></span><span class="lb-name">' + esc(t("Student", "\u0627\u0644\u0637\u0627\u0644\u0628")) + '</span><span class="lb-lvl">' + esc(t("LVL", "\u0627\u0644\u0645\u0633\u062a\u0648\u0649")) + '</span><span class="lb-xp">XP</span></div>'
         : "") +
       body +
