@@ -1261,9 +1261,9 @@ html[data-theme="dark"] .sr-ico{background:rgba(59,91,75,.28);color:#CFE3D6}
 .lec-done .mark{font-size:13px;min-height:40px}
 .lec-row{gap:var(--s3)}
 @media (max-width:520px){
-  .list-surface > .lec-row{padding:12px var(--s3)}
-  .lec-row .lr-t{flex:1 1 100%;order:0}
-  .lec-row .lr-k{order:0}
-  .lec-row .lr-links{order:1;flex-wrap:wrap}
-  .lec-row .mark{order:2;margin-inline-start:auto}
+  .list-surface > .lec-row{padding:12px var(--s3);row-gap:10px}
+  .lec-row .lr-k{order:1;flex:0 0 auto}
+  .lec-row .lr-t{order:2;flex:1 1 120px;min-width:0}
+  .lec-row .lr-links{order:3;flex:0 0 auto;flex-wrap:wrap}
+  .lec-row .mark{order:4;margin-inline-start:auto}
 }
