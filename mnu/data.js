@@ -576,7 +576,21 @@ const SUBJ_CONTENT = [
     "d": 6,
     "n": 7,
     "title": "Process Synchronization",
-    "pdf": "/study-hub/mnu/files/os/Lab06_OS_Semaphore.pdf",
+    "pdf": "/study-hub/mnu/files/os/Lecture06_Process_Synchronization.pdf",
+    "sum": null
+   },
+   {
+    "d": 7,
+    "n": 8,
+    "title": "Deadlocks (cover slide says Memory Management)",
+    "pdf": "/study-hub/mnu/files/os/Lecture07_Deadlocks.pdf",
+    "sum": null
+   },
+   {
+    "d": 8,
+    "n": 9,
+    "title": "Memory Management",
+    "pdf": "/study-hub/mnu/files/os/Lecture08_Main_Memory.pdf",
     "sum": null
    }
   ],
