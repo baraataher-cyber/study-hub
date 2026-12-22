@@ -1297,3 +1297,10 @@ html[data-theme="dark"] .hero-exam .xe-kind{color:#D6E6D9;background:rgba(214,23
 .card.doc-site .ds-k{font-size:12px;letter-spacing:.04em;color:var(--muted)}
 .card.doc-site b{font-size:15px;font-weight:600;line-height:1.5;color:var(--ink,#1F2A24)}
 .card.doc-site .ds-go{font-size:13px;color:var(--green2,#2F4A3D);margin-top:2px}
+
+/* The question bank page, right under the lectures it belongs to. */
+.card.bank-link{display:flex;flex-direction:column;gap:4px;padding:14px 16px;margin:var(--s2) 0 var(--s4);text-decoration:none;border-inline-start:3px solid var(--tan,#B98A5A)}
+.card.bank-link:hover{border-color:var(--green2,#2F4A3D)}
+.card.bank-link .bl-k{font-size:12px;letter-spacing:.04em;color:var(--muted)}
+.card.bank-link b{font-size:15px;font-weight:600;line-height:1.5;color:var(--ink,#1F2A24)}
+.card.bank-link .bl-go{font-size:13px;color:var(--green2,#2F4A3D);margin-top:2px}

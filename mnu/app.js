@@ -1157,6 +1157,10 @@
       subjTip(s, ar) +
       pinnedBlock +
       '<div class="section-head"><h2>' + (ar ? "المحاضرات" : "LECTURES") + "</h2></div>" + lecBlock +
+      (s.id === "os" ? '<a class="card bank-link" href="/study-hub/mnu/files/os/os-question-bank-6-8.html">' +
+        '<span class="bl-k">' + (ar ? "بنك أسئلة الدكتور" : "THE DOCTOR'S QUESTION BANK") + "</span>" +
+        "<b>" + (ar ? "المحاضرات 6 و7 و8 — 88 سؤال اختيار بالتوضيح" : "Lectures 6, 7 and 8 — 88 multiple-choice questions with explanations") + "</b>" +
+        '<span class="bl-go">' + (ar ? "ذاكر الأسئلة ↗" : "Practise the questions ↗") + "</span></a>" : "") +
       '<div class="section-head"><h2>' + (ar ? "السكاشن" : "SECTIONS") + "</h2></div>" + secBlock +
       extrasBlock;
   }
