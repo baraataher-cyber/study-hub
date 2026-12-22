@@ -960,3 +960,9 @@ html[dir="rtl"] .subj-row .chev svg,
 html[dir="rtl"] .extra-card .chev svg,
 html[dir="rtl"] .wide-card .chev svg,
 html[dir="rtl"] .concept-item .chev svg{transform:scaleX(-1)}
+
+/* the plan card when everything is ticked: the same shape, no button */
+.plan-done{display:flex;align-items:center;gap:var(--s3);padding:var(--s4);text-align:start}
+.plan-done .plan-ico{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--gsoft);color:var(--green);flex:0 0 28px}
+.plan-done b{display:block;font-size:14px;font-weight:500}
+.plan-done i{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:2px}

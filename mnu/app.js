@@ -500,7 +500,14 @@
     /* the nearest exam's subject only holds the card while it still has work
        left; once it is finished the card moves to the next subject that has any */
     var pick = first || firstAny;
-    if (!pick) return "";
+    if (!pick) {
+      /* nothing left anywhere: say so instead of dropping the card */
+      return '<section class="card plan-card" id="planCard"><div class="plan-done">' +
+        '<span class="plan-ico">' + I.check + '</span>' +
+        "<span><b>" + (ar ? "خطة دراستك" : "Your study plan") + "</b><i>" +
+        (ar ? "خلصت كل المحاضرات والسكاشن — مفيش حاجة فاضلة" : "Every lecture and section is ticked — nothing left") +
+        "</i></span></div></section>";
+    }
     var s1 = pick.s, items1 = pick.items;
     var all = items1.map(function (i) { return { i: i, s: s1 }; });
     var open = st.planOpen === true;
