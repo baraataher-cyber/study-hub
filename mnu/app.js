@@ -917,7 +917,9 @@
             if (ar && n === 1) return "<span>" + w + "</span>";
             return "<b>" + digits(n) + "</b><span>" + w + "</span>";
           }
-          if (c.d > 0) bits.push(unit(c.d, "day"));
+          /* under twenty-four hours the day word lies: fourteen hours left is not
+             "a day", and on exam eve the hours are what he needs */
+          if (c.d > 0 && c.mi >= 1440) bits.push(unit(c.d, "day"));
           else if (showH) {
             if (c.h > 0) {
               bits.push(unit(c.h, "hr"));
@@ -1590,6 +1592,27 @@
     }
     var q = st.whoQuery || "";
     var rows = q ? searchLists(q) : [];
+    /* the account carries his name and the page greets him by it, so the list
+       marks the rows that are his: several students share the first name, and
+       one tap on the wrong card hands him someone else's lab and seat */
+    var myToks = (function () {
+      try {
+        var prof = (window.MNUAUTH && window.MNUAUTH.profile) ? (window.MNUAUTH.profile() || {}) : {};
+        var nm = String(prof.nameAr || prof.nameEn || "").trim();
+        if (!nm && window.MNUAUTH && window.MNUAUTH.name) nm = String(window.MNUAUTH.name("ar") || "").trim();
+        var t = normAr(nm).split(" ").filter(function (x) { return x.length >= 2; });
+        return t.length >= 2 ? t : [];
+      } catch (e) { return []; }
+    })();
+    function isMine(r) {
+      if (!myToks.length) return false;
+      var nm = normAr(r.name);
+      for (var i = 0; i < myToks.length; i++) if (nm.indexOf(myToks[i]) < 0) return false;
+      return true;
+    }
+    if (rows.length > 1 && myToks.length) {
+      rows = rows.slice().sort(function (x, y) { return (isMine(y) ? 1 : 0) - (isMine(x) ? 1 : 0); });
+    }
     var out = "";
     var CAP = hasLatin(q) && !hasArabic(q) ? 12 : 30;
     if (q && rows.length) {
@@ -1598,7 +1621,9 @@
         (rows.length > CAP ? '<div class="who-hint">' + (ar ? "ده أول " + CAP + " من " + rows.length + " اسم — كمّل اسمك عشان القايمة تقلّ." : "First " + CAP + " of " + rows.length + " names — add more of your name to narrow it.") + "</div>" : "") +
         '<div class="who-out">' + shown.map(function (r) {
         var picked = st.whoPick && st.whoPick.key === r.key && st.whoPick.n === r.n && st.whoPick.lab === r.lab && st.whoPick.start === r.start;
-        return '<div class="who-row' + (picked ? " picked" : "") + '">' +
+        var mine = isMine(r);
+        return '<div class="who-row' + (picked ? " picked" : "") + (mine ? " mine" : "") + '">' +
+          (mine ? '<span class="who-mine">' + (ar ? "ده أنت" : "This is you") + "</span>" : (myToks.length ? '<span class="who-other">' + (ar ? "مش أنت" : "Not you") + "</span>" : "")) +
           '<span class="who-lab">' + (ar ? "معمل " : "Lab ") + r.lab + "</span>" +
           '<span class="who-num">' + (ar ? "رقم " : "No. ") + r.n + "</span>" +
           '<span class="who-time">' + rangeText(r.start, r.end) + "</span>" +
