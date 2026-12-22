@@ -473,8 +473,7 @@ html[data-theme="light"] .ed-status{background:#1E2024}
 /* a lecture whose summary is not written yet says so on the card, so the missing
    button is never a surprise after opening it */
 /* the slot for a summary that is not up yet keeps the exact footprint of the
-   button it stands in for — same width, height, radius and place in the row —
-   so a row without a summary still lines up with every other row */
+   button it stands in for, so a row without a summary still lines up */
 .lec-links .lec-sum,.lec-links .lec-nosum{min-width:160px;justify-content:center;flex:0 0 auto}
 .lec-nosum{background:none;border:1px dashed var(--line);color:var(--faint);cursor:default;font-size:11px}
 .mark{display:inline-flex;align-items:center;gap:var(--s1);font-size:11px;line-height:12px;padding:var(--s1) var(--s2);border:1px solid var(--line);border-radius:999px;background:var(--card2);color:var(--muted);cursor:pointer;font-family:inherit;transition:background .12s,border-color .12s,color .12s}
@@ -974,3 +973,75 @@ html[dir="rtl"] .concept-item .chev svg{transform:scaleX(-1)}
 .plan-done .plan-ico{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--gsoft);color:var(--green);flex:0 0 28px}
 .plan-done b{display:block;font-size:14px;font-weight:500}
 .plan-done i{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:2px}
+
+/* ---------- the one next-up card: bold, one unmistakable action, real motion ---------- */
+.plan-card.nc{--nc-bg:var(--green);--nc-fg:#F3F5EE;position:relative;background:var(--nc-bg);color:var(--nc-fg);border:0;border-radius:22px;padding:var(--s4) var(--s4) var(--s2);box-shadow:0 12px 26px rgba(28,44,36,.20)}
+html[data-theme="dark"] .plan-card.nc{--nc-bg:#22302A;--nc-fg:var(--ink);box-shadow:0 12px 26px rgba(0,0,0,.34)}
+.nc-top{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin:0 0 var(--s2)}
+.nc-k{font-size:10px;letter-spacing:.1em;font-weight:700;color:var(--nc-fg);opacity:.72}
+.nc-when{font-size:11px;font-weight:600;color:var(--nc-bg);background:var(--nc-fg);border-radius:999px;padding:3px var(--s2);line-height:18px;flex:0 0 auto}
+.nc-subj{font-size:21px;font-weight:700;color:var(--nc-fg);line-height:28px;margin:0 0 var(--s2)}
+.nc-file{display:flex;align-items:baseline;gap:var(--s2);margin:0 0 var(--s3);min-width:0}
+.nc-kind{font-size:11px;font-weight:600;color:var(--nc-fg);opacity:.72;flex:0 0 auto}
+.nc-name{font-size:14px;color:var(--nc-fg);flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nc-go{display:flex;align-items:center;justify-content:center;gap:var(--s2);width:100%;min-height:56px;border:0;border-radius:16px;background:var(--nc-fg);color:var(--nc-bg);font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.24);transition:transform .08s ease,box-shadow .08s ease}
+.nc-go svg{width:16px;height:16px;flex:0 0 16px}
+.nc-go:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.24)}
+.nc-done{display:block;width:100%;min-height:46px;margin-top:var(--s1);border:0;background:none;color:var(--nc-fg);opacity:.85;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:opacity .12s}
+.nc-done:hover,.nc-done:active{opacity:1}
+.nc-more{display:block;width:100%;margin-top:var(--s1);padding:var(--s2) 0 0;border:0;border-top:1px solid rgba(243,245,238,.18);border-radius:0;background:none;color:var(--nc-fg);opacity:.72;font-family:inherit;font-size:12px;text-align:center;cursor:pointer}
+html[data-theme="dark"] .nc-more{border-top-color:rgba(237,234,222,.14)}
+.nc-more .chev{vertical-align:-2px;display:inline-flex}
+.plan-card.nc .plan-body{background:var(--card);color:var(--ink);border-radius:14px;padding:var(--s3);margin-top:var(--s2)}
+.plan-card.nc .plan-body .plan-more{border:1px dashed var(--line);border-radius:12px;padding:var(--s2);color:var(--green);background:none;margin:var(--s2) 0 0;width:100%;opacity:1}
+/* the check lands on the card, the card holds, then the next item arrives */
+.nc-check{position:absolute;inset-inline:0;top:50%;display:none;justify-content:center;pointer-events:none;transform:translateY(-50%)}
+.nc-check svg{width:52px;height:52px;color:var(--nc-fg)}
+.plan-card.nc-finishing .nc-top,.plan-card.nc-finishing .nc-subj,.plan-card.nc-finishing .nc-file,
+.plan-card.nc-finishing .nc-go,.plan-card.nc-finishing .nc-done,.plan-card.nc-finishing .nc-more{opacity:0;transition:opacity .16s ease}
+.plan-card.nc-finishing{height:172px;overflow:hidden;transition:height .18s ease}
+.plan-card.nc-finishing .nc-check{display:flex;animation:ncPop .5s cubic-bezier(.2,.9,.3,1.4) both}
+@keyframes ncPop{0%{opacity:0;transform:translateY(-50%) scale(.55)}45%{opacity:1;transform:translateY(-50%) scale(1.08)}100%{opacity:1;transform:translateY(-50%) scale(1)}}
+.plan-card.nc-in{animation:ncIn .34s cubic-bezier(.2,.9,.3,1.12) both}
+@keyframes ncIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.plan-card.nc-out{animation:ncOut .22s ease-in forwards}
+@keyframes ncOut{to{opacity:0;transform:translateY(-14px)}}
+@media (prefers-reduced-motion: reduce){
+  .plan-card.nc-in,.plan-card.nc-out,.plan-card.nc-finishing .nc-check{animation:none}
+  .nc-go{box-shadow:none}
+}
+/* finished work: quiet, compact, secondary, and still opens the file */
+.lec-done-box{margin:0 0 var(--s3);background:rgba(59,91,75,.05);border-radius:14px;padding:var(--s1) var(--s2)}
+html[data-theme="dark"] .lec-done-box{background:rgba(255,255,255,.045)}
+.lec-done-head{display:flex;align-items:center;gap:var(--s2);width:100%;padding:var(--s2);background:none;border:0;font-family:inherit;cursor:pointer;text-align:start}
+.lec-done-head .ldh-i{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:rgba(59,91,75,.14);color:var(--green);flex:0 0 18px}
+html[data-theme="dark"] .lec-done-head .ldh-i{background:rgba(255,255,255,.10)}
+.lec-done-head .ldh-i svg{width:11px;height:11px}
+.lec-done-head .ldh-t{font-size:12px;color:var(--muted);flex:1 1 auto}
+.lec-done-head .ldh-x{font-size:11px;color:var(--faint)}
+.lec-done-head .chev{color:var(--faint);display:inline-flex;transition:transform .15s}
+.lec-done-head .chev.up{transform:rotate(90deg)}
+html[dir="rtl"] .lec-done-head .chev.up{transform:rotate(-90deg)}
+.lec-done-list{display:flex;flex-direction:column;gap:2px;padding:0 0 var(--s1)}
+.lec-done{display:flex;align-items:center;gap:var(--s1);border-radius:10px;min-width:0}
+.lec-done:hover{background:rgba(59,91,75,.07)}
+html[data-theme="dark"] .lec-done:hover{background:rgba(255,255,255,.05)}
+.ld-main{display:flex;align-items:baseline;gap:var(--s2);flex:1 1 auto;min-width:0;padding:var(--s2);text-decoration:none;color:var(--muted);cursor:pointer}
+.lec-done .ld-t{font-size:12px;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lec-done .ld-k{font-size:10px;color:var(--faint);flex:0 0 auto}
+.lec-done .mark{flex:0 0 auto;margin-inline-end:var(--s1);font-size:10px;padding:2px var(--s2);background:none;border-color:transparent;color:var(--faint)}
+.lec-done .mark.on{color:var(--green)}
+.lec-done .mark .box{border-color:var(--gline)}
+@media (min-width:900px){
+  .plan-card.nc{padding:var(--s5) var(--s5) var(--s3)}
+  .nc-subj{font-size:23px;line-height:30px}
+  /* a full-width bar across a thousand pixels reads as a form, not a button */
+  .nc-go{max-width:420px}
+  .nc-done{max-width:420px;text-align:center}
+}
+@media (max-width:700px){
+  .plan-card.nc{padding:var(--s4) var(--s3) var(--s2);border-radius:20px}
+  .nc-subj{font-size:19px;line-height:26px}
+  .lec-done .mark{min-height:32px}
+  .ld-main{padding:var(--s2) var(--s1)}
+}

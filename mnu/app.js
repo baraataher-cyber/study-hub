@@ -444,8 +444,8 @@
   }
   function unticked(s) {
     var c = contentOf(s), out = [];
-    c.lectures.forEach(function (l) { if (!isMarked(s.id, "L", l.n)) out.push({ kind: "L", n: l.n, title: l.title, pdf: l.pdf }); });
-    c.sections.forEach(function (x) { if (!isMarked(s.id, "S", x.n)) out.push({ kind: "S", n: x.n, title: x.title, pdf: x.pdf }); });
+    c.lectures.forEach(function (l) { if (!isMarked(s.id, "L", l.n)) out.push({ kind: "L", n: l.n, d: l.d, title: l.title, pdf: l.pdf }); });
+    c.sections.forEach(function (x) { if (!isMarked(s.id, "S", x.n)) out.push({ kind: "S", n: x.n, d: x.d, title: x.title, pdf: x.pdf }); });
     return out;
   }
   /* suggestions: only real files that are already on that subject page, tied to the
@@ -509,6 +509,24 @@
         "</i></span></div></section>";
     }
     var s1 = pick.s, items1 = pick.items;
+    /* the one item to open next: the first unticked for the nearest exam, except
+       OS, where the hub says the revision is on the last three lectures */
+    /* course order, not manifest order: a combined lecture sits at the end of the
+       manifest, and a card that jumps from 04 back to 03 reads as broken */
+    function crsNo(i) { return Number(i.d || String(i.n).split("-")[0]) || 0; }
+    var ordered = items1.slice().sort(function (a, b) {
+      if (a.kind !== b.kind) return a.kind === "L" ? -1 : 1;
+      return crsNo(a) - crsNo(b);
+    });
+    var nextOne = ordered[0] || null;
+    if (s1.id === "os") {
+      /* the hub says OS revision is the last three lectures; the window is fixed on
+         the course, so finishing one moves forward instead of back */
+      var win = contentOf(s1).lectures.slice().sort(function (a, b) { return crsNo(a) - crsNo(b); }).slice(-3)
+        .filter(function (l) { return !isMarked(s1.id, "L", l.n); })
+        .map(function (l) { return { kind: "L", n: l.n, d: l.d, title: l.title, pdf: l.pdf }; });
+      if (win.length) nextOne = win[0];
+    }
     var all = items1.map(function (i) { return { i: i, s: s1 }; });
     var open = st.planOpen === true;
     var nLec = all.filter(function (o) { return o.i.kind === "L"; }).length, nSec = all.length - nLec;
@@ -517,10 +535,34 @@
       : (ar
         ? "فاضل " + (nLec && nSec ? count(nLec, "lec", true) + " و" + count(nSec, "sec", true) : count(nLec || nSec, nLec ? "lec" : "sec", true))
         : all.length + (nLec && nSec ? " lectures and sections left" : (nLec ? (nLec === 1 ? " lecture left" : " lectures left") : (nSec === 1 ? " section left" : " sections left"))));
-    var head = '<button class="plan-toggle" data-plan="toggle" aria-expanded="' + (open ? "true" : "false") + '">' +
-      '<span class="plan-ico">' + I.check + "</span>" +
-      "<span><b>" + (ar ? "خطة دراستك" : "Your study plan") + "</b><i>" + rest + " · " + T(s1.short) + "</i></span>" +
-      '<span class="chev' + (open ? " up" : "") + '">' + I.chev + "</span></button>";
+    var fileHref = nextOne ? (nextOne.pdf || "") : "";
+    /* a card that covers two lectures says so once, not "محاضرة 03 · Lectures 3 and 4" */
+    var combined = !!(nextOne && String(nextOne.n).indexOf("-") > -1);
+    var kindWord = nextOne ? (nextOne.kind === "L"
+      ? (ar ? (combined ? "محاضرات " : "محاضرة ") : (combined ? "Lectures " : "Lecture "))
+      : (ar ? "سكشن " : "Section ")) : "";
+    var nextTitle = nextOne ? (combined ? "" : (nextOne.title || (kindWord + pad(nextOne.n)))) : "";
+    var nextKind = nextOne ? (kindWord + "<bdi>" + esc(String(combined ? nextOne.n : pad(nextOne.d || nextOne.n))) + "</bdi>") : "";
+    /* the date has to belong to the exam of the subject this card names, never to
+       whichever exam happens to be nearest — the two can be different subjects */
+    var pickExam = pick.x.e;
+    if (!pickExam || subjForExam(pickExam) !== s1.id) {
+      var pPrac = examOf(s1, "practical"), pFin = examOf(s1, "final"), nowMs = Date.now();
+      pickExam = (pPrac && examWhen(pPrac) > nowMs) ? pPrac : ((pFin && examWhen(pFin) > nowMs) ? pFin : (pPrac || pFin || pickExam));
+    }
+    var head =
+      '<div class="nc-top"><span class="nc-k">' + (ar ? "ذاكر دلوقتي" : "STUDY NOW") + "</span>" +
+        '<span class="nc-when"><bdi>' + T(pickExam && pickExam.day) + "</bdi></span></div>" +
+      '<div class="nc-subj">' + T(s1.name) + "</div>" +
+      (nextOne
+        ? '<div class="nc-file"><span class="nc-kind">' + nextKind + "</span>" +
+            (nextTitle ? '<span class="nc-name">' + esc(nextTitle) + "</span>" : "") + "</div>" +
+          '<button class="nc-go"' + (fileHref ? ' data-open-file="' + fileHref + '"' : ' data-go="subject/' + s1.id + '"') + '>' + (ar ? "افتح الملف" : "Open the file") + " " + I.arrow + "</button>" +
+          '<button class="nc-done" data-next-done="' + nextOne.kind + ":" + nextOne.n + '" data-next-subj="' + s1.id + '">' + (ar ? "خلصتها" : "I finished it") + "</button>"
+        : '<div class="nc-file"><span class="nc-name">' + (ar ? "مفيش ملف فاضل في المادة دي" : "Nothing left in this subject") + "</span></div>") +
+      '<span class="nc-check" aria-hidden="true">' + I.check + "</span>" +
+      '<button class="plan-more nc-more" data-plan="toggle" aria-expanded="' + (open ? "true" : "false") + '">' +
+        (ar ? "خطة دراستك" : "Your study plan") + " · " + rest + " " + I.chev + "</button>";
     var body = "";
     if (open) {
       var one = all[0];
@@ -540,7 +582,7 @@
       body = '<div class="plan-body">' + inner +
         '<button class="plan-more" data-go="subject/' + s1.id + '">' + (ar ? "افتح المادة" : "Open the subject") + " " + I.arrow + "</button></div>";
     }
-    return '<section class="card plan-card" id="planCard">' + head + body + "</section>";
+    return '<section class="card plan-card nc" id="planCard">' + head + body + "</section>";
   }
   function nextExamCard(ar) {
     var e = nextExam(ar);
@@ -819,26 +861,60 @@
     var ar = L() === "ar", s = D.subjects.filter(function (x) { return x.id === id; })[0];
     if (!s) return viewHome();
     var c = contentOf(s), L2 = c.lectures, S = c.sections;
-    var lecCards = L2.map(function (l) {
+    /* a finished lecture or section shrinks to one quiet line with a way back
+       into the file, so the list he still has to do stays the thing he sees */
+    var lecOpen = [], lecDone = [], secOpen = [], secDone = [];
+    L2.forEach(function (l) {
       var links = "";
       var lk = ' data-lec="' + s.id + '|L|' + l.n + '"';
       if (l.pdf) links += '<a class="btn btn-sm"' + lk + ' href="' + l.pdf + '" target="_blank" rel="noopener">PDF</a>';
       if (l.sum) links += '<a class="btn btn-sm lec-sum"' + lk + ' href="' + l.sum + '" target="_blank" rel="noopener">' + (ar ? "ملخص المحاضرة" : "Summary") + "</a>";
-      /* the number on the card is the course's own lecture number, not the card's
-         position: one card can cover two lectures, and the two must not drift */
-      return '<div class="card lec-card"><div class="sc-top"><span class="kicker">' + (ar ? "محاضرة " : "LECTURE ") + "<bdi>" + pad(l.n) + "</bdi>" + '</span></div>' +
-        "<h3><bdi>" + (l.title || (ar ? "محاضرة " : "Lecture ") + l.n) + "</bdi></h3>" +
-        '<div class="lec-links">' + links + (l.sum ? "" : '<span class="btn btn-sm lec-nosum">' + (ar ? "الملخص لسه مش موجود" : "Summary not up yet") + "</span>") + markBtn(s.id, "L", l.n, ar) + "</div></div>";
-    }).join("");
-    var secCards = S.map(function (x) {
+      var lt = l.title || (ar ? "محاضرة " : "Lecture ") + l.n;
+      var lkl = (ar ? "محاضرة " : "LECTURE ") + "<bdi>" + pad(l.n) + "</bdi>";
+      if (isMarked(s.id, "L", l.n)) {
+        var lrev = l.pdf || l.sum || "";
+        var lrow = '<span class="ld-t"><bdi>' + lt + "</bdi></span>" +
+          '<span class="ld-k">' + (ar ? "محاضرة " : "LECTURE ") + pad(l.n) + "</span>";
+        lecDone.push('<div class="lec-done">' +
+          (lrev ? '<a class="ld-main"' + lk + ' href="' + lrev + '" target="_blank" rel="noopener">' + lrow + "</a>" : '<span class="ld-main">' + lrow + "</span>") +
+          markBtn(s.id, "L", l.n, ar) + "</div>");
+      } else {
+        lecOpen.push('<div class="card lec-card"><div class="sc-top"><span class="kicker">' + lkl + '</span></div>' +
+          "<h3><bdi>" + lt + "</bdi></h3>" +
+          '<div class="lec-links">' + links + (l.sum ? "" : '<span class="btn btn-sm lec-nosum">' + (ar ? "الملخص لسه مش موجود" : "Summary not up yet") + "</span>") + markBtn(s.id, "L", l.n, ar) + "</div></div>");
+      }
+    });
+    S.forEach(function (x) {
       var links = "";
       var sk = ' data-lec="' + s.id + '|S|' + x.n + '"';
       if (x.pdf) links += '<a class="btn btn-sm"' + sk + ' href="' + x.pdf + '" target="_blank" rel="noopener">PDF</a>';
       if (x.sum) links += '<a class="btn btn-sm lec-sum"' + sk + ' href="' + x.sum + '" target="_blank" rel="noopener">' + (ar ? "ملخص السكشن" : "Summary") + "</a>";
-      return '<div class="card lec-card"><div class="sc-top"><span class="kicker">' + (ar ? "سكشن " : "SECTION ") + pad(x.n) + '</span></div>' +
-        "<h3><bdi>" + x.title + "</bdi></h3>" +
-        '<div class="lec-links">' + links + (x.sum ? "" : '<span class="btn btn-sm lec-nosum">' + (ar ? "الملخص لسه مش موجود" : "Summary not up yet") + "</span>") + markBtn(s.id, "S", x.n, ar) + "</div></div>";
-    }).join("");
+      var skl = (ar ? "سكشن " : "SECTION ") + pad(x.n);
+      if (isMarked(s.id, "S", x.n)) {
+        var srev = x.pdf || x.sum || "";
+        var srow = '<span class="ld-t"><bdi>' + x.title + "</bdi></span>" +
+          '<span class="ld-k">' + (ar ? "سكشن " : "SECTION ") + pad(x.n) + "</span>";
+        secDone.push('<div class="lec-done">' +
+          (srev ? '<a class="ld-main"' + sk + ' href="' + srev + '" target="_blank" rel="noopener">' + srow + "</a>" : '<span class="ld-main">' + srow + "</span>") +
+          markBtn(s.id, "S", x.n, ar) + "</div>");
+      } else {
+        secOpen.push('<div class="card lec-card"><div class="sc-top"><span class="kicker">' + skl + '</span></div>' +
+          "<h3><bdi>" + x.title + "</bdi></h3>" +
+          '<div class="lec-links">' + links + (x.sum ? "" : '<span class="btn btn-sm lec-nosum">' + (ar ? "الملخص لسه مش موجود" : "Summary not up yet") + "</span>") + markBtn(s.id, "S", x.n, ar) + "</div></div>");
+      }
+    });
+    function doneBox(rows, kind, ar) {
+      if (!rows.length) return "";
+      var openD = st["doneOpen" + kind] === true;
+      return '<div class="lec-done-box">' +
+        '<button type="button" class="lec-done-head" data-done-toggle="' + kind + '" aria-expanded="' + (openD ? "true" : "false") + '">' +
+          '<span class="ldh-i">' + I.check + "</span>" +
+          '<span class="ldh-t">' + (ar ? "مكتمل" : "Completed") + " · " + count(rows.length, kind === "L" ? "lec" : "sec", ar) + "</span>" +
+          '<span class="ldh-x">' + (openD ? (ar ? "اخفي" : "Hide") : (ar ? "اعرض" : "Show")) + "</span>" +
+          '<span class="chev' + (openD ? " up" : "") + '">' + I.chev + "</span></button>" +
+        (openD ? '<div class="lec-done-list">' + rows.join("") + "</div>" : "") +
+        "</div>";
+    }
     var A = (typeof SUBJ_ASSETS !== "undefined" && SUBJ_ASSETS[s.id]) || { sections: [], solutions: [], other: [] };
     function assetGroup(key, title) {
       var list = A[key] || [];
@@ -865,9 +941,11 @@
       assetGroup("extra", ar ? "قراءة إضافية" : "EXTRA READING") +
       (s.id === "db" ? "" : assetGroup("other", ar ? "ملخصات وصفحات وأدوات" : "SUMMARIES & PAGES"));
     var secBlock = S.length
-      ? '<div class="grid-3">' + secCards + "</div>"
+      ? (secOpen.length ? '<div class="grid-3">' + secOpen.join("") + "</div>" : "") + doneBox(secDone, "S", ar)
       : '<div class="card empty-note">' + I.info + "<p>" + (ar ? "مفيش ملفات سكشن للمادة دي على الموقع لحد دلوقتي." : "No section files for this subject on the hub yet.") + "</p></div>";
-    var lecBlock = L2.length ? '<div class="grid-3">' + lecCards + "</div>" : '<div class="card empty-note">' + I.info + "<p>" + (ar ? "مفيش محاضرات مرفوعة للمادة دي." : "No lecture files for this subject yet.") + "</p></div>";
+    var lecBlock = L2.length
+      ? (lecOpen.length ? '<div class="grid-3">' + lecOpen.join("") + "</div>" : "") + doneBox(lecDone, "L", ar)
+      : '<div class="card empty-note">' + I.info + "<p>" + (ar ? "مفيش محاضرات مرفوعة للمادة دي." : "No lecture files for this subject yet.") + "</p></div>";
     return '<div class="eyebrow"><bdi>' + T(s.kicker) + "</bdi> · " + (ar ? "مادة" : "SUBJECT") + "</div>" +
       '<h1 class="h">' + T(s.name) + "</h1>" +
       '<p class="sub">' + count(L2.length, "lec", ar) + " · " + (S.length ? count(S.length, "sec", ar) + " · " : "") + (ar ? "الملفات من الموقع" : "files from your own hub") + "</p>" +
@@ -2062,6 +2140,40 @@
 
   function go(route) { closePhoneMenu(); st.route = route; if (route.indexOf("subject/") === 0) st.lastSubject = route.split("/")[1]; save(); if (location.hash !== "#/" + route) location.hash = "#/" + route; else render(); }
 
+  function reduceMotion() { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
+  var undoTick = null, undoTimer = null;
+  function nextDone(sid, kind, n) {
+    var key = markKey(sid, kind, n);
+    if (!st.marks[key]) st.marks[key] = true;
+    st.lastMark = { sid: sid, kind: kind, n: n, ts: Date.now() };
+    undoTick = { sid: sid, kind: kind, n: n };
+    save(); render();
+    var c = document.getElementById("planCard");
+    if (c && !reduceMotion()) { c.classList.add("nc-in"); setTimeout(function () { c.classList.remove("nc-in"); }, 280); }
+    showUndo();
+  }
+  function showUndo() {
+    if (!undoTick) return;
+    var old = document.getElementById("ncUndo"); if (old && old.parentNode) old.parentNode.removeChild(old);
+    var ar = L() === "ar", u = undoTick;
+    var lbl = (u.kind === "L" ? (ar ? "محاضرة " : "Lecture ") : (ar ? "سكشن " : "Section ")) + pad(u.n);
+    var el = document.createElement("div");
+    el.className = "nc-undo"; el.id = "ncUndo";
+    el.innerHTML = "<b>" + (ar ? "علّمت " : "Ticked ") + "<bdi>" + lbl + "</bdi></b>" +
+      '<button type="button">' + (ar ? "تراجع" : "Undo") + "</button>";
+    el.querySelector("button").onclick = function () {
+      delete st.marks[markKey(u.sid, u.kind, u.n)];
+      st.lastMark = null; undoTick = null; save();
+      var y = window.scrollY; render(); window.scrollTo(0, y);
+      if (el.parentNode) el.parentNode.removeChild(el);
+    };
+    document.body.appendChild(el);
+    if (undoTimer) clearTimeout(undoTimer);
+    undoTimer = setTimeout(function () {
+      undoTick = null;
+      var n2 = document.getElementById("ncUndo"); if (n2 && n2.parentNode) n2.parentNode.removeChild(n2);
+    }, 9000);
+  }
   function wire() {
     document.querySelectorAll("[data-go]").forEach(function (b) {
       b.onclick = function () { go(b.getAttribute("data-go")); };
@@ -2120,6 +2232,24 @@
     if (cf) cf.onsubmit = function (e) { e.preventDefault(); sendChat(); };
     document.querySelectorAll("[data-plan]").forEach(function (b) {
       b.onclick = function (e) { e.preventDefault(); st.planOpen = !(st.planOpen !== false); save(); render(); };
+    });
+    document.querySelectorAll("[data-done-toggle]").forEach(function (b) {
+      b.onclick = function (e) { e.preventDefault(); var k = "doneOpen" + b.getAttribute("data-done-toggle"); st[k] = st[k] !== true; render(); };
+    });
+    document.querySelectorAll("[data-open-file]").forEach(function (b) {
+      b.onclick = function (e) { e.preventDefault(); var h = b.getAttribute("data-open-file"); if (h) window.open(h, "_blank", "noopener"); };
+    });
+    /* "I finished it" on the plan card: the card slides away, the tick lands,
+       and the undo stays within reach for a few seconds */
+    document.querySelectorAll("[data-next-done]").forEach(function (b) {
+      b.onclick = function (e) {
+        e.preventDefault(); e.stopPropagation();
+        var sid = b.getAttribute("data-next-subj"), p = String(b.getAttribute("data-next-done")).split(":");
+        var card = document.getElementById("planCard"), act = function () { nextDone(sid, p[0], p[1]); };
+        /* the tick lands on the card, the card holds for a beat, then the next item
+           slides in underneath it — a static swap reads as unfinished */
+        if (card && !reduceMotion()) { card.classList.add("nc-finishing"); setTimeout(act, 560); } else act();
+      };
     });
     document.querySelectorAll("[data-lec]").forEach(function (a) {
       a.addEventListener("click", function () { if (window.MNU_XP_OPEN) { try { window.MNU_XP_OPEN(a.getAttribute("data-lec")); } catch (e) {} } });
