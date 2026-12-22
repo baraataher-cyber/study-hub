@@ -556,7 +556,7 @@
         '<span class="sr-pct' + (fin ? " done" : "") + '">' + (fin ? (ar ? "مكتمل" : "done") : pct + "%") + "</span>" +
         '<span class="chev">' + I.chev + "</span></button>";
     }).join("");
-    var exams = '<button class="card subj-row exam-row" data-go="exams"><span class="sr-ico">' + I.cal + '</span><span class="sr-main"><b>' + (ar ? "جدول الامتحانات" : "Exam schedule") + "</b><i>" + (ar ? "العملي والنهائي، والوقت والقاعة" : "Practicals, finals, time and room") + '</i></span><span class="chev">' + I.chev + "</span></button>";
+    var exams = '<button class="card subj-row exam-row" data-go="exams"><span class="sr-ico">' + I.cal + '</span><span class="sr-main"><b>' + (ar ? "جدول الامتحانات" : "Exam schedule") + "</b><i>" + (ar ? "العملي والنهائي، وكشوف المقاعد" : "Practicals, finals and the seating lists") + '</i></span><span class="chev">' + I.chev + "</span></button>";
     return block(ar ? "المواد" : "SUBJECTS", ar ? "كل مادة وملفاتها" : "Every subject and its files", subs, "calm") +
       block(ar ? "الامتحانات" : "EXAMS", ar ? "الجدول" : "The schedule", exams, "determined");
   }
