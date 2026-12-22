@@ -387,7 +387,9 @@
       '<h1 class="h">' + esc(t("Progress board", "\u0644\u0648\u062d\u0629 \u0627\u0644\u062a\u0642\u062f\u0645")) + "</h1>" +
       '<p class="sub">' + esc(t("Sorted by level, then XP. Only the name you saved shows.", "\u0627\u0644\u062a\u0631\u062a\u064a\u0628 \u0628\u0627\u0644\u0645\u0633\u062a\u0648\u0649 \u062b\u0645 \u0627\u0644\u0646\u0642\u0627\u0637. \u0628\u064a\u0638\u0647\u0631 \u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0644\u064a \u062d\u0641\u0638\u062a\u0647 \u0628\u0633.")) + "</p>" +
       (signed ? cardHTML({ board: true }) : "") +
-      (signed && rows
+      /* the labels belong to the page, not to the data: drawn with the view so a
+         fresh visit never shows a list of numbers with nothing saying what they are */
+      (signed
         ? '<div class="lb-head"><span class="lb-rank">#</span><span class="lb-av"></span><span class="lb-name">' + esc(t("Student", "\u0627\u0644\u0637\u0627\u0644\u0628")) + '</span><span class="lb-lvl">' + esc(t("LVL", "\u0627\u0644\u0645\u0633\u062a\u0648\u0649")) + '</span><span class="lb-xp">XP</span></div>'
         : "") +
       body +
