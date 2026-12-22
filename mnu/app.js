@@ -658,7 +658,6 @@
       '<h1 class="h">' + waveOnce() + esc(T(g)) + '</h1>' +
       safe(function () { return nextExamCard(ar); },
         '<div class="card ec"><div class="wk-msg">' + (ar ? "تعذر تحميل الامتحان الجاي" : "Could not load the next exam") + "</div>" + retryBtn + "</div>") +
-      (window.MNU_XP_HOME ? window.MNU_XP_HOME() : "") +
       safe(function () { return planCard(ar); }, "") +
       safe(function () { return homeSections(ar); }, "") +
       safe(function () { return pickUpCard(ar); },

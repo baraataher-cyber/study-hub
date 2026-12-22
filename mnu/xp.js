@@ -436,9 +436,13 @@
   /* ---------- painting what is on screen ---------- */
   function paintLive() {
     var card = document.querySelector("[data-xp]");
-    if (!card) return;
     var xp = Math.max(S.xp, total());
     var lv = levelOf(xp), pct = levelPct(xp);
+    /* the header chip is the only place the level shows on the home page, so it
+       repaints whether or not there is a card on this page */
+    var chipN = document.querySelector("[data-lv-chip] b");
+    if (chipN && chipN.textContent !== num(lv)) chipN.textContent = num(lv);
+    if (!card) return;
     var lvlEl = card.querySelector(".xp-lvl-n .xpn");
     if (lvlEl && lvlEl.getAttribute("data-v") !== String(lv)) { numRoll(card.querySelector(".xp-lvl-n"), lv); levelMoment(card, lv); noteLevel(lv); }
     var lvlW = card.querySelector(".xp-lvl-w");
@@ -449,8 +453,6 @@
     }
     var xpEl = card.querySelector("[data-xp-xp] .xpn");
     if (xpEl) numRoll(card.querySelector("[data-xp-xp]"), xp);
-    var chipN = document.querySelector("[data-lv-chip] b");
-    if (chipN) chipN.textContent = num(lv);
     var bar = card.querySelector("[data-xp-bar]");
     if (bar) bar.style.width = pct + "%";
     var hint = card.querySelector("[data-xp-hint]");
@@ -573,7 +575,7 @@
   window.MNU_XP_TOUCH = function () {
     var b = bonus();
     if (b !== S.b) { S.b = Math.max(S.b, b); S.dirty = true; flush(false); }
-    if (document.querySelector("[data-xp]")) paintLive();
+    paintLive();
   };
 
   /* a lecture file was opened for the first time */
