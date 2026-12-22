@@ -1121,3 +1121,13 @@ html[dir="rtl"] .subj-row .sr-tag{line-height:1.6 !important}
 html[data-theme="dark"] .list-surface{background:var(--card);border-color:var(--line)}
 html[data-theme="dark"] .list-surface > * + *{border-top-color:var(--line)}
 @media (max-width:860px){.list-surface > .card{padding:var(--s3)}}
+
+/* ---------- level 1 and level 4 on the page canvas ----------
+   the subject progress line and the mascot note stop being cards of their own:
+   the progress is a compact line on the page, the note is an inline callout with
+   no shell, so nothing competes with the list surface underneath */
+.card.prog,.prog.card{background:transparent;border:0;box-shadow:none;padding:var(--s2) 0;margin:var(--s4) 0 var(--s1)}
+.card.prog .bar,.prog.card .bar{background:var(--inset)}
+.card.subj-tip,.subj-tip.card{background:transparent;border:0;box-shadow:none;padding:var(--s2) 0;gap:var(--s3);margin:var(--s3) 0 var(--s1)}
+.card.subj-tip p,.subj-tip.card p{color:var(--muted)}
+html[data-theme="dark"] .card.prog,html[data-theme="dark"] .card.subj-tip{background:transparent;border-color:transparent}
