@@ -182,9 +182,15 @@
     try {
       var u = (window.MNUAUTH && typeof window.MNUAUTH.user === "function") ? window.MNUAUTH.user() : null;
       if (!u) return "";
-      var full = (typeof window.MNUAUTH.name === "function") ? String(window.MNUAUTH.name(L()) || "").trim() : "";
+      var lang = L();
+      var prof = (typeof window.MNUAUTH.profile === "function") ? (window.MNUAUTH.profile() || {}) : {};
+      var full = String(lang === "ar" ? (prof.nameAr || "") : (prof.nameEn || "")).trim();
+      if (!full && typeof window.MNUAUTH.name === "function") full = String(window.MNUAUTH.name(lang) || "").trim();
       if (!full) full = String(u.displayName || "").trim();
       if (!full && u.email) full = String(u.email).split("@")[0].replace(/[._\-]+/g, " ").trim();
+      /* an Arabic sentence never carries a Latin name: with no Arabic name yet the
+         greeting stays plain until the profile lands */
+      if (lang === "ar" && full && !/[\u0600-\u06FF]/.test(full)) full = "";
       return full ? full.split(/\s+/)[0] : "";
     } catch (e) { return ""; }
   }
@@ -666,8 +672,7 @@
       return fb;
     }
     var retryBtn = '<div><button type="button" class="btn btn-sm" data-retry>' + (ar ? "إعادة المحاولة" : "Try again") + "</button></div>";
-    return '<div class="eyebrow">' + (ar ? "ابدأ من هنا" : "STUDY SPACE") + "</div>" +
-      '<h1 class="h">' + waveOnce() + esc(T(g)) + '</h1>' +
+    return '<h1 class="h">' + waveOnce() + esc(T(g)) + '</h1>' +
       safe(function () { return nextExamCard(ar); },
         '<div class="card ec"><div class="wk-msg">' + (ar ? "تعذر تحميل الامتحان الجاي" : "Could not load the next exam") + "</div>" + retryBtn + "</div>") +
       safe(function () { return signInRow(ar); }, "") +
@@ -692,8 +697,7 @@
         '<p class="m">' + T(m.desc) + "</p>" +
         '<div class="mc-foot"><span class="tag-n">MODEL ' + m.n + '</span><span class="go">' + (ar ? "افتح الموديل" : "Open model") + " " + I.chev + "</span></div></button>";
     }).join("");
-    return '<div class="eyebrow">' + (ar ? "برمجة الويب · العملي" : "WEB PROGRAMMING · PRACTICAL") + "</div>" +
-      '<h1 class="h">' + (ar ? "خطوة هادية كل مرة." : "One calm step at a time.") + "</h1>" +
+    return '<h1 class="h">' + (ar ? "خطوة هادية كل مرة." : "One calm step at a time.") + "</h1>" +
       '<p class="sub">' + (ar ? "مراجعة عملي برمجة الويب · جامعة المنيا الوطنية" : "Web Programming practical review · Minya National University") + "</p>" +
       '<div class="card hero" style="margin-top:var(--s5)"><div style="flex:1"><div class="hero-top"><span class="hero-eyebrow">' + (ar ? "موديلات د. أسماء" : "Dr. Asmaa's exam models") + '</span><span class="hero-idx">WEB / 01</span></div>' +
       '<h2>' + (ar ? "افهم الفكرة.<br>اكتب الكود." : "Understand the idea.<br>Write the code.") + "</h2>" +
@@ -719,12 +723,11 @@
       return '<div class="cline' + (i === 0 ? " on" : "") + '" data-line="' + i + '"><span class="ln">' + pad(i + 1) + '</span><span class="ct">' + hi(ln.t) + "</span></div>";
     }).join("");
     var first = c.code[0];
-    return '<div class="eyebrow">' + (ar ? "مرجع سريع" : "QUICK REFERENCE") + "</div>" +
-      '<h1 class="h">' + (ar ? "HTML و CSS في صفحة واحدة" : "HTML & CSS in one page") + "</h1>" +
+    return '<h1 class="h">' + (ar ? "HTML و CSS في صفحة واحدة" : "HTML & CSS in one page") + "</h1>" +
       '<p class="sub">' + (ar ? "المفاهيم اللي محتاجها، مع أمثلة تقدر تلمسها." : "The concepts you need, with examples you can touch.") + "</p>" +
       '<div class="split" style="margin-top:var(--s5)">' +
       '<div class="concept-list">' + list + "</div>" +
-      '<div><div class="card card-pad"><div class="row" style="justify-content:space-between"><div class="eyebrow" style="margin:0">' + c.tag + " / " + pad(st.concept + 1) + '</div><span class="badge-soft">' + (ar ? "مفهوم" : "Concept") + "</span></div>" +
+      '<div><div class="card card-pad"><div class="row" style="justify-content:space-between"><div class="kicker">' + c.tag + " / " + pad(st.concept + 1) + '</div><span class="badge-soft">' + (ar ? "مفهوم" : "Concept") + "</span></div>" +
       '<h2 style="font-size:22px;font-weight:500;margin-top:var(--s2)">' + T(c.name) + "</h2>" +
       '<p class="sub" style="margin-bottom:var(--s4)">' + T(c.desc) + "</p>" +
       '<div class="code-wrap"><div class="pane"><div class="pane-head"><span class="fname">' + I.file + " index.html</span><span class=\"right\">" + (ar ? "اضغط على سطر" : "Click a line") + '</span></div><div class="code">' + lines + '</div></div>' +
@@ -754,8 +757,8 @@
         '<span class="pl-main"><b>' + esc(nm) + '</b><span>' + esc(when.join(" · ")) + '</span></span>' +
         '<span class="pl-state' + (listed ? " ok" : "") + '">' + esc(state) + '</span></div>';
     }).join("");
-    return '<div class="card plist"><div class="pl-head"><span class="kicker">' + (ar ? "العملي كله" : "ALL PRACTICALS") + '</span>' +
-      '<h3>' + (ar ? "خمسة عملي، من أول واحد لآخر واحد" : "Every practical, in order") + '</h3></div>' + body + '</div>';
+    return '<div class="card plist"><div class="pl-head">' +
+      '<h3>' + (ar ? "كل العملي" : "All practicals") + '</h3></div>' + body + '</div>';
   }
 
   function viewExams() {
@@ -834,8 +837,7 @@
         })() : "") +
         facts + "</div>";
     }).join("");
-    return '<div class="eyebrow">' + (ar ? "مواعيد الامتحانات" : "ASSESSMENT CALENDAR") + "</div>" +
-      '<h1 class="h">' + (ar ? "جدول الامتحانات" : "Exam schedule") + "</h1>" +
+    return '<h1 class="h">' + (ar ? "جدول الامتحانات" : "Exam schedule") + "</h1>" +
       '<p class="sub">' + (ar ? "مواعيد العملي والنهائي، مع عدّاد مباشر بتوقيت القاهرة." : "Practical and final dates, with a live countdown in Cairo time.") + "</p>" +
       strip + '<div class="tabs"><button class="tab' + (st.tab === "practical" ? " on" : "") + '" data-tab="practical">' + (ar ? "العملي" : "Practicals") + '<span class="pill">' + D.exams.practical.length + '</span></button><button class="tab' + (st.tab === "final" ? " on" : "") + '" data-tab="final">' + (ar ? "النهائي" : "Finals") + '<span class="pill">' + D.exams.final.length + "</span></button></div>" +
       practicalList(ar) +
@@ -858,7 +860,7 @@
     }).join("");
     var first = step.lines[0];
     var segs = m.steps.map(function (s, i) { return '<i class="' + (i <= st.step ? "on" : "") + '"></i>'; }).join("");
-    return '<div class="eyebrow">' + (ar ? "موديلات د. أسماء · موديل " : "DR. ASMAA'S EXAM MODELS · MODEL ") + m.n + "</div>" +
+    return m.n + "</div>" +
       '<div class="row" style="justify-content:space-between;align-items:flex-start"><div><h1 class="h">' + T(m.name) + '</h1><p class="sub">' + (ar ? "حلّها خطوة بخطوة. افهم كل سطر." : "Solve it step by step. Understand every line.") + '</p></div><span class="tag-green">' + m.tool + "</span></div>" +
       '<div class="model-tabs">' + tabs + "</div>" +
       '<div class="split split-model">' +
@@ -900,8 +902,7 @@
       : '<div class="preview-col"><div class="out tall" id="labOut"><div class="out-note">' + (ar ? "اضغط تشغيل عشان تشوف الناتج الحقيقي." : "Press Run to see the real output.") + "</div></div>" +
         (id === "sql" ? '<div class="note warn">' + I.info + " " + (ar ? "ده SQLite شغّال في المتصفح، مش SQL Server بتاع الكورس. الـ SQL الأساسي زي ما هو، بس أنواع البيانات وبعض الدوال مختلفة." : "This is SQLite running in your browser, not the SQL Server your course uses. Core SQL is the same, but data types and some functions differ.") + "</div>" : "") +
         "</div>";
-    return '<div class="eyebrow">' + (ar ? "جرّب كود · تشغيل حقيقي" : "CODING LAB · REAL EXECUTION") + "</div>" +
-      '<div class="lab-head"><div><h1 class="h">' + (ar ? "اكتب، شغّل، وشوف الناتج." : "Write it, run it, see the output.") + '</h1><p class="sub">' + (ar ? "تشغيل حقيقي على محرك حقيقي. لو الخدمة وقعت، الكود بتاعك بيفضل زي ما هو." : "Real execution on a real engine. If the service is down, your code stays exactly as you typed it.") + "</p></div>" +
+    return '<div class="lab-head"><div><h1 class="h">' + (ar ? "اكتب، شغّل، وشوف الناتج." : "Write it, run it, see the output.") + '</h1><p class="sub">' + (ar ? "اكتب الكود وشغّله وشوف نتيجة الفحوصات. لو الخدمة وقعت، الكود بتاعك بيفضل زي ما هو." : "Write the code, run it, and see the checks. If the service is down, your code stays exactly as you typed it.") + "</p></div>" +
       '<div class="actions"><button class="btn btn-sm ref-btn" id="labRefBtn">' + I.book + " " + (ar ? "المرجع" : "Reference") + '</button><button class="btn btn-sm" id="resetLab">' + I.refresh + " " + (ar ? "رجّع البداية" : "Reset code") + '</button><button class="btn btn-primary btn-sm" id="runLab">' + I.arrow + " " + (ar ? "شغّل" : "Run") + "</button></div></div>" +
       '<div class="lang-tabs">' + tabs + "</div>" +
       '<div class="lab-warn" id="labWarn"></div>' +
@@ -1014,8 +1015,7 @@
     var lecBlock = L2.length
       ? (lecOpen.length ? '<div class="grid-3">' + lecOpen.join("") + "</div>" : "") + doneBox(lecDone, "L", ar, L2.length)
       : '<div class="card empty-note">' + I.info + "<p>" + (ar ? "مفيش محاضرات مرفوعة للمادة دي." : "No lecture files for this subject yet.") + "</p></div>";
-    return '<div class="eyebrow"><bdi>' + T(s.kicker) + "</bdi> · " + (ar ? "مادة" : "SUBJECT") + "</div>" +
-      '<h1 class="h">' + T(s.name) + "</h1>" +
+    return '<h1 class="h">' + T(s.name) + "</h1>" +
       '<p class="sub">' + count(L2.length, "lec", ar) + " · " + (S.length ? count(S.length, "sec", ar) + " · " : "") + (ar ? "الملفات من الموقع" : "files from your own hub") + "</p>" +
       (examStatus(s) ? '<div class="ex-line">' + exTag(s, ar) + "</div>" : "") +
       '<div class="subj-actions"><button class="btn btn-sm" data-labfor="' + s.id + '">' + I.code + " " + (ar ? "جرّب كود في المعمل" : "Practice in the coding lab") + "</button>" +
@@ -2185,7 +2185,30 @@
     }
   }
 
+  /* the greeting is painted before the saved profile arrives, so it repaints once
+     the real name is here instead of keeping whatever the session had first */
+  function paintGreet() {
+    if (st.route !== "home") return;
+    var h = document.querySelector("h1.h");
+    if (!h) return;
+    var g = T(greeting());
+    var cur = String(h.textContent || "").replace(/\s+/g, " ").trim();
+    if (cur === String(g).replace(/\s+/g, " ").trim()) return;
+    h.innerHTML = waveOnce() + esc(g);
+  }
+  function scheduleGreet() {
+    if (st.route !== "home") return;
+    var i = 0;
+    (function tick() {
+      paintGreet();
+      if (i++ > 12) return;
+      if (window.MNUAUTH && window.MNUAUTH.resolved && window.MNUAUTH.resolved()) return;
+      setTimeout(tick, 500);
+    })();
+  }
+
   function paintNote() {
+    scheduleGreet();
     var n = document.getElementById("siteNote");
     if (!n) return;
     var off = false;

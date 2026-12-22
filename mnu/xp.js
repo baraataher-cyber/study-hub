@@ -411,8 +411,7 @@
         : (rows
           ? '<div class="lb-list" data-lb>' + rows + "</div>"
           : '<div class="card xp-empty">' + esc(t("No XP on the board yet.", "\u0644\u0633\u0651\u0647 \u0645\u062d\u062f\u0634 \u062c\u0645\u0639 \u0646\u0642\u0627\u0637.")) + "</div>"));
-    return '<div class="eyebrow">' + esc(t("PROGRESS", "\u0627\u0644\u062a\u0642\u062f\u0645")) + "</div>" +
-      '<h1 class="h">' + esc(t("Progress board", "\u0644\u0648\u062d\u0629 \u0627\u0644\u062a\u0642\u062f\u0645")) + "</h1>" +
+    return '<h1 class="h">' + esc(t("Your progress", "\u062a\u0642\u062f\u0645\u0643")) + "</h1>" +
       '<p class="sub">' + esc(t("Sorted by level, then XP. Only the name you saved shows.", "\u0627\u0644\u062a\u0631\u062a\u064a\u0628 \u0628\u0627\u0644\u0645\u0633\u062a\u0648\u0649 \u062b\u0645 \u0627\u0644\u0646\u0642\u0627\u0637. \u0628\u064a\u0638\u0647\u0631 \u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0644\u064a \u062d\u0641\u0638\u062a\u0647 \u0628\u0633.")) + "</p>" +
       (signed ? cardHTML({ board: true }) : "") +
       /* the labels belong to the page, not to the data: drawn with the view so a
