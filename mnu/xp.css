@@ -92,7 +92,7 @@
 }
 html[dir="rtl"] .lb-row.lb-me{box-shadow:inset -3px 0 0 var(--green)}
 
-.xp-empty{margin-top:var(--s3);font-size:13px;color:var(--ink2);line-height:20px}
+.xp-empty{margin-top:var(--s3);padding:var(--s3);display:flex;align-items:center;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;font-size:13px;color:var(--ink2);line-height:20px}
 .xp-note{margin:var(--s3) 0 0;font-size:11px;line-height:16px;color:var(--muted);max-width:60ch}
 
 /* loading rows */
