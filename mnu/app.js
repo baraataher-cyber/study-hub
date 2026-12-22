@@ -2377,19 +2377,26 @@
     save(); render();
     var c = document.getElementById("planCard");
     if (c && !reduceMotion()) { c.classList.add("nc-in"); setTimeout(function () { c.classList.remove("nc-in"); }, 280); }
-    showUndo();
+    showUndo(true);
   }
-  function showUndo() {
+  /* A tick or an untick says what it did and where the count stands now, in both
+     languages, and can be taken back from the same line. */
+  function showUndo(on) {
     if (!undoTick) return;
     var old = document.getElementById("ncUndo"); if (old && old.parentNode) old.parentNode.removeChild(old);
     var ar = L() === "ar", u = undoTick;
     var lbl = (u.kind === "L" ? (ar ? "محاضرة " : "Lecture ") : (ar ? "سكشن " : "Section ")) + pad(u.n);
+    var sub2 = D.subjects.filter(function (x) { return x.id === u.sid; })[0];
+    var cnt = counts(sub2 || { lectures: [], sections: [] }), done2 = sub2 ? doneOf(sub2) : 0;
+    var tot2 = (cnt.l || 0) + (cnt.sec || 0);
+    var now = sub2 ? (ar ? " · خلصت " + digits(done2) + " من " + digits(tot2) : " · " + digits(done2) + " of " + digits(tot2) + " done") : "";
+    var head = on === false ? (ar ? "شلت علامة " : "Unticked ") : (ar ? "علّمت " : "Ticked ");
     var el = document.createElement("div");
     el.className = "nc-undo"; el.id = "ncUndo";
-    el.innerHTML = "<b>" + (ar ? "علّمت " : "Ticked ") + "<bdi>" + lbl + "</bdi></b>" +
+    el.innerHTML = "<b>" + head + "<bdi>" + lbl + "</bdi>" + esc(now) + "</b>" +
       '<button type="button">' + (ar ? "تراجع" : "Undo") + "</button>";
     el.querySelector("button").onclick = function () {
-      setMark(markKey(u.sid, u.kind, u.n), false);
+      setMark(markKey(u.sid, u.kind, u.n), on === false);
       st.lastMark = null; undoTick = null; save();
       var y = window.scrollY; render(); window.scrollTo(0, y);
       if (el.parentNode) el.parentNode.removeChild(el);
@@ -2495,11 +2502,14 @@
         var sid = b.getAttribute("data-mark-subj") || st.route.split("/")[1], key = markKey(sid, "", 0);
         var parts = b.getAttribute("data-mark").split(":");
         key = markKey(sid, parts[0], parts[1]);
-        if (st.marks[key]) { setMark(key, false); } else { setMark(key, true); st.lastMark = { sid: sid, kind: parts[0], n: parts[1], ts: Date.now() }; }
+        var wasOn = st.marks[key] === true;
+        if (wasOn) { setMark(key, false); } else { setMark(key, true); st.lastMark = { sid: sid, kind: parts[0], n: parts[1], ts: Date.now() }; }
+        undoTick = { sid: sid, kind: parts[0], n: parts[1] };
         /* keep the reader where they were and confirm the tick they just pressed */
         var keepY = window.scrollY;
         save(); render();
         window.scrollTo(0, keepY);
+        showUndo(!wasOn);
         if (!signedIn() && !st.welcomeSeen && window.MNU_SHOW_WELCOME) { try { window.MNU_SHOW_WELCOME(); } catch (e) {} }
         var nb = document.querySelector('[data-mark="' + b.getAttribute("data-mark") + '"]');
         if (nb) {
