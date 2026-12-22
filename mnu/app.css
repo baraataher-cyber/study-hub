@@ -1272,3 +1272,9 @@ html[data-theme="dark"] .sr-ico{background:rgba(59,91,75,.28);color:#CFE3D6}
 /* the kind of exam, said once on the home card: عملي or نهائي */
 .hero-exam .xe-kind{margin-inline-start:10px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;color:#3B5B4B;background:rgba(59,91,75,.10);vertical-align:middle;white-space:nowrap}
 html[data-theme="dark"] .hero-exam .xe-kind{color:#D6E6D9;background:rgba(214,230,217,.14)}
+
+/* the OS oral scope: one line, said plainly */
+.card.oral-note{margin-top:var(--s4);padding:14px 16px;border-inline-start:3px solid var(--tan,#B98A5A)}
+.card.oral-note .on-k{display:block;font-size:12px;letter-spacing:.04em;color:var(--muted);margin-bottom:4px}
+.card.oral-note p{margin:0;font-size:14px;line-height:1.6}
+.cm-line.oral-line{font-weight:600}

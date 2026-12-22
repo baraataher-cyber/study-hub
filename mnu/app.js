@@ -909,6 +909,7 @@
           (showSeat ? '<div class="fact"><div class="lbl">' + I.seat + " " + (ar ? "المقعد" : "Seat") + "</div><b>" + showSeat + "</b></div>" : "") +
           "</div>";
       }
+      if (e.subjId === "os" && !past) facts += '<div class="cm-line oral-line">' + T(OS_ORAL) + "</div>";
       if (cm) facts += '<div class="cm-line">' + (ar ? "مقعدك في الامتحان: معمل " : "Your committee from the list: Lab ") + cm.lab + " · " + (ar ? "رقم " : "No. ") + cm.n + " · " + rangeText(cm.start, cm.end) + "</div>";
       else if (e.listKey && signedIn()) facts += '<div class="cm-line muted">' + (ar ? "اختار اسمك من كشف المقاعد فوق عشان تشوف مقعدك في الامتحان ده." : "Pick your name in the seating list above to see your seat for this exam.") + "</div>";
       else if (e.listKey) facts += '<div class="cm-line muted">' + (ar ? "كشف المقاعد للطلبة المسجّلين — سجّل دخولك وشوف مقعدك." : "The seating list is for signed-in students — sign in to see your seat.") + "</div>";
@@ -1024,6 +1025,13 @@
     return f ? esc(f) : String(x.title || "");
   }
 
+  /* The OS oral, as his class announcement put it: three named lectures, the
+     question bank, and true/false in place of multiple choice. */
+  var OS_ORAL = {
+    ar: "الشفوي بكرة: Threads، وCPU Scheduling، وProcess Synchronization. بنك الأسئلة هو اللي تذاكره، والاختيارات ممكن تيجي صح/غلط بدل اختيار من متعدد.",
+    en: "Tomorrow's oral: Threads, CPU Scheduling and Process Synchronization. The question bank is what to study, and the choices may come as true/false instead of multiple choice."
+  };
+
   function viewSubject(id) {
     var ar = L() === "ar", s = D.subjects.filter(function (x) { return x.id === id; })[0];
     if (!s) return viewHome();
@@ -1137,6 +1145,7 @@
           '<button class="btn btn-sm" data-go="models">' + I.layers + " " + (ar ? "موديلات الامتحان" : "Exam models") + "</button>" +
           '<button class="btn btn-sm" data-go="web">' + I.code + " " + (ar ? "برمجة الويب العملي" : "Web practical") + "</button>" +
           '<button class="btn btn-sm" data-go="concepts">' + I.book + " HTML &amp; CSS</button>" : "") + "</div>" +
+      (s.id === "os" ? '<div class="card oral-note"><span class="on-k">' + (ar ? "نطاق الشفوي" : "ORAL SCOPE") + "</span><p>" + T(OS_ORAL) + "</p></div>" : "") +
       '<div class="card prog"><div class="prog-line"><b>' + (ar
         ? "خلصت " + digits(doneOf(s)) + " من " + digits(L2.length + S.length) + " — " + digits(L2.length) + " ملفات محاضرات و" + digits(S.length) + " سكاشن"
         : digits(doneOf(s)) + " of " + digits(L2.length + S.length) + " done — " + digits(L2.length) + " lecture files and " + digits(S.length) + (S.length === 1 ? " section" : " sections")) + '</b></div><div class="bar"><i style="width:' + pctOf(s) + '%"></i></div></div>' +
