@@ -743,7 +743,7 @@
       return '<button class="card subj-row" data-go="subject/' + s.id + '">' +
         '<span class="sr-ico">' + I.book + "</span>" +
         '<span class="sr-main"><b>' + T(s.name) + "</b><i>" + count(n.l, "lec", ar) + " · " + (n.sec ? count(n.sec, "sec", ar) + " · " : "") +
-          (fin ? (ar ? "خلصت كلها" : "all done") : (ar ? "خلصت " + digits(d) + " من " + digits(tot) : digits(d) + " of " + digits(tot) + " done")) +
+          (fin ? (ar ? "خلصت كلها" : "all done") : (ar ? "خلصت " + digits(d) + " من " + digits(tot) + " ملفات" : digits(d) + " of " + digits(tot) + " files done")) +
           (soonIds[s.id] ? ' <span class="sr-tag">' + (ar ? "امتحان قريب" : "exam soon") + "</span>" : "") + "</i></span>" +
         '<span class="sr-pct' + (fin ? " done" : "") + '">' + digits(pct) + "%</span>" +
         '<span class="chev">' + I.chev + "</span></button>";
@@ -1016,6 +1016,14 @@
 
 
 
+  /* a section named only by its number says which file it is instead */
+  function sectionFileLabel(x) {
+    var f = String(x.pdf || x.sum || "").split("/").pop();
+    try { f = decodeURIComponent(f); } catch (e) {}
+    f = f.replace(/\.[a-z0-9]+$/i, "").replace(/[_%]+/g, " ").replace(/\s+/g, " ").trim();
+    return f ? esc(f) : String(x.title || "");
+  }
+
   function viewSubject(id) {
     var ar = L() === "ar", s = D.subjects.filter(function (x) { return x.id === id; })[0];
     if (!s) return viewHome();
@@ -1058,8 +1066,10 @@
           (srev ? '<a class="ld-main"' + sk + ' href="' + srev + '" target="_blank" rel="noopener">' + srow + "</a>" : '<span class="ld-main">' + srow + "</span>") +
           markBtn(s.id, "S", x.n, ar) + "</div>");
       } else {
+        var genericTitle = /^(section|lab)\s*\d+$/i.test(String(x.title || "").trim());
+        var secTitle = genericTitle ? sectionFileLabel(x) : x.title;
         secOpen.push('<div class="lec-row"><span class="lr-k">' + skl + '</span>' +
-          '<span class="lr-t"><bdi>' + x.title + "</bdi></span>" +
+          '<span class="lr-t"><bdi>' + secTitle + "</bdi></span>" +
           '<span class="lr-links">' + links + (x.sum ? "" : '<span class="lr-none">' + (ar ? "الملخص لسه مش موجود" : "Summary not up yet") + "</span>") + "</span>" +
           markBtn(s.id, "S", x.n, ar) + "</div>");
       }
@@ -1127,7 +1137,9 @@
           '<button class="btn btn-sm" data-go="models">' + I.layers + " " + (ar ? "موديلات الامتحان" : "Exam models") + "</button>" +
           '<button class="btn btn-sm" data-go="web">' + I.code + " " + (ar ? "برمجة الويب العملي" : "Web practical") + "</button>" +
           '<button class="btn btn-sm" data-go="concepts">' + I.book + " HTML &amp; CSS</button>" : "") + "</div>" +
-      '<div class="card prog"><div class="prog-line"><b>' + (ar ? "خلصت " + digits(doneOf(s)) + " من " + digits(L2.length + S.length) : digits(doneOf(s)) + " of " + digits(L2.length + S.length) + " done") + '</b></div><div class="bar"><i style="width:' + pctOf(s) + '%"></i></div></div>' +
+      '<div class="card prog"><div class="prog-line"><b>' + (ar
+        ? "خلصت " + digits(doneOf(s)) + " من " + digits(L2.length + S.length) + " — " + digits(L2.length) + " ملفات محاضرات و" + digits(S.length) + " سكاشن"
+        : digits(doneOf(s)) + " of " + digits(L2.length + S.length) + " done — " + digits(L2.length) + " lecture files and " + digits(S.length) + (S.length === 1 ? " section" : " sections")) + '</b></div><div class="bar"><i style="width:' + pctOf(s) + '%"></i></div></div>' +
       subjTip(s, ar) +
       pinnedBlock +
       '<div class="section-head"><h2>' + (ar ? "المحاضرات" : "LECTURES") + "</h2></div>" + lecBlock +
