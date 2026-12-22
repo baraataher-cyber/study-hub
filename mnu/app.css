@@ -1131,3 +1131,9 @@ html[data-theme="dark"] .list-surface > * + *{border-top-color:var(--line)}
 .card.subj-tip,.subj-tip.card{background:transparent;border:0;box-shadow:none;padding:var(--s2) 0;gap:var(--s3);margin:var(--s3) 0 var(--s1)}
 .card.subj-tip p,.subj-tip.card p{color:var(--muted)}
 html[data-theme="dark"] .card.prog,html[data-theme="dark"] .card.subj-tip{background:transparent;border-color:transparent}
+
+/* the lab prints program output, which is Latin: it must not inherit the Arabic
+   direction or the shell's punctuation and quotes land on the wrong side */
+.out{direction:ltr;text-align:left;unicode-bidi:plaintext}
+.out .out-note{direction:rtl;text-align:right}
+html[dir="ltr"] .out .out-note{direction:ltr;text-align:left}
