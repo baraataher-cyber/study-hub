@@ -669,11 +669,12 @@
       if (px !== py) return px ? 1 : -1;
       return px ? (ey - ex) : (ex - ey);
     });
-    var nextIdx = -1;
-    for (var i = 0; i < list.length; i++) { if (endOf(list[i]) > nowMs) { nextIdx = i; break; } }
+    /* one exam is "the next one" across the whole site, not once per tab: the
+       home card names it, and only that card here wears the same badge */
+    var gNext = nextExam(ar), gWhen = gNext ? gNext.date : null;
     var cards = list.map(function (e, idx) {
       var cm = committeeFor(e);
-      var c = cdExam(e, cm), past = endOf(e) <= nowMs, next = idx === nextIdx;
+      var c = cdExam(e, cm), past = endOf(e) <= nowMs, next = !!gWhen && e.date === gWhen;
       var badge = past ? (ar ? "مكتمل" : "Done") : next ? (ar ? "الجاي" : "Next up") : (ar ? "قادم" : "Upcoming");
       var label = next ? (ar ? "الوقت للامتحان" : "Time to exam") : (ar ? "لحد تاريخ الامتحان" : "Until exam date");
       var showTime = cm ? ("<bdi>" + cm.start + (cm.end ? " – " + cm.end : "") + "</bdi>") : "<bdi>" + T(e.time) + "</bdi>";
