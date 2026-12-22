@@ -668,12 +668,8 @@
         return crsNo(a) - crsNo(b);
       });
       one = ordered[0];
-      if (s2.id === "os") {
-        var win = contentOf(s2).lectures.slice().sort(function (a, b) { return crsNo(a) - crsNo(b); }).slice(-3)
-          .filter(function (l) { return !isMarked(s2.id, "L", l.n); })
-          .map(function (l) { return { kind: "L", n: l.n, d: l.d, title: l.title, pdf: l.pdf }; });
-        if (win.length) one = win[0];
-      }
+      var fo0 = focusStudy();
+      if (fo0 && fo0.s.id === s2.id && fo0.open.length) one = fo0.open[0];
       pSid = s2.id;
     }
     var study = "";
@@ -1979,12 +1975,41 @@
     }
     return null;
   }
+  /* what the nearest exam is actually on. An exam that names its files gets that
+     list; the study card and the start card both read it from here, so the home
+     page cannot say two different things on the same evening. */
+  function examFocus(x) {
+    var s = x && x.sid ? subjById(x.sid) : null;
+    var codes = x && x.e && x.e.focus;
+    if (!s || !codes || !codes.length) return null;
+    var c = contentOf(s), items = [];
+    codes.forEach(function (code) {
+      var kind = code.charAt(0) === "S" ? "S" : "L", num = String(code).slice(1);
+      (kind === "L" ? c.lectures : c.sections).forEach(function (it) {
+        if (String(it.n) === num) items.push({ kind: kind, n: it.n, d: it.d, title: it.title, pdf: it.pdf, sum: it.sum });
+      });
+    });
+    return items.length ? { s: s, items: items } : null;
+  }
+  /* only an exam close enough to matter: inside two days */
+  function focusStudy() {
+    var ex = upcomingExams(), now = Date.now();
+    for (var i = 0; i < ex.length; i++) {
+      if (ex[i].when - now > 48 * 3600000) break;
+      var f = examFocus(ex[i]);
+      if (!f) continue;
+      return { s: f.s, items: f.items, open: f.items.filter(function (it) { return !isMarked(f.s.id, it.kind, it.n); }), exam: ex[i] };
+    }
+    return null;
+  }
   function pickUpCard(ar) {
     var s = null;
     if (st.lastMark) s = D.subjects.filter(function (x) { return x.id === st.lastMark.sid; })[0] || null;
     var pool = activeSubjects();
     if (!pool.length) pool = D.subjects;
     if (!s) s = pool.filter(function (x) { return doneOf(x) > 0; })[0] || nextExamSubject() || pool[0];
+    var fo = focusStudy();
+    if (fo) s = fo.s;
     var n = counts(s), done = doneOf(s), tot = n.l + n.sec;
     var started = done > 0;
     var c = contentOf(s);
@@ -2022,6 +2047,11 @@
       else doneAll = true;
     }
 
+    if (fo && fo.s.id === s.id && fo.open.length) {
+      target = findItem(fo.open[0].kind, fo.open[0].n) || target;
+      targetKind = fo.open[0].kind;
+      note = ar ? "على امتحانك الجاي" : "For your next exam";
+    }
     var href = target ? hrefOf(target, targetKind) : "";
     var title, sub, cta;
     if (doneAll) {
