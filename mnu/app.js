@@ -299,7 +299,7 @@
     concepts: [{ t: { en: "DAFOUR", ar: "دافور" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "HTML & CSS", ar: "HTML & CSS" } }],
     exams: [{ t: { en: "DAFOUR", ar: "دافور" } }, { t: { en: "Exam schedule", ar: "جدول الامتحانات" } }],
     models: [{ t: { en: "DAFOUR", ar: "دافور" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "Exam models", ar: "موديلات الامتحان" } }],
-    lab: [{ t: { en: "DAFOUR", ar: "دافور" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "Try code", ar: "جرّب كود" } }],
+    lab: [{ t: { en: "DAFOUR", ar: "دافور" } }, { t: { en: "Try code", ar: "جرّب كود" } }],
     board: [{ t: { en: "DAFOUR", ar: "دافور" } }, { t: { en: "Progress", ar: "التقدّم" } }]
     ,ideas: [{ t: { en: "DAFOUR", ar: "دافور" } }, { t: { en: "Suggestions", ar: "اقتراحات" } }]
     ,quiz: [{ t: { en: "DAFOUR", ar: "دافور" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "Revision quiz", ar: "مراجعة" } }]
@@ -401,6 +401,11 @@
   function renderTopbar() {
     var base = st.route.split("/")[0] === "subject" ? "home" : st.route;
     var items = (CRUMBS[base] || CRUMBS.home).slice();
+    /* the lab belongs to the subject he opened it from, so the trail says which */
+    if (base === "lab" && st.lastSubject) {
+      var lsub = D.subjects.filter(function (x) { return x.id === st.lastSubject; })[0];
+      if (lsub) items.splice(1, 0, { t: lsub.name });
+    }
     if (st.route.split("/")[0] === "subject") {
       var s = D.subjects.filter(function (x) { return "subject/" + x.id === st.route; })[0];
       if (s) items.push({ t: s.name });
@@ -1646,12 +1651,14 @@
   ];
   function langSpec(id) { return LAB_LANGS.filter(function (l) { return l.id === id; })[0] || LAB_LANGS[0]; }
   function defaultLabLang() {
-    if (st.labLang) return langSpec(st.labLang).id;
+    /* where he came from decides the language; his last choice only stands in when
+       the subject he came from has no language of its own */
     var s = D.subjects.filter(function (x) { return x.id === st.lastSubject; })[0];
     if (s) {
       var hit = LAB_LANGS.filter(function (l) { return l.subj === s.id; })[0];
       if (hit) return hit.id;
     }
+    if (st.labLang) return langSpec(st.labLang).id;
     return "cpp";
   }
   function labCode(id) {
