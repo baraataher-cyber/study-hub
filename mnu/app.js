@@ -939,11 +939,15 @@
       /* the list starts open: a student should not have to open a row to find the
          lectures, and the row counts what is ticked instead of calling it done */
       var openD = st["doneOpen" + kind] !== false;
-      var ticked = ar ? ("علّمت خلصت " + digits(rows.length) + " من " + digits(total || rows.length) + " " + (kind === "L" ? "محاضرات" : "سكاشن"))
-        : (digits(rows.length) + " of " + digits(total || rows.length) + (kind === "L" ? " lectures" : " sections") + " ticked done");
+      var tot = total || rows.length, all = rows.length >= tot;
+      var noun = kind === "L" ? (tot === 1 ? "محاضرة" : "محاضرات") : (tot === 1 ? "سكشن" : "سكاشن");
+      var ticked = ar ? ("خلصت " + digits(rows.length) + " من " + digits(tot) + " " + noun)
+        : (digits(rows.length) + " of " + digits(tot) + (kind === "L" ? (tot === 1 ? " lecture" : " lectures") : (tot === 1 ? " section" : " sections")) + " done");
+      /* the tick only rides along when every one of them is ticked: the row counts
+         what is done, it never claims the whole thing is finished when it is not */
       return '<div class="lec-done-box">' +
         '<button type="button" class="lec-done-head" data-done-toggle="' + kind + '" aria-expanded="' + (openD ? "true" : "false") + '">' +
-          '<span class="ldh-i">' + I.check + "</span>" +
+          (all ? '<span class="ldh-i">' + I.check + "</span>" : "") +
           '<span class="ldh-t">' + ticked + "</span>" +
           '<span class="ldh-x">' + (openD ? (ar ? "اخفي" : "Hide") : (ar ? "اعرض" : "Show")) + "</span>" +
           '<span class="chev' + (openD ? " up" : "") + '">' + I.chev + "</span></button>" +
