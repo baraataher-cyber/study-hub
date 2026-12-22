@@ -497,7 +497,9 @@
       if (!firstAny) firstAny = { x: x, s: s, items: items };
       if (!first && items.length) first = { x: x, s: s, items: items };
     });
-    var pick = firstAny || first;
+    /* the nearest exam's subject only holds the card while it still has work
+       left; once it is finished the card moves to the next subject that has any */
+    var pick = first || firstAny;
     if (!pick) return "";
     var s1 = pick.s, items1 = pick.items;
     var all = items1.map(function (i) { return { i: i, s: s1 }; });
