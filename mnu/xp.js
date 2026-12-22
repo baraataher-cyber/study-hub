@@ -184,6 +184,18 @@
     try { n = (window.MNUAUTH && window.MNUAUTH.name) ? String(window.MNUAUTH.name(lang) || "") : ""; } catch (e) { n = ""; }
     return n.replace(/\s+/g, " ").trim().slice(0, 60);
   }
+  /* The board shows the name saved in the profile, and the profile lands a moment
+     after the session does. A write that lands in between must not stamp the
+     Google display name over the name the student chose, so this is only the
+     profile's own names: no fallbacks, and null until the profile is here. */
+  function profileNames() {
+    var p = {};
+    try { p = (window.MNUAUTH && window.MNUAUTH.profile) ? (window.MNUAUTH.profile() || {}) : {}; } catch (e) { p = {}; }
+    var a = String(p.nameAr || "").replace(/\s+/g, " ").trim().slice(0, 60);
+    var e = String(p.nameEn || "").replace(/\s+/g, " ").trim().slice(0, 60);
+    if (!a && !e) return null;
+    return { nameAr: a || e, nameEn: e || a };
+  }
 
   /* The view is rendered before Firebase has restored the session, so the board
      and the level card can be painted as if nobody were signed in. Once the real
@@ -226,11 +238,12 @@
     var xp = Math.max(S.xp, total(), floorGet(S.uid));
     floorSet(S.uid, xp);
     if (!force && xp === S.xp && !S.dirty) return;
+    var nm = profileNames();
     var body = {
       xp: xp, t: S.t, b: S.b, lab: Math.min(S.lab, 40),
-      nameAr: displayName("ar"), nameEn: displayName("en"),
       updatedAt: S.fs.serverTimestamp()
     };
+    if (nm) { body.nameAr = nm.nameAr; body.nameEn = nm.nameEn; }
     var grew = xp !== S.xp;
     S.xp = xp; S.dirty = false; S.lastFlush = now;
     /* the card is the thing he reads: never leave it on an older number */
@@ -242,13 +255,22 @@
     S.fs.runTransaction(S.db, function (tx) {
       return tx.get(ref).then(function (cur) {
         var d = cur.exists() ? (cur.data() || {}) : {};
-        tx.set(ref, {
+        var patch = {
           xp: Math.max(Math.max(0, +d.xp || 0), body.xp),
           t: Math.max(Math.max(0, +d.t || 0), body.t),
           b: Math.max(Math.max(0, +d.b || 0), body.b),
           lab: Math.min(40, Math.max(Math.max(0, +d.lab || 0), body.lab)),
-          nameAr: body.nameAr, nameEn: body.nameEn, updatedAt: S.fs.serverTimestamp()
-        }, { merge: true });
+          updatedAt: S.fs.serverTimestamp()
+        };
+        if (nm) {
+          patch.nameAr = body.nameAr; patch.nameEn = body.nameEn;
+        } else if (!String(d.nameAr || "").trim() && !String(d.nameEn || "").trim()) {
+          /* a brand new document can be written before the profile arrives: give it
+             a name to show, but never overwrite a name the student already has */
+          var dn = displayName("en");
+          if (dn) patch.nameEn = dn;
+        }
+        tx.set(ref, patch, { merge: true });
       });
     }).catch(function () { S.dirty = true; retrySoon(); });
   }
