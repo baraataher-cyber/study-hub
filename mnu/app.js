@@ -583,7 +583,8 @@
     }
     var head =
       '<div class="nc-top"><span class="nc-k">' + (ar ? "ذاكر دلوقتي" : "STUDY NOW") + "</span>" +
-        '<span class="nc-subj-sm">' + T(s1.name) + "</span></div>" +
+        '<span class="nc-when"><bdi>' + T(pickExam && pickExam.day) + "</bdi></span></div>" +
+      '<div class="nc-subj">' + T(s1.name) + "</div>" +
       (nextOne
         ? '<div class="nc-file"><span class="nc-kind">' + nextKind + "</span>" +
             (nextTitle ? '<span class="nc-name">' + esc(nextTitle) + "</span>" : "") + "</div>" +
@@ -630,11 +631,14 @@
       : (roomKnown ? T(e.room) : (leftKnown ? (ar ? "القاعة لسه متعلنش" : "room not announced") : (ar ? "لسه متعلنش" : "not announced")));
     var sid = subjForExam(e), sObj = sid ? D.subjects.filter(function (s) { return s.id === sid; })[0] : null;
     var cta = sObj ? '<button class="btn btn-primary btn-sm" data-go="subject/' + sid + '">' + (ar ? "افتح مادة " + T(sObj.short) : "Open the material") + " " + I.arrow + "</button>" : "";
-    return '<button type="button" class="card next-strip home-strip" data-go="exams">' +
-      '<span class="ns-k">' + (ar ? "امتحانك الجاي" : "YOUR NEXT EXAM") + "</span>" +
-      '<span class="ns-main"><b>' + nameHTML(T(e.name)) + "</b><span>" + when + "</span></span>" +
-      '<span class="ns-when" data-left="' + leftAt + '" data-left-known="' + (leftKnown ? "1" : "0") + '">' + left + "</span>" +
-      '<span class="chev">' + I.chev + "</span></button>";
+    return '<div class="card exam-card" style="margin-top:var(--s5)">' +
+      '<div class="ec-top"><span class="goal-label">' + (ar ? "امتحانك الجاي" : "YOUR NEXT EXAM") + '</span>' +
+        '<span class="ec-left" data-left="' + leftAt + '" data-left-known="' + (leftKnown ? "1" : "0") + '">' + left + "</span></div>" +
+      '<h2 class="ec-name">' + nameHTML(T(e.name)) + "</h2>" +
+      '<p class="ec-meta"><span>' + when + '</span><span class="ec-dot">·</span><span>' + where + "</span></p>" +
+      '<div class="ec-cta">' + cta +
+        '<button class="btn btn-sm" data-go="exams">' + (ar ? "الجدول كله" : "Full schedule") + " " + I.arrow + "</button>" +
+      "</div></div>";
   }
 
   function homeSections(ar) {
