@@ -1136,7 +1136,7 @@
           '<button class="btn btn-sm" data-go="models">' + I.layers + " " + (ar ? "موديلات الامتحان" : "Exam models") + "</button>" +
           '<button class="btn btn-sm" data-go="web">' + I.code + " " + (ar ? "برمجة الويب العملي" : "Web practical") + "</button>" +
           '<button class="btn btn-sm" data-go="concepts">' + I.book + " HTML &amp; CSS</button>" : "") + "</div>" +
-      (s.id === "os" ? '<a class="card focus-list" href="/study-hub/mnu/files/os/os-practical-doctor-list.html?v=2">' +
+      (s.id === "os" ? '<a class="card focus-list" href="/study-hub/mnu/files/os/os-practical-doctor-list.html?v=3">' +
         '<span class="fl-k">' + (ar ? "امتحان بكرة · من كلام الدكتور" : "TOMORROW'S EXAM · WHAT THE DOCTOR SAID") + "</span>" +
         "<b>" + (ar ? "العملي — التسعة اللي الدكتور قال عليهم" : "The practical — the nine things the doctor named") + "</b>" +
         '<span class="fl-topics">Process · Kill · File write/read · Thread · Semaphore · Paging</span>' +
