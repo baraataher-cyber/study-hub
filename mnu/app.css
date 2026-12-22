@@ -1244,8 +1244,26 @@ html[data-theme="dark"] .sr-ico{background:rgba(59,91,75,.28);color:#CFE3D6}
   .home-top{grid-template-columns:minmax(0,1fr) minmax(220px,280px);gap:var(--s5)}
   .card.hero-exam{max-width:none}
 }
-/* narrow phones: the date and the venue stack instead of leaving a dot hanging */
-@media (max-width:400px){
-  .hero-exam .xe-meta{flex-direction:column;align-items:flex-start;gap:0}
-  .hero-exam .xe-sep{display:none}
+
+/* ---------- phone type: nothing below 13px, controls at 44px ----------
+   The reviews measured 10px headings, 12px links and 11px on a 26px target. A
+   phone is read at arm's length in a corridor, so the type floor moves up and
+   every control reaches a thumb. If a row needs two lines to hold that, it takes
+   two lines. */
+.section-head h2{font-size:13px;letter-spacing:.06em}
+.section-head .meta{font-size:12px}
+.lec-row .lr-k{font-size:13px}
+.lec-row .lr-t{font-size:15px;line-height:1.55}
+.lec-row .lr-links{gap:var(--s2)}
+.lec-row .lr-links .btn{font-size:14px;min-height:44px;padding:0 14px;border-radius:12px}
+.lec-row .lr-none{font-size:13px}
+.lec-row .mark{font-size:14px;min-height:44px;padding:0 14px}
+.lec-done .mark{font-size:13px;min-height:40px}
+.lec-row{gap:var(--s3)}
+@media (max-width:520px){
+  .list-surface > .lec-row{padding:12px var(--s3)}
+  .lec-row .lr-t{flex:1 1 100%;order:0}
+  .lec-row .lr-k{order:0}
+  .lec-row .lr-links{order:1;flex-wrap:wrap}
+  .lec-row .mark{order:2;margin-inline-start:auto}
 }
