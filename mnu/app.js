@@ -4,15 +4,17 @@
 
   /* ---------- state ---------- */
   var LS = "mnu-hub-v1";
-  var st = { theme: "light", lang: "ar", route: "home", concept: 0, model: "m8", step: 0, tab: "practical", wk: 0, wkDay: "", labTab: "html", done: { m8: [false, false, false], m9: [false, false, false] }, lab: null, marks: {}, lastMark: null, chatOpen: false, chat: [], whoQuery: "", whoPick: null, labLang: "", labCodes: {}, lastSubject: "", runOut: null, chatTyping: false, chatSeen: false };
+  var st = { theme: "light", lang: "ar", route: "home", concept: 0, model: "m8", step: 0, tab: "practical", wk: 0, wkDay: "", labTab: "html", done: { m8: [false, false, false], m9: [false, false, false] }, lab: null, marks: {}, marksDirty: {}, lastMark: null, chatOpen: false, chat: [], whoQuery: "", whoPick: null, labLang: "", labCodes: {}, lastSubject: "", runOut: null, chatTyping: false, chatSeen: false };
   try { var saved = JSON.parse(localStorage.getItem(LS) || "{}"); Object.keys(saved).forEach(function (k) { st[k] = saved[k]; }); } catch (e) {}
   /* the ask panel never opens itself: it was restored open on every visit once it
      had been opened once, and on a phone it then covered the card underneath */
   st.chatOpen = false;
   if (!st.marks || typeof st.marks !== "object") st.marks = {};
+  /* keys whose value changed here since the account last took them: only these go up */
+  if (!st.marksDirty || typeof st.marksDirty !== "object") st.marksDirty = {};
   if (!Array.isArray(st.chat)) st.chat = [];
-  function save() { try { localStorage.setItem(LS, JSON.stringify({ theme: st.theme, lang: st.lang, concept: st.concept, model: st.model, step: st.step, tab: st.tab, done: st.done, lab: st.lab, marks: st.marks, lastMark: st.lastMark, chatOpen: st.chatOpen, chat: st.chat, labLang: st.labLang, labCodes: st.labCodes, lastSubject: st.lastSubject, chatSeen: st.chatSeen, planOpen: st.planOpen, wk: st.wk, wkDay: st.wkDay, welcomeSeen: st.welcomeSeen })); } catch (e) {}  if (window.MNUAUTH && window.MNUAUTH.queueSave) { try { window.MNUAUTH.queueSave(progressSnapshot()); } catch (e2) {} }  if (window.MNU_XP_TOUCH) { try { window.MNU_XP_TOUCH(); } catch (e3) {} } }
-  function progressSnapshot() { return { marks: st.marks || {}, done: st.done || {}, labCodes: st.labCodes || {}, labLang: st.labLang || "", lastSubject: st.lastSubject || "" }; }
+  function save() { try { localStorage.setItem(LS, JSON.stringify({ theme: st.theme, lang: st.lang, concept: st.concept, model: st.model, step: st.step, tab: st.tab, done: st.done, lab: st.lab, marks: st.marks, marksDirty: st.marksDirty, lastMark: st.lastMark, chatOpen: st.chatOpen, chat: st.chat, labLang: st.labLang, labCodes: st.labCodes, lastSubject: st.lastSubject, chatSeen: st.chatSeen, planOpen: st.planOpen, wk: st.wk, wkDay: st.wkDay, welcomeSeen: st.welcomeSeen })); } catch (e) {}  if (window.MNUAUTH && window.MNUAUTH.queueSave) { try { window.MNUAUTH.queueSave(progressSnapshot()); } catch (e2) {} }  if (window.MNU_XP_TOUCH) { try { window.MNU_XP_TOUCH(); } catch (e3) {} } }
+  function progressSnapshot() { return { marks: st.marks || {}, marksDirty: st.marksDirty || {}, done: st.done || {}, labCodes: st.labCodes || {}, labLang: st.labLang || "", lastSubject: st.lastSubject || "" }; }
 
   var L = function () { return st.lang; };
   var T = function (p) { return p && (p[st.lang] != null ? p[st.lang] : p.en); };
@@ -222,7 +224,10 @@
   }
   /* progress = only what he ticked himself, over the real number of files */
   function markKey(sid, kind, n) { return sid + "|" + kind + "|" + n; }
-  function isMarked(sid, kind, n) { return !!st.marks[markKey(sid, kind, n)]; }
+  function isMarked(sid, kind, n) { return st.marks[markKey(sid, kind, n)] === true; }
+  /* a removed mark is stored as false, never as a missing key, so a merge write can
+     only ever set one key and can never empty the map */
+  function setMark(key, on) { st.marks[key] = !!on; st.marksDirty[key] = true; }
   function totalOf(s) { var n = counts(s); return n.l + n.sec; }
   function doneOf(s) {
     var c = contentOf(s), d = 0;
@@ -2344,7 +2349,7 @@
   var undoTick = null, undoTimer = null;
   function nextDone(sid, kind, n) {
     var key = markKey(sid, kind, n);
-    if (!st.marks[key]) st.marks[key] = true;
+    setMark(key, true);
     st.lastMark = { sid: sid, kind: kind, n: n, ts: Date.now() };
     undoTick = { sid: sid, kind: kind, n: n };
     save(); render();
@@ -2362,7 +2367,7 @@
     el.innerHTML = "<b>" + (ar ? "علّمت " : "Ticked ") + "<bdi>" + lbl + "</bdi></b>" +
       '<button type="button">' + (ar ? "تراجع" : "Undo") + "</button>";
     el.querySelector("button").onclick = function () {
-      delete st.marks[markKey(u.sid, u.kind, u.n)];
+      setMark(markKey(u.sid, u.kind, u.n), false);
       st.lastMark = null; undoTick = null; save();
       var y = window.scrollY; render(); window.scrollTo(0, y);
       if (el.parentNode) el.parentNode.removeChild(el);
@@ -2468,7 +2473,7 @@
         var sid = b.getAttribute("data-mark-subj") || st.route.split("/")[1], key = markKey(sid, "", 0);
         var parts = b.getAttribute("data-mark").split(":");
         key = markKey(sid, parts[0], parts[1]);
-        if (st.marks[key]) { delete st.marks[key]; } else { st.marks[key] = true; st.lastMark = { sid: sid, kind: parts[0], n: parts[1], ts: Date.now() }; }
+        if (st.marks[key]) { setMark(key, false); } else { setMark(key, true); st.lastMark = { sid: sid, kind: parts[0], n: parts[1], ts: Date.now() }; }
         /* keep the reader where they were and confirm the tick they just pressed */
         var keepY = window.scrollY;
         save(); render();
@@ -2540,22 +2545,22 @@
   /* ---------- accounts: progress that follows the student ---------- */
   window.MNU_RENDER_TOPBAR = renderTopbar;
   window.MNU_PROGRESS_SNAPSHOT = function () { return progressSnapshot(); };
-  /* Marks the account no longer has: cleared on another device, so they go away here
-     too instead of being merged back up from this device's copy. */
-  window.MNU_PROGRESS_DROP = function (keys) {
-    if (!keys || !keys.length) return;
-    var changed = false;
-    keys.forEach(function (k) { if (st.marks[k]) { delete st.marks[k]; changed = true; } });
-    if (changed) { save(); render(); renderTopbar(); }
+  /* the account took these values: they are no longer this device's to push */
+  window.MNU_PROGRESS_CLEAR_DIRTY = function (sent) {
+    if (!sent) return;
+    Object.keys(sent).forEach(function (k) {
+      if (st.marksDirty[k] && st.marks[k] === sent[k]) delete st.marksDirty[k];
+    });
+    try { localStorage.setItem(LS, JSON.stringify({ theme: st.theme, lang: st.lang, concept: st.concept, model: st.model, step: st.step, tab: st.tab, done: st.done, lab: st.lab, marks: st.marks, marksDirty: st.marksDirty, lastMark: st.lastMark, chatOpen: st.chatOpen, chat: st.chat, labLang: st.labLang, labCodes: st.labCodes, lastSubject: st.lastSubject, chatSeen: st.chatSeen, planOpen: st.planOpen, wk: st.wk, wkDay: st.wkDay, welcomeSeen: st.welcomeSeen })); } catch (e) {}
   };
   window.MNU_APPLY_PROGRESS = function (p, replace) {
     if (!p) return;
     if (replace) {
-      st.marks = {};
+      st.marks = {}; st.marksDirty = {};
       st.labCodes = {};
       Object.keys(st.done).forEach(function (m) { st.done[m] = [false, false, false]; });
     }
-    if (p.marks && typeof p.marks === "object") { Object.keys(p.marks).forEach(function (k) { if (p.marks[k]) st.marks[k] = true; }); }
+    if (p.marks && typeof p.marks === "object") { Object.keys(p.marks).forEach(function (k) { if (st.marksDirty[k]) return; st.marks[k] = !!p.marks[k]; }); }
     if (p.done && typeof p.done === "object") {
       Object.keys(p.done).forEach(function (m) {
         if (!st.done[m] || !st.done[m].length) st.done[m] = [false, false, false];
@@ -2622,7 +2627,7 @@
     var keepTheme = st.theme, keepLang = st.lang;
     st.chat = []; st.chatOpen = false; st.chatSeen = false; st.chatTyping = false;
     st.labCodes = {}; st.lab = null; st.labLang = ""; st.runOut = null; st.labTab = "html";
-    st.marks = {}; st.lastMark = null; st.whoQuery = ""; st.whoPick = null;
+    st.marks = {}; st.marksDirty = {}; st.lastMark = null; st.whoQuery = ""; st.whoPick = null;
     st.done = { m8: [false, false, false], m9: [false, false, false] };
     st.lastSubject = ""; st.step = 0; st.concept = 0; st.tab = "practical";
     st.theme = keepTheme; st.lang = keepLang;

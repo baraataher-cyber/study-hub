@@ -12,9 +12,8 @@
   var APPCHECK = window.MNU_APPCHECK_KEY || "";
   var SDK = "https://www.gstatic.com/firebasejs/11.8.0/";
   var LS_UID = "mnu-last-uid";
-  var LS_SYNCED = "mnu-synced-marks";
 
-  var S = { user: null, auth: null, db: null, m: null, ready: false, error: null, timer: null, pending: null, appliedFor: null, mode: "in", busy: false, resolved: false, synced: null, profile: { nameAr: "", nameEn: "" } };
+  var S = { user: null, auth: null, db: null, m: null, ready: false, error: null, timer: null, pending: null, appliedFor: null, mode: "in", busy: false, resolved: false, loaded: false, dirty: false, uid: null, profile: { nameAr: "", nameEn: "" } };
 
   /* Two name fields, one rule: show the one that matches the interface language,
      otherwise show whichever exists. Never transliterate. */
@@ -573,10 +572,7 @@
     var was = S.user;
     S.user = u || null;
     paint();
-    /* The delete path may only ever remove marks this account actually had, so the
-       list of known marks is dropped the moment the account changes and rebuilt
-       from the account itself. */
-    if (!was || !u || was.uid !== u.uid) S.synced = {};
+    if (!was || !u || was.uid !== u.uid) { S.loaded = false; S.uid = null; }
     if (!u) { S.appliedFor = null; notifySeats(); return; }
     if (was && was.uid !== u.uid) S.appliedFor = null;
     if (!was) {
@@ -593,26 +589,27 @@
     // Ticks on this device belong to the account that was last used here. If a
     // different student signs in, this device's ticks are not his: replace them.
     var foreign = !!(lastUid && lastUid !== u.uid);
-    loadProgress().then(function (p) {
-      if (S.appliedFor === u.uid) return;
-      S.appliedFor = u.uid;
-      try { localStorage.setItem(LS_UID, u.uid); } catch (e) {}
-      var acct = (p && p.marks && typeof p.marks === "object") ? p.marks : {};
-      S.synced = {};
-      Object.keys(acct).forEach(function (k) { if (acct[k]) S.synced[k] = true; });
-      if (foreign) { applyCloud(p || {}, true); rememberSynced(u.uid); return; }
-      if (!p) { pushLocal(); return; }
-      /* Two different events, told apart by what the account held at the last sync:
-         a tick made on this device while it was signed out was never on the account,
-         so it is an add and goes up; a tick the account had and no longer has was
-         cleared somewhere else, so it goes away here too instead of coming back. */
-      var drop = readSynced(u.uid).filter(function (k) { return !acct[k]; });
-      if (drop.length && typeof window.MNU_PROGRESS_DROP === "function") {
-        try { window.MNU_PROGRESS_DROP(drop); } catch (e) {}
-      }
-      applyCloud(p, false);
-      rememberSynced(u.uid);
-    });
+    /* Nothing is written until the account has actually been read: no save may run
+       against a state this device has not seen. A failed read is not an empty
+       account, so it is retried rather than treated as "nothing there". */
+    var tries = 0;
+    (function read() {
+      loadProgress().then(function (res) {
+        if (S.appliedFor === u.uid) return;
+        if (!res || !res.ok) {
+          if (tries++ < 3) { setTimeout(read, 1200 * tries); return; }
+          return;
+        }
+        S.appliedFor = u.uid;
+        S.uid = u.uid;
+        S.loaded = true;
+        try { localStorage.setItem(LS_UID, u.uid); } catch (e) {}
+        if (foreign) { applyCloud(res.data || {}, true); pushAll(); return; }
+        if (!res.data) { pushAll(); return; }
+        applyCloud(res.data, false);
+        flushNow();
+      });
+    })();
   }
 
   function applyCloud(p, replace) {
@@ -622,9 +619,10 @@
     };
     run();
   }
-  function pushLocal() {
+  function pushAll() {
+    if (!S.loaded || !S.user) return;
     var snap = (typeof window.MNU_PROGRESS_SNAPSHOT === "function") ? window.MNU_PROGRESS_SNAPSHOT() : null;
-    if (snap) write(snap);
+    if (snap) write(snap, S.user.uid, true);
   }
 
   function ensureProfile(u) {
@@ -650,62 +648,65 @@
   }
 
   function loadProgress() {
-    if (!S.db || !S.user) return Promise.resolve(null);
+    if (!S.db || !S.user) return Promise.resolve({ ok: false });
     var db = S.m.db;
     return db.getDoc(db.doc(S.db, "mnuProgress", S.user.uid)).then(function (snap) {
-      return snap.exists() ? snap.data() : null;
-    }).catch(function () { return null; });
+      return { ok: true, data: snap.exists() ? snap.data() : null };
+    }).catch(function () { return { ok: false }; });
   }
 
-  /* What the account held at the last sync on this device. It is what lets a tick made
-     while signed out (an add) be told apart from a tick the account has lost (a delete)
-     after a sign-out and a sign-in on the same device. */
-  function readSynced(uid) {
-    if (!uid) return [];
-    try {
-      var j = JSON.parse(localStorage.getItem(LS_SYNCED) || "{}");
-      return (j && j.uid === uid && j.keys && j.keys.length) ? j.keys : [];
-    } catch (e) { return []; }
-  }
-  function rememberSynced(uid) {
-    if (!uid) return;
-    try { localStorage.setItem(LS_SYNCED, JSON.stringify({ uid: uid, keys: Object.keys(S.synced || {}) })); } catch (e) {}
-  }
-
-  function write(snap) {
+  /* One write per save. Only the marks this device changed go up, each one carrying its
+     value (true done, false not done), so a merge can set a key and can never remove one
+     or empty the map. Nothing is written before the account has been read, and a write
+     belongs to the account it was taken for. */
+  function write(snap, uid, all) {
     if (!S.db || !S.user || !snap) return;
+    if (!S.loaded || S.user.uid !== uid) return;
     var db = S.m.db;
-    /* A merge write adds keys but never removes them, so an unticked lecture used to
-       live on in the account and come back on the next load. Any mark this device had
-       synced and no longer has goes up as an explicit delete. */
     var live = snap.marks || {};
-    var marks = {};
-    Object.keys(live).forEach(function (k) { if (live[k]) marks[k] = true; });
-    Object.keys(S.synced || {}).forEach(function (k) { if (!marks[k]) marks[k] = db.deleteField(); });
+    var dirty = all ? live : (snap.marksDirty || {});
+    var sent = null;
+    var keys = Object.keys(dirty || {});
+    if (keys.length) {
+      sent = {};
+      keys.forEach(function (k) { sent[k] = live[k] === true; });
+    }
     var body = {
-      marks: marks,
       done: snap.done || {},
       labCodes: snap.labCodes || {},
       labLang: snap.labLang || "",
       lastSubject: snap.lastSubject || "",
       updatedAt: db.serverTimestamp()
     };
-    db.setDoc(db.doc(S.db, "mnuProgress", S.user.uid), body, { merge: true }).then(function () {
-      S.synced = {};
-      Object.keys(marks).forEach(function (k) { if (marks[k] === true) S.synced[k] = true; });
-      rememberSynced(S.user.uid);
-    }).catch(function () {});
+    if (sent) body.marks = sent;
+    db.setDoc(db.doc(S.db, "mnuProgress", uid), body, { merge: true }).then(function () {
+      if (!S.user || S.user.uid !== uid) return;
+      S.dirty = false;
+      if (sent && typeof window.MNU_PROGRESS_CLEAR_DIRTY === "function") {
+        try { window.MNU_PROGRESS_CLEAR_DIRTY(sent); } catch (e) {}
+      }
+    }).catch(function () {
+      if (S.user && S.user.uid === uid) S.dirty = true;
+    });
   }
 
-  function queueSave(snap) {
+  function flushNow(all) {
+    if (!S.loaded || !S.user) return;
+    var snap = (typeof window.MNU_PROGRESS_SNAPSHOT === "function") ? window.MNU_PROGRESS_SNAPSHOT() : null;
+    if (!snap) return;
+    write(snap, S.user.uid, !!all);
+  }
+
+  function queueSave() {
     if (!S.db || !S.user) return;
-    S.pending = snap;
+    S.dirty = true;
+    if (!S.loaded || S.uid !== S.user.uid) return;   /* held until the account is read */
     if (S.timer) return;
+    var uid = S.user.uid;
     S.timer = setTimeout(function () {
       S.timer = null;
-      var body = S.pending;
-      S.pending = null;
-      if (body) write(body);
+      if (!S.loaded || !S.user || S.user.uid !== uid) return;  /* account changed: drop it */
+      flushNow();
     }, 900);
   }
 
