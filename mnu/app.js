@@ -940,9 +940,10 @@
           (lrev ? '<a class="ld-main"' + lk + ' href="' + lrev + '" target="_blank" rel="noopener">' + lrow + "</a>" : '<span class="ld-main">' + lrow + "</span>") +
           markBtn(s.id, "L", l.n, ar) + "</div>");
       } else {
-        lecOpen.push('<div class="card lec-card"><div class="sc-top"><span class="kicker">' + lkl + '</span></div>' +
-          "<h3><bdi>" + lt + "</bdi></h3>" +
-          '<div class="lec-links">' + links + (l.sum ? "" : '<span class="btn btn-sm lec-nosum">' + (ar ? "الملخص لسه مش موجود" : "Summary not up yet") + "</span>") + markBtn(s.id, "L", l.n, ar) + "</div></div>");
+        lecOpen.push('<div class="lec-row"><span class="lr-k">' + lkl + '</span>' +
+          '<span class="lr-t"><bdi>' + lt + "</bdi></span>" +
+          '<span class="lr-links">' + links + (l.sum ? "" : '<span class="lr-none">' + (ar ? "الملخص لسه مش موجود" : "Summary not up yet") + "</span>") + "</span>" +
+          markBtn(s.id, "L", l.n, ar) + "</div>");
       }
     });
     S.forEach(function (x) {
@@ -959,9 +960,10 @@
           (srev ? '<a class="ld-main"' + sk + ' href="' + srev + '" target="_blank" rel="noopener">' + srow + "</a>" : '<span class="ld-main">' + srow + "</span>") +
           markBtn(s.id, "S", x.n, ar) + "</div>");
       } else {
-        secOpen.push('<div class="card lec-card"><div class="sc-top"><span class="kicker">' + skl + '</span></div>' +
-          "<h3><bdi>" + x.title + "</bdi></h3>" +
-          '<div class="lec-links">' + links + (x.sum ? "" : '<span class="btn btn-sm lec-nosum">' + (ar ? "الملخص لسه مش موجود" : "Summary not up yet") + "</span>") + markBtn(s.id, "S", x.n, ar) + "</div></div>");
+        secOpen.push('<div class="lec-row"><span class="lr-k">' + skl + '</span>' +
+          '<span class="lr-t"><bdi>' + x.title + "</bdi></span>" +
+          '<span class="lr-links">' + links + (x.sum ? "" : '<span class="lr-none">' + (ar ? "الملخص لسه مش موجود" : "Summary not up yet") + "</span>") + "</span>" +
+          markBtn(s.id, "S", x.n, ar) + "</div>");
       }
     });
     function doneBox(rows, kind, ar, total) {
@@ -984,6 +986,13 @@
         (openD ? '<div class="lec-done-list">' + rows.join("") + "</div>" : "") +
         "</div>";
     }
+    var lectTotal = L2.reduce(function (a, l) {
+      var m = String(l.n).match(/^(\d+)\s*-\s*(\d+)$/);
+      return a + (m ? (+m[2] - +m[1] + 1) : 1);
+    }, 0);
+    var lectLabel = lectTotal > L2.length
+      ? (ar ? digits(lectTotal) + " محاضرات في " + digits(L2.length) + " ملفات" : digits(lectTotal) + " lectures in " + digits(L2.length) + " files")
+      : count(L2.length, "lec", ar);
     var A = (typeof SUBJ_ASSETS !== "undefined" && SUBJ_ASSETS[s.id]) || { sections: [], solutions: [], other: [] };
     function assetGroup(key, title) {
       var list = A[key] || [];
@@ -1016,18 +1025,17 @@
       ? (lecOpen.length ? '<div class="list-surface">' + lecOpen.join("") + "</div>" : "") + doneBox(lecDone, "L", ar, L2.length)
       : '<div class="card empty-note">' + I.info + "<p>" + (ar ? "مفيش محاضرات مرفوعة للمادة دي." : "No lecture files for this subject yet.") + "</p></div>";
     return '<h1 class="h">' + T(s.name) + "</h1>" +
-      '<p class="sub">' + count(L2.length, "lec", ar) + " · " + (S.length ? count(S.length, "sec", ar) + " · " : "") + (ar ? "الملفات من الموقع" : "files from your own hub") + "</p>" +
-      (examStatus(s) ? '<div class="ex-line">' + exTag(s, ar) + "</div>" : "") +
+      '<p class="sub">' + lectLabel + (S.length ? " · " + count(S.length, "sec", ar) : "") + (examStatus(s) ? " · " + exTag(s, ar) : "") + "</p>" +
       '<div class="subj-actions"><button class="btn btn-sm" data-labfor="' + s.id + '">' + I.code + " " + (ar ? "جرّب كود في المعمل" : "Practice in the coding lab") + "</button>" +
         (s.id === "prog2" ? '<button class="btn btn-sm" data-go="quiz">' + (ar ? "امتحن نفسك · " + ((window.MNU_QUIZ_MCQ || []).length) + " سؤال" : "Test yourself · " + ((window.MNU_QUIZ_MCQ || []).length) + " questions") + "</button>" +
           '<button class="btn btn-sm" data-go="models">' + I.layers + " " + (ar ? "موديلات الامتحان" : "Exam models") + "</button>" +
           '<button class="btn btn-sm" data-go="web">' + I.code + " " + (ar ? "برمجة الويب العملي" : "Web practical") + "</button>" +
           '<button class="btn btn-sm" data-go="concepts">' + I.book + " HTML &amp; CSS</button>" : "") + "</div>" +
-      '<div class="card prog"><div class="sc-bar"><div class="bar"><i style="width:' + pctOf(s) + '%"></i></div><b>' + pctOf(s) + '%</b><span class="sc-done">' + doneOf(s) + "/" + (L2.length + S.length) + (ar ? " مكتمل" : " done") + "</span></div>" +
+      '<div class="card prog"><div class="prog-line"><b>' + (ar ? "خلصت " + digits(doneOf(s)) + " من " + digits(L2.length + S.length) : digits(doneOf(s)) + " of " + digits(L2.length + S.length) + " done") + '</b><span>' + digits(pctOf(s)) + '%</span></div><div class="bar"><i style="width:' + pctOf(s) + '%"></i></div>' +
       '<div class="prog-t">' + (ar ? "التقدّم ده بس اللي إنت علّمته بنفسك. علّم على أي محاضرة أو سكشن خلصته." : "This only counts what you tick yourself. Tick a lecture or a section when you finish it.") + "</div></div>" +
       subjTip(s, ar) +
       pinnedBlock +
-      '<div class="section-head"><h2>' + (ar ? "المحاضرات" : "LECTURES") + '</h2>' + (L2.length ? '<span class="meta">' + count(L2.length, "lec", ar) + "</span>" : "") + "</div>" + lecBlock +
+      '<div class="section-head"><h2>' + (ar ? "المحاضرات" : "LECTURES") + '</h2>' + (L2.length ? '<span class="meta">' + lectLabel + "</span>" : "") + "</div>" + lecBlock +
       '<div class="section-head"><h2>' + (ar ? "السكاشن" : "SECTIONS") + '</h2>' + (S.length ? '<span class="meta">' + count(S.length, "sec", ar) + "</span>" : "") + "</div>" + secBlock +
       extrasBlock;
   }
@@ -1479,7 +1487,7 @@
       '<form class="who-form" id="whoForm"><input id="whoInput" type="text" autocomplete="off" value="' + esc(q) + '" placeholder="' + (ar ? "اكتب الاسم زي ما هو في الكشف" : "Type a name as it appears in the list") + '">' +
       '<button class="btn btn-primary btn-sm" type="submit">' + (ar ? "دوّر" : "Search") + "</button></form>" +
       pickNote + out +
-      (missing ? '<div class="who-more"><div class="who-more-t">' + (ar ? "امتحانات من غير كشوف منشورة" : "Exams with no published list") + "</div>" + missing + "</div>" : "") +
+      "" +
       '<div class="who-src">' + (ar ? "ده بحث في الكشوف اللي بعتها بس. مش تسجيل ولا تحقق من الهوية، ومش بيتحفظ أي حاجة." : "This only searches the lists you sent. It is not a sign-up or identity check, and nothing is saved.") + "</div>" +
       "</div>";
   }

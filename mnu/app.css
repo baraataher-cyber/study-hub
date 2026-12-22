@@ -1137,3 +1137,20 @@ html[data-theme="dark"] .card.prog,html[data-theme="dark"] .card.subj-tip{backgr
 .out{direction:ltr;text-align:left;unicode-bidi:plaintext}
 .out .out-note{direction:rtl;text-align:right}
 html[dir="ltr"] .out .out-note{direction:ltr;text-align:left}
+
+/* lecture and section rows: one line of text, quiet file links, the tick at the end */
+.list-surface > .lec-row{display:flex;align-items:center;gap:var(--s2);padding:10px var(--s4);flex-wrap:wrap;text-align:start;width:100%}
+.lec-row .lr-k{font-size:11px;color:var(--muted);flex:0 0 auto}
+.lec-row .lr-t{flex:1 1 140px;min-width:0;font-size:14px;font-weight:500;line-height:1.5}
+.lec-row .lr-links{display:flex;align-items:center;gap:var(--s3);flex:0 0 auto}
+.lec-row .lr-links .btn{background:none;border:0;padding:0;color:var(--green);font-size:12px;text-decoration:underline;text-underline-offset:3px;min-height:0}
+.lec-row .lr-none{font-size:11px;color:var(--faint)}
+@media (max-width:520px){.list-surface > .lec-row{padding:10px var(--s3)}}
+
+/* the subject header actions read as links, not as buttons wearing a card */
+.subj-actions{gap:var(--s3);flex-wrap:wrap}
+.subj-actions .btn{background:none;border:0;padding:0;color:var(--green);font-size:12px}
+
+/* progress: one sentence, then the bar under it */
+.prog-line{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2);font-size:13px;margin-bottom:var(--s2)}
+.prog-line span{color:var(--muted)}
