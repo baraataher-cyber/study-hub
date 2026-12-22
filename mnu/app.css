@@ -1102,3 +1102,22 @@ html[dir="rtl"] .subj-row .sr-tag{line-height:1.6 !important}
 .site-note-x{width:32px;height:32px;top:2px;font-size:18px}
 .wk-tab{min-height:28px}
 .chat-send{min-width:44px;min-height:44px}
+
+/* ---------- surfaces: one grouped list surface per collection ----------
+   Level 2 of the hierarchy: the collection owns the single surface, the rows
+   are separated by a divider and carry no card of their own. Nothing inside a
+   list surface keeps a border, radius or shadow, so a card can never nest. */
+.list-surface{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  overflow:hidden;margin-top:var(--s3);box-shadow:none;
+}
+.list-surface > .card,.list-surface > button,.list-surface > a{
+  background:transparent !important;border:0 !important;border-radius:0 !important;
+  box-shadow:none !important;margin:0 !important;width:100%;max-width:none;
+}
+.list-surface > * + *{border-top:1px solid var(--line2)}
+.list-surface > .card{padding:var(--s3) var(--s4)}
+.list-surface .card{border:0;box-shadow:none;background:transparent}
+html[data-theme="dark"] .list-surface{background:var(--card);border-color:var(--line)}
+html[data-theme="dark"] .list-surface > * + *{border-top-color:var(--line)}
+@media (max-width:860px){.list-surface > .card{padding:var(--s3)}}

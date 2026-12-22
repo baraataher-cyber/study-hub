@@ -643,7 +643,7 @@
 
   function homeSections(ar) {
     function block(title, meta, cards, face) {
-      return '<div class="section-head"><h2>' + (face ? '<img class="sh-i" src="faces/' + face + '.png" alt="">' : "") + title + '</h2><span class="meta">' + meta + '</span></div><div class="grid-2 home-sec">' + cards + "</div>";
+      return '<div class="section-head"><h2>' + (face ? '<img class="sh-i" src="faces/' + face + '.png" alt="">' : "") + title + '</h2><span class="meta">' + meta + '</span></div><div class="list-surface home-sec">' + cards + "</div>";
     }
     var soonIds = {};
     upcomingExams().forEach(function (x) { if (x.when - Date.now() < 7 * 864e5) soonIds[x.sid] = true; });
@@ -842,7 +842,7 @@
       strip + '<div class="tabs"><button class="tab' + (st.tab === "practical" ? " on" : "") + '" data-tab="practical">' + (ar ? "العملي" : "Practicals") + '<span class="pill">' + D.exams.practical.length + '</span></button><button class="tab' + (st.tab === "final" ? " on" : "") + '" data-tab="final">' + (ar ? "النهائي" : "Finals") + '<span class="pill">' + D.exams.final.length + "</span></button></div>" +
       practicalList(ar) +
       (signedIn() ? whoCard(ar) : "") +
-      '<div class="exam-grid">' + cards + "</div>" +
+      '<div class="list-surface exam-grid">' + cards + "</div>" +
       (signedIn() ? "" : whoCard(ar));
   }
 
@@ -1010,10 +1010,10 @@
       assetGroup("extra", ar ? "قراءة إضافية" : "EXTRA READING") +
       (s.id === "db" ? "" : assetGroup("other", ar ? "ملخصات وصفحات وأدوات" : "SUMMARIES & PAGES"));
     var secBlock = S.length
-      ? (secOpen.length ? '<div class="grid-3">' + secOpen.join("") + "</div>" : "") + doneBox(secDone, "S", ar, S.length)
+      ? (secOpen.length ? '<div class="list-surface">' + secOpen.join("") + "</div>" : "") + doneBox(secDone, "S", ar, S.length)
       : '<div class="card empty-note">' + I.info + "<p>" + (ar ? "مفيش ملفات سكشن للمادة دي على الموقع لحد دلوقتي." : "No section files for this subject on the hub yet.") + "</p></div>";
     var lecBlock = L2.length
-      ? (lecOpen.length ? '<div class="grid-3">' + lecOpen.join("") + "</div>" : "") + doneBox(lecDone, "L", ar, L2.length)
+      ? (lecOpen.length ? '<div class="list-surface">' + lecOpen.join("") + "</div>" : "") + doneBox(lecDone, "L", ar, L2.length)
       : '<div class="card empty-note">' + I.info + "<p>" + (ar ? "مفيش محاضرات مرفوعة للمادة دي." : "No lecture files for this subject yet.") + "</p></div>";
     return '<h1 class="h">' + T(s.name) + "</h1>" +
       '<p class="sub">' + count(L2.length, "lec", ar) + " · " + (S.length ? count(S.length, "sec", ar) + " · " : "") + (ar ? "الملفات من الموقع" : "files from your own hub") + "</p>" +
