@@ -24,6 +24,7 @@ pre .c{color:#7E9689}
 pre mark{background:#4A3A1C;color:#F4D08A;border-radius:4px;padding:0 3px}
 .note{margin:9px 0 0;font-size:13px;color:var(--mut)}
 .note b{color:var(--green2)}
+code.i{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"JetBrains Mono",Consolas,monospace;font-size:12.6px;background:#0F1A15;color:#DCE6DF;border-radius:5px;padding:0 5px}
 .said{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
 .said h2{font-size:16px;margin:0 0 8px;font-weight:600}
 .said ul{margin:0;padding-inline-start:18px}
@@ -47,8 +48,8 @@ footer a{color:var(--green2)}
 <pre>using System.Diagnostics;
 
 Process p = Process.Start(<mark>"notepad.exe"</mark>);
-Console.WriteLine("PID: " + p.Id);   <span class="c">// الـ PID بيتغير كل مرة</span></pre>
-    <p class="note">اللي بيتغير: اسم البرنامج. الحاجات اللي زي <b>notepad.exe</b> أو <b>calc.exe</b>.</p>
+Console.WriteLine("PID: " + p.Id);   <span class="c">// PID changes each run</span></pre>
+    <p class="note">اللي بيتغير: اسم البرنامج. الحاجات اللي زي <code class="i">notepad.exe</code> أو <code class="i">calc.exe</code>.</p>
   </section>
 
   <section class="step">
@@ -56,7 +57,7 @@ Console.WriteLine("PID: " + p.Id);   <span class="c">// الـ PID بيتغير 
     <p>نفس المتغير اللي فتحته بيه هو اللي بتقفله بيه.</p>
 <pre>p.Kill();
 Console.WriteLine("Process terminated");</pre>
-    <p class="note">لو عايزه يقفل بعد ما تستنى: <b>Console.ReadLine();</b> وبعدها <b>p.Kill();</b></p>
+    <p class="note">لو عايزه يقفل بعد ما تستنى: <code class="i">Console.ReadLine();</code> وبعدها <code class="i">p.Kill();</code></p>
   </section>
 
   <section class="step">
@@ -66,7 +67,7 @@ Console.WriteLine("Process terminated");</pre>
 
 string[] students = { <mark>"Ali"</mark>, <mark>"Mona"</mark>, <mark>"Omar"</mark> };
 File.WriteAllLines(<mark>"students.txt"</mark>, students);</pre>
-    <p class="note">اللي بيتغير: اسم الملف والقيم. <b>WriteAllLines</b> بيمسح ويكتب من الأول، و<b>AppendAllLines</b> بيضيف على الآخر من غير ما يمسح.</p>
+    <p class="note">اللي بيتغير: اسم الملف والقيم. <code class="i">WriteAllLines</code> بيمسح ويكتب من الأول، و<code class="i">AppendAllLines</code> بيضيف على الآخر من غير ما يمسح.</p>
   </section>
 
   <section class="step">
@@ -78,7 +79,7 @@ foreach (string line in lines)
 {
     Console.WriteLine(line);
 }</pre>
-    <p class="note">اللي بيتغير: اسم الملف. <b>ReadAllLines</b> بترجّع مصفوفة سطور، و<b>ReadAllText</b> بترجّع نص واحد.</p>
+    <p class="note">اللي بيتغير: اسم الملف. <code class="i">ReadAllLines</code> بترجّع مصفوفة سطور، و<code class="i">ReadAllText</code> بترجّع نص واحد.</p>
   </section>
 
   <section class="step">
@@ -97,17 +98,15 @@ static void Print1()
 
 Thread t = new Thread(Print1);
 t.Start();</pre>
-    <p class="note">اللي بيتغير: اسم الدالة وعدد اللفات. <b>Thread.Sleep(500)</b> معناها نص ثانية.</p>
+    <p class="note">اللي بيتغير: اسم الدالة وعدد اللفات. <code class="i">Thread.Sleep(500)</code> معناها نص ثانية.</p>
   </section>
 
   <section class="step">
     <h2><span class="no">6</span>تبعت دالة للـ Thread</h2>
-    <p>الدالة بتتبعت بالاسم بس، من غير أقواس، في <b>new Thread</b>.</p>
-<pre>Thread t = new Thread(<mark>Print1</mark>);   <span class="c">// الاسم بس</span>
-t.Start();
-
-<span class="c">// لو كتبت Print1() بتتنفذ على طول في الـ Main، ومش بتبقى Thread</span></pre>
-    <p class="note">اللي بيتغير: اسم الدالة اللي هتبعت. الدالة لازم تكون <b>void</b> ومن غير باراميترز.</p>
+    <p>الدالة بتتبعت بالاسم بس، من غير أقواس، في <code class="i">new Thread</code>.</p>
+<pre>Thread t = new Thread(<mark>Print1</mark>);   <span class="c">// name only</span>
+t.Start();</pre>
+    <p class="note">اللي بيتغير: اسم الدالة اللي هتبعت. الدالة لازم تكون <code class="i">void</code> ومن غير باراميترز، ولو كتبتها بأقواس <code class="i">Print1()</code> بتتنفذ على طول في الـ Main ومش بتبقى Thread.</p>
   </section>
 
   <section class="step">
@@ -133,11 +132,11 @@ Console.WriteLine("All done");</pre>
     <p>الكلام على القفل اللي في المحاضرة: متغير واحد، 1 معناها فاضي و0 معناها ماسك.</p>
 <pre>class MySemaphore
 {
-    int s = 1;              <span class="c">// 1 = فاضي، 0 = ماسك</span>
+    int s = 1;              <span class="c">// 1 = free, 0 = taken</span>
 
     public void Wait()
     {
-        while (s == 0) ;    <span class="c">// استنى لحد ما يفضى</span>
+        while (s == 0) ;    <span class="c">// wait while taken</span>
         s = 0;
     }
 
@@ -154,14 +153,14 @@ static void Print1()
 {
     for (int i = 0; i &lt; 10; i++)
     {
-        s1.Wait();      <span class="c">// اقفل</span>
+        s1.Wait();      <span class="c">// lock</span>
         Console.WriteLine("x" + x + " " + Thread.CurrentThread.Name);
         x++;
-        s1.Signal();    <span class="c">// افتح</span>
+        s1.Signal();    <span class="c">// unlock</span>
         Thread.Sleep(1000);
     }
 }</pre>
-    <p class="note">اللي بيتغير: <b>x++</b> أو <b>x--</b> جوه القفل، وعدد اللفات. أي حاجة بتلمس المتغير المشترك لازم تبقى بين <b>Wait</b> و<b>Signal</b>.</p>
+    <p class="note">اللي بيتغير: <code class="i">x++</code> أو <code class="i">x--</code> جوه القفل، وعدد اللفات. أي حاجة بتلمس المتغير المشترك لازم تبقى بين <code class="i">Wait</code> و<code class="i">Signal</code>.</p>
   </section>
 
   <section class="step">
@@ -170,8 +169,8 @@ static void Print1()
 <pre>int pageSize = <mark>100</mark>;
 int[] pageTable = { <mark>2, 4, 5, 1</mark> };
 
-int pageNumber = logicalAddress / pageSize;   <span class="c">// قسمة صحيحة</span>
-int offset     = logicalAddress % pageSize;   <span class="c">// الباقي</span>
+int pageNumber = logicalAddress / pageSize;   <span class="c">// integer division</span>
+int offset     = logicalAddress % pageSize;   <span class="c">// remainder</span>
 int frame      = pageTable[pageNumber];
 int physical   = (frame * pageSize) + offset;
 
@@ -179,7 +178,7 @@ Console.WriteLine("Page Number = " + pageNumber);
 Console.WriteLine("Offset = " + offset);
 Console.WriteLine("Frame = " + frame);
 Console.WriteLine("Physical = " + physical);</pre>
-    <p class="note">اللي بيتغير: <b>pageSize</b> و<b>pageTable</b> والعنوان اللي بتحوّله. مثال من المحاضرة: pageSize 100 و pageTable {2,4,5,1}، فالعنوان 250 بيطلع صفحة 2 وأوفست 50 وفريم 5 وعنوان فيزيائي 550.</p>
+    <p class="note">اللي بيتغير: <code class="i">pageSize</code> و<code class="i">pageTable</code> والعنوان اللي بتحوّله. مثال من المحاضرة: pageSize 100 و pageTable {2,4,5,1}، فالعنوان 250 بيطلع صفحة 2 وأوفست 50 وفريم 5 وعنوان فيزيائي 550.</p>
   </section>
 
   <div class="said">
