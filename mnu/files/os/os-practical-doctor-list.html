@@ -48,7 +48,7 @@ footer a{color:var(--green2)}
 <pre>using System.Diagnostics;
 
 Process p = Process.Start(<mark>"notepad.exe"</mark>);
-Console.WriteLine("PID: " + p.Id);   <span class="c">// PID changes each run</span></pre>
+Console.WriteLine("PID: " + p.Id);   <span class="c">// PID varies</span></pre>
     <p class="note">اللي بيتغير: اسم البرنامج. الحاجات اللي زي <code class="i">notepad.exe</code> أو <code class="i">calc.exe</code>.</p>
   </section>
 
@@ -132,11 +132,11 @@ Console.WriteLine("All done");</pre>
     <p>الكلام على القفل اللي في المحاضرة: متغير واحد، 1 معناها فاضي و0 معناها ماسك.</p>
 <pre>class MySemaphore
 {
-    int s = 1;              <span class="c">// 1 = free, 0 = taken</span>
+    int s = 1;              <span class="c">// 1 free, 0 taken</span>
 
     public void Wait()
     {
-        while (s == 0) ;    <span class="c">// wait while taken</span>
+        while (s == 0) ;    <span class="c">// wait here</span>
         s = 0;
     }
 
@@ -169,7 +169,7 @@ static void Print1()
 <pre>int pageSize = <mark>100</mark>;
 int[] pageTable = { <mark>2, 4, 5, 1</mark> };
 
-int pageNumber = logicalAddress / pageSize;   <span class="c">// integer division</span>
+int pageNumber = logicalAddress / pageSize;   <span class="c">// int div</span>
 int offset     = logicalAddress % pageSize;   <span class="c">// remainder</span>
 int frame      = pageTable[pageNumber];
 int physical   = (frame * pageSize) + offset;
