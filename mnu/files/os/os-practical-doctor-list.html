@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>العملي — اللي الدكتور قال عليه · دافور</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EFF2EB;--card:#FFFFFF;--card2:#F7F9F4;--line:#DDE3D6;--ink:#1F2A24;--ink2:#41514A;--mut:#6C7A70;--green:#3B5B4B;--green2:#2F4A3D;--gsoft:#E4EBE0;--tan:#B98A5A;--r:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Alexandria","DM Sans",system-ui,-apple-system,sans-serif;line-height:1.7;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 64px}
+.kick{display:inline-block;font-size:12px;letter-spacing:.04em;color:var(--mut);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 10px}
+h1{font-size:25px;line-height:1.35;margin:12px 0 6px;font-weight:600}
+.lead{margin:0;color:var(--ink2);font-size:15px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 15px;margin:14px 0 0}
+.step h2{font-size:16.5px;margin:0 0 4px;font-weight:600;display:flex;gap:9px;align-items:baseline;line-height:1.45}
+.step h2 .no{flex:0 0 auto;width:23px;height:23px;border-radius:50%;background:var(--gsoft);color:var(--green2);font-family:"DM Sans",sans-serif;font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.step p{margin:0 0 10px;font-size:14.5px;color:var(--ink2)}
+pre{direction:ltr;text-align:left;unicode-bidi:isolate;margin:0;background:#0F1A15;color:#DCE6DF;border-radius:10px;padding:12px 13px;overflow-x:auto;font-family:"JetBrains Mono",Consolas,monospace;font-size:12.6px;line-height:1.6}
+pre .c{color:#7E9689}
+pre mark{background:#4A3A1C;color:#F4D08A;border-radius:4px;padding:0 3px}
+.note{margin:9px 0 0;font-size:13px;color:var(--mut)}
+.note b{color:var(--green2)}
+.said{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.said h2{font-size:16px;margin:0 0 8px;font-weight:600}
+.said ul{margin:0;padding-inline-start:18px}
+.said li{font-size:14.3px;color:var(--ink2);margin:0 0 6px}
+.plain{margin-top:16px;padding:12px 14px;border:1px dashed var(--line);border-radius:12px;background:var(--card);font-size:14px;color:var(--ink2)}
+.plain b{color:var(--ink)}
+footer{margin-top:24px;font-size:12.5px;color:var(--mut);text-align:center;line-height:1.9}
+footer a{color:var(--green2)}
+@media (max-width:520px){h1{font-size:22px}pre{font-size:12px}.step{padding:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="kick">من كلام الدكتور · العملي بكرة</span>
+  <h1>العملي — التسعة اللي الدكتور قال عليهم</h1>
+  <p class="lead">دي الحاجات التسعة اللي عدّدهم في الرسالة الصوتية للكل، بنفس ترتيبه، وكل واحدة بكود من مواد سكاشنه. اللي ملوّن في الكود هو اللي بيتغير في السؤال.</p>
+
+  <section class="step">
+    <h2><span class="no">1</span>تفتح برنامج من الكود (create a process)</h2>
+    <p>الدكتور طلب تعرف تفتح برنامج من جوه البرنامج بتاعك.</p>
+<pre>using System.Diagnostics;
+
+Process p = Process.Start(<mark>"notepad.exe"</mark>);
+Console.WriteLine("PID: " + p.Id);   <span class="c">// الـ PID بيتغير كل مرة</span></pre>
+    <p class="note">اللي بيتغير: اسم البرنامج. الحاجات اللي زي <b>notepad.exe</b> أو <b>calc.exe</b>.</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="no">2</span>تقفل البرنامج ده بالكود</h2>
+    <p>نفس المتغير اللي فتحته بيه هو اللي بتقفله بيه.</p>
+<pre>p.Kill();
+Console.WriteLine("Process terminated");</pre>
+    <p class="note">لو عايزه يقفل بعد ما تستنى: <b>Console.ReadLine();</b> وبعدها <b>p.Kill();</b></p>
+  </section>
+
+  <section class="step">
+    <h2><span class="no">3</span>تكتب بيانات في ملف</h2>
+    <p>الدكتور عايز تكتب مصفوفة في ملف.</p>
+<pre>using System.IO;
+
+string[] students = { <mark>"Ali"</mark>, <mark>"Mona"</mark>, <mark>"Omar"</mark> };
+File.WriteAllLines(<mark>"students.txt"</mark>, students);</pre>
+    <p class="note">اللي بيتغير: اسم الملف والقيم. <b>WriteAllLines</b> بيمسح ويكتب من الأول، و<b>AppendAllLines</b> بيضيف على الآخر من غير ما يمسح.</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="no">4</span>تقرا البيانات من الملف</h2>
+    <p>يقرا الملف سطر سطر ويطبع، أو يقراه كله مرة واحدة.</p>
+<pre>string[] lines = File.ReadAllLines(<mark>"students.txt"</mark>);
+
+foreach (string line in lines)
+{
+    Console.WriteLine(line);
+}</pre>
+    <p class="note">اللي بيتغير: اسم الملف. <b>ReadAllLines</b> بترجّع مصفوفة سطور، و<b>ReadAllText</b> بترجّع نص واحد.</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="no">5</span>تعمل Thread</h2>
+    <p>دالة عادية، وبعدها Thread بيشتغل عليها.</p>
+<pre>using System.Threading;
+
+static void Print1()
+{
+    for (int i = 1; i &lt;= 5; i++)
+    {
+        Console.WriteLine("Worker: " + i);
+        Thread.Sleep(500);
+    }
+}
+
+Thread t = new Thread(Print1);
+t.Start();</pre>
+    <p class="note">اللي بيتغير: اسم الدالة وعدد اللفات. <b>Thread.Sleep(500)</b> معناها نص ثانية.</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="no">6</span>تبعت دالة للـ Thread</h2>
+    <p>الدالة بتتبعت بالاسم بس، من غير أقواس، في <b>new Thread</b>.</p>
+<pre>Thread t = new Thread(<mark>Print1</mark>);   <span class="c">// الاسم بس</span>
+t.Start();
+
+<span class="c">// لو كتبت Print1() بتتنفذ على طول في الـ Main، ومش بتبقى Thread</span></pre>
+    <p class="note">اللي بيتغير: اسم الدالة اللي هتبعت. الدالة لازم تكون <b>void</b> ومن غير باراميترز.</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="no">7</span>أكتر من Thread مع بعض</h2>
+    <p>تعمل اتنين أو تلاتة، تشغلهم كلهم، وبعدها تستناهم.</p>
+<pre>Thread t1 = new Thread(Print1);
+Thread t2 = new Thread(Print2);
+
+t1.Name = "Thread Print1...";
+t2.Name = "Thread Print2...";
+
+t1.Start();
+t2.Start();
+
+t1.Join();
+t2.Join();
+Console.WriteLine("All done");</pre>
+    <p class="note">اللي بيتغير: عدد الـ Threads. <b>Join()</b> معناها استنى لحد ما يخلص. شغّل الكل الأول، وبعدين اعمل Join.</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="no">8</span>الـ Semaphore والقفل</h2>
+    <p>الكلام على القفل اللي في المحاضرة: متغير واحد، 1 معناها فاضي و0 معناها ماسك.</p>
+<pre>class MySemaphore
+{
+    int s = 1;              <span class="c">// 1 = فاضي، 0 = ماسك</span>
+
+    public void Wait()
+    {
+        while (s == 0) ;    <span class="c">// استنى لحد ما يفضى</span>
+        s = 0;
+    }
+
+    public void Signal()
+    {
+        s = 1;
+    }
+}
+
+static MySemaphore s1 = new MySemaphore();
+static int x = 0;
+
+static void Print1()
+{
+    for (int i = 0; i &lt; 10; i++)
+    {
+        s1.Wait();      <span class="c">// اقفل</span>
+        Console.WriteLine("x" + x + " " + Thread.CurrentThread.Name);
+        x++;
+        s1.Signal();    <span class="c">// افتح</span>
+        Thread.Sleep(1000);
+    }
+}</pre>
+    <p class="note">اللي بيتغير: <b>x++</b> أو <b>x--</b> جوه القفل، وعدد اللفات. أي حاجة بتلمس المتغير المشترك لازم تبقى بين <b>Wait</b> و<b>Signal</b>.</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="no">9</span>Paging: من العنوان المنطقي للفيزيائي</h2>
+    <p>الدكتور عايز تحوّل logical address لـ physical address.</p>
+<pre>int pageSize = <mark>100</mark>;
+int[] pageTable = { <mark>2, 4, 5, 1</mark> };
+
+int pageNumber = logicalAddress / pageSize;   <span class="c">// قسمة صحيحة</span>
+int offset     = logicalAddress % pageSize;   <span class="c">// الباقي</span>
+int frame      = pageTable[pageNumber];
+int physical   = (frame * pageSize) + offset;
+
+Console.WriteLine("Page Number = " + pageNumber);
+Console.WriteLine("Offset = " + offset);
+Console.WriteLine("Frame = " + frame);
+Console.WriteLine("Physical = " + physical);</pre>
+    <p class="note">اللي بيتغير: <b>pageSize</b> و<b>pageTable</b> والعنوان اللي بتحوّله. مثال من المحاضرة: pageSize 100 و pageTable {2,4,5,1}، فالعنوان 250 بيطلع صفحة 2 وأوفست 50 وفريم 5 وعنوان فيزيائي 550.</p>
+  </section>
+
+  <div class="said">
+    <h2>كلام تاني قاله</h2>
+    <ul>
+      <li>النموذج اللي بعته هو <b>شكل</b> الامتحان بس، ومش هو الامتحان نفسه.</li>
+      <li>الامتحان عملي، وبعده خمس أسئلة شفوي صح/غلط، من التلات محاضرات بس.</li>
+      <li>مفيش حد أدنى: بتاخد اللي بتحله.</li>
+      <li>لو الجهاز باظ بتحل على ورق، والورق بياخد الدرجة كاملة، والكود اللي مش بيشتغل بيتحسب لو مكتوب على ورق.</li>
+    </ul>
+  </div>
+
+  <p class="plain"><b>مهم:</b> الدكتور مجابش سيرة الـ scheduling ولا FCFS خالص في كلامه عن الامتحان، فمتحضّرش عليهم للامتحان ده. ركّز في التسعة اللي فوق.</p>
+
+  <footer>الكود كله من مواد السكاشن نفسها · <a href="/study-hub/mnu/files/os/OS_Labs_Functions_and_Codes.pdf" target="_blank" rel="noopener">ملف الدوال والأكواد (Labs 02–07)</a> · <a href="/study-hub/mnu/files/os/os-practical-six-shapes.html">الأشكال الستة</a><br>دافور</footer>
+</div>
+</body>
+</html>

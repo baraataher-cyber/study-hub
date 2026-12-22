@@ -1136,6 +1136,11 @@
           '<button class="btn btn-sm" data-go="models">' + I.layers + " " + (ar ? "موديلات الامتحان" : "Exam models") + "</button>" +
           '<button class="btn btn-sm" data-go="web">' + I.code + " " + (ar ? "برمجة الويب العملي" : "Web practical") + "</button>" +
           '<button class="btn btn-sm" data-go="concepts">' + I.book + " HTML &amp; CSS</button>" : "") + "</div>" +
+      (s.id === "os" ? '<a class="card focus-list" href="/study-hub/mnu/files/os/os-practical-doctor-list.html">' +
+        '<span class="fl-k">' + (ar ? "امتحان بكرة · من كلام الدكتور" : "TOMORROW'S EXAM · WHAT THE DOCTOR SAID") + "</span>" +
+        "<b>" + (ar ? "العملي — التسعة اللي الدكتور قال عليهم" : "The practical — the nine things the doctor named") + "</b>" +
+        '<span class="fl-topics">Process · Kill · File write/read · Thread · Semaphore · Paging</span>' +
+        '<span class="fl-go">' + (ar ? "افتح الصفحة ↗" : "Open the page ↗") + "</span></a>" : "") +
       (s.id === "os" ? '<a class="card doc-site" href="https://ali-aahmed.github.io/OperatingSystemsLab/" target="_blank" rel="noopener">' +
         '<span class="ds-k">' + (ar ? "موقع الدكتور" : "THE DOCTOR'S SITE") + "</span>" +
         "<b>" + (ar ? "مراجعة نظم التشغيل — شرح تفاعلي وبنك أسئلة لكل محاضرة" : "Operating Systems review — interactive explainers and a question bank per lecture") + "</b>" +
