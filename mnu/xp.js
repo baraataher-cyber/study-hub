@@ -357,9 +357,7 @@
       '<span class="xp-row-lvl"><span class="xp-lvl-t">' + t("LEVEL", "\u0627\u0644\u0645\u0633\u062a\u0648\u0649") + "</span>" + lvlHTML(lv) + "</span>" +
       '<span class="xp-row-bar"><i data-xp-bar style="width:' + pct + '%"></i></span>' +
       '<span class="xp-row-xp"><b data-xp-xp>' + numHTML(xp) + '</b><span class="xp-xpu">XP</span></span>' +
-      (signed
-        ? '<span class="xp-hint xp-row-left" data-xp-hint>' + esc(t(left + " left", "\u0628\u0627\u0642\u064a " + num(left))) + "</span>"
-        : '<button type="button" class="xp-row-signin" onclick="if(window.MNUAUTH)window.MNUAUTH.open()">' + esc(t("Sign in", "\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644")) + "</button>") +
+      '<span class="xp-hint xp-row-left" data-xp-hint>' + esc(signed ? t(left + " left", "\u0628\u0627\u0642\u064a " + num(left)) : t("Saved on this device", "\u0645\u062d\u0641\u0648\u0638 \u0639\u0644\u0649 \u0627\u0644\u062c\u0647\u0627\u0632 \u062f\u0647")) + "</span>" +
       '<button class="xp-row-link" data-go="board" aria-label="' + esc(t("Progress board", "\u0644\u0648\u062d\u0629 \u0627\u0644\u062a\u0642\u062f\u0645")) + '" title="' + esc(t("Progress board", "\u0644\u0648\u062d\u0629 \u0627\u0644\u062a\u0642\u062f\u0645")) + '">\u2190</button>' +
       "</div>";
   };

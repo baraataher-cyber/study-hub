@@ -692,7 +692,7 @@
         '<div class="xe-head"><span class="xe-k">' + (ar ? "امتحانك الجاي" : "YOUR NEXT EXAM") + "</span></div>" +
         '<p class="xe-empty">' + (ar ? "مفيش امتحان جاي على الجدول دلوقتي." : "No upcoming exam on the schedule right now.") + "</p>" +
         '<button class="xe-link" data-go="exams">' + (ar ? "الجدول كله" : "The full schedule") + "</button>" +
-        study + "</section>";
+        "</section>";
     }
     var cm = e.committee;
     var leftAt = (e.when || new Date(e.date).getTime());
@@ -717,7 +717,6 @@
         '<div class="xe-meta"><span>' + when + '</span><span class="xe-sep">·</span><span>' + where + "</span></div>" +
         '<div class="xe-foot"><button class="xe-link" data-go="exams">' + (ar ? "الجدول كله" : "The full schedule") + "</button></div>" +
       "</div>" +
-      study +
       "</section>";
   }
 
@@ -935,7 +934,6 @@
     return '<h1 class="h">' + (ar ? "جدول الامتحانات" : "Exam schedule") + "</h1>" +
       '<p class="sub">' + (ar ? "مواعيد العملي والنهائي، مع عدّاد مباشر بتوقيت القاهرة." : "Practical and final dates, with a live countdown in Cairo time.") + "</p>" +
       strip + '<div class="tabs"><button class="tab' + (st.tab === "practical" ? " on" : "") + '" data-tab="practical">' + (ar ? "العملي" : "Practicals") + '<span class="pill">' + D.exams.practical.length + '</span></button><button class="tab' + (st.tab === "final" ? " on" : "") + '" data-tab="final">' + (ar ? "النهائي" : "Finals") + '<span class="pill">' + D.exams.final.length + "</span></button></div>" +
-      practicalList(ar) +
       (signedIn() ? whoCard(ar) : "") +
       '<div class="list-surface exam-grid">' + cards + "</div>" +
       (signedIn() ? "" : whoCard(ar));
