@@ -315,10 +315,10 @@
      a dead "level one, 0 XP" next to a sign-in button reads as unfinished. */
   window.MNU_XP_HEADER = function () {
     if (!S.uid) return "";
-    var xp = Math.max(S.xp, total()), lv = levelOf(xp), w = lvlWord(lv);
-    return '<span class="lv-chip" data-lv-chip title="' + esc(t("Level", "\u0627\u0644\u0645\u0633\u062a\u0648\u0649")) + '">' +
+    var xp = Math.max(S.xp, total()), lv = levelOf(xp);
+    return '<span class="lv-chip" data-lv-chip title="' + esc(t("Level ", "\u0627\u0644\u0645\u0633\u062a\u0648\u0649 ") + lv) + '">' +
       '<span class="lv-chip-t">' + esc(t("LEVEL", "\u0627\u0644\u0645\u0633\u062a\u0648\u0649")) + "</span>" +
-      "<b>" + (w || num(lv)) + "</b></span>";
+      "<b>" + num(lv) + "</b></span>";
   };
 
   window.MNU_XP_HOME = function () {
@@ -450,7 +450,7 @@
     var xpEl = card.querySelector("[data-xp-xp] .xpn");
     if (xpEl) numRoll(card.querySelector("[data-xp-xp]"), xp);
     var chipN = document.querySelector("[data-lv-chip] b");
-    if (chipN) { var chipW = lvlWord(lv); chipN.textContent = chipW || num(lv); }
+    if (chipN) chipN.textContent = num(lv);
     var bar = card.querySelector("[data-xp-bar]");
     if (bar) bar.style.width = pct + "%";
     var hint = card.querySelector("[data-xp-hint]");
