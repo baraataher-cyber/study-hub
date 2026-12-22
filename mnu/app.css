@@ -1121,3 +1121,15 @@ html[dir="rtl"] .subj-row .sr-tag{line-height:1.6 !important}
 html[data-theme="dark"] .list-surface{background:var(--card);border-color:var(--line)}
 html[data-theme="dark"] .list-surface > * + *{border-top-color:var(--line)}
 @media (max-width:860px){.list-surface > .card{padding:var(--s3)}}
+
+/* home: the exam strip says when the exam is and nothing else; the dark study
+   card is about the lecture to open now, so it no longer repeats the exam date
+   or shouts the subject name over the lecture name */
+.next-strip.home-strip{margin-top:var(--s5);flex-wrap:nowrap;align-items:center;gap:var(--s2)}
+.next-strip.home-strip .ns-main{min-width:0}
+.next-strip.home-strip .ns-main b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.next-strip.home-strip .chev{flex:0 0 auto;opacity:.7}
+.nc-subj-sm{font-size:11px;color:var(--nc-fg);opacity:.72;font-weight:600}
+.plan-card.nc .nc-file{flex-direction:column;align-items:flex-start;gap:var(--s1);margin-bottom:var(--s3)}
+.plan-card.nc .nc-name{font-size:20px;font-weight:600;line-height:1.35;white-space:normal;overflow:visible;text-overflow:clip;color:var(--nc-fg)}
+@media (max-width:420px){.plan-card.nc .nc-name{font-size:18px}}
