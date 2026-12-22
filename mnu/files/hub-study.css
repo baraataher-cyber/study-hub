@@ -328,3 +328,17 @@ th{background:var(--card2)!important;color:var(--ink)!important;border-color:var
 /* the next lecture, at the end of a summary */
 footer a.next-lect{background:var(--green)!important;border:1px solid var(--green)!important}
 footer a.next-lect,footer a.next-lect *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+
+/* the end of a summary: mark the lecture done, and the way back to its subject */
+footer .sum-mark,footer a.sum-subj{display:inline-flex;align-items:center;gap:6px;
+  min-height:40px;padding:8px 14px;border-radius:999px;font:inherit;font-size:.95rem;
+  text-decoration:none;cursor:pointer}
+footer .sum-mark{background:var(--green)!important;color:#fff!important;border:1px solid var(--green)!important}
+footer .sum-mark.on{background:var(--gsoft)!important;color:var(--green)!important;border-color:var(--green)!important}
+footer a.sum-subj{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+/* the "before the exam" boxes are tappable now */
+ul.chk li.chk-live{cursor:pointer;-webkit-tap-highlight-color:transparent}
+ul.chk li.chk-live:active{background:var(--card2)}
+ul.chk li.chk-live.on::before{content:"☑";color:var(--green)}
+ul.chk li.chk-live.on{color:var(--ink2);text-decoration:line-through;text-decoration-color:var(--line)}
+ul.chk li.chk-live:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:6px}
