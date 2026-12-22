@@ -689,8 +689,12 @@
       var showTime = cm ? ("<bdi>" + cm.start + (cm.end ? " – " + cm.end : "") + "</bdi>") : "<bdi>" + T(e.time) + "</bdi>";
       var showRoom = cm ? ((ar ? "معمل " : "Lab ") + cm.lab) : T(e.room);
       var showSeat = cm ? String(cm.n) : (signedIn() ? e.seat : null);
+      /* an exam whose time and room are not out yet: the card says the day once and
+         says plainly that the rest is still unannounced, instead of a day countdown
+         sitting next to "not announced" */
       var timeUnknown = !cm && !timeKnown(e);
       var roomUnknown = !cm && /متعلنش|not announced/i.test(String((e.room && e.room.en) || ""));
+
       var facts;
       if (timeUnknown && roomUnknown) {
         facts = '<div class="facts"><div class="fact" style="grid-column:1/-1"><div class="lbl">' + I.clock + " " + (ar ? "الوقت والقاعة" : "Time and room") + '</div><b>' + (ar ? "لسه متعلنش" : "Not announced yet") + "</b></div>" +
@@ -705,10 +709,12 @@
       if (cm) facts += '<div class="cm-line">' + (ar ? "مقعدك في الامتحان: معمل " : "Your committee from the list: Lab ") + cm.lab + " · " + (ar ? "رقم " : "No. ") + cm.n + " · " + cm.start + (cm.end ? " – " + cm.end : "") + "</div>";
       else if (e.listKey && signedIn()) facts += '<div class="cm-line muted">' + (ar ? "اختار اسمك من كشف المقاعد فوق عشان تشوف مقعدك في الامتحان ده." : "Pick your name in the seating list above to see your seat for this exam.") + "</div>";
       else if (e.listKey) facts += '<div class="cm-line muted">' + (ar ? "كشف المقاعد للطلبة المسجّلين — سجّل دخولك وشوف مقعدك." : "The seating list is for signed-in students — sign in to see your seat.") + "</div>";
+      else if (timeUnknown) facts += '<div class="cm-line muted">' + (ar ? "أول ما الوقت والقاعة ينزلوا هيظهروا هنا على الكارت." : "Once the time and room are announced they show up here on this card.") + "</div>";
       return '<div class="card exam' + (past ? " done" : next ? " next" : "") + '">' +
         '<div class="top"><span class="date">' + I.cal + " " + T(e.day) + '</span><span class="badge">' + badge + "</span></div>" +
         "<h3>" + nameHTML(T(e.name)) + "</h3>" +
-        (c ? (function () {
+        (timeUnknown ? '<div class="countdown">' + I.clock + " " + (ar ? "الامتحان" : "Exam") + '<span class="v">' + leftFor(examDateTime(e, cm).getTime(), false, ar) + "</span></div>" : "") +
+        (!timeUnknown && c ? (function () {
           var showH = !!(cm || timeKnown(e));
           var bits = [];
           function unit(n, kind) {
@@ -818,9 +824,11 @@
       var lk = ' data-lec="' + s.id + '|L|' + l.n + '"';
       if (l.pdf) links += '<a class="btn btn-sm"' + lk + ' href="' + l.pdf + '" target="_blank" rel="noopener">PDF</a>';
       if (l.sum) links += '<a class="btn btn-sm"' + lk + ' href="' + l.sum + '" target="_blank" rel="noopener">' + (ar ? "ملخص المحاضرة" : "Summary") + "</a>";
-      return '<div class="card lec-card"><div class="sc-top"><span class="kicker">' + (ar ? "محاضرة " : "LECTURE ") + "<bdi>" + pad(l.d || l.n) + "</bdi>" + '</span></div>' +
+      /* the number on the card is the course's own lecture number, not the card's
+         position: one card can cover two lectures, and the two must not drift */
+      return '<div class="card lec-card"><div class="sc-top"><span class="kicker">' + (ar ? "محاضرة " : "LECTURE ") + "<bdi>" + pad(l.n) + "</bdi>" + '</span></div>' +
         "<h3><bdi>" + (l.title || (ar ? "محاضرة " : "Lecture ") + l.n) + "</bdi></h3>" +
-        '<div class="lec-links">' + links + markBtn(s.id, "L", l.n, ar) + "</div></div>";
+        '<div class="lec-links">' + links + (l.sum ? "" : '<span class="lec-nosum">' + (ar ? "الملخص لسه مش موجود" : "Summary not up yet") + "</span>") + markBtn(s.id, "L", l.n, ar) + "</div></div>";
     }).join("");
     var secCards = S.map(function (x) {
       var links = "";
@@ -829,7 +837,7 @@
       if (x.sum) links += '<a class="btn btn-sm"' + sk + ' href="' + x.sum + '" target="_blank" rel="noopener">' + (ar ? "ملخص السكشن" : "Summary") + "</a>";
       return '<div class="card lec-card"><div class="sc-top"><span class="kicker">' + (ar ? "سكشن " : "SECTION ") + pad(x.n) + '</span></div>' +
         "<h3><bdi>" + x.title + "</bdi></h3>" +
-        '<div class="lec-links">' + links + markBtn(s.id, "S", x.n, ar) + "</div></div>";
+        '<div class="lec-links">' + links + (x.sum ? "" : '<span class="lec-nosum">' + (ar ? "الملخص لسه مش موجود" : "Summary not up yet") + "</span>") + markBtn(s.id, "S", x.n, ar) + "</div></div>";
     }).join("");
     var A = (typeof SUBJ_ASSETS !== "undefined" && SUBJ_ASSETS[s.id]) || { sections: [], solutions: [], other: [] };
     function assetGroup(key, title) {

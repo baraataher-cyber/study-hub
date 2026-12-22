@@ -470,6 +470,9 @@ html[data-theme="light"] .ed-status{background:#1E2024}
 .sc-bar .bar{flex:1;height:4px}
 .sc-done{font-size:10px;color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap}
 .lec-card .mark{margin-inline-start:auto}
+/* a lecture whose summary is not written yet says so on the card, so the missing
+   button is never a surprise after opening it */
+.lec-nosum{font-size:11px;line-height:14px;color:var(--faint);border:1px dashed var(--line);border-radius:999px;padding:var(--s1) var(--s2);flex:0 0 auto}
 .mark{display:inline-flex;align-items:center;gap:var(--s1);font-size:11px;line-height:12px;padding:var(--s1) var(--s2);border:1px solid var(--line);border-radius:999px;background:var(--card2);color:var(--muted);cursor:pointer;font-family:inherit;transition:background .12s,border-color .12s,color .12s}
 .mark:hover{border-color:var(--muted);color:var(--ink)}
 .mark .box{width:11px;height:11px;border:1px solid var(--line);border-radius:3px;display:grid;place-items:center;background:var(--card)}
