@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>OS Practical — الأشكال الستة (C#)</title>
+<title>OS Practical — الأشكال الخمسة (C#)</title>
 <meta content="noindex" name="robots"/>
 <style>
 
@@ -212,8 +212,8 @@ td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 <a aria-label="رجوع للـ دافور" class="hubback" href="https://baraataher-cyber.github.io/Study-GPA-3-/">🏠 رجوع للـدافور</a>
 <div class="wrap">
 <header class="top">
-<h1>OS Practical<span class="bil-h-ar" dir="rtl" lang="ar">الأشكال الستة</span></h1>
-<div class="sub" data-bil="ar" dir="rtl" lang="ar">ستة أشكال بس. كل شكل: السؤال بيطلب إيه، الكود بيعمل إيه، ليه مهم، الهيكل، وتمرين بأرقام مختلفة.</div>
+<h1>OS Practical<span class="bil-h-ar" dir="rtl" lang="ar">الأشكال الخمسة</span></h1>
+<div class="sub" data-bil="ar" dir="rtl" lang="ar">خمسة أشكال بس. كل شكل: السؤال بيطلب إيه، الكود بيعمل إيه، ليه مهم، الهيكل، وتمرين بأرقام مختلفة.</div>
 <div class="badges" data-bil="ar" dir="rtl" lang="ar">
 <span class="badge ok"><bdi class="bil-en" dir="ltr">C# Console</bdi></span>
 <span class="badge">مفيش حفظ كود</span>
@@ -227,14 +227,13 @@ td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 <button class="tabbtn" data-tab="proc">2 · Processes</button>
 <button class="tabbtn" data-tab="files">3 · Files</button>
 <button class="tabbtn" data-tab="threads">4 · Threads</button>
-<button class="tabbtn" data-tab="fcfs">5 · FCFS</button>
 <button class="tabbtn" data-tab="sem">6 · Semaphore</button>
 </nav>
 <section class="tab on" id="start">
 <h2>الفكرة كلها في سطرين</h2>
 <p class="lead" data-bil="ar" dir="rtl" lang="ar">محدش بيحفظ كود. الأسئلة بتتكرر في كام شكل، وكل شكل ليه هيكل ثابت بتفتحه وتملا الأرقام. اللي بتتعلمه هو <b>تعرف الشكل</b> — والباقي بييجي لوحده.</p>
 <div class="card good">
-<div class="kv" data-bil="ar" dir="rtl" lang="ar"><b>عدد الأشكال</b><span>ستة. خلاص. مفيش سابع.</span></div>
+<div class="kv" data-bil="ar" dir="rtl" lang="ar"><b>عدد الأشكال</b><span>خمسة. خلاص.</span></div>
 <div class="kv" data-bil="ar" dir="rtl" lang="ar"><b>الشكل الواحد</b><span>6–8 سطور. مش صفحة كود.</span></div>
 <div class="kv" data-bil="ar" dir="rtl" lang="ar"><b>اللي بيتغير</b><span>الأرقام وأسماء الملفات والبرامج بس. الهيكل ثابت.</span></div>
 <div class="kv" data-bil="ar" dir="rtl" lang="ar"><b>الترتيب</b><span>الأشكال مرتبة: الأسهل في الفهم الأول، والأغلى في الدرجات آخر واحد.</span></div>
@@ -807,156 +806,6 @@ Finished</pre>
 </div>
 <div class="done" data-bil="ar" data-done="threads" dir="rtl" lang="ar"><input id="d-threads" type="checkbox"/><label for="d-threads">خلصت الشكل ده</label></div>
 </section>
-<section class="tab" id="fcfs">
-<h2>5 · FCFS<span class="bil-h-ar" dir="rtl" lang="ar">امشي بالساعة واحسب CT و TAT و WT</span></h2>
-<div class="card good">
-<h4>السؤال بيطلب منك إيه</h4>
-<p data-bil="ar" dir="rtl" lang="ar">معاك مصفوفة وصول<bdi class="bil-en bil-nw" dir="ltr"> (arrival) </bdi>ومصفوفة تنفيذ<bdi class="bil-en bil-nw" dir="ltr"> (burst) </bdi>بالترتيب. المطلوب لكل عملية: وقت الخلاص<bdi class="bil-en bil-nw" dir="ltr"> (CT)</bdi>، زمن الاستدارة<bdi class="bil-en bil-nw" dir="ltr"> (TAT)</bdi>، ووقت الانتظار<bdi class="bil-en" dir="ltr"> (WT) — </bdi>وفي الآخر متوسطاتهم.</p>
-</div>
-<h3>الكود بيعمل إيه — سطر سطر</h3>
-<table>
-<thead><tr><th data-bil="ar" dir="rtl" lang="ar" style="width:52%">السطر</th><th data-bil="ar" dir="rtl" lang="ar">معناه</th></tr></thead>
-<tbody>
-<tr><td class="ltr">int time = 0;</td><td data-bil="ar" dir="rtl" lang="ar">الساعة. بتبدأ من الصفر وبتمشي مع الوقت.</td></tr>
-<tr><td class="ltr">int n = arrival.Length;</td><td data-bil="ar" dir="rtl" lang="ar">عدد العملية. مش هتكتبه رقم — بياخده من المصفوفة.</td></tr>
-<tr><td class="ltr">for (int i = 0; i &lt; n; i++)</td><td data-bil="ar" dir="rtl" lang="ar">لفة لكل عملية بالترتيب اللي وصلت بيه. ده اللي بيخليها<bdi class="bil-en" dir="ltr"> FCFS.</bdi></td></tr>
-<tr><td class="ltr">if (time &lt; arrival[i]) time = arrival[i];</td><td data-bil="ar" dir="rtl" lang="ar">لو الساعة لسه قبل وصول العملية، الساعة تستنى لحد ما توصل. الـ<bdi class="bil-en" dir="ltr"> CPU </bdi>مش بيشتغل على حاجة لسه مجتش.</td></tr>
-<tr><td class="ltr">ct[i] = time + burst[i];</td><td data-bil="ar" dir="rtl" lang="ar">خلصت بعد ما تشتغل مدة الـ<bdi class="bil-en" dir="ltr"> burst.</bdi></td></tr>
-<tr><td class="ltr">tat[i] = ct[i] - arrival[i];</td><td data-bil="ar" dir="rtl" lang="ar">من لحظة وصولها لحد ما خلصت — كل الوقت اللي قعدته في النظام.</td></tr>
-<tr><td class="ltr">wt[i] = tat[i] - burst[i];</td><td data-bil="ar" dir="rtl" lang="ar">من الـ<bdi class="bil-en" dir="ltr"> TAT </bdi>شيل الوقت اللي اشتغلت فيه فعلًا، يبقى اللي فاضل هو الانتظار.</td></tr>
-<tr><td class="ltr">time = ct[i];</td><td data-bil="ar" dir="rtl" lang="ar">الساعة تكمّل من وقت الخلاص، عشان العملية اللي بعدها تبدأ من هنا.</td></tr>
-</tbody>
-</table>
-<div class="card flat">
-<h4>التلات معادلات اللي بيتبني عليها السؤال</h4>
-<pre>CT  = (وقت ما تبدأ) + burst
-TAT = CT - arrival
-WT  = TAT - burst</pre>
-<p class="ar" data-bil="ar" dir="rtl" lang="ar">لو حفظت التلاتة دول وعرفت إن الساعة لازم تستنى الوصول، تقدر تحل السؤال على ورق من غير كود.</p>
-</div>
-<h3>ليه مهم — الامتحان بيختبر إيه</h3>
-<div class="card warn">
-<ul>
-<li data-bil="ar" dir="rtl" lang="ar"><b>سطر الـ <code class="i">if</code>:</b> هو أكتر سطر بيتنسى. من غيره العملية اللي لسه مجتش بتبدأ بدري، والـ<bdi class="bil-en bil-nw" dir="ltr"> CT </bdi>والتواريخ كلها تطلع غلط.</li>
-<li data-bil="ar" dir="rtl" lang="ar"><b>الترتيب:</b><bdi class="bil-en" dir="ltr"> FCFS = </bdi>بترتيب الوصول. لو رتبت بالـ<bdi class="bil-en bil-nw" dir="ltr"> burst </bdi>يبقى عملت<bdi class="bil-en" dir="ltr"> SJF — </bdi>سؤال تاني خالص.</li>
-<li data-bil="ar" dir="rtl" lang="ar"><b>الوسط الحسابي:</b> لازم تجمع وتقسم على <code class="i">n</code>. لو نسيت القسمة، الرقم غلط والدرجة بتضيع.</li>
-<li data-bil="ar" dir="rtl" lang="ar"><b>الأرقام مش دائمًا تبدأ من صفر:</b> لو أول<bdi class="bil-en" dir="ltr"> arrival = 2</bdi>، أول<bdi class="bil-en" dir="ltr"> CT = 2 + burst </bdi>مش<bdi class="bil-en bil-nw" dir="ltr"> burst </bdi>لوحدها.</li>
-</ul>
-</div>
-<h3>الهيكل</h3>
-<pre><span class="k">int</span>[] arrival = { <span class="n">0</span>, <span class="n">1</span>, <span class="n">3</span> };         <span class="c">// [arrival times]</span>
-<span class="k">int</span>[] burst   = { <span class="n">5</span>, <span class="n">2</span>, <span class="n">4</span> };         <span class="c">// [burst times]</span>
-
-<span class="k">int</span> time = <span class="n">0</span>, n = arrival.Length;
-<span class="k">int</span>[] ct = <span class="k">new</span> <span class="k">int</span>[n];
-<span class="k">int</span>[] tat = <span class="k">new</span> <span class="k">int</span>[n];
-<span class="k">int</span>[] wt = <span class="k">new</span> <span class="k">int</span>[n];
-
-<span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; n; i++)
-{
-    <span class="k">if</span> (time &lt; arrival[i]) time = arrival[i];
-    ct[i] = time + burst[i];
-    tat[i] = ct[i] - arrival[i];
-    wt[i] = tat[i] - burst[i];
-    time = ct[i];
-}</pre>
-<p class="ar" data-bil="ar" dir="rtl" lang="ar">اللي بيتغير: الأرقام في المصفوفتين وعدد العملية. الستة سطور جوّه اللوب ما بيتغيروش.</p>
-<details class="sol">
-<summary>تمرين — arrival = {0, 1, 3}، burst = {5, 2, 4} — احسب CT و TAT و WT والمتوسطات</summary>
-<div class="body">
-<p class="ar" data-bil="ar" dir="rtl" lang="ar">على ورق، الساعة بتمشي كده:</p>
-<pre>P1: وصلت 0، الساعة 0  →  CT = 0+5 = 5    TAT = 5-0 = 5    WT = 5-5 = 0
-P2: وصلت 1، الساعة 5  →  CT = 5+2 = 7    TAT = 7-1 = 6    WT = 6-2 = 4
-P3: وصلت 3، الساعة 7  →  CT = 7+4 = 11   TAT = 11-3 = 8   WT = 8-4 = 4</pre>
-<pre><span class="k">using</span> System;
-
-<span class="k">class</span> Program
-{
-    <span class="k">static</span> <span class="k">void</span> Main()
-    {
-        <span class="k">int</span>[] arrival = { <span class="n">0</span>, <span class="n">1</span>, <span class="n">3</span> };
-        <span class="k">int</span>[] burst   = { <span class="n">5</span>, <span class="n">2</span>, <span class="n">4</span> };
-
-        <span class="k">int</span> time = <span class="n">0</span>, n = arrival.Length;
-        <span class="k">int</span>[] ct = <span class="k">new</span> <span class="k">int</span>[n];
-        <span class="k">int</span>[] tat = <span class="k">new</span> <span class="k">int</span>[n];
-        <span class="k">int</span>[] wt = <span class="k">new</span> <span class="k">int</span>[n];
-
-        <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; n; i++)
-        {
-            <span class="k">if</span> (time &lt; arrival[i]) time = arrival[i];
-            ct[i] = time + burst[i];
-            tat[i] = ct[i] - arrival[i];
-            wt[i] = tat[i] - burst[i];
-            time = ct[i];
-        }
-
-        <span class="k">int</span> sumTat = <span class="n">0</span>, sumWt = <span class="n">0</span>;
-
-        <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; n; i++)
-        {
-            Console.WriteLine(<span class="s">"P"</span> + (i + <span class="n">1</span>) + <span class="s">": CT="</span> + ct[i] + <span class="s">" TAT="</span> + tat[i] + <span class="s">" WT="</span> + wt[i]);
-            sumTat = sumTat + tat[i];
-            sumWt = sumWt + wt[i];
-        }
-
-        <span class="k">double</span> avgTat = (<span class="k">double</span>)sumTat / n;
-        <span class="k">double</span> avgWt = (<span class="k">double</span>)sumWt / n;
-
-        Console.WriteLine(<span class="s">"Average TAT = "</span> + avgTat.ToString(<span class="s">"F2"</span>));
-        Console.WriteLine(<span class="s">"Average WT  = "</span> + avgWt.ToString(<span class="s">"F2"</span>));
-    }
-}</pre>
-<p class="ar" data-bil="ar" dir="rtl" lang="ar">المخرَج<bdi class="bil-en" dir="ltr">: P1: CT=5 TAT=5 WT=0 · P2: CT=7 TAT=6 WT=4 · P3: CT=11 TAT=8 WT=4 · Average TAT = 6.33 · Average WT = 2.67.</bdi></p>
-</div>
-</details>
-<details class="hint">
-<summary>غلطة شائعة في نفس التمرين</summary>
-<div class="body">
-<p class="ar" data-bil="ar" dir="rtl" lang="ar">لو شلت سطر الـ <code class="i">if</code>،<bdi class="bil-en bil-nw" dir="ltr"> P2 </bdi>هتاخد<bdi class="bil-en" dir="ltr"> CT = 5 + 2 = 7 (</bdi>صح هنا بالحظ لأن الساعة 5 أصلًا أكبر من وصولها 1). لكن جرّب<bdi class="bil-en" dir="ltr"> arrival = {0, 8} </bdi>و<bdi class="bil-en" dir="ltr">burst = {3, 2}: </bdi>من غير الـ <code class="i">if</code> هتطلع<bdi class="bil-en bil-nw" dir="ltr"> CT </bdi>للثانية = 5 و<bdi class="bil-en" dir="ltr">TAT = −3. </bdi>بالسطر هتطلع<bdi class="bil-en" dir="ltr"> CT = 10 </bdi>و<bdi class="bil-en" dir="ltr">TAT = 2. </bdi>ده اللي بيبان في التصحيح.</p>
-</div>
-</details>
-<h3>المخرج المتوقع</h3>
-<p class="ar" data-bil="ar" dir="rtl" lang="ar">كود التمرين بيطبع سطر لكل عملية بالأرقام اللي حسبناها فوق، وبعدهم المتوسطين بـ <code class="i">F2</code> (رقمين عشريين):</p>
-<pre>P1: CT=5 TAT=5 WT=0
-P2: CT=7 TAT=6 WT=4
-P3: CT=11 TAT=8 WT=4
-Average TAT = 6.33
-Average WT  = 2.67</pre>
-<p class="ar" data-bil="ar" dir="rtl" lang="ar">التحقق السريع: مجموع الـ<bdi class="bil-en" dir="ltr"> TAT = 5+6+8 = 19</bdi>، ÷ 3 = 6.33. ومجموع الـ<bdi class="bil-en" dir="ltr"> WT = 0+4+4 = 8</bdi>، ÷ 3 = 2.67. لو الأرقام دي مش طالعة معاك، الغلط في سطر الـ <code class="i">if</code> أو في <code class="i">time = ct[i]</code>.</p>
-<h3>الشكل</h3>
-<div class="card flat">
-<svg aria-label="FCFS Gantt: P1 from 0 to 5, P2 from 5 to 7, P3 from 7 to 11, with CT, TAT and WT under each" role="img" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto;direction:ltr" viewbox="0 0 360 172">
-<rect fill="#0b1119" height="171" rx="12" stroke="#1a2532" width="359" x="0.5" y="0.5"></rect>
-<rect fill="#1f4e46" height="32" rx="3" stroke="#38d9a9" width="136.4" x="44" y="36"></rect>
-<text fill="#dce7f3" font-family="Consolas,monospace" font-size="12" text-anchor="middle" x="112" y="57">P1</text>
-<rect fill="#1b3a5a" height="32" stroke="#6cb6ff" width="54.5" x="180.4" y="36"></rect>
-<text fill="#dce7f3" font-family="Consolas,monospace" font-size="12" text-anchor="middle" x="207" y="57">P2</text>
-<rect fill="#2a2140" height="32" rx="3" stroke="#b197fc" width="109.1" x="234.9" y="36"></rect>
-<text fill="#dce7f3" font-family="Consolas,monospace" font-size="12" text-anchor="middle" x="289" y="57">P3</text>
-<line stroke="#4d6274" x1="44" x2="44" y1="68" y2="75"></line>
-<line stroke="#4d6274" x1="180.4" x2="180.4" y1="68" y2="75"></line>
-<line stroke="#4d6274" x1="234.9" x2="234.9" y1="68" y2="75"></line>
-<line stroke="#4d6274" x1="344" x2="344" y1="68" y2="75"></line>
-<text fill="#8ea2b7" font-family="Consolas,monospace" font-size="11" x="46" y="88">0</text>
-<text fill="#8ea2b7" font-family="Consolas,monospace" font-size="11" text-anchor="middle" x="180.4" y="88">5</text>
-<text fill="#8ea2b7" font-family="Consolas,monospace" font-size="11" text-anchor="middle" x="234.9" y="88">7</text>
-<text fill="#8ea2b7" font-family="Consolas,monospace" font-size="11" text-anchor="end" x="342" y="88">11</text>
-<text fill="#38d9a9" font-family="Consolas,monospace" font-size="11" text-anchor="middle" x="112" y="108">CT=5</text>
-<text fill="#9fb3c6" font-family="Consolas,monospace" font-size="11" text-anchor="middle" x="112" y="122">TAT=5</text>
-<text fill="#9fb3c6" font-family="Consolas,monospace" font-size="11" text-anchor="middle" x="112" y="136">WT=0</text>
-<text fill="#38d9a9" font-family="Consolas,monospace" font-size="11" text-anchor="middle" x="207" y="108">CT=7</text>
-<text fill="#9fb3c6" font-family="Consolas,monospace" font-size="11" text-anchor="middle" x="207" y="122">TAT=6</text>
-<text fill="#9fb3c6" font-family="Consolas,monospace" font-size="11" text-anchor="middle" x="207" y="136">WT=4</text>
-<text fill="#38d9a9" font-family="Consolas,monospace" font-size="11" text-anchor="middle" x="289" y="108">CT=11</text>
-<text fill="#9fb3c6" font-family="Consolas,monospace" font-size="11" text-anchor="middle" x="289" y="122">TAT=8</text>
-<text fill="#9fb3c6" font-family="Consolas,monospace" font-size="11" text-anchor="middle" x="289" y="136">WT=4</text>
-<text fill="#ffc861" font-family="Consolas,monospace" font-size="11" text-anchor="middle" x="194" y="160">Avg TAT = 6.33   Avg WT = 2.67</text>
-</svg>
-<p class="ar" data-bil="ar" dir="rtl" lang="ar" style="margin:10px 0 0;text-align:center;font-size:13px">كل عملية بتبدأ من ساعة اللي قبلها، والساعة بتمشي لآخر<bdi class="bil-en bil-nw" dir="ltr"> CT.</bdi></p>
-</div>
-<div class="done" data-bil="ar" data-done="fcfs" dir="rtl" lang="ar"><input id="d-fcfs" type="checkbox"/><label for="d-fcfs">خلصت الشكل ده</label></div>
-</section>
 <section class="tab" id="sem">
 <h2>6 · Semaphore<span class="bil-h-ar" dir="rtl" lang="ar">متغير مشترك وممنوع اتنين يلمسوه في نفس اللحظة</span></h2>
 <div class="card good">
@@ -1112,7 +961,7 @@ Average WT  = 2.67</pre>
 <div class="done" data-bil="ar" data-done="sem" dir="rtl" lang="ar"><input id="d-sem" type="checkbox"/><label for="d-sem">خلصت الشكل ده</label></div>
 </section>
 <footer>
-    صفحة الأشكال الستة للعملي — C# Console · اتعملت ليك يا براء · شغالة أوفلاين<br/>
+    صفحة الأشكال الخمسة للعملي — C# Console · اتعملت ليك يا براء · شغالة أوفلاين<br/>
     الشكل الكامل للامتحان (خطة الحل والنموذج المحلول) في صفحة <a href="os-practical-exam-prep.html" style="color:var(--acc)">دليل العملي</a>
 </footer>
 </div>
