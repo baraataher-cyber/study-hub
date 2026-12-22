@@ -594,15 +594,26 @@
        account, so it is retried rather than treated as "nothing there". */
     var tries = 0;
     (function read() {
-      loadProgress().then(function (res) {
+      loadProgress(u.uid).then(function (res) {
+        /* a read started for another account is discarded, whatever it found */
+        if (!res || res.uid !== u.uid) return;
+        if (!S.user || S.user.uid !== u.uid) return;
         if (S.appliedFor === u.uid) return;
-        if (!res || !res.ok) {
+        if (!res.ok) {
           if (tries++ < 3) { setTimeout(read, 1200 * tries); return; }
           return;
         }
         S.appliedFor = u.uid;
         S.uid = u.uid;
         S.loaded = true;
+        var d = res.data || {};
+        S.base = {
+          done: d.done || {},
+          labCodes: d.labCodes || {},
+          labLang: d.labLang || "",
+          lastSubject: d.lastSubject || "",
+          marks: d.marks || {}
+        };
         try { localStorage.setItem(LS_UID, u.uid); } catch (e) {}
         if (foreign) { applyCloud(res.data || {}, true); pushAll(); return; }
         if (!res.data) { pushAll(); return; }
@@ -647,21 +658,23 @@
     }).catch(function () {});
   }
 
-  function loadProgress() {
-    if (!S.db || !S.user) return Promise.resolve({ ok: false });
+  function loadProgress(uid) {
+    if (!S.db || !S.user || !uid) return Promise.resolve({ ok: false });
     var db = S.m.db;
-    return db.getDoc(db.doc(S.db, "mnuProgress", S.user.uid)).then(function (snap) {
-      return { ok: true, data: snap.exists() ? snap.data() : null };
-    }).catch(function () { return { ok: false }; });
+    return db.getDoc(db.doc(S.db, "mnuProgress", uid)).then(function (snap) {
+      return { ok: true, uid: uid, data: snap.exists() ? snap.data() : null };
+    }).catch(function () { return { ok: false, uid: uid }; });
   }
 
   /* One write per save. Only the marks this device changed go up, each one carrying its
      value (true done, false not done), so a merge can set a key and can never remove one
      or empty the map. Nothing is written before the account has been read, and a write
      belongs to the account it was taken for. */
+  function same(a, b) { try { return JSON.stringify(a || null) === JSON.stringify(b || null); } catch (e) { return false; } }
+
   function write(snap, uid, all) {
     if (!S.db || !S.user || !snap) return;
-    if (!S.loaded || S.user.uid !== uid) return;
+    if (!S.loaded || S.uid !== uid || S.user.uid !== uid) return;
     var db = S.m.db;
     var live = snap.marks || {};
     var dirty = all ? live : (snap.marksDirty || {});
@@ -671,17 +684,23 @@
       sent = {};
       keys.forEach(function (k) { sent[k] = live[k] === true; });
     }
-    var body = {
-      done: snap.done || {},
-      labCodes: snap.labCodes || {},
-      labLang: snap.labLang || "",
-      lastSubject: snap.lastSubject || "",
-      updatedAt: db.serverTimestamp()
-    };
+    /* Only the parts that differ from what this device last saw on the account go up,
+       so a device with an old copy cannot put newer state from another device back. */
+    var body = { updatedAt: db.serverTimestamp() };
+    var base = S.base || {};
+    var fields = [];
+    if (!same(snap.done, base.done)) { body.done = snap.done || {}; fields.push("done"); }
+    if (!same(snap.labCodes, base.labCodes)) { body.labCodes = snap.labCodes || {}; fields.push("labCodes"); }
+    if ((snap.labLang || "") !== (base.labLang || "")) { body.labLang = snap.labLang || ""; fields.push("labLang"); }
+    if ((snap.lastSubject || "") !== (base.lastSubject || "")) { body.lastSubject = snap.lastSubject || ""; fields.push("lastSubject"); }
     if (sent) body.marks = sent;
+    if (!sent && !fields.length) return;   /* nothing changed: no write at all */
     db.setDoc(db.doc(S.db, "mnuProgress", uid), body, { merge: true }).then(function () {
       if (!S.user || S.user.uid !== uid) return;
       S.dirty = false;
+      S.base = S.base || {};
+      fields.forEach(function (f) { S.base[f] = snap[f]; });
+      if (sent) S.base.marks = Object.assign({}, S.base.marks || {}, sent);
       if (sent && typeof window.MNU_PROGRESS_CLEAR_DIRTY === "function") {
         try { window.MNU_PROGRESS_CLEAR_DIRTY(sent); } catch (e) {}
       }
@@ -691,7 +710,7 @@
   }
 
   function flushNow(all) {
-    if (!S.loaded || !S.user) return;
+    if (!S.loaded || !S.user || S.uid !== S.user.uid) return;
     var snap = (typeof window.MNU_PROGRESS_SNAPSHOT === "function") ? window.MNU_PROGRESS_SNAPSHOT() : null;
     if (!snap) return;
     write(snap, S.user.uid, !!all);
