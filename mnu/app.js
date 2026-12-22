@@ -495,6 +495,16 @@
         return '<a class="plan-sug" href="' + p.u + '" target="_blank" rel="noopener">' + I.ext + "<span>" + esc(p.n) + "</span></a>";
       }).join("") + "</div>";
   }
+  /* signed out: one quiet line in the slot the level row used to hold, so the
+     exam card keeps the top of the page. Signed in it draws nothing. */
+  function signInRow(ar) {
+    if (signedIn()) return "";
+    return '<div class="card signin-row">' +
+      '<span class="signin-t">' + (ar ? "سجّل دخولك عشان تقدّمك يتحفظ ويبان على أي جهاز." : "Sign in so your progress is saved and follows you to any device.") + "</span>" +
+      '<button type="button" class="btn btn-primary btn-sm xp-signin" onclick="if(window.MNUAUTH)window.MNUAUTH.open()">' + (ar ? "تسجيل الدخول" : "Sign in") + "</button>" +
+      "</div>";
+  }
+
   function planCard(ar) {
     var ex = upcomingExams();
     if (!ex.length) return "";
@@ -658,6 +668,7 @@
       '<h1 class="h">' + waveOnce() + esc(T(g)) + '</h1>' +
       safe(function () { return nextExamCard(ar); },
         '<div class="card ec"><div class="wk-msg">' + (ar ? "تعذر تحميل الامتحان الجاي" : "Could not load the next exam") + "</div>" + retryBtn + "</div>") +
+      safe(function () { return signInRow(ar); }, "") +
       safe(function () { return planCard(ar); }, "") +
       safe(function () { return homeSections(ar); }, "") +
       safe(function () { return pickUpCard(ar); },

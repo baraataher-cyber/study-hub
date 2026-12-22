@@ -706,6 +706,13 @@ html[data-theme="light"] .ed-status{background:#1E2024}
 }
 
 
+/* signed out: one quiet line where the level row used to sit, same card language
+   as the board's signed-out card, never above the exam card */
+.signin-row{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;margin:var(--s5) 0 0;padding:var(--s3);font-size:13px;color:var(--ink2);line-height:20px}
+.signin-row .signin-t{min-width:0}
+.signin-row .btn{flex:0 0 auto}
+@media (max-width:700px){.signin-row{margin:var(--s3) 0 0}}
+
 /* ---------- study plan section (opens, works as a to-do list) ---------- */
 .plan-card{margin:var(--s5) 0 var(--s4);padding:0;overflow:hidden}
 .plan-toggle{display:flex;align-items:center;gap:var(--s2);width:100%;padding:var(--s3);text-align:start}
