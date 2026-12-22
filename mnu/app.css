@@ -685,6 +685,12 @@ html[data-theme="light"] .ed-status{background:#1E2024}
   .note{font-size:11px}
   .facts{grid-template-columns:1fr 1fr}
 }
+@media (max-width:520px){
+  /* the lab header stacks and its three buttons fill the width, so the page never scrolls sideways */
+  .lab-head{flex-direction:column;align-items:flex-start;gap:var(--s2)}
+  .lab-head .actions{margin-inline-start:0;width:100%;max-width:100%;display:flex;flex-wrap:wrap;gap:var(--s2)}
+  .lab-head .actions .btn{flex:1}
+}
 @media (max-width:360px){
   /* the fixed bar: brand mark only, so the row stays one line */
   .sidebar .brand-title{display:none}
