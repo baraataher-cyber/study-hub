@@ -613,69 +613,85 @@
     }
     return '<section class="card plan-card nc" id="planCard">' + head + body + "</section>";
   }
+  /* One card, one dominant surface: the exam on top, the study step under a
+     divider. The primary button opens the file, not the subject — the exam is the
+     urgent thing and the next file is the work. Both the schedule and the whole
+     subject stay one tap away as text links. */
   function nextExamCard(ar) {
-    if (!nextExam(ar)) {
-      return '<section class="card hero-exam" id="nextExamCard">' +
-        '<span class="xe-k">' + (ar ? "امتحانك القادم" : "YOUR NEXT EXAM") + "</span>" +
-        '<p class="xe-empty">' + (ar ? "مفيش امتحان جاي على الجدول دلوقتي." : "No upcoming exam on the schedule right now.") + "</p>" +
-        '<button class="xe-link" data-go="exams">' + (ar ? "عرض جدول الامتحانات" : "View the exam schedule") + "</button></section>";
-    }
-    var e = nextExam(ar), cm = e.committee;
-    var leftAt = (e.when || new Date(e.date).getTime());
-    var leftKnown = !!(cm || timeKnown(e));
-    var left = leftFor(leftAt, leftKnown, ar);
-    var roomKnown = !!(cm || !/متعلنش|not announced/i.test(String((e.room && e.room.en) || "")));
-    var when = T(e.day) + (leftKnown ? " · <bdi>" + (cm ? cm.start + (cm.end ? "–" + cm.end : "") : T(e.time)) + "</bdi>" : "");
-    var where = cm ? (ar ? "معمل " : "Lab ") + cm.lab + " · " + (ar ? "رقم " : "No. ") + cm.n : (roomKnown ? T(e.room) : "");
-    var sid = subjForExam(e), sObj = sid ? D.subjects.filter(function (s) { return s.id === sid; })[0] : null;
-    var cta = sObj
-      ? '<button class="xe-cta" data-go="subject/' + sid + '">' + (ar ? "افتح مادة " + T(sObj.short) : "Open " + T(sObj.name)) + I.arrow + "</button>"
-      : '<button class="xe-cta" data-go="exams">' + (ar ? "افتح الجدول" : "Open the schedule") + I.arrow + "</button>";
-    return '<section class="card hero-exam" id="nextExamCard">' +
-      '<span class="xe-k">' + (ar ? "امتحانك القادم" : "YOUR NEXT EXAM") + "</span>" +
-      '<h2 class="xe-name">' + nameHTML(T(e.name)) + "</h2>" +
-      '<div class="xe-meta"><span>' + when + "</span>" + (where ? '<span class="xe-sep">·</span><span>' + where + "</span>" : "") + "</div>" +
-      '<div class="xe-left"><span class="xe-left-k">' + (ar ? "فاضل على الامتحان" : "TIME LEFT") + '</span><span class="ec-left" data-left="' + leftAt + '" data-left-known="' + (leftKnown ? "1" : "0") + '">' + left + "</span></div>" +
-      cta +
-      '<button class="xe-link" data-go="exams">' + (ar ? "عرض جدول الامتحانات" : "View the exam schedule") + "</button>" +
-      "</section>";
-  }
-
-  /* the study step under the exam card: one quiet line, never a second card */
-  function studyLine(ar) {
-    var ex = upcomingExams(), pick = null;
-    ex.forEach(function (x) {
+    var e = nextExam(ar);
+    /* the study step: the first unticked file for the nearest exam */
+    var pick = null;
+    upcomingExams().forEach(function (x) {
       if (pick) return;
       var s = subjById(x.sid);
       if (!s) return;
       var items = unticked(s);
       if (items.length) pick = { s: s, items: items };
     });
-    if (!pick) return "";
-    var s = pick.s;
-    function crsNo(i) { return Number(i.d || String(i.n).split("-")[0]) || 0; }
-    var ordered = pick.items.slice().sort(function (a, b) {
-      if (a.kind !== b.kind) return a.kind === "L" ? -1 : 1;
-      return crsNo(a) - crsNo(b);
-    });
-    var one = ordered[0];
-    if (s.id === "os") {
-      var win = contentOf(s).lectures.slice().sort(function (a, b) { return crsNo(a) - crsNo(b); }).slice(-3)
-        .filter(function (l) { return !isMarked(s.id, "L", l.n); })
-        .map(function (l) { return { kind: "L", n: l.n, d: l.d, title: l.title, pdf: l.pdf }; });
-      if (win.length) one = win[0];
+    var one = null, pSid = null;
+    if (pick) {
+      var s2 = pick.s;
+      function crsNo(i) { return Number(i.d || String(i.n).split("-")[0]) || 0; }
+      var ordered = pick.items.slice().sort(function (a, b) {
+        if (a.kind !== b.kind) return a.kind === "L" ? -1 : 1;
+        return crsNo(a) - crsNo(b);
+      });
+      one = ordered[0];
+      if (s2.id === "os") {
+        var win = contentOf(s2).lectures.slice().sort(function (a, b) { return crsNo(a) - crsNo(b); }).slice(-3)
+          .filter(function (l) { return !isMarked(s2.id, "L", l.n); })
+          .map(function (l) { return { kind: "L", n: l.n, d: l.d, title: l.title, pdf: l.pdf }; });
+        if (win.length) one = win[0];
+      }
+      pSid = s2.id;
     }
-    var combined = String(one.n).indexOf("-") > -1;
-    var kindWord = one.kind === "L" ? (ar ? (combined ? "محاضرات " : "محاضرة ") : (combined ? "Lectures " : "Lecture "))
-      : (ar ? "سكشن " : "Section ");
-    var title = combined ? "" : (one.title || "");
-    var href = one.pdf || one.sum || "";
-    return '<div class="study-line">' +
-      '<span class="sl-k">' + (ar ? "ذاكر دلوقتي" : "STUDY NOW") + "</span>" +
-      '<span class="sl-t">' + kindWord + "<bdi>" + esc(String(one.n)) + "</bdi>" + (title ? ' <span class="sl-n">· ' + esc(title) + "</span>" : "") + "</span>" +
-      (href ? '<button class="sl-go" data-open-file="' + href + '">' + (ar ? "افتح الملف" : "Open the file") + "</button>" : "") +
-      '<button class="sl-plan" data-go="subject/' + s.id + '">' + (ar ? "خطة " + T(s.short) : "The plan") + "</button>" +
-      "</div>";
+    var study = "";
+    if (one) {
+      var combined = String(one.n).indexOf("-") > -1;
+      var kindWord = one.kind === "L" ? (ar ? (combined ? "محاضرات " : "محاضرة ") : (combined ? "Lectures " : "Lecture "))
+        : (ar ? "سكشن " : "Section ");
+      var title = combined ? "" : (one.title || "");
+      var href = one.pdf || one.sum || "";
+      study = '<div class="xe-study">' +
+        '<span class="xs-k">' + (ar ? "ذاكر دلوقتي" : "STUDY NOW") + "</span>" +
+        '<span class="xs-t">' + kindWord + "<bdi>" + esc(String(one.n)) + "</bdi>" + (title ? " · " + esc(title) : "") + "</span>" +
+        '<div class="xs-acts">' +
+          '<button class="xs-go"' + (href ? ' data-open-file="' + href + '"' : ' data-go="subject/' + pSid + '"') + ">" + (ar ? "افتح ملف المحاضرة" : "Open the lecture file") + "</button>" +
+          '<button class="xs-done" data-next-done="' + one.kind + ":" + one.n + '" data-next-subj="' + pSid + '">' + (ar ? "خلصتها" : "I finished it") + "</button>" +
+        "</div>" +
+        '<button class="xs-all" data-go="subject/' + pSid + '">' + (ar ? "كل ملفات المادة" : "All files in the subject") + "</button>" +
+        "</div>";
+    }
+    if (!e) {
+      return '<section class="card hero-exam" id="nextExamCard">' +
+        '<div class="xe-head"><span class="xe-k">' + (ar ? "امتحانك الجاي" : "YOUR NEXT EXAM") + "</span></div>" +
+        '<p class="xe-empty">' + (ar ? "مفيش امتحان جاي على الجدول دلوقتي." : "No upcoming exam on the schedule right now.") + "</p>" +
+        '<button class="xe-link" data-go="exams">' + (ar ? "الجدول كله" : "The full schedule") + "</button>" +
+        study + "</section>";
+    }
+    var cm = e.committee;
+    var leftAt = (e.when || new Date(e.date).getTime());
+    var leftKnown = !!(cm || timeKnown(e));
+    var roomKnown = !!(cm || !/متعلنش|not announced/i.test(String((e.room && e.room.en) || "")));
+    var d = daysAway(leftAt);
+    var rel = d <= 0 ? (ar ? "النهارده" : "today") : d === 1 ? (ar ? "بكرة" : "tomorrow")
+      : (ar ? "بعد " + digits(d) + " أيام" : "in " + digits(d) + " days");
+    var when = T(e.day) + (leftKnown ? " · <bdi>" + (cm ? cm.start + (cm.end ? "–" + cm.end : "") : T(e.time)) + "</bdi>" : "");
+    var where = cm ? (ar ? "معمل " : "Lab ") + cm.lab + " · " + (ar ? "رقم " : "No. ") + cm.n
+      : (roomKnown ? T(e.room) : (ar ? "القاعة لسه متعلنش" : "room not announced"));
+    var sid = subjForExam(e), sObj = sid ? D.subjects.filter(function (x) { return x.id === sid; })[0] : null;
+    return '<section class="card hero-exam" id="nextExamCard">' +
+      '<div class="xe-head">' +
+        '<div class="xe-top"><span class="xe-k">' + (ar ? "امتحانك الجاي" : "YOUR NEXT EXAM") + '</span><span class="xe-day">' + rel + "</span></div>" +
+        '<h2 class="xe-name">' + nameHTML(T(e.name)) + "</h2>" +
+        '<div class="xe-meta"><span>' + when + '</span><span class="xe-sep">·</span><span>' + where + "</span></div>" +
+        '<div class="xe-foot"><span class="ec-left" data-left="' + leftAt + '" data-left-known="' + (leftKnown ? "1" : "0") + '">' + leftFor(leftAt, leftKnown, ar) + "</span>" +
+          '<button class="xe-link" data-go="exams">' + (ar ? "الجدول كله" : "The full schedule") + "</button>" +
+          (sObj ? '<button class="xe-link" data-go="subject/' + sid + '">' + (ar ? "كل ملفات " + T(sObj.short) : "All " + T(sObj.short) + " files") + "</button>" : "") +
+        "</div>" +
+      "</div>" +
+      study +
+      "</section>";
   }
 
   /* the level strip: the existing values, drawn as a line on the page */
@@ -724,7 +740,6 @@
       '<div class="home-top"><div class="ht-main">' +
         safe(function () { return nextExamCard(ar); },
           '<div class="card hero-exam"><div class="wk-msg">' + (ar ? "تعذر تحميل الامتحان الجاي" : "Could not load the next exam") + "</div>" + retryBtn + "</div>") +
-        safe(function () { return studyLine(ar); }, "") +
       '</div><div class="ht-side">' +
         safe(function () { return xpStrip(); }, "") +
       "</div></div>" +

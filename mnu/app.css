@@ -1199,3 +1199,32 @@ html[dir="ltr"] .out .out-note{direction:ltr;text-align:left}
 .mark.quiet.on .box{background:var(--green);border-color:var(--green);color:#F3F5EE}
 /* the meta on a file row keeps its own direction, so "49 KB" cannot flip to "KB 49" */
 .extra-card i{unicode-bidi:isolate}
+
+/* ---------- the hero card, as one surface ----------
+   padding 20, radius 16, 16 between blocks, 8-12 inside a group, subject 22/1.4,
+   lecture 18/1.5, labels and dates 14/1.55, primary 16/min 48, secondary min 44,
+   zero letter-spacing on Arabic. */
+.card.hero-exam{padding:20px;border-radius:16px;gap:0;display:block}
+.hero-exam .xe-head{display:flex;flex-direction:column;gap:8px}
+.hero-exam .xe-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.hero-exam .xe-k{font-size:14px;line-height:1.55;font-weight:600;color:var(--green);letter-spacing:0}
+.hero-exam .xe-day{font-size:14px;line-height:1.55;color:var(--muted);letter-spacing:0}
+.hero-exam .xe-name{font-size:22px;line-height:1.4;font-weight:700;margin:0;color:var(--ink);letter-spacing:0}
+.hero-exam .xe-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;line-height:1.55;color:var(--ink2);letter-spacing:0}
+.hero-exam .xe-sep{color:var(--faint)}
+.hero-exam .xe-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:2px}
+.hero-exam .xe-foot .ec-left{font-size:14px;line-height:1.55;font-weight:600;color:var(--green);white-space:nowrap}
+.hero-exam .xe-link{margin:0;padding:0;background:none;border:0;color:var(--green);font-family:inherit;font-size:14px;line-height:1.55;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px;letter-spacing:0}
+.hero-exam .xe-link:first-of-type{margin-inline-start:auto}
+.hero-exam .xe-empty{margin:0;font-size:14px;line-height:1.55;color:var(--ink2);letter-spacing:0}
+.hero-exam .xe-study{display:flex;flex-direction:column;gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.hero-exam .xs-k{font-size:14px;line-height:1.55;color:var(--faint);letter-spacing:0}
+.hero-exam .xs-t{font-size:18px;line-height:1.5;font-weight:600;color:var(--ink);letter-spacing:0}
+.hero-exam .xs-acts{display:flex;align-items:stretch;gap:8px;margin-top:4px}
+.hero-exam .xs-go{flex:1 1 auto;min-height:48px;border:0;border-radius:12px;background:var(--green);color:#F3F5EE;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;letter-spacing:0}
+.hero-exam .xs-done{flex:0 0 auto;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:none;color:var(--muted);font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;letter-spacing:0;text-decoration:underline;text-underline-offset:3px}
+.hero-exam .xs-all{align-self:flex-start;margin-top:2px;padding:0;background:none;border:0;color:var(--green);font-family:inherit;font-size:14px;line-height:1.55;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px;letter-spacing:0}
+@media (max-width:700px){
+  .card.hero-exam{padding:20px;border-radius:16px}
+  .hero-exam .xs-acts{flex-wrap:nowrap}
+}
