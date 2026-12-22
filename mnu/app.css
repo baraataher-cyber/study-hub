@@ -1278,3 +1278,14 @@ html[data-theme="dark"] .hero-exam .xe-kind{color:#D6E6D9;background:rgba(214,23
 .card.oral-note .on-k{display:block;font-size:12px;letter-spacing:.04em;color:var(--muted);margin-bottom:4px}
 .card.oral-note p{margin:0;font-size:14px;line-height:1.6}
 .cm-line.oral-line{font-weight:600}
+
+/* Phone-width code panes: the box owns its overflow, so a long line scrolls
+   inside the pane instead of pushing past the card edge, and the sample code
+   is small enough that a normal line fits without scrolling at all. */
+@media (max-width:900px){
+  .code-wrap{max-width:100%}
+  .code-wrap>*{min-width:0}
+  .code{max-width:100%;overflow-x:auto}
+  .ed-body{max-width:100%}
+  .code-area{font-size:10px;max-width:100%}
+}
