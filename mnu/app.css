@@ -1289,3 +1289,4 @@ html[data-theme="dark"] .hero-exam .xe-kind{color:#D6E6D9;background:rgba(214,23
   .ed-body{max-width:100%}
   .code-area{font-size:10px;max-width:100%;padding-inline:var(--s1)}
 }
+@media (max-width:520px){ .code-area{font-size:9.5px} }
