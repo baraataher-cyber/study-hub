@@ -376,7 +376,8 @@
     if (window.matchMedia("(max-width:700px)").matches) {
       var last = items[items.length - 1];
       document.getElementById("topbar").innerHTML = '<div class="crumbs"><span class="cur">' + T(last.t) + '</span></div>' +
-        '<div class="topbar-right"><button class="ask-btn" id="askBtn" type="button" aria-label="' + (L() === "ar" ? "اسألني" : "Ask me") + '">' + I.chat + "</button></div>";
+        '<div class="topbar-right">' + (window.MNU_XP_HEADER ? window.MNU_XP_HEADER() : "") +
+        '<button class="ask-btn" id="askBtn" type="button" aria-label="' + (L() === "ar" ? "اسألني" : "Ask me") + '">' + I.chat + "</button></div>";
       var mb = document.getElementById("mnuMenuBtn");
       if (mb) mb.onclick = openPhoneMenu;
       var abp = document.getElementById("askBtn");
@@ -391,6 +392,7 @@
       (isOwnerNow() ? '<a class="owner-link" href="owner.html" title="' + (L() === "ar" ? "صفحة المالك" : "Owner area") + '"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6l7-3z"/></svg><span>' + (L() === "ar" ? "المالك" : "Owner") + "</span></a>" : "") +
       '<button class="icon-btn" id="themeBtn" aria-label="theme">' + (st.theme === "dark" ? I.sun : I.moon) + "</button>" +
       '<button class="lang-btn" id="langBtn">' + I.globe + "<span>" + (L() === "ar" ? "English" : "العربية") + "</span></button>" +
+      (window.MNU_XP_HEADER ? window.MNU_XP_HEADER() : "") +
       '<button class="mnu-acct-btn" id="acctBtn" type="button"></button>' +
       "</div>";
     document.getElementById("themeBtn").onclick = function () { st.theme = st.theme === "dark" ? "light" : "dark"; applyTheme(); save(); renderTopbar(); };
