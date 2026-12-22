@@ -313,3 +313,18 @@ th{background:var(--card2)!important;color:var(--ink)!important;border-color:var
    equal specificity, so the callout surface is pinned with a doubled class. */
 .callout.callout{background:#E9F4EE!important;border-color:#3B5B4B!important}
 .callout.callout,.callout.callout *{color:var(--ink)!important;-webkit-text-fill-color:currentColor!important}
+
+/* The back pill goes sticky on a phone. On its own it is a transparent outline,
+   so a heading scrolling past was cut by its edge. Give it a bar of the page's
+   own colour: nothing shows through it, and it reads as a header. */
+@media(max-width:700px){
+  a.back{position:sticky!important;top:0!important;z-index:9!important;
+    display:flex!important;align-items:center;gap:8px;min-height:44px;
+    margin:0 -16px 10px!important;padding:10px 16px!important;
+    background:var(--bg)!important;border:0!important;
+    border-bottom:1px solid var(--line)!important;border-radius:0!important;
+    font-size:1rem!important}
+}
+/* the next lecture, at the end of a summary */
+footer a.next-lect{background:var(--green)!important;border:1px solid var(--green)!important}
+footer a.next-lect,footer a.next-lect *{color:#fff!important;-webkit-text-fill-color:#fff!important}
