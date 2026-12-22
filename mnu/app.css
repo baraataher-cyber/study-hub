@@ -1287,5 +1287,5 @@ html[data-theme="dark"] .hero-exam .xe-kind{color:#D6E6D9;background:rgba(214,23
   .code-wrap>*{min-width:0}
   .code{max-width:100%;overflow-x:auto}
   .ed-body{max-width:100%}
-  .code-area{font-size:10px;max-width:100%}
+  .code-area{font-size:10px;max-width:100%;padding-inline:var(--s1)}
 }
