@@ -571,8 +571,7 @@
         "</i></span></div></section>";
     }
     var s1 = pick.s, items1 = pick.items;
-    /* the one item to open next: the first unticked for the nearest exam, except
-       OS, where the hub says the revision is on the last three lectures */
+    /* the one item to open next: the first unticked for the nearest exam */
     /* course order, not manifest order: a combined lecture sits at the end of the
        manifest, and a card that jumps from 04 back to 03 reads as broken */
     function crsNo(i) { return Number(i.d || String(i.n).split("-")[0]) || 0; }
@@ -581,14 +580,9 @@
       return crsNo(a) - crsNo(b);
     });
     var nextOne = ordered[0] || null;
-    if (s1.id === "os") {
-      /* the hub says OS revision is the last three lectures; the window is fixed on
-         the course, so finishing one moves forward instead of back */
-      var win = contentOf(s1).lectures.slice().sort(function (a, b) { return crsNo(a) - crsNo(b); }).slice(-3)
-        .filter(function (l) { return !isMarked(s1.id, "L", l.n); })
-        .map(function (l) { return { kind: "L", n: l.n, d: l.d, title: l.title, pdf: l.pdf }; });
-      if (win.length) nextOne = win[0];
-    }
+    /* an exam that names its own files wins over the first unticked one */
+    var fo1 = focusStudy();
+    if (fo1 && fo1.s.id === s1.id && fo1.open.length) nextOne = fo1.open[0];
     var all = items1.map(function (i) { return { i: i, s: s1 }; });
     var open = st.planOpen === true;
     var nLec = all.filter(function (o) { return o.i.kind === "L"; }).length, nSec = all.length - nLec;
