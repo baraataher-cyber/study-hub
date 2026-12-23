@@ -713,6 +713,11 @@ public:
         cin &gt;&gt; num;
         cout &lt;&lt; "Enter the Denom = ";
         cin &gt;&gt; denom;
+        while (denom == 0)
+        {
+            cout &lt;&lt; "Denom can not be 0, Enter again = ";
+            cin &gt;&gt; denom;
+        }
     }
     void showFract()
     {
@@ -748,6 +753,13 @@ public:
     Fraction divFract(Fraction f2)
     {
         Fraction result;
+        if (f2.num == 0)
+        {
+            cout &lt;&lt; "Can not divide by zero" &lt;&lt; endl;
+            result.num = 0;
+            result.denom = 1;
+            return result;
+        }
         result.num = num * f2.denom;
         result.denom
              = denom * f2.num;
@@ -823,11 +835,20 @@ public:
     }
     void deposit(double amount)
     {
-        balance += amount;
+        if (amount &lt;= 0)
+            cout &lt;&lt; "Error, Amount must be more than 0" &lt;&lt; endl;
+        else
+            balance += amount;
     }
     void withdraw(double amount)
     {
-        if ((balance - amount) &lt; 0)
+        if (amount &lt;= 0)
+            cout &lt;&lt;
+                 "Error, Amount"
+                 " must be more"
+                 " than 0"
+                 &lt;&lt; endl;
+        else if ((balance - amount) &lt; 0)
             cout &lt;&lt;
                  "Error, Not"
                  " Sufficient"
