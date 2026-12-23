@@ -822,8 +822,16 @@
   function paintTasks(p){
     if (!taskHost) return;
     var done = doneIndex(p);
+    /* only exams still to come can decide what to study next: a finished one is not "open" */
+    function examEndMs(e){
+      var t = e.e || e.t || '23:59';
+      var ms = new Date(e.d + 'T' + t + ':00+02:00').getTime();
+      if (!e.e && e.t) ms += 3600000;
+      return ms;
+    }
+    var nowMs = Date.now();
     var order = [];
-    (window.HUB_EXAMS || []).slice()
+    (window.HUB_EXAMS || []).filter(function(e){ return examEndMs(e) > nowMs; }).slice()
       .sort(function(a, b){ return a.d < b.d ? -1 : (a.d > b.d ? 1 : 0); })
       .forEach(function(e){ var v = sidOf(e); if (v && order.indexOf(v) < 0) order.push(v); });
     C.forEach(function(x){ var v = sidOf(x); if (v && order.indexOf(v) < 0) order.push(v); });
