@@ -1326,3 +1326,47 @@ html[data-theme="dark"] .hero-exam .xe-kind{color:#D6E6D9;background:rgba(214,23
 .card.focus-list .fl-go{font-size:13px;color:currentColor;margin-top:2px}
 html[data-theme="dark"] .card.focus-list{color:#10201A}
 html[data-theme="dark"] .card.focus-list:hover{background:var(--green,#8FC0A0)}
+
+/* ---------- design pass 4-6: phone header, sidebar rows, exam card ---------- */
+
+/* 4. the phone header keeps the logo, the language and the theme, and one
+   account entry that also holds the owner page; every target is thumb-sized */
+@media (max-width:700px){
+  .topbar .owner-link{display:none}
+  .topbar .icon-btn,.topbar .lang-btn,.topbar .mnu-acct-btn{min-width:44px;min-height:44px;border-radius:12px}
+  .topbar .ask-btn{min-height:44px;padding:0 12px}
+}
+@media (max-width:430px){
+  .topbar .lang-btn span,.topbar .ask-btn span{display:none}
+  .topbar .lang-btn,.topbar .ask-btn{min-width:44px;justify-content:center;padding:0}
+}
+
+/* 5. sidebar: bigger names, quieter counts, and the subject list kept apart
+   from the main navigation */
+.nav-item{font-size:14px;line-height:20px;min-height:44px;padding:11px 12px}
+.nav-item .count,.nav-item .pill{font-size:12px;color:var(--ink2)}
+.nav-main .nav-item{color:var(--ink)}
+.nav-subj{margin-top:8px;padding-top:8px;border-top:1px solid var(--line2)}
+.nav-subj .nav-item{color:var(--ink2)}
+.nav-subj .nav-item.active{color:var(--ink)}
+
+/* 6. the next-exam card: the date and the time left carry the weight, the room
+   and the rest stay metadata */
+.hero-exam .xe-meta{font-size:13px}
+.hero-exam .xe-meta > span:first-child{font-size:15px;font-weight:600;color:var(--ink)}
+.hero-exam .xe-day{font-size:15px;font-weight:600;color:var(--green2);font-variant-numeric:tabular-nums}
+.hero-exam .xe-name{font-size:23px}
+@media (max-width:700px){
+  .hero-exam .xe-name{font-size:21px}
+  .hero-exam .xe-meta{font-size:12.5px}
+  .hero-exam .xe-meta > span:first-child{font-size:14.5px}
+  /* the roster search reads as one control and never squeezes the Arabic */
+  .who-form{flex-wrap:nowrap;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card2)}
+  .who-form input{min-width:0;flex:1 1 auto;border:0;border-radius:0;background:transparent;font-size:14px;padding:12px}
+  .who-form .btn{flex:0 0 auto;border-radius:0;min-height:44px;border:0;border-inline-start:1px solid var(--line);white-space:nowrap}
+  .who{padding:var(--s3)}
+}
+@media (max-width:700px){
+  .pm-x{width:44px;height:44px}
+  .topbar .icon-btn{min-width:44px;min-height:44px}
+}

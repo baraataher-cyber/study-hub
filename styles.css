@@ -639,3 +639,16 @@ body[lang="en"]{font-size:15.5px;line-height:25px}
   .subj-main .node > .mk{grid-column:1;grid-row:3;margin-top:6px}
   .subj-main .node .t{font-size:16px}
 }
+
+/* ---------- design pass 7, 10: the bottom bar never sits on content, and
+   every tap target is the same size in both languages ---------- */
+@media (max-width:639px){
+  body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  .tabbar{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+  /* the lecture file chips are the taps that matter on a phone */
+  .node .chips a{min-height:44px;display:inline-flex;align-items:center;padding:8px 12px}
+  .node .mk .btn,.mk .btn{min-height:44px}
+  .btn{min-height:44px}
+  .qlink{min-height:44px;display:inline-flex;align-items:center}
+}
