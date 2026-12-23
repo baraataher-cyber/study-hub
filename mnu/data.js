@@ -442,6 +442,12 @@ const SUBJ_CONTENT = [
     "sum": "/study-hub/mnu/files/oop/lec5-summary.html"
    },
    {
+    "n": 6,
+    "d": 6,
+    "title": "Constructor defined outside the class",
+    "pdf": "/study-hub/mnu/files/oop/oop_lectures_6pdf_new6.pdf"
+   },
+   {
     "n": "8-9",
     "d": 8,
     "title": "Inheritance: public, protected, private",
@@ -467,9 +473,8 @@ const SUBJ_CONTENT = [
     "pdf": "/study-hub/mnu/files/oop/lec11_overriding%20member%20function_NEW.pdf"
    },
    {
-    "n": "poly",
-    "num": "",
-    "d": 11.7,
+    "n": 12,
+    "d": 12,
     "title": "Polymorphism",
     "pdf": "/study-hub/mnu/files/oop/Polymorphism.pdf"
    },
