@@ -71,7 +71,21 @@ footer{margin-top:24px;font-size:12.5px;color:var(--mut);text-align:center;line-
 footer a{color:var(--green2)}
 @media (max-width:520px){h1{font-size:22px}pre{font-size:12px}.step{padding:13px}}
 </style>
-</head>
+<style>
+.cb{position:relative}
+.cb pre{padding-top:34px}
+.cb .cp{position:absolute;top:7px;right:9px;z-index:3;display:inline-flex;align-items:center;justify-content:center;
+font-family:"Alexandria","DM Sans",sans-serif;font-size:11.5px;line-height:1;direction:rtl;
+padding:5px 9px;min-width:58px;height:21px;border-radius:7px;
+background:rgba(228,235,224,.10);color:#CFE0D2;border:1px solid rgba(228,235,224,.22);
+cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s,border-color .15s}
+.cb .cp:hover{background:rgba(228,235,224,.17)}
+.cb .cp:active{background:rgba(228,235,224,.24)}
+.cb .cp:focus-visible{outline:2px solid #B98A5A;outline-offset:2px}
+.cb .cp.ok{color:#A9DFB2;border-color:rgba(169,223,178,.5);background:rgba(169,223,178,.14)}
+.cb .cp.err{color:#F2B0B0;border-color:rgba(242,176,176,.5);background:rgba(242,176,176,.12)}
+@media (max-width:420px){.cb .cp{font-size:11px;min-width:54px;padding:4px 8px}}
+</style></head>
 <body>
 <div class="wrap">
   <a class="back" href="https://baraataher-cyber.github.io/study-hub/mnu/#subject/oop">← دافور</a><br>
@@ -106,7 +120,7 @@ footer a{color:var(--green2)}
     <section class="step">
     <h2><span class="no">1</span>تاريخ الميلاد — أول <span class="bidi">struct</span></h2>
     <p>تعريف <code class="i">struct</code> بحقول مختلفة النوع، وتخزين قيم في متغير واحد منها وطباعتها.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 struct date
@@ -130,13 +144,13 @@ int main()
               &lt;&lt; endl;
     return 0;
 }
-// Output: 7/9/1982</pre>
+// Output: 7/9/1982</pre></div>
     <p class="note">اللي بيتغير: اسم الـ <code class="i">struct</code> والحقول والقيم. الشكل ثابت: <code class="i">struct</code> + الاسم + أقواس فيها الحقول + <code class="i">;</code> في الآخر.</p>
   </section>
     <section class="step">
     <h2><span class="no">2</span>الثواني لساعات ودقايق — ب <span class="bidi">struct</span></h2>
     <p>سؤال المحاضرة الأول: تقرا عدد ثواني وتطلعه <code class="i">h:m:s</code> بـ <code class="i">struct</code>.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 struct mytime
@@ -167,13 +181,13 @@ int main()
          &lt;&lt; time1.s &lt;&lt; endl;
     return 0;
 }
-// Input 3735  Output 1:2:15</pre>
+// Input 3735  Output 1:2:15</pre></div>
     <p class="note">اللي بيتغير: عدد الثواني المدخل. اللوب الأول بيحوّل كل <code class="i">60</code> ثانية لدقيقة، والتاني بيحوّل كل <code class="i">60</code> دقيقة لساعة. الترتيب مهم: الثواني الأول وبعدين الدقايق. (المحاضرة سمّت الـ <code class="i">struct</code> باسم <code class="i">time</code> — سميته <code class="i">mytime</code> لأن الاسم ده بيتعارض مع دالة <code class="i">time</code> اللي جوه <code class="i">&lt;ctime&gt;</code> في الكومبايلرات الجديدة.)</p>
   </section>
     <section class="step">
     <h2><span class="no">3</span>السنتيمتر لقدم وبوصة — ب <span class="bidi">struct</span></h2>
     <p>نفس فكرة التحويل بوحدات: <code class="i">1 inch = 2.5 cm</code> و<code class="i">1 feet = 12 inch</code>.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 struct d
@@ -206,13 +220,13 @@ int main()
          &lt;&lt; " Centimeters= " &lt;&lt; a.c
               &lt;&lt; endl;
     return 0;
-}</pre>
+}</pre></div>
     <p class="note">اللي بيتغير: الثابت (2.5 أو 12) والوحدة. لازم تحوّل للبوصة الأول وبعدين للقدم، لأن القدم بتتحسب من البوصة.</p>
   </section>
     <section class="step">
     <h2><span class="no">4</span><span class="bidi">struct</span> فيها دالة جوه</h2>
     <p>تعريف <code class="i">struct</code> فيها دالة عضو تطبع بياناتها، ونداء الدالة من <code class="i">main</code>.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
 
@@ -244,13 +258,13 @@ int main()
          &gt;&gt; p1.salary;
     p1.display_info();
     return 0;
-}</pre>
+}</pre></div>
     <p class="note">اللي بيتغير: الحقول والدالة. دي أول خطوة ناحية الكلاس: <code class="i">struct</code> + دوال = كلاس، والفرق إن الكلاس افتراضيًا <code class="i">private</code>.</p>
   </section>
     <section class="step">
     <h2><span class="no">5</span>متغيرين من نفس الـ <span class="bidi">struct</span></h2>
     <p><code class="i">struct</code> واحدة واتنين متغيرين منها، كل واحد ببياناته.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
 
@@ -280,13 +294,13 @@ int main()
     return 0;
 }
 // Output: BMW X5 1999 / Ford Mustang
-//   1969</pre>
+//   1969</pre></div>
     <p class="note">اللي بيتغير: عدد المتغيرات وقيمها. المتغيرات ممكن تتعرف مع الـ <code class="i">struct</code> نفسها بفاصلة، أو بعدها بالشكل <code class="i">car myCar1;</code>.</p>
   </section>
     <section class="step">
     <h2><span class="no">48</span>برنامج سكشن (1): رقم تليفون بـ <span class="bidi">struct</span><span class="sec-tag">سكشن</span></h2>
     <p>تعريف <code class="i">struct</code> اسمها <code class="i">Phone</code> بتلات أجزاء نصية، واحدة بقيم جاهزة وواحدة من المستخدم، وطباعة الاتنين.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
 
@@ -326,13 +340,13 @@ int main()
 }
 // Input 086 555 1212
 // My number is (086) 123-4567
-// Your number is (086) 555-1212</pre>
+// Your number is (086) 555-1212</pre></div>
     <p class="note">اللي بيتغير: عدد الأجزاء ونوعها. الحقول هنا <code class="i">string</code> مش <code class="i">int</code> عشان الصفر الأول في <code class="i">086</code> ميتشالش — لو خزنتها <code class="i">int</code> هتظهر <code class="i">86</code>.</p>
   </section>
     <section class="step">
     <h2><span class="no">49</span>برنامج سكشن (2): تلات موظفين بـ <span class="bidi">struct</span><span class="sec-tag">سكشن</span></h2>
     <p>تعريف <code class="i">struct Employee</code> برقم وراتب، وتخزين تلات متغيرات منها وطباعتهم.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
 
@@ -383,13 +397,13 @@ int main()
               &lt;&lt; emp3.compensation
               &lt;&lt; endl;
     return 0;
-}</pre>
+}</pre></div>
     <p class="note">اللي بيتغير: عدد الموظفين والحقول. لو العدد كبير، بدل <code class="i">emp1, emp2, emp3</code> اعمل مصفوفة <code class="i">Employee emp[3]</code> ولوب.</p>
   </section>
     <section class="step">
     <h2><span class="no">50</span>برنامج سكشن (3): <span class="bidi">struct Time</span> للثواني<span class="sec-tag">سكشن</span></h2>
     <p>قراية وقت بالساعات والدقايق والثواني، وتحويله لعدد ثواني كلي.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 struct Time
@@ -416,7 +430,7 @@ int main()
     cout &lt;&lt; "Total seconds = "
          &lt;&lt; totalsecs &lt;&lt; endl;
     return 0;
-}</pre>
+}</pre></div>
     <p class="note">اللي بيتغير: المعادلة ووحدة الوقت. السطر المهم هو <code class="i">hours*3600 + minutes*60 + seconds</code>. النوع <code class="i">long</code> عشان الرقم يكفي.</p>
   </section>
     </div></div>
@@ -428,7 +442,7 @@ int main()
     <section class="step">
     <h2><span class="no">7</span>أوبجكتين من نفس الكلاس</h2>
     <p>كلاس <code class="i">smallobj</code> بمتغيرين، وأوبجكتين كل واحد بقيمه.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 class smallobj
@@ -458,7 +472,7 @@ int main()
     return 0;
 }
 // Data are 5   10
-// Data are 3   4</pre>
+// Data are 3   4</pre></div>
     <p class="note">اللي بيتغير: عدد الأوبجكتس وقيمها. كل أوبجكت ليه نسخة خاصة من <code class="i">a</code> و<code class="i">b</code>، فالقيم مش بتتشارك.</p>
   </section>
     </div></div>
@@ -470,7 +484,7 @@ int main()
     <section class="step">
     <h2><span class="no">6</span>أول كلاس: بيانات <span class="bidi">private</span> ودوال <span class="bidi">public</span></h2>
     <p>كلاس <code class="i">part</code> فيه <code class="i">setpart</code> تاخد تلات قيم و<code class="i">showpart</code> تطبعهم.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 class part
@@ -504,13 +518,13 @@ int main()
     part1.setpart(<mark>6244, 329, 55</mark>);
     part1.showpart();
     return 0;
-}</pre>
+}</pre></div>
     <p class="note">اللي بيتغير: أسماء الحقول والدوال. القاعدة: البيانات <code class="i">private</code> والدوال <code class="i">public</code>، والتعامل من بره بالدوال بس.</p>
   </section>
     <section class="step">
     <h2><span class="no">8</span>مجموع وحاصل ضرب رقمين</h2>
     <p>كلاس <code class="i">num</code> بياخد رقمين ويطبع المجموع وحاصل الضرب.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 class num
@@ -545,13 +559,13 @@ int main()
 }
 // Input 5 4
 // the sum of numbers = 9
-// the multiplication of numbers =20</pre>
+// the multiplication of numbers =20</pre></div>
     <p class="note">اللي بيتغير: العملية جوه <code class="i">show_number</code>. لاحظ إن الأوبجكت <code class="i">num1</code> معمول مع الكلاس نفسها بعد الـ <code class="i">}</code>.</p>
   </section>
     <section class="step">
     <h2><span class="no">9</span>مساحة ومحيط الدايرة</h2>
     <p>كلاس <code class="i">circle</code> بنصف قطر <code class="i">r</code> ودالتين: مساحة ومحيط.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 class circle
@@ -585,13 +599,13 @@ int main()
     return 0;
 }
 // Input 10 Output: the area = 314 /
-//   circle circum = 62.8</pre>
+//   circle circum = 62.8</pre></div>
     <p class="note">اللي بيتغير: المعادلة. <code class="i">area</code> بتاخد <code class="i">r</code> كباراميتر وتخزنه الأول، عشان <code class="i">circum</code> تلاقيه بعدها من غير ما تاخده تاني.</p>
   </section>
     <section class="step">
     <h2><span class="no">10</span>عاملي رقم (<span class="bidi">factorial</span>)</h2>
     <p>كلاس <code class="i">factorial</code> بيدّي <code class="i">n</code> ويحسب <code class="i">n!</code>.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 class factorial
@@ -620,13 +634,13 @@ int main()
     ob.calculate_fact();
     return 0;
 }
-// fact= 120</pre>
+// fact= 120</pre></div>
     <p class="note">اللي بيتغير: قيمة <code class="i">n</code>. استخدمت <code class="i">long long</code> بدل <code class="i">int</code> عشان الأرقام الكبيرة متقلبش. الكومبايلر بتاع المحاضرة بيقبل <code class="i">int</code>، بس الناتج بيبقى غلط بعد <code class="i">12!</code>.</p>
   </section>
     <section class="step">
     <h2><span class="no">51</span>برنامج سكشن (4): كلاس <span class="bidi">Car</span> بـ <span class="bidi">accelerate</span> و <span class="bidi">brake</span><span class="sec-tag">سكشن</span></h2>
     <p>كلاس بياناته <code class="i">public</code> ودواله <code class="i">displayInfo</code> و<code class="i">accelerate</code> و<code class="i">brake</code>، والسرعة متقلش عن صفر.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
 
@@ -676,13 +690,13 @@ int main()
 // Corolla
 // 2022
 // 30
-// 20</pre>
+// 20</pre></div>
     <p class="note">اللي بيتغير: الماركة والقيم. الدوال بترجّع <code class="i">float</code> عشان تطبع الناتج على طول، و<code class="i">brake</code> بتمنع السرعة إنها تبقى بالسالب.</p>
   </section>
     <section class="step">
     <h2><span class="no">64</span>برنامج سكشن (20): كلاس <span class="bidi">Fraction</span><span class="sec-tag">سكشن</span></h2>
     <p>كسر ببسط ومقام، وأربع دوال بتاخد كسر تاني وترجّع الناتج: جمع وطرح وضرب وقسمة.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 class Fraction
@@ -760,13 +774,13 @@ int main()
     result = f1.divFract(f2);
     result.showFract();
     return 0;
-}</pre>
+}</pre></div>
     <p class="note">اللي بيتغير: المعادلة. الدالة بتاخد كسر من نفس الكلاس، فتقدر توصل لـ <code class="i">f2.num</code> و<code class="i">f2.denom</code> لأن الـ <code class="i">private</code> مفتوح جوه الكلاس.</p>
   </section>
     <section class="step">
     <h2><span class="no">65</span>برنامج سكشن (21): <span class="bidi">BankAccount</span> بـ <span class="bidi">transferTo</span><span class="sec-tag">سكشن</span></h2>
     <p>حسابين، إيداع وسحب، وتحويل من الأول للتاني بدالة بتاخد حساب تاني بالمرجع.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
 
@@ -852,7 +866,7 @@ int main()
     a1.displayAccount();
     a2.displayAccount();
     return 0;
-}</pre>
+}</pre></div>
     <p class="note">اللي بيتغير: المبالغ. التحويل بيمشي لو السحب نجح — بنقارن الرصيد قبل وبعد. الدالة بتاخد <code class="i">&amp;</code> (مرجع) عشان تعدّل الحساب الأصلي مش نسخة.</p>
   </section>
     </div></div>
@@ -864,7 +878,7 @@ int main()
     <section class="step">
     <h2><span class="no">12</span><span class="bidi">constructor</span> بباراميترز</h2>
     <p>كلاس بياخد قيمتين وقت إنشاء الأوبجكت ويحطهم في <code class="i">a</code> و<code class="i">b</code>.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 class myclass
@@ -892,13 +906,13 @@ int main()
     ob1.show_data();
     return 0;
 }
-// a= 5    b= 7</pre>
+// a= 5    b= 7</pre></div>
     <p class="note">اللي بيتغير: عدد الباراميترز. الـ <code class="i">constructor</code> اسمه زي الكلاس بالظبط، من غير نوع إرجاع، وبيتنفذ لوحده لحظة إنشاء الأوبجكت.</p>
   </section>
     <section class="step">
     <h2><span class="no">18</span>كلاس <span class="bidi">Time</span> يحوّل الثواني</h2>
     <p>نفس سؤال الثواني بس بكلاس و<code class="i">constructor</code> بدل <code class="i">struct</code>.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 class time1
@@ -934,7 +948,7 @@ int main()
     obj.show_time();
     return 0;
 }
-// 1:2:56</pre>
+// 1:2:56</pre></div>
     <p class="note">اللي بيتغير: عدد الثواني. التحويل كله في الـ <code class="i">constructor</code>، فالأوبجكت بيتولد بالقيم جاهزة. خد بالك: لو ناديت تحويل تاني على نفس الأوبجكت من غير ما تحط الثواني من الأول، الناتج بيتلخبط.</p>
   </section>
     </div></div>
@@ -946,7 +960,7 @@ int main()
     <section class="step">
     <h2><span class="no">13</span>اتنين <span class="bidi">constructors:</span> واحد فاضي وواحد بقيم</h2>
     <p>كلاس <code class="i">Car</code> فيه <code class="i">constructor</code> افتراضي وواحد بياخد البراند والموديل.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
 
@@ -990,13 +1004,13 @@ int main()
 }
 // Car1: Unknown Unknown
 // Car2: BMW X5
-// Car3: Ford Mustang</pre>
+// Car3: Ford Mustang</pre></div>
     <p class="note">اللي بيتغير: عدد الـ <code class="i">constructors</code>. الكومبايلر بيختار على حسب الأقواس: <code class="i">Car car1;</code> بينادي الفاضي، و<code class="i">Car car2("BMW","X5");</code> بينادي اللي بقيمتين.</p>
   </section>
     <section class="step">
     <h2><span class="no">14</span><span class="bidi">constructor</span> بقيم افتراضية</h2>
     <p>باراميترز ليها قيم ابتدائية، فيشتغل سواء بعتّ قيم أو لأ.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 class myclass
@@ -1026,13 +1040,13 @@ int main()
     return 0;
 }
 // a= 15   b= 70
-// a= 5    b= 7</pre>
+// a= 5    b= 7</pre></div>
     <p class="note">اللي بيتغير: القيم الافتراضية. القيم الافتراضية بتتكتب في مكان واحد بس — في البروتوتايب لو الـ <code class="i">constructor</code> معرّف بره الكلاس.</p>
   </section>
     <section class="step">
     <h2><span class="no">15</span>تلات <span class="bidi">constructors</span> بنفس الاسم وباراميترز مختلفة</h2>
     <p>سؤال المحاضرة: كلاس <code class="i">counter</code> فيه تلات <code class="i">constructors</code> — واحد <code class="i">int</code> وواحد <code class="i">double</code> وواحد <code class="i">char</code> — وكل واحد بيزوّد 1 ويطبع.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 class counter
@@ -1068,13 +1082,13 @@ int main()
 }
 // i=6
 // d=7.4
-// c=b</pre>
+// c=b</pre></div>
     <p class="note">اللي بيتغير: نوع الباراميتر. <code class="i">++i</code> معناها زوّد الأول وبعدين اطبع، عشان كده طلعت 6 مش 5. وزيادة <code class="i">char</code> بتنقل للحرف اللي بعده في الجدول.</p>
   </section>
     <section class="step">
     <h2><span class="no">16</span><span class="bidi">constructor</span> على حسب عدد الأرقام</h2>
     <p>كلاس <code class="i">Rectangle</code> بتلات <code class="i">constructors</code>: فاضي، وباراميتر واحد (مربع)، واتنين.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 class Rectangle
@@ -1137,13 +1151,13 @@ int main()
 //   (rectangle).
 // Area: 1
 // Area: 25
-// Area: 15</pre>
+// Area: 15</pre></div>
     <p class="note">اللي بيتغير: عدد الباراميترز والرسالة. نفس فكرة <span class="bidi">overload</span> بس على الـ <code class="i">constructor</code>، والكومبايلر بيفرّق بينهم بعدد الأرقام ونوعها.</p>
   </section>
     <section class="step">
     <h2><span class="no">19</span><span class="bidi">destructor</span> بيطبع رسالة</h2>
     <p>كلاس <code class="i">triangle</code> فيه <code class="i">constructor</code> يحسب <code class="i">s</code> و<code class="i">destructor</code> يطبع قيم الأضلاع.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 #include &lt;cmath&gt;
 using namespace std;
 
@@ -1189,13 +1203,13 @@ int main()
 }
 // Input 10 10 10
 // area=43.3013
-// Destructor  a=10  b=10  c=10</pre>
+// Destructor  a=10  b=10  c=10</pre></div>
     <p class="note">اللي بيتغير: الرسالة اللي في الـ <code class="i">destructor</code>. اسمه <code class="i">~</code> + اسم الكلاس، من غير باراميترز ومن غير نوع إرجاع، وبيتنفذ لوحده آخر <code class="i">main</code>.</p>
   </section>
     <section class="step">
     <h2><span class="no">52</span>برنامج سكشن (5): كلاس <span class="bidi">Product</span><span class="sec-tag">سكشن</span></h2>
     <p>كلاس بياناته <code class="i">private</code>، <code class="i">constructor</code> بثلاث قيم، و<code class="i">getTotalPrice</code> و<code class="i">displayInfo</code>، ومجموع منتجين.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
 
@@ -1256,13 +1270,13 @@ int main()
     cout &lt;&lt; "the sum = " &lt;&lt; p1p
          + p2p &lt;&lt; endl;
     return 0;
-}</pre>
+}</pre></div>
     <p class="note">اللي بيتغير: القيم. البيانات <code class="i">private</code> فالقيم بتتحط بالـ <code class="i">constructor</code> وبعدين بالـ <span class="bidi">setters</span> — ده اللي السؤال عايزه.</p>
   </section>
     <section class="step">
     <h2><span class="no">53</span>برنامج سكشن (6): كلاس <span class="bidi">Room</span> بقيمة افتراضية<span class="sec-tag">سكشن</span></h2>
     <p><code class="i">roomType</code> ليه قيمة افتراضية <code class="i">"Standard"</code>، و<code class="i">bookRoom</code> و<code class="i">releaseRoom</code> بيغيّروا حالة الغرفة.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
 
@@ -1348,7 +1362,7 @@ int main()
     r1.releaseRoom();
     r1.displayInfo();
     return 0;
-}</pre>
+}</pre></div>
     <p class="note">اللي بيتغير: الرقم والسعر. القيمة الافتراضية <code class="i">"Standard"</code> لازم تكون آخر باراميتر في الـ <code class="i">constructor</code>، ولو مبعتهاش بتتاخد لوحدها.</p>
   </section>
     </div></div>
@@ -1360,7 +1374,7 @@ int main()
     <section class="step">
     <h2><span class="no">11</span>كل الدوال بره الكلاس بـ <code class="i">::</code></h2>
     <p>كلاس <code class="i">Rectangle</code> وكل دواله معرّفة بره الكلاس — ده اللي الدكتور بيسأل عليه كتير.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 class Rectangle
@@ -1400,13 +1414,13 @@ int main()
     return 0;
 }
 // Area = 15
-// Perimeter = 16</pre>
+// Perimeter = 16</pre></div>
     <p class="note">اللي بيتغير: أسماء الدوال والباراميترز. القاعدة: جوه الكلاس بروتوتايب بس، وبره <code class="i">ClassName::functionName</code>. أي دالة مش بترجّع حاجة نوعها <code class="i">void</code>.</p>
   </section>
     <section class="step">
     <h2><span class="no">17</span><span class="bidi">constructor</span> معرّف بره الكلاس</h2>
     <p>تعريف الـ <code class="i">constructor</code> بره الكلاس بـ <code class="i">::</code> — الشكل اللي الدكتور بيطلبه في السؤال.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 class my_class
@@ -1438,13 +1452,13 @@ int main()
     return 0;
 }
 // Constructor called
-// 2 3</pre>
+// 2 3</pre></div>
     <p class="note">اللي بيتغير: اسم الكلاس والدوال. جوه الكلاس: <code class="i">my_class(int, int);</code> وبره: <code class="i">my_class::my_class(int a, int b)</code> — لاحظ إن الأسماء في التعريف بره ممكن تكون مختلفة.</p>
   </section>
     <section class="step">
     <h2><span class="no">20</span><span class="bidi">destructor</span> بيفك الذاكرة</h2>
     <p>كلاس بيحجز مصفوفة بـ <code class="i">new</code> والـ <code class="i">destructor</code> بيفكها بـ <code class="i">delete[]</code>.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 class DynamicArray
@@ -1479,13 +1493,13 @@ int main()
     return 0;
 }
 // Array of size 5 created.
-// Array of size 5 destroyed.</pre>
+// Array of size 5 destroyed.</pre></div>
     <p class="note">اللي بيتغير: الحجم. أي <code class="i">new[]</code> لازم يقابله <code class="i">delete[]</code> في الـ <code class="i">destructor</code>، وإلا الذاكرة بتتسرب. (المحاضرة كتبت <code class="i">int data;</code> بدل <code class="i">int* data;</code> — دي غلطة مطبعية، الصح مؤشر.)</p>
   </section>
     <section class="step">
     <h2><span class="no">21</span><span class="bidi">constructor</span> و<span class="bidi">destructor</span> بره الكلاس</h2>
     <p>الاتنين معرّفين بره الكلاس بـ <code class="i">::</code>، والـ <code class="i">destructor</code> بيفك الذاكرة.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 class Resource
@@ -1518,13 +1532,13 @@ int main()
     return 0;
 }
 // Resource allocated with value 10
-// Resource deallocated.</pre>
+// Resource deallocated.</pre></div>
     <p class="note">اللي بيتغير: اسم الكلاس. الشكل: <code class="i">Resource::Resource(...)</code> للبناء و<code class="i">Resource::~Resource()</code> للهدم. هنا <code class="i">delete</code> من غير أقواس لأن الحجز كان لعنصر واحد.</p>
   </section>
     <section class="step">
     <h2><span class="no">46</span>برنامج سكشن (8): <span class="bidi">BankAccount</span><span class="sec-tag">سكشن</span></h2>
     <p>كلاس حساب بنكي بثلاث بيانات، وكل الدوال — وحتى الـ <code class="i">constructor</code> — معرّفة بره الكلاس بـ <code class="i">::</code>.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
 
@@ -1597,13 +1611,13 @@ int main()
     ba.withdraw(<mark>1000</mark>);
     ba.displayInfo();
     return 0;
-}</pre>
+}</pre></div>
     <p class="note">اللي بيتغير: المبالغ وشروط التحقق. الـ <code class="i">constructor</code> معرّف بره زي باقي الدوال — ده شرط السؤال. و<code class="i">withdraw</code> بتشيك على الرصيد قبل الخصم.</p>
   </section>
     <section class="step">
     <h2><span class="no">54</span>برنامج سكشن (7): كلاس <span class="bidi">Book</span> بدواله بره الكلاس<span class="sec-tag">سكشن</span></h2>
     <p>الـ <code class="i">constructor</code> وكل الدوال معرّفين بره الكلاس بـ <code class="i">::</code>، والاستعارة بتنقص النسخ.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
 
@@ -1667,7 +1681,7 @@ int main()
     b.returnBook();
     b.displayInfo();
     return 0;
-}</pre>
+}</pre></div>
     <p class="note">اللي بيتغير: أسماء الحقول والدوال. القاعدة: بروتوتايب جوه الكلاس، والتعريف بره بـ <code class="i">ClassName::</code> — والـ <code class="i">constructor</code> برضه.</p>
   </section>
     </div></div>
@@ -1679,7 +1693,7 @@ int main()
     <section class="step">
     <h2><span class="no">25</span>أول وراثة: الابن بياخد دوال الأب</h2>
     <p><code class="i">derived</code> بيورث من <code class="i">base</code>، فبيقدر ينادي <code class="i">set_data</code> و<code class="i">show_data</code>، وبيضيف دالة <code class="i">show_k</code>.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 class base
@@ -1724,13 +1738,13 @@ int main()
     return 0;
 }
 // 5    10
-// k=7</pre>
+// k=7</pre></div>
     <p class="note">اللي بيتغير: اسم الأب والابن والدالة الزيادة. <code class="i">i</code> و<code class="i">j</code> <code class="i">private</code> في الأب، فالابن بيوصلهم بالدوال بس مش مباشرة.</p>
   </section>
     <section class="step">
     <h2><span class="no">26</span><span class="bidi">protected:</span> الابن يشوف البيانات</h2>
     <p>نفس المثال بس <code class="i">i</code> و<code class="i">j</code> بقوا <code class="i">protected</code>، فالابن بيحسب <code class="i">k = i * j</code> بنفسه.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 class base
@@ -1777,13 +1791,13 @@ int main()
     obj.show_k();
     return 0;
 }
-// Input 5 10  Output: 5    10 / k=50</pre>
+// Input 5 10  Output: 5    10 / k=50</pre></div>
     <p class="note">اللي بيتغير: العملية. <code class="i">private</code> مش بيتشاف من الابن خالص، و<code class="i">protected</code> بيتشاف من الابن ومش من بره. <code class="i">public</code> بيتشاف من الكل.</p>
   </section>
     <section class="step">
     <h2><span class="no">27</span>مساحة ومحيط الدايرة بالوراثة</h2>
     <p>الأب <code class="i">circle</code> بيحسب المساحة، والابن <code class="i">circle1</code> بيحسب المحيط من نفس <code class="i">r</code>.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 class circle
@@ -1820,13 +1834,13 @@ int main()
     return 0;
 }
 // area=78.5
-// circum=31.4</pre>
+// circum=31.4</pre></div>
     <p class="note">اللي بيتغير: المعادلة. <code class="i">r</code> لازم تكون <code class="i">protected</code> عشان الابن يشوفها، و<code class="i">calc_area</code> بتخزنها عشان الابن يستخدمها بعدها.</p>
   </section>
     <section class="step">
     <h2><span class="no">28</span>P = n! / (n-m)! بالوراثة</h2>
     <p>الأب فيه دالة <code class="i">fact</code> بترجّع قيمة، والابن بيستخدمها مرتين ويطبع <code class="i">p</code>.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 class fact1
@@ -1866,13 +1880,13 @@ int main()
     ob1.show_fact();
     return 0;
 }
-// p=60</pre>
+// p=60</pre></div>
     <p class="note">اللي بيتغير: القيم <code class="i">n</code> و<code class="i">m</code>. الفرق المهم عن الأمثلة اللي قبلها: دالة الأب بترجّع قيمة (<code class="i">return f;</code>) عشان الابن يستخدمها في الحساب، مش بتطبع بس.</p>
   </section>
     <section class="step">
     <h2><span class="no">60</span>برنامج سكشن (15): <span class="bidi">Person</span> و <span class="bidi">Student</span><span class="sec-tag">سكشن</span></h2>
     <p>الأب <code class="i">Person</code> بـ <code class="i">name</code> و<code class="i">age</code> تحت <code class="i">protected</code>، والابن بيضيف رقم جامعي و<code class="i">gpa</code>.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
 
@@ -1930,13 +1944,13 @@ int main()
     st.displayStudentInfo();
     st.study();
     return 0;
-}</pre>
+}</pre></div>
     <p class="note">اللي بيتغير: الحقول والقيم. السطر المهم: <code class="i">: Person(nm, ag)</code> بينادي <code class="i">constructor</code> الأب، و<code class="i">displayPersonInfo()</code> بتتنادي جوه الابن عادي.</p>
   </section>
     <section class="step">
     <h2><span class="no">62</span>برنامج سكشن (18): <span class="bidi">Circle</span> و <span class="bidi">Cylinder</span> بوراثة <span class="bidi">private</span><span class="sec-tag">سكشن</span></h2>
     <p>الأب <code class="i">Circle</code> بإحداثيات ونصف قطر، والابن <code class="i">Cylinder</code> بيورث <code class="i">private</code> ويعيد تعريف <code class="i">showData</code>.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 class Circle
@@ -2036,7 +2050,7 @@ int main()
             cout &lt;&lt; "Error!\n";
     }
     return 0;
-}</pre>
+}</pre></div>
     <p class="note">اللي بيتغير: المعادلة والاختيار. الوراثة <code class="i">private</code> فدوال الأب مش بتظهر من بره، والابن بينادي نسخة الأب بـ <code class="i">Circle::showData()</code>.</p>
   </section>
     </div></div>
@@ -2048,7 +2062,7 @@ int main()
     <section class="step">
     <h2><span class="no">29</span>وراثة متعددة: الأب والأم والابن</h2>
     <p><code class="i">Child</code> بيورث من <code class="i">Father</code> و<code class="i">Mother</code>، والـ <code class="i">constructors</code> بتتنفذ بالترتيب.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 class Father
@@ -2092,13 +2106,13 @@ int main()
 }
 // Father's constructor called
 // Mother's constructor called
-// Child's constructor called</pre>
+// Child's constructor called</pre></div>
     <p class="note">اللي بيتغير: عدد الآباء. الترتيب على ترتيب الكتابة في سطر الوراثة: <code class="i">Father</code> ثم <code class="i">Mother</code> ثم <code class="i">Child</code>. لو عكستهم في السطر بيتعكس الناتج.</p>
   </section>
     <section class="step">
     <h2><span class="no">30</span>وراثة متعددة: قيمة من كل أب</h2>
     <p><code class="i">drived</code> بيورث <code class="i">x</code> من <code class="i">base1</code> و<code class="i">y</code> من <code class="i">base2</code>، ودالة واحدة تحط الاتنين.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 class base1
@@ -2143,13 +2157,13 @@ int main()
     return 0;
 }
 // x=5
-// y=10</pre>
+// y=10</pre></div>
     <p class="note">اللي بيتغير: عدد الآباء وأسماؤهم. كل أب بيدّي دالة طباعة، والابن بيكتب في بياناتهم من دالة واحدة.</p>
   </section>
     <section class="step">
     <h2><span class="no">31</span>مساحة ومحيط من أبوين مختلفين</h2>
     <p>كل أب فيه دالة، والابن بيدّي القيمة للاتنين بسطر واحد.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 class circle
@@ -2199,13 +2213,13 @@ int main()
     return 0;
 }
 // the area=314
-// the circum=62.8</pre>
+// the circum=62.8</pre></div>
     <p class="note">اللي بيتغير: المعادلات. كل أب ليه متغيره الخاص (<code class="i">r</code> و<code class="i">r1</code>) لأن الاتنين مش متورثين من بعض، فالسطر <code class="i">r = r1 = x;</code> بيغذي الاتنين مرة واحدة.</p>
   </section>
     <section class="step">
     <h2><span class="no">32</span>وراثة متعددة المستويات</h2>
     <p><code class="i">Car</code> بيورث من <code class="i">FourWheeler</code> اللي بيورث من <code class="i">Vehicle</code> — سلسلة.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 class Vehicle
@@ -2246,13 +2260,13 @@ int main()
 }
 // This is a Vehicle
 // 4 Wheeler Vehicles
-// This 4 Wheeler Vehicle is a Car</pre>
+// This 4 Wheeler Vehicle is a Car</pre></div>
     <p class="note">اللي بيتغير: عدد المستويات وأسماء الكلاسات. الـ <code class="i">constructors</code> بتتنفذ من فوق لتحت: الجد الأول ثم الأب ثم الابن.</p>
   </section>
     <section class="step">
     <h2><span class="no">33</span>وراثة هرمية: كل حيوان بيكلم بطريقته</h2>
     <p>أب واحد <code class="i">Animal</code> وتلات أبناء، وكل ابن بيعيد تعريف <code class="i">sound</code>.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 class Animal
@@ -2305,13 +2319,13 @@ int main()
 }
 // Dog barks
 // Cat meows
-// Cow moos</pre>
+// Cow moos</pre></div>
     <p class="note">اللي بيتغير: عدد الأبناء والرسايل. الدالة اللي بتتنفذ هي بتاعة الكلاس اللي عملت منه الأوبجكت، لأن كل ابن بيعيد تعريف <code class="i">sound</code> بنفس الاسم.</p>
   </section>
     <section class="step">
     <h2><span class="no">34</span>وراثة هجينة: سلسلة + متعددة مع بعض</h2>
     <p><code class="i">SportsCar</code> بيورث من <code class="i">Car</code> (سلسلة) ومن <code class="i">Sports</code> (متعددة) في نفس السطر.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 class Vehicle
@@ -2364,13 +2378,13 @@ int main()
 // This is a Vehicle
 // This is a Car
 // This is a Sports category
-// This is a SportsCar</pre>
+// This is a SportsCar</pre></div>
     <p class="note">اللي بيتغير: الكلاسات. الترتيب: <code class="i">Vehicle</code> ثم <code class="i">Car</code> ثم <code class="i">Sports</code> ثم <code class="i">SportsCar</code> — سلسلة <code class="i">Car</code> الأول، وبعدين الأب التاني، وبعدين الابن.</p>
   </section>
     <section class="step">
     <h2><span class="no">35</span>برنامج سكشن (16): <span class="bidi">Employee</span> و <span class="bidi">Manager</span> و <span class="bidi">Director</span><span class="sec-tag">سكشن</span></h2>
     <p>الأب <code class="i">Employee</code> بـ <code class="i">empID</code> و<code class="i">salary</code> تحت <code class="i">protected</code>، والابن <code class="i">Manager</code> بيضيف <code class="i">department</code>، وابن الابن <code class="i">Director</code> بيضيف الشركة.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
 
@@ -2464,13 +2478,13 @@ int main()
 // Company: Minya Tech
 // Manager is assigning tasks...
 // Director is making strategic
-//   decisions...</pre>
+//   decisions...</pre></div>
     <p class="note">اللي بيتغير: الحقول الزيادة والدوال. كل مستوى بينادي <code class="i">constructor</code> اللي فوقه في الـ <span class="bidi">initializer list</span>. أهم سطر في السؤال: <code class="i">Manager(int id, double sal, string dep) : Employee(id, sal)</code> — الجزء اللي بعد النقطتين بينادي <code class="i">constructor</code> الأب، ومن غيره مش هيعرف يبنيه.</p>
   </section>
     <section class="step">
     <h2><span class="no">61</span>برنامج سكشن (17): <span class="bidi">Engine</span> و <span class="bidi">Wheels</span> في <span class="bidi">Car</span><span class="sec-tag">سكشن</span></h2>
     <p>وراثة متعددة: <code class="i">Car</code> بيورث من <code class="i">Engine</code> و<code class="i">Wheels</code>، و<code class="i">drive</code> بتنادي دوال الاتنين.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
 
@@ -2553,13 +2567,13 @@ int main()
     c.displayCarDetails();
     c.drive();
     return 0;
-}</pre>
+}</pre></div>
     <p class="note">اللي بيتغير: القيم وعدد العجل. <code class="i">numWheels</code> <code class="i">private</code> في <code class="i">Wheels</code> فمش بيتشاف من <code class="i">Car</code>، عشان كده فيه <code class="i">getNumWheels()</code>.</p>
   </section>
     <section class="step">
     <h2><span class="no">66</span>برنامج سكشن (22): <span class="bidi">Clock</span> و <span class="bidi">Calendar</span> في <span class="bidi">Clock_Calendar</span><span class="sec-tag">سكشن</span></h2>
     <p>أبوين: وقت وتاريخ، والابن بيورث الاتنين وبيعيد تعريف <code class="i">showData</code>، والمصفوفة بتحفظ المواعيد.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
 
@@ -2693,7 +2707,7 @@ int main()
         appointments[i].showData();
     }
     return 0;
-}</pre>
+}</pre></div>
     <p class="note">اللي بيتغير: عدد المواعيد. المصفوفة محتاجة <code class="i">constructor</code> افتراضي، عشان كده كل الباراميترز ليها قيم ابتدائية. والدالة المعادة بتحدد تنادي أي أب بـ <code class="i">Clock::</code> أو <code class="i">Calendar::</code>.</p>
   </section>
     </div></div>
@@ -2705,7 +2719,7 @@ int main()
     <section class="step">
     <h2><span class="no">22</span>مصفوفة كعضو: مجموع الدرجات</h2>
     <p>كلاس <code class="i">student</code> فيه <code class="i">marks[5]</code>، دالة تقرا الدرجات ودالة تجمعهم.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 <mark>const int STUDENT_SIZE = 5;</mark>
@@ -2749,13 +2763,13 @@ int main()
     stu.getdata();
     stu.tot_marks();
     return 0;
-}</pre>
+}</pre></div>
     <p class="note">اللي بيتغير: حجم المصفوفة. الحجم لازم يكون ثابت معروف وقت الكومبايل — عشان كده <code class="i">const int STUDENT_SIZE = 5;</code> بره الكلاس. لو السؤال عايز متوسط، اقسم على <code class="i">STUDENT_SIZE</code> بـ <code class="i">double</code>.</p>
   </section>
     <section class="step">
     <h2><span class="no">23</span><span class="bidi">Stack:</span> <span class="bidi">push</span> و <span class="bidi">pop</span></h2>
     <p>كلاس <code class="i">stack</code> بمصفوفة و<code class="i">top</code>: <code class="i">push</code> بيحط و<code class="i">pop</code> بيطلع.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 <mark>#define max 100</mark>
@@ -2796,13 +2810,13 @@ int main()
 // 1:22
 // 2:11
 // 3:44
-// 4:33</pre>
+// 4:33</pre></div>
     <p class="note">اللي بيتغير: الأرقام وعدد العناصر. آخر واحد داخل أول واحد خارج. الـ <code class="i">top</code> بيبدأ من صفر عشان كده <code class="i">++top</code> قبل التخزين و<code class="i">top--</code> بعد القراية.</p>
   </section>
     <section class="step">
     <h2><span class="no">24</span>مصفوفة من الأوبجكتس</h2>
     <p>تلات أوبجكتس من نفس الكلاس في مصفوفة، وكل واحد ببياناته، وبعدين لوب يطبعهم.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
 
@@ -2838,13 +2852,13 @@ int main()
 }
 // Ali : 80
 // Mona : 90
-// Omar : 70</pre>
+// Omar : 70</pre></div>
     <p class="note">اللي بيتغير: عدد الأوبجكتس. لو الكلاس مالوش <code class="i">constructor</code> افتراضي، لازم تدّي القيم لكل عنصر واحد واحد — أو تعمل <code class="i">constructor</code> بياخد القيم وتكتب <code class="i">Student s[3] = {Student("Ali",80), ...};</code>.</p>
   </section>
     <section class="step">
     <h2><span class="no">47</span>برنامج سكشن (10): <span class="bidi">Student</span> بدرجاته<span class="sec-tag">سكشن</span></h2>
     <p>كلاس فيه <code class="i">grades[5]</code> و<code class="i">numGrades</code>، <code class="i">constructor</code> بيصفّرها، و<code class="i">destructor</code> بيطبع <code class="i">GoodBye!</code>.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
 
@@ -2929,13 +2943,13 @@ int main()
     s1.addGrade(<mark>78</mark>);
     s1.showInfo();
     return 0;
-}</pre>
+}</pre></div>
     <p class="note">اللي بيتغير: عدد الدرجات والرسالة. المتوسط هنا على عدد الدرجات المضافة (<code class="i">numGrades</code>) مش على 5 دايمًا.</p>
   </section>
     <section class="step">
     <h2><span class="no">55</span>برنامج سكشن (9): كلاس <span class="bidi">TodoList</span><span class="sec-tag">سكشن</span></h2>
     <p>مصفوفة 5 مهام نصية كلها <code class="i">"Empty"</code>، <code class="i">addTask</code> بتحط في أول خانة فاضية، و<code class="i">destructor</code> بيطبع رسالة.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
 
@@ -2998,13 +3012,13 @@ int main()
     todo.addTask("Work");
     todo.showTasks();
     return 0;
-}</pre>
+}</pre></div>
     <p class="note">اللي بيتغير: عدد المهام. مفيش عدّاد هنا: <code class="i">addTask</code> بتدوّر على أول خانة <code class="i">"Empty"</code> — لو مليت كل الخانات بتطبع <code class="i">Task list is full!</code>.</p>
   </section>
     <section class="step">
     <h2><span class="no">56</span>برنامج سكشن (11): مصفوفة من تلات <span class="bidi">Student</span><span class="sec-tag">سكشن</span></h2>
     <p>كلاس بمصفوفة 3 درجات، ومصفوفة من 3 أوبجكتس بقيم في نفس السطر، و<code class="i">destructor</code> بيطبع.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
 
@@ -3076,13 +3090,13 @@ int main()
 // Grades: 0 0 70
 // Student object destroyed!
 // Student object destroyed!
-// Student object destroyed!</pre>
+// Student object destroyed!</pre></div>
     <p class="note">اللي بيتغير: عدد الطلاب والدرجات. المصفوفة بتتعمل بقيمها في نفس السطر، والـ <code class="i">destructor</code> بيتنفذ تلات مرات آخر <code class="i">main</code> بترتيب عكسي.</p>
   </section>
     <section class="step">
     <h2><span class="no">57</span>برنامج سكشن (12): مصفوفة ديناميكية بـ <span class="bidi">new</span> و <span class="bidi">delete</span><span class="sec-tag">سكشن</span></h2>
     <p>العدد من المستخدم، مصفوفة <code class="i">Item</code> بالحجم ده، إدخال وطباعة، و<code class="i">delete[]</code> في الآخر.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
 
@@ -3150,13 +3164,13 @@ int main()
 
     <mark>delete[] inventory;</mark>
     return 0;
-}</pre>
+}</pre></div>
     <p class="note">اللي بيتغير: العدد. <code class="i">new Item[size]</code> بتحتاج <code class="i">constructor</code> افتراضي، والـ <code class="i">delete[]</code> بتنادي الـ <code class="i">destructor</code> على كل عنصر.</p>
   </section>
     <section class="step">
     <h2><span class="no">58</span>برنامج سكشن (13): مصفوفة <span class="bidi">Task</span> ثابتة<span class="sec-tag">سكشن</span></h2>
     <p>5 مهام بقيم افتراضية، و<code class="i">completeTask</code> بتغيّر الحالة لـ <code class="i">"Done"</code>.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
 
@@ -3212,13 +3226,13 @@ int main()
     for (int i = 0; i &lt; 5; i++)
         teamTasks[i].showTask();
     return 0;
-}</pre>
+}</pre></div>
     <p class="note">اللي بيتغير: عدد المهام. الـ <code class="i">constructor</code> الافتراضي بيجهّز كل مهمة على <code class="i">"Empty"</code> و<code class="i">"Pending"</code> عشان المصفوفة الثابتة تشتغل.</p>
   </section>
     <section class="step">
     <h2><span class="no">59</span>برنامج سكشن (14): لوحة لاعبين بمصفوفة ديناميكية<span class="sec-tag">سكشن</span></h2>
     <p>عدد اللاعبين من المستخدم، <code class="i">new Player[n]</code>، إدخال النتايج، طباعة، و<code class="i">delete[]</code>.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
 
@@ -3288,7 +3302,7 @@ int main()
 
     <mark>delete[] leaderboard;</mark>
     return 0;
-}</pre>
+}</pre></div>
     <p class="note">اللي بيتغير: عدد اللاعبين. نفس شكل سؤال الـ <code class="i">Item</code> بالظبط، الفرق في البيانات — لو مسكت واحد فيهم مسكت التاني.</p>
   </section>
     </div></div>
@@ -3300,7 +3314,7 @@ int main()
     <section class="step">
     <h2><span class="no">36</span>إعادة تعريف دالة (<span class="bidi">overriding</span>)</h2>
     <p>الابن بيعيد كتابة <code class="i">notice</code> اللي في الأب بنفس الاسم ونفس الباراميترز.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 class base
@@ -3335,13 +3349,13 @@ int main()
     return 0;
 }
 // This is my Base Class
-// This is my Derived Class</pre>
+// This is my Derived Class</pre></div>
     <p class="note">اللي بيتغير: الرسالة. لو الأوبجكت من الأب بتتنفذ نسخة الأب، ولو من الابن بتتنفذ نسخة الابن — والاختيار بيحصل وقت الكومبايل لأن الدالة مش <code class="i">virtual</code>.</p>
   </section>
     <section class="step">
     <h2><span class="no">37</span><span class="bidi">overriding</span> مع نداء دالة الأب بـ <code class="i">stack::</code></h2>
     <p>الابن بيعيد تعريف <code class="i">push</code> و<code class="i">pop</code> وبيزيد شرط: لو المصفوفة مليانة أو فاضية يطبع خطأ.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 #include &lt;cstdlib&gt;
 using namespace std;
 
@@ -3410,7 +3424,7 @@ int main()
 }
 // 33
 // 22
-// 11</pre>
+// 11</pre></div>
     <p class="note">اللي بيتغير: الشرط. <code class="i">stack::push(a)</code> معناها نادي النسخة الأصلية من الأب، و<code class="i">exit(1)</code> بيقفل البرنامج بعد رسالة الخطأ. <code class="i">#include &lt;cstdlib&gt;</code> مطلوب لـ <code class="i">exit</code>.</p>
   </section>
     </div></div>
@@ -3422,7 +3436,7 @@ int main()
     <section class="step">
     <h2><span class="no">38</span>إعادة تعريف دالة في الابن ونداءها من الأوبجكت</h2>
     <p><code class="i">point</code> بيرجّع مساحة صفر، و<code class="i">circle</code> بيرجّع مساحة الدايرة — بنفس اسم الدالة <code class="i">surface</code>.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 <mark>#define pi 3.14</mark>
@@ -3465,13 +3479,13 @@ int main()
 }
 // Input 10
 // 314
-// 0</pre>
+// 0</pre></div>
     <p class="note">اللي بيتغير: المعادلة. الدالة هنا مش <code class="i">virtual</code>، فالنداء بيتحدد وقت الكومبايل: <code class="i">circle1.surface()</code> بتنفذ نسخة الابن و<code class="i">point1.surface()</code> بتنفذ نسخة الأب — مفيش تعدد أشكال حقيقي هنا، ده إعادة تعريف ونداء من الأوبجكت. النسخة اللي بتشتغل بالـ <code class="i">virtual</code> من خلال مؤشر للأب موجودة في قسم «احتياطي» (البطاقة 44). (وفي المحاضرة الـ <code class="i">main</code> مكنش بينادي <code class="i">set_radius</code> — ضفتها عشان الناتج يطلع صح.)</p>
   </section>
     <section class="step">
     <h2><span class="no">39</span><span class="bidi">overloading:</span> نفس الاسم بباراميترز مختلفة</h2>
     <p>دالتين <code class="i">add</code> في نفس الكلاس، واحدة <code class="i">int</code> وواحدة <code class="i">double</code>.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 class Geeks
@@ -3497,7 +3511,7 @@ int main()
     return 0;
 }
 // Integer Sum = 12
-// Float Sum = 11.5</pre>
+// Float Sum = 11.5</pre></div>
     <p class="note">اللي بيتغير: نوع الباراميتر. الكومبايلر بيختار على حسب القيم اللي بتبعتها: أرقام صحيحة تروح للـ <code class="i">int</code>، وأرقام فيها عشري تروح للـ <code class="i">double</code>. الـ <span class="bidi">overloading</span> جوه كلاس واحد، والـ <span class="bidi">overriding</span> بين أب وابن.</p>
   </section>
     </div></div>
@@ -3509,7 +3523,7 @@ int main()
     <section class="step">
     <h2><span class="no">40</span>أب وابن: مين بيتنفذ الأول</h2>
     <p><code class="i">child</code> بيورث من <code class="i">parent</code>، والاتنين فيهم <code class="i">constructor</code> و<code class="i">destructor</code> بيطبعوا.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 class parent
@@ -3554,13 +3568,13 @@ int main()
 // Parent class Constructor
 // Child class Constructor
 // Child class Destructor
-// Parent class Destructor</pre>
+// Parent class Destructor</pre></div>
     <p class="note">اللي بيتغير: الرسايل. القاعدة: البناء من فوق لتحت (الأب ثم الابن)، والهدم من تحت لفوق (الابن ثم الأب). السؤال الشائع: «اكتب الناتج».</p>
   </section>
     <section class="step">
     <h2><span class="no">41</span>أبوين: الترتيب على سطر الوراثة</h2>
     <p><code class="i">class C : public B, public A</code> — الترتيب بيتحدد بالكتابة في السطر، مش بترتيب الكلاسات فوق.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 class A
@@ -3599,7 +3613,7 @@ int main()
 // Class C
 // Destructor C
 // Destructor A
-// Destructor B</pre>
+// Destructor B</pre></div>
     <p class="note">اللي بيتغير: ترتيب الأبوين في السطر. لو كتبت <code class="i">public A, public B</code> بيتعكسوا: <code class="i">Constructor A</code> الأول. والـ <code class="i">destructors</code> بالعكس دايمًا.</p>
   </section>
     </div></div>
@@ -3612,7 +3626,7 @@ int main()
     <section class="step">
     <h2><span class="no">42</span><span class="bidi">static member:</span> عدّاد للأوبجكتس</h2>
     <p>متغير <code class="i">static</code> واحد مشترك بين كل الأوبجكتس، وبيعدّ كام أوبجكت اتعمل.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 class Counter
@@ -3658,13 +3672,13 @@ int main()
     return 0;
 }
 // 5 7 0
-// Objects created = 3</pre>
+// Objects created = 3</pre></div>
     <p class="note">اللي بيتغير: الاسم والقيمة اللي بتتزود. الـ <code class="i">static</code> بيتعرّف بره الكلاس مرة واحدة، ودالة <code class="i">static</code> بتتنادى بـ <code class="i">ClassName::</code> من غير أوبجكت.</p>
   </section>
     <section class="step">
     <h2><span class="no">43</span><span class="bidi">operator overloading:</span> <code class="i">+</code> على كلاس</h2>
     <p>كلاس <code class="i">Point</code> بإحداثيات، وتحميل <code class="i">+</code> عشان <code class="i">p1 + p2</code> تجمع النقطتين.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 class Point
@@ -3696,13 +3710,13 @@ int main()
     p3.print();
     return 0;
 }
-// (4, 6)</pre>
+// (4, 6)</pre></div>
     <p class="note">اللي بيتغير: العملية جوه <code class="i">operator+</code>. الكومبايلر بيحوّل <code class="i">p1 + p2</code> لـ <code class="i">p1.operator+(p2)</code>، و<code class="i">x</code> و<code class="i">y</code> بتوع <code class="i">p1</code>، و<code class="i">p.x</code> و<code class="i">p.y</code> بتوع <code class="i">p2</code>.</p>
   </section>
     <section class="step">
     <h2><span class="no">44</span><span class="bidi">virtual</span> و <span class="bidi">abstract:</span> شكل بمساحة</h2>
     <p>كلاس أب فيه <code class="i">area</code> دوال خالصة (<code class="i">= 0</code>)، وكل ابن بيحسب بطريقته، والنداء بمؤشر للأب.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 class Shape
@@ -3754,13 +3768,13 @@ int main()
     return 0;
 }
 // Area = 314
-// Area = 15</pre>
+// Area = 15</pre></div>
     <p class="note">اللي بيتغير: المعادلة في كل ابن. <code class="i">virtual</code> هي اللي بتخلي النداء يروح لنسخة الابن وقت التشغيل، والكلاس اللي فيه دالة <code class="i">= 0</code> مش بيتعمل منه أوبجكت (<span class="bidi">abstract</span>).</p>
   </section>
     <section class="step">
     <h2><span class="no">45</span><span class="bidi">friend function:</span> دالة بره الكلاس بتشوف الـ <span class="bidi">private</span></h2>
     <p>دالة عادية (مش عضو) بتقدر توصل للبيانات الخاصة لأن الكلاس صرّح عنها <code class="i">friend</code>.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 using namespace std;
 
 class Box
@@ -3787,13 +3801,13 @@ int main()
     printWidth(b);
     return 0;
 }
-// Width = 15</pre>
+// Width = 15</pre></div>
     <p class="note">اللي بيتغير: اسم الدالة والحقل. <code class="i">friend</code> بتتكتب جوه الكلاس، والدالة نفسها بتتعرف بره عادي ومن غير <code class="i">Box::</code>.</p>
   </section>
     <section class="step">
     <h2><span class="no">63</span>برنامج سكشن (19): استثناء <span class="bidi">Overflow</span> والعدّادات<span class="sec-tag">سكشن</span></h2>
     <p>كلاس استثناء <code class="i">OverflowException</code>، و<code class="i">Counter</code> بيرمي الاستثناء لو زاد عن الحد، وعدّاد لكل حرف متحرك بيتكتب في ملف.</p>
-<pre>#include &lt;iostream&gt;
+<div class="cb"><button type="button" class="cp" aria-label="انسخ كود البرنامج">نسخ</button><pre>#include &lt;iostream&gt;
 #include &lt;string&gt;
 #include &lt;fstream&gt;
 using namespace std;
@@ -3889,7 +3903,7 @@ int main()
          &lt;&lt; endl;
     file.close();
     return 0;
-}</pre>
+}</pre></div>
     <p class="note">اللي بيتغير: الحد الأقصى والملف. السؤال بيقول <span class="bidi">throw</span>، فاستخدمت <code class="i">throw</code> و<code class="i">try/catch</code> — لو رميت الاستثناء من غير <code class="i">catch</code> البرنامج بيقف. محتاج <code class="i">&lt;fstream&gt;</code> للكتابة في الملف.</p>
   </section>
     </div></div>
@@ -3958,5 +3972,70 @@ int main()
   });
 })();
 </script>
-</body>
+<script>
+(function () {
+  var COPY = "نسخ";
+  var OK = "تم النسخ";
+  var ERR = "مقدرتش أنسخ";
+  var LBL = "انسخ كود البرنامج";
+  var LBL_OK = "تم نسخ الكود";
+  var LBL_ERR = "مقدرتش أنسخ الكود";
+
+  function fallback(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    var sel = document.getSelection();
+    var prev = sel && sel.rangeCount ? sel.getRangeAt(0) : null;
+    var ok = false;
+    try {
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      ok = document.execCommand("copy");
+    } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (prev && sel) { sel.removeAllRanges(); sel.addRange(prev); }
+    return ok;
+  }
+
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(
+        function () { return true; },
+        function () { return fallback(text); }
+      );
+    }
+    return Promise.resolve(fallback(text));
+  }
+
+  function flash(btn, ok) {
+    btn.textContent = ok ? OK : ERR;
+    btn.classList.toggle("ok", ok);
+    btn.classList.toggle("err", !ok);
+    btn.setAttribute("aria-label", ok ? LBL_OK : LBL_ERR);
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function () {
+      btn.textContent = COPY;
+      btn.classList.remove("ok");
+      btn.classList.remove("err");
+      btn.setAttribute("aria-label", LBL);
+    }, 1600);
+  }
+
+  [].forEach.call(document.querySelectorAll(".cb"), function (wrap) {
+    var btn = wrap.querySelector(".cp");
+    var pre = wrap.querySelector("pre");
+    if (!btn || !pre) return;
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      copy(pre.textContent).then(function (ok) { flash(btn, !!ok); });
+    });
+  });
+})();
+</script></body>
 </html>
