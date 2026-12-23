@@ -1405,3 +1405,11 @@ html[data-theme="dark"] .card.focus-list:hover{background:var(--green,#8FC0A0)}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
 }
+
+/* dark: the primary fills keep the same green, the label goes dark ink so it stays readable */
+html[data-theme="dark"] .btn-primary,
+html[data-theme="dark"] .wel-go,
+html[data-theme="dark"] .hero-exam .xe-cta,
+html[data-theme="dark"] .hero-exam .xs-go,
+html[data-theme="dark"] .step.done .n,
+html[data-theme="dark"] .mark.quiet.on .box{color:#141812}
