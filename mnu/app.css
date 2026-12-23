@@ -509,7 +509,7 @@ html[data-theme="light"] .ed-status{background:#1E2024}
 .chat-act{font-family:inherit;font-size:11px;padding:var(--s1) var(--s2);border-radius:999px;border:1px solid var(--gline);background:var(--gsoft);color:var(--green2);cursor:pointer}
 .chat-act:hover{background:var(--green);color:var(--card);border-color:var(--green)}
 .chat-form{display:flex;gap:var(--s2);padding:var(--s2);border-top:1px solid var(--line2);background:var(--card2)}
-.chat-form input{flex:1;min-width:0;font-family:inherit;font-size:12px;padding:var(--s2) var(--s3);border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);outline:none}
+.chat-form input{flex:1;min-width:0;font-family:inherit;font-size:12px;padding:var(--s2) var(--s3);border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
 .chat-form input:focus{border-color:var(--muted)}
 .chat-send{width:40px;height:40px;flex:0 0 40px;border-radius:50%;border:0;background:var(--green);color:var(--card);display:grid;place-items:center;cursor:pointer}
 .chat-send:hover{background:var(--green2)}
@@ -520,7 +520,7 @@ html[data-theme="light"] .ed-status{background:#1E2024}
 .who-head .kicker{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);display:block;margin-bottom:var(--s1)}
 .who-head h3{font-size:14px;font-weight:500}
 .who-form{display:flex;gap:var(--s2);flex-wrap:wrap}
-.who-form input{flex:1;min-width:192px;font-family:inherit;font-size:12px;padding:var(--s2) var(--s3);border:1px solid var(--line);border-radius:8px;background:var(--card2);color:var(--ink);outline:none}
+.who-form input{flex:1;min-width:192px;font-family:inherit;font-size:12px;padding:var(--s2) var(--s3);border:1px solid var(--line);border-radius:8px;background:var(--card2);color:var(--ink)}
 .who-form input:focus{border-color:var(--muted)}
 .who-reg{font-size:11px;color:var(--muted)}
 .who-reg b{color:var(--ink);font-weight:500}
@@ -953,7 +953,7 @@ html[dir="rtl"] .arw{transform:scaleX(-1)}
 /* the floating ask button must never sit on top of the last row: give the page
    enough room under its content on phones */
 @media (max-width:700px){
-  .content{padding-bottom:calc(var(--s7) + 64px)}
+  .content{padding-bottom:calc(var(--s7) + 64px + env(safe-area-inset-bottom))}
 }
 
 /* the ask button gets out of the way while the page scrolls, and returns when it stops */
@@ -1398,3 +1398,10 @@ html[data-theme="dark"] .card.focus-list:hover{background:var(--green,#8FC0A0)}
 .ex-tag{font-size:11px;line-height:14px}
 .who-reg,.who-hint,.who-note,.who-src,.who-name{font-size:12px}
 .nav-item .count,.nav-item .pill{font-size:12px}
+/* keyboard focus: one ring, readable on both themes */
+:where(a,button,summary,input,select,textarea,[tabindex],[role="link"],[role="button"]):focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:6px}
+
+/* nothing that moves survives a reduced-motion preference; nothing that shows state is removed */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+}

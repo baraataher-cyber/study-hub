@@ -456,7 +456,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .tab[aria-current="page"] .ico{background:var(--accent);color:var(--on-accent)}
 .tab[aria-current="page"] .lbl{font-weight:700}
 @media (max-width:639px){
-  body{padding-bottom:78px}
+  body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
   .sec{display:none}
   .sec.on{display:block}
   .tabbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;
@@ -676,4 +676,12 @@ body[lang="en"]{font-size:15.5px;line-height:25px}
      account is the first name, so the row fits without shrinking the targets */
   .tools .login{padding:0 10px;font-size:12px}
   .tools .langbtn{padding:0 10px;font-size:11.5px}
+}
+/* keyboard focus: one ring, in the theme's own green, never the browser default */
+:where(a,button,summary,input,select,textarea,[tabindex],[role="link"],[role="button"]):focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+html[data-theme="dark"] :where(a,button,summary,input,select,textarea,[tabindex],[role="link"],[role="button"]):focus-visible{outline-color:#A5CFB4}
+
+/* nothing that moves survives a reduced-motion preference; nothing that shows state is removed */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
 }
