@@ -1031,6 +1031,37 @@
     return w + " " + OS_ORAL.en.replace(/^The /, "");
   }
 
+  /* the practical is behind him the moment its end time passes, not when the next
+     day starts: from then on the subject page stops telling him to revise it */
+  function osPracDone() {
+    var s = subjById("os"), e = s ? practicalExam(s) : null;
+    return !!(e && examEndMs(e, committeeFor(e)) <= Date.now());
+  }
+  function osFinalExam() {
+    var s = subjById("os");
+    return s ? examOf(s, "final") : null;
+  }
+  /* before the paper: the day-word card and the brief. After it: one quiet card
+     that says it is done and points at the final. */
+  function osFocusCards(ar) {
+    if (osPracDone()) {
+      var fin = osFinalExam(), when = fin ? T(fin.day) : "";
+      return '<div class="card os-done">' +
+        '<span class="od-k">' + (ar ? "العملي خلص" : "THE PRACTICAL IS DONE") + "</span>" +
+        "<b>" + (ar ? "اللي جاي: النظري" + (when ? " — " + when : "") : "Next up: the final" + (when ? " — " + when : "")) + "</b>" +
+        '<div class="od-links">' +
+          '<a href="/study-hub/mnu/files/os/os-practical-doctor-list.html?v=5">' + (ar ? "قايمة العملي ↗" : "The practical list ↗") + "</a>" +
+          '<a href="/study-hub/mnu/files/os/os-question-bank-6-8.html">' + (ar ? "بنك الأسئلة — 84 سؤال ↗" : "The question bank — 84 questions ↗") + "</a>" +
+        "</div></div>";
+    }
+    return '<a class="card focus-list" href="/study-hub/mnu/files/os/os-practical-doctor-list.html?v=5">' +
+      '<span class="fl-k">' + (ar ? "امتحان " + examDayWord(true) + " · من كلام الدكتور" : examDayWord(false).toUpperCase() + " EXAM · WHAT THE DOCTOR SAID") + "</span>" +
+      "<b>" + (ar ? "العملي — اللي الدكتور قال عليه" : "The practical — what the doctor named") + "</b>" +
+      '<span class="fl-topics">Process · Kill · File write/read · Thread · Semaphore · Paging</span>' +
+      '<span class="fl-go">' + (ar ? "افتح الصفحة ↗" : "Open the page ↗") + "</span></a>" +
+      '<div class="card oral-note"><span class="on-k">' + (ar ? "امتحان " + examDayWord(true) : examDayWord(false).toUpperCase() + " EXAM") + "</span><p>" + oralLine(ar) + "</p></div>";
+  }
+
   function viewSubject(id) {
     var ar = L() === "ar", s = D.subjects.filter(function (x) { return x.id === id; })[0];
     if (!s) return viewHome();
@@ -1144,16 +1175,11 @@
           '<button class="btn btn-sm" data-go="models">' + I.layers + " " + (ar ? "موديلات الامتحان" : "Exam models") + "</button>" +
           '<button class="btn btn-sm" data-go="web">' + I.code + " " + (ar ? "برمجة الويب العملي" : "Web practical") + "</button>" +
           '<button class="btn btn-sm" data-go="concepts">' + I.book + " HTML &amp; CSS</button>" : "") + "</div>" +
-      (s.id === "os" ? '<a class="card focus-list" href="/study-hub/mnu/files/os/os-practical-doctor-list.html?v=5">' +
-        '<span class="fl-k">' + (ar ? "امتحان " + examDayWord(true) + " · من كلام الدكتور" : examDayWord(false).toUpperCase() + " EXAM · WHAT THE DOCTOR SAID") + "</span>" +
-        "<b>" + (ar ? "العملي — اللي الدكتور قال عليه" : "The practical — what the doctor named") + "</b>" +
-        '<span class="fl-topics">Process · Kill · File write/read · Thread · Semaphore · Paging</span>' +
-        '<span class="fl-go">' + (ar ? "افتح الصفحة ↗" : "Open the page ↗") + "</span></a>" : "") +
+      (s.id === "os" ? osFocusCards(ar) : "") +
       (s.id === "os" ? '<a class="card doc-site" href="https://ali-aahmed.github.io/OperatingSystemsLab/" target="_blank" rel="noopener">' +
         '<span class="ds-k">' + (ar ? "موقع الدكتور" : "THE DOCTOR'S SITE") + "</span>" +
         "<b>" + (ar ? "مراجعة نظم التشغيل — شرح تفاعلي وبنك أسئلة لكل محاضرة" : "Operating Systems review — interactive explainers and a question bank per lecture") + "</b>" +
         '<span class="ds-go">' + (ar ? "افتح الموقع ↗" : "Open the site ↗") + "</span></a>" : "") +
-      (s.id === "os" ? '<div class="card oral-note"><span class="on-k">' + (ar ? "امتحان " + examDayWord(true) : examDayWord(false).toUpperCase() + " EXAM") + "</span><p>" + oralLine(ar) + "</p></div>" : "") +
       '<div class="card prog"><div class="prog-line"><b>' + (ar
         ? "خلصت " + digits(doneOf(s)) + " من " + digits(L2.length + S.length) + " — " + digits(L2.length) + " ملفات محاضرات و" + digits(S.length) + " سكاشن"
         : digits(doneOf(s)) + " of " + digits(L2.length + S.length) + " done — " + digits(L2.length) + " lecture files and " + digits(S.length) + (S.length === 1 ? " section" : " sections")) + '</b></div><div class="bar"><i style="width:' + pctOf(s) + '%"></i></div></div>' +

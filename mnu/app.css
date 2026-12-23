@@ -1283,6 +1283,12 @@ html[data-theme="dark"] .hero-exam .xe-kind{color:#D6E6D9;background:rgba(214,23
 .card.oral-note .on-k{display:block;font-size:12px;letter-spacing:.04em;color:var(--muted);margin-bottom:4px}
 .card.oral-note p{margin:0;font-size:14px;line-height:1.6}
 .cm-line.oral-line{font-weight:600}
+.card.os-done{margin:var(--s2) 0 var(--s3);padding:14px 16px;display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line)}
+.card.os-done .od-k{font-size:12px;letter-spacing:.04em;color:var(--muted)}
+.card.os-done b{font-size:15px;font-weight:600;line-height:1.5;color:var(--ink)}
+.card.os-done .od-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.card.os-done .od-links a{font-size:13px;color:var(--green);border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--card2)}
+.card.os-done .od-links a:hover{border-color:var(--gline)}
 
 /* Phone-width code panes: the box owns its overflow, so a long line scrolls
    inside the pane instead of pushing past the card edge, and the sample code
