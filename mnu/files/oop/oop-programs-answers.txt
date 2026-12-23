@@ -1516,11 +1516,21 @@ public:
 
 	void deposit(double amount)
 	{
+		if (amount <= 0)
+		{
+			cout << "Error, Amount must be more than 0" << endl;
+			return;
+		}
 		balance += amount;
 	}
 
 	void withdraw(double amount)
 	{
+		if (amount <= 0)
+		{
+			cout << "Error, Amount must be more than 0" << endl;
+			return;
+		}
 		if ((balance - amount) < 0)
 			cout << "Error, Not Sufficient" << endl;
 		else
