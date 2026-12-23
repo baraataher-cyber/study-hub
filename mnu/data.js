@@ -471,7 +471,7 @@ const SUBJ_CONTENT = [
    },
    {
     "n": "11b",
-    "num": 11,
+    "num": "11b",
     "d": 11.5,
     "title": "Overriding member functions",
     "pdf": "/study-hub/mnu/files/oop/lec11_overriding%20member%20function_NEW.pdf",

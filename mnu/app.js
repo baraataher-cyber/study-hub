@@ -72,6 +72,9 @@
   /* a lecture whose file carries no number of its own is labelled by its title
      alone, never by a number we made up for it */
   function lecNo(l) { return l && l.num !== undefined ? String(l.num) : String(l ? l.n : ""); }
+  /* The practical page names the extra overriding lecture «11ب», so every label
+     here says the same. A row keeps its own number, letter included. */
+  function numText(n, ar) { var s = String(n); return ar ? s.replace(/b$/i, "\u0628") : s; }
   /* the Dafour mark itself lives in mark.js, one source for every page */
   function markSVG(onGreen) { return window.MNU_MARK_SVG(onGreen); }
   /* what a file really is, and whether tapping it opens or downloads it */
@@ -626,7 +629,7 @@
       var one = all[0];
       var inner = "";
       if (one) {
-        var lbl = (one.i.kind === "L" ? (ar ? "محاضرة " : "Lecture ") : (ar ? "سكشن " : "Section ")) + "<bdi>" + pad(one.i.n) + "</bdi>";
+        var lbl = (one.i.kind === "L" ? (ar ? "محاضرة " : "Lecture ") : (ar ? "سكشن " : "Section ")) + "<bdi>" + numText(one.i.n, ar) + "</bdi>";
         var generic = /^lecture \d+$/i.test(String(one.i.title || ""));
         inner = '<div class="plan-next">' +
           '<span class="plan-next-k">' + (ar ? "اللي بعد كده" : "Next up") + "</span>" +
@@ -680,7 +683,7 @@
       var href = one.pdf || one.sum || "";
       study = '<div class="xe-study">' +
         '<span class="xs-k">' + (ar ? "ذاكر دلوقتي" : "STUDY NOW") + "</span>" +
-        '<span class="xs-t">' + (oneNo ? kindWord + "<bdi>" + esc(oneNo) + "</bdi>" : "") + (title ? (oneNo ? " · " : "") + esc(title) : "") + "</span>" +
+        '<span class="xs-t">' + (oneNo ? kindWord + "<bdi>" + esc(numText(oneNo, ar)) + "</bdi>" : "") + (title ? (oneNo ? " · " : "") + esc(title) : "") + "</span>" +
         '<div class="xs-acts">' +
           '<button class="xs-go"' + (href ? ' data-open-file="' + href + '"' : ' data-go="subject/' + pSid + '"') + ">" + (ar ? "افتح ملف المحاضرة" : "Open the lecture file") + "</button>" +
           '<button class="xs-done" data-next-done="' + one.kind + ":" + one.n + '" data-next-subj="' + pSid + '">' + (ar ? "خلصتها" : "I finished it") + "</button>" +
@@ -1086,13 +1089,13 @@
       var lk = ' data-lec="' + s.id + '|L|' + l.n + '"';
       if (l.pdf) links += '<a class="btn btn-sm"' + lk + ' href="' + l.pdf + '" target="_blank" rel="noopener">PDF</a>';
       if (l.sum) links += '<a class="btn btn-sm lec-sum"' + lk + ' href="' + l.sum + '" target="_blank" rel="noopener">' + (ar ? "ملخص المحاضرة" : "Summary") + "</a>";
-      var lt = l.title || (ar ? "محاضرة " : "Lecture ") + l.n;
+      var lt = l.title || (ar ? "محاضرة " : "Lecture ") + numText(l.n, ar);
       var lno = lecNo(l);
-      var lkl = lno ? (ar ? "محاضرة " : "LECTURE ") + "<bdi>" + pad(lno) + "</bdi>" : "";
+      var lkl = lno ? (ar ? "محاضرة " : "LECTURE ") + "<bdi>" + numText(lno, ar) + "</bdi>" : "";
       if (isMarked(s.id, "L", l.n)) {
         var lrev = l.pdf || l.sum || "";
         var lrow = '<span class="ld-t"><bdi>' + lt + "</bdi></span>" +
-          (lno ? '<span class="ld-k">' + (ar ? "محاضرة " : "LECTURE ") + pad(lno) + "</span>" : "");
+          (lno ? '<span class="ld-k">' + (ar ? "محاضرة " : "LECTURE ") + numText(lno, ar) + "</span>" : "");
         lecDone.push('<div class="lec-done">' +
           (lrev ? '<a class="ld-main"' + lk + ' href="' + lrev + '" target="_blank" rel="noopener">' + lrow + "</a>" : '<span class="ld-main">' + lrow + "</span>") +
           markBtn(s.id, "L", l.n, ar) + "</div>");
@@ -2128,7 +2131,7 @@
     }
     function labelOf(it, kind) {
       if (!it) return "";
-      var base = (kind === "L" ? (ar ? "محاضرة " : "Lecture ") : (ar ? "سكشن " : "Section ")) + pad(it.n);
+      var base = (kind === "L" ? (ar ? "محاضرة " : "Lecture ") : (ar ? "سكشن " : "Section ")) + numText(it.n, ar);
       var generic = /^(lecture|section) \d+$/i.test(String(it.title || ""));
       return generic || !it.title ? base : base + " · " + esc(it.title);
     }
@@ -2555,7 +2558,7 @@
     if (!undoTick) return;
     var old = document.getElementById("ncUndo"); if (old && old.parentNode) old.parentNode.removeChild(old);
     var ar = L() === "ar", u = undoTick;
-    var lbl = (u.kind === "L" ? (ar ? "محاضرة " : "Lecture ") : (ar ? "سكشن " : "Section ")) + pad(u.n);
+    var lbl = (u.kind === "L" ? (ar ? "محاضرة " : "Lecture ") : (ar ? "سكشن " : "Section ")) + numText(u.n, ar);
     var sub2 = D.subjects.filter(function (x) { return x.id === u.sid; })[0];
     var cnt = counts(sub2 || { lectures: [], sections: [] }), done2 = sub2 ? doneOf(sub2) : 0;
     var tot2 = (cnt.l || 0) + (cnt.sec || 0);

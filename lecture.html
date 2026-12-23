@@ -156,7 +156,7 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
 </div>
 
 <script src="exercises.js?v=20261220h"></script>
-<script src="catalog.js?v=20261223b"></script>
+<script src="catalog.js?v=20261223c"></script>
 <script src="firebase-config.js?v=20261220g"></script>
 <script src="app.js?v=20261220g"></script>
 <script>
@@ -246,11 +246,12 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
   document.getElementById('shead').style.setProperty('--tone', 'var(' + m.tone + ')');
   document.getElementById('mark').textContent = m.mark;
   SHL.set(document.getElementById('crumb-s'), m.en, m.ar);
-  SHL.set(document.getElementById('crumb-l'),'Lecture ' + lec,'المحاضرة ' + SHL.num(lec));
+  function arLec(v){ return SHL.num(String(v)).replace(/b$/i, '\u0628'); }   // 11b reads «11ب», like the practical page
+  SHL.set(document.getElementById('crumb-l'),'Lecture ' + lec,'المحاضرة ' + arLec(lec));
   document.getElementById('back').href = m.file + '#' + subj;
   var topic = (TOPICS[subj] || {})[lec];
   document.getElementById('lec-t').textContent = topic ? topic[0] : ('Lecture ' + lec);
-  if(document.getElementById('lec-ta')) document.getElementById('lec-ta').textContent = topic ? topic[1] : ('المحاضرة ' + SHL.num(lec));
+  if(document.getElementById('lec-ta')) document.getElementById('lec-ta').textContent = topic ? topic[1] : ('المحاضرة ' + arLec(lec));
   SHL.set(document.getElementById('lec-meta'), m.en + ' · ' + (m.mark) + ' track', m.ar);
 
   // files for this lecture, from the real catalog only
