@@ -276,7 +276,7 @@
     var subj = D.subjects.map(function (s) {
       var on = st.route === "subject/" + s.id;
       var fin = contentDone(s);
-      return '<button class="nav-item' + (on ? " active" : "") + '" data-go="subject/' + s.id + '"><span class="sn"><span>' + (s.id === "prog2" ? T({ en: "Programming 2", ar: "\u0628\u0631\u0645\u062c\u0629 2" }) : T(s.name)) + "</span>" + exTag(s, L2 === "ar") + '</span><span class="count' + (fin ? " done-c" : "") + '">' + (fin ? (L2 === "ar" ? "\u0645\u0643\u062a\u0645\u0644" : "done") : pctOf(s) + "%") + "</span></button>";
+      return '<button class="nav-item' + (on ? " active" : "") + '" data-go="subject/' + s.id + '"><span class="sn"><span>' + (s.id === "prog2" ? T({ en: "Programming 2", ar: "\u0628\u0631\u0645\u062c\u0629 2" }) : T(s.name)) + "</span>" + exTag(s, L2 === "ar") + '</span><span class="count' + (fin ? " done-c" : "") + '">' + (fin ? (L2 === "ar" ? "\u0645\u0643\u062a\u0645\u0644" : "done") : '<bdi dir="ltr">' + pctOf(s) + "%</bdi>") + "</span></button>";
     }).join("");
     var plan = D.plan.map(function (p) {
       return '<button class="plan-item" data-go="models"><span class="plan-num">' + p.n + '</span><span><span class="plan-t">' + T(p.name) + '</span><br><span class="plan-s">' + T(p.topic) + "</span></span></button>";
@@ -345,7 +345,7 @@
       var fin = contentDone(s);
       return '<button class="pm-subj' + (st.route === "subject/" + s.id ? " on" : "") + '" data-go="subject/' + s.id + '"><span class="pm-name"><span>' +
         (s.id === "prog2" ? T({ en: "Programming 2", ar: "\u0628\u0631\u0645\u062c\u0629 2" }) : T(s.name)) + "</span>" + exTag(s, ar) + "</span><b>" +
-        (fin ? (ar ? "\u0645\u0643\u062a\u0645\u0644" : "done") : pctOf(s) + "%") + "</b></button>";
+        (fin ? (ar ? "\u0645\u0643\u062a\u0645\u0644" : "done") : '<bdi dir="ltr">' + pctOf(s) + "%</bdi>") + "</b></button>";
     }).join("");
     var nav = [
       ["home", "home", ar ? "\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629" : "Home"],
@@ -744,7 +744,7 @@
         '<span class="sr-main"><b>' + T(s.name) + "</b><i>" + count(n.l, "lec", ar) + " · " + (n.sec ? count(n.sec, "sec", ar) + " · " : "") +
           (fin ? (ar ? "خلصت كلها" : "all done") : (ar ? "خلصت " + digits(d) + " من " + digits(tot) : digits(d) + " of " + digits(tot) + " done")) +
           (soonIds[s.id] ? ' <span class="sr-tag">' + (ar ? "امتحان قريب" : "exam soon") + "</span>" : "") + "</i></span>" +
-        '<span class="sr-pct' + (fin ? " done" : "") + '">' + digits(pct) + "%</span>" +
+        '<span class="sr-pct' + (fin ? " done" : "") + '"><bdi dir="ltr">' + digits(pct) + "%</bdi></span>" +
         '<span class="chev">' + I.chev + "</span></button>";
     }).join("");
     var exams = '<button class="card subj-row exam-row" data-go="exams"><span class="sr-ico">' + I.cal + '</span><span class="sr-main"><b>' + (ar ? "جدول الامتحانات" : "Exam schedule") + "</b><i>" + (ar ? "العملي والنهائي، وكشوف المقاعد" : "Practicals, finals and the seating lists") + '</i></span><span class="chev">' + I.chev + "</span></button>";

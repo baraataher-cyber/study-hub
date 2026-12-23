@@ -3,7 +3,7 @@
 :root{
   --paper:#EFF2EB; --card:#FFFFFF; --card2:#E9EDE3; --card3:#E9EDE3; --inset:#E4E9DD;
   --line:#D5DCCC; --line2:#E3E8DA;
-  --ink:#1F2A24; --ink2:#41544A; --muted:#5A6C61; --faint:#5F6E64;
+  --ink:#1F2A24; --ink2:#41544A; --muted:#4A5A50; --faint:#54655B;
   --green:#3B5B4B; --green2:#2E4A3C; --gsoft:#E2EAD9; --gline:#C3D0BA;
   --tan:#8A5C27; --tan-fill:#C8A878; --tan-soft:#E7D6BC; --warn:#8A5E22; --bad:#A6382F;
   --shadow:0 1px 2px rgba(24,32,26,.07);
@@ -20,7 +20,7 @@
 html[data-theme="dark"]{
   --paper:#141812; --card:#1D2219; --card2:#232920; --card3:#232920; --inset:#232920;
   --line:#333B2F; --line2:#2A3126;
-  --ink:#EDEADE; --ink2:#C3C7B8; --muted:#A9AE9F; --faint:#9AA08F;
+  --ink:#EDEADE; --ink2:#C3C7B8; --muted:#BCC1B2; --faint:#AAB0A0;
   --green:#8FC0A0; --green2:#A5CFB4; --gsoft:#22302A; --gline:#33443B;
   --tan:#D9A96B; --tan-fill:#D9A96B; --tan-soft:#2B2418; --warn:#D9BE93; --bad:#E8A0A4;
   --shadow:0 1px 2px rgba(0,0,0,.3);
@@ -894,16 +894,28 @@ html[dir="rtl"] .arw{transform:scaleX(-1)}
 
 /* ---------- compact subject rows ---------- */
 .subj-row{display:flex;align-items:center;gap:var(--s2);width:100%;padding:8px var(--s3);text-align:start}
+/* every number in the app keeps its width while it changes, and keeps its order inside Arabic */
+.count,.sr-pct,.prog-line b,.xp-row-xp,.xp-xpn,.lb-xp,.lb-rank,.nav-item .pill,.plan-s{font-variant-numeric:tabular-nums}
 .subj-row .sr-ico{width:32px;height:32px;border-radius:9px;background:var(--gsoft);color:var(--green);display:grid;place-items:center;flex:0 0 32px}
 .subj-row .sr-ico svg{width:16px;height:16px}
 .subj-row .sr-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .subj-row .sr-main b{font-size:13.5px;font-weight:600;color:var(--ink);line-height:19px}
 .subj-row .sr-main i{font-style:normal;font-size:11.5px;color:var(--muted);line-height:16px}
 .subj-row .sr-tag{display:inline-block;font-size:9.5px;line-height:14px;padding:0 4px;border-radius:999px;background:var(--tan-fill);color:#2A2013;white-space:nowrap;vertical-align:1px}
-.subj-row .sr-pct{font-size:11.5px;color:var(--muted);min-width:32px;text-align:center;flex:0 0 auto}
+.subj-row .sr-pct{font-size:11.5px;color:var(--muted);min-width:38px;text-align:center;flex:0 0 auto;font-variant-numeric:tabular-nums}
 .subj-row .sr-pct.done{color:var(--green);font-weight:600}
 .subj-row .chev{flex:0 0 auto;color:var(--faint)}
 .subj-row.exam-row{padding:16px var(--s3)}
+/* the phone gets one clear level group: level, XP, and what is left to the next one */
+@media (max-width:700px){
+  .home-xp .xp-row{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s2);row-gap:10px;padding:12px var(--s3)}
+  .xp-row-lvl{grid-column:1;grid-row:1}
+  .xp-row-xp{grid-column:2;grid-row:1;justify-self:end;align-items:baseline}
+  .xp-row-xp b{font-size:15px}
+  .xp-row-bar{grid-column:1/-1;grid-row:2;width:100%;height:6px}
+  .xp-row-left{grid-column:1;grid-row:3;font-size:12.5px;line-height:18px;color:var(--muted)}
+  .xp-row-link{grid-column:2;grid-row:3;width:36px;height:36px;font-size:14px}
+}
 @media (max-width:400px){
   .continue{flex-direction:column;align-items:stretch;gap:var(--s2)}
   .continue .right{margin-inline-start:0}
