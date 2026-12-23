@@ -1511,13 +1511,10 @@
     var asked = nameFromQuestion(q);
     var names = [];
     if (asked) names.push(asked);
-    if (profileNames().length && (!asked || asked.split(" ").length < 2)) {
-      var mine = askedIsMe(asked);
-      profileNames().forEach(function (n) {
-        /* the full sheet name answers for his own row only, never for a name he typed about someone else */
-        if (n === OWN_SHEET_NAME && !mine) return;
-        names = names.concat([n]);
-      });
+    /* His own names, profile and sheet, answer only when the question is about him:
+       a name he typed about someone else gets that person's rows and nothing of his. */
+    if (profileNames().length && (!asked || asked.split(" ").length < 2) && askedIsMe(asked)) {
+      names = names.concat(profileNames());
     }
     var seen = {}, rows = [];
     names.forEach(function (nm) {
