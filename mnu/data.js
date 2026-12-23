@@ -440,6 +440,44 @@ const SUBJ_CONTENT = [
     "title": "Constructors",
     "pdf": "/study-hub/mnu/files/oop/lec5.pdf",
     "sum": "/study-hub/mnu/files/oop/lec5-summary.html"
+   },
+   {
+    "n": "8-9",
+    "d": 8,
+    "title": "Inheritance: public, protected, private",
+    "pdf": "/study-hub/mnu/files/oop/inheritanc_lecture8%269new_new.pdf"
+   },
+   {
+    "n": 10,
+    "d": 10,
+    "title": "Multiple inheritance",
+    "pdf": "/study-hub/mnu/files/oop/inheritanc_lecture10_new.pdf"
+   },
+   {
+    "n": 11,
+    "d": 11,
+    "title": "Arrays as class members",
+    "pdf": "/study-hub/mnu/files/oop/Arras_as_Class_Members_Lec11.pdf"
+   },
+   {
+    "n": "11b",
+    "num": 11,
+    "d": 11.5,
+    "title": "Overriding member functions",
+    "pdf": "/study-hub/mnu/files/oop/lec11_overriding%20member%20function_NEW.pdf"
+   },
+   {
+    "n": "poly",
+    "num": "",
+    "d": 11.7,
+    "title": "Polymorphism",
+    "pdf": "/study-hub/mnu/files/oop/Polymorphism.pdf"
+   },
+   {
+    "n": 13,
+    "d": 13,
+    "title": "Constructors and destructors in inheritance",
+    "pdf": "/study-hub/mnu/files/oop/Constructors%20and%20Destructors%20in%20Inheritance_Lec13.pdf"
    }
   ],
   "sections": []

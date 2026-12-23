@@ -69,6 +69,9 @@
   }
   /* numbers are written as numbers: «محاضرة 4», not «محاضرة 04» */
   function pad(n) { return String(n); }
+  /* a lecture whose file carries no number of its own is labelled by its title
+     alone, never by a number we made up for it */
+  function lecNo(l) { return l && l.num !== undefined ? String(l.num) : String(l ? l.n : ""); }
   /* the Dafour mark itself lives in mark.js, one source for every page */
   function markSVG(onGreen) { return window.MNU_MARK_SVG(onGreen); }
   /* what a file really is, and whether tapping it opens or downloads it */
@@ -496,7 +499,7 @@
   }
   function unticked(s) {
     var c = contentOf(s), out = [];
-    c.lectures.forEach(function (l) { if (!isMarked(s.id, "L", l.n)) out.push({ kind: "L", n: l.n, d: l.d, title: l.title, pdf: l.pdf }); });
+    c.lectures.forEach(function (l) { if (!isMarked(s.id, "L", l.n)) out.push({ kind: "L", n: l.n, num: l.num, d: l.d, title: l.title, pdf: l.pdf }); });
     c.sections.forEach(function (x) { if (!isMarked(s.id, "S", x.n)) out.push({ kind: "S", n: x.n, d: x.d, title: x.title, pdf: x.pdf }); });
     return out;
   }
@@ -598,7 +601,8 @@
       ? (ar ? (combined ? "محاضرات " : "محاضرة ") : (combined ? "Lectures " : "Lecture "))
       : (ar ? "سكشن " : "Section ")) : "";
     var nextTitle = nextOne ? (combined ? "" : (nextOne.title || (kindWord + pad(nextOne.n)))) : "";
-    var nextKind = nextOne ? (kindWord + "<bdi>" + esc(String(combined ? nextOne.n : pad(nextOne.n))) + "</bdi>") : "";
+    var nextNo = nextOne ? lecNo(nextOne) : "";
+    var nextKind = nextOne ? (nextNo ? kindWord + "<bdi>" + esc(nextNo) + "</bdi>" : "") : "";
     /* the date has to belong to the exam of the subject this card names, never to
        whichever exam happens to be nearest — the two can be different subjects */
     var pickExam = pick.x.e;
@@ -672,10 +676,11 @@
       var kindWord = one.kind === "L" ? (ar ? (combined ? "محاضرات " : "محاضرة ") : (combined ? "Lectures " : "Lecture "))
         : (ar ? "سكشن " : "Section ");
       var title = combined ? "" : (one.title || "");
+      var oneNo = lecNo(one);
       var href = one.pdf || one.sum || "";
       study = '<div class="xe-study">' +
         '<span class="xs-k">' + (ar ? "ذاكر دلوقتي" : "STUDY NOW") + "</span>" +
-        '<span class="xs-t">' + kindWord + "<bdi>" + esc(String(one.n)) + "</bdi>" + (title ? " · " + esc(title) : "") + "</span>" +
+        '<span class="xs-t">' + (oneNo ? kindWord + "<bdi>" + esc(oneNo) + "</bdi>" : "") + (title ? (oneNo ? " · " : "") + esc(title) : "") + "</span>" +
         '<div class="xs-acts">' +
           '<button class="xs-go"' + (href ? ' data-open-file="' + href + '"' : ' data-go="subject/' + pSid + '"') + ">" + (ar ? "افتح ملف المحاضرة" : "Open the lecture file") + "</button>" +
           '<button class="xs-done" data-next-done="' + one.kind + ":" + one.n + '" data-next-subj="' + pSid + '">' + (ar ? "خلصتها" : "I finished it") + "</button>" +
@@ -1082,16 +1087,17 @@
       if (l.pdf) links += '<a class="btn btn-sm"' + lk + ' href="' + l.pdf + '" target="_blank" rel="noopener">PDF</a>';
       if (l.sum) links += '<a class="btn btn-sm lec-sum"' + lk + ' href="' + l.sum + '" target="_blank" rel="noopener">' + (ar ? "ملخص المحاضرة" : "Summary") + "</a>";
       var lt = l.title || (ar ? "محاضرة " : "Lecture ") + l.n;
-      var lkl = (ar ? "محاضرة " : "LECTURE ") + "<bdi>" + pad(l.n) + "</bdi>";
+      var lno = lecNo(l);
+      var lkl = lno ? (ar ? "محاضرة " : "LECTURE ") + "<bdi>" + pad(lno) + "</bdi>" : "";
       if (isMarked(s.id, "L", l.n)) {
         var lrev = l.pdf || l.sum || "";
         var lrow = '<span class="ld-t"><bdi>' + lt + "</bdi></span>" +
-          '<span class="ld-k">' + (ar ? "محاضرة " : "LECTURE ") + pad(l.n) + "</span>";
+          (lno ? '<span class="ld-k">' + (ar ? "محاضرة " : "LECTURE ") + pad(lno) + "</span>" : "");
         lecDone.push('<div class="lec-done">' +
           (lrev ? '<a class="ld-main"' + lk + ' href="' + lrev + '" target="_blank" rel="noopener">' + lrow + "</a>" : '<span class="ld-main">' + lrow + "</span>") +
           markBtn(s.id, "L", l.n, ar) + "</div>");
       } else {
-        lecOpen.push('<div class="lec-row"><span class="lr-k">' + lkl + '</span>' +
+        lecOpen.push('<div class="lec-row">' + (lkl ? '<span class="lr-k">' + lkl + "</span>" : "") +
           '<span class="lr-t"><bdi>' + lt + "</bdi></span>" +
           '<span class="lr-links">' + links + (l.sum ? "" : '<span class="lr-none">' + (ar ? "الملخص لسه مش موجود" : "Summary not up yet") + "</span>") + "</span>" +
           markBtn(s.id, "L", l.n, ar) + "</div>");
@@ -2077,7 +2083,7 @@
     codes.forEach(function (code) {
       var kind = code.charAt(0) === "S" ? "S" : "L", num = String(code).slice(1);
       (kind === "L" ? c.lectures : c.sections).forEach(function (it) {
-        if (String(it.n) === num) items.push({ kind: kind, n: it.n, d: it.d, title: it.title, pdf: it.pdf, sum: it.sum });
+        if (String(it.n) === num) items.push({ kind: kind, n: it.n, num: it.num, d: it.d, title: it.title, pdf: it.pdf, sum: it.sum });
       });
     });
     return items.length ? { s: s, items: items } : null;
