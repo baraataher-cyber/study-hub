@@ -636,6 +636,9 @@ body[lang="en"]{font-size:15.5px;line-height:25px}
 /* desktop lecture rows use the column: title and state on one side, the files
    on the other, so a 680px column is a row, not a narrow strip */
 @media (min-width:1024px){
+  /* the lecture list keeps its own comfortable width instead of stretching across the column */
+  .subj-main .path{max-width:600px;margin-inline-start:auto}
+  .subj-main .node{max-width:470px}
   .subj-main .node{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:center;padding-block:12px}
   .subj-main .node+.node{border-top:1px solid var(--line-soft)}
   .subj-main .node > .s{display:inline-flex;align-items:center;gap:10px}
