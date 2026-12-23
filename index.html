@@ -268,15 +268,15 @@
      both read it. An exam stays current until its end time; once it is over it
      is never "next" again, and it gets a done state with its date. */
   var EXAMS = [
-    {d:'2026-12-19', k:'practical', sid:'web',     en:'Programming 2 (HTML/CSS)',         ar:'برمجة 2 (HTML/CSS)',        t:null,    e:null,    room:null,   lectures:9},
+    {d:'2026-12-19', k:'practical', sid:'web',     en:'Programming 2 (HTML/CSS)',         ar:'برمجة 2 ⁦(HTML/CSS)⁩',        t:null,    e:null,    room:null,   lectures:9},
     {d:'2026-12-21', k:'practical', sid:'network', en:'Computer Network',                 ar:'شبكات الحاسب',              t:'09:00', e:'10:00', room:'Lab 7', lectures:9},
     {d:'2026-12-22', k:'practical', sid:'db',      en:'Database Management',              ar:'إدارة قواعد البيانات',      t:'09:00', e:'10:00', room:'Lab 5', lectures:4},
     {d:'2026-12-23', k:'practical', sid:'os',      en:'Operating System',                 ar:'نظم التشغيل',               t:'09:00', e:'10:00', room:'Lab 8', lectures:8},
-    {d:'2026-12-27', k:'practical', sid:'oop',     en:'Object-Oriented Programming (C++)', ar:'البرمجة الكائنية (C++)',    t:null,    e:null,    room:null,   lectures:12},
+    {d:'2026-12-27', k:'practical', sid:'oop',     en:'Object-Oriented Programming (C++)', ar:'البرمجة الكائنية ⁦(C++)⁩',    t:null,    e:null,    room:null,   lectures:12},
     {d:'2027-01-02', k:'final', sid:'discrete', en:'Discrete Structure',               ar:'التركيب المتقطع',      t:'10:00', e:'12:00', room:null, lectures:3},
     {d:'2027-01-04', k:'final', sid:'db',       en:'Database Management',              ar:'إدارة قواعد البيانات', t:'10:00', e:'12:00', room:null, lectures:4},
-    {d:'2027-01-09', k:'final', sid:'web',      en:'Programming 2 (HTML/CSS)',         ar:'برمجة 2 (HTML/CSS)',   t:'10:00', e:'12:00', room:null, lectures:9},
-    {d:'2027-01-11', k:'final', sid:'oop',      en:'Object-Oriented Programming (C++)', ar:'البرمجة الكائنية (C++)', t:'10:00', e:'12:00', room:null, lectures:12},
+    {d:'2027-01-09', k:'final', sid:'web',      en:'Programming 2 (HTML/CSS)',         ar:'برمجة 2 ⁦(HTML/CSS)⁩',   t:'10:00', e:'12:00', room:null, lectures:9},
+    {d:'2027-01-11', k:'final', sid:'oop',      en:'Object-Oriented Programming (C++)', ar:'البرمجة الكائنية ⁦(C++)⁩', t:'10:00', e:'12:00', room:null, lectures:12},
     {d:'2027-01-13', k:'final', sid:'network',  en:'Computer Network',                 ar:'شبكات الحاسب',         t:'10:00', e:'12:00', room:null, lectures:9},
     {d:'2027-01-16', k:'final', sid:'os',       en:'Operating System',                 ar:'نظم التشغيل',          t:'10:00', e:'12:00', room:null, lectures:8}
   ];
@@ -526,7 +526,7 @@
       '<span class="ar" lang="ar" dir="rtl" style="font-size:12px">' + e.ar + ' · فاضل ' + arNum(r.d) + ' يوم</span></span>' +
       '<span class="bi" style="text-align:end;max-width:52%"><span class="en" style="font-size:12.5px;color:var(--ink-2)">' + en + '</span>' +
       '<span class="ar" lang="ar" dir="rtl" style="font-size:11.5px">' + ar + '</span>' +
-      (idx === 0 ? '<a class="btn btn-p plan-go" href="' + href + '">Open<span class="ar" lang="ar" dir="rtl">افتح</span></a>' : '') +
+      (idx === 0 ? '<a class="btn btn-p plan-go" href="' + href + '"><span class="en">Open</span><span class="ar" lang="ar" dir="rtl">افتح</span></a>' : '') +
       '</span></div>';
   }).join('');
 })();
