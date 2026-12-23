@@ -109,12 +109,12 @@
 
   <div class="sec" id="sec-exams" data-sec="exams">
 <div class="head">
-    <h2 class="bi"><span class="en">Next exam</span><span class="ar" lang="ar" dir="rtl">أقرب امتحان</span></h2>
+    <h2 class="bi" id="cd-head"><span class="en">Next exam</span><span class="ar" lang="ar" dir="rtl">أقرب امتحان</span></h2>
     <span class="count" id="cd-count"><span class="en">time left</span><span class="ar" lang="ar" dir="rtl">الوقت الباقي</span></span>
   </div>
   <div class="timer">
-    <div class="exam-sub"><span class="en">Computer Network</span><span class="ar" lang="ar" dir="rtl">شبكات الحاسب</span></div>
-    <div class="exam-when"><span class="en">Practical · Monday 21 December</span><span class="ar" lang="ar" dir="rtl">عملي · الاثنين ٢١ ديسمبر</span></div>
+    <div class="exam-sub" id="cd-sub"><span class="en">Computer Network</span><span class="ar" lang="ar" dir="rtl">شبكات الحاسب</span></div>
+    <div class="exam-when" id="cd-when"><span class="en">Practical · Monday 21 December</span><span class="ar" lang="ar" dir="rtl">عملي · الاثنين ٢١ ديسمبر</span></div>
     <div class="lbl" id="cd-date"><span class="en">Your exam time is not set yet.</span><span class="ar" lang="ar" dir="rtl">ميعاد امتحانك لسه متسجلش.</span></div>
     <p class="cd-next" id="cd-next"><span class="en">Add it in the field below and the countdown starts.</span><span class="ar" lang="ar" dir="rtl">ضيفه في الخانة اللي تحت والعدّاد هيبدأ.</span></p>
     <div class="nums" id="cd-nums">
@@ -130,6 +130,7 @@
       <div class="progressline"><i id="prep-bar" style="width:0%"></i></div>
     </div>
     <div class="cd-math" id="cd-math"></div>
+    <div class="fine" id="cd-done" hidden></div>
     <div class="settime" id="settime" style="margin-top:16px;display:none">
       <label for="cd-time" style="display:block;font-size:13px;line-height:24px"><span class="en">Your exam time</span><span class="ar" lang="ar" dir="rtl" style="display:block">ميعاد امتحانك انت</span></label>
       <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
@@ -259,16 +260,99 @@
 </script>
 <script>
 (function(){
-  // No start time is assumed. The date is the official one; the hour is the student's own,
-  // saved with their progress so it follows them to another device.
-  var EXAM_DATE='2026-12-21', EXAM_KEY='network', SLOT='+02:00';
+  /* One list of exams for the whole page. The card below and the plan under it
+     both read it. An exam stays current until its end time; once it is over it
+     is never "next" again, and it gets a done state with its date. */
+  var EXAMS = [
+    {d:'2026-12-19', k:'practical', sid:'web',     en:'Programming 2 (HTML/CSS)',         ar:'برمجة 2 (HTML/CSS)',        t:null,    e:null,    room:null,   lectures:9},
+    {d:'2026-12-21', k:'practical', sid:'network', en:'Computer Network',                 ar:'شبكات الحاسب',              t:'09:00', e:'10:00', room:'Lab 7', lectures:9},
+    {d:'2026-12-22', k:'practical', sid:'db',      en:'Database Management',              ar:'إدارة قواعد البيانات',      t:'09:00', e:'10:00', room:'Lab 5', lectures:4},
+    {d:'2026-12-23', k:'practical', sid:'os',      en:'Operating System',                 ar:'نظم التشغيل',               t:'09:00', e:'10:00', room:'Lab 8', lectures:8},
+    {d:'2026-12-27', k:'practical', sid:'oop',     en:'Object-Oriented Programming (C++)', ar:'البرمجة الكائنية (C++)',    t:null,    e:null,    room:null,   lectures:12},
+    {d:'2027-01-02', k:'final', sid:'discrete', en:'Discrete Structure',               ar:'التركيب المتقطع',      t:'10:00', e:'12:00', room:null, lectures:3},
+    {d:'2027-01-04', k:'final', sid:'db',       en:'Database Management',              ar:'إدارة قواعد البيانات', t:'10:00', e:'12:00', room:null, lectures:4},
+    {d:'2027-01-09', k:'final', sid:'web',      en:'Programming 2 (HTML/CSS)',         ar:'برمجة 2 (HTML/CSS)',   t:'10:00', e:'12:00', room:null, lectures:9},
+    {d:'2027-01-11', k:'final', sid:'oop',      en:'Object-Oriented Programming (C++)', ar:'البرمجة الكائنية (C++)', t:'10:00', e:'12:00', room:null, lectures:12},
+    {d:'2027-01-13', k:'final', sid:'network',  en:'Computer Network',                 ar:'شبكات الحاسب',         t:'10:00', e:'12:00', room:null, lectures:9},
+    {d:'2027-01-16', k:'final', sid:'os',       en:'Operating System',                 ar:'نظم التشغيل',          t:'10:00', e:'12:00', room:null, lectures:8}
+  ];
+  var SLOT = '+02:00';
+  var AR_D = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var EN_D = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var AR_WD = ['الأحد','الاتنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  var EN_WD = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function at(e,hm){ return new Date(e.d+'T'+hm+':00'+SLOT).getTime(); }
+  function startOf(e){ return e.t ? at(e,e.t) : at(e,'09:00'); }
+  function endOf(e){ return e.e ? at(e,e.e) : (e.t ? startOf(e)+3600000 : at(e,'23:59')); }
+  function parts(e){ var x=new Date(e.d+'T12:00:00'+SLOT); return {day:x.getDate(), m:x.getMonth(), wd:x.getDay()}; }
+  window.HUB_EXAMS = EXAMS;
+
+  var now = Date.now();
+  var sorted = EXAMS.slice().sort(function(a,b){ return startOf(a)-startOf(b); });
+  var finished = sorted.filter(function(e){ return endOf(e) <= now; });
+  var upcoming = sorted.filter(function(e){ return endOf(e) > now; });
+  var next = upcoming[0] || null;
+
+  var EXAM_KEY = next ? next.sid : '';
+  var EXAM_DATE = next ? next.d : '';
+  var SUBJ = next ? next.sid : '';
+  var TOTAL = next ? next.lectures : 0;
+
   var dEl=document.getElementById('d'), hEl=document.getElementById('h'), mEl=document.getElementById('m');
   var nums=document.getElementById('cd-nums'), box=document.getElementById('settime');
   var input=document.getElementById('cd-time'), save=document.getElementById('cd-save'), stat=document.getElementById('cd-stat');
-  var lbl=document.getElementById('cd-date');
+  var lbl=document.getElementById('cd-date'), nextTip=document.getElementById('cd-next'), countLbl=document.getElementById('cd-count');
+  var headEl=document.getElementById('cd-head'), subEl=document.getElementById('cd-sub'), whenEl=document.getElementById('cd-when');
+  var doneEl=document.getElementById('cd-done'), prepEl=document.getElementById('prep'), mathEl=document.getElementById('cd-math');
   var target=null, timer=null;
-  function pad(n){return n<10?'0'+n:String(n)}
-  function nice(t){var p=t.split(':'); var H=+p[0]; var ampm=H<12?'am':'pm'; var h12=H%12; if(h12===0)h12=12; return h12+':'+p[1]+' '+ampm;}
+
+  function pad(n){ return n<10?'0'+n:String(n); }
+  function nice(t){ var p=t.split(':'); var H=+p[0]; var ap=H<12?'am':'pm'; var h=H%12; if(h===0)h=12; return h+':'+p[1]+' '+ap; }
+  function niceAr(t){ var p=t.split(':'); var H=+p[0]; var ap=H<12?'ص':'م'; var h=H%12; if(h===0)h=12; return SHL.num(h)+':'+SHL.num(p[1])+' '+ap; }
+  function kindEn(e){ return e.k==='practical'?'Practical':'Final'; }
+  function kindAr(e){ return e.k==='practical'?'عملي':'نهائي'; }
+  function dayEn(e){ var p=parts(e); return EN_WD[p.wd]+' '+p.day+' '+EN_D[p.m]; }
+  function dayAr(e){ var p=parts(e); return AR_WD[p.wd]+' '+SHL.num(p.day)+' '+AR_D[p.m]; }
+
+  function paintHead(){
+    if(!headEl) return;
+    if(!next){ SHL.set(headEl,'Exams finished','الامتحانات خلصت'); return; }
+    SHL.set(headEl,'Next exam','أقرب امتحان');
+    if(subEl) SHL.set(subEl, next.en, next.ar);
+    if(whenEl){
+      var whenEn = kindEn(next)+' · '+dayEn(next);
+      var whenAr = kindAr(next)+' · '+dayAr(next);
+      if(next.t){ whenEn += ' · '+next.t+(next.room?' · '+next.room:''); whenAr += ' · '+niceAr(next.t)+(next.room?' · '+next.room:''); }
+      else { whenEn += ' · time and lab not announced yet'; whenAr += ' · الوقت والمعمل لسه متعلنش'; }
+      SHL.set(whenEl, whenEn, whenAr);
+    }
+  }
+  function paintDone(){
+    if(!doneEl) return;
+    if(!finished.length){ doneEl.hidden=true; doneEl.innerHTML=''; return; }
+    doneEl.hidden=false;
+    var rows = finished.slice().reverse().map(function(e){
+      var p=parts(e);
+      return '<div style="font-size:12.5px;line-height:26px;color:var(--ink-2)">'+
+        '<span class="en">✓ '+e.en+' · '+kindEn(e)+' · '+p.day+' '+EN_D[p.m]+'</span>'+
+        '<span class="ar" lang="ar" dir="rtl">✓ '+e.ar+' · '+kindAr(e)+' · '+SHL.num(p.day)+' '+AR_D[p.m]+'</span></div>';
+    }).join('');
+    doneEl.innerHTML = '<div style="font-size:12.5px;line-height:26px;font-weight:600">'+
+      '<span class="en">Finished</span><span class="ar" lang="ar" dir="rtl">خلصت</span></div>' + rows;
+  }
+  function paintAllDone(){
+    if(countLbl) countLbl.hidden = true;
+    if(nums) nums.style.display = 'none';
+    if(box) box.style.display = 'none';
+    if(prepEl) prepEl.hidden = true;
+    if(nextTip) nextTip.hidden = true;
+    if(lbl) SHL.set(lbl,'Every exam on the schedule is over.','كل الامتحانات اللي في الجدول خلصت.');
+    if(mathEl && finished.length){
+      var p = parts(finished[finished.length-1]);
+      SHL.set(mathEl,'Last exam: '+p.day+' '+EN_D[p.m],'آخر امتحان: '+SHL.num(p.day)+' '+AR_D[p.m]);
+    }
+  }
+
   function tick(){
     if(!target){ return; }
     var ms=target-new Date(); if(ms<0)ms=0; var m=Math.floor(ms/60000);
@@ -276,14 +360,16 @@
     hEl.textContent=SHL.t(pad(Math.floor((m%1440)/60)),SHL.num(pad(Math.floor((m%1440)/60))));
     mEl.textContent=SHL.t(pad(m%60),SHL.num(pad(m%60)));
   }
-  var nextTip=document.getElementById('cd-next'), countLbl=document.getElementById('cd-count');
-  function niceAr(t){ var p=t.split(':'); var H=+p[0]; var ampm=H<12?'ص':'م'; var h12=H%12; if(h12===0)h12=12; return SHL.num(h12)+':'+SHL.num(p[1])+' '+ampm; }
   function apply(time){
+    if(!next){ paintAllDone(); return; }
     if(!time){
       nums.style.display='none';
       box.style.display='block';
       if(lbl) SHL.set(lbl,'Your exam time is not set yet.','ميعاد امتحانك لسه متسجلش.');
-      if(nextTip) nextTip.hidden=false;
+      if(nextTip){ nextTip.hidden=false;
+        if(next.t) SHL.set(nextTip,'Add it in the field below and the countdown starts.','ضيفه في الخانة اللي تحت والعدّاد هيبدأ.');
+        else SHL.set(nextTip,'The hour is not announced yet. Add yours when you know it.','الساعة لسه متعلنش. ضيف ميعادك لما تعرفه.');
+      }
       if(countLbl) countLbl.hidden=true;
       if(stat) SHL.set(stat,'','');
       return;
@@ -292,18 +378,19 @@
     nums.style.display='flex';
     box.style.display='block';
     input.value=time;
-    if(lbl) SHL.set(lbl,'Computer Network · Monday 21 December, '+nice(time),'شبكات الحاسب · الاثنين ٢١ ديسمبر، '+niceAr(time));
+    if(lbl) SHL.set(lbl, next.en+' · '+dayEn(next)+', '+nice(time), next.ar+' · '+dayAr(next)+'، '+niceAr(time));
     if(nextTip) nextTip.hidden=true;
     if(countLbl) countLbl.hidden=false;
-    if(stat) SHL.set(stat,'Your time','ميعادك');
+    if(stat) SHL.set(stat, time===next.t?'Official time':'Your time', time===next.t?'الميعاد الرسمي':'ميعادك');
     tick(); if(timer) clearInterval(timer); timer=setInterval(tick,30000);
   }
   function load(){
-    if(!window.SH){ apply(null); return; }
+    if(!next){ apply(null); return; }
+    if(!window.SH){ apply(next.t||null); return; }
     window.SH.getProgress().then(function(p){
       var t=p && p.examTimes && p.examTimes[EXAM_KEY];
-      apply(t||null);
-    }).catch(function(){ apply(null); });
+      apply(t||next.t||null);
+    }).catch(function(){ apply(next.t||null); });
   }
   save.addEventListener('click', function(){
     var v=input.value;
@@ -316,21 +403,21 @@
     }).then(function(){ apply(v); })
       .catch(function(){ SHL.set(stat,'Could not save. Try again','معرفش يتحفظ، جرّب تاني'); });
   });
-  load();
-  document.addEventListener('sh:lang', function(){ if(target) tick(); });
+  paintHead(); paintDone(); load();
+  document.addEventListener('sh:lang', function(){ paintHead(); paintDone(); if(target) tick(); });
 
-  // preparation bar for the next exam: what is done, and what the days left ask for
-  var TOTAL = 9, SUBJ = 'network';
+  /* preparation bar for the next exam: what is done, and what the days left ask for */
   function paintPrep(done, daysLeft){
     window.__lastPrep = [done, daysLeft];
+    if (!TOTAL) return;
     var pct = Math.round(done / TOTAL * 100);
     var bar = document.getElementById('prep-bar');
-    var lbl = document.getElementById('prep-done');
+    var lbl2 = document.getElementById('prep-done');
     var tgt = document.getElementById('prep-target');
     if (bar) bar.style.width = pct + '%';
-    if (lbl) {
-      if (!done) SHL.set(lbl, '0 of ' + TOTAL + ' lectures done · 0%', 'لسه ما بدأتش · ٠٪');
-      else SHL.set(lbl, done + ' of ' + TOTAL + ' lectures done · ' + pct + '%',
+    if (lbl2) {
+      if (!done) SHL.set(lbl2, '0 of ' + TOTAL + ' lectures done · 0%', 'لسه ما بدأتش · ٠٪');
+      else SHL.set(lbl2, done + ' of ' + TOTAL + ' lectures done · ' + pct + '%',
         SHL.num(done) + ' من ' + SHL.num(TOTAL) + ' محاضرات · ' + SHL.num(pct) + '٪');
     }
     if (tgt) {
@@ -347,26 +434,26 @@
   }
   function paintMath(daysLeft){
     var el = document.getElementById('cd-math');
-    if (!el) return;
-    var nowD = new Date(), exD = new Date('2026-12-21T00:00:00+02:00');
-    var AR_M = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-    var EN_M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    var en = 'From ' + nowD.getDate() + ' ' + EN_M[nowD.getMonth()] + ' to ' + exD.getDate() + ' ' + EN_M[exD.getMonth()] + ' = ' + daysLeft + (daysLeft === 1 ? ' day' : ' days');
-    var ar = 'من ' + SHL.num(nowD.getDate()) + ' ' + AR_M[nowD.getMonth()] + ' لـ ' + SHL.num(exD.getDate()) + ' ' + AR_M[exD.getMonth()] + ' = ' + SHL.num(daysLeft) + (daysLeft === 1 ? ' يوم' : ' أيام');
+    if (!el || !next) return;
+    var nowD = new Date(), exD = new Date(EXAM_DATE+'T00:00:00'+SLOT);
+    var en = 'From ' + nowD.getDate() + ' ' + EN_D[nowD.getMonth()] + ' to ' + exD.getDate() + ' ' + EN_D[exD.getMonth()] + ' = ' + daysLeft + (daysLeft === 1 ? ' day' : ' days');
+    var ar = 'من ' + SHL.num(nowD.getDate()) + ' ' + AR_D[nowD.getMonth()] + ' لـ ' + SHL.num(exD.getDate()) + ' ' + AR_D[exD.getMonth()] + ' = ' + SHL.num(daysLeft) + (daysLeft === 1 ? ' يوم' : ' أيام');
     SHL.set(el, en, ar);
   }
   document.addEventListener('sh:lang', function(){ if(window.__lastPrep){ paintPrep(window.__lastPrep[0], window.__lastPrep[1]); paintMath(window.__lastPrep[1]); } });
-  var examDate = new Date('2026-12-21T00:00:00+02:00');
-  var daysLeft = Math.max(1, Math.ceil((examDate - Date.now()) / 86400000));
-  if (window.SH) {
-    window.SH.getProgress().then(function(p){
-      var done = 0;
-      Object.keys(p || {}).forEach(function(k){
-        if (k.indexOf('prog.' + SUBJ + '.lecture') === 0 && p[k]) done++;
-      });
-      paintPrep(done, daysLeft); paintMath(daysLeft);
-    }).catch(function(){ paintPrep(0, daysLeft); paintMath(daysLeft); });
-  } else { paintPrep(0, daysLeft); paintMath(daysLeft); }
+  if (next) {
+    var examDate = new Date(EXAM_DATE+'T00:00:00'+SLOT);
+    var daysLeft = Math.max(1, Math.ceil((examDate - Date.now()) / 86400000));
+    if (window.SH) {
+      window.SH.getProgress().then(function(p){
+        var done = 0;
+        Object.keys(p || {}).forEach(function(k){
+          if (k.indexOf('prog.' + SUBJ + '.lecture') === 0 && p[k]) done++;
+        });
+        paintPrep(done, daysLeft); paintMath(daysLeft);
+      }).catch(function(){ paintPrep(0, daysLeft); paintMath(daysLeft); });
+    } else { paintPrep(0, daysLeft); paintMath(daysLeft); }
+  }
 })();
 </script>
 <script>
@@ -402,49 +489,42 @@
 </script>
 <script>
 (function(){
-  // Real dates from the official schedule; lecture counts from the library manifest.
-  var SUBJECTS = [
-    {en:'Computer Network', ar:'شبكات الحاسب', date:'2026-12-21', lectures:9},
-    {en:'Database Management', ar:'قواعد البيانات', date:'2026-12-22', lectures:4},
-    {en:'Operating System', ar:'نظم التشغيل', date:'2026-12-23', lectures:6},
-    {en:'OOP (C++)', ar:'البرمجة الكائنية', date:'2026-12-27', lectures:6},
-    {en:'Discrete Structure', ar:'الرياضيات المنفصلة', date:'2027-01-02', lectures:3},
-    {en:'Programming 2 (Web)', ar:'برمجة ٢ (ويب)', date:'2027-01-09', lectures:9}
-  ];
+  /* Same exam list as the card above, so the two can never disagree.
+     Finished exams are not planned for. */
+  var EXAMS = window.HUB_EXAMS || [];
   var AR_D = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   var EN_D = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var SLOT = '+02:00';
   function arNum(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
-  function days(a){ return Math.ceil((a - Date.now()) / 86400000); }
+  function at(e,hm){ return new Date(e.d+'T'+hm+':00'+SLOT).getTime(); }
+  function startOf(e){ return e.t ? at(e,e.t) : at(e,'09:00'); }
+  function endOf(e){ return e.e ? at(e,e.e) : (e.t ? startOf(e)+3600000 : at(e,'23:59')); }
   var host = document.getElementById('plan');
+  if (!host) return;
   var now = Date.now();
-  var rows = [], missing = [];
-  SUBJECTS.forEach(function(s){
-    if(!s.date || !s.lectures){ missing.push(s); return; }
-    var d = days(new Date(s.date + 'T09:00:00+02:00'));
-    if (d < 0) return;
-    rows.push({s:s, d:d, per: Math.max(1, Math.round(s.lectures / Math.max(1,d) * 10) / 10)});
-  });
-  rows.sort(function(a,b){ return a.d - b.d; });
-  rows = rows.slice(0,4);
-  if(!rows.length){
-    host.innerHTML = '<p class="bi" style="margin:0"><span class="en">No upcoming exam dates in the library yet.</span><span class="ar" lang="ar" dir="rtl">مفيش مواعيد امتحانات مسجّلة لسه.</span></p>';
+  var rows = EXAMS.filter(function(e){ return endOf(e) > now; })
+    .sort(function(a,b){ return startOf(a)-startOf(b); })
+    .slice(0,4)
+    .map(function(e){ return { e:e, d: Math.max(0, Math.ceil((startOf(e)-now)/86400000)) }; });
+  if (!rows.length) {
+    host.innerHTML = '<p class="bi" style="margin:0"><span class="en">Every exam on the schedule is over.</span><span class="ar" lang="ar" dir="rtl">كل الامتحانات اللي في الجدول خلصت.</span></p>';
     return;
   }
-  var SID = {'Computer Network':'network','Database Management':'db','Operating System':'os','OOP (C++)':'oop','Discrete Structure':'discrete','Programming 2 (Web)':'web'};
   host.innerHTML = rows.map(function(r, idx){
-    var href = SID[r.s.en] === 'web' ? 'subject.html' : 'subject-generic.html?sid=' + SID[r.s.en];
-    var dt = new Date(r.s.date + 'T09:00:00+02:00');
-    var n = Math.ceil(r.per);
+    var e = r.e, href = e.sid === 'web' ? 'subject.html' : 'subject-generic.html?sid=' + e.sid;
+    var dt = new Date(e.d + 'T12:00:00' + SLOT);
+    var per = Math.max(1, Math.round(e.lectures / Math.max(1, r.d) * 10) / 10);
+    var n = Math.ceil(per);
     var en = 'Study ' + (n <= 1 ? 'one lecture' : n + ' lectures') + ' a day until ' + dt.getDate() + ' ' + EN_D[dt.getMonth()] + '.';
     var ar = 'ذاكر ' + (n <= 1 ? 'محاضرة واحدة' : arNum(n) + ' محاضرات') + ' في اليوم لحد ' + arNum(dt.getDate()) + ' ' + AR_D[dt.getMonth()] + '.';
     return '<div class="row" style="align-items:flex-start">' +
-      '<span class="bi"><span class="en" style="font-size:13.5px;font-weight:600">' + r.s.en + ' · ' + r.d + ' days left</span>' +
-      '<span class="ar" lang="ar" dir="rtl" style="font-size:12px">' + r.s.ar + ' · فاضل ' + arNum(r.d) + ' يوم</span></span>' +
+      '<span class="bi"><span class="en" style="font-size:13.5px;font-weight:600">' + e.en + ' · ' + r.d + ' days left</span>' +
+      '<span class="ar" lang="ar" dir="rtl" style="font-size:12px">' + e.ar + ' · فاضل ' + arNum(r.d) + ' يوم</span></span>' +
       '<span class="bi" style="text-align:end;max-width:52%"><span class="en" style="font-size:12.5px;color:var(--ink-2)">' + en + '</span>' +
       '<span class="ar" lang="ar" dir="rtl" style="font-size:11.5px">' + ar + '</span>' +
       (idx === 0 ? '<a class="btn btn-p plan-go" href="' + href + '">Open<span class="ar" lang="ar" dir="rtl">افتح</span></a>' : '') +
       '</span></div>';
-  }).join('') + (missing.length ? '<p class="mock-note" style="margin:0">Missing a date or a lecture count for: ' + missing.map(function(m){return m.en}).join(', ') + '. <span class="ar" lang="ar" dir="rtl">ناقص تاريخ أو عدد محاضرات لبعض المواد، فمش محسوبة.</span></p>' : '');
+  }).join('');
 })();
 </script>
 <script src="firebase-config.js?v=20261220g"></script>
