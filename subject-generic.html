@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=Alexandria:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261223e">
+<link rel="stylesheet" href="styles.css?v=20261223g">
 <script src="icons.js?v=20261220n"></script>
 <script src="lang.js?v=20261219y"></script>
 </head>
@@ -297,22 +297,29 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
     var d = doneIdx(progress);
     /* four states, and only one of them per row: completed, reading now, next up,
        not started. A lecture that is completed is never labelled "you are here". */
+    /* two different facts, so two different marks: the lecture he last opened, and
+       the lecture he is meant to carry on from. They can be the same row, and then
+       the row says "carry on from here" because that is the useful one. */
     var here = (progress.lastLecture && progress.lastLecture.subject === SID) ? progress.lastLecture.lecture : null;
     var hereIdx = 0, nextIdx = 0;
     if (here !== null) { for (var i = 0; i < groups.length; i++) if (groups[i].a === here) hereIdx = i + 1; }
     if (hereIdx && d[groups[hereIdx - 1].a]) hereIdx = 0;      // done beats here
     for (var j = 0; j < groups.length; j++) if (!d[groups[j].a]) { nextIdx = j + 1; break; }
-    if (nextIdx && nextIdx === hereIdx) nextIdx = 0;           // one row, one state
-    var target = hereIdx || nextIdx || 1;                       // where Mark complete sits
+    var target = nextIdx || hereIdx || 1;                       // where Mark complete sits
     cur = target;
     nodes.forEach(function(n, i){
       var g = groups[i];
       n.classList.remove('done', 'here', 'next');
       var badge = n.querySelector('.badge');
+      var isNext = (i + 1 === nextIdx), isHere = (i + 1 === hereIdx);
       if (d[g.a]) { n.classList.add('done'); if (badge) { badge.className = 'badge ok'; SHL.set(badge, 'Done', 'خلصتها'); } }
-      else if (i + 1 === hereIdx) { n.classList.add('here'); if (badge) { badge.className = 'badge'; SHL.set(badge, 'You are here', 'إنت هنا'); } }
-      else if (i + 1 === nextIdx) { n.classList.add('next'); if (badge) { badge.className = 'badge'; SHL.set(badge, 'Next up', 'الجاية'); } }
-      else if (badge) { badge.className = 'badge'; SHL.set(badge, 'Not started', 'لسه'); }
+      else if (isNext && isHere) {
+        n.classList.add('next', 'here');
+        if (badge) { badge.className = 'badge go'; badge.title = 'آخر محاضرة فتحتها · Last opened'; SHL.set(badge, 'Carry on here', 'كمّل من هنا'); }
+      }
+      else if (isNext) { n.classList.add('next'); if (badge) { badge.className = 'badge go'; SHL.set(badge, 'Carry on here', 'كمّل من هنا'); } }
+      else if (isHere) { n.classList.add('here'); if (badge) { badge.className = 'badge'; badge.title = 'آخر محاضرة فتحتها'; SHL.set(badge, 'Last opened', 'آخر مرة'); } }
+      else if (badge) { badge.className = 'badge'; badge.title = ''; SHL.set(badge, 'Not started', 'لسه'); }
     });
     var host = nodes[target - 1];
     if (host && mk) { host.appendChild(mk); mk.hidden = false; }
