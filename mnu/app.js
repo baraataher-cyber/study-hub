@@ -900,7 +900,7 @@
           (showSeat ? '<div class="fact"><div class="lbl">' + I.seat + " " + (ar ? "المقعد" : "Seat") + "</div><b>" + showSeat + "</b></div>" : "") +
           "</div>";
       }
-      if (e.subjId === "os" && !past) facts += '<div class="cm-line oral-line">' + T(OS_ORAL) + "</div>";
+      if (e.subjId === "os" && !past) facts += '<div class="cm-line oral-line">' + oralLine(ar) + "</div>";
       if (cm) facts += '<div class="cm-line">' + (ar ? "مقعدك في الامتحان: معمل " : "Your committee from the list: Lab ") + cm.lab + " · " + (ar ? "رقم " : "No. ") + cm.n + " · " + rangeText(cm.start, cm.end) + "</div>";
       else if (e.listKey && signedIn()) facts += '<div class="cm-line muted">' + (ar ? "اختار اسمك من كشف المقاعد فوق عشان تشوف مقعدك في الامتحان ده." : "Pick your name in the seating list above to see your seat for this exam.") + "</div>";
       else if (e.listKey) facts += '<div class="cm-line muted">' + (ar ? "كشف المقاعد للطلبة المسجّلين — سجّل دخولك وشوف مقعدك." : "The seating list is for signed-in students — sign in to see your seat.") + "</div>";
@@ -1021,9 +1021,15 @@
   /* The OS oral, as his class announcement put it: three named lectures, the
      question bank, and true/false in place of multiple choice. */
   var OS_ORAL = {
-    ar: "بكرة الامتحان جزئين: العملي على السكاشن، والشفوي على محاضرة Threads ومحاضرة CPU Scheduling ومحاضرة Process Synchronization. بنك الأسئلة هو اللي بيتذاكر، والاختيارات ممكن تيجي صح وغلط.",
-    en: "Tomorrow's exam has two parts: the practical on the sections, and the oral on Threads, CPU Scheduling and Process Synchronization. The question bank is what to study, and the choices may come as true/false."
+    ar: "الامتحان جزئين: العملي على السكاشن، والشفوي على محاضرة Threads ومحاضرة CPU Scheduling ومحاضرة Process Synchronization. بنك الأسئلة هو اللي بيتذاكر، والاختيارات ممكن تيجي صح وغلط.",
+    en: "The exam has two parts: the practical on the sections, and the oral on Threads, CPU Scheduling and Process Synchronization. The question bank is what to study, and the choices may come as true/false."
   };
+
+  function oralLine(ar) {
+    var w = examDayWord(ar);
+    if (ar) return w + " " + OS_ORAL.ar;
+    return w + " " + OS_ORAL.en.replace(/^The /, "");
+  }
 
   function viewSubject(id) {
     var ar = L() === "ar", s = D.subjects.filter(function (x) { return x.id === id; })[0];
@@ -1139,7 +1145,7 @@
           '<button class="btn btn-sm" data-go="web">' + I.code + " " + (ar ? "برمجة الويب العملي" : "Web practical") + "</button>" +
           '<button class="btn btn-sm" data-go="concepts">' + I.book + " HTML &amp; CSS</button>" : "") + "</div>" +
       (s.id === "os" ? '<a class="card focus-list" href="/study-hub/mnu/files/os/os-practical-doctor-list.html?v=5">' +
-        '<span class="fl-k">' + (ar ? "امتحان بكرة · من كلام الدكتور" : "TOMORROW'S EXAM · WHAT THE DOCTOR SAID") + "</span>" +
+        '<span class="fl-k">' + (ar ? "امتحان " + examDayWord(true) + " · من كلام الدكتور" : examDayWord(false).toUpperCase() + " EXAM · WHAT THE DOCTOR SAID") + "</span>" +
         "<b>" + (ar ? "العملي — اللي الدكتور قال عليه" : "The practical — what the doctor named") + "</b>" +
         '<span class="fl-topics">Process · Kill · File write/read · Thread · Semaphore · Paging</span>' +
         '<span class="fl-go">' + (ar ? "افتح الصفحة ↗" : "Open the page ↗") + "</span></a>" : "") +
@@ -1147,7 +1153,7 @@
         '<span class="ds-k">' + (ar ? "موقع الدكتور" : "THE DOCTOR'S SITE") + "</span>" +
         "<b>" + (ar ? "مراجعة نظم التشغيل — شرح تفاعلي وبنك أسئلة لكل محاضرة" : "Operating Systems review — interactive explainers and a question bank per lecture") + "</b>" +
         '<span class="ds-go">' + (ar ? "افتح الموقع ↗" : "Open the site ↗") + "</span></a>" : "") +
-      (s.id === "os" ? '<div class="card oral-note"><span class="on-k">' + (ar ? "امتحان بكرة" : "TOMORROW'S EXAM") + "</span><p>" + T(OS_ORAL) + "</p></div>" : "") +
+      (s.id === "os" ? '<div class="card oral-note"><span class="on-k">' + (ar ? "امتحان " + examDayWord(true) : examDayWord(false).toUpperCase() + " EXAM") + "</span><p>" + oralLine(ar) + "</p></div>" : "") +
       '<div class="card prog"><div class="prog-line"><b>' + (ar
         ? "خلصت " + digits(doneOf(s)) + " من " + digits(L2.length + S.length) + " — " + digits(L2.length) + " ملفات محاضرات و" + digits(S.length) + " سكاشن"
         : digits(doneOf(s)) + " of " + digits(L2.length + S.length) + " done — " + digits(L2.length) + " lecture files and " + digits(S.length) + (S.length === 1 ? " section" : " sections")) + '</b></div><div class="bar"><i style="width:' + pctOf(s) + '%"></i></div></div>' +
@@ -1679,6 +1685,17 @@
   function exTag(s, ar) {
     var e = examStatus(s);
     return e ? '<span class="ex-tag">' + (ar ? e.ar : e.en) + "</span>" : "";
+  }
+  /* the day word for the next practical, computed: «النهاردة» on the day, «بكرة»
+     the day before, the count further out. Nothing on the site should hardcode it. */
+  function examDayWord(ar) {
+    var s = subjById("os"), e = s ? practicalExam(s) : null;
+    if (!e) return ar ? "الامتحان" : "The";
+    var d = daysAway(examWhen(e));
+    if (d <= 0) return ar ? "النهاردة" : "Today's";
+    if (d === 1) return ar ? "بكرة" : "Tomorrow's";
+    if (d <= 10) return ar ? (d === 2 ? "بعد يومين" : "بعد " + d + " أيام") : ("In " + d + " days'");
+    return ar ? "الامتحان" : "The";
   }
   function practicalExam(s) {
     var all = D.exams.practical;
