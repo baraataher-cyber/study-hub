@@ -508,7 +508,7 @@ h1{font-size:30px;line-height:38px}
 .ask-row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
 #askq{flex:1 1 240px;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:16px}
 #askgo{min-height:48px;font-size:16px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.lec-files{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 12px;font-family:inherit;font-size:12.5px;line-height:18px;cursor:pointer}
 .chip:hover{background:var(--inset)}
 .linklike{border:0;background:none;padding:0;margin-top:14px;font-family:inherit;font-size:12.5px;line-height:20px;color:var(--ink-2);text-decoration:underline;cursor:pointer}
@@ -635,7 +635,7 @@ body[lang="en"]{font-size:15.5px;line-height:25px}
   .subj-main .node{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:center;padding-block:10px}
   .subj-main .node > .t{grid-column:1;grid-row:1}
   .subj-main .node > .s{grid-column:1;grid-row:2}
-  .subj-main .node > .chips{grid-column:2;grid-row:1 / span 2;margin:0;justify-content:flex-end;align-self:center}
+  .subj-main .node > .lec-files{grid-column:2;grid-row:1 / span 2;margin:0;justify-content:flex-end;align-self:center}
   .subj-main .node > .mk{grid-column:1;grid-row:3;margin-top:6px}
   .subj-main .node .t{font-size:16px}
 }
@@ -647,7 +647,7 @@ body[lang="en"]{font-size:15.5px;line-height:25px}
   html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   .tabbar{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
   /* the lecture file chips are the taps that matter on a phone */
-  .node .chips a{min-height:44px;display:inline-flex;align-items:center;padding:8px 12px}
+  .node .lec-files a{min-height:44px;display:inline-flex;align-items:center;padding:8px 12px}
   .node .mk .btn,.mk .btn{min-height:44px}
   .btn{min-height:44px}
   .qlink{min-height:44px;display:inline-flex;align-items:center}

@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=Alexandria:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261223d">
+<link rel="stylesheet" href="styles.css?v=20261223e">
 <script src="icons.js?v=20261220n"></script>
 <script src="lang.js?v=20261219y"></script>
 </head>
@@ -176,7 +176,7 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
     var titleAr = g.n > 1 ? ('المحاضرات ' + toArabicNumStr(g.a) + '–' + toArabicNumStr(g.b)) : ('المحاضرة ' + toArabicNumStr(g.a) + (suffix ? suffix.replace(/b/i, 'ب') : ''));
     n.innerHTML = '<div class="t"><span class="en">' + title + '</span><span class="ar" lang="ar" dir="rtl">' + titleAr + '</span></div>' +
       '<div class="s"><span class="badge"><span class="en">Not started</span><span class="ar" lang="ar" dir="rtl">لسه</span></span></div>' +
-      '<div class="chips">' + chips + '</div>';
+      '<div class="lec-files">' + chips + '</div>';
     path.appendChild(n);
     nodes.push(n);
     (function(node, key){
