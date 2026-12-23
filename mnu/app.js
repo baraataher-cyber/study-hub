@@ -1057,11 +1057,11 @@
         '<span class="od-k">' + (ar ? "العملي خلص" : "THE PRACTICAL IS DONE") + "</span>" +
         "<b>" + (ar ? "اللي جاي: النظري" + (when ? " — " + when : "") : "Next up: the final" + (when ? " — " + when : "")) + "</b>" +
         '<div class="od-links">' +
-          '<a href="/study-hub/mnu/files/os/os-practical-doctor-list.html?v=5">' + (ar ? "قايمة العملي ↗" : "The practical list ↗") + "</a>" +
+          '<a href="/study-hub/mnu/files/os/os-practical-doctor-list.html?v=6">' + (ar ? "قايمة العملي ↗" : "The practical list ↗") + "</a>" +
           '<a href="/study-hub/mnu/files/os/os-question-bank-6-8.html">' + (ar ? "بنك الأسئلة — 84 سؤال ↗" : "The question bank — 84 questions ↗") + "</a>" +
         "</div></div>";
     }
-    return '<a class="card focus-list" href="/study-hub/mnu/files/os/os-practical-doctor-list.html?v=5">' +
+    return '<a class="card focus-list" href="/study-hub/mnu/files/os/os-practical-doctor-list.html?v=6">' +
       '<span class="fl-k">' + (ar ? "امتحان " + examDayWord(true) + " · من كلام الدكتور" : examDayWord(false).toUpperCase() + " EXAM · WHAT THE DOCTOR SAID") + "</span>" +
       "<b>" + (ar ? "العملي — اللي الدكتور قال عليه" : "The practical — what the doctor named") + "</b>" +
       '<span class="fl-topics">Process · Kill · File write/read · Thread · Semaphore · Paging</span>' +
@@ -1169,8 +1169,11 @@
       assetGroup("solutions", ar ? "الحلول والموديلات" : "SOLUTIONS & MODELS") +
       assetGroup("extra", ar ? "قراءة إضافية" : "EXTRA READING") +
       (s.id === "db" ? "" : assetGroup("other", ar ? "ملخصات وصفحات وأدوات" : "SUMMARIES & PAGES"));
-    var secBlock = S.length
-      ? (secOpen.length ? '<div class="list-surface">' + secOpen.join("") + "</div>" : "") + doneBox(secDone, "S", ar, S.length)
+    /* section questions can live as loose files with no section rows behind them;
+       the empty-state line is only true when neither exists */
+    var secFiles = (A.sections || []).length;
+    var secBlock = (S.length || secFiles)
+      ? (secOpen.length ? '<div class="list-surface">' + secOpen.join("") + "</div>" : "") + (S.length ? doneBox(secDone, "S", ar, S.length) : "")
       : '<div class="card empty-note">' + I.info + "<p>" + (ar ? "مفيش ملفات سكشن للمادة دي على الموقع لحد دلوقتي." : "No section files for this subject on the hub yet.") + "</p></div>";
     var lecBlock = L2.length
       ? (lecOpen.length ? '<div class="list-surface">' + lecOpen.join("") + "</div>" : "") + doneBox(lecDone, "L", ar, L2.length)

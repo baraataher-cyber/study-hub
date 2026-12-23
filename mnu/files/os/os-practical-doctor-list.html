@@ -38,7 +38,7 @@ footer a{color:var(--green2)}
 </head>
 <body>
 <div class="wrap">
-  <span class="kick">من كلام الدكتور · العملي بكرة</span>
+  <span class="kick">من كلام الدكتور<span id="kickwhen"></span></span>
   <h1>العملي — التسعة اللي الدكتور قال عليهم</h1>
   <p class="lead">دي الحاجات التسعة اللي عدّدهم في الرسالة الصوتية للكل، بنفس ترتيبه، وكل واحدة بكود من مواد سكاشنه. اللي ملوّن في الكود هو اللي بيتغير في السؤال.</p>
 
@@ -195,5 +195,27 @@ Console.WriteLine("Physical = " + physical);</pre>
 
   <footer>الكود كله من مواد السكاشن نفسها · <a href="/study-hub/mnu/files/os/OS_Labs_Functions_and_Codes.pdf" target="_blank" rel="noopener">ملف الدوال والأكواد (Labs 02–07)</a> · <a href="/study-hub/mnu/files/os/os-practical-six-shapes.html">الأشكال الخمسة</a><br>دافور</footer>
 </div>
+<script src="../../data.js"></script>
+<script>
+/* the day word comes from the exam on the schedule, so the page can never say
+   "tomorrow" about a paper he has already sat */
+(function () {
+  var out = document.getElementById("kickwhen");
+  if (!out || typeof D === "undefined" || !D.exams) return;
+  var e = (D.exams.practical || []).filter(function (x) { return x.subjId === "os"; })[0];
+  if (!e) return;
+  var day = String(e.date).slice(0, 10);
+  var m = /(\d{1,2}:\d{2})\s*[–—-]\s*(\d{1,2}:\d{2})/.exec(String((e.time && e.time.en) || ""));
+  var endMs = new Date(day + "T" + (m ? m[2] : "23:59") + ":00+02:00").getTime();
+  var today = new Date(Date.now() + 2 * 3600 * 1000).toISOString().slice(0, 10);
+  var away = Math.round((Date.parse(day + "T00:00:00Z") - Date.parse(today + "T00:00:00Z")) / 864e5);
+  var word;
+  if (Date.now() >= endMs) word = " · العملي كان " + ((e.day && e.day.ar) || day);
+  else if (away <= 0) word = " · العملي النهاردة";
+  else if (away === 1) word = " · العملي بكرة";
+  else word = " · العملي بعد " + away + " أيام";
+  out.textContent = word;
+})();
+</script>
 </body>
 </html>
