@@ -327,6 +327,7 @@ html[data-theme="dark"] .badge.go{color:var(--on-accent)}
 html:not([data-theme="light"]) .badge.go{color:var(--on-accent)}
 
 /* theme toggle */
+.build{font-size:11px;letter-spacing:.04em;color:var(--ink-2)}
 .theme-btn{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--surface);
   color:var(--ink);font-size:14px;line-height:1;display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
 .theme-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}

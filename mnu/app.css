@@ -205,7 +205,9 @@ html[data-theme="dark"] .btn-primary{color:#12201A}
 .exam .top .date{display:flex;align-items:center;gap:var(--s1)}
 .exam h3{font-size:18px;font-weight:500;letter-spacing:-.01em}
 .exam .badge{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--green);background:color-mix(in srgb,var(--green) 12%,transparent);border:1px solid color-mix(in srgb,var(--green) 34%,transparent);border-radius:999px;padding:2px 9px}
-.exam.done{background:var(--card3);opacity:.75}
+.build{font-size:11px;letter-spacing:.04em;color:var(--muted)}
+.exam.done{background:var(--card3)}
+.exam.done h3{color:var(--ink2)}
 .exam.done .badge{color:var(--muted);background:var(--card2);border-color:var(--line)}
 .exam.next{border-color:var(--green);box-shadow:0 0 0 1px var(--gline),var(--shadow)}
 .countdown{

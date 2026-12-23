@@ -18,9 +18,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=Alexandria:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261223o">
+<link rel="stylesheet" href="styles.css?v=20261224a">
 <script src="icons.js?v=20261220n"></script>
-<script src="lang.js?v=20261220d"></script>
+<script src="lang.js?v=20261224a"></script>
 <style>
 textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;border-bottom:1px solid var(--line-soft);padding:11px 13px;
   font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:18px;color:var(--ink);direction:ltr;text-align:left;resize:vertical}
@@ -364,8 +364,8 @@ console.log(next());</textarea>
     rows.forEach(function(x){ var m = String(x.ln || '').trim(); if (m) lecs[m] = 1; });
     var nf = rows.length, nl = Object.keys(lecs).length;
     var fEl = document.getElementById('s-files'), lEl = document.getElementById('s-lects');
-    if (fEl) fEl.innerHTML = '<span class="en">' + nf + ' files</span><span class="ar" lang="ar" dir="rtl">' + arNum(nf) + ' ملف</span>';
-    if (lEl) lEl.innerHTML = '<span class="en">' + nl + ' lectures</span><span class="ar" lang="ar" dir="rtl">' + arNum(nl) + ' محاضرات</span>';
+    if (fEl) fEl.innerHTML = '<span class="en">' + nf + ' files</span><span class="ar" lang="ar" dir="rtl">' + SHL.count(nf, 'file') + '</span>';
+    if (lEl) lEl.innerHTML = '<span class="en">' + nl + ' lectures</span><span class="ar" lang="ar" dir="rtl">' + SHL.count(nl, 'lec') + '</span>';
   })();
   var nodes = Array.from(document.querySelectorAll('.path .node'));
   nodes.forEach(function(n,i){

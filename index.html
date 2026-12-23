@@ -18,9 +18,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=Alexandria:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261223o">
+<link rel="stylesheet" href="styles.css?v=20261224a">
 <script src="icons.js?v=20261220n"></script>
-<script src="lang.js?v=20261220d"></script>
+<script src="lang.js?v=20261224a"></script>
 </head>
 <body>
 
@@ -85,7 +85,7 @@
 
   <div class="head">
     <h2 class="bi"><span class="en">Still open</span><span class="ar" lang="ar" dir="rtl">لسه فاضل عليك</span></h2>
-    <span class="count"><span class="en">3 items</span><span class="ar" lang="ar" dir="rtl">٣ عناصر</span></span>
+    <span class="count" id="tasks-count"><span class="en">…</span><span class="ar" lang="ar" dir="rtl">…</span></span>
   </div>
   <div class="tasks">
     <div class="task"><span class="tt"><span class="en">JavaScript lecture summary</span><span class="ar" lang="ar" dir="rtl">ملخص محاضرة JavaScript</span></span><span class="st"><span aria-hidden="true">○</span> <span class="en">Not opened</span><span class="ar" lang="ar" dir="rtl">لسه</span></span></div>
@@ -94,15 +94,15 @@
   </div>
 
   <div class="head">
-    <h2 class="bi"><span class="en">This week</span><span class="ar" lang="ar" dir="rtl">الأسبوع ده</span></h2>
-    <span class="count"><span class="en">2 of 5</span><span class="ar" lang="ar" dir="rtl">٢ من ٥</span></span>
+    <h2 class="bi"><span class="en">Your progress</span><span class="ar" lang="ar" dir="rtl">تقدّمك</span></h2>
+    <span class="count" id="week-count"><span class="en">…</span><span class="ar" lang="ar" dir="rtl">…</span></span>
   </div>
   <div class="continue">
     <div class="bi">
-      <span class="en" style="font-size:13.5px">Two lectures down this week. Three to go, and you are on track.</span>
-      <span class="ar" lang="ar" dir="rtl" style="font-size:12.5px;color:var(--ink-2);margin-top:2px">محاضرتين خلصت الأسبوع ده. فاضل تلاتة، وإنت ماشي صح.</span>
+      <span class="en" id="week-s-en" style="font-size:13.5px">…</span>
+      <span class="ar" id="week-s-ar" lang="ar" dir="rtl" style="font-size:12.5px;color:var(--ink-2);margin-top:2px">…</span>
     </div>
-    <div class="progressline"><i style="width:40%"></i></div>
+    <div class="progressline"><i id="week-bar" style="width:0%"></i></div>
   </div>
 
   </div>
@@ -124,7 +124,7 @@
     </div>
     <div class="prep" id="prep">
       <div class="prep-row">
-        <span id="prep-done"><span class="en">0 of 9 lectures done</span><span class="ar" lang="ar" dir="rtl">٠ من ٩ محاضرات</span></span>
+        <span id="prep-done"><span class="en">Loading…</span><span class="ar" lang="ar" dir="rtl">بيتحمّل…</span></span>
         <span id="prep-target" class="muted"><span class="en">one lecture a day</span><span class="ar" lang="ar" dir="rtl">محاضرة كل يوم</span></span>
       </div>
       <div class="progressline"><i id="prep-bar" style="width:0%"></i></div>
@@ -229,6 +229,7 @@
     <span><span class="en">Files open to anyone with the link · sign in only to save progress.</span></span>
     <span class="ar" lang="ar" dir="rtl">الملفات مفتوحة لأي حد عنده اللينك، والحساب بيحفظ تقدّمك بس.</span>
     <span style="flex-basis:100%;margin-top:2px"><span><span class="en">Made by Baraa Taher</span></span><span class="ar" lang="ar" dir="rtl" style="display:block">من عمل براء طاهر</span></span>
+    <span class="build">v2026-12-24a</span>
   </footer>
 </div>
 
@@ -420,9 +421,9 @@
     var tgt = document.getElementById('prep-target');
     if (bar) bar.style.width = pct + '%';
     if (lbl2) {
-      if (!done) SHL.set(lbl2, '0 of ' + TOTAL + ' lectures done · 0%', 'لسه ما بدأتش · ٠٪');
+      if (!done) SHL.set(lbl2, '0 of ' + TOTAL + (TOTAL === 1 ? ' lecture' : ' lectures') + ' done · 0%', '٠ من ' + SHL.count(TOTAL, 'lec') + ' · ٠٪');
       else SHL.set(lbl2, done + ' of ' + TOTAL + ' lectures done · ' + pct + '%',
-        SHL.num(done) + ' من ' + SHL.num(TOTAL) + ' محاضرات · ' + SHL.num(pct) + '٪');
+        SHL.num(done) + ' من ' + SHL.count(TOTAL, 'lec') + ' · ' + SHL.num(pct) + '٪');
     }
     if (tgt) {
       var need = Math.max(0, TOTAL - done);
@@ -432,7 +433,7 @@
         : (per <= 1 ? 'one lecture a day' : per + ' lectures a day') + ' · ' + daysLeft + ' days left';
       var arT = need === 0
         ? 'كل المحاضرات خلصت'
-        : (per <= 1 ? 'محاضرة كل يوم' : SHL.num(per) + ' محاضرات كل يوم') + ' · فاضل ' + SHL.num(daysLeft) + ' يوم';
+        : (per <= 1 ? 'محاضرة كل يوم' : SHL.count(per, 'lec') + ' كل يوم') + ' · فاضل ' + SHL.count(daysLeft, 'day', true);
       SHL.set(tgt, enT, arT);
     }
   }
@@ -441,7 +442,7 @@
     if (!el || !next) return;
     var nowD = new Date(), exD = new Date(EXAM_DATE+'T00:00:00'+SLOT);
     var en = 'From ' + nowD.getDate() + ' ' + EN_D[nowD.getMonth()] + ' to ' + exD.getDate() + ' ' + EN_D[exD.getMonth()] + ' = ' + daysLeft + (daysLeft === 1 ? ' day' : ' days');
-    var ar = 'من ' + SHL.num(nowD.getDate()) + ' ' + AR_D[nowD.getMonth()] + ' لـ ' + SHL.num(exD.getDate()) + ' ' + AR_D[exD.getMonth()] + ' = ' + SHL.num(daysLeft) + (daysLeft === 1 ? ' يوم' : ' أيام');
+    var ar = 'من ' + SHL.num(nowD.getDate()) + ' ' + AR_D[nowD.getMonth()] + ' لـ ' + SHL.num(exD.getDate()) + ' ' + AR_D[exD.getMonth()] + ' = ' + SHL.count(daysLeft, 'day');
     SHL.set(el, en, ar);
   }
   document.addEventListener('sh:lang', function(){ if(window.__lastPrep){ paintPrep(window.__lastPrep[0], window.__lastPrep[1]); paintMath(window.__lastPrep[1]); } });
@@ -514,21 +515,64 @@
     host.innerHTML = '<p class="bi" style="margin:0"><span class="en">Every exam on the schedule is over.</span><span class="ar" lang="ar" dir="rtl">كل الامتحانات اللي في الجدول خلصت.</span></p>';
     return;
   }
-  host.innerHTML = rows.map(function(r, idx){
-    var e = r.e, href = e.sid === 'web' ? 'subject.html' : 'subject-generic.html?sid=' + e.sid;
-    var dt = new Date(e.d + 'T12:00:00' + SLOT);
-    var per = Math.max(1, Math.round(e.lectures / Math.max(1, r.d) * 10) / 10);
-    var n = Math.ceil(per);
-    var en = 'Study ' + (n <= 1 ? 'one lecture' : n + ' lectures') + ' a day until ' + dt.getDate() + ' ' + EN_D[dt.getMonth()] + '.';
-    var ar = 'ذاكر ' + (n <= 1 ? 'محاضرة واحدة' : arNum(n) + ' محاضرات') + ' في اليوم لحد ' + arNum(dt.getDate()) + ' ' + AR_D[dt.getMonth()] + '.';
-    return '<div class="row" style="align-items:flex-start">' +
-      '<span class="bi"><span class="en" style="font-size:13.5px;font-weight:600">' + e.en + ' · ' + r.d + ' days left</span>' +
-      '<span class="ar" lang="ar" dir="rtl" style="font-size:12px">' + e.ar + ' · فاضل ' + arNum(r.d) + ' يوم</span></span>' +
-      '<span class="bi" style="text-align:end;max-width:52%"><span class="en" style="font-size:12.5px;color:var(--ink-2)">' + en + '</span>' +
-      '<span class="ar" lang="ar" dir="rtl" style="font-size:11.5px">' + ar + '</span>' +
-      (idx === 0 ? '<a class="btn btn-p plan-go" href="' + href + '"><span class="en">Open</span><span class="ar" lang="ar" dir="rtl">افتح</span></a>' : '') +
-      '</span></div>';
-  }).join('');
+
+  /* how many of this subject's lectures are already marked done */
+  function doneFor(p, sid){
+    var names = (sid === 'web' || sid === 'programming2') ? ['web', 'programming2'] : [sid];
+    var seen = {};
+    Object.keys(p || {}).forEach(function(k){
+      var m = k.match(/^prog\.([^.]+)\.lecture(\d+)$/);
+      if (!m || !p[k]) return;
+      if (names.indexOf(m[1]) < 0) return;
+      seen[m[2]] = 1;
+    });
+    return Object.keys(seen).length;
+  }
+
+  function paint(p){
+    host.innerHTML = rows.map(function(r, idx){
+      var e = r.e, href = e.sid === 'web' ? 'subject.html' : 'subject-generic.html?sid=' + e.sid;
+      var dt = new Date(e.d + 'T12:00:00' + SLOT);
+      var doneN = Math.min(e.lectures, doneFor(p, e.sid));
+      var left = Math.max(0, e.lectures - doneN);
+      var per = left ? Math.max(1, Math.ceil(left / Math.max(1, r.d))) : 0;
+      var daysEn = r.d === 1 ? '1 day left' : r.d + ' days left';
+      var daysAr = 'فاضل ' + SHL.count(r.d, 'day', true);
+
+      var enLine, arLine;
+      if (!left) {
+        enLine = 'All ' + e.lectures + ' lectures done';
+        arLine = 'كل ' + SHL.count(e.lectures, 'lec') + ' خلصت';
+      } else if (!doneN) {
+        enLine = e.lectures + ' lectures · nothing done yet';
+        arLine = SHL.count(e.lectures, 'lec') + ' · لسه ما بدأتش';
+      } else {
+        enLine = doneN + ' of ' + e.lectures + ' done · ' + left + ' left';
+        arLine = 'خلّصت ' + SHL.num(doneN) + ' من ' + SHL.count(e.lectures, 'lec') + ' · فاضل ' + SHL.count(left, 'lec', true);
+      }
+      var enPlan = left
+        ? 'Study ' + (per <= 1 ? 'one a day' : per + ' a day') + ' until ' + dt.getDate() + ' ' + EN_D[dt.getMonth()] + '.'
+        : 'Revise instead of starting new ones.';
+      var arPlan = left
+        ? 'ذاكر ' + (per <= 1 ? 'محاضرة' : SHL.count(per, 'lec')) + ' في اليوم لحد ' + SHL.num(dt.getDate()) + ' ' + AR_D[dt.getMonth()] + '.'
+        : 'راجع بدل ما تبدأ جديد.';
+
+      return '<div class="row" style="align-items:flex-start">' +
+        '<span class="bi"><span class="en" style="font-size:13.5px;font-weight:600">' + e.en + ' · ' + daysEn + '</span>' +
+        '<span class="ar" lang="ar" dir="rtl" style="font-size:12px">' + e.ar + ' · ' + daysAr + '</span></span>' +
+        '<span class="bi" style="text-align:end;max-width:52%"><span class="en" style="font-size:12.5px;color:var(--ink-2)">' + enLine + '. ' + enPlan + '</span>' +
+        '<span class="ar" lang="ar" dir="rtl" style="font-size:11.5px">' + arLine + '. ' + arPlan + '</span>' +
+        (idx === 0 ? '<a class="btn btn-p plan-go" href="' + href + '"><span class="en">Open</span><span class="ar" lang="ar" dir="rtl">افتح</span></a>' : '') +
+        '</span></div>';
+    }).join('');
+  }
+
+  function go(){
+    if (window.SH) {
+      window.SH.getProgress().then(function(p){ paint(p || {}); }).catch(function(){ paint({}); });
+    } else paint({});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
 </script>
 <script src="firebase-config.js?v=20261220g"></script>
@@ -601,7 +645,11 @@
     if(!p) return;
     var done=[];
     Object.keys(p).forEach(function(k){
-      if(k.indexOf('prog.'+SUBJ+'.lecture')===0 && p[k]) done.push(parseInt(k.split('lecture').pop(),10));
+      var m=k.match(/^prog\.([^.]+)\.lecture(\d+)$/);
+      if(!m||!p[k]) return;
+      if(m[1]!==SUBJ && m[1]!=='web') return;
+      var n=parseInt(m[2],10);
+      if(done.indexOf(n)<0) done.push(n);
     });
     done.sort(function(a,b){return a-b;});
     var last=(p.lastLecture&&p.lastLecture.subject===SUBJ)?p.lastLecture.lecture:(done.length?done[done.length-1]:null);
@@ -630,7 +678,7 @@
     if(t) SHL.set(t,'Lecture '+where,'المحاضرة '+SHL.num(where));
     if(go) go.href='lecture.html?subject='+SUBJ+'&lecture='+where;
     if(n) n.textContent='You stopped at lecture '+where+'. '+done.length+' of '+TOTAL+' done.';
-    if(na) na.textContent='وقفت عند المحاضرة '+where+'. خلّصت '+done.length+' من '+TOTAL+'.';
+    if(na) na.textContent='وقفت عند المحاضرة '+SHL.num(where)+'. خلّصت '+SHL.num(done.length)+' من '+SHL.count(TOTAL,'lec')+'.';
   }).catch(function(){});
 })();
 </script>
@@ -696,7 +744,6 @@
   /* the card already knows its subject id; match on that, not on the title text */
   var ALIAS = {programming2: 'web', web: 'web'};
   function fileWord(n){ return n === 1 ? 'file' : 'files'; }
-  function fileWordAr(n){ if (n === 1) return 'ملف واحد'; if (n === 2) return 'ملفين'; return n <= 10 ? 'ملفات' : 'ملف'; }
   var cards = document.querySelectorAll('.submini');
   for (var i = 0; i < cards.length; i++) {
     var sub = cards[i].querySelector('.s');
@@ -705,12 +752,12 @@
     if (!sid || !bySid[sid] || !sub) continue;
     var n = bySid[sid];
     sub.innerHTML = '<span class="en">' + n + ' ' + fileWord(n) + '</span>' +
-      '<span class="ar" lang="ar" dir="rtl">' + ar(n) + ' ' + fileWordAr(n) + '</span>';
+      '<span class="ar" lang="ar" dir="rtl">' + SHL.count(n, 'file') + '</span>';
   }
   var total = C.length;
   var en = document.getElementById('hero-en'), arEl = document.getElementById('hero-ar');
   if (en) en.textContent = 'Six subjects, ' + total + ' files, and a clear place to start. Reading is open to anyone; an account only saves your progress.';
-  if (arEl) arEl.textContent = 'ست مواد و' + ar(total) + ' ملف، وبداية واضحة. القراية مفتوحة لأي حد، والحساب بيحفظ تقدّمك بس.';
+  if (arEl) arEl.textContent = 'ست مواد و' + SHL.count(total, 'file') + '، وبداية واضحة. القراية مفتوحة لأي حد، والحساب بيحفظ تقدّمك بس.';
 })();
 </script>
 <script>
@@ -735,5 +782,56 @@
 })();
 </script>
 <script src="mnu/mark.js?v=1"></script>
+<script>
+(function(){
+  /* every number on this page is read from saved progress or the catalog, never typed into the markup */
+  if (!window.SHL) return;
+  var tc = document.getElementById('tasks-count');
+  var nTasks = document.querySelectorAll('.tasks .task').length;
+  if (tc) SHL.set(tc, nTasks + (nTasks === 1 ? ' item' : ' items'), SHL.count(nTasks, 'item'));
+
+  var C = window.CATALOG || [];
+  var byS = {}, totalLec = 0;
+  C.forEach(function(x){
+    var sid = x && x.sid; if (!sid) return;
+    if (!byS[sid]) byS[sid] = {};
+    var m = String(x.ln || '').trim();
+    if (m) byS[sid][m] = 1;
+  });
+  Object.keys(byS).forEach(function(k){ totalLec += Object.keys(byS[k]).length; });
+
+  var wc = document.getElementById('week-count');
+  var wsEn = document.getElementById('week-s-en'), wsAr = document.getElementById('week-s-ar');
+  var wb = document.getElementById('week-bar');
+
+  function paint(p){
+    var seen = {}, done = 0;
+    Object.keys(p || {}).forEach(function(k){
+      var m = k.match(/^prog\.([^.]+)\.lecture(\d+)$/);
+      if (!m || !p[k]) return;
+      var sid = (m[1] === 'programming2') ? 'web' : m[1];
+      var key = sid + '#' + m[2];
+      if (seen[key]) return;
+      seen[key] = 1; done++;
+    });
+    var total = Math.max(totalLec, done);
+    if (wc) SHL.set(wc, done + ' of ' + total, SHL.num(done) + '\u00a0\u0645\u0646\u00a0' + SHL.num(total));
+    if (wsEn) wsEn.textContent = done
+      ? 'You have finished ' + done + ' of the ' + total + ' lectures in the library.'
+      : 'Nothing is marked complete yet. Open a lecture and mark it done when you finish it.';
+    if (wsAr) wsAr.textContent = done
+      ? '\u062e\u0644\u0651\u0635\u062a ' + SHL.num(done) + ' \u0645\u0646 ' + SHL.count(total, 'lec') + ' \u0641\u064a \u0627\u0644\u0645\u0643\u062a\u0628\u0629.'
+      : '\u0644\u0633\u0647 \u0645\u0641\u064a\u0634 \u0645\u062d\u0627\u0636\u0631\u0629 \u0645\u0639\u0644\u0651\u0645\u0629 \u062e\u0644\u0635\u062a. \u0627\u0641\u062a\u062d \u0645\u062d\u0627\u0636\u0631\u0629 \u0648\u0639\u0644\u0651\u0645\u0647\u0627 \u0644\u0645\u0627 \u062a\u062e\u0644\u0651\u0635.';
+    if (wb) wb.style.width = (total ? Math.round(done / total * 100) : 0) + '%';
+  }
+
+  function go(){
+    if (window.SH) {
+      window.SH.getProgress().then(function(p){ paint(p || {}); }).catch(function(){ paint({}); });
+    } else paint({});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+</script>
 </body>
 </html>

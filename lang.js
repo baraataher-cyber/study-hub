@@ -12,6 +12,22 @@
     el.firstChild.textContent = en;
     el.lastChild.textContent = ar;
   }
+  /* Arabic counts the way Arabic counts: 1, 2, 3-10 and 11+ each take a different form. */
+  var PLURAL = {
+    lec:  { one: '\u0645\u062d\u0627\u0636\u0631\u0629 \u0648\u0627\u062d\u062f\u0629', two: '\u0645\u062d\u0627\u0636\u0631\u062a\u064a\u0646', few: '\u0645\u062d\u0627\u0636\u0631\u0627\u062a', many: '\u0645\u062d\u0627\u0636\u0631\u0629', bare: '\u0645\u062d\u0627\u0636\u0631\u0629' },
+    sec:  { one: '\u0633\u0643\u0634\u0646 \u0648\u0627\u062d\u062f', two: '\u0633\u0643\u0634\u0646\u064a\u0646', few: '\u0633\u0643\u0627\u0634\u0646', many: '\u0633\u0643\u0634\u0646', bare: '\u0633\u0643\u0634\u0646' },
+    file: { one: '\u0645\u0644\u0641 \u0648\u0627\u062d\u062f', two: '\u0645\u0644\u0641\u064a\u0646', few: '\u0645\u0644\u0641\u0627\u062a', many: '\u0645\u0644\u0641', bare: '\u0645\u0644\u0641' },
+    day:  { one: '\u064a\u0648\u0645 \u0648\u0627\u062d\u062f', two: '\u064a\u0648\u0645\u064a\u0646', few: '\u0623\u064a\u0627\u0645', many: '\u064a\u0648\u0645', bare: '\u064a\u0648\u0645' },
+    hr:   { one: '\u0633\u0627\u0639\u0629 \u0648\u0627\u062d\u062f\u0629', two: '\u0633\u0627\u0639\u062a\u064a\u0646', few: '\u0633\u0627\u0639\u0627\u062a', many: '\u0633\u0627\u0639\u0629', bare: '\u0633\u0627\u0639\u0629' },
+    item: { one: '\u0639\u0646\u0635\u0631 \u0648\u0627\u062d\u062f', two: '\u0639\u0646\u0635\u0631\u064a\u0646', few: '\u0639\u0646\u0627\u0635\u0631', many: '\u0639\u0646\u0635\u0631', bare: '\u0639\u0646\u0635\u0631' }
+  };
+  function count(n, key, bare) {
+    var p = PLURAL[key] || PLURAL.item;
+    n = Number(n) || 0;
+    if (n === 1) return bare ? p.bare : p.one;
+    if (n === 2) return p.two;
+    return num(n) + ' ' + ((n >= 3 && n <= 10) ? p.few : p.many);
+  }
   function each(sel, attr, prefix, l) {
     var els = document.querySelectorAll(sel);
     for (var i = 0; i < els.length; i++) {
@@ -44,7 +60,7 @@
     }
     try { document.dispatchEvent(new CustomEvent('sh:lang', { detail: { lang: l } })); } catch (e) {}
   }
-  window.SHL = { lang: lang, num: num, t: t, set: set, apply: apply };
+  window.SHL = { lang: lang, num: num, count: count, t: t, set: set, apply: apply };
   apply(read() || 'ar');
   document.addEventListener('DOMContentLoaded', function () {
     apply(read() || 'ar');
