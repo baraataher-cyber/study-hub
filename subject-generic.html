@@ -89,7 +89,7 @@ function apply(t){if(t)root.setAttribute('data-theme',t);if(btn)btn.innerHTML=(w
 apply(localStorage.getItem(KEY));
 if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';localStorage.setItem(KEY,n);apply(n);});})();
 </script>
-<script src="catalog.js?v=20261221a"></script>
+<script src="catalog.js?v=20261223a"></script>
 <script src="firebase-config.js?v=20261220g"></script>
 <script src="app.js?v=20261220g"></script>
 <script>
@@ -111,10 +111,12 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
   var sEn = rows[0].sEn, sAr = rows[0].sAr;
 
   function span(ln){
-    var m = String(ln).match(/^\s*(\d+)\s*(?:[-\u2013]\s*(\d+))?\s*$/);
+    /* "8-9" and "11b" are lecture rows like any other: the row is what opens,
+       so the row is what counts */
+    var m = String(ln).match(/^\s*(\d+)\s*([a-z])?\s*(?:[-\u2013]\s*(\d+))?\s*$/i);
     if (!m) return null;
-    var a = parseInt(m[1], 10), b = m[2] ? parseInt(m[2], 10) : a;
-    return { a: a, b: b, n: b - a + 1, label: m[2] ? (a + '\u2013' + b) : String(a) };
+    var a = parseInt(m[1], 10), b = m[3] ? parseInt(m[3], 10) : a;
+    return { a: a, b: b, n: 1, label: (m[3] ? a + '\u2013' + b : String(a)) + (m[2] || '') };
   }
 
   var extras = rows.filter(function(x){ return !span(x.ln); });
@@ -122,14 +124,14 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
   rows.forEach(function(x){
     var sp = span(x.ln);
     if (!sp) return;
-    var key = sp.a + '-' + sp.b;
+    var key = sp.label;
     if (!seen[key]) { seen[key] = { a: sp.a, b: sp.b, n: sp.n, label: sp.label, files: [] }; groups.push(seen[key]); }
     seen[key].files.push(x);
   });
   groups.sort(function(x, y){ return x.a - y.a; });
 
-  var totalLectures = 0;
-  groups.forEach(function(g){ totalLectures += g.n; });
+  /* one number for the lecture count everywhere: the rows you can open */
+  var totalLectures = groups.length;
 
   document.title = sEn + ' · دافور';
   document.getElementById('crumb-name').innerHTML = '<span class="en">' + sEn + '</span><span class="ar" lang="ar" dir="rtl">' + sAr + '</span>';

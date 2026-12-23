@@ -1145,14 +1145,14 @@
         (openD ? '<div class="lec-done-list">' + rows.join("") + "</div>" : "") +
         "</div>";
     }
-    var lectTotal = L2.reduce(function (a, l) {
-      var m = String(l.n).match(/^(\d+)\s*-\s*(\d+)$/);
-      return a + (m ? (+m[2] - +m[1] + 1) : 1);
-    }, 0);
-    var lectLabel = lectTotal > L2.length
-      ? (ar ? digits(lectTotal) + " محاضرات في " + digits(L2.length) + " ملفات" : digits(lectTotal) + " lectures in " + digits(L2.length) + " files")
-      : count(L2.length, "lec", ar);
     var A = (typeof SUBJ_ASSETS !== "undefined" && SUBJ_ASSETS[s.id]) || { sections: [], solutions: [], other: [] };
+    /* the same two numbers the subject shows in the app's own list and on the
+       root site: lecture rows, and every file this page links for the subject */
+    var filesTotal = 0;
+    L2.forEach(function (l) { filesTotal += (l.pdf ? 1 : 0) + (l.sum ? 1 : 0); });
+    S.forEach(function (x) { filesTotal += (x.pdf ? 1 : 0) + (x.sum ? 1 : 0); });
+    ["sections", "solutions", "other", "extra"].forEach(function (k) { filesTotal += (A[k] || []).length; });
+    var lectLabel = count(L2.length, "lec", ar) + " · " + count(filesTotal, "file", ar);
     function assetGroup(key, title) {
       var list = A[key] || [];
       if (!list.length) return "";
@@ -1193,7 +1193,7 @@
           '<button class="btn btn-sm" data-go="concepts">' + I.book + " HTML &amp; CSS</button>" : "") + "</div>" +
       (s.id === "os" ? osFocusCards(ar) : "") +
       (s.id === "oop" ? '<a class="card focus-list" href="/study-hub/mnu/files/oop/oop-practical-programs.html">' +
-        '<span class="fl-k">' + (ar ? "العملي · من الـ13 محاضرة" : "THE PRACTICAL · FROM ALL 13 LECTURES") + "</span>" +
+        '<span class="fl-k">' + (ar ? "العملي · من كل المحاضرات" : "THE PRACTICAL · FROM ALL THE LECTURES") + "</span>" +
         "<b>" + (ar ? "برامج العملي — 66 برنامج" : "The practical programs — 66 programs") + "</b>" +
         '<span class="fl-topics">Structures · Classes · Constructors · Inheritance · Polymorphism</span>' +
         '<span class="fl-go">' + (ar ? "افتح الصفحة ↗" : "Open the page ↗") + "</span></a>" : "") +

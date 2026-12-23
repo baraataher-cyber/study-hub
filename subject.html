@@ -69,7 +69,7 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
         <span class="ar" lang="ar" dir="rtl" style="font-size:18px;line-height:26px;color:var(--ink-2)">برمجة ٢ (ويب)</span></span>
       </h1>
     </div>
-    <div class="meta"><span><span class="en">29 files</span><span class="ar" lang="ar" dir="rtl">٢٩ ملف</span></span><span class="sep">·</span><span><span class="en">9 lectures</span><span class="ar" lang="ar" dir="rtl">٩ محاضرات</span></span></div>
+    <div class="meta"><span id="s-files"><span class="en">files</span><span class="ar" lang="ar" dir="rtl">ملفات</span></span><span class="sep">·</span><span id="s-lects"><span class="en">lectures</span><span class="ar" lang="ar" dir="rtl">محاضرات</span></span></div>
     <div style="margin-top:12px;max-width:320px">
       <div class="progressline"><i id="progbar" style="width:0%"></i></div>
       <div class="bi" style="margin-top:6px;font-size:11.5px;color:var(--ink-2)">
@@ -229,7 +229,7 @@ console.log(next());</textarea>
   });
 })();
 </script>
-<script src="catalog.js?v=20261221a"></script>
+<script src="catalog.js?v=20261223a"></script>
 <script src="firebase-config.js?v=20261220g"></script>
 <script src="app.js?v=20261220g"></script>
 <script>
@@ -342,6 +342,18 @@ console.log(next());</textarea>
   // each lecture row carries its real Summary and PDF links, if the library has them
   if(!window.CATALOG) return;
   var SID='web'; // catalog id for Programming 2
+  function arNum(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+  /* the same two numbers every other surface shows for this subject */
+  (function(){
+    var rows = (window.CATALOG||[]).filter(function(x){ return x.sid === SID; });
+    if (!rows.length) return;
+    var lecs = {};
+    rows.forEach(function(x){ var m = String(x.ln || '').trim(); if (m) lecs[m] = 1; });
+    var nf = rows.length, nl = Object.keys(lecs).length;
+    var fEl = document.getElementById('s-files'), lEl = document.getElementById('s-lects');
+    if (fEl) fEl.innerHTML = '<span class="en">' + nf + ' files</span><span class="ar" lang="ar" dir="rtl">' + arNum(nf) + ' ملف</span>';
+    if (lEl) lEl.innerHTML = '<span class="en">' + nl + ' lectures</span><span class="ar" lang="ar" dir="rtl">' + arNum(nl) + ' محاضرات</span>';
+  })();
   var nodes = Array.from(document.querySelectorAll('.path .node'));
   nodes.forEach(function(n,i){
     var lec=String(i+1);
