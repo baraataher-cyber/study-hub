@@ -73,10 +73,10 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
     </div>
   </header>
 
-  <div class="crumb"><a id="back" href="subject.html" style="text-decoration:none"><span class="en">Subjects</span><span class="ar" lang="ar" dir="rtl">المواد</span></a> / <b id="crumb-s"><span class="nt">Programming 2</span></b> / <b id="crumb-l"><span class="en">Lecture</span><span class="ar" lang="ar" dir="rtl">محاضرة</span></b></div>
+  <div class="crumb"><a id="back" href="subject.html" style="text-decoration:none"><span class="en">Subjects</span><span class="ar" lang="ar" dir="rtl">المواد</span></a> / <b id="crumb-s"><span class="en">Subject</span><span class="ar" lang="ar" dir="rtl">المادة</span></b> / <b id="crumb-l"><span class="en">Lecture</span><span class="ar" lang="ar" dir="rtl">محاضرة</span></b></div>
 
   <section class="shead" id="shead" style="--tone:var(--web);padding-block:8px 16px">
-    <div class="top-line"><span class="mark" id="mark"><span class="nt">WEB</span></span>
+    <div class="top-line"><span class="mark" id="mark"><span class="nt">·</span></span>
       <h1 style="margin:0;color:var(--ink)">
         <span class="bi"><span class="en" id="lec-t" style="font-size:26px;line-height:34px">Lecture</span>
         <span class="ar" lang="ar" dir="rtl" id="lec-ta" style="font-size:18px;line-height:26px;color:var(--ink-2)">المحاضرة</span></span>
@@ -92,6 +92,21 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
   <div class="continue" id="files">
     <p class="bi" style="margin:0;font-size:13px;color:var(--ink-2)"><span class="en">Loading…</span><span class="ar" lang="ar" dir="rtl">بيتحمّل…</span></p>
   </div>
+
+<script>
+/* A page that cannot load its files has to say so, not sit on "Loading…". */
+(function(){
+  var box = document.getElementById('files');
+  if (!box) return;
+  setTimeout(function(){
+    var t = box.textContent || '';
+    if (box.children.length <= 1 && /Loading|بيتحمّل/.test(t)) {
+      box.innerHTML = '<p class="bi" style="margin:0;font-size:13px;line-height:24px"><span class="en">This page could not load its files. Check your connection, then open it again.</span><span class="ar" lang="ar" dir="rtl">الصفحة مش قادرة تحمّل ملفاتها. اتأكد من النت وافتحها تاني.</span></p>' +
+        '<p style="margin:10px 0 0"><a class="qlink" href="subject.html"><span class="en">All subjects</span><span class="ar" lang="ar" dir="rtl">كل المواد</span></a> · <a class="qlink" href="index.html"><span class="en">Back to the hub</span><span class="ar" lang="ar" dir="rtl">ارجع للهب</span></a></p>';
+    }
+  }, 7000);
+})();
+</script>
 
   <section id="ex" hidden>
     <div class="head" style="margin-top:24px">
@@ -147,8 +162,10 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
 <script>
 (function(){
   var qs = new URLSearchParams(location.search);
-  var raw = qs.get('subject') || 'web';
-  var ALIAS = {db:'database', web:'programming2'};
+  var raw = String(qs.get('subject') || '').trim().toLowerCase();
+  /* every name a subject is known by, so a link never lands on the wrong subject */
+  var ALIAS = {db:'database', database:'database', web:'programming2', prog2:'programming2', programming2:'programming2',
+               net:'network', network:'network', os:'os', oop:'oop', discrete:'discrete', disc:'discrete'};
   var subj = ALIAS[raw] || raw;                 // key for the page map and topics
   var CSID = ({database:'db', programming2:'web'})[subj] || subj;   // key the catalog uses
   var TOPICS = {
@@ -204,7 +221,27 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
     oop:{en:'OOP (C++)', ar:'البرمجة الكائنية', tone:'--oop', mark:'C++', file:'subject.html'},
     discrete:{en:'Discrete Structure', ar:'الرياضيات المنفصلة', tone:'--disc', mark:'∴', file:'subject.html'}
   };
-  var m = MAP[subj] || MAP.programming2;
+  function showFail(kind){
+    var head, en, ar;
+    if (kind === 'subject') {
+      head = 'Unknown subject';
+      en = 'This page does not know the subject in its link. Open the subject from the list instead.';
+      ar = 'الصفحة مش عارفة المادة اللي في اللينك. افتح المادة من قايمة المواد.';
+    } else {
+      head = 'Could not load';
+      en = 'This page could not load its files. Check your connection, then open it again.';
+      ar = 'الصفحة مش قادرة تحمّل ملفاتها. اتأكد من النت وافتحها تاني.';
+    }
+    var box2 = document.getElementById('files');
+    if (box2) box2.innerHTML = '<p class="bi" style="margin:0;font-size:13px;line-height:24px"><span class="en">' + en + '</span><span class="ar" lang="ar" dir="rtl">' + ar + '</span></p>' +
+      '<p style="margin:10px 0 0"><a class="qlink" href="subject.html"><span class="en">All subjects</span><span class="ar" lang="ar" dir="rtl">كل المواد</span></a> · <a class="qlink" href="index.html"><span class="en">Back to the hub</span><span class="ar" lang="ar" dir="rtl">ارجع للهب</span></a></p>';
+    var cEl2 = document.getElementById('lec-count');
+    if (cEl2) SHL.set(cEl2, '—', '—');
+    if (window.console && console.warn) console.warn('lecture.html: ' + head);
+  }
+  var m = MAP[subj];
+  if (!m) { showFail('subject'); return; }
+  try {
   document.documentElement.style.setProperty('--tone', 'var(' + m.tone + ')');
   document.getElementById('shead').style.setProperty('--tone', 'var(' + m.tone + ')');
   document.getElementById('mark').textContent = m.mark;
@@ -217,6 +254,7 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
   SHL.set(document.getElementById('lec-meta'), m.en + ' · ' + (m.mark) + ' track', m.ar);
 
   // files for this lecture, from the real catalog only
+  if (!window.CATALOG) { showFail('data'); return; }
   var cat = window.CATALOG || [];
   var hits = cat.filter(function(x){ return x.sid === CSID && String(x.ln) === String(lec); });
   hits.sort(function(a,b){ return (a.tEn === 'Summary' ? 0 : 1) - (b.tEn === 'Summary' ? 0 : 1); });
@@ -279,6 +317,7 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
       .then(function(){ paint(true); })
       .catch(function(){ btn.disabled = false; st.textContent = 'Could not save. Try again · معرفش يتحفظ، جرّب تاني'; });
   });
+  } catch (err) { showFail('data'); }
 })();
 </script>
 <script src="hl.js?v=20261220b"></script>
