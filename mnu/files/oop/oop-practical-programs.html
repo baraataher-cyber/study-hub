@@ -1595,6 +1595,13 @@ public:
 void BankAccount::deposit(
      double amount)
 {
+    if (amount &lt;= 0)
+    {
+        cout &lt;&lt;
+             "Error, Amount must be"
+             " more than 0" &lt;&lt; endl;
+        return;
+    }
     balance += amount;
     cout &lt;&lt;
          "The New Balance After"
@@ -1604,6 +1611,13 @@ void BankAccount::deposit(
 void BankAccount::withdraw(
      double amount)
 {
+    if (amount &lt;= 0)
+    {
+        cout &lt;&lt;
+             "Error, Amount must be"
+             " more than 0" &lt;&lt; endl;
+        return;
+    }
     if (balance &gt;= amount)
     {
         balance -= amount;
@@ -3370,11 +3384,18 @@ int main()
     b.notice();
     derived d;
     d.notice();
+
+    // A base pointer to a derived object.
+    // notice() is not virtual, so the type of the pointer decides:
+    // the base version runs even though the object is a derived one.
+    base* p = &amp;d;
+    p-&gt;notice();
     return 0;
 }
 // This is my Base Class
-// This is my Derived Class</pre></div>
-    <p class="note">اللي بيتغير: الرسالة. لو الأوبجكت من الأب بتتنفذ نسخة الأب، ولو من الابن بتتنفذ نسخة الابن — والاختيار بيحصل وقت الكومبايل لأن الدالة مش <code class="i">virtual</code>.</p>
+// This is my Derived Class
+// This is my Base Class   &lt;- the pointer type decided, not the object</pre></div>
+    <p class="note">اللي بيتغير: الرسالة. لو الأوبجكت من الأب بتتنفذ نسخة الأب، ولو من الابن بتتنفذ نسخة الابن — والاختيار بيحصل وقت الكومبايل لأن الدالة مش <code class="i">virtual</code>. وعشان كده النداء من بوينتر نوعه الأب بينفّذ نسخة الأب حتى لو الأوبجكت ابن: دي إعادة تعريف (<span class="bidi">hiding</span>) مش <span class="bidi">virtual dispatch</span>. قارن بالبرنامج 44، هناك نفس النداء من بوينتر أب بينفّذ نسخة الابن لأن الدالة <code class="i">virtual</code>.</p>
   </section>
     <section class="step">
     <h2><span class="no">37</span><span class="bidi">overriding</span> مع نداء دالة الأب بـ <code class="i">stack::</code></h2>
@@ -3410,7 +3431,9 @@ class stack2 : public stack
 public:
     void push(int a)
     {
-        if (top &lt; max)
+        // the base push does ++top before storing,
+        // so the last free slot is max-1, not max
+        if (top &lt; max - 1)
             // base version
             <mark>stack::push(a);</mark>
         else
@@ -3785,6 +3808,8 @@ int main()
     Circle c(10);
     Rectangle r(5, 3);
     <mark>Shape* p;</mark>
+    // same call through a base pointer as program 36,
+    // but area() is virtual, so the object decides
     p = &amp;c;
     p-&gt;show();
     p = &amp;r;

@@ -466,12 +466,22 @@ BankAccount::BankAccount(int accountNumber, string holderName, double balance)
 
 void BankAccount::deposit(double amount)
 {
+	if (amount <= 0)
+	{
+		cout << "Error, Amount must be more than 0" << endl;
+		return;
+	}
 	balance += amount;
 	cout << "The New Balance After Deposit: " << balance << endl;
 }
 
 void BankAccount::withdraw(double amount)
 {
+	if (amount <= 0)
+	{
+		cout << "Error, Amount must be more than 0" << endl;
+		return;
+	}
 	if (balance >= amount)
 	{
 		balance -= amount;
@@ -1393,6 +1403,11 @@ public:
 		cin >> num;
 		cout << "Enter the Denom = ";
 		cin >> denom;
+		while (denom == 0)
+		{
+			cout << "Denom can not be 0, Enter again = ";
+			cin >> denom;
+		}
 	}
 
 	void showFract()
@@ -1427,6 +1442,13 @@ public:
 	Fraction divFract(Fraction f2)
 	{
 		Fraction result;
+		if (f2.num == 0)
+		{
+			cout << "Can not divide by zero" << endl;
+			result.num = 0;
+			result.denom = 1;
+			return result;
+		}
 		result.num = num * f2.denom;
 		result.denom = denom * f2.num;
 		return result;
