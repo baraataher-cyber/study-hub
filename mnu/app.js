@@ -1192,6 +1192,11 @@
           '<button class="btn btn-sm" data-go="web">' + I.code + " " + (ar ? "برمجة الويب العملي" : "Web practical") + "</button>" +
           '<button class="btn btn-sm" data-go="concepts">' + I.book + " HTML &amp; CSS</button>" : "") + "</div>" +
       (s.id === "os" ? osFocusCards(ar) : "") +
+      (s.id === "oop" ? '<a class="card focus-list" href="/study-hub/mnu/files/oop/oop-practical-programs.html">' +
+        '<span class="fl-k">' + (ar ? "العملي · من الـ13 محاضرة" : "THE PRACTICAL · FROM ALL 13 LECTURES") + "</span>" +
+        "<b>" + (ar ? "برامج العملي — 66 برنامج" : "The practical programs — 66 programs") + "</b>" +
+        '<span class="fl-topics">Structures · Classes · Constructors · Inheritance · Polymorphism</span>' +
+        '<span class="fl-go">' + (ar ? "افتح الصفحة ↗" : "Open the page ↗") + "</span></a>" : "") +
       (s.id === "os" ? '<a class="card doc-site" href="https://ali-aahmed.github.io/OperatingSystemsLab/" target="_blank" rel="noopener">' +
         '<span class="ds-k">' + (ar ? "موقع الدكتور" : "THE DOCTOR'S SITE") + "</span>" +
         "<b>" + (ar ? "مراجعة نظم التشغيل — شرح تفاعلي وبنك أسئلة لكل محاضرة" : "Operating Systems review — interactive explainers and a question bank per lecture") + "</b>" +

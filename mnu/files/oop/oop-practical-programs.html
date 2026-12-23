@@ -1,0 +1,3478 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>برامج العملي — البرمجة الكائنية · دافور</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EFF2EB;--card:#FFFFFF;--card2:#F7F9F4;--line:#DDE3D6;--ink:#1F2A24;--ink2:#41514A;--mut:#6C7A70;--green:#3B5B4B;--green2:#2F4A3D;--gsoft:#E4EBE0;--tan:#B98A5A;--r:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Alexandria","DM Sans",system-ui,-apple-system,sans-serif;line-height:1.7;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 64px}
+.back{display:inline-block;text-decoration:none;color:var(--mut);font-size:13px;padding:2px 0 8px}
+.back:hover{color:var(--green2)}
+.kick{display:inline-block;font-size:12px;letter-spacing:.04em;color:var(--mut);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 10px}
+h1{font-size:25px;line-height:1.35;margin:12px 0 6px;font-weight:600}
+.lead{margin:0;color:var(--ink2);font-size:15px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 15px;margin:14px 0 0}
+.step h2{font-size:16.5px;margin:0 0 4px;font-weight:600;display:flex;gap:9px;align-items:baseline;flex-wrap:wrap;line-height:1.45}
+.step h2 .no{flex:0 0 auto;width:23px;height:23px;border-radius:50%;background:var(--gsoft);color:var(--green2);font-family:"DM Sans",sans-serif;font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.step p{margin:0 0 10px;font-size:14.5px;color:var(--ink2)}
+pre{direction:ltr;text-align:left;unicode-bidi:isolate;margin:0;background:#0F1A15;color:#DCE6DF;border-radius:10px;padding:12px 13px;white-space:pre-wrap;word-break:break-word;overflow-x:auto;font-family:"JetBrains Mono",Consolas,monospace;font-size:12.6px;line-height:1.6}
+pre .c{color:#7E9689}
+pre mark{background:#4A3A1C;color:#F4D08A;border-radius:4px;padding:0 3px}
+.note{margin:9px 0 0;font-size:13px;color:var(--mut)}
+.note b{color:var(--green2)}
+code.i{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"JetBrains Mono",Consolas,monospace;font-size:12.6px;background:#0F1A15;color:#DCE6DF;border-radius:5px;padding:0 5px}
+.bidi{direction:ltr;unicode-bidi:isolate}
+/* faces: a .face span leads every .grp heading; data-f picks the expression */
+.face{flex:0 0 auto;width:44px;height:44px;background-repeat:no-repeat;background-position:center;background-size:contain}
+.face[data-f="wave"]{background-image:url("data:image/webp;base64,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")}
+.face[data-f="thinking"]{background-image:url("data:image/webp;base64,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")}
+.face[data-f="determined"]{background-image:url("data:image/webp;base64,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")}
+.face[data-f="laugh"]{background-image:url("data:image/webp;base64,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")}
+.face[data-f="proud"]{background-image:url("data:image/webp;base64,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")}
+.face[data-f="stuck"]{background-image:url("data:image/webp;base64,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")}
+.plain{display:flex;gap:11px;align-items:flex-start}
+.plain .face{width:40px;height:40px;border-radius:50%}
+.plain .txt{flex:1 1 auto;min-width:0}
+.sec{margin:14px 0 0}
+.sec-h{scroll-margin-top:12px;display:flex;gap:11px;align-items:center;width:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:11px 13px;font:inherit;color:var(--ink);text-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sec-h:hover{border-color:#C9D3C2}
+.sec-h:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.sec-t{display:flex;flex-direction:column;gap:1px;flex:1 1 auto;min-width:0}
+.sec-n{font-size:12px;color:var(--mut);font-family:"DM Sans",sans-serif}
+.sec-x{font-size:15.5px;font-weight:600;line-height:1.4}
+.sec-c{flex:0 0 auto;font-size:12px;color:var(--green2);background:var(--gsoft);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.chev{flex:0 0 auto;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid var(--mut);transition:transform .28s ease}
+.sec.on .chev{transform:rotate(180deg)}
+.sec-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.sec-b>.sec-i{overflow:hidden;min-height:0}
+.sec.on .sec-b{grid-template-rows:1fr}
+.sec-tag{flex:0 0 auto;align-self:center;font-size:11px;color:#7A5A33;background:#F3E7D6;border:1px solid #E4D2B8;border-radius:999px;padding:1px 8px;font-family:"DM Sans",sans-serif}
+.said .cnt{font-size:11.5px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:0 7px;margin-inline-start:4px}
+.said{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.said h2{font-size:16px;margin:0 0 8px;font-weight:600}
+.said ul{margin:0;padding-inline-start:18px}
+.said li{font-size:14.3px;color:var(--ink2);margin:0 0 6px}
+.said a{color:var(--green2);text-decoration:none;border-bottom:1px dotted var(--line)}
+.plain{margin-top:16px;padding:12px 14px;border:1px dashed var(--line);border-radius:12px;background:var(--card);font-size:14px;color:var(--ink2)}
+.plain b{color:var(--ink)}
+.warn{margin-top:16px;background:var(--card2);border:1px solid var(--line);border-inline-start:3px solid var(--tan);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--ink2)}
+.warn b{color:var(--ink)}
+footer{margin-top:24px;font-size:12.5px;color:var(--mut);text-align:center;line-height:1.9}
+footer a{color:var(--green2)}
+@media (max-width:520px){h1{font-size:22px}pre{font-size:12px}.step{padding:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="https://baraataher-cyber.github.io/study-hub/mnu/#subject/oop">← دافور</a><br>
+  <span class="kick">البرمجة الكائنية · <span style="direction:ltr;unicode-bidi:isolate">C++</span> · عملي الحد 27 ديسمبر</span>
+  <h1>برامج العملي — من المحاضرات والسكاشن</h1>
+  <p class="lead">كل برنامج ممكن يتطلب منك، من الـ <span style="direction:ltr;unicode-bidi:isolate">12</span> محاضرة بتوعك وبرامج السكشن، من الـ <code class="i">struct</code> لآخر الوراثة. اللي ملوّن في الكود هو اللي بيتغير في السؤال، والكود كله كامل وشغال. كل محاضرة مجموعة لوحدها — اضغط على عنوانها تفتحها وتقفلها.</p>
+
+  <div class="said">
+    <h2>المحاضرات</h2>
+    <ul>
+      <li><a href="#L1">محاضرة 1 · الـ <span class="bidi">struct</span> <span class="cnt">8</span></a></li>
+      <li><a href="#L2">محاضرة 2 · ليه <span class="bidi">OOP</span> أصلاً <span class="cnt">1</span></a></li>
+      <li><a href="#L3">محاضرة 3 · إنشاء كلاس وأوبجكت <span class="cnt">7</span></a></li>
+      <li><a href="#L4">محاضرة 4 · أول <span class="bidi">constructor</span> <span class="cnt">2</span></a></li>
+      <li><a href="#L5">محاضرة 5 · أنواع الـ <span class="bidi">constructors</span> <span class="cnt">7</span></a></li>
+      <li><a href="#L6">محاضرة 6 · الـ <span class="bidi">constructor</span> بره الكلاس <span class="cnt">6</span></a></li>
+      <li><a href="#L89">محاضرات 8–9 · الوراثة <span class="cnt">6</span></a></li>
+      <li><a href="#L10">محاضرة 10 · الوراثة المتعددة <span class="cnt">9</span></a></li>
+      <li><a href="#L11">محاضرة 11 · مصفوفات جوه الكلاس <span class="cnt">9</span></a></li>
+      <li><a href="#L11b">محاضرة 11ب · إعادة تعريف الدوال (<span class="bidi">overriding</span>) <span class="cnt">2</span></a></li>
+      <li><a href="#L12">محاضرة 12 · الـ <span class="bidi">polymorphism</span> <span class="cnt">2</span></a></li>
+      <li><a href="#L13">محاضرة 13 · الـ <span class="bidi">constructors</span> والـ <span class="bidi">destructors</span> في الوراثة <span class="cnt">2</span></a></li>
+      <li><a href="#res">احتياطي · مش في محاضراتك <span class="cnt">5</span></a></li>
+    </ul>
+  </div>
+
+  <div class="plain"><span class="face" data-f="thinking"></span><span class="txt"><b>ملاحظة صغيرة:</b> المحاضرات بتكتب <code class="i">void main()</code> في آخر البرنامج، والكود هنا مكتوب <code class="i">int main()</code> مع <code class="i">return 0;</code> عشان يترجم عندك في <span class="bidi">Visual Studio</span> من أول مرة. ونفس الكلام على المكتبات: هنا <code class="i">#include &lt;cmath&gt;</code> بدل الاسم القديم اللي في السلايدات. نفس الأفكار بالظبط، مفيش حاجة زيادة.</span></div>
+
+    <section class="sec" id="L1">
+    <button class="sec-h" type="button" aria-expanded="true" aria-controls="L1-b"><span class="face" data-f="wave"></span><span class="sec-t"><span class="sec-n">محاضرة 1</span><span class="sec-x">الـ <span class="bidi">struct</span></span></span><span class="sec-c">8 برامج</span><span class="chev" aria-hidden="true"></span></button>
+    <div class="sec-b" id="L1-b"><div class="sec-i">
+    <section class="step">
+    <h2><span class="no">1</span>تاريخ الميلاد — أول <span class="bidi">struct</span></h2>
+    <p>تعريف <code class="i">struct</code> بحقول مختلفة النوع، وتخزين قيم في متغير واحد منها وطباعتها.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+struct date
+{
+    <mark>int day;</mark>
+    <mark>int month;</mark>
+    <mark>int year;</mark>
+};
+
+int main()
+{
+    date mybirthday;              <span class="c">// variable from the struct</span>
+    mybirthday.day = <mark>7</mark>;
+    mybirthday.month = <mark>9</mark>;
+    mybirthday.year = <mark>1982</mark>;
+
+    cout &lt;&lt; mybirthday.day &lt;&lt; "/" &lt;&lt; mybirthday.month
+         &lt;&lt; "/" &lt;&lt; mybirthday.year &lt;&lt; endl;
+    return 0;
+}
+<span class="c">// Output: 7/9/1982</span></pre>
+    <p class="note">اللي بيتغير: اسم الـ <code class="i">struct</code> والحقول والقيم. الشكل ثابت: <code class="i">struct</code> + الاسم + أقواس فيها الحقول + <code class="i">;</code> في الآخر.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">2</span>الثواني لساعات ودقايق — ب <span class="bidi">struct</span></h2>
+    <p>سؤال المحاضرة الأول: تقرا عدد ثواني وتطلعه <code class="i">h:m:s</code> بـ <code class="i">struct</code>.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+struct mytime
+{
+    int h, m, s;
+};
+
+int main()
+{
+    mytime time1;
+    cin &gt;&gt; time1.s;              <span class="c">// 3735</span>
+    time1.m = time1.h = 0;
+
+    while (time1.s &gt;= 60)
+    {
+        time1.m = time1.m + 1;
+        time1.s = time1.s - 60;
+    }
+    while (time1.m &gt;= 60)
+    {
+        time1.h = time1.h + 1;
+        time1.m = time1.m - 60;
+    }
+
+    cout &lt;&lt; time1.h &lt;&lt; ":" &lt;&lt; time1.m &lt;&lt; ":" &lt;&lt; time1.s &lt;&lt; endl;
+    return 0;
+}
+<span class="c">// Input 3735  Output 1:2:15</span></pre>
+    <p class="note">اللي بيتغير: عدد الثواني المدخل. اللوب الأول بيحوّل كل <code class="i">60</code> ثانية لدقيقة، والتاني بيحوّل كل <code class="i">60</code> دقيقة لساعة. الترتيب مهم: الثواني الأول وبعدين الدقايق. (المحاضرة سمّت الـ <code class="i">struct</code> باسم <code class="i">time</code> — سميته <code class="i">mytime</code> لأن الاسم ده بيتعارض مع دالة <code class="i">time</code> اللي جوه <code class="i">&lt;ctime&gt;</code> في الكومبايلرات الجديدة.)</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">3</span>السنتيمتر لقدم وبوصة — ب <span class="bidi">struct</span></h2>
+    <p>نفس فكرة التحويل بوحدات: <code class="i">1 inch = 2.5 cm</code> و<code class="i">1 feet = 12 inch</code>.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+struct d
+{
+    <mark>float c;</mark>
+    <mark>float f;</mark>
+    <mark>float h;</mark>
+};
+
+int main()
+{
+    d a;
+    a.h = 0;
+    cin &gt;&gt; a.c;
+
+    while (a.c &gt;= <mark>2.5</mark>)
+    {
+        a.c = a.c - <mark>2.5</mark>;
+        a.h = a.h + 1;
+    }
+    a.f = 0;
+    while (a.h &gt;= <mark>12</mark>)
+    {
+        a.h = a.h - <mark>12</mark>;
+        a.f = a.f + 1;
+    }
+
+    cout &lt;&lt; "Feet= " &lt;&lt; a.f &lt;&lt; " inch= " &lt;&lt; a.h
+         &lt;&lt; " Centimeters= " &lt;&lt; a.c &lt;&lt; endl;
+    return 0;
+}</pre>
+    <p class="note">اللي بيتغير: الثابت (2.5 أو 12) والوحدة. لازم تحوّل للبوصة الأول وبعدين للقدم، لأن القدم بتتحسب من البوصة.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">4</span><span class="bidi">struct</span> فيها دالة جوه</h2>
+    <p>تعريف <code class="i">struct</code> فيها دالة عضو تطبع بياناتها، ونداء الدالة من <code class="i">main</code>.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+struct Person
+{
+    string first_name;
+    string last_name;
+    int age;
+    float salary;
+
+    <mark>void display_info()</mark>
+    {
+        cout &lt;&lt; "First Name: " &lt;&lt; first_name &lt;&lt; endl;
+        cout &lt;&lt; "Last Name: " &lt;&lt; last_name &lt;&lt; endl;
+        cout &lt;&lt; "Age: " &lt;&lt; age &lt;&lt; endl;
+        cout &lt;&lt; "Salary: " &lt;&lt; salary &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    Person p1;
+    cin &gt;&gt; p1.first_name &gt;&gt; p1.last_name &gt;&gt; p1.age &gt;&gt; p1.salary;
+    p1.display_info();
+    return 0;
+}</pre>
+    <p class="note">اللي بيتغير: الحقول والدالة. دي أول خطوة ناحية الكلاس: <code class="i">struct</code> + دوال = كلاس، والفرق إن الكلاس افتراضيًا <code class="i">private</code>.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">5</span>متغيرين من نفس الـ <span class="bidi">struct</span></h2>
+    <p><code class="i">struct</code> واحدة واتنين متغيرين منها، كل واحد ببياناته.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+struct car
+{
+    string brand;
+    string model;
+    int year;
+} <mark>myCar1, myCar2</mark>;
+
+int main()
+{
+    myCar1.brand = <mark>"BMW"</mark>;
+    myCar1.model = <mark>"X5"</mark>;
+    myCar1.year = <mark>1999</mark>;
+
+    myCar2.brand = <mark>"Ford"</mark>;
+    myCar2.model = <mark>"Mustang"</mark>;
+    myCar2.year = <mark>1969</mark>;
+
+    cout &lt;&lt; myCar1.brand &lt;&lt; " " &lt;&lt; myCar1.model &lt;&lt; " " &lt;&lt; myCar1.year &lt;&lt; "\n";
+    cout &lt;&lt; myCar2.brand &lt;&lt; " " &lt;&lt; myCar2.model &lt;&lt; " " &lt;&lt; myCar2.year &lt;&lt; "\n";
+    return 0;
+}
+<span class="c">// Output: BMW X5 1999 / Ford Mustang 1969</span></pre>
+    <p class="note">اللي بيتغير: عدد المتغيرات وقيمها. المتغيرات ممكن تتعرف مع الـ <code class="i">struct</code> نفسها بفاصلة، أو بعدها بالشكل <code class="i">car myCar1;</code>.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">48</span>برنامج سكشن (1): رقم تليفون بـ <span class="bidi">struct</span><span class="sec-tag">سكشن</span></h2>
+    <p>تعريف <code class="i">struct</code> اسمها <code class="i">Phone</code> بتلات أجزاء نصية، واحدة بقيم جاهزة وواحدة من المستخدم، وطباعة الاتنين.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+struct Phone
+{
+    <mark>string areaCode;</mark>
+    <mark>string exchange;</mark>
+    <mark>string number;</mark>
+};
+
+int main()
+{
+    Phone myNumber = { <mark> "086", "123", "4567" </mark> };
+
+    Phone yourNumber;
+    cout &lt;&lt; "Enter your area code, exchange, and number: \n";
+    cin &gt;&gt; yourNumber.areaCode &gt;&gt; yourNumber.exchange &gt;&gt; yourNumber.number;
+
+    cout &lt;&lt; "My number is (" &lt;&lt; myNumber.areaCode &lt;&lt; ") "
+         &lt;&lt; myNumber.exchange &lt;&lt; "-" &lt;&lt; myNumber.number &lt;&lt; endl;
+    cout &lt;&lt; "Your number is (" &lt;&lt; yourNumber.areaCode &lt;&lt; ") "
+         &lt;&lt; yourNumber.exchange &lt;&lt; "-" &lt;&lt; yourNumber.number &lt;&lt; endl;
+    return 0;
+}
+<span class="c">// My number is (086) 123-4567
+// Your number is (086) 555-1212</span></pre>
+    <p class="note">اللي بيتغير: عدد الأجزاء ونوعها. الحقول هنا <code class="i">string</code> مش <code class="i">int</code> عشان الصفر الأول في <code class="i">086</code> ميتشالش — لو خزنتها <code class="i">int</code> هتظهر <code class="i">86</code>.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">49</span>برنامج سكشن (2): تلات موظفين بـ <span class="bidi">struct</span><span class="sec-tag">سكشن</span></h2>
+    <p>تعريف <code class="i">struct Employee</code> برقم وراتب، وتخزين تلات متغيرات منها وطباعتهم.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+struct Employee
+{
+    <mark>int empNumber;</mark>
+    <mark>float compensation;</mark>
+};
+
+int main()
+{
+    Employee emp1, emp2, emp3;
+
+    cout &lt;&lt; "Enter employee number and compensation for employee 1: ";
+    cin &gt;&gt; emp1.empNumber &gt;&gt; emp1.compensation;
+    cout &lt;&lt; "Enter employee number and compensation for employee 2: ";
+    cin &gt;&gt; emp2.empNumber &gt;&gt; emp2.compensation;
+    cout &lt;&lt; "Enter employee number and compensation for employee 3: ";
+    cin &gt;&gt; emp3.empNumber &gt;&gt; emp3.compensation;
+
+    cout &lt;&lt; "\nEmployee Information:\n";
+    cout &lt;&lt; "Employee 1: Number = " &lt;&lt; emp1.empNumber
+         &lt;&lt; ", Compensation = $" &lt;&lt; emp1.compensation &lt;&lt; endl;
+    cout &lt;&lt; "Employee 2: Number = " &lt;&lt; emp2.empNumber
+         &lt;&lt; ", Compensation = $" &lt;&lt; emp2.compensation &lt;&lt; endl;
+    cout &lt;&lt; "Employee 3: Number = " &lt;&lt; emp3.empNumber
+         &lt;&lt; ", Compensation = $" &lt;&lt; emp3.compensation &lt;&lt; endl;
+    return 0;
+}</pre>
+    <p class="note">اللي بيتغير: عدد الموظفين والحقول. لو العدد كبير، بدل <code class="i">emp1, emp2, emp3</code> اعمل مصفوفة <code class="i">Employee emp[3]</code> ولوب.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">50</span>برنامج سكشن (3): <span class="bidi">struct Time</span> للثواني<span class="sec-tag">سكشن</span></h2>
+    <p>قراية وقت بالساعات والدقايق والثواني، وتحويله لعدد ثواني كلي.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+struct Time
+{
+    <mark>int hours;</mark>
+    <mark>int minutes;</mark>
+    <mark>int seconds;</mark>
+};
+
+int main()
+{
+    Time t1;
+    cout &lt;&lt; "Enter hours: ";
+    cin &gt;&gt; t1.hours;
+    cout &lt;&lt; "Enter minutes: ";
+    cin &gt;&gt; t1.minutes;
+    cout &lt;&lt; "Enter seconds: ";
+    cin &gt;&gt; t1.seconds;
+
+    <mark>long totalsecs = t1.hours * 3600 + t1.minutes * 60 + t1.seconds;</mark>
+
+    cout &lt;&lt; "Total seconds = " &lt;&lt; totalsecs &lt;&lt; endl;
+    return 0;
+}</pre>
+    <p class="note">اللي بيتغير: المعادلة ووحدة الوقت. السطر المهم هو <code class="i">hours*3600 + minutes*60 + seconds</code>. النوع <code class="i">long</code> عشان الرقم يكفي.</p>
+  </section>
+    </div></div>
+  </section>
+
+  <section class="sec" id="L2">
+    <button class="sec-h" type="button" aria-expanded="false" aria-controls="L2-b"><span class="face" data-f="thinking"></span><span class="sec-t"><span class="sec-n">محاضرة 2</span><span class="sec-x">ليه <span class="bidi">OOP</span> أصلاً</span></span><span class="sec-c">برنامج واحد</span><span class="chev" aria-hidden="true"></span></button>
+    <div class="sec-b" id="L2-b"><div class="sec-i">
+    <section class="step">
+    <h2><span class="no">7</span>أوبجكتين من نفس الكلاس</h2>
+    <p>كلاس <code class="i">smallobj</code> بمتغيرين، وأوبجكتين كل واحد بقيمه.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class smallobj
+{
+private:
+    int a, b;
+public:
+    void set_data(int d1, int d2)
+    {
+        a = d1;
+        b = d2;
+    }
+    void show_data()
+    {
+        cout &lt;&lt; "Data are " &lt;&lt; a &lt;&lt; "\t" &lt;&lt; b &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    smallobj <mark>ob1, ob2</mark>;
+    ob1.set_data(<mark>5, 10</mark>);
+    ob2.set_data(<mark>3, 4</mark>);
+    ob1.show_data();
+    ob2.show_data();
+    return 0;
+}
+<span class="c">// Data are 5   10
+// Data are 3   4</span></pre>
+    <p class="note">اللي بيتغير: عدد الأوبجكتس وقيمها. كل أوبجكت ليه نسخة خاصة من <code class="i">a</code> و<code class="i">b</code>، فالقيم مش بتتشارك.</p>
+  </section>
+    </div></div>
+  </section>
+
+  <section class="sec" id="L3">
+    <button class="sec-h" type="button" aria-expanded="false" aria-controls="L3-b"><span class="face" data-f="determined"></span><span class="sec-t"><span class="sec-n">محاضرة 3</span><span class="sec-x">إنشاء كلاس وأوبجكت</span></span><span class="sec-c">7 برامج</span><span class="chev" aria-hidden="true"></span></button>
+    <div class="sec-b" id="L3-b"><div class="sec-i">
+    <section class="step">
+    <h2><span class="no">6</span>أول كلاس: بيانات <span class="bidi">private</span> ودوال <span class="bidi">public</span></h2>
+    <p>كلاس <code class="i">part</code> فيه <code class="i">setpart</code> تاخد تلات قيم و<code class="i">showpart</code> تطبعهم.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class part
+{
+private:
+    <mark>int modelnumber;</mark>
+    <mark>int partnumber;</mark>
+    <mark>float cost;</mark>
+public:
+    void setpart(int mn, int pn, float c)
+    {
+        modelnumber = mn;
+        partnumber = pn;
+        cost = c;
+    }
+    void showpart()
+    {
+        cout &lt;&lt; "Model: " &lt;&lt; modelnumber &lt;&lt; endl;
+        cout &lt;&lt; "Part: " &lt;&lt; partnumber &lt;&lt; endl;
+        cout &lt;&lt; "Cost: " &lt;&lt; cost &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    part part1;
+    part1.setpart(<mark>6244, 329, 55</mark>);
+    part1.showpart();
+    return 0;
+}</pre>
+    <p class="note">اللي بيتغير: أسماء الحقول والدوال. القاعدة: البيانات <code class="i">private</code> والدوال <code class="i">public</code>، والتعامل من بره بالدوال بس.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">8</span>مجموع وحاصل ضرب رقمين</h2>
+    <p>كلاس <code class="i">num</code> بياخد رقمين ويطبع المجموع وحاصل الضرب.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class num
+{
+private:
+    int a, b;
+public:
+    void set_data(int x, int y)
+    {
+        a = x;
+        b = y;
+    }
+    void show_number()
+    {
+        cout &lt;&lt; "the sum of numbers = " &lt;&lt; <mark>a + b</mark> &lt;&lt; endl;
+        cout &lt;&lt; "the multiplication of numbers =" &lt;&lt; <mark>a * b</mark> &lt;&lt; endl;
+    }
+} <mark>num1</mark>;
+
+int main()
+{
+    int n1, n2;
+    cin &gt;&gt; n1 &gt;&gt; n2;
+    num1.set_data(n1, n2);
+    num1.show_number();
+    return 0;
+}
+<span class="c">// Input 5 4  Output: the sum of numbers = 9
+//                 the multiplication of numbers =20</span></pre>
+    <p class="note">اللي بيتغير: العملية جوه <code class="i">show_number</code>. لاحظ إن الأوبجكت <code class="i">num1</code> معمول مع الكلاس نفسها بعد الـ <code class="i">}</code>.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">9</span>مساحة ومحيط الدايرة</h2>
+    <p>كلاس <code class="i">circle</code> بنصف قطر <code class="i">r</code> ودالتين: مساحة ومحيط.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class circle
+{
+private:
+    float r;
+    double area1, circum1;
+public:
+    void area(float r1)
+    {
+        r = r1;
+        area1 = <mark>3.14 * r * r</mark>;
+        cout &lt;&lt; "the area = " &lt;&lt; area1 &lt;&lt; endl;
+    }
+    void circum()
+    {
+        circum1 = <mark>2 * 3.14 * r</mark>;
+        cout &lt;&lt; "circle circum = " &lt;&lt; circum1 &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    circle ob1;
+    float n;
+    cin &gt;&gt; n;
+    ob1.area(n);
+    ob1.circum();
+    return 0;
+}
+<span class="c">// Input 10  Output: the area = 314 / circle circum = 62.8</span></pre>
+    <p class="note">اللي بيتغير: المعادلة. <code class="i">area</code> بتاخد <code class="i">r</code> كباراميتر وتخزنه الأول، عشان <code class="i">circum</code> تلاقيه بعدها من غير ما تاخده تاني.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">10</span>عاملي رقم (<span class="bidi">factorial</span>)</h2>
+    <p>كلاس <code class="i">factorial</code> بيدّي <code class="i">n</code> ويحسب <code class="i">n!</code>.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class factorial
+{
+private:
+    int n;
+public:
+    void set_value(int m)
+    {
+        n = m;
+    }
+    void calculate_fact()
+    {
+        <mark>long long</mark> fact = 1;
+        for (int i = 1; i &lt;= n; i++)
+            fact = fact * i;
+        cout &lt;&lt; "fact= " &lt;&lt; fact &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    factorial ob;
+    ob.set_value(<mark>5</mark>);
+    ob.calculate_fact();
+    return 0;
+}
+<span class="c">// fact= 120</span></pre>
+    <p class="note">اللي بيتغير: قيمة <code class="i">n</code>. استخدمت <code class="i">long long</code> بدل <code class="i">int</code> عشان الأرقام الكبيرة متقلبش. الكومبايلر بتاع المحاضرة بيقبل <code class="i">int</code>، بس الناتج بيبقى غلط بعد <code class="i">12!</code>.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">51</span>برنامج سكشن (4): كلاس <span class="bidi">Car</span> بـ <span class="bidi">accelerate</span> و <span class="bidi">brake</span><span class="sec-tag">سكشن</span></h2>
+    <p>كلاس بياناته <code class="i">public</code> ودواله <code class="i">displayInfo</code> و<code class="i">accelerate</code> و<code class="i">brake</code>، والسرعة متقلش عن صفر.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Car
+{
+public:
+    string brand, model;
+    int year;
+    float speed;
+
+    void displayInfo()
+    {
+        cout &lt;&lt; brand &lt;&lt; endl &lt;&lt; model &lt;&lt; endl &lt;&lt; year &lt;&lt; endl;
+    }
+    float accelerate(float amount)
+    {
+        speed = speed + amount;
+        return speed;
+    }
+    float brake(float amount)
+    {
+        if (speed &gt;= amount)
+            speed -= amount;
+        else
+            speed = 0;
+        return speed;
+    }
+};
+
+int main()
+{
+    Car c1;
+    c1.brand = <mark> "Toyota" </mark>;
+    c1.model = <mark> "Corolla" </mark>;
+    c1.year = <mark> 2022 </mark>;
+    c1.speed = 0;
+
+    c1.displayInfo();
+    cout &lt;&lt; c1.accelerate(<mark>30</mark>) &lt;&lt; endl;
+    cout &lt;&lt; c1.brake(<mark>10</mark>) &lt;&lt; endl;
+    return 0;
+}
+<span class="c">// Toyota / Corolla / 2022
+// 30
+// 20</span></pre>
+    <p class="note">اللي بيتغير: الماركة والقيم. الدوال بترجّع <code class="i">float</code> عشان تطبع الناتج على طول، و<code class="i">brake</code> بتمنع السرعة إنها تبقى بالسالب.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">64</span>برنامج سكشن (20): كلاس <span class="bidi">Fraction</span><span class="sec-tag">سكشن</span></h2>
+    <p>كسر ببسط ومقام، وأربع دوال بتاخد كسر تاني وترجّع الناتج: جمع وطرح وضرب وقسمة.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Fraction
+{
+    <mark>int num, denom;</mark>
+
+public:
+    void getFract()
+    {
+        cout &lt;&lt; "Enter the Num = ";
+        cin &gt;&gt; num;
+        cout &lt;&lt; "Enter the Denom = ";
+        cin &gt;&gt; denom;
+    }
+    void showFract()
+    {
+        cout &lt;&lt; num &lt;&lt; "/" &lt;&lt; denom &lt;&lt; endl;
+    }
+    <mark>Fraction addFract(Fraction f2)</mark>
+    {
+        Fraction result;
+        result.num = <mark>num * f2.denom + denom * f2.num</mark>;
+        result.denom = denom * f2.denom;
+        return result;
+    }
+    Fraction subFract(Fraction f2)
+    {
+        Fraction result;
+        result.num = num * f2.denom - denom * f2.num;
+        result.denom = denom * f2.denom;
+        return result;
+    }
+    Fraction mulFract(Fraction f2)
+    {
+        Fraction result;
+        result.num = num * f2.num;
+        result.denom = denom * f2.denom;
+        return result;
+    }
+    Fraction divFract(Fraction f2)
+    {
+        Fraction result;
+        result.num = num * f2.denom;
+        result.denom = denom * f2.num;
+        return result;
+    }
+};
+
+int main()
+{
+    Fraction f1, f2, result;
+    f1.getFract();
+    f2.getFract();
+
+    cout &lt;&lt; "The Addition = ";
+    result = f1.addFract(f2);
+    result.showFract();
+
+    cout &lt;&lt; "The Subtraction = ";
+    result = f1.subFract(f2);
+    result.showFract();
+
+    cout &lt;&lt; "The Multiplication = ";
+    result = f1.mulFract(f2);
+    result.showFract();
+
+    cout &lt;&lt; "The Division = ";
+    result = f1.divFract(f2);
+    result.showFract();
+    return 0;
+}</pre>
+    <p class="note">اللي بيتغير: المعادلة. الدالة بتاخد كسر من نفس الكلاس، فتقدر توصل لـ <code class="i">f2.num</code> و<code class="i">f2.denom</code> لأن الـ <code class="i">private</code> مفتوح جوه الكلاس.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">65</span>برنامج سكشن (21): <span class="bidi">BankAccount</span> بـ <span class="bidi">transferTo</span><span class="sec-tag">سكشن</span></h2>
+    <p>حسابين، إيداع وسحب، وتحويل من الأول للتاني بدالة بتاخد حساب تاني بالمرجع.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class BankAccount
+{
+private:
+    int accountNumber;
+    string accountHolder;
+    double balance;
+
+public:
+    void openAccount()
+    {
+        cout &lt;&lt; "Enter the Account Number = ";
+        cin &gt;&gt; accountNumber;
+        cout &lt;&lt; "Enter the Account Holder Name = ";
+        cin &gt;&gt; accountHolder;
+        cout &lt;&lt; "Enter the Account Balance = ";
+        cin &gt;&gt; balance;
+    }
+    void displayAccount()
+    {
+        cout &lt;&lt; "Number = " &lt;&lt; accountNumber &lt;&lt; endl;
+        cout &lt;&lt; "Holder = " &lt;&lt; accountHolder &lt;&lt; endl;
+        cout &lt;&lt; "Balance = " &lt;&lt; balance &lt;&lt; endl;
+    }
+    void deposit(double amount)
+    {
+        balance += amount;
+    }
+    void withdraw(double amount)
+    {
+        if ((balance - amount) &lt; 0)
+            cout &lt;&lt; "Error, Not Sufficient" &lt;&lt; endl;
+        else
+            balance -= amount;
+    }
+    <mark>void transferTo(BankAccount &amp;anotherAccount, double amount)</mark>
+    {
+        double temp_balance = balance;
+        withdraw(amount);
+        if (balance != temp_balance)
+            <mark>anotherAccount.deposit(amount);</mark>
+        else
+            cout &lt;&lt; "The Transaction can not be Happen" &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    BankAccount a1, a2;
+    a1.openAccount();
+    a2.openAccount();
+
+    a1.deposit(1000);
+    a1.withdraw(2000);
+    a2.deposit(3000);
+    a2.withdraw(4000);
+
+    a1.transferTo(a2, 5000);
+
+    a1.displayAccount();
+    a2.displayAccount();
+    return 0;
+}</pre>
+    <p class="note">اللي بيتغير: المبالغ. التحويل بيمشي لو السحب نجح — بنقارن الرصيد قبل وبعد. الدالة بتاخد <code class="i">&amp;</code> (مرجع) عشان تعدّل الحساب الأصلي مش نسخة.</p>
+  </section>
+    </div></div>
+  </section>
+
+  <section class="sec" id="L4">
+    <button class="sec-h" type="button" aria-expanded="false" aria-controls="L4-b"><span class="face" data-f="laugh"></span><span class="sec-t"><span class="sec-n">محاضرة 4</span><span class="sec-x">أول <span class="bidi">constructor</span></span></span><span class="sec-c">برنامجين</span><span class="chev" aria-hidden="true"></span></button>
+    <div class="sec-b" id="L4-b"><div class="sec-i">
+    <section class="step">
+    <h2><span class="no">12</span><span class="bidi">constructor</span> بباراميترز</h2>
+    <p>كلاس بياخد قيمتين وقت إنشاء الأوبجكت ويحطهم في <code class="i">a</code> و<code class="i">b</code>.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class myclass
+{
+private:
+    int a, b;
+public:
+    <mark>myclass(int i, int j)</mark>          <span class="c">// same name as the class</span>
+    {
+        a = i;
+        b = j;
+    }
+    void show_data()
+    {
+        cout &lt;&lt; "a= " &lt;&lt; a &lt;&lt; "\t" &lt;&lt; "b= " &lt;&lt; b &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    myclass ob1(<mark>5, 7</mark>);              <span class="c">// constructor runs here</span>
+    ob1.show_data();
+    return 0;
+}
+<span class="c">// a= 5    b= 7</span></pre>
+    <p class="note">اللي بيتغير: عدد الباراميترز. الـ <code class="i">constructor</code> اسمه زي الكلاس بالظبط، من غير نوع إرجاع، وبيتنفذ لوحده لحظة إنشاء الأوبجكت.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">18</span>كلاس <span class="bidi">Time</span> يحوّل الثواني</h2>
+    <p>نفس سؤال الثواني بس بكلاس و<code class="i">constructor</code> بدل <code class="i">struct</code>.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class time1
+{
+private:
+    int s, m, h;
+public:
+    time1(int x)
+    {
+        s = x;
+        h = m = 0;
+        while (s &gt;= 60)
+        {
+            m++;
+            s -= 60;
+        }
+        while (m &gt;= 60)
+        {
+            h++;
+            m -= 60;
+        }
+    }
+    void show_time()
+    {
+        cout &lt;&lt; h &lt;&lt; ":" &lt;&lt; m &lt;&lt; ":" &lt;&lt; s &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    time1 obj(<mark>3776</mark>);
+    obj.show_time();
+    return 0;
+}
+<span class="c">// 1:2:56</span></pre>
+    <p class="note">اللي بيتغير: عدد الثواني. التحويل كله في الـ <code class="i">constructor</code>، فالأوبجكت بيتولد بالقيم جاهزة. خد بالك: لو ناديت تحويل تاني على نفس الأوبجكت من غير ما تحط الثواني من الأول، الناتج بيتلخبط.</p>
+  </section>
+    </div></div>
+  </section>
+
+  <section class="sec" id="L5">
+    <button class="sec-h" type="button" aria-expanded="false" aria-controls="L5-b"><span class="face" data-f="proud"></span><span class="sec-t"><span class="sec-n">محاضرة 5</span><span class="sec-x">أنواع الـ <span class="bidi">constructors</span></span></span><span class="sec-c">7 برامج</span><span class="chev" aria-hidden="true"></span></button>
+    <div class="sec-b" id="L5-b"><div class="sec-i">
+    <section class="step">
+    <h2><span class="no">13</span>اتنين <span class="bidi">constructors:</span> واحد فاضي وواحد بقيم</h2>
+    <p>كلاس <code class="i">Car</code> فيه <code class="i">constructor</code> افتراضي وواحد بياخد البراند والموديل.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Car
+{
+public:
+    string brand;
+    string model;
+
+    <mark>Car()</mark>                           <span class="c">// no parameters</span>
+    {
+        brand = <mark>"Unknown"</mark>;
+        model = <mark>"Unknown"</mark>;
+    }
+    <mark>Car(string b, string m)</mark>          <span class="c">// two parameters</span>
+    {
+        brand = b;
+        model = m;
+    }
+};
+
+int main()
+{
+    Car car1;                        <span class="c">// default one</span>
+    Car car2(<mark>"BMW", "X5"</mark>);
+    Car car3(<mark>"Ford", "Mustang"</mark>);
+
+    cout &lt;&lt; "Car1: " &lt;&lt; car1.brand &lt;&lt; " " &lt;&lt; car1.model &lt;&lt; "\n";
+    cout &lt;&lt; "Car2: " &lt;&lt; car2.brand &lt;&lt; " " &lt;&lt; car2.model &lt;&lt; "\n";
+    cout &lt;&lt; "Car3: " &lt;&lt; car3.brand &lt;&lt; " " &lt;&lt; car3.model &lt;&lt; endl;
+    return 0;
+}
+<span class="c">// Car1: Unknown Unknown
+// Car2: BMW X5
+// Car3: Ford Mustang</span></pre>
+    <p class="note">اللي بيتغير: عدد الـ <code class="i">constructors</code>. الكومبايلر بيختار على حسب الأقواس: <code class="i">Car car1;</code> بينادي الفاضي، و<code class="i">Car car2("BMW","X5");</code> بينادي اللي بقيمتين.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">14</span><span class="bidi">constructor</span> بقيم افتراضية</h2>
+    <p>باراميترز ليها قيم ابتدائية، فيشتغل سواء بعتّ قيم أو لأ.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class myclass
+{
+private:
+    int a, b;
+public:
+    myclass(<mark>int i = 5, int j = 7</mark>)
+    {
+        a = i;
+        b = j;
+    }
+    void show_data()
+    {
+        cout &lt;&lt; "a= " &lt;&lt; a &lt;&lt; "\t" &lt;&lt; "b= " &lt;&lt; b &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    myclass ob1(<mark>15, 70</mark>);
+    ob1.show_data();
+    myclass ob2;                     <span class="c">// takes 5 and 7</span>
+    ob2.show_data();
+    return 0;
+}
+<span class="c">// a= 15   b= 70
+// a= 5    b= 7</span></pre>
+    <p class="note">اللي بيتغير: القيم الافتراضية. القيم الافتراضية بتتكتب في مكان واحد بس — في البروتوتايب لو الـ <code class="i">constructor</code> معرّف بره الكلاس.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">15</span>تلات <span class="bidi">constructors</span> بنفس الاسم وباراميترز مختلفة</h2>
+    <p>سؤال المحاضرة: كلاس <code class="i">counter</code> فيه تلات <code class="i">constructors</code> — واحد <code class="i">int</code> وواحد <code class="i">double</code> وواحد <code class="i">char</code> — وكل واحد بيزوّد 1 ويطبع.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class counter
+{
+private:
+    int i;
+    double d;
+    char c;
+public:
+    counter(<mark>int a</mark>)
+    {
+        i = a;
+        cout &lt;&lt; "i=" &lt;&lt; <mark>++i</mark> &lt;&lt; endl;
+    }
+    counter(<mark>double e</mark>)
+    {
+        d = e;
+        cout &lt;&lt; "d=" &lt;&lt; <mark>++d</mark> &lt;&lt; endl;
+    }
+    counter(<mark>char h</mark>)
+    {
+        c = h;
+        cout &lt;&lt; "c=" &lt;&lt; <mark>++c</mark> &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    counter ob1(5);
+    counter ob2(6.4);
+    counter ob3('a');
+    return 0;
+}
+<span class="c">// i=6
+// d=7.4
+// c=b</span></pre>
+    <p class="note">اللي بيتغير: نوع الباراميتر. <code class="i">++i</code> معناها زوّد الأول وبعدين اطبع، عشان كده طلعت 6 مش 5. وزيادة <code class="i">char</code> بتنقل للحرف اللي بعده في الجدول.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">16</span><span class="bidi">constructor</span> على حسب عدد الأرقام</h2>
+    <p>كلاس <code class="i">Rectangle</code> بتلات <code class="i">constructors</code>: فاضي، وباراميتر واحد (مربع)، واتنين.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Rectangle
+{
+public:
+    int length;
+    int width;
+
+    Rectangle()                      <span class="c">// default</span>
+    {
+        length = 1;
+        width = 1;
+        cout &lt;&lt; "Default constructor called." &lt;&lt; endl;
+    }
+    Rectangle(<mark>int side</mark>)                <span class="c">// square</span>
+    {
+        length = side;
+        width = side;
+        cout &lt;&lt; "Single-parameter constructor called (square)." &lt;&lt; endl;
+    }
+    Rectangle(<mark>int l, int w</mark>)             <span class="c">// rectangle</span>
+    {
+        length = l;
+        width = w;
+        cout &lt;&lt; "Two-parameter constructor called (rectangle)." &lt;&lt; endl;
+    }
+    void displayArea()
+    {
+        cout &lt;&lt; "Area: " &lt;&lt; length * width &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    Rectangle rect1;
+    Rectangle rect2(5);
+    Rectangle rect3(5, 3);
+    rect1.displayArea();
+    rect2.displayArea();
+    rect3.displayArea();
+    return 0;
+}
+<span class="c">// Area: 1
+// Area: 25
+// Area: 15</span></pre>
+    <p class="note">اللي بيتغير: عدد الباراميترز والرسالة. نفس فكرة <span class="bidi">overload</span> بس على الـ <code class="i">constructor</code>، والكومبايلر بيفرّق بينهم بعدد الأرقام ونوعها.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">19</span><span class="bidi">destructor</span> بيطبع رسالة</h2>
+    <p>كلاس <code class="i">triangle</code> فيه <code class="i">constructor</code> يحسب <code class="i">s</code> و<code class="i">destructor</code> يطبع قيم الأضلاع.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+
+class triangle
+{
+private:
+    float a, b, c;
+    double s, area;
+public:
+    triangle(float x, float y, float z)
+    {
+        a = x;
+        b = y;
+        c = z;
+        s = (a + b + c) / 2;
+    }
+    void calc_area()
+    {
+        area = sqrt(s * (s - a) * (s - b) * (s - c));
+        cout &lt;&lt; "area=" &lt;&lt; area &lt;&lt; endl;
+    }
+    <mark>~triangle()</mark>                      <span class="c">// tilde + class name</span>
+    {
+        cout &lt;&lt; "Destructor" &lt;&lt; "\t" &lt;&lt; "a=" &lt;&lt; a
+             &lt;&lt; "\t" &lt;&lt; "b=" &lt;&lt; b &lt;&lt; "\t" &lt;&lt; "c=" &lt;&lt; c &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    float n1, n2, n3;
+    cin &gt;&gt; n1 &gt;&gt; n2 &gt;&gt; n3;
+    triangle ob1(n1, n2, n3);
+    ob1.calc_area();
+    return 0;
+}
+<span class="c">// Input 10 10 10
+// area=43.3013
+// Destructor  a=10  b=10  c=10</span></pre>
+    <p class="note">اللي بيتغير: الرسالة اللي في الـ <code class="i">destructor</code>. اسمه <code class="i">~</code> + اسم الكلاس، من غير باراميترز ومن غير نوع إرجاع، وبيتنفذ لوحده آخر <code class="i">main</code>.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">52</span>برنامج سكشن (5): كلاس <span class="bidi">Product</span><span class="sec-tag">سكشن</span></h2>
+    <p>كلاس بياناته <code class="i">private</code>، <code class="i">constructor</code> بثلاث قيم، و<code class="i">getTotalPrice</code> و<code class="i">displayInfo</code>، ومجموع منتجين.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Product
+{
+    <mark>string productName;</mark>
+    <mark>double price;</mark>
+    <mark>int quantity;</mark>
+
+public:
+    Product(string productName, double price, int quantity)
+    {
+        this-&gt;productName = productName;
+        this-&gt;price = price;
+        this-&gt;quantity = quantity;
+    }
+    double getTotalPrice()
+    {
+        return <mark>price * quantity</mark>;
+    }
+    void displayInfo()
+    {
+        cout &lt;&lt; productName &lt;&lt; endl &lt;&lt; price &lt;&lt; endl
+             &lt;&lt; quantity &lt;&lt; endl &lt;&lt; getTotalPrice() &lt;&lt; endl;
+    }
+    void setProductName(string pn) { productName = pn; }
+    void setPrice(double p) { price = p; }
+    void setQuantity(int q) { quantity = q; }
+};
+
+int main()
+{
+    Product p1(<mark> "productName", 0.0, 0 </mark>);
+    Product p2(<mark> "productName", 0.0, 0 </mark>);
+
+    string pn; double p; int q;
+    cin &gt;&gt; pn; p1.setProductName(pn);
+    cin &gt;&gt; p;  p1.setPrice(p);
+    cin &gt;&gt; q;  p1.setQuantity(q);
+    cin &gt;&gt; pn; p2.setProductName(pn);
+    cin &gt;&gt; p;  p2.setPrice(p);
+    cin &gt;&gt; q;  p2.setQuantity(q);
+
+    double p1p = p1.getTotalPrice();
+    p1.displayInfo();
+    double p2p = p2.getTotalPrice();
+    p2.displayInfo();
+    cout &lt;&lt; "the sum = " &lt;&lt; p1p + p2p &lt;&lt; endl;
+    return 0;
+}</pre>
+    <p class="note">اللي بيتغير: القيم. البيانات <code class="i">private</code> فالقيم بتتحط بالـ <code class="i">constructor</code> وبعدين بالـ <span class="bidi">setters</span> — ده اللي السؤال عايزه.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">53</span>برنامج سكشن (6): كلاس <span class="bidi">Room</span> بقيمة افتراضية<span class="sec-tag">سكشن</span></h2>
+    <p><code class="i">roomType</code> ليه قيمة افتراضية <code class="i">"Standard"</code>، و<code class="i">bookRoom</code> و<code class="i">releaseRoom</code> بيغيّروا حالة الغرفة.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Room
+{
+private:
+    int roomNumber;
+    string roomType;
+    double pricePerNight;
+    bool isAvailable;
+
+public:
+    Room(int roomNumber, double pricePerNight, bool isAvailable,
+         <mark>string roomType = "Standard"</mark>)
+    {
+        this-&gt;roomNumber = roomNumber;
+        this-&gt;pricePerNight = pricePerNight;
+        this-&gt;isAvailable = isAvailable;
+        this-&gt;roomType = roomType;
+    }
+    void bookRoom()
+    {
+        if (isAvailable)
+        {
+            isAvailable = false;
+            cout &lt;&lt; "The Room Booked Successfully\n";
+        }
+        else
+            cout &lt;&lt; "The Room is Occupied and already Booked to someone else.\n";
+    }
+    void releaseRoom()
+    {
+        if (!isAvailable)
+        {
+            isAvailable = true;
+            cout &lt;&lt; "The Room is now Empty and Available to Book it.\n";
+        }
+        else
+            cout &lt;&lt; "The Room is Empty and already Available to Book.\n";
+    }
+    void displayInfo()
+    {
+        cout &lt;&lt; "Room Number: " &lt;&lt; roomNumber &lt;&lt; endl;
+        cout &lt;&lt; "Room Type: " &lt;&lt; roomType &lt;&lt; endl;
+        cout &lt;&lt; "Room Price Per Night: " &lt;&lt; pricePerNight &lt;&lt; endl;
+        cout &lt;&lt; "Room Availability: " &lt;&lt; isAvailable &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    Room r1(<mark>101, 150, true, "Deluxe"</mark>);
+    r1.displayInfo();
+    r1.bookRoom();
+    r1.displayInfo();
+    r1.releaseRoom();
+    r1.displayInfo();
+    return 0;
+}</pre>
+    <p class="note">اللي بيتغير: الرقم والسعر. القيمة الافتراضية <code class="i">"Standard"</code> لازم تكون آخر باراميتر في الـ <code class="i">constructor</code>، ولو مبعتهاش بتتاخد لوحدها.</p>
+  </section>
+    </div></div>
+  </section>
+
+  <section class="sec" id="L6">
+    <button class="sec-h" type="button" aria-expanded="false" aria-controls="L6-b"><span class="face" data-f="stuck"></span><span class="sec-t"><span class="sec-n">محاضرة 6</span><span class="sec-x">الـ <span class="bidi">constructor</span> بره الكلاس</span></span><span class="sec-c">6 برامج</span><span class="chev" aria-hidden="true"></span></button>
+    <div class="sec-b" id="L6-b"><div class="sec-i">
+    <section class="step">
+    <h2><span class="no">11</span>كل الدوال بره الكلاس بـ <code class="i">::</code></h2>
+    <p>كلاس <code class="i">Rectangle</code> وكل دواله معرّفة بره الكلاس — ده اللي الدكتور بيسأل عليه كتير.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Rectangle
+{
+private:
+    double width, height;
+public:
+    void setData(double w, double h);   <span class="c">// prototype only</span>
+    double area();
+    double perimeter();
+};
+
+void Rectangle::setData(double w, double h)
+{
+    width = w;
+    height = h;
+}
+double Rectangle::area()
+{
+    return <mark>width * height</mark>;
+}
+double Rectangle::perimeter()
+{
+    return <mark>2 * (width + height)</mark>;
+}
+
+int main()
+{
+    Rectangle r;
+    r.setData(<mark>5, 3</mark>);
+    cout &lt;&lt; "Area = " &lt;&lt; r.area() &lt;&lt; endl;
+    cout &lt;&lt; "Perimeter = " &lt;&lt; r.perimeter() &lt;&lt; endl;
+    return 0;
+}
+<span class="c">// Area = 15 / Perimeter = 16</span></pre>
+    <p class="note">اللي بيتغير: أسماء الدوال والباراميترز. القاعدة: جوه الكلاس بروتوتايب بس، وبره <code class="i">ClassName::functionName</code>. أي دالة مش بترجّع حاجة نوعها <code class="i">void</code>.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">17</span><span class="bidi">constructor</span> معرّف بره الكلاس</h2>
+    <p>تعريف الـ <code class="i">constructor</code> بره الكلاس بـ <code class="i">::</code> — الشكل اللي الدكتور بيطلبه في السؤال.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class my_class
+{
+public:
+    int x, y;
+    <mark>my_class(int, int);</mark>             <span class="c">// declaration only</span>
+    void show_x_y()
+    {
+        cout &lt;&lt; x &lt;&lt; " " &lt;&lt; y &lt;&lt; endl;
+    }
+};
+
+<mark>my_class::my_class(int a, int b)</mark>      <span class="c">// definition outside</span>
+{
+    x = a;
+    y = b;
+    cout &lt;&lt; "Constructor called" &lt;&lt; endl;
+}
+
+int main()
+{
+    my_class obj(<mark>2, 3</mark>);
+    obj.show_x_y();
+    return 0;
+}
+<span class="c">// Constructor called
+// 2 3</span></pre>
+    <p class="note">اللي بيتغير: اسم الكلاس والدوال. جوه الكلاس: <code class="i">my_class(int, int);</code> وبره: <code class="i">my_class::my_class(int a, int b)</code> — لاحظ إن الأسماء في التعريف بره ممكن تكون مختلفة.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">20</span><span class="bidi">destructor</span> بيفك الذاكرة</h2>
+    <p>كلاس بيحجز مصفوفة بـ <code class="i">new</code> والـ <code class="i">destructor</code> بيفكها بـ <code class="i">delete[]</code>.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class DynamicArray
+{
+private:
+    <mark>int* data;</mark>
+    int size;
+public:
+    DynamicArray(int s)
+    {
+        size = s;
+        data = <mark>new int[s]</mark>;             <span class="c">// allocate</span>
+        cout &lt;&lt; "Array of size " &lt;&lt; size &lt;&lt; " created." &lt;&lt; endl;
+    }
+    ~DynamicArray()
+    {
+        <mark>delete[] data;</mark>              <span class="c">// free</span>
+        cout &lt;&lt; "Array of size " &lt;&lt; size &lt;&lt; " destroyed." &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    DynamicArray arr(<mark>5</mark>);
+    return 0;
+}
+<span class="c">// Array of size 5 created.
+// Array of size 5 destroyed.</span></pre>
+    <p class="note">اللي بيتغير: الحجم. أي <code class="i">new[]</code> لازم يقابله <code class="i">delete[]</code> في الـ <code class="i">destructor</code>، وإلا الذاكرة بتتسرب. (المحاضرة كتبت <code class="i">int data;</code> بدل <code class="i">int* data;</code> — دي غلطة مطبعية، الصح مؤشر.)</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">21</span><span class="bidi">constructor</span> و<span class="bidi">destructor</span> بره الكلاس</h2>
+    <p>الاتنين معرّفين بره الكلاس بـ <code class="i">::</code>، والـ <code class="i">destructor</code> بيفك الذاكرة.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Resource
+{
+private:
+    int* value;
+public:
+    <mark>Resource(int v);</mark>
+    <mark>~Resource();</mark>
+};
+
+Resource::Resource(int v)
+{
+    value = <mark>new int(v)</mark>;
+    cout &lt;&lt; "Resource allocated with value " &lt;&lt; *value &lt;&lt; "\n";
+}
+
+<mark>Resource::~Resource()</mark>
+{
+    <mark>delete value;</mark>
+    cout &lt;&lt; "Resource deallocated." &lt;&lt; endl;
+}
+
+int main()
+{
+    Resource res(10);
+    return 0;
+}
+<span class="c">// Resource allocated with value 10
+// Resource deallocated.</span></pre>
+    <p class="note">اللي بيتغير: اسم الكلاس. الشكل: <code class="i">Resource::Resource(...)</code> للبناء و<code class="i">Resource::~Resource()</code> للهدم. هنا <code class="i">delete</code> من غير أقواس لأن الحجز كان لعنصر واحد.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">46</span>برنامج سكشن (8): <span class="bidi">BankAccount</span><span class="sec-tag">سكشن</span></h2>
+    <p>كلاس حساب بنكي بثلاث بيانات، وكل الدوال — وحتى الـ <code class="i">constructor</code> — معرّفة بره الكلاس بـ <code class="i">::</code>.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class BankAccount
+{
+private:
+    int accountNumber;
+    string holderName;
+    double balance;
+
+public:
+    <mark>BankAccount(int accountNumber, string holderName, double balance);</mark>
+    void deposit(double amount);
+    void withdraw(double amount);
+    void displayInfo();
+};
+
+<mark>BankAccount::BankAccount(int accountNumber, string holderName, double balance)</mark>
+{
+    this-&gt;accountNumber = accountNumber;
+    this-&gt;holderName = holderName;
+    this-&gt;balance = balance;
+}
+void BankAccount::deposit(double amount)
+{
+    balance += amount;
+    cout &lt;&lt; "The New Balance After Deposit: " &lt;&lt; balance &lt;&lt; endl;
+}
+void BankAccount::withdraw(double amount)
+{
+    if (balance &gt;= amount)
+    {
+        balance -= amount;
+        cout &lt;&lt; "The New Balance After Withdraw: " &lt;&lt; balance &lt;&lt; endl;
+    }
+    else
+        cout &lt;&lt; "Error! Insufficient Balance." &lt;&lt; endl;
+}
+void BankAccount::displayInfo()
+{
+    cout &lt;&lt; "The Account Number: " &lt;&lt; accountNumber &lt;&lt; endl;
+    cout &lt;&lt; "The Account Holder: " &lt;&lt; holderName &lt;&lt; endl;
+    cout &lt;&lt; "The Account Balance: " &lt;&lt; balance &lt;&lt; endl;
+}
+
+int main()
+{
+    BankAccount ba(<mark>1010, "Ahmed", 5000</mark>);
+    ba.deposit(<mark>100.50</mark>);
+    ba.withdraw(<mark>1000</mark>);
+    ba.displayInfo();
+    return 0;
+}</pre>
+    <p class="note">اللي بيتغير: المبالغ وشروط التحقق. الـ <code class="i">constructor</code> معرّف بره زي باقي الدوال — ده شرط السؤال. و<code class="i">withdraw</code> بتشيك على الرصيد قبل الخصم.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">54</span>برنامج سكشن (7): كلاس <span class="bidi">Book</span> بدواله بره الكلاس<span class="sec-tag">سكشن</span></h2>
+    <p>الـ <code class="i">constructor</code> وكل الدوال معرّفين بره الكلاس بـ <code class="i">::</code>، والاستعارة بتنقص النسخ.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Book
+{
+private:
+    string title, author;
+    int availableCopies;
+
+public:
+    <mark>Book(string title, string author, int availableCopies);</mark>
+    void borrowBook();
+    void returnBook();
+    void displayInfo();
+};
+
+<mark>Book::Book(string title, string author, int availableCopies)</mark>
+{
+    this-&gt;title = title;
+    this-&gt;author = author;
+    this-&gt;availableCopies = availableCopies;
+}
+void Book::borrowBook()
+{
+    if (availableCopies &gt; 0)
+        availableCopies--;
+    else
+        cout &lt;&lt; "Not Available\n";
+}
+void Book::returnBook()
+{
+    availableCopies++;
+}
+void Book::displayInfo()
+{
+    cout &lt;&lt; "The Book Title: " &lt;&lt; title &lt;&lt; endl;
+    cout &lt;&lt; "The Book Author: " &lt;&lt; author &lt;&lt; endl;
+    cout &lt;&lt; "The Book Available Copies: " &lt;&lt; availableCopies &lt;&lt; endl;
+}
+
+int main()
+{
+    string title, author;
+    int availableCopies;
+    cin &gt;&gt; title &gt;&gt; author &gt;&gt; availableCopies;
+
+    Book b(title, author, availableCopies);
+    b.borrowBook();
+    b.displayInfo();
+    b.returnBook();
+    b.displayInfo();
+    return 0;
+}</pre>
+    <p class="note">اللي بيتغير: أسماء الحقول والدوال. القاعدة: بروتوتايب جوه الكلاس، والتعريف بره بـ <code class="i">ClassName::</code> — والـ <code class="i">constructor</code> برضه.</p>
+  </section>
+    </div></div>
+  </section>
+
+  <section class="sec" id="L89">
+    <button class="sec-h" type="button" aria-expanded="false" aria-controls="L89-b"><span class="face" data-f="wave"></span><span class="sec-t"><span class="sec-n">محاضرات 8–9</span><span class="sec-x">الوراثة</span></span><span class="sec-c">6 برامج</span><span class="chev" aria-hidden="true"></span></button>
+    <div class="sec-b" id="L89-b"><div class="sec-i">
+    <section class="step">
+    <h2><span class="no">25</span>أول وراثة: الابن بياخد دوال الأب</h2>
+    <p><code class="i">derived</code> بيورث من <code class="i">base</code>، فبيقدر ينادي <code class="i">set_data</code> و<code class="i">show_data</code>، وبيضيف دالة <code class="i">show_k</code>.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class base
+{
+private:
+    int i, j;
+public:
+    void set_data(int a, int b)
+    {
+        i = a;
+        j = b;
+    }
+    void show_data()
+    {
+        cout &lt;&lt; i &lt;&lt; "\t" &lt;&lt; j &lt;&lt; endl;
+    }
+};
+
+<mark>class derived : public base</mark>
+{
+private:
+    int k;
+public:
+    derived(int x)
+    {
+        k = x;
+    }
+    void show_k()
+    {
+        cout &lt;&lt; "k=" &lt;&lt; k &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    derived obj(<mark>7</mark>);
+    obj.set_data(<mark>5, 10</mark>);            <span class="c">// inherited function</span>
+    obj.show_data();
+    obj.show_k();
+    return 0;
+}
+<span class="c">// 5    10
+// k=7</span></pre>
+    <p class="note">اللي بيتغير: اسم الأب والابن والدالة الزيادة. <code class="i">i</code> و<code class="i">j</code> <code class="i">private</code> في الأب، فالابن بيوصلهم بالدوال بس مش مباشرة.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">26</span><span class="bidi">protected:</span> الابن يشوف البيانات</h2>
+    <p>نفس المثال بس <code class="i">i</code> و<code class="i">j</code> بقوا <code class="i">protected</code>، فالابن بيحسب <code class="i">k = i * j</code> بنفسه.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class base
+{
+<mark>protected:</mark>
+    int i, j;
+public:
+    void set_data(int a, int b)
+    {
+        i = a;
+        j = b;
+    }
+    void show_data()
+    {
+        cout &lt;&lt; i &lt;&lt; "\t" &lt;&lt; j &lt;&lt; endl;
+    }
+};
+
+class derived : public base
+{
+private:
+    int k;
+public:
+    void calc_k()
+    {
+        <mark>k = i * j;</mark>                <span class="c">// reaches the base data</span>
+    }
+    void show_k()
+    {
+        cout &lt;&lt; "k=" &lt;&lt; k &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    derived obj;
+    int n1, n2;
+    cin &gt;&gt; n1 &gt;&gt; n2;
+    obj.set_data(n1, n2);
+    obj.show_data();
+    obj.calc_k();
+    obj.show_k();
+    return 0;
+}
+<span class="c">// Input 5 10  Output: 5    10 / k=50</span></pre>
+    <p class="note">اللي بيتغير: العملية. <code class="i">private</code> مش بيتشاف من الابن خالص، و<code class="i">protected</code> بيتشاف من الابن ومش من بره. <code class="i">public</code> بيتشاف من الكل.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">27</span>مساحة ومحيط الدايرة بالوراثة</h2>
+    <p>الأب <code class="i">circle</code> بيحسب المساحة، والابن <code class="i">circle1</code> بيحسب المحيط من نفس <code class="i">r</code>.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class circle
+{
+protected:
+    float r;
+    double area, circum;
+public:
+    void calc_area(float x)
+    {
+        r = x;
+        area = <mark>3.14 * r * r</mark>;
+        cout &lt;&lt; "area=" &lt;&lt; area &lt;&lt; endl;
+    }
+};
+
+class circle1 : public circle
+{
+public:
+    void calc_circum()
+    {
+        circum = <mark>2 * 3.14 * r</mark>;
+        cout &lt;&lt; "circum=" &lt;&lt; circum &lt;&lt; "\n";
+    }
+};
+
+int main()
+{
+    circle1 ob1;
+    ob1.calc_area(<mark>5</mark>);
+    ob1.calc_circum();
+    return 0;
+}
+<span class="c">// area=78.5
+// circum=31.4</span></pre>
+    <p class="note">اللي بيتغير: المعادلة. <code class="i">r</code> لازم تكون <code class="i">protected</code> عشان الابن يشوفها، و<code class="i">calc_area</code> بتخزنها عشان الابن يستخدمها بعدها.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">28</span>P = n! / (n-m)! بالوراثة</h2>
+    <p>الأب فيه دالة <code class="i">fact</code> بترجّع قيمة، والابن بيستخدمها مرتين ويطبع <code class="i">p</code>.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class fact1
+{
+protected:
+    float n, m;
+    double p, f;
+public:
+    void set_data(float a, float b)
+    {
+        n = a;
+        m = b;
+    }
+    <mark>double fact(float x)</mark>
+    {
+        f = 1;
+        for (int i = 1; i &lt;= x; i++)
+            f = f * i;
+        <mark>return f;</mark>
+    }
+};
+
+class fact2 : public fact1
+{
+public:
+    void show_fact()
+    {
+        <mark>p = fact(n) / fact(n - m);</mark>
+        cout &lt;&lt; "p=" &lt;&lt; p &lt;&lt; "\n";
+    }
+};
+
+int main()
+{
+    fact2 ob1;
+    ob1.set_data(<mark>5, 3</mark>);
+    ob1.show_fact();
+    return 0;
+}
+<span class="c">// p=60</span></pre>
+    <p class="note">اللي بيتغير: القيم <code class="i">n</code> و<code class="i">m</code>. الفرق المهم عن الأمثلة اللي قبلها: دالة الأب بترجّع قيمة (<code class="i">return f;</code>) عشان الابن يستخدمها في الحساب، مش بتطبع بس.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">60</span>برنامج سكشن (15): <span class="bidi">Person</span> و <span class="bidi">Student</span><span class="sec-tag">سكشن</span></h2>
+    <p>الأب <code class="i">Person</code> بـ <code class="i">name</code> و<code class="i">age</code> تحت <code class="i">protected</code>، والابن بيضيف رقم جامعي و<code class="i">gpa</code>.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Person
+{
+<mark>protected:</mark>
+    string name;
+    int age;
+
+public:
+    Person(string name, int age)
+    {
+        this-&gt;name = name;
+        this-&gt;age = age;
+    }
+    void displayPersonInfo()
+    {
+        cout &lt;&lt; name &lt;&lt; endl &lt;&lt; age &lt;&lt; endl;
+    }
+};
+
+class Student : public Person
+{
+private:
+    int studentID;
+    double gpa;
+
+public:
+    <mark>Student(string nm, int ag, int studentID, double gpa) : Person(nm, ag)</mark>
+    {
+        this-&gt;studentID = studentID;
+        this-&gt;gpa = gpa;
+    }
+    void displayStudentInfo()
+    {
+        <mark>displayPersonInfo();</mark>
+        cout &lt;&lt; studentID &lt;&lt; endl &lt;&lt; gpa &lt;&lt; endl;
+    }
+    void study()
+    {
+        cout &lt;&lt; "Student is studying ...\n";
+    }
+};
+
+int main()
+{
+    Student st(<mark> "Ahmed", 20, 123, 2.9 </mark>);
+    st.displayStudentInfo();
+    st.study();
+    return 0;
+}</pre>
+    <p class="note">اللي بيتغير: الحقول والقيم. السطر المهم: <code class="i">: Person(nm, ag)</code> بينادي <code class="i">constructor</code> الأب، و<code class="i">displayPersonInfo()</code> بتتنادي جوه الابن عادي.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">62</span>برنامج سكشن (18): <span class="bidi">Circle</span> و <span class="bidi">Cylinder</span> بوراثة <span class="bidi">private</span><span class="sec-tag">سكشن</span></h2>
+    <p>الأب <code class="i">Circle</code> بإحداثيات ونصف قطر، والابن <code class="i">Cylinder</code> بيورث <code class="i">private</code> ويعيد تعريف <code class="i">showData</code>.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Circle
+{
+private:
+    int x, y;
+    double r;
+
+public:
+    Circle(int x, int y, double r)
+    {
+        this-&gt;x = x;
+        this-&gt;y = y;
+        this-&gt;r = r;
+    }
+    void showData()
+    {
+        cout &lt;&lt; "X = " &lt;&lt; x &lt;&lt; endl &lt;&lt; "Y = " &lt;&lt; y &lt;&lt; endl &lt;&lt; "R = " &lt;&lt; r &lt;&lt; endl;
+    }
+    void getAreaCircle()
+    {
+        double area = <mark>3.14 * r * r</mark>;
+        cout &lt;&lt; "The Area of Circle = " &lt;&lt; area &lt;&lt; endl;
+    }
+    double getR()
+    {
+        return r;
+    }
+};
+
+<mark>class Cylinder : private Circle</mark>
+{
+private:
+    double h;
+
+public:
+    Cylinder(int x, int y, double r, double h) : Circle(x, y, r)
+    {
+        this-&gt;h = h;
+    }
+    void showData()
+    {
+        <mark>Circle::showData();</mark>
+        cout &lt;&lt; "H = " &lt;&lt; h &lt;&lt; endl;
+    }
+    void getAreaCylinder()
+    {
+        double area = (2 * 3.14 * getR() * getR()) + (2 * 3.14 * getR() * h);
+        cout &lt;&lt; "The Area of Cylinder = " &lt;&lt; area &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    int N;
+    cout &lt;&lt; "Enter N = ";
+    cin &gt;&gt; N;
+
+    for (int i = 1; i &lt;= N; i++)
+    {
+        string choice;
+        cout &lt;&lt; "Enter Choice: circle OR cylinder = ";
+        cin &gt;&gt; choice;
+
+        int x, y;
+        double r, h;
+        cin &gt;&gt; x &gt;&gt; y &gt;&gt; r;
+
+        if (choice == "circle")
+        {
+            Circle cr(x, y, r);
+            cr.showData();
+            cr.getAreaCircle();
+        }
+        else if (choice == "cylinder")
+        {
+            cin &gt;&gt; h;
+            Cylinder cy(x, y, r, h);
+            cy.showData();
+            cy.getAreaCylinder();
+        }
+        else
+            cout &lt;&lt; "Error!\n";
+    }
+    return 0;
+}</pre>
+    <p class="note">اللي بيتغير: المعادلة والاختيار. الوراثة <code class="i">private</code> فدوال الأب مش بتظهر من بره، والابن بينادي نسخة الأب بـ <code class="i">Circle::showData()</code>.</p>
+  </section>
+    </div></div>
+  </section>
+
+  <section class="sec" id="L10">
+    <button class="sec-h" type="button" aria-expanded="false" aria-controls="L10-b"><span class="face" data-f="thinking"></span><span class="sec-t"><span class="sec-n">محاضرة 10</span><span class="sec-x">الوراثة المتعددة</span></span><span class="sec-c">9 برامج</span><span class="chev" aria-hidden="true"></span></button>
+    <div class="sec-b" id="L10-b"><div class="sec-i">
+    <section class="step">
+    <h2><span class="no">29</span>وراثة متعددة: الأب والأم والابن</h2>
+    <p><code class="i">Child</code> بيورث من <code class="i">Father</code> و<code class="i">Mother</code>، والـ <code class="i">constructors</code> بتتنفذ بالترتيب.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Father
+{
+public:
+    Father()
+    {
+        cout &lt;&lt; "Father's constructor called" &lt;&lt; endl;
+    }
+};
+
+class Mother
+{
+public:
+    Mother()
+    {
+        cout &lt;&lt; "Mother's constructor called" &lt;&lt; endl;
+    }
+};
+
+<mark>class Child : public Father, public Mother</mark>
+{
+public:
+    Child()
+    {
+        cout &lt;&lt; "Child's constructor called" &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    Child c;
+    return 0;
+}
+<span class="c">// Father's constructor called
+// Mother's constructor called
+// Child's constructor called</span></pre>
+    <p class="note">اللي بيتغير: عدد الآباء. الترتيب على ترتيب الكتابة في سطر الوراثة: <code class="i">Father</code> ثم <code class="i">Mother</code> ثم <code class="i">Child</code>. لو عكستهم في السطر بيتعكس الناتج.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">30</span>وراثة متعددة: قيمة من كل أب</h2>
+    <p><code class="i">drived</code> بيورث <code class="i">x</code> من <code class="i">base1</code> و<code class="i">y</code> من <code class="i">base2</code>، ودالة واحدة تحط الاتنين.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class base1
+{
+protected:
+    int x;
+public:
+    void showx()
+    {
+        cout &lt;&lt; "x=" &lt;&lt; x &lt;&lt; endl;
+    }
+};
+
+class base2
+{
+protected:
+    int y;
+public:
+    void showy()
+    {
+        cout &lt;&lt; "y=" &lt;&lt; y &lt;&lt; endl;
+    }
+};
+
+class drived : public base1, public base2
+{
+public:
+    void set_data(int a, int b)
+    {
+        <mark>x = a;</mark>
+        <mark>y = b;</mark>
+    }
+};
+
+int main()
+{
+    drived obj;
+    obj.set_data(<mark>5, 10</mark>);
+    obj.showx();
+    obj.showy();
+    return 0;
+}
+<span class="c">// x=5
+// y=10</span></pre>
+    <p class="note">اللي بيتغير: عدد الآباء وأسماؤهم. كل أب بيدّي دالة طباعة، والابن بيكتب في بياناتهم من دالة واحدة.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">31</span>مساحة ومحيط من أبوين مختلفين</h2>
+    <p>كل أب فيه دالة، والابن بيدّي القيمة للاتنين بسطر واحد.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class circle
+{
+protected:
+    float r;
+    double area;
+public:
+    void show_area()
+    {
+        area = <mark>r * r * 3.14</mark>;
+        cout &lt;&lt; "the area=" &lt;&lt; area &lt;&lt; endl;
+    }
+};
+
+class circum
+{
+protected:
+    float r1;
+    double circum1;
+public:
+    void show_circum()
+    {
+        circum1 = <mark>2 * 3.14 * r1</mark>;
+        cout &lt;&lt; "the circum=" &lt;&lt; circum1 &lt;&lt; endl;
+    }
+};
+
+class derived : public circle, public circum
+{
+public:
+    void set_data(float x)
+    {
+        <mark>r = r1 = x;</mark>
+    }
+};
+
+int main()
+{
+    derived obj;
+    obj.set_data(<mark>10</mark>);
+    obj.show_area();
+    obj.show_circum();
+    return 0;
+}
+<span class="c">// the area=314
+// the circum=62.8</span></pre>
+    <p class="note">اللي بيتغير: المعادلات. كل أب ليه متغيره الخاص (<code class="i">r</code> و<code class="i">r1</code>) لأن الاتنين مش متورثين من بعض، فالسطر <code class="i">r = r1 = x;</code> بيغذي الاتنين مرة واحدة.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">32</span>وراثة متعددة المستويات</h2>
+    <p><code class="i">Car</code> بيورث من <code class="i">FourWheeler</code> اللي بيورث من <code class="i">Vehicle</code> — سلسلة.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Vehicle
+{
+public:
+    Vehicle()
+    {
+        cout &lt;&lt; "This is a Vehicle" &lt;&lt; endl;
+    }
+};
+
+class FourWheeler : public Vehicle
+{
+public:
+    FourWheeler()
+    {
+        cout &lt;&lt; "4 Wheeler Vehicles" &lt;&lt; endl;
+    }
+};
+
+<mark>class Car : public FourWheeler</mark>
+{
+public:
+    Car()
+    {
+        cout &lt;&lt; "This 4 Wheeler Vehicle is a Car" &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    Car obj;
+    return 0;
+}
+<span class="c">// This is a Vehicle
+// 4 Wheeler Vehicles
+// This 4 Wheeler Vehicle is a Car</span></pre>
+    <p class="note">اللي بيتغير: عدد المستويات وأسماء الكلاسات. الـ <code class="i">constructors</code> بتتنفذ من فوق لتحت: الجد الأول ثم الأب ثم الابن.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">33</span>وراثة هرمية: كل حيوان بيكلم بطريقته</h2>
+    <p>أب واحد <code class="i">Animal</code> وتلات أبناء، وكل ابن بيعيد تعريف <code class="i">sound</code>.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Animal
+{
+public:
+    void sound()
+    {
+        cout &lt;&lt; "Animal makes a sound" &lt;&lt; endl;
+    }
+};
+
+class Dog : public Animal
+{
+public:
+    void sound()
+    {
+        cout &lt;&lt; <mark>"Dog barks"</mark> &lt;&lt; endl;
+    }
+};
+
+class Cat : public Animal
+{
+public:
+    void sound()
+    {
+        cout &lt;&lt; <mark>"Cat meows"</mark> &lt;&lt; endl;
+    }
+};
+
+class Cow : public Animal
+{
+public:
+    void sound()
+    {
+        cout &lt;&lt; <mark>"Cow moos"</mark> &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    Dog d;
+    d.sound();
+    Cat c;
+    c.sound();
+    Cow co;
+    co.sound();
+    return 0;
+}
+<span class="c">// Dog barks
+// Cat meows
+// Cow moos</span></pre>
+    <p class="note">اللي بيتغير: عدد الأبناء والرسايل. الدالة اللي بتتنفذ هي بتاعة الكلاس اللي عملت منه الأوبجكت، لأن كل ابن بيعيد تعريف <code class="i">sound</code> بنفس الاسم.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">34</span>وراثة هجينة: سلسلة + متعددة مع بعض</h2>
+    <p><code class="i">SportsCar</code> بيورث من <code class="i">Car</code> (سلسلة) ومن <code class="i">Sports</code> (متعددة) في نفس السطر.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Vehicle
+{
+public:
+    Vehicle()
+    {
+        cout &lt;&lt; "This is a Vehicle" &lt;&lt; endl;
+    }
+};
+
+class Car : public Vehicle
+{
+public:
+    Car()
+    {
+        cout &lt;&lt; "This is a Car" &lt;&lt; endl;
+    }
+};
+
+class Sports
+{
+public:
+    Sports()
+    {
+        cout &lt;&lt; "This is a Sports category" &lt;&lt; endl;
+    }
+};
+
+<mark>class SportsCar : public Car, public Sports</mark>
+{
+public:
+    SportsCar()
+    {
+        cout &lt;&lt; "This is a SportsCar" &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    SportsCar myObj;
+    return 0;
+}
+<span class="c">// This is a Vehicle
+// This is a Car
+// This is a Sports category
+// This is a SportsCar</span></pre>
+    <p class="note">اللي بيتغير: الكلاسات. الترتيب: <code class="i">Vehicle</code> ثم <code class="i">Car</code> ثم <code class="i">Sports</code> ثم <code class="i">SportsCar</code> — سلسلة <code class="i">Car</code> الأول، وبعدين الأب التاني، وبعدين الابن.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">35</span>برنامج سكشن (16): <span class="bidi">Employee</span> و <span class="bidi">Manager</span> و <span class="bidi">Director</span><span class="sec-tag">سكشن</span></h2>
+    <p>الأب <code class="i">Employee</code> بـ <code class="i">empID</code> و<code class="i">salary</code> تحت <code class="i">protected</code>، والابن <code class="i">Manager</code> بيضيف <code class="i">department</code>، وابن الابن <code class="i">Director</code> بيضيف الشركة.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Employee
+{
+<mark>protected:</mark>
+    int empID;
+    double salary;
+
+public:
+    Employee(int id, double sal)
+    {
+        empID = id;
+        salary = sal;
+    }
+    void showEmployeeDetails()
+    {
+        cout &lt;&lt; "Employee ID: " &lt;&lt; empID &lt;&lt; endl;
+        cout &lt;&lt; "Salary: " &lt;&lt; salary &lt;&lt; endl;
+    }
+};
+
+class Manager : public Employee
+{
+private:
+    string department;
+
+public:
+    <mark>Manager(int id, double sal, string dep) : Employee(id, sal)</mark>
+    {
+        department = dep;
+    }
+    void showManagerDetails()
+    {
+        <mark>showEmployeeDetails();</mark>      <span class="c">// base function</span>
+        cout &lt;&lt; "Department: " &lt;&lt; department &lt;&lt; endl;
+    }
+    void assignTask()
+    {
+        cout &lt;&lt; "Manager is assigning tasks..." &lt;&lt; endl;
+    }
+};
+
+class Director : public Manager
+{
+private:
+    string companyName;
+
+public:
+    Director(int id, double sal, string dep, string comp) : Manager(id, sal, dep)
+    {
+        companyName = comp;
+    }
+    void showDirectorDetails()
+    {
+        showManagerDetails();
+        cout &lt;&lt; "Company: " &lt;&lt; companyName &lt;&lt; endl;
+    }
+    void makeStrategicDecision()
+    {
+        cout &lt;&lt; "Director is making strategic decisions..." &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    Director d(<mark>1, 5000, "IT", "Minya Tech"</mark>);
+    d.showDirectorDetails();
+    d.assignTask();
+    d.makeStrategicDecision();
+    return 0;
+}
+<span class="c">// Employee ID: 1
+// Salary: 5000
+// Department: IT
+// Company: Minya Tech
+// Manager is assigning tasks...
+// Director is making strategic decisions...</span></pre>
+    <p class="note">اللي بيتغير: الحقول الزيادة والدوال. كل مستوى بينادي <code class="i">constructor</code> اللي فوقه في الـ <span class="bidi">initializer list</span>. أهم سطر في السؤال: <code class="i">Manager(int id, double sal, string dep) : Employee(id, sal)</code> — الجزء اللي بعد النقطتين بينادي <code class="i">constructor</code> الأب، ومن غيره مش هيعرف يبنيه.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">61</span>برنامج سكشن (17): <span class="bidi">Engine</span> و <span class="bidi">Wheels</span> في <span class="bidi">Car</span><span class="sec-tag">سكشن</span></h2>
+    <p>وراثة متعددة: <code class="i">Car</code> بيورث من <code class="i">Engine</code> و<code class="i">Wheels</code>، و<code class="i">drive</code> بتنادي دوال الاتنين.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Engine
+{
+protected:
+    int horsePower;
+
+public:
+    Engine(int horsePower)
+    {
+        this-&gt;horsePower = horsePower;
+    }
+    void startEngine()
+    {
+        cout &lt;&lt; "Engine started with " &lt;&lt; horsePower &lt;&lt; " HP." &lt;&lt; endl;
+    }
+};
+
+class Wheels
+{
+private:
+    int numWheels;
+
+public:
+    Wheels(int numWheels)
+    {
+        this-&gt;numWheels = numWheels;
+    }
+    void rotateWheels()
+    {
+        cout &lt;&lt; "Wheels rotating: " &lt;&lt; numWheels &lt;&lt; " wheels." &lt;&lt; endl;
+    }
+    int getNumWheels()
+    {
+        return numWheels;
+    }
+};
+
+<mark>class Car : public Engine, public Wheels</mark>
+{
+private:
+    string brand;
+
+public:
+    <mark>Car(int horsePower, int numWheels, string brand) :
+        Engine(horsePower), Wheels(numWheels)</mark>
+    {
+        this-&gt;brand = brand;
+    }
+    void displayCarDetails()
+    {
+        cout &lt;&lt; horsePower &lt;&lt; endl &lt;&lt; <mark>getNumWheels()</mark> &lt;&lt; endl &lt;&lt; brand &lt;&lt; endl;
+    }
+    void drive()
+    {
+        startEngine();
+        rotateWheels();
+        cout &lt;&lt; "Car is driving ...\n";
+    }
+};
+
+int main()
+{
+    Car c(<mark>1650, 4, "BMW"</mark>);
+    c.displayCarDetails();
+    c.drive();
+    return 0;
+}</pre>
+    <p class="note">اللي بيتغير: القيم وعدد العجل. <code class="i">numWheels</code> <code class="i">private</code> في <code class="i">Wheels</code> فمش بيتشاف من <code class="i">Car</code>، عشان كده فيه <code class="i">getNumWheels()</code>.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">66</span>برنامج سكشن (22): <span class="bidi">Clock</span> و <span class="bidi">Calendar</span> في <span class="bidi">Clock_Calendar</span><span class="sec-tag">سكشن</span></h2>
+    <p>أبوين: وقت وتاريخ، والابن بيورث الاتنين وبيعيد تعريف <code class="i">showData</code>، والمصفوفة بتحفظ المواعيد.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Clock
+{
+    int hr;
+    int min;
+    bool is_pm;
+
+public:
+    Clock(int hr = 0, int min = 0, bool is_pm = 0)
+    {
+        this-&gt;hr = hr;
+        this-&gt;min = min;
+        this-&gt;is_pm = is_pm;
+    }
+    void getData()
+    {
+        cout &lt;&lt; "Enter the Hours (1 - 12): ";
+        cin &gt;&gt; hr;
+        cout &lt;&lt; "Enter the Minuts (0 - 59): ";
+        cin &gt;&gt; min;
+        cout &lt;&lt; "Enter 0 for AM OR 1 for PM: ";
+        cin &gt;&gt; is_pm;
+    }
+    void showData()
+    {
+        if (hr &lt; 10) cout &lt;&lt; "0";
+        cout &lt;&lt; hr &lt;&lt; ":";
+        if (min &lt; 10) cout &lt;&lt; "0";
+        cout &lt;&lt; min;
+        if (is_pm) cout &lt;&lt; " PM";
+        else cout &lt;&lt; " AM";
+    }
+};
+
+class Calendar
+{
+    int day;
+    int month;
+    int year;
+
+public:
+    Calendar(int day = 1, int month = 1, int year = 2000)
+    {
+        this-&gt;day = day;
+        this-&gt;month = month;
+        this-&gt;year = year;
+    }
+    void getData()
+    {
+        cout &lt;&lt; "Enter the Day: ";
+        cin &gt;&gt; day;
+        cout &lt;&lt; "Enter the Month: ";
+        cin &gt;&gt; month;
+        cout &lt;&lt; "Enter the Year: ";
+        cin &gt;&gt; year;
+    }
+    void showData()
+    {
+        if (day &lt; 10) cout &lt;&lt; "0";
+        cout &lt;&lt; day &lt;&lt; "/";
+        if (month &lt; 10) cout &lt;&lt; "0";
+        cout &lt;&lt; month &lt;&lt; "/";
+        cout &lt;&lt; year;
+    }
+};
+
+<mark>class Clock_Calendar : public Clock, public Calendar</mark>
+{
+public:
+    Clock_Calendar(int hr = 0, int min = 0, bool is_pm = 0,
+                   int day = 1, int month = 1, int year = 2000) :
+        <mark>Clock(hr, min, is_pm), Calendar(day, month, year)</mark> { }
+
+    void getData()
+    {
+        Calendar::getData();
+        Clock::getData();
+    }
+    void showData()
+    {
+        <mark>Calendar::showData();</mark>
+        cout &lt;&lt; " at ";
+        Clock::showData();
+        cout &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    const int SIZE = 5;
+    <mark>Clock_Calendar appointments[SIZE];</mark>
+    int n;
+    cout &lt;&lt; "How many Appointments? (Max " &lt;&lt; SIZE &lt;&lt; "): ";
+    cin &gt;&gt; n;
+    if (n &gt; SIZE) n = SIZE;
+
+    for (int i = 0; i &lt; n; i++)
+    {
+        cout &lt;&lt; "Appointment #" &lt;&lt; (i + 1) &lt;&lt; ":\n";
+        appointments[i].getData();
+    }
+
+    cout &lt;&lt; "\nAll Scheduled Appointments:\n";
+    for (int i = 0; i &lt; n; i++)
+    {
+        cout &lt;&lt; "Appointment #" &lt;&lt; (i + 1) &lt;&lt; ": ";
+        appointments[i].showData();
+    }
+    return 0;
+}</pre>
+    <p class="note">اللي بيتغير: عدد المواعيد. المصفوفة محتاجة <code class="i">constructor</code> افتراضي، عشان كده كل الباراميترز ليها قيم ابتدائية. والدالة المعادة بتحدد تنادي أي أب بـ <code class="i">Clock::</code> أو <code class="i">Calendar::</code>.</p>
+  </section>
+    </div></div>
+  </section>
+
+  <section class="sec" id="L11">
+    <button class="sec-h" type="button" aria-expanded="false" aria-controls="L11-b"><span class="face" data-f="determined"></span><span class="sec-t"><span class="sec-n">محاضرة 11</span><span class="sec-x">مصفوفات جوه الكلاس</span></span><span class="sec-c">9 برامج</span><span class="chev" aria-hidden="true"></span></button>
+    <div class="sec-b" id="L11-b"><div class="sec-i">
+    <section class="step">
+    <h2><span class="no">22</span>مصفوفة كعضو: مجموع الدرجات</h2>
+    <p>كلاس <code class="i">student</code> فيه <code class="i">marks[5]</code>، دالة تقرا الدرجات ودالة تجمعهم.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+<mark>const int size = 5;</mark>
+
+class student
+{
+private:
+    int roll_no;
+    <mark>int marks[size];</mark>
+public:
+    void getdata();
+    void tot_marks();
+};
+
+void student::getdata()
+{
+    cin &gt;&gt; roll_no;
+    for (int i = 0; i &lt; size; i++)
+    {
+        cout &lt;&lt; "Enter marks in subject" &lt;&lt; (i + 1) &lt;&lt; ": ";
+        cin &gt;&gt; marks[i];
+    }
+}
+
+void student::tot_marks()
+{
+    int total = 0;
+    for (int i = 0; i &lt; size; i++)
+        <mark>total += marks[i];</mark>
+    cout &lt;&lt; "\nTotal marks " &lt;&lt; total &lt;&lt; endl;
+}
+
+int main()
+{
+    student stu;
+    stu.getdata();
+    stu.tot_marks();
+    return 0;
+}</pre>
+    <p class="note">اللي بيتغير: حجم المصفوفة. الحجم لازم يكون ثابت معروف وقت الكومبايل — عشان كده <code class="i">const int size = 5;</code> بره الكلاس. لو السؤال عايز متوسط، اقسم على <code class="i">size</code> بـ <code class="i">double</code>.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">23</span><span class="bidi">Stack:</span> <span class="bidi">push</span> و <span class="bidi">pop</span></h2>
+    <p>كلاس <code class="i">stack</code> بمصفوفة و<code class="i">top</code>: <code class="i">push</code> بيحط و<code class="i">pop</code> بيطلع.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+<mark>#define max 100</mark>
+
+class stack
+{
+private:
+    int st[max];
+    int top;
+public:
+    stack()
+    {
+        <mark>top = 0;</mark>
+    }
+    void push(int a)
+    {
+        <mark>st[++top] = a;</mark>
+    }
+    int pop()
+    {
+        <mark>return st[top--];</mark>
+    }
+};
+
+int main()
+{
+    stack s1;
+    s1.push(11);
+    s1.push(22);
+    cout &lt;&lt; "1:" &lt;&lt; s1.pop() &lt;&lt; endl;
+    cout &lt;&lt; "2:" &lt;&lt; s1.pop() &lt;&lt; endl;
+    s1.push(33);
+    s1.push(44);
+    cout &lt;&lt; "3:" &lt;&lt; s1.pop() &lt;&lt; endl;
+    cout &lt;&lt; "4:" &lt;&lt; s1.pop() &lt;&lt; endl;
+    return 0;
+}
+<span class="c">// 1:22   2:11   3:44   4:33</span></pre>
+    <p class="note">اللي بيتغير: الأرقام وعدد العناصر. آخر واحد داخل أول واحد خارج. الـ <code class="i">top</code> بيبدأ من صفر عشان كده <code class="i">++top</code> قبل التخزين و<code class="i">top--</code> بعد القراية.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">24</span>مصفوفة من الأوبجكتس</h2>
+    <p>تلات أوبجكتس من نفس الكلاس في مصفوفة، وكل واحد ببياناته، وبعدين لوب يطبعهم.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Student
+{
+private:
+    string name;
+    int grade;
+public:
+    void set_data(string n, int g)
+    {
+        name = n;
+        grade = g;
+    }
+    void show_data()
+    {
+        cout &lt;&lt; name &lt;&lt; " : " &lt;&lt; grade &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    <mark>Student s[3];</mark>                    <span class="c">// array of objects</span>
+    s[0].set_data(<mark>"Ali", 80</mark>);
+    s[1].set_data(<mark>"Mona", 90</mark>);
+    s[2].set_data(<mark>"Omar", 70</mark>);
+
+    for (int i = 0; i &lt; 3; i++)
+        <mark>s[i].show_data();</mark>
+    return 0;
+}
+<span class="c">// Ali : 80
+// Mona : 90
+// Omar : 70</span></pre>
+    <p class="note">اللي بيتغير: عدد الأوبجكتس. لو الكلاس مالوش <code class="i">constructor</code> افتراضي، لازم تدّي القيم لكل عنصر واحد واحد — أو تعمل <code class="i">constructor</code> بياخد القيم وتكتب <code class="i">Student s[3] = {Student("Ali",80), ...};</code>.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">47</span>برنامج سكشن (10): <span class="bidi">Student</span> بدرجاته<span class="sec-tag">سكشن</span></h2>
+    <p>كلاس فيه <code class="i">grades[5]</code> و<code class="i">numGrades</code>، <code class="i">constructor</code> بيصفّرها، و<code class="i">destructor</code> بيطبع <code class="i">GoodBye!</code>.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+const int GRADES_COUNT = 5;
+
+class Student
+{
+private:
+    int studentID;
+    string name;
+    int gradeLevel;
+    <mark>int grades[GRADES_COUNT];</mark>
+    int numGrades;
+
+public:
+    Student(int studentID, string name, int gradeLevel)
+    {
+        this-&gt;studentID = studentID;
+        this-&gt;name = name;
+        this-&gt;gradeLevel = gradeLevel;
+        for (int i = 0; i &lt; GRADES_COUNT; i++)
+            grades[i] = 0;
+        numGrades = 0;
+    }
+    <mark>~Student()</mark>
+    {
+        cout &lt;&lt; "GoodBye!" &lt;&lt; endl;
+    }
+    void addGrade(int score)
+    {
+        if (numGrades &lt; GRADES_COUNT)
+        {
+            grades[numGrades] = score;
+            numGrades++;
+        }
+        else
+            cout &lt;&lt; "Grades array is full. Cannot add more." &lt;&lt; endl;
+    }
+    double calculateAverage()
+    {
+        if (numGrades == 0)
+            return 0;
+        double sum = 0.0;
+        for (int i = 0; i &lt; numGrades; i++)
+            sum += grades[i];
+        return sum / numGrades;
+    }
+    void showInfo()
+    {
+        cout &lt;&lt; "Student ID: " &lt;&lt; studentID &lt;&lt; endl;
+        cout &lt;&lt; "Name: " &lt;&lt; name &lt;&lt; endl;
+        cout &lt;&lt; "Grade Level: " &lt;&lt; gradeLevel &lt;&lt; endl;
+        cout &lt;&lt; "Grades: ";
+        for (int i = 0; i &lt; numGrades; i++)
+            cout &lt;&lt; grades[i] &lt;&lt; " , ";
+        cout &lt;&lt; endl;
+        cout &lt;&lt; "Average: " &lt;&lt; calculateAverage() &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    Student s1(<mark>1001, "Ahmed", 2</mark>);
+    s1.showInfo();
+    s1.addGrade(<mark>85</mark>);
+    s1.addGrade(<mark>90</mark>);
+    s1.addGrade(<mark>78</mark>);
+    s1.showInfo();
+    return 0;
+}</pre>
+    <p class="note">اللي بيتغير: عدد الدرجات والرسالة. المتوسط هنا على عدد الدرجات المضافة (<code class="i">numGrades</code>) مش على 5 دايمًا.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">55</span>برنامج سكشن (9): كلاس <span class="bidi">TodoList</span><span class="sec-tag">سكشن</span></h2>
+    <p>مصفوفة 5 مهام نصية كلها <code class="i">"Empty"</code>، <code class="i">addTask</code> بتحط في أول خانة فاضية، و<code class="i">destructor</code> بيطبع رسالة.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+const int TASK_SIZE = 5;
+
+class TodoList
+{
+private:
+    string owner;
+    <mark>string tasks[TASK_SIZE];</mark>
+
+public:
+    TodoList(string name)
+    {
+        owner = name;
+        for (int i = 0; i &lt; TASK_SIZE; i++)
+            tasks[i] = "Empty";
+    }
+    ~TodoList()
+    {
+        cout &lt;&lt; "TodoList deleted!" &lt;&lt; endl;
+    }
+    void addTask(string task)
+    {
+        bool added = false;
+        for (int i = 0; i &lt; TASK_SIZE; i++)
+        {
+            if (tasks[i] == "Empty")
+            {
+                tasks[i] = task;
+                added = true;
+                break;
+            }
+        }
+        if (!added)
+            cout &lt;&lt; "Task list is full!" &lt;&lt; endl;
+    }
+    void showTasks()
+    {
+        cout &lt;&lt; "Todo list for " &lt;&lt; owner &lt;&lt; ":" &lt;&lt; endl;
+        for (int i = 0; i &lt; TASK_SIZE; i++)
+            cout &lt;&lt; i + 1 &lt;&lt; ". " &lt;&lt; tasks[i] &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    TodoList todo("Ali");
+    todo.showTasks();
+    todo.addTask("Wake UP");
+    todo.addTask("Study");
+    todo.addTask("Work");
+    todo.showTasks();
+    return 0;
+}</pre>
+    <p class="note">اللي بيتغير: عدد المهام. مفيش عدّاد هنا: <code class="i">addTask</code> بتدوّر على أول خانة <code class="i">"Empty"</code> — لو مليت كل الخانات بتطبع <code class="i">Task list is full!</code>.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">56</span>برنامج سكشن (11): مصفوفة من تلات <span class="bidi">Student</span><span class="sec-tag">سكشن</span></h2>
+    <p>كلاس بمصفوفة 3 درجات، ومصفوفة من 3 أوبجكتس بقيم في نفس السطر، و<code class="i">destructor</code> بيطبع.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+const int STUDENT_SIZE = 3;
+
+class Student
+{
+private:
+    string name;
+    <mark>int grades[STUDENT_SIZE];</mark>
+
+public:
+    Student(string name)
+    {
+        this-&gt;name = name;
+        for (int i = 0; i &lt; STUDENT_SIZE; i++)
+            grades[i] = 0;
+    }
+    ~Student()
+    {
+        cout &lt;&lt; "Student object destroyed!" &lt;&lt; endl;
+    }
+    void setGrade(int index, int grade)
+    {
+        if (index &gt;= 0 &amp;&amp; index &lt; STUDENT_SIZE)
+            grades[index] = grade;
+        else
+            cout &lt;&lt; "Invalid index!" &lt;&lt; endl;
+    }
+    void showGrades()
+    {
+        cout &lt;&lt; "Student: " &lt;&lt; name &lt;&lt; "\nGrades: ";
+        for (int i = 0; i &lt; STUDENT_SIZE; i++)
+            cout &lt;&lt; grades[i] &lt;&lt; " ";
+        cout &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    <mark>Student stds[STUDENT_SIZE] = {</mark>
+        Student(<mark> "Ali" </mark>),
+        Student(<mark> "Sara" </mark>),
+        Student(<mark> "Omar" </mark>)
+    };
+
+    stds[0].setGrade(0, 80);
+    stds[1].setGrade(1, 95);
+    stds[2].setGrade(2, 70);
+
+    for (int i = 0; i &lt; STUDENT_SIZE; i++)
+        stds[i].showGrades();
+    return 0;
+}
+<span class="c">// Student object destroyed!  (three times, Omar first)</span></pre>
+    <p class="note">اللي بيتغير: عدد الطلاب والدرجات. المصفوفة بتتعمل بقيمها في نفس السطر، والـ <code class="i">destructor</code> بيتنفذ تلات مرات آخر <code class="i">main</code> بترتيب عكسي.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">57</span>برنامج سكشن (12): مصفوفة ديناميكية بـ <span class="bidi">new</span> و <span class="bidi">delete</span><span class="sec-tag">سكشن</span></h2>
+    <p>العدد من المستخدم، مصفوفة <code class="i">Item</code> بالحجم ده، إدخال وطباعة، و<code class="i">delete[]</code> في الآخر.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Item
+{
+private:
+    string name;
+    int quantity;
+
+public:
+    Item()
+    {
+        name = "Unknown";
+        quantity = 0;
+    }
+    ~Item()
+    {
+        cout &lt;&lt; "Item deleted!" &lt;&lt; endl;
+    }
+    void setItem(string n, int q)
+    {
+        name = n;
+        quantity = q;
+    }
+    void showItem()
+    {
+        cout &lt;&lt; "Item Name: " &lt;&lt; name &lt;&lt; ", Quantity: " &lt;&lt; quantity &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    int size;
+    cout &lt;&lt; "Enter number of items to manage: ";
+    cin &gt;&gt; size;
+
+    <mark>Item* inventory = new Item[size];</mark>
+
+    for (int i = 0; i &lt; size; i++)
+    {
+        string n;
+        int q;
+        cout &lt;&lt; "Enter name for item " &lt;&lt; i + 1 &lt;&lt; ": ";
+        cin &gt;&gt; n;
+        cout &lt;&lt; "Enter quantity for item " &lt;&lt; i + 1 &lt;&lt; ": ";
+        cin &gt;&gt; q;
+        inventory[i].setItem(n, q);
+    }
+
+    cout &lt;&lt; "--- Inventory List ---\n";
+    for (int i = 0; i &lt; size; i++)
+        inventory[i].showItem();
+
+    <mark>delete[] inventory;</mark>
+    return 0;
+}</pre>
+    <p class="note">اللي بيتغير: العدد. <code class="i">new Item[size]</code> بتحتاج <code class="i">constructor</code> افتراضي، والـ <code class="i">delete[]</code> بتنادي الـ <code class="i">destructor</code> على كل عنصر.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">58</span>برنامج سكشن (13): مصفوفة <span class="bidi">Task</span> ثابتة<span class="sec-tag">سكشن</span></h2>
+    <p>5 مهام بقيم افتراضية، و<code class="i">completeTask</code> بتغيّر الحالة لـ <code class="i">"Done"</code>.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Task
+{
+private:
+    string description;
+    string status;
+
+public:
+    Task()
+    {
+        description = <mark> "Empty" </mark>;
+        status = <mark> "Pending" </mark>;
+    }
+    ~Task()
+    {
+        cout &lt;&lt; "Task removed!" &lt;&lt; endl;
+    }
+    void setTask(string desc)
+    {
+        description = desc;
+    }
+    void completeTask()
+    {
+        status = "Done";
+    }
+    void showTask()
+    {
+        cout &lt;&lt; "Description: " &lt;&lt; description
+             &lt;&lt; ", Status: " &lt;&lt; status &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    Task teamTasks[5];
+
+    teamTasks[0].setTask("Write report");
+    teamTasks[1].setTask("Review code");
+    teamTasks[2].setTask("Test program");
+    teamTasks[1].completeTask();
+    teamTasks[2].completeTask();
+
+    cout &lt;&lt; "--- Team Tasks ---" &lt;&lt; endl;
+    for (int i = 0; i &lt; 5; i++)
+        teamTasks[i].showTask();
+    return 0;
+}</pre>
+    <p class="note">اللي بيتغير: عدد المهام. الـ <code class="i">constructor</code> الافتراضي بيجهّز كل مهمة على <code class="i">"Empty"</code> و<code class="i">"Pending"</code> عشان المصفوفة الثابتة تشتغل.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">59</span>برنامج سكشن (14): لوحة لاعبين بمصفوفة ديناميكية<span class="sec-tag">سكشن</span></h2>
+    <p>عدد اللاعبين من المستخدم، <code class="i">new Player[n]</code>، إدخال النتايج، طباعة، و<code class="i">delete[]</code>.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Player
+{
+private:
+    string name;
+    int score;
+
+public:
+    Player()
+    {
+        name = "Unknown";
+        score = 0;
+    }
+    ~Player()
+    {
+        cout &lt;&lt; "Player removed!" &lt;&lt; endl;
+    }
+    void setPlayer(string n, int s)
+    {
+        name = n;
+        score = s;
+    }
+    void showPlayer()
+    {
+        cout &lt;&lt; "Player: " &lt;&lt; name &lt;&lt; ", Score: " &lt;&lt; score &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    int numPlayers;
+    cout &lt;&lt; "Enter number of players: ";
+    cin &gt;&gt; numPlayers;
+
+    <mark>Player* leaderboard = new Player[numPlayers];</mark>
+
+    for (int i = 0; i &lt; numPlayers; i++)
+    {
+        string playerName;
+        int score;
+        cout &lt;&lt; "Enter name for player " &lt;&lt; i + 1 &lt;&lt; ": ";
+        cin &gt;&gt; playerName;
+        cout &lt;&lt; "Enter score for player " &lt;&lt; i + 1 &lt;&lt; ": ";
+        cin &gt;&gt; score;
+        leaderboard[i].setPlayer(playerName, score);
+    }
+
+    cout &lt;&lt; "--- Game Leaderboard ---\n";
+    for (int i = 0; i &lt; numPlayers; i++)
+        leaderboard[i].showPlayer();
+
+    <mark>delete[] leaderboard;</mark>
+    return 0;
+}</pre>
+    <p class="note">اللي بيتغير: عدد اللاعبين. نفس شكل سؤال الـ <code class="i">Item</code> بالظبط، الفرق في البيانات — لو مسكت واحد فيهم مسكت التاني.</p>
+  </section>
+    </div></div>
+  </section>
+
+  <section class="sec" id="L11b">
+    <button class="sec-h" type="button" aria-expanded="false" aria-controls="L11b-b"><span class="face" data-f="laugh"></span><span class="sec-t"><span class="sec-n">محاضرة 11ب</span><span class="sec-x">إعادة تعريف الدوال (<span class="bidi">overriding</span>)</span></span><span class="sec-c">برنامجين</span><span class="chev" aria-hidden="true"></span></button>
+    <div class="sec-b" id="L11b-b"><div class="sec-i">
+    <section class="step">
+    <h2><span class="no">36</span>إعادة تعريف دالة (<span class="bidi">overriding</span>)</h2>
+    <p>الابن بيعيد كتابة <code class="i">notice</code> اللي في الأب بنفس الاسم ونفس الباراميترز.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class base
+{
+public:
+    void notice()
+    {
+        cout &lt;&lt; <mark>"This is my Base Class"</mark> &lt;&lt; endl;
+    }
+};
+
+class derived : public base
+{
+public:
+    void notice()                <span class="c">// same name, same parameters</span>
+    {
+        cout &lt;&lt; <mark>"This is my Derived Class"</mark> &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    base b;
+    b.notice();
+    derived d;
+    d.notice();
+    return 0;
+}
+<span class="c">// This is my Base Class
+// This is my Derived Class</span></pre>
+    <p class="note">اللي بيتغير: الرسالة. لو الأوبجكت من الأب بتتنفذ نسخة الأب، ولو من الابن بتتنفذ نسخة الابن — والاختيار بيحصل وقت الكومبايل لأن الدالة مش <code class="i">virtual</code>.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">37</span><span class="bidi">overriding</span> مع نداء دالة الأب بـ <code class="i">stack::</code></h2>
+    <p>الابن بيعيد تعريف <code class="i">push</code> و<code class="i">pop</code> وبيزيد شرط: لو المصفوفة مليانة أو فاضية يطبع خطأ.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;cstdlib&gt;
+using namespace std;
+
+<mark>#define max 100</mark>
+
+class stack
+{
+protected:
+    int st[max];
+    int top;
+public:
+    stack()
+    {
+        top = 0;
+    }
+    void push(int a)
+    {
+        st[++top] = a;
+    }
+    int pop()
+    {
+        return st[top--];
+    }
+};
+
+class stack2 : public stack
+{
+public:
+    void push(int a)
+    {
+        if (top &lt; max)
+            <mark>stack::push(a);</mark>        <span class="c">// base version</span>
+        else
+        {
+            cout &lt;&lt; "error:stack is full" &lt;&lt; endl;
+            <mark>exit(1);</mark>
+        }
+    }
+    int pop()
+    {
+        if (top &gt; 0)
+            <mark>return stack::pop();</mark>
+        else
+        {
+            cout &lt;&lt; "error:stack is empty" &lt;&lt; endl;
+            exit(1);
+        }
+    }
+};
+
+int main()
+{
+    stack2 s1;
+    s1.push(11);
+    s1.push(22);
+    s1.push(33);
+    cout &lt;&lt; s1.pop() &lt;&lt; endl;
+    cout &lt;&lt; s1.pop() &lt;&lt; endl;
+    cout &lt;&lt; s1.pop() &lt;&lt; endl;
+    return 0;
+}
+<span class="c">// 33
+// 22
+// 11</span></pre>
+    <p class="note">اللي بيتغير: الشرط. <code class="i">stack::push(a)</code> معناها نادي النسخة الأصلية من الأب، و<code class="i">exit(1)</code> بيقفل البرنامج بعد رسالة الخطأ. <code class="i">#include &lt;cstdlib&gt;</code> مطلوب لـ <code class="i">exit</code>.</p>
+  </section>
+    </div></div>
+  </section>
+
+  <section class="sec" id="L12">
+    <button class="sec-h" type="button" aria-expanded="false" aria-controls="L12-b"><span class="face" data-f="proud"></span><span class="sec-t"><span class="sec-n">محاضرة 12</span><span class="sec-x">الـ <span class="bidi">polymorphism</span></span></span><span class="sec-c">برنامجين</span><span class="chev" aria-hidden="true"></span></button>
+    <div class="sec-b" id="L12-b"><div class="sec-i">
+    <section class="step">
+    <h2><span class="no">38</span><span class="bidi">polymorphism:</span> نفس الدالة بأشكال مختلفة</h2>
+    <p><code class="i">point</code> بيرجّع مساحة صفر، و<code class="i">circle</code> بيرجّع مساحة الدايرة — بنفس اسم الدالة <code class="i">surface</code>.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+<mark>#define pi 3.14</mark>
+
+class point
+{
+public:
+    double surface()
+    {
+        return 0;
+    }
+};
+
+class circle : public point
+{
+protected:
+    float radius;
+public:
+    void set_radius(float r)
+    {
+        radius = r;
+    }
+    double surface()
+    {
+        return <mark>pi * radius * radius</mark>;
+    }
+};
+
+int main()
+{
+    point point1;
+    circle circle1;
+    float r1;
+    cin &gt;&gt; r1;
+    circle1.set_radius(r1);
+    cout &lt;&lt; circle1.surface() &lt;&lt; endl;
+    cout &lt;&lt; point1.surface() &lt;&lt; endl;
+    return 0;
+}
+<span class="c">// Input 10
+// 314
+// 0</span></pre>
+    <p class="note">اللي بيتغير: المعادلة. (في المحاضرة الـ <code class="i">main</code> مكنش بينادي <code class="i">set_radius</code> — ضفتها عشان الناتج يطلع صح.)</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">39</span><span class="bidi">overloading:</span> نفس الاسم بباراميترز مختلفة</h2>
+    <p>دالتين <code class="i">add</code> في نفس الكلاس، واحدة <code class="i">int</code> وواحدة <code class="i">double</code>.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Geeks
+{
+public:
+    void add(<mark>int a, int b</mark>)
+    {
+        cout &lt;&lt; "Integer Sum = " &lt;&lt; a + b &lt;&lt; endl;
+    }
+    void add(<mark>double a, double b</mark>)
+    {
+        cout &lt;&lt; "Float Sum = " &lt;&lt; a + b &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    Geeks gfg;
+    gfg.add(<mark>10, 2</mark>);
+    gfg.add(<mark>5.3, 6.2</mark>);
+    return 0;
+}
+<span class="c">// Integer Sum = 12
+// Float Sum = 11.5</span></pre>
+    <p class="note">اللي بيتغير: نوع الباراميتر. الكومبايلر بيختار على حسب القيم اللي بتبعتها: أرقام صحيحة تروح للـ <code class="i">int</code>، وأرقام فيها عشري تروح للـ <code class="i">double</code>. الـ <span class="bidi">overloading</span> جوه كلاس واحد، والـ <span class="bidi">overriding</span> بين أب وابن.</p>
+  </section>
+    </div></div>
+  </section>
+
+  <section class="sec" id="L13">
+    <button class="sec-h" type="button" aria-expanded="false" aria-controls="L13-b"><span class="face" data-f="stuck"></span><span class="sec-t"><span class="sec-n">محاضرة 13</span><span class="sec-x">الـ <span class="bidi">constructors</span> والـ <span class="bidi">destructors</span> في الوراثة</span></span><span class="sec-c">برنامجين</span><span class="chev" aria-hidden="true"></span></button>
+    <div class="sec-b" id="L13-b"><div class="sec-i">
+    <section class="step">
+    <h2><span class="no">40</span>أب وابن: مين بيتنفذ الأول</h2>
+    <p><code class="i">child</code> بيورث من <code class="i">parent</code>، والاتنين فيهم <code class="i">constructor</code> و<code class="i">destructor</code> بيطبعوا.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class parent
+{
+public:
+    parent()
+    {
+        cout &lt;&lt; <mark>"Parent class Constructor"</mark> &lt;&lt; endl;
+    }
+    ~parent()
+    {
+        cout &lt;&lt; <mark>"Parent class Destructor"</mark> &lt;&lt; endl;
+    }
+};
+
+class child : public parent
+{
+public:
+    child()
+    {
+        cout &lt;&lt; <mark>"Child class Constructor"</mark> &lt;&lt; endl;
+    }
+    ~child()
+    {
+        cout &lt;&lt; <mark>"Child class Destructor"</mark> &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    child c;
+    return 0;
+}
+<span class="c">// Parent class Constructor
+// Child class Constructor
+// Child class Destructor
+// Parent class Destructor</span></pre>
+    <p class="note">اللي بيتغير: الرسايل. القاعدة: البناء من فوق لتحت (الأب ثم الابن)، والهدم من تحت لفوق (الابن ثم الأب). السؤال الشائع: «اكتب الناتج».</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">41</span>أبوين: الترتيب على سطر الوراثة</h2>
+    <p><code class="i">class C : public B, public A</code> — الترتيب بيتحدد بالكتابة في السطر، مش بترتيب الكلاسات فوق.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class A
+{
+public:
+    A() { cout &lt;&lt; "Constructor A\n"; }
+    ~A() { cout &lt;&lt; "Destructor A\n"; }
+};
+
+class B
+{
+public:
+    B() { cout &lt;&lt; "Constructor B\n"; }
+    ~B() { cout &lt;&lt; "Destructor B\n"; }
+};
+
+<mark>class C : public B, public A</mark>
+{
+public:
+    C()  { cout &lt;&lt; "Class C\n"; }
+    ~C() { cout &lt;&lt; "Destructor C\n"; }
+};
+
+int main()
+{
+    C obj;
+    return 0;
+}
+<span class="c">// Constructor B
+// Constructor A
+// Class C
+// Destructor C
+// Destructor A
+// Destructor B</span></pre>
+    <p class="note">اللي بيتغير: ترتيب الأبوين في السطر. لو كتبت <code class="i">public A, public B</code> بيتعكسوا: <code class="i">Constructor A</code> الأول. والـ <code class="i">destructors</code> بالعكس دايمًا.</p>
+  </section>
+    </div></div>
+  </section>
+
+  <section class="sec" id="res">
+    <button class="sec-h" type="button" aria-expanded="false" aria-controls="res-b"><span class="face" data-f="wave"></span><span class="sec-t"><span class="sec-n">احتياطي</span><span class="sec-x">مش في محاضراتك</span></span><span class="sec-c">5 برامج</span><span class="chev" aria-hidden="true"></span></button>
+    <div class="sec-b" id="res-b"><div class="sec-i">
+<div class="warn"><b>خد بالك:</b> البرامج اللي جاية <b>مش موجودة</b> في الـ 12 محاضرة بتوعك ولا في برامج السكشن. حطيتها في الآخر لأن أسئلة العملي في <span class="bidi">OOP</span> بتسأل عنها أحيانًا، ولو الدكتور ما قالش عليها في السكشن مش هتيجي. سيبها للآخر واقرا الأربعين اللي فوق الأول.</div>
+    <section class="step">
+    <h2><span class="no">42</span><span class="bidi">static member:</span> عدّاد للأوبجكتس</h2>
+    <p>متغير <code class="i">static</code> واحد مشترك بين كل الأوبجكتس، وبيعدّ كام أوبجكت اتعمل.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Counter
+{
+private:
+    int value;
+    <mark>static int count;</mark>             <span class="c">// one copy for all objects</span>
+public:
+    Counter()
+    {
+        value = 0;
+        <mark>count++;</mark>
+    }
+    void add(int x)
+    {
+        value += x;
+    }
+    int getValue()
+    {
+        return value;
+    }
+    static int getCount()
+    {
+        return count;
+    }
+};
+
+<mark>int Counter::count = 0;</mark>           <span class="c">// defined once, outside</span>
+
+int main()
+{
+    Counter a, b, c;
+    a.add(5);
+    b.add(7);
+    cout &lt;&lt; a.getValue() &lt;&lt; " " &lt;&lt; b.getValue() &lt;&lt; " " &lt;&lt; c.getValue() &lt;&lt; endl;
+    cout &lt;&lt; "Objects created = " &lt;&lt; Counter::getCount() &lt;&lt; endl;
+    return 0;
+}
+<span class="c">// 5 7 0
+// Objects created = 3</span></pre>
+    <p class="note">اللي بيتغير: الاسم والقيمة اللي بتتزود. الـ <code class="i">static</code> بيتعرّف بره الكلاس مرة واحدة، ودالة <code class="i">static</code> بتتنادى بـ <code class="i">ClassName::</code> من غير أوبجكت.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">43</span><span class="bidi">operator overloading:</span> <code class="i">+</code> على كلاس</h2>
+    <p>كلاس <code class="i">Point</code> بإحداثيات، وتحميل <code class="i">+</code> عشان <code class="i">p1 + p2</code> تجمع النقطتين.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Point
+{
+private:
+    int x, y;
+public:
+    Point(int a = 0, int b = 0)
+    {
+        x = a;
+        y = b;
+    }
+    <mark>Point operator+(Point p)</mark>
+    {
+        return Point(x + p.x, y + p.y);
+    }
+    void print()
+    {
+        cout &lt;&lt; "(" &lt;&lt; x &lt;&lt; ", " &lt;&lt; y &lt;&lt; ")" &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    Point p1(1, 2), p2(3, 4);
+    <mark>Point p3 = p1 + p2;</mark>
+    p3.print();
+    return 0;
+}
+<span class="c">// (4, 6)</span></pre>
+    <p class="note">اللي بيتغير: العملية جوه <code class="i">operator+</code>. الكومبايلر بيحوّل <code class="i">p1 + p2</code> لـ <code class="i">p1.operator+(p2)</code>، و<code class="i">x</code> و<code class="i">y</code> بتوع <code class="i">p1</code>، و<code class="i">p.x</code> و<code class="i">p.y</code> بتوع <code class="i">p2</code>.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">44</span><span class="bidi">virtual</span> و <span class="bidi">abstract:</span> شكل بمساحة</h2>
+    <p>كلاس أب فيه <code class="i">area</code> دوال خالصة (<code class="i">= 0</code>)، وكل ابن بيحسب بطريقته، والنداء بمؤشر للأب.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Shape
+{
+public:
+    <mark>virtual double area() = 0;</mark>      <span class="c">// pure virtual: abstract</span>
+    void show()
+    {
+        cout &lt;&lt; "Area = " &lt;&lt; <mark>area()</mark> &lt;&lt; endl;
+    }
+};
+
+class Circle : public Shape
+{
+private:
+    double r;
+public:
+    Circle(double x) { r = x; }
+    double area()
+    {
+        return 3.14 * r * r;
+    }
+};
+
+class Rectangle : public Shape
+{
+private:
+    double w, h;
+public:
+    Rectangle(double a, double b) { w = a; h = b; }
+    double area()
+    {
+        return w * h;
+    }
+};
+
+int main()
+{
+    Circle c(10);
+    Rectangle r(5, 3);
+    <mark>Shape* p;</mark>
+    p = &amp;c;
+    p-&gt;show();
+    p = &amp;r;
+    p-&gt;show();
+    return 0;
+}
+<span class="c">// Area = 314
+// Area = 15</span></pre>
+    <p class="note">اللي بيتغير: المعادلة في كل ابن. <code class="i">virtual</code> هي اللي بتخلي النداء يروح لنسخة الابن وقت التشغيل، والكلاس اللي فيه دالة <code class="i">= 0</code> مش بيتعمل منه أوبجكت (<span class="bidi">abstract</span>).</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">45</span><span class="bidi">friend function:</span> دالة بره الكلاس بتشوف الـ <span class="bidi">private</span></h2>
+    <p>دالة عادية (مش عضو) بتقدر توصل للبيانات الخاصة لأن الكلاس صرّح عنها <code class="i">friend</code>.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Box
+{
+private:
+    int width;
+public:
+    Box(int w)
+    {
+        width = w;
+    }
+    <mark>friend void printWidth(Box b);</mark>
+};
+
+void printWidth(Box b)
+{
+    cout &lt;&lt; "Width = " &lt;&lt; <mark>b.width</mark> &lt;&lt; endl;
+}
+
+int main()
+{
+    Box b(15);
+    printWidth(b);
+    return 0;
+}
+<span class="c">// Width = 15</span></pre>
+    <p class="note">اللي بيتغير: اسم الدالة والحقل. <code class="i">friend</code> بتتكتب جوه الكلاس، والدالة نفسها بتتعرف بره عادي ومن غير <code class="i">Box::</code>.</p>
+  </section>
+    <section class="step">
+    <h2><span class="no">63</span>برنامج سكشن (19): استثناء <span class="bidi">Overflow</span> والعدّادات<span class="sec-tag">سكشن</span></h2>
+    <p>كلاس استثناء <code class="i">OverflowException</code>، و<code class="i">Counter</code> بيرمي الاستثناء لو زاد عن الحد، وعدّاد لكل حرف متحرك بيتكتب في ملف.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;fstream&gt;
+using namespace std;
+
+class OverflowException
+{
+public:
+    void showError()
+    {
+        cout &lt;&lt; "An overflow occurred!" &lt;&lt; endl;
+    }
+};
+
+class Counter
+{
+private:
+    int count;
+    int maxcnt;
+
+public:
+    Counter(int max_count)
+    {
+        maxcnt = max_count;
+        count = 0;
+    }
+    void increment()
+    {
+        if (count == maxcnt)
+            <mark>throw OverflowException();</mark>
+        count++;
+    }
+    int get_count()
+    {
+        return count;
+    }
+};
+
+int main()
+{
+    int maxCount = 100;
+    Counter a(maxCount), e(maxCount), i(maxCount), o(maxCount), u(maxCount);
+
+    cout &lt;&lt; "Enter any Sentence: ";
+    string sentence;
+    getline(cin, sentence);
+
+    for (int j = 0; j &lt; sentence.length(); j++)
+    {
+        char ch = sentence[j];
+        <mark>try</mark>
+        {
+            if (ch == 'a' || ch == 'A') a.increment();
+            else if (ch == 'e' || ch == 'E') e.increment();
+            else if (ch == 'i' || ch == 'I') i.increment();
+            else if (ch == 'o' || ch == 'O') o.increment();
+            else if (ch == 'u' || ch == 'U') u.increment();
+        }
+        <mark>catch (OverflowException ex)</mark>
+        {
+            ex.showError();
+        }
+    }
+
+    fstream file;
+    file.open("Vowel_Frequencies.txt", ios::out);
+    file &lt;&lt; "a: " &lt;&lt; a.get_count() &lt;&lt; endl;
+    file &lt;&lt; "e: " &lt;&lt; e.get_count() &lt;&lt; endl;
+    file &lt;&lt; "i: " &lt;&lt; i.get_count() &lt;&lt; endl;
+    file &lt;&lt; "o: " &lt;&lt; o.get_count() &lt;&lt; endl;
+    file &lt;&lt; "u: " &lt;&lt; u.get_count() &lt;&lt; endl;
+    file.close();
+    return 0;
+}</pre>
+    <p class="note">اللي بيتغير: الحد الأقصى والملف. السؤال بيقول <span class="bidi">throw</span>، فاستخدمت <code class="i">throw</code> و<code class="i">try/catch</code> — لو رميت الاستثناء من غير <code class="i">catch</code> البرنامج بيقف. محتاج <code class="i">&lt;fstream&gt;</code> للكتابة في الملف.</p>
+  </section>
+    </div></div>
+  </section>
+
+<footer>الكود كله من محاضرات المادة (12 محاضرة) وبرامج السكشن · <a href="https://baraataher-cyber.github.io/study-hub/mnu/#subject/oop">الرجوع للمادة</a><br>دافور</footer>
+</div>
+<script>
+(function () {
+  var secs = [].slice.call(document.querySelectorAll(".sec"));
+
+  function setOpen(sec, open) {
+    sec.classList.toggle("on", open);
+    var h = sec.querySelector(".sec-h");
+    if (h) h.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  secs.forEach(function (sec, i) {
+    setOpen(sec, i === 0);
+    sec.querySelector(".sec-h").addEventListener("click", function () {
+      setOpen(sec, !sec.classList.contains("on"));
+    });
+  });
+
+  /* a contents link opens the section it points at, then scrolls to its header */
+  document.querySelectorAll(".said a[href^='#']").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var el = document.querySelector(a.getAttribute("href"));
+      if (!el) return;
+      var sec = el.closest(".sec");
+      if (!sec) return;
+      e.preventDefault();
+      var wasOpen = sec.classList.contains("on");
+      setOpen(sec, true);
+      var go = function () {
+        sec.querySelector(".sec-h").scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+      /* let a closing section finish collapsing first, or the target is stale */
+      if (wasOpen) go(); else setTimeout(go, 320);
+    });
+  });
+
+  /* A face belongs to the section header, not to the topic: a header that
+     arrives without one takes the next expression in the rotation, skipping
+     one that would sit next to itself. */
+  var order = ["wave", "thinking", "determined", "laugh", "proud", "stuck"];
+  var used = {}, prev = null;
+  document.querySelectorAll(".sec-h").forEach(function (h) {
+    var f = h.querySelector(".face");
+    var cur = f && f.getAttribute("data-f");
+    if (cur) { used[cur] = (used[cur] || 0) + 1; prev = cur; return; }
+    if (!f) {
+      f = document.createElement("span");
+      f.className = "face";
+      h.insertBefore(f, h.firstChild);
+    }
+    for (var j = 0; j < order.length; j++) {
+      var c = order[j];
+      if (c !== prev) {
+        f.setAttribute("data-f", c);
+        used[c] = (used[c] || 0) + 1;
+        prev = c;
+        break;
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>
