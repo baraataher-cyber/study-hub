@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<meta content="#0a0f1e" name="theme-color"/>
+<title>Lecture 6: Constructor defined outside the class · دافور</title>
+<style>
+:root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 64px}
+a{color:var(--accent)}
+.back{display:inline-block;text-decoration:none;color:var(--dim);font-size:.9rem;padding:6px 0}
+.sub{color:var(--dim);font-size:.85rem;margin:10px 0 0}
+h1{font-size:1.45rem;margin:4px 0 0;line-height:1.3}
+h1 small{display:block;font-size:.95rem;color:var(--dim);font-weight:400;margin-top:4px}
+.star{background:var(--goldbg);border:1px solid var(--gold);border-radius:16px;padding:16px;margin:20px 0 8px;box-shadow:0 0 0 4px rgba(251,191,36,.06)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:#0a0f1e;background:var(--gold);border-radius:999px;padding:3px 10px}
+.star .en{font-size:1.08rem;font-weight:600;margin:12px 0 0;color:#fff8e6}
+.ar{direction:rtl;text-align:right;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--dim);margin:6px 0 0}
+.star .ar{color:#f3e2b6;font-size:1rem}
+h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:28px 0 8px}
+ol.pts{list-style:none;counter-reset:p;padding:0;margin:0}
+ol.pts li{counter-increment:p;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 46px;margin:10px 0;position:relative}
+ol.pts li::before{content:counter(p);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.pts b{display:block;font-size:1rem;margin-bottom:2px}
+ol.pts .en{margin:0;font-size:.95rem}
+ol.pts .ar{font-size:.92rem;margin-top:4px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.ex p{margin:6px 0 0;font-size:.95rem}
+.ex .q{color:var(--dim);font-size:.85rem;margin:0}
+.ex .a{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:#0e1730;border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;font-size:.92rem}
+ul.chk{padding:0;margin:0;list-style:none}
+ul.chk li{padding:8px 0 8px 26px;position:relative;border-bottom:1px solid #1b2850;font-size:.95rem}
+ul.chk li:last-child{border-bottom:0}
+ul.chk li::before{content:"☐";position:absolute;left:2px;top:7px;color:var(--accent)}
+footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
+footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
+footer a.hub{background:#1d2b57;color:var(--txt)}
+</style>
+<style id="bil-style">
+/* ---- bilingual separation layer (EN / AR) ---- */
+[data-bil]{unicode-bidi:isolate}
+[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,#fbbf24);
+  background:color-mix(in srgb, var(--bil-ar,#fbbf24) 7%, transparent);
+  padding:9px 12px 9px 10px;border-radius:12px;margin:10px 0}
+[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
+  background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
+  padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
+[data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+[data-bil="en"][data-bil-lab]::before{content:"EN";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.12em;color:var(--bil-en,#4f8cff);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",system-ui,Arial,sans-serif}
+bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8cff) 16%, transparent);
+  border-radius:4px;padding:0 3px;font-style:normal}
+bdi.bil-nw{white-space:nowrap}
+h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
+  font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
+td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
+@media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
+</style><link rel="stylesheet" href="../hub-study.css?v=29">
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../index.html#subject/oop">← دافور</a>
+<p class="sub" data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">OOP (C++) · </bdi>البرمجة الكائنية</p>
+<h1>Lecture 6<span class="bil-h-ar" dir="rtl" lang="ar">Constructor defined outside the class المحاضرة 6 · تعريف الـ Constructor خارج الـ Class</span></h1>
+<section class="star">
+<span class="tag">أهم حاجة في المحاضرة · the one thing</span>
+<p class="en" data-bil="en" data-bil-lab="1">You can declare a constructor inside a class and write its implementation outside using the scope resolution operator (::). The lecture also introduces destructors, which automatically run when an object is destroyed and can release dynamically allocated memory.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الفكرة الأساسية إنك تقدر تعلن عن الـ <bdi class="bil-en" dir="ltr">constructor</bdi> جوه الـ <bdi class="bil-en" dir="ltr">class</bdi> وتكتب تفاصيل تنفيذه بره باستخدام <bdi class="bil-en" dir="ltr">::</bdi>. وكمان هتتعرف على الـ <bdi class="bil-en" dir="ltr">destructor</bdi> اللي بيتنفذ تلقائي لما عمر الـ <bdi class="bil-en" dir="ltr">object</bdi> ينتهي، وبيساعدك تحرر الذاكرة المحجوزة.</p>
+</section>
+<h2>key points<span class="bil-h-ar" dir="rtl" lang="ar">أهم النقاط</span></h2>
+<ol class="pts">
+<li><b>Constructor Declaration and Definition</b><p class="en" data-bil="en" data-bil-lab="1">A constructor can be declared inside the class without writing its body there. You then define its implementation outside the class using the class name followed by :: and the constructor name. This keeps the class declaration separate from the actual implementation.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بدل ما تكتب جسم الـ <bdi class="bil-en bil-nw" dir="ltr">constructor</bdi> كله جوه الـ <bdi class="bil-en" dir="ltr">class</bdi>، بتكتب إعلانه بس. بعد كده تنفذ جسمه بره باستخدام اسم الـ <bdi class="bil-en" dir="ltr">class</bdi> وبعده <bdi class="bil-en bil-nw" dir="ltr">::</bdi> واسم الـ <bdi class="bil-en" dir="ltr">constructor</bdi>.</p></li>
+<li><b>Scope Resolution Operator (::)</b><p class="en" data-bil="en" data-bil-lab="1">The :: operator tells the compiler that this function belongs to a particular class. For example, Car::Car defines the constructor of Car outside its class. The parameters must match the constructor declaration.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">العلامة <bdi class="bil-en bil-nw" dir="ltr">::</bdi> بتحدد إن الدالة دي تابعة لأنهي <bdi class="bil-en" dir="ltr">class</bdi>. يعني <bdi class="bil-en" dir="ltr">Car::Car</bdi> معناها إنك بتنفذ الـ <bdi class="bil-en" dir="ltr">constructor</bdi> بتاع <bdi class="bil-en" dir="ltr">Car</bdi> من بره، ولازم الباراميترات تطابق الإعلان اللي جوه.</p></li>
+<li><b>Passing Values to the Constructor</b><p class="en" data-bil="en" data-bil-lab="1">The constructor receives values when an object is created and uses them to initialize its attributes. In the Car example, two objects receive different brands, models and years. Each object keeps its own values, so printing them produces different results.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">لما تنشئ <bdi class="bil-en bil-nw" dir="ltr">object</bdi>، بتبعت قيم للـ <bdi class="bil-en" dir="ltr">constructor</bdi> وهو بيحطها في الـ <bdi class="bil-en" dir="ltr">attributes</bdi>. في مثال العربيات، كل عربية ليها <bdi class="bil-en" dir="ltr">brand</bdi> و<bdi class="bil-en" dir="ltr">model</bdi> و<bdi class="bil-en" dir="ltr">year</bdi> مختلفين، عشان كده كل واحدة بتطبع بياناتها.</p></li>
+<li><b>Calculating Triangle Area</b><p class="en" data-bil="en" data-bil-lab="1">The triangle example uses a constructor defined outside the class to receive the three sides. It calculates the semi-perimeter s = (a+b+c)/2, then applies Heron's formula: area = sqrt(s*(s-a)*(s-b)*(s-c)). The show_data function prints the calculated area.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">هنا الـ <bdi class="bil-en" dir="ltr">constructor</bdi> بياخد أطوال أضلاع المثلث التلاتة ويحطهم في المتغيرات. بعد كده بيحسب نص المحيط <bdi class="bil-en" dir="ltr">s</bdi>، ويستخدم قانون هيرون لحساب المساحة، وفي الآخر <bdi class="bil-en" dir="ltr">show_data</bdi> بتعرض النتيجة.</p></li>
+<li><b>Destructors</b><p class="en" data-bil="en" data-bil-lab="1">A destructor is a special member function with the same name as the class, preceded by a tilde (~). It takes no arguments, has no return value and cannot be overloaded. It runs automatically when an object's lifetime ends, making it useful for cleanup tasks.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الـ <bdi class="bil-en bil-nw" dir="ltr">destructor</bdi> دالة خاصة اسمها نفس اسم الـ <bdi class="bil-en" dir="ltr">class</bdi>، بس قبل الاسم علامة <bdi class="bil-en bil-nw" dir="ltr">~</bdi>. مش بتاخد <bdi class="bil-en" dir="ltr">arguments</bdi> ومش بترجع قيمة، ومينفعش تعملها <bdi class="bil-en" dir="ltr">overloading</bdi>. بتشتغل تلقائي لما الـ <bdi class="bil-en" dir="ltr">object</bdi> ينتهي عمره.</p></li>
+<li><b>Dynamic Memory Cleanup</b><p class="en" data-bil="en" data-bil-lab="1">When a class allocates memory dynamically using new, that memory needs to be released using delete or delete[]. A destructor is a suitable place for this cleanup. In the DynamicArray example, new int[s] allocates an array, and delete[] data releases it when the object is destroyed, preventing a memory leak.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">لو حجزت مساحة في الذاكرة باستخدام <bdi class="bil-en bil-nw" dir="ltr">new</bdi>، لازم تحررها لما تخلص باستخدام <bdi class="bil-en bil-nw" dir="ltr">delete</bdi> أو <bdi class="bil-en bil-nw" dir="ltr">delete[]</bdi> حسب نوع الحجز. عشان كده بنحط عملية التنضيف دي في الـ <bdi class="bil-en" dir="ltr">destructor</bdi>، زي مثال <bdi class="bil-en" dir="ltr">DynamicArray</bdi> اللي بيحرر الـ <bdi class="bil-en" dir="ltr">array</bdi> باستخدام <bdi class="bil-en" dir="ltr">delete[]</bdi>.</p></li>
+<li><b>Destructor Defined Outside the Class</b><p class="en" data-bil="en" data-bil-lab="1">Just like constructors, destructors can be declared inside the class and defined outside it using the scope resolution operator. Write the class name followed by :: and the destructor name, including the tilde. This lets you keep the declaration and implementation separate.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">زي ما عملنا مع الـ <bdi class="bil-en" dir="ltr">constructor</bdi>، تقدر تعلن عن الـ <bdi class="bil-en" dir="ltr">destructor</bdi> جوه الـ <bdi class="bil-en" dir="ltr">class</bdi> وتنفذه بره. بتكتب اسم الـ <bdi class="bil-en" dir="ltr">class</bdi> وبعده <bdi class="bil-en" dir="ltr">::</bdi> واسم الـ <bdi class="bil-en" dir="ltr">destructor</bdi> بالعلامة <bdi class="bil-en" dir="ltr">~</bdi>.</p></li>
+</ol>
+<h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
+<div class="ex"><p class="q">Constructor defined outside the class</p><p class="a">#include &lt;iostream&gt;
+using namespace std;
+
+class my_class {
+public:
+int x, y;
+my_class(int, int);
+
+void show_x_y() {
+cout &lt;&lt; x &lt;&lt; " " &lt;&lt; y &lt;&lt; endl;
+}
+};
+
+my_class::my_class(int a, int b) {
+x = a;
+y = b;
+cout &lt;&lt; "Constructor called" &lt;&lt; endl;
+}
+
+int main() {
+my_class obj(2, 3);
+obj.show_x_y();
+return 0;
+}
+
+// Output:
+// Constructor called
+// 2 3</p></div>
+<div class="ex"><p class="q">Destructor with dynamic memory cleanup</p><p class="a">#include &lt;iostream&gt;
+using namespace std;
+
+class DynamicArray {
+private:
+int* data;
+int size;
+
+public:
+DynamicArray(int s) {
+size = s;
+data = new int[s];
+cout &lt;&lt; "Array of size " &lt;&lt; size &lt;&lt; " created.\n";
+}
+
+~DynamicArray() {
+delete[] data;
+cout &lt;&lt; "Array of size " &lt;&lt; size &lt;&lt; " destroyed.\n";
+}
+};
+
+int main() {
+DynamicArray arr(5);
+return 0;
+}
+
+// Output:
+// Array of size 5 created.
+// Array of size 5 destroyed.</p></div>
+<h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
+<ul class="chk">
+<li data-bil="ar" dir="rtl" lang="ar">أكتب إعلان <bdi class="bil-en bil-nw" dir="ltr">constructor</bdi> جوه الـ <bdi class="bil-en" dir="ltr">class</bdi> وتنفيذه بره باستخدام <bdi class="bil-en bil-nw" dir="ltr">::</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar">أفهم إزاي أبعت قيم للـ <bdi class="bil-en bil-nw" dir="ltr">constructor</bdi> وأستخدمها في تهيئة الـ <bdi class="bil-en" dir="ltr">attributes</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar">أحسب مساحة المثلث باستخدام <bdi class="bil-en" dir="ltr">Heron's formula</bdi> والـ <bdi class="bil-en" dir="ltr">constructor</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar">أكتب <bdi class="bil-en bil-nw" dir="ltr">destructor</bdi> وأعرف شروطه وإمتى بيتنفذ تلقائي</li>
+<li data-bil="ar" dir="rtl" lang="ar">أستخدم <bdi class="bil-en bil-nw" dir="ltr">delete</bdi> و<bdi class="bil-en bil-nw" dir="ltr">delete[]</bdi> لتحرير الذاكرة المحجوزة ديناميكيًا</li>
+</ul>
+<footer>
+<a class="pdf" href="../../files/oop/oop_lectures_6pdf_new6.pdf">محاضرة PDF</a>
+<a class="hub" href="../../index.html">كل المواد</a>
+</footer>
+<p class="sub" style="text-align:center;margin-top:22px">Made by Baraa Taher 🖤 · © 2026 براء طاهر</p>
+</div>
+<script src="../../notice.js?v=3" defer></script>
+<script src="../next-lecture.js?v=2" defer></script>
+<script src="../summary-tools.js?v=2" defer></script>
+</body>
+</html>

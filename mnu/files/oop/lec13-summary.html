@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<meta content="#0a0f1e" name="theme-color"/>
+<title>Lecture 13: Constructors and destructors in inheritance · دافور</title>
+<style>
+:root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 64px}
+a{color:var(--accent)}
+.back{display:inline-block;text-decoration:none;color:var(--dim);font-size:.9rem;padding:6px 0}
+.sub{color:var(--dim);font-size:.85rem;margin:10px 0 0}
+h1{font-size:1.45rem;margin:4px 0 0;line-height:1.3}
+h1 small{display:block;font-size:.95rem;color:var(--dim);font-weight:400;margin-top:4px}
+.star{background:var(--goldbg);border:1px solid var(--gold);border-radius:16px;padding:16px;margin:20px 0 8px;box-shadow:0 0 0 4px rgba(251,191,36,.06)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:#0a0f1e;background:var(--gold);border-radius:999px;padding:3px 10px}
+.star .en{font-size:1.08rem;font-weight:600;margin:12px 0 0;color:#fff8e6}
+.ar{direction:rtl;text-align:right;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--dim);margin:6px 0 0}
+.star .ar{color:#f3e2b6;font-size:1rem}
+h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:28px 0 8px}
+ol.pts{list-style:none;counter-reset:p;padding:0;margin:0}
+ol.pts li{counter-increment:p;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 46px;margin:10px 0;position:relative}
+ol.pts li::before{content:counter(p);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.pts b{display:block;font-size:1rem;margin-bottom:2px}
+ol.pts .en{margin:0;font-size:.95rem}
+ol.pts .ar{font-size:.92rem;margin-top:4px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.ex p{margin:6px 0 0;font-size:.95rem}
+.ex .q{color:var(--dim);font-size:.85rem;margin:0}
+.ex .a{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:#0e1730;border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;font-size:.92rem}
+ul.chk{padding:0;margin:0;list-style:none}
+ul.chk li{padding:8px 0 8px 26px;position:relative;border-bottom:1px solid #1b2850;font-size:.95rem}
+ul.chk li:last-child{border-bottom:0}
+ul.chk li::before{content:"☐";position:absolute;left:2px;top:7px;color:var(--accent)}
+footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
+footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
+footer a.hub{background:#1d2b57;color:var(--txt)}
+</style>
+<style id="bil-style">
+/* ---- bilingual separation layer (EN / AR) ---- */
+[data-bil]{unicode-bidi:isolate}
+[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,#fbbf24);
+  background:color-mix(in srgb, var(--bil-ar,#fbbf24) 7%, transparent);
+  padding:9px 12px 9px 10px;border-radius:12px;margin:10px 0}
+[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
+  background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
+  padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
+[data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+[data-bil="en"][data-bil-lab]::before{content:"EN";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.12em;color:var(--bil-en,#4f8cff);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",system-ui,Arial,sans-serif}
+bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8cff) 16%, transparent);
+  border-radius:4px;padding:0 3px;font-style:normal}
+bdi.bil-nw{white-space:nowrap}
+h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
+  font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
+td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
+@media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
+</style><link rel="stylesheet" href="../hub-study.css?v=29">
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../index.html#subject/oop">← دافور</a>
+<p class="sub" data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">OOP (C++) · </bdi>البرمجة الكائنية</p>
+<h1>Lecture 13<span class="bil-h-ar" dir="rtl" lang="ar">Constructors and destructors in inheritance المحاضرة 13 · الـ Constructors والـ Destructors في الوراثة</span></h1>
+<section class="star">
+<span class="tag">أهم حاجة في المحاضرة · the one thing</span>
+<p class="en" data-bil="en" data-bil-lab="1">When you create a derived class object, base class constructors run first, followed by the derived constructor. When the object is destroyed, the order reverses: the derived destructor runs first, followed by the base class destructors in reverse inheritance order.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">لما تنشئ <bdi class="bil-en bil-nw" dir="ltr">object</bdi> من <bdi class="bil-en bil-nw" dir="ltr">derived class</bdi>، الأول <bdi class="bil-en" dir="ltr">constructors</bdi> بتاعة الأب بتتنفذ وبعدها الابن. ولما الـ <bdi class="bil-en bil-nw" dir="ltr">object</bdi> يتدمر، الترتيب بيتعكس: <bdi class="bil-en" dir="ltr">destructor</bdi> الابن الأول، وبعده الآباء بالعكس.</p>
+</section>
+<h2>key points<span class="bil-h-ar" dir="rtl" lang="ar">أهم النقاط</span></h2>
+<ol class="pts">
+<li><b>Constructors and Destructors in Inheritance</b><p class="en" data-bil="en" data-bil-lab="1">Inheritance does not skip the parent class constructor or destructor. When you create an object of a child class, both the parent and child constructors execute automatically. When the object is destroyed, both destructors execute too, each in its correct order.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الوراثة مش معناها إن الـ <bdi class="bil-en bil-nw" dir="ltr">constructor</bdi> بتاع الأب بيتخطى. لما تعمل <bdi class="bil-en bil-nw" dir="ltr">object</bdi> من الابن، الـ <bdi class="bil-en" dir="ltr">constructor</bdi> بتاع الأب والابن بيتنفذوا تلقائي. ونفس الفكرة بتحصل مع الـ <bdi class="bil-en" dir="ltr">destructors</bdi> لما الـ <bdi class="bil-en bil-nw" dir="ltr">object</bdi> ينتهي.</p></li>
+<li><b>Multiple Inheritance</b><p class="en" data-bil="en" data-bil-lab="1">Multiple inheritance means one class inherits from two or more base classes. It lets the derived class reuse functionality from different parents instead of duplicating related code. The lecture examples include CHILD inheriting from FATHER and MOTHER, and PETROL inheriting from LIQUID and FUEL.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">يعني <bdi class="bil-en bil-nw" dir="ltr">Multiple Inheritance</bdi> إن كلاس واحد يرث من أكتر من أب. كده تقدر تجمع خصائص ووظائف من أكتر من كلاس من غير ما تكرر نفس الكود. زي مثال <bdi class="bil-en" dir="ltr">CHILD</bdi> اللي بيرث من <bdi class="bil-en" dir="ltr">FATHER</bdi> و<bdi class="bil-en" dir="ltr">MOTHER</bdi>.</p></li>
+<li><b>Constructor Call Order</b><p class="en" data-bil="en" data-bil-lab="1">When an object of a multiply inherited class is created, base constructors execute before the derived constructor. Their order follows the inheritance list written in the class declaration, not the order of statements inside the constructor body. For example, class C : public B, public A calls B first, then A, then C.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">لما تنشئ <bdi class="bil-en bil-nw" dir="ltr">object</bdi> من كلاس بيرث من أكتر من أب، الـ <bdi class="bil-en" dir="ltr">constructors</bdi> بتاعة الآباء بتشتغل الأول. الترتيب بيتحدد من ترتيب الوراثة في تعريف الكلاس، مش من ترتيب الأوامر جوه الـ <bdi class="bil-en bil-nw" dir="ltr">constructor</bdi>. يعني <bdi class="bil-en" dir="ltr">class C : public B, public A</bdi> يبدأ بـ <bdi class="bil-en" dir="ltr">B</bdi> وبعده <bdi class="bil-en" dir="ltr">A</bdi> وبعدهم <bdi class="bil-en" dir="ltr">C</bdi>.</p></li>
+<li><b>Destructor Call Order</b><p class="en" data-bil="en" data-bil-lab="1">Destructors execute in the reverse order of constructors. The derived class destructor runs first, then the base class destructors run in reverse inheritance order. If the inheritance list is B followed by A, destruction happens in the order C, A, B.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الـ <bdi class="bil-en" dir="ltr">destructors</bdi> شغلها بالعكس تمامًا من الـ <bdi class="bil-en" dir="ltr">constructors</bdi>. الابن بيتدمر الأول، وبعده الآباء بترتيب عكسي لترتيب الوراثة. لو الوراثة مكتوبة <bdi class="bil-en" dir="ltr">B</bdi> وبعدها <bdi class="bil-en" dir="ltr">A</bdi>، التدمير هيكون <bdi class="bil-en" dir="ltr">C</bdi> ثم <bdi class="bil-en" dir="ltr">A</bdi> ثم <bdi class="bil-en" dir="ltr">B</bdi>.</p></li>
+<li><b>Single Inheritance Execution</b><p class="en" data-bil="en" data-bil-lab="1">In the parent and child example, creating child c automatically calls the parent constructor before the child constructor. When c goes out of scope, the child destructor executes before the parent destructor. You do not need to manually call either one.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">في مثال <bdi class="bil-en" dir="ltr">parent</bdi> و<bdi class="bil-en" dir="ltr">child</bdi>، أول ما تعمل <bdi class="bil-en" dir="ltr">child c</bdi>، الأب بيتنفذ قبل الابن. ولما الـ <bdi class="bil-en bil-nw" dir="ltr">object</bdi> يخلص، الـ <bdi class="bil-en" dir="ltr">destructor</bdi> بتاع الابن يشتغل قبل الأب. مش محتاج تنادي أي واحد منهم بنفسك.</p></li>
+<li><b>Multiple Inheritance Output</b><p class="en" data-bil="en" data-bil-lab="1">In the base1 and base2 example, derived inherits from base1 first and base2 second. Therefore, the constructors run base1, base2, derived. Destruction reverses that order: derived, base2, base1.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">في مثال <bdi class="bil-en" dir="ltr">base1</bdi> و<bdi class="bil-en" dir="ltr">base2</bdi>، الكلاس <bdi class="bil-en" dir="ltr">derived</bdi> بيرث من <bdi class="bil-en" dir="ltr">base1</bdi> الأول وبعده <bdi class="bil-en" dir="ltr">base2</bdi>. عشان كده الـ <bdi class="bil-en" dir="ltr">constructors</bdi> بتشتغل بالترتيب ده، لكن الـ <bdi class="bil-en" dir="ltr">destructors</bdi> بالعكس: <bdi class="bil-en" dir="ltr">derived</bdi> ثم <bdi class="bil-en" dir="ltr">base2</bdi> ثم <bdi class="bil-en" dir="ltr">base1</bdi>.</p></li>
+</ol>
+<h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
+<div class="ex"><p class="q">Multiple inheritance constructor and destructor order</p><p class="a">#include &lt;iostream&gt;
+using namespace std;
+
+class A {
+public:
+A() { cout &lt;&lt; "Constructor A\n"; }
+~A() { cout &lt;&lt; "Destructor A\n"; }
+};
+
+class B {
+public:
+B() { cout &lt;&lt; "Constructor B\n"; }
+~B() { cout &lt;&lt; "Destructor B\n"; }
+};
+
+class C : public B, public A {
+public:
+C() { cout &lt;&lt; "Class C\n"; }
+~C() { cout &lt;&lt; "Destructor C\n"; }
+};
+
+int main() {
+C obj;
+}
+
+Output:
+Constructor B
+Constructor A
+Class C
+Destructor C
+Destructor A
+Destructor B</p></div>
+<div class="ex"><p class="q">Single inheritance: parent and child</p><p class="a">class parent {
+public:
+parent() {
+cout &lt;&lt; "Parent class Constructor\n";
+}
+~parent() {
+cout &lt;&lt; "Parent class Destructor\n";
+}
+};
+
+class child : public parent {
+public:
+child() {
+cout &lt;&lt; "Child class Constructor\n";
+}
+~child() {
+cout &lt;&lt; "Child class Destructor\n";
+}
+};
+
+int main() {
+child c;
+return 0;
+}
+
+Output:
+Parent class Constructor
+Child class Constructor
+Child class Destructor
+Parent class Destructor</p></div>
+<h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
+<ul class="chk">
+<li data-bil="ar" dir="rtl" lang="ar">أحدد ترتيب تنفيذ الـ <bdi class="bil-en" dir="ltr">constructors</bdi> لما كلاس يرث من أب واحد أو أكتر.</li>
+<li data-bil="ar" dir="rtl" lang="ar">أحدد ترتيب تنفيذ الـ <bdi class="bil-en" dir="ltr">destructors</bdi> من تعريف الوراثة من غير ما أشوف الـ <bdi class="bil-en" dir="ltr">output</bdi>.</li>
+<li data-bil="ar" dir="rtl" lang="ar">أكتب مثال <bdi class="bil-en" dir="ltr">Multiple Inheritance</bdi> باستخدام <bdi class="bil-en" dir="ltr">class C : public B, public A</bdi>.</li>
+<li data-bil="ar" dir="rtl" lang="ar">أتوقع الـ <bdi class="bil-en" dir="ltr">output</bdi> كامل، من أول <bdi class="bil-en" dir="ltr">constructor</bdi> لحد آخر <bdi class="bil-en" dir="ltr">destructor</bdi>.</li>
+<li data-bil="ar" dir="rtl" lang="ar">أشرح ليه الـ <bdi class="bil-en" dir="ltr">destructors</bdi> بتشتغل بعكس ترتيب الـ <bdi class="bil-en" dir="ltr">constructors</bdi>.</li>
+</ul>
+<footer>
+<a class="pdf" href="../../files/oop/Constructors%20and%20Destructors%20in%20Inheritance_Lec13.pdf">محاضرة PDF</a>
+<a class="hub" href="../../index.html">كل المواد</a>
+</footer>
+<p class="sub" style="text-align:center;margin-top:22px">Made by Baraa Taher 🖤 · © 2026 براء طاهر</p>
+</div>
+<script src="../../notice.js?v=3" defer></script>
+<script src="../next-lecture.js?v=2" defer></script>
+<script src="../summary-tools.js?v=2" defer></script>
+</body>
+</html>

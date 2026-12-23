@@ -5,7 +5,9 @@
   var ORDER = {
     db: ["lec1-summary.html", "lec2-summary.html", "lec3-4-summary.html", "lec5-6-summary.html"],
     os: ["lec1-summary.html", "lec2-summary.html", "lec3-4-summary.html", "lec5-threads-summary.html", "lec6-scheduling-summary.html"],
-    oop: ["lec1-summary.html", "lec2-summary.html", "lec3-summary.html", "lec4-summary.html", "lec5-summary.html"],
+    oop: ["lec1-summary.html", "lec2-summary.html", "lec3-summary.html", "lec4-summary.html", "lec5-summary.html",
+          "lec6-summary.html", "lec8-9-summary.html", "lec10-summary.html", "lec11-arrays-summary.html",
+          "lec11-overriding-summary.html", "lec12-summary.html", "lec13-summary.html"],
     network: ["lec1-summary.html", "lec2-summary.html", "lec3-summary.html", "lec4-summary.html", "lec5-summary.html",
               "lec6-summary.html", "lec7-summary.html", "lec8-summary.html", "lec9-summary.html"],
     web: ["lec1-summary.html", "lec2-summary.html", "lec3-summary.html", "lec4-summary.html", "lec5-summary.html",

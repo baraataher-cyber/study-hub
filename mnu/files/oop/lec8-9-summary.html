@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<meta content="#0a0f1e" name="theme-color"/>
+<title>Lectures 8 and 9: Inheritance · دافور</title>
+<style>
+:root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 64px}
+a{color:var(--accent)}
+.back{display:inline-block;text-decoration:none;color:var(--dim);font-size:.9rem;padding:6px 0}
+.sub{color:var(--dim);font-size:.85rem;margin:10px 0 0}
+h1{font-size:1.45rem;margin:4px 0 0;line-height:1.3}
+h1 small{display:block;font-size:.95rem;color:var(--dim);font-weight:400;margin-top:4px}
+.star{background:var(--goldbg);border:1px solid var(--gold);border-radius:16px;padding:16px;margin:20px 0 8px;box-shadow:0 0 0 4px rgba(251,191,36,.06)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:#0a0f1e;background:var(--gold);border-radius:999px;padding:3px 10px}
+.star .en{font-size:1.08rem;font-weight:600;margin:12px 0 0;color:#fff8e6}
+.ar{direction:rtl;text-align:right;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--dim);margin:6px 0 0}
+.star .ar{color:#f3e2b6;font-size:1rem}
+h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:28px 0 8px}
+ol.pts{list-style:none;counter-reset:p;padding:0;margin:0}
+ol.pts li{counter-increment:p;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 46px;margin:10px 0;position:relative}
+ol.pts li::before{content:counter(p);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.pts b{display:block;font-size:1rem;margin-bottom:2px}
+ol.pts .en{margin:0;font-size:.95rem}
+ol.pts .ar{font-size:.92rem;margin-top:4px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.ex p{margin:6px 0 0;font-size:.95rem}
+.ex .q{color:var(--dim);font-size:.85rem;margin:0}
+.ex .a{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:#0e1730;border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;font-size:.92rem}
+ul.chk{padding:0;margin:0;list-style:none}
+ul.chk li{padding:8px 0 8px 26px;position:relative;border-bottom:1px solid #1b2850;font-size:.95rem}
+ul.chk li:last-child{border-bottom:0}
+ul.chk li::before{content:"☐";position:absolute;left:2px;top:7px;color:var(--accent)}
+footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
+footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
+footer a.hub{background:#1d2b57;color:var(--txt)}
+</style>
+<style id="bil-style">
+/* ---- bilingual separation layer (EN / AR) ---- */
+[data-bil]{unicode-bidi:isolate}
+[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,#fbbf24);
+  background:color-mix(in srgb, var(--bil-ar,#fbbf24) 7%, transparent);
+  padding:9px 12px 9px 10px;border-radius:12px;margin:10px 0}
+[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
+  background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
+  padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
+[data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+[data-bil="en"][data-bil-lab]::before{content:"EN";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.12em;color:var(--bil-en,#4f8cff);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",system-ui,Arial,sans-serif}
+bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8cff) 16%, transparent);
+  border-radius:4px;padding:0 3px;font-style:normal}
+bdi.bil-nw{white-space:nowrap}
+h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
+  font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
+td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
+@media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
+</style><link rel="stylesheet" href="../hub-study.css?v=29">
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../index.html#subject/oop">← دافور</a>
+<p class="sub" data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">OOP (C++) · </bdi>البرمجة الكائنية</p>
+<h1>Lecture 8 &amp; 9<span class="bil-h-ar" dir="rtl" lang="ar">Inheritance: public, protected, private المحاضرتين 8 و9 · الوراثة وأنواعها</span></h1>
+<section class="star">
+<span class="tag">أهم حاجة في المحاضرة · the one thing</span>
+<p class="en" data-bil="en" data-bil-lab="1">Inheritance lets a new class reuse and extend an existing class instead of rewriting its features. The inheritance access level (public, protected or private) determines how the base class's public and protected members are accessible through the derived class.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الـ <bdi class="bil-en" dir="ltr">Inheritance</bdi> بتخليك تعمل <bdi class="bil-en" dir="ltr">class</bdi> جديد يستفيد من خصائص ودوال <bdi class="bil-en" dir="ltr">class</bdi> موجود بدل ما تكتب كل حاجة من الصفر. أهم حاجة تفهمها إن نوع الوراثة <bdi class="bil-en" dir="ltr">public</bdi> أو <bdi class="bil-en" dir="ltr">protected</bdi> أو <bdi class="bil-en" dir="ltr">private</bdi> هو اللي بيحدد صلاحيات الوصول للأعضاء الموروثة.</p>
+</section>
+<h2>key points<span class="bil-h-ar" dir="rtl" lang="ar">أهم النقاط</span></h2>
+<ol class="pts">
+<li><b>What Is Inheritance?</b><p class="en" data-bil="en" data-bil-lab="1">Inheritance is a mechanism for creating a new class from an existing class. The existing class is called the base class, and the new class is called the derived class. The derived class reuses the base class's data and methods and can add its own features, so you avoid rewriting common code.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الوراثة معناها إنك تعمل <bdi class="bil-en" dir="ltr">class</bdi> جديد مبني على <bdi class="bil-en" dir="ltr">class</bdi> موجود. القديم اسمه <bdi class="bil-en" dir="ltr">base class</bdi> والجديد اسمه <bdi class="bil-en" dir="ltr">derived class</bdi>. الجديد بياخد منه الدوال والبيانات اللي يقدر يوصلها، ويقدر يضيف خصائصه الخاصة بدل ما تعيد كتابة الكود المشترك.</p></li>
+<li><b>Base Class and Derived Class</b><p class="en" data-bil="en" data-bil-lab="1">Think of Vehicle as a base class containing common features such as wheels and engine. Car and Truck are derived classes because they share those features but have additional ones, such as a trunk for Car and a trailer for Truck. This is an is-a relationship: a Car is a Vehicle, and a Truck is a Vehicle.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">تخيل عندك <bdi class="bil-en" dir="ltr">Vehicle</bdi> فيه الحاجات المشتركة زي العجل والموتور. منه تعمل <bdi class="bil-en" dir="ltr">Car</bdi> و<bdi class="bil-en" dir="ltr">Truck</bdi>، وكل واحدة ليها حاجات زيادة، زي <bdi class="bil-en" dir="ltr">trunk</bdi> للعربية و<bdi class="bil-en" dir="ltr">trailer</bdi> للشاحنة. العلاقة هنا اسمها <bdi class="bil-en" dir="ltr">is-a</bdi>، يعني الـ <bdi class="bil-en" dir="ltr">Car</bdi> نوع من الـ <bdi class="bil-en" dir="ltr">Vehicle</bdi>.</p></li>
+<li><b>Why Use Inheritance?</b><p class="en" data-bil="en" data-bil-lab="1">Inheritance has three main benefits. You can reuse existing methods and data, extend the class by adding new methods and data, or provide your own implementations of inherited methods. A derived class can also specialize an existing class or augment it with extra capabilities.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">ليه نستخدم الوراثة؟ عشان توفر عليك إعادة كتابة الكود، وتقدر تزود الـ <bdi class="bil-en" dir="ltr">class</bdi> القديم ببيانات ودوال جديدة. وكمان تقدر تقدم تنفيذ خاص بيك للدوال الموروثة بدل التنفيذ الموجود في الأب. يعني بتوسع الكود الموجود بدل ما تبدأ من الصفر.</p></li>
+<li><b>Inheritance Syntax and Types</b><p class="en" data-bil="en" data-bil-lab="1">To inherit from a base class, write a colon after the derived class name, followed by the access level and the base class name. Single inheritance uses one base class, while multiple inheritance uses two or more. Multilevel inheritance forms a chain of classes, and hierarchical inheritance allows one base class to have multiple derived classes.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">عشان تعمل وراثة، بتحط <bdi class="bil-en" dir="ltr">:</bdi> بعد اسم الـ <bdi class="bil-en" dir="ltr">derived class</bdi>، وبعدها نوع الوراثة واسم الأب. عندك <bdi class="bil-en" dir="ltr">Single</bdi> لما يكون فيه أب واحد، و<bdi class="bil-en" dir="ltr">Multiple</bdi> لما يكون فيه أكتر من أب. و<bdi class="bil-en" dir="ltr">Multilevel</bdi> لما الوراثة تكون سلسلة، و<bdi class="bil-en" dir="ltr">Hierarchical</bdi> لما أكتر من ابن يرثوا من نفس الأب.</p></li>
+<li><b>Public, Protected and Private Inheritance</b><p class="en" data-bil="en" data-bil-lab="1">The inheritance access level controls how public and protected base members appear in the derived class. With public inheritance, public stays public and protected stays protected. With protected inheritance, both become protected. With private inheritance, both become private. Private members of the base class are not directly accessible inside the derived class under any of these inheritance types.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">دي من أهم أجزاء المحاضرة. لو الوراثة <bdi class="bil-en" dir="ltr">public</bdi>، الـ <bdi class="bil-en" dir="ltr">public</bdi> يفضل <bdi class="bil-en" dir="ltr">public</bdi> والـ <bdi class="bil-en" dir="ltr">protected</bdi> يفضل <bdi class="bil-en" dir="ltr">protected</bdi>. لو <bdi class="bil-en" dir="ltr">protected</bdi>، الاتنين يبقوا <bdi class="bil-en" dir="ltr">protected</bdi>. ولو <bdi class="bil-en" dir="ltr">private</bdi>، الاتنين يبقوا <bdi class="bil-en" dir="ltr">private</bdi>. خلي بالك إن أعضاء الأب الـ <bdi class="bil-en" dir="ltr">private</bdi> مش بتقدر توصلها مباشرة من الابن مهما كان نوع الوراثة.</p></li>
+<li><b>Member Access and Protected Members</b><p class="en" data-bil="en" data-bil-lab="1">A public member can be accessed by users of the class, a protected member can be accessed inside the class and its derived classes, and a private member can only be accessed inside its own class. This explains why the first base example cannot access i and j directly when they are private. Changing them to protected allows the derived class to use them in calculations such as k = i*j.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الفرق بين مستويات الوصول مهم جدًا: الـ <bdi class="bil-en" dir="ltr">public</bdi> متاح لمستخدم الـ <bdi class="bil-en" dir="ltr">class</bdi>، والـ <bdi class="bil-en" dir="ltr">protected</bdi> متاح جوه الأب وأي ابن وارث منه، أما الـ <bdi class="bil-en" dir="ltr">private</bdi> فمتاح جوه الـ <bdi class="bil-en" dir="ltr">class</bdi> بتاعه بس. عشان كده لما <bdi class="bil-en" dir="ltr">i</bdi> و<bdi class="bil-en" dir="ltr">j</bdi> يكونوا <bdi class="bil-en" dir="ltr">private</bdi>، الابن مش هيقدر يستخدمهم مباشرة. لو خليتهم <bdi class="bil-en" dir="ltr">protected</bdi>، يقدر يحسب بيهم زي <bdi class="bil-en" dir="ltr">k = i*j</bdi>.</p></li>
+<li><b>Inheritance Examples and Calculations</b><p class="en" data-bil="en" data-bil-lab="1">The lecture uses inheritance to share calculation data and methods. A circle class stores the radius as protected and calculates the area, while circle1 inherits from it and calculates the circumference using the same radius. The triangle example calculates the area and semi-perimeter in the base class, then the derived class calculates the perimeter. The factorial example similarly reuses fact() to calculate p = n!/(n-m)!</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الأمثلة هنا بتوريك الوراثة في مسائل فعلية. في مثال الدائرة، الأب بيحسب المساحة وبيخزن نصف القطر كـ <bdi class="bil-en" dir="ltr">protected</bdi>، والابن بيستخدم نفس نصف القطر لحساب المحيط. وفي المثلث، الأب بيحسب المساحة ونص المحيط، والابن بيحسب المحيط. وفي مثال الـ <bdi class="bil-en" dir="ltr">factorial</bdi>، الابن بيعيد استخدام الدالة <bdi class="bil-en" dir="ltr">fact()</bdi> لحساب قيمة <bdi class="bil-en" dir="ltr">p</bdi>.</p></li>
+</ol>
+<h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
+<div class="ex"><p class="q">Single inheritance with protected members</p><p class="a">#include &lt;iostream&gt;
+using namespace std;
+
+class base {
+protected:
+int i, j;
+public:
+void set_data(int a, int b) {
+i = a;
+j = b;
+}
+void show_data() {
+cout &lt;&lt; i &lt;&lt; "\t" &lt;&lt; j &lt;&lt; endl;
+}
+};
+
+class derived : public base {
+private:
+int k;
+public:
+void calc_k() {
+k = i * j;
+}
+void show_k() {
+cout &lt;&lt; "k=" &lt;&lt; k &lt;&lt; endl;
+}
+};
+
+int main() {
+derived obj;
+obj.set_data(5, 10);
+obj.show_data();
+obj.calc_k();
+obj.show_k();
+return 0;
+}
+
+// Output:
+// 5 10
+// k=50</p></div>
+<div class="ex"><p class="q">Circle area and circumference using inheritance</p><p class="a">#include &lt;iostream&gt;
+using namespace std;
+
+class circle {
+protected:
+float r;
+double area, circum;
+public:
+void calc_area(float x) {
+r = x;
+area = 3.14 * r * r;
+cout &lt;&lt; "area=" &lt;&lt; area &lt;&lt; endl;
+}
+};
+
+class circle1 : public circle {
+public:
+void calc_circum() {
+circum = 2 * 3.14 * r;
+cout &lt;&lt; "circum=" &lt;&lt; circum &lt;&lt; "\n";
+}
+};
+
+int main() {
+circle1 ob1;
+ob1.calc_area(5);
+ob1.calc_circum();
+return 0;
+}
+
+// Output:
+// area=78.5
+// circum=31.4</p></div>
+<h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
+<ul class="chk">
+<li data-bil="ar" dir="rtl" lang="ar">أشرح الفرق بين <bdi class="bil-en" dir="ltr">base class</bdi> و<bdi class="bil-en" dir="ltr">derived class</bdi> بمثال <bdi class="bil-en" dir="ltr">Vehicle</bdi> و<bdi class="bil-en" dir="ltr">Car</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar">أكتب شكل الوراثة باستخدام <bdi class="bil-en bil-nw" dir="ltr">:</bdi> و<bdi class="bil-en bil-nw" dir="ltr">public</bdi> واسم الأب</li>
+<li data-bil="ar" dir="rtl" lang="ar">أفرق بين أنواع الوراثة الأربعة: <bdi class="bil-en" dir="ltr">Single, Multiple, Multilevel, Hierarchical</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar">أحل جدول تحويل الصلاحيات في <bdi class="bil-en" dir="ltr">public</bdi> و<bdi class="bil-en" dir="ltr">protected</bdi> و<bdi class="bil-en" dir="ltr">private inheritance</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar">أكتب برنامج وراثة يستخدم <bdi class="bil-en" dir="ltr">protected</bdi> لحساب مساحة ومحيط الدائرة أو المثلث</li>
+</ul>
+<footer>
+<a class="pdf" href="../../files/oop/inheritanc_lecture8%269new_new.pdf">محاضرة PDF</a>
+<a class="hub" href="../../index.html">كل المواد</a>
+</footer>
+<p class="sub" style="text-align:center;margin-top:22px">Made by Baraa Taher 🖤 · © 2026 براء طاهر</p>
+</div>
+<script src="../../notice.js?v=3" defer></script>
+<script src="../next-lecture.js?v=2" defer></script>
+<script src="../summary-tools.js?v=2" defer></script>
+</body>
+</html>

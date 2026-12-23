@@ -9,7 +9,14 @@
         "lec2-summary.html": "2",
         "lec3-summary.html": "3",
         "lec4-summary.html": "4",
-        "lec5-summary.html": "5"
+        "lec5-summary.html": "5",
+        "lec6-summary.html": "6",
+        "lec8-9-summary.html": "8-9",
+        "lec10-summary.html": "10",
+        "lec11-arrays-summary.html": "11",
+        "lec11-overriding-summary.html": "11b",
+        "lec12-summary.html": "12",
+        "lec13-summary.html": "13"
     },
     "web": {
         "lec1-summary.html": "1",

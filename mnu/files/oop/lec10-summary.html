@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<meta content="#0a0f1e" name="theme-color"/>
+<title>Lecture 10: Multiple inheritance · دافور</title>
+<style>
+:root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 64px}
+a{color:var(--accent)}
+.back{display:inline-block;text-decoration:none;color:var(--dim);font-size:.9rem;padding:6px 0}
+.sub{color:var(--dim);font-size:.85rem;margin:10px 0 0}
+h1{font-size:1.45rem;margin:4px 0 0;line-height:1.3}
+h1 small{display:block;font-size:.95rem;color:var(--dim);font-weight:400;margin-top:4px}
+.star{background:var(--goldbg);border:1px solid var(--gold);border-radius:16px;padding:16px;margin:20px 0 8px;box-shadow:0 0 0 4px rgba(251,191,36,.06)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:#0a0f1e;background:var(--gold);border-radius:999px;padding:3px 10px}
+.star .en{font-size:1.08rem;font-weight:600;margin:12px 0 0;color:#fff8e6}
+.ar{direction:rtl;text-align:right;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--dim);margin:6px 0 0}
+.star .ar{color:#f3e2b6;font-size:1rem}
+h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:28px 0 8px}
+ol.pts{list-style:none;counter-reset:p;padding:0;margin:0}
+ol.pts li{counter-increment:p;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 46px;margin:10px 0;position:relative}
+ol.pts li::before{content:counter(p);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.pts b{display:block;font-size:1rem;margin-bottom:2px}
+ol.pts .en{margin:0;font-size:.95rem}
+ol.pts .ar{font-size:.92rem;margin-top:4px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.ex p{margin:6px 0 0;font-size:.95rem}
+.ex .q{color:var(--dim);font-size:.85rem;margin:0}
+.ex .a{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:#0e1730;border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;font-size:.92rem}
+ul.chk{padding:0;margin:0;list-style:none}
+ul.chk li{padding:8px 0 8px 26px;position:relative;border-bottom:1px solid #1b2850;font-size:.95rem}
+ul.chk li:last-child{border-bottom:0}
+ul.chk li::before{content:"☐";position:absolute;left:2px;top:7px;color:var(--accent)}
+footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
+footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
+footer a.hub{background:#1d2b57;color:var(--txt)}
+</style>
+<style id="bil-style">
+/* ---- bilingual separation layer (EN / AR) ---- */
+[data-bil]{unicode-bidi:isolate}
+[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,#fbbf24);
+  background:color-mix(in srgb, var(--bil-ar,#fbbf24) 7%, transparent);
+  padding:9px 12px 9px 10px;border-radius:12px;margin:10px 0}
+[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
+  background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
+  padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
+[data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+[data-bil="en"][data-bil-lab]::before{content:"EN";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.12em;color:var(--bil-en,#4f8cff);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",system-ui,Arial,sans-serif}
+bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8cff) 16%, transparent);
+  border-radius:4px;padding:0 3px;font-style:normal}
+bdi.bil-nw{white-space:nowrap}
+h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
+  font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
+td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
+@media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
+</style><link rel="stylesheet" href="../hub-study.css?v=29">
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../index.html#subject/oop">← دافور</a>
+<p class="sub" data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">OOP (C++) · </bdi>البرمجة الكائنية</p>
+<h1>Lecture 10<span class="bil-h-ar" dir="rtl" lang="ar">Multiple Inheritance المحاضرة 10 · أنواع الوراثة المتعددة</span></h1>
+<section class="star">
+<span class="tag">أهم حاجة في المحاضرة · the one thing</span>
+<p class="en" data-bil="en" data-bil-lab="1">Multiple inheritance allows one derived class to inherit from two or more base classes. The lecture then expands into multilevel, hybrid and hierarchical inheritance, which describe different ways classes can be connected in an inheritance structure.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الـ <bdi class="bil-en" dir="ltr">Multiple Inheritance</bdi> معناها إن <bdi class="bil-en" dir="ltr">class</bdi> واحد يورث من أكتر من أب في نفس الوقت. وبعدها هتشوف أشكال تانية لتنظيم الوراثة زي <bdi class="bil-en" dir="ltr">Multilevel</bdi> و<bdi class="bil-en" dir="ltr">Hybrid</bdi> و<bdi class="bil-en" dir="ltr">Hierarchical</bdi>.</p>
+</section>
+<h2>key points<span class="bil-h-ar" dir="rtl" lang="ar">أهم النقاط</span></h2>
+<ol class="pts">
+<li><b>Multiple Inheritance</b><p class="en" data-bil="en" data-bil-lab="1">Sometimes a class needs features from more than one existing class. Multiple inheritance solves this by allowing a derived class to inherit data members and member functions from several base classes. In C++, separate the base classes with commas in the derived class declaration.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">تخيل إنك محتاج تعمل <bdi class="bil-en" dir="ltr">class</bdi> يستفيد من خصائص أبوين مختلفين. بدل ما تنقل الكود بنفسك، بتستخدم <bdi class="bil-en" dir="ltr">Multiple Inheritance</bdi> عشان يرث من الاتنين. في الكود بتحط أسماء الـ <bdi class="bil-en" dir="ltr">base classes</bdi> وبينهم فاصلة.</p></li>
+<li><b>Constructor Order in Multiple Inheritance</b><p class="en" data-bil="en" data-bil-lab="1">When an object of a derived class is created, its base class constructors run before its own constructor. With multiple inheritance, base constructors run in the order the base classes appear in the inheritance declaration. In the Father and Mother example, Father runs first, then Mother, then Child.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">خلي بالك من ترتيب تنفيذ الـ <bdi class="bil-en" dir="ltr">constructors</bdi>. لما تنشئ <bdi class="bil-en" dir="ltr">object</bdi> من الابن، الـ <bdi class="bil-en" dir="ltr">constructors</bdi> بتاعة الآباء بتشتغل الأول، وبعدها بتاعة الابن. الترتيب بيكون حسب ترتيب الآباء في إعلان الوراثة، يعني <bdi class="bil-en" dir="ltr">Father</bdi> الأول، بعده <bdi class="bil-en" dir="ltr">Mother</bdi>، وبعدهم <bdi class="bil-en" dir="ltr">Child</bdi>.</p></li>
+<li><b>Accessing Members from Multiple Base Classes</b><p class="en" data-bil="en" data-bil-lab="1">A derived class can use accessible members from all its base classes. In the base1 and base2 example, both classes have protected variables, x and y, and the derived class can assign values to both of them. It can then call showx() and showy() to display the values inherited from each base class.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الابن يقدر يستخدم الأعضاء المسموح له بالوصول ليها من كل أب. في مثال <bdi class="bil-en" dir="ltr">base1</bdi> و<bdi class="bil-en" dir="ltr">base2</bdi>، كل أب عنده متغير <bdi class="bil-en" dir="ltr">protected</bdi>، واحد اسمه <bdi class="bil-en" dir="ltr">x</bdi> والتاني <bdi class="bil-en" dir="ltr">y</bdi>. الابن بيحط القيم في الاتنين، وبعدها يقدر يستدعي <bdi class="bil-en" dir="ltr">showx()</bdi> و<bdi class="bil-en" dir="ltr">showy()</bdi>.</p></li>
+<li><b>Multiple Inheritance with Calculations</b><p class="en" data-bil="en" data-bil-lab="1">The circle and circum example separates two responsibilities into different base classes. The circle class calculates the area, while circum calculates the circumference. The derived class inherits both and sets the radius in both base classes through one function, so both calculations use the same input.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">هنا الدكتور قسم شغل الدائرة على أبوين: <bdi class="bil-en" dir="ltr">circle</bdi> مسؤول عن المساحة، و<bdi class="bil-en" dir="ltr">circum</bdi> مسؤول عن المحيط. الابن بيرث من الاتنين، وبدالة واحدة بيحط نصف القطر في المتغيرين <bdi class="bil-en" dir="ltr">r</bdi> و<bdi class="bil-en" dir="ltr">r1</bdi>، عشان كل أب يستخدم نفس القيمة في حسابه.</p></li>
+<li><b>Multilevel (Sequence) Inheritance</b><p class="en" data-bil="en" data-bil-lab="1">Multilevel inheritance happens when a class inherits from another derived class, creating a chain. In the lecture, FourWheeler inherits from Vehicle, and Car inherits from FourWheeler. When a Car object is created, the constructors run from the top of the chain down to the final derived class.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">النوع ده عبارة عن وراثة على شكل سلسلة. يعني <bdi class="bil-en" dir="ltr">FourWheeler</bdi> وارث من <bdi class="bil-en" dir="ltr">Vehicle</bdi>، وبعده <bdi class="bil-en" dir="ltr">Car</bdi> وارث من <bdi class="bil-en" dir="ltr">FourWheeler</bdi>. لما تعمل <bdi class="bil-en" dir="ltr">object</bdi> من <bdi class="bil-en" dir="ltr">Car</bdi>، الـ <bdi class="bil-en" dir="ltr">constructors</bdi> بتتنفذ من أول الأب لحد آخر ابن.</p></li>
+<li><b>Hybrid Inheritance</b><p class="en" data-bil="en" data-bil-lab="1">Hybrid inheritance combines two or more inheritance types in one class structure. The lecture combines single and multiple inheritance: Car inherits from Vehicle, then SportsCar inherits from both Car and Sports. This creates a structure where the final class receives features through more than one inheritance path.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الـ <bdi class="bil-en" dir="ltr">Hybrid Inheritance</bdi> معناها إنك تجمع أكتر من نوع وراثة في نفس البرنامج. في المثال، <bdi class="bil-en" dir="ltr">Car</bdi> بيرث من <bdi class="bil-en" dir="ltr">Vehicle</bdi>، وبعدها <bdi class="bil-en" dir="ltr">SportsCar</bdi> بيرث من <bdi class="bil-en" dir="ltr">Car</bdi> ومن <bdi class="bil-en" dir="ltr">Sports</bdi> مع بعض. يعني جمعت وراثة عادية ووراثة متعددة في نفس الهيكل.</p></li>
+<li><b>Hierarchical Inheritance</b><p class="en" data-bil="en" data-bil-lab="1">Hierarchical inheritance means that multiple derived classes inherit from the same base class. For example, Dog, Cat and Cow all inherit from Animal, so they share its common features while providing their own behavior. In the Vehicle example, both Car and Bus inherit from Vehicle, and creating each object calls the Vehicle constructor before the derived constructor.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">النوع ده بيكون عندك أب واحد وأكتر من ابن. زي <bdi class="bil-en" dir="ltr">Animal</bdi> اللي منه ورثوا <bdi class="bil-en" dir="ltr">Dog</bdi> و<bdi class="bil-en" dir="ltr">Cat</bdi> و<bdi class="bil-en" dir="ltr">Cow</bdi>، كلهم بيشتركوا في خصائص الأب لكن كل واحد ممكن يكون له سلوك مختلف. وفي مثال <bdi class="bil-en" dir="ltr">Vehicle</bdi>، كل من <bdi class="bil-en" dir="ltr">Car</bdi> و<bdi class="bil-en" dir="ltr">Bus</bdi> بيرثوا من نفس الأب.</p></li>
+</ol>
+<h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
+<div class="ex"><p class="q">Multiple inheritance and constructor execution order</p><p class="a">#include &lt;iostream&gt;
+using namespace std;
+
+class Father {
+public:
+Father() {
+cout &lt;&lt; "Father's constructor called" &lt;&lt; endl;
+}
+};
+
+class Mother {
+public:
+Mother() {
+cout &lt;&lt; "Mother's constructor called" &lt;&lt; endl;
+}
+};
+
+class Child : public Father, public Mother {
+public:
+Child() {
+cout &lt;&lt; "Child's constructor called" &lt;&lt; endl;
+}
+};
+
+int main() {
+Child c;
+return 0;
+}
+
+// Output:
+// Father's constructor called
+// Mother's constructor called
+// Child's constructor called</p></div>
+<div class="ex"><p class="q">Hybrid inheritance</p><p class="a">#include &lt;iostream&gt;
+using namespace std;
+
+class Vehicle {
+public:
+Vehicle() {
+cout &lt;&lt; "This is a Vehicle" &lt;&lt; endl;
+}
+};
+
+class Car : public Vehicle {
+public:
+Car() {
+cout &lt;&lt; "This is a Car" &lt;&lt; endl;
+}
+};
+
+class Sports {
+public:
+Sports() {
+cout &lt;&lt; "This is a Sports category" &lt;&lt; endl;
+}
+};
+
+class SportsCar : public Car, public Sports {
+public:
+SportsCar() {
+cout &lt;&lt; "This is a SportsCar" &lt;&lt; endl;
+}
+};
+
+int main() {
+SportsCar myObj;
+return 0;
+}
+
+// Output:
+// This is a Vehicle
+// This is a Car
+// This is a Sports category
+// This is a SportsCar</p></div>
+<h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
+<ul class="chk">
+<li data-bil="ar" dir="rtl" lang="ar">أكتب <bdi class="bil-en" dir="ltr">class</bdi> بيرث من أبوين باستخدام <bdi class="bil-en" dir="ltr">Multiple Inheritance</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar">أحدد ترتيب تنفيذ الـ <bdi class="bil-en" dir="ltr">constructors</bdi> لما أنشئ <bdi class="bil-en" dir="ltr">object</bdi> من الابن</li>
+<li data-bil="ar" dir="rtl" lang="ar">أكتب برنامج يستخدم أبوين مختلفين لحساب مساحة ومحيط الدائرة</li>
+<li data-bil="ar" dir="rtl" lang="ar">أفرق بين <bdi class="bil-en" dir="ltr">Multilevel</bdi> و<bdi class="bil-en" dir="ltr">Hybrid</bdi> و<bdi class="bil-en" dir="ltr">Hierarchical Inheritance</bdi> بالرسم أو الكود</li>
+<li data-bil="ar" dir="rtl" lang="ar">أتتبع ترتيب الـ <bdi class="bil-en" dir="ltr">constructors</bdi> في أمثلة <bdi class="bil-en" dir="ltr">Vehicle</bdi> و<bdi class="bil-en" dir="ltr">Car</bdi> و<bdi class="bil-en" dir="ltr">SportsCar</bdi> وأحدد الـ <bdi class="bil-en" dir="ltr">Output</bdi></li>
+</ul>
+<footer>
+<a class="pdf" href="../../files/oop/inheritanc_lecture10_new.pdf">محاضرة PDF</a>
+<a class="hub" href="../../index.html">كل المواد</a>
+</footer>
+<p class="sub" style="text-align:center;margin-top:22px">Made by Baraa Taher 🖤 · © 2026 براء طاهر</p>
+</div>
+<script src="../../notice.js?v=3" defer></script>
+<script src="../next-lecture.js?v=2" defer></script>
+<script src="../summary-tools.js?v=2" defer></script>
+</body>
+</html>

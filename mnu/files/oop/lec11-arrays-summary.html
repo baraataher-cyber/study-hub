@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<meta content="#0a0f1e" name="theme-color"/>
+<title>Lecture 11: Arrays as class members · دافور</title>
+<style>
+:root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 64px}
+a{color:var(--accent)}
+.back{display:inline-block;text-decoration:none;color:var(--dim);font-size:.9rem;padding:6px 0}
+.sub{color:var(--dim);font-size:.85rem;margin:10px 0 0}
+h1{font-size:1.45rem;margin:4px 0 0;line-height:1.3}
+h1 small{display:block;font-size:.95rem;color:var(--dim);font-weight:400;margin-top:4px}
+.star{background:var(--goldbg);border:1px solid var(--gold);border-radius:16px;padding:16px;margin:20px 0 8px;box-shadow:0 0 0 4px rgba(251,191,36,.06)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:#0a0f1e;background:var(--gold);border-radius:999px;padding:3px 10px}
+.star .en{font-size:1.08rem;font-weight:600;margin:12px 0 0;color:#fff8e6}
+.ar{direction:rtl;text-align:right;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--dim);margin:6px 0 0}
+.star .ar{color:#f3e2b6;font-size:1rem}
+h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:28px 0 8px}
+ol.pts{list-style:none;counter-reset:p;padding:0;margin:0}
+ol.pts li{counter-increment:p;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 46px;margin:10px 0;position:relative}
+ol.pts li::before{content:counter(p);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.pts b{display:block;font-size:1rem;margin-bottom:2px}
+ol.pts .en{margin:0;font-size:.95rem}
+ol.pts .ar{font-size:.92rem;margin-top:4px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.ex p{margin:6px 0 0;font-size:.95rem}
+.ex .q{color:var(--dim);font-size:.85rem;margin:0}
+.ex .a{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:#0e1730;border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;font-size:.92rem}
+ul.chk{padding:0;margin:0;list-style:none}
+ul.chk li{padding:8px 0 8px 26px;position:relative;border-bottom:1px solid #1b2850;font-size:.95rem}
+ul.chk li:last-child{border-bottom:0}
+ul.chk li::before{content:"☐";position:absolute;left:2px;top:7px;color:var(--accent)}
+footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
+footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
+footer a.hub{background:#1d2b57;color:var(--txt)}
+</style>
+<style id="bil-style">
+/* ---- bilingual separation layer (EN / AR) ---- */
+[data-bil]{unicode-bidi:isolate}
+[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,#fbbf24);
+  background:color-mix(in srgb, var(--bil-ar,#fbbf24) 7%, transparent);
+  padding:9px 12px 9px 10px;border-radius:12px;margin:10px 0}
+[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
+  background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
+  padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
+[data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+[data-bil="en"][data-bil-lab]::before{content:"EN";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.12em;color:var(--bil-en,#4f8cff);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",system-ui,Arial,sans-serif}
+bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8cff) 16%, transparent);
+  border-radius:4px;padding:0 3px;font-style:normal}
+bdi.bil-nw{white-space:nowrap}
+h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
+  font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
+td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
+@media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
+</style><link rel="stylesheet" href="../hub-study.css?v=29">
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../index.html#subject/oop">← دافور</a>
+<p class="sub" data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">OOP (C++) · </bdi>البرمجة الكائنية</p>
+<h1>Lecture 11<span class="bil-h-ar" dir="rtl" lang="ar">Arrays as class members المحاضرة 11 · المصفوفات كأعضاء داخل الـ Class</span></h1>
+<section class="star">
+<span class="tag">أهم حاجة في المحاضرة · the one thing</span>
+<p class="en" data-bil="en" data-bil-lab="1">An array inside a class lets the object store and manage multiple values as its own data. The stack example shows how a class uses an array and a top variable to follow Last In, First Out (LIFO): the last value pushed is the first one popped.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الفكرة إنك تحط <bdi class="bil-en bil-nw" dir="ltr">array</bdi> جوه الـ <bdi class="bil-en bil-nw" dir="ltr">class</bdi>، فالـ <bdi class="bil-en bil-nw" dir="ltr">object</bdi> يبقى مسؤول عن تخزين وإدارة كذا قيمة. ومثال الـ <bdi class="bil-en bil-nw" dir="ltr">stack</bdi> بيوضح إن آخر قيمة تدخل هي أول قيمة تخرج، وده اسمه <bdi class="bil-en" dir="ltr">LIFO</bdi>.</p>
+</section>
+<h2>key points<span class="bil-h-ar" dir="rtl" lang="ar">أهم النقاط</span></h2>
+<ol class="pts">
+<li><b>Arrays as Class Members</b><p class="en" data-bil="en" data-bil-lab="1">An array can be declared inside a class as a member data variable. This allows the class to keep related values together and manage them through its member functions. The array becomes part of each object when declared as a non-static member.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">تقدر تعرّف <bdi class="bil-en bil-nw" dir="ltr">array</bdi> جوه الـ <bdi class="bil-en bil-nw" dir="ltr">class</bdi> وتخليها جزء من بياناته. كده الـ <bdi class="bil-en bil-nw" dir="ltr">class</bdi> هو اللي بيحتفظ بالقيم ويتعامل معاها من خلال الـ <bdi class="bil-en" dir="ltr">member functions</bdi>.</p></li>
+<li><b>Access Specifiers and Array Size</b><p class="en" data-bil="en" data-bil-lab="1">An array member can be private, public, or protected, depending on who should access it. For a non-static member array, its size must be known at compile time, so the lecture defines a constant such as const int size=5 before the class.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">المصفوفة ممكن تكون <bdi class="bil-en" dir="ltr">private</bdi> أو <bdi class="bil-en" dir="ltr">public</bdi> أو <bdi class="bil-en" dir="ltr">protected</bdi> حسب مين مسموح له يوصلها. وخلي بالك، حجم الـ <bdi class="bil-en bil-nw" dir="ltr">array</bdi> العادية جوه الـ <bdi class="bil-en" dir="ltr">class</bdi> لازم يكون معروف وقت الـ <bdi class="bil-en" dir="ltr">compile</bdi>.</p></li>
+<li><b>Student Marks Example</b><p class="en" data-bil="en" data-bil-lab="1">The student class stores roll_no and an array of marks for five subjects. getdata() reads the student's roll number and fills the array using a loop, while tot_marks() visits every element and adds the marks to calculate the total.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">هنا عندك <bdi class="bil-en bil-nw" dir="ltr">student</bdi> بيخزن رقم الطالب في <bdi class="bil-en" dir="ltr">roll_no</bdi> ودرجات خمس مواد في <bdi class="bil-en" dir="ltr">marks[size]</bdi>. دالة <bdi class="bil-en" dir="ltr">getdata()</bdi> بتدخل البيانات باستخدام <bdi class="bil-en" dir="ltr">for loop</bdi>، وبعدها <bdi class="bil-en" dir="ltr">tot_marks()</bdi> بتلف على الدرجات وتجمعها في <bdi class="bil-en" dir="ltr">total</bdi>.</p></li>
+<li><b>Stack and LIFO</b><p class="en" data-bil="en" data-bil-lab="1">A stack is a data structure where insertion and removal happen at the same end. Think of trays stacked on top of each other: you add a tray on top and remove the top tray first. This is Last In, First Out (LIFO), which explains why the most recently pushed value comes out first.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">تخيل صواني فوق بعض: بتحط الصينية الجديدة فوق، ولما تيجي تشيل بتشيل اللي فوق الأول. ده بالظبط شغل الـ <bdi class="bil-en bil-nw" dir="ltr">stack</bdi>، يعني آخر عنصر دخل هو أول عنصر يخرج، وده <bdi class="bil-en" dir="ltr">LIFO</bdi>.</p></li>
+<li><b>Stack Class: top, push and pop</b><p class="en" data-bil="en" data-bil-lab="1">The stack class contains st[max] to store values and top to track the current top position. The constructor initializes top to 0. push(int a) increments top and stores the new value, while pop() returns the top value and then decrements top.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">جوه الـ <bdi class="bil-en bil-nw" dir="ltr">stack</bdi> عندك <bdi class="bil-en" dir="ltr">st[max]</bdi> للتخزين و<bdi class="bil-en" dir="ltr">top</bdi> عشان تعرف مكان آخر عنصر. الـ <bdi class="bil-en" dir="ltr">constructor</bdi> بيبدأ <bdi class="bil-en" dir="ltr">top</bdi> بصفر، و<bdi class="bil-en" dir="ltr">push()</bdi> بيزوّده ويضيف القيمة، أما <bdi class="bil-en" dir="ltr">pop()</bdi> بيرجع آخر قيمة وبيقلل <bdi class="bil-en" dir="ltr">top</bdi>.</p></li>
+<li><b>Using Loops and Arrays with Stack</b><p class="en" data-bil="en" data-bil-lab="1">You can fill a stack by reading k values in a loop and calling push(n) for each value. Another example first stores five inputs in an array t[5], then pushes them into the stack. In both cases, popping k or five times prints the values in reverse insertion order.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">تقدر تدخل عدد <bdi class="bil-en" dir="ltr">k</bdi> من القيم باستخدام <bdi class="bil-en" dir="ltr">loop</bdi>، وكل قيمة تدخلها تعملها <bdi class="bil-en" dir="ltr">push()</bdi>. أو تخزن خمس قيم الأول في <bdi class="bil-en" dir="ltr">array t[5]</bdi> وبعدين تدخلهم الـ <bdi class="bil-en bil-nw" dir="ltr">stack</bdi>. في الحالتين لما تعمل <bdi class="bil-en" dir="ltr">pop()</bdi> هتلاقي الخروج بالعكس.</p></li>
+</ol>
+<h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
+<div class="ex"><p class="q">Student class with an array of marks</p><p class="a">const int size=5;
+class student {
+int roll_no;
+int marks[size];
+public:
+void getdata ();
+void tot_marks ();
+};
+
+void student :: tot_marks()
+{
+int total=0;
+for(int i=0; i&lt;size; i++)
+total+= marks[i];
+cout&lt;&lt;"\n\nTotal marks "&lt;&lt;total;
+}
+
+// Example: marks = 10, 20, 30, 40, 50
+// Output: Total marks 150</p></div>
+<div class="ex"><p class="q">Stack push and pop</p><p class="a">#define max 100
+class stack {
+private:
+int st[max];
+int top;
+public:
+stack()
+{ top=0; }
+void push(int a)
+{ st[++top]=a; }
+int pop()
+{ return st[top--]; }
+};
+
+stack s1;
+s1.push(11);
+s1.push(22);
+cout&lt;&lt;"1:"&lt;&lt;s1.pop()&lt;&lt;endl;
+cout&lt;&lt;"2:"&lt;&lt;s1.pop()&lt;&lt;endl;
+
+// Output:
+// 1:22
+// 2:11</p></div>
+<h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
+<ul class="chk">
+<li data-bil="ar" dir="rtl" lang="ar">أكتب <bdi class="bil-en" dir="ltr">class</bdi> فيها <bdi class="bil-en" dir="ltr">array</bdi> كـ <bdi class="bil-en" dir="ltr">member data</bdi> وأحدد حجمها باستخدام <bdi class="bil-en" dir="ltr">const</bdi>.</li>
+<li data-bil="ar" dir="rtl" lang="ar">أشرح وظيفة <bdi class="bil-en" dir="ltr">getdata()</bdi> و<bdi class="bil-en" dir="ltr">tot_marks()</bdi> وأحسب مجموع خمس درجات.</li>
+<li data-bil="ar" dir="rtl" lang="ar">أكتب <bdi class="bil-en" dir="ltr">stack</bdi> فيها <bdi class="bil-en" dir="ltr">st[max]</bdi> و<bdi class="bil-en" dir="ltr">top</bdi> و<bdi class="bil-en" dir="ltr">push()</bdi> و<bdi class="bil-en" dir="ltr">pop()</bdi>.</li>
+<li data-bil="ar" dir="rtl" lang="ar">أتتبع قيم <bdi class="bil-en" dir="ltr">push()</bdi> و<bdi class="bil-en" dir="ltr">pop()</bdi> وأطلع الـ <bdi class="bil-en" dir="ltr">output</bdi> بالترتيب الصح.</li>
+<li data-bil="ar" dir="rtl" lang="ar">أحل مثال إدخال <bdi class="bil-en" dir="ltr">k</bdi> قيم باستخدام <bdi class="bil-en" dir="ltr">loop</bdi> أو تخزين خمس قيم في <bdi class="bil-en" dir="ltr">array</bdi> ثم إدخالها في الـ <bdi class="bil-en" dir="ltr">stack</bdi>.</li>
+</ul>
+<footer>
+<a class="pdf" href="../../files/oop/Arras_as_Class_Members_Lec11.pdf">محاضرة PDF</a>
+<a class="hub" href="../../index.html">كل المواد</a>
+</footer>
+<p class="sub" style="text-align:center;margin-top:22px">Made by Baraa Taher 🖤 · © 2026 براء طاهر</p>
+</div>
+<script src="../../notice.js?v=3" defer></script>
+<script src="../next-lecture.js?v=2" defer></script>
+<script src="../summary-tools.js?v=2" defer></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<meta content="#0a0f1e" name="theme-color"/>
+<title>Lecture 12: Polymorphism · دافور</title>
+<style>
+:root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 64px}
+a{color:var(--accent)}
+.back{display:inline-block;text-decoration:none;color:var(--dim);font-size:.9rem;padding:6px 0}
+.sub{color:var(--dim);font-size:.85rem;margin:10px 0 0}
+h1{font-size:1.45rem;margin:4px 0 0;line-height:1.3}
+h1 small{display:block;font-size:.95rem;color:var(--dim);font-weight:400;margin-top:4px}
+.star{background:var(--goldbg);border:1px solid var(--gold);border-radius:16px;padding:16px;margin:20px 0 8px;box-shadow:0 0 0 4px rgba(251,191,36,.06)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:#0a0f1e;background:var(--gold);border-radius:999px;padding:3px 10px}
+.star .en{font-size:1.08rem;font-weight:600;margin:12px 0 0;color:#fff8e6}
+.ar{direction:rtl;text-align:right;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--dim);margin:6px 0 0}
+.star .ar{color:#f3e2b6;font-size:1rem}
+h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:28px 0 8px}
+ol.pts{list-style:none;counter-reset:p;padding:0;margin:0}
+ol.pts li{counter-increment:p;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 46px;margin:10px 0;position:relative}
+ol.pts li::before{content:counter(p);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.pts b{display:block;font-size:1rem;margin-bottom:2px}
+ol.pts .en{margin:0;font-size:.95rem}
+ol.pts .ar{font-size:.92rem;margin-top:4px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.ex p{margin:6px 0 0;font-size:.95rem}
+.ex .q{color:var(--dim);font-size:.85rem;margin:0}
+.ex .a{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:#0e1730;border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;font-size:.92rem}
+ul.chk{padding:0;margin:0;list-style:none}
+ul.chk li{padding:8px 0 8px 26px;position:relative;border-bottom:1px solid #1b2850;font-size:.95rem}
+ul.chk li:last-child{border-bottom:0}
+ul.chk li::before{content:"☐";position:absolute;left:2px;top:7px;color:var(--accent)}
+footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
+footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
+footer a.hub{background:#1d2b57;color:var(--txt)}
+</style>
+<style id="bil-style">
+/* ---- bilingual separation layer (EN / AR) ---- */
+[data-bil]{unicode-bidi:isolate}
+[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,#fbbf24);
+  background:color-mix(in srgb, var(--bil-ar,#fbbf24) 7%, transparent);
+  padding:9px 12px 9px 10px;border-radius:12px;margin:10px 0}
+[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
+  background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
+  padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
+[data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+[data-bil="en"][data-bil-lab]::before{content:"EN";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.12em;color:var(--bil-en,#4f8cff);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",system-ui,Arial,sans-serif}
+bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8cff) 16%, transparent);
+  border-radius:4px;padding:0 3px;font-style:normal}
+bdi.bil-nw{white-space:nowrap}
+h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
+  font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
+td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
+@media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
+</style><link rel="stylesheet" href="../hub-study.css?v=29">
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../index.html#subject/oop">← دافور</a>
+<p class="sub" data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">OOP (C++) · </bdi>البرمجة الكائنية</p>
+<h1>Lecture 12<span class="bil-h-ar" dir="rtl" lang="ar">Polymorphism المحاضرة 12 · تعدد الأشكال</span></h1>
+<section class="star">
+<span class="tag">أهم حاجة في المحاضرة · the one thing</span>
+<p class="en" data-bil="en" data-bil-lab="1">Polymorphism means one function name can behave in different ways depending on the arguments or the object using it. In this lecture, you see it through function overloading and function overriding.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الفكرة إن نفس اسم الدالة ممكن ينفذ سلوك مختلف حسب الوسائط اللي بتبعتها أو الـ object اللي بيستخدمها. وده بيظهر عندك في <bdi class="bil-en" dir="ltr">function overloading</bdi> و <bdi class="bil-en" dir="ltr">function overriding</bdi>.</p>
+</section>
+<h2>key points<span class="bil-h-ar" dir="rtl" lang="ar">أهم النقاط</span></h2>
+<ol class="pts">
+<li><b>What is Polymorphism?</b><p class="en" data-bil="en" data-bil-lab="1">Polymorphism means having many forms. It allows the same function name to perform different tasks depending on the situation. This helps you reuse code instead of creating a completely different function name for every use.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">كلمة <bdi class="bil-en" dir="ltr">Polymorphism</bdi> معناها تعدد الأشكال. يعني تقدر تستخدم نفس اسم الدالة في أكتر من موقف، وكل مرة تعمل حاجة مختلفة حسب الاستخدام. كده بتعيد استخدام الكود بدل ما تعمل اسم دالة جديد لكل وظيفة.</p></li>
+<li><b>Polymorphism in Functions</b><p class="en" data-bil="en" data-bil-lab="1">A single function name can behave differently depending on its context or the object using it. The compiler or the selected class implementation determines which behavior is used. This makes code more flexible and reusable.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">ممكن يكون عندك نفس اسم الدالة في أكتر من مكان، لكن النتيجة تختلف حسب السياق أو الـ <bdi class="bil-en bil-nw" dir="ltr">object</bdi> اللي بيستخدمها. المهم تفهم إن تشابه الاسم مش معناه إن التنفيذ لازم يكون واحد.</p></li>
+<li><b>Function Overriding</b><p class="en" data-bil="en" data-bil-lab="1">Overriding happens when a derived class provides its own implementation of a function that already exists in its base class. In Example 1, Animal defines sound(), and Dog defines another sound() with its own behavior. Calling d.sound() uses the Dog version, while d1.sound() uses the Animal version.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">هنا عندك <bdi class="bil-en bil-nw" dir="ltr">base class</bdi> اسمها <bdi class="bil-en bil-nw" dir="ltr">Animal</bdi> فيها دالة <bdi class="bil-en bil-nw" dir="ltr">sound()</bdi>، والـ <bdi class="bil-en bil-nw" dir="ltr">derived class</bdi> اسمها <bdi class="bil-en bil-nw" dir="ltr">Dog</bdi> بتكتب نفس الدالة بتنفيذ مختلف. لما تنادي <bdi class="bil-en bil-nw" dir="ltr">d.sound()</bdi> هتشتغل نسخة <bdi class="bil-en bil-nw" dir="ltr">Dog</bdi>، ولما تنادي <bdi class="bil-en bil-nw" dir="ltr">d1.sound()</bdi> هتشتغل نسخة <bdi class="bil-en bil-nw" dir="ltr">Animal</bdi>.</p></li>
+<li><b>Function Overloading</b><p class="en" data-bil="en" data-bil-lab="1">Overloading means defining multiple functions with the same name but different parameter types or lists. In Example 2, Geeks has two add() functions: one accepts integers and the other accepts double values. The compiler selects the matching version based on the arguments you pass.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الـ <bdi class="bil-en bil-nw" dir="ltr">Overloading</bdi> يعني تعمل أكتر من دالة بنفس الاسم، لكن كل واحدة تستقبل أنواع وسائط مختلفة. في المثال عندك دالتين اسمهم <bdi class="bil-en bil-nw" dir="ltr">add()</bdi>، واحدة للأرقام <bdi class="bil-en bil-nw" dir="ltr">int</bdi> والتانية للأرقام <bdi class="bil-en bil-nw" dir="ltr">double</bdi>. المترجم بيختار الدالة المناسبة حسب نوع القيم اللي بعتها.</p></li>
+<li><b>Adding Integers and Floating Point Values</b><p class="en" data-bil="en" data-bil-lab="1">The two add() functions in Geeks perform addition, but each handles a different data type. Calling gfg.add(10, 2) selects the integer version, while gfg.add(5.3, 6.2) selects the double version. Each function also prints a different label for its result.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">خد بالك من الاستدعاء نفسه: <bdi class="bil-en" dir="ltr">gfg.add(10, 2)</bdi> بيبعت أرقام صحيحة، فبيختار دالة الـ <bdi class="bil-en bil-nw" dir="ltr">int</bdi>. لكن <bdi class="bil-en" dir="ltr">gfg.add(5.3, 6.2)</bdi> بيبعت أرقام عشرية، فبيختار دالة الـ <bdi class="bil-en bil-nw" dir="ltr">double</bdi>. نفس الاسم، بس كل استدعاء ليه تنفيذ مناسب لنوع البيانات.</p></li>
+<li><b>Surface Function in Point and Circle</b><p class="en" data-bil="en" data-bil-lab="1">Example 3 defines surface() in the point class to return 0, then defines another surface() in the derived circle class to calculate the circle's area. The circle version uses pi multiplied by radius multiplied by radius. The two objects call their own class implementations when surface() is called.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">في المثال التالت، الكلاس <bdi class="bil-en bil-nw" dir="ltr">point</bdi> عنده دالة <bdi class="bil-en bil-nw" dir="ltr">surface()</bdi> بترجع <bdi class="bil-en bil-nw" dir="ltr">0</bdi>. لكن الكلاس <bdi class="bil-en bil-nw" dir="ltr">circle</bdi> بيقدم تنفيذ تاني بيحسب مساحة الدائرة باستخدام <bdi class="bil-en" dir="ltr">pi * radius * radius</bdi>. لما تستدعي الدالة من كل object، كل واحد بيستخدم تنفيذ الكلاس بتاعه.</p></li>
+</ol>
+<h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
+<div class="ex"><p class="q">Overriding with Animal and Dog</p><p class="a">#include &lt;iostream&gt;
+using namespace std;
+
+class Animal {
+public:
+void sound() {
+cout &lt;&lt; "Animal makes a sound";
+}
+};
+
+class Dog : public Animal {
+public:
+void sound() {
+cout &lt;&lt; "Dog barks\n";
+}
+};
+
+int main() {
+Animal d1;
+Dog d;
+
+d.sound();
+d1.sound();
+
+return 0;
+}
+
+// Output:
+// Dog barks
+// Animal makes a sound</p></div>
+<div class="ex"><p class="q">Overloading with add()</p><p class="a">class Geeks {
+public:
+void add(int a, int b) {
+cout &lt;&lt; "Integer Sum = " &lt;&lt; a + b
+&lt;&lt; endl;
+}
+
+void add(double a, double b) {
+cout &lt;&lt; "Float Sum = " &lt;&lt; a + b
+&lt;&lt; endl;
+}
+};
+
+int main() {
+Geeks gfg;
+
+gfg.add(10, 2);
+gfg.add(5.3, 6.2);
+
+return 0;
+}
+
+// Output:
+// Integer Sum = 12
+// Float Sum = 11.5</p></div>
+<div class="ex"><p class="q">Surface of Point and Circle</p><p class="a">#define pi 3.14
+
+class point {
+public:
+double surface() {
+return 0;
+}
+};
+
+class circle : public point {
+protected:
+float radius;
+public:
+void set_radius(float r) {
+radius = r;
+}
+
+double surface() {
+return pi * radius * radius;
+}
+};
+
+// Example calls:
+// circle circle1;
+// point point1;
+// circle1.surface() returns pi * radius * radius
+// point1.surface() returns 0</p></div>
+<h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
+<ul class="chk">
+<li data-bil="ar" dir="rtl" lang="ar">أشرح معنى <bdi class="bil-en bil-nw" dir="ltr">Polymorphism</bdi> وليه بنستخدم نفس اسم الدالة لأكتر من سلوك.</li>
+<li data-bil="ar" dir="rtl" lang="ar">أفرق بين <bdi class="bil-en bil-nw" dir="ltr">Function Overloading</bdi> و <bdi class="bil-en bil-nw" dir="ltr">Function Overriding</bdi> بمثال.</li>
+<li data-bil="ar" dir="rtl" lang="ar">أكتب كلاس فيه دالتين <bdi class="bil-en bil-nw" dir="ltr">add()</bdi>، واحدة تستقبل <bdi class="bil-en bil-nw" dir="ltr">int</bdi> والتانية <bdi class="bil-en bil-nw" dir="ltr">double</bdi>.</li>
+<li data-bil="ar" dir="rtl" lang="ar">أشرح ليه <bdi class="bil-en" dir="ltr">d.sound()</bdi> بتنفذ دالة <bdi class="bil-en bil-nw" dir="ltr">Dog</bdi> وليه <bdi class="bil-en" dir="ltr">d1.sound()</bdi> بتنفذ دالة <bdi class="bil-en bil-nw" dir="ltr">Animal</bdi>.</li>
+<li data-bil="ar" dir="rtl" lang="ar">أكتب دالة <bdi class="bil-en bil-nw" dir="ltr">surface()</bdi> في <bdi class="bil-en bil-nw" dir="ltr">point</bdi> و <bdi class="bil-en bil-nw" dir="ltr">circle</bdi> وأحدد ناتج استدعاء كل واحدة.</li>
+</ul>
+<footer>
+<a class="pdf" href="../../files/oop/Polymorphism.pdf">محاضرة PDF</a>
+<a class="hub" href="../../index.html">كل المواد</a>
+</footer>
+<p class="sub" style="text-align:center;margin-top:22px">Made by Baraa Taher 🖤 · © 2026 براء طاهر</p>
+</div>
+<script src="../../notice.js?v=3" defer></script>
+<script src="../next-lecture.js?v=2" defer></script>
+<script src="../summary-tools.js?v=2" defer></script>
+</body>
+</html>

@@ -445,44 +445,51 @@ const SUBJ_CONTENT = [
     "n": 6,
     "d": 6,
     "title": "Constructor defined outside the class",
-    "pdf": "/study-hub/mnu/files/oop/oop_lectures_6pdf_new6.pdf"
+    "pdf": "/study-hub/mnu/files/oop/oop_lectures_6pdf_new6.pdf",
+    "sum": "/study-hub/mnu/files/oop/lec6-summary.html"
    },
    {
     "n": "8-9",
     "d": 8,
     "title": "Inheritance: public, protected, private",
-    "pdf": "/study-hub/mnu/files/oop/inheritanc_lecture8%269new_new.pdf"
+    "pdf": "/study-hub/mnu/files/oop/inheritanc_lecture8%269new_new.pdf",
+    "sum": "/study-hub/mnu/files/oop/lec8-9-summary.html"
    },
    {
     "n": 10,
     "d": 10,
     "title": "Multiple inheritance",
-    "pdf": "/study-hub/mnu/files/oop/inheritanc_lecture10_new.pdf"
+    "pdf": "/study-hub/mnu/files/oop/inheritanc_lecture10_new.pdf",
+    "sum": "/study-hub/mnu/files/oop/lec10-summary.html"
    },
    {
     "n": 11,
     "d": 11,
     "title": "Arrays as class members",
-    "pdf": "/study-hub/mnu/files/oop/Arras_as_Class_Members_Lec11.pdf"
+    "pdf": "/study-hub/mnu/files/oop/Arras_as_Class_Members_Lec11.pdf",
+    "sum": "/study-hub/mnu/files/oop/lec11-arrays-summary.html"
    },
    {
     "n": "11b",
     "num": 11,
     "d": 11.5,
     "title": "Overriding member functions",
-    "pdf": "/study-hub/mnu/files/oop/lec11_overriding%20member%20function_NEW.pdf"
+    "pdf": "/study-hub/mnu/files/oop/lec11_overriding%20member%20function_NEW.pdf",
+    "sum": "/study-hub/mnu/files/oop/lec11-overriding-summary.html"
    },
    {
     "n": 12,
     "d": 12,
     "title": "Polymorphism",
-    "pdf": "/study-hub/mnu/files/oop/Polymorphism.pdf"
+    "pdf": "/study-hub/mnu/files/oop/Polymorphism.pdf",
+    "sum": "/study-hub/mnu/files/oop/lec12-summary.html"
    },
    {
     "n": 13,
     "d": 13,
     "title": "Constructors and destructors in inheritance",
-    "pdf": "/study-hub/mnu/files/oop/Constructors%20and%20Destructors%20in%20Inheritance_Lec13.pdf"
+    "pdf": "/study-hub/mnu/files/oop/Constructors%20and%20Destructors%20in%20Inheritance_Lec13.pdf",
+    "sum": "/study-hub/mnu/files/oop/lec13-summary.html"
    }
   ],
   "sections": []
