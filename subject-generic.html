@@ -104,8 +104,21 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
     oop:      { mark: 'OOP',  tone: 'var(--oop)' },
     discrete: { mark: 'DISC', tone: 'var(--disc)' }
   };
+  /* a page that cannot load its list, or does not know the subject, says so and
+     offers a way back instead of pretending the subject is empty */
+  function failLoad(en, ar){
+    document.getElementById('path').innerHTML =
+      '<p style="font-size:13px;line-height:24px;color:var(--ink-2)"><span class="en">' + en + '</span><span class="ar" lang="ar" dir="rtl">' + ar + '</span></p>' +
+      '<p style="margin:10px 0 0"><a class="qlink" href="index.html"><span class="en">Back to the hub</span><span class="ar" lang="ar" dir="rtl">ارجع للهب</span></a> · ' +
+      '<a class="qlink" href="index.html"><span class="en">All subjects</span><span class="ar" lang="ar" dir="rtl">كل المواد</span></a></p>';
+    ['s-files', 's-lects'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) el.innerHTML = '<span class="en">—</span><span class="ar" lang="ar" dir="rtl">—</span>';
+    });
+  }
   var rows = CAT.filter(function(x){ return x.sid === SID; });
-  if (!rows.length) { document.getElementById('path').innerHTML = '<p style="font-size:13px;color:var(--ink-2)"><span class="en">No files for this subject yet.</span><span class="ar" lang="ar" dir="rtl">لسه مفيش ملفات للمادة دي.</span></p>'; return; }
+  if (!window.CATALOG) { failLoad('This page could not load the subject list. Check your connection, then open it again.', 'الصفحة مش قادرة تحمّل قايمة المادة. اتأكد من النت وافتحها تاني.'); return; }
+  if (!rows.length) { failLoad('This page does not know this subject. Open it from the list instead.', 'الصفحة مش عارفة المادة دي. افتحها من قايمة المواد.'); return; }
 
   var meta = META[SID] || { mark: SID.toUpperCase(), tone: 'var(--web)' };
   var sEn = rows[0].sEn, sAr = rows[0].sAr;

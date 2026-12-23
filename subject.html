@@ -340,7 +340,18 @@ console.log(next());</textarea>
 <script>
 (function(){
   // each lecture row carries its real Summary and PDF links, if the library has them
-  if(!window.CATALOG) return;
+  if(!window.CATALOG){
+    var host=document.getElementById('path');
+    if(host){
+      var note=document.createElement('p');
+      note.style.cssText='font-size:13px;line-height:24px;color:var(--ink-2);margin:0 0 12px';
+      note.innerHTML='<span class="en">The file links could not load. Check your connection, then open this page again.</span>'+
+        '<span class="ar" lang="ar" dir="rtl">لينكات الملفات مش راضية تتحمّل. اتأكد من النت وافتح الصفحة تاني.</span> '+
+        '<a class="qlink" href="index.html"><span class="en">Back to the hub</span><span class="ar" lang="ar" dir="rtl">ارجع للهب</span></a>';
+      host.insertBefore(note,host.firstChild);
+    }
+    return;
+  }
   var SID='web'; // catalog id for Programming 2
   function arNum(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
   /* the same two numbers every other surface shows for this subject */

@@ -64,5 +64,23 @@
 <script src="quiz.js?v=7"></script>
 <script src="app.js?v=192"></script>
 <script src="presence.js?v=1" defer></script>
+<script>
+/* If the app cannot load its data, the screen would stay empty for ever.
+   After nine seconds of an empty view, say so and offer a way back. */
+(function(){
+  setTimeout(function(){
+    var v = document.getElementById('view');
+    if (!v) return;
+    if ((v.textContent || '').trim().length > 20) return;
+    v.innerHTML = '<div style="max-width:420px;margin:60px auto;padding:0 18px;line-height:26px;font-size:14px">' +
+      '<p style="font-weight:600;margin:0 0 6px">الصفحة مش قادرة تحمّل بياناتها.</p>' +
+      '<p style="margin:0 0 14px;color:#6B675C">اتأكد من النت وافتح الصفحة تاني. لو المشكلة فضلت، افتح الهب من اللينك اللي تحت.</p>' +
+      '<p style="margin:0 0 6px;font-weight:600" lang="en" dir="ltr">This page could not load its data.</p>' +
+      '<p style="margin:0 0 14px;color:#6B675C" lang="en" dir="ltr">Check your connection and open it again.</p>' +
+      '<p style="margin:0"><a href="javascript:location.reload()">جرّب تاني · Try again</a> · <a href="/study-hub/">الهب · The hub</a></p>' +
+      '</div>';
+  }, 9000);
+})();
+</script>
 </body>
 </html>
