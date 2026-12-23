@@ -907,7 +907,6 @@ html[dir="rtl"] .arw{transform:scaleX(-1)}
 .subj-row .chev{flex:0 0 auto;color:var(--faint)}
 .subj-row.exam-row{padding:16px var(--s3)}
 /* the phone gets one clear level group: level, XP, and what is left to the next one */
-@media (min-width:701px){}
 .home-xp .xp-row{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s2);row-gap:10px;padding:12px var(--s3)}
 @media (max-width:700px){
   .home-xp .xp-row{padding:12px var(--s3)}
