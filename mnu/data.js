@@ -258,24 +258,41 @@ const D = {
     }
   },
 
-  /* ---- exams (Africa/Cairo, UTC+2 in winter) ---- */
-  exams: {
-    practical: [
-      { date: "2026-12-19T09:00:00+02:00", day: { en: "Sat 19 Dec 2026", ar: "السبت 19 ديسمبر 2026" }, name: { en: "Programming 2 (HTML/CSS)", ar: "برمجة 2 ⁦(HTML/CSS)⁩" }, time: { en: "Not announced", ar: "لسه متعلنش" }, room: { en: "Not announced", ar: "لسه متعلنش" }, seat: null, subjId: "prog2" },
-      { date: "2026-12-21T09:00:00+02:00", day: { en: "Mon 21 Dec 2026", ar: "الاتنين 21 ديسمبر 2026" }, name: { en: "Computer Network", ar: "شبكات الحاسب" }, time: { en: "09:00", ar: "09:00" }, room: { en: "Lab 7", ar: "معمل 7" }, listKey: "network", subjId: "network" },
-      { date: "2026-12-22T09:00:00+02:00", day: { en: "Tue 22 Dec 2026", ar: "الثلاثاء 22 ديسمبر 2026" }, name: { en: "Database Management", ar: "إدارة قواعد البيانات" }, time: { en: "09:00 – 10:00", ar: "09:00 – 10:00" }, room: { en: "Lab 5", ar: "معمل 5" }, listKey: "database", subjId: "db" },
-      { date: "2026-12-23T09:00:00+02:00", day: { en: "Wed 23 Dec 2026", ar: "الأربعاء 23 ديسمبر 2026" }, name: { en: "Operating System", ar: "نظم التشغيل" }, time: { en: "09:00 – 10:00", ar: "09:00 – 10:00" }, room: { en: "Lab 8", ar: "معمل 8" }, seat: null, subjId: "os", listKey: "os", focus: ["L5", "L6", "L7", "S1", "S2"] },
-      { date: "2026-12-27T09:00:00+02:00", day: { en: "Sun 27 Dec 2026", ar: "الحد 27 ديسمبر 2026" }, name: { en: "Object-Oriented Programming (C++)", ar: "البرمجة الكائنية ⁦(C++)⁩" }, time: { en: "Not announced", ar: "لسه متعلنش" }, room: { en: "Not announced", ar: "لسه متعلنش" }, seat: null, subjId: "oop" }
-    ],
-    final: [
-      { date: "2027-01-02T10:00:00+02:00", day: { en: "Sat 2 Jan 2027", ar: "السبت 2 يناير 2027" }, name: { en: "Discrete Structure", ar: "التركيب المتقطع" }, time: { en: "10:00 – 12:00", ar: "10:00 – 12:00" }, room: { en: "Not announced", ar: "لسه متعلنش" }, seat: null },
-      { date: "2027-01-04T10:00:00+02:00", day: { en: "Mon 4 Jan 2027", ar: "الاتنين 4 يناير 2027" }, name: { en: "Database Management", ar: "إدارة قواعد البيانات" }, time: { en: "10:00 – 12:00", ar: "10:00 – 12:00" }, room: { en: "Not announced", ar: "لسه متعلنش" }, seat: null },
-      { date: "2027-01-09T10:00:00+02:00", day: { en: "Sat 9 Jan 2027", ar: "السبت 9 يناير 2027" }, name: { en: "Programming 2 (HTML/CSS)", ar: "برمجة 2 ⁦(HTML/CSS)⁩" }, time: { en: "10:00 – 12:00", ar: "10:00 – 12:00" }, room: { en: "Not announced", ar: "لسه متعلنش" }, seat: null },
-      { date: "2027-01-11T10:00:00+02:00", day: { en: "Mon 11 Jan 2027", ar: "الاتنين 11 يناير 2027" }, name: { en: "Object-Oriented Programming (C++)", ar: "البرمجة الكائنية ⁦(C++)⁩" }, time: { en: "10:00 – 12:00", ar: "10:00 – 12:00" }, room: { en: "Not announced", ar: "لسه متعلنش" }, seat: null },
-      { date: "2027-01-13T10:00:00+02:00", day: { en: "Wed 13 Jan 2027", ar: "الأربعاء 13 يناير 2027" }, name: { en: "Computer Network", ar: "شبكات الحاسب" }, time: { en: "10:00 – 12:00", ar: "10:00 – 12:00" }, room: { en: "Not announced", ar: "لسه متعلنش" }, seat: null },
-      { date: "2027-01-16T10:00:00+02:00", day: { en: "Sat 16 Jan 2027", ar: "السبت 16 يناير 2027" }, name: { en: "Operating System", ar: "نظم التشغيل" }, time: { en: "10:00 – 12:00", ar: "10:00 – 12:00" }, room: { en: "Not announced", ar: "لسه متعلنش" }, seat: null }
-    ]
-  },
+  /* ---- exams: read from ../exams.js, the same table the hub page uses ---- */
+  exams: (function(){
+    var src = window.HUB_EXAM_DATA || [];
+    var AR_WD = ['الأحد','الاتنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+    var AR_M = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    var EN_WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    var EN_M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    function startTime(x){ return x.t || '09:00'; }
+    function one(x){
+      var z = new Date(x.d + 'T12:00:00+02:00');
+      var time = x.t
+        ? { en: (x.e ? x.t + ' – ' + x.e : x.t), ar: (x.e ? x.t + ' – ' + x.e : x.t) }
+        : { en: 'Not announced', ar: 'لسه متعلنش' };
+      var room = x.roomEn
+        ? { en: x.roomEn, ar: x.roomAr || x.roomEn }
+        : { en: 'Not announced', ar: 'لسه متعلنش' };
+      var out = {
+        date: x.d + 'T' + startTime(x) + ':00+02:00',
+        day: { en: EN_WD[z.getDay()] + ' ' + z.getDate() + ' ' + EN_M[z.getMonth()] + ' ' + z.getFullYear(),
+               ar: AR_WD[z.getDay()] + ' ' + z.getDate() + ' ' + AR_M[z.getMonth()] + ' ' + z.getFullYear() },
+        name: { en: x.en, ar: x.ar },
+        time: time,
+        room: room,
+        seat: null,
+        subjId: x.subjId
+      };
+      if (x.listKey) out.listKey = x.listKey;
+      if (x.focus) out.focus = x.focus;
+      return out;
+    }
+    return {
+      practical: src.filter(function(x){ return x.kind === 'practical'; }).map(one),
+      final: src.filter(function(x){ return x.kind === 'final'; }).map(one)
+    };
+  })(),
 
   /* ---- coding lab starter ---- */
   lab: {
