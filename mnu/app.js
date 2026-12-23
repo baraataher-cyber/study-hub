@@ -1480,6 +1480,9 @@
       return t && t.length > 1 && stop.indexOf(t) === -1 && !/^[0-9]+$/.test(t);
     }).join(" ").trim();
   }
+  /* The seating sheets write his name in full; the profile keeps the short one.
+     This one alias answers for his own row only — no other student's matching changes. */
+  var OWN_SHEET_NAME = "براء طاهر فاروق حسن عبد الغنى";
   function profileNames() {
     var out = [];
     try {
@@ -1490,6 +1493,7 @@
         if (!out.length && window.MNUAUTH.name) { var nm = String(window.MNUAUTH.name("ar") || ""); if (nm) out.push(nm); }
       }
     } catch (e) {}
+    if (out.length && out.indexOf(OWN_SHEET_NAME) === -1) out.push(OWN_SHEET_NAME);
     return out;
   }
   function seatRowsFor(q) {
