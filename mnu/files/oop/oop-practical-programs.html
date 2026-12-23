@@ -63,6 +63,10 @@ code.i{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"JetB
 .plain b{color:var(--ink)}
 .warn{margin-top:16px;background:var(--card2);border:1px solid var(--line);border-inline-start:3px solid var(--tan);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--ink2)}
 .warn b{color:var(--ink)}
+.said ul{list-style:none;padding:0;margin:0}
+.said li{display:flex;align-items:baseline;gap:8px;margin:0 0 7px}
+.said li>a{flex:1 1 auto;min-width:0}
+.said .cnt{flex:0 0 auto;margin-inline-start:0}
 footer{margin-top:24px;font-size:12.5px;color:var(--mut);text-align:center;line-height:1.9}
 footer a{color:var(--green2)}
 @media (max-width:520px){h1{font-size:22px}pre{font-size:12px}.step{padding:13px}}
@@ -73,24 +77,24 @@ footer a{color:var(--green2)}
   <a class="back" href="https://baraataher-cyber.github.io/study-hub/mnu/#subject/oop">← دافور</a><br>
   <span class="kick">البرمجة الكائنية · <span style="direction:ltr;unicode-bidi:isolate">C++</span> · عملي الحد 27 ديسمبر</span>
   <h1>برامج العملي — من المحاضرات والسكاشن</h1>
-  <p class="lead">كل برنامج ممكن يتطلب منك، من الـ <span style="direction:ltr;unicode-bidi:isolate">12</span> محاضرة بتوعك وبرامج السكشن، من الـ <code class="i">struct</code> لآخر الوراثة. اللي ملوّن في الكود هو اللي بيتغير في السؤال، والكود كله كامل وشغال. كل محاضرة مجموعة لوحدها — اضغط على عنوانها تفتحها وتقفلها.</p>
+  <p class="lead">الصفحة دي فيها كل البرامج اللي ممكن تيجي في عملي الـ <span class="bidi">OOP</span>: <span class="bidi">66</span> برنامج من محاضراتك وبرامج السكشن، وكل محاضرة مجموعة لوحدها — اضغط على عنوانها تفتحها. محاضراتك <span class="bidi">12</span> ملف بس مرقّمين من <span class="bidi">1</span> لـ <span class="bidi">13</span> لأن مفيش محاضرة <span class="bidi">7</span> في ملفاتك، والكود كله كامل وشغال، والملوّن هو اللي بيتغير في السؤال.</p>
 
   <div class="said">
     <h2>المحاضرات</h2>
     <ul>
-      <li><a href="#L1">محاضرة 1 · الـ <span class="bidi">struct</span> <span class="cnt">8</span></a></li>
-      <li><a href="#L2">محاضرة 2 · ليه <span class="bidi">OOP</span> أصلاً <span class="cnt">1</span></a></li>
-      <li><a href="#L3">محاضرة 3 · إنشاء كلاس وأوبجكت <span class="cnt">7</span></a></li>
-      <li><a href="#L4">محاضرة 4 · أول <span class="bidi">constructor</span> <span class="cnt">2</span></a></li>
-      <li><a href="#L5">محاضرة 5 · أنواع الـ <span class="bidi">constructors</span> <span class="cnt">7</span></a></li>
-      <li><a href="#L6">محاضرة 6 · الـ <span class="bidi">constructor</span> بره الكلاس <span class="cnt">6</span></a></li>
-      <li><a href="#L89">محاضرات 8–9 · الوراثة <span class="cnt">6</span></a></li>
-      <li><a href="#L10">محاضرة 10 · الوراثة المتعددة <span class="cnt">9</span></a></li>
-      <li><a href="#L11">محاضرة 11 · مصفوفات جوه الكلاس <span class="cnt">9</span></a></li>
-      <li><a href="#L11b">محاضرة 11ب · إعادة تعريف الدوال (<span class="bidi">overriding</span>) <span class="cnt">2</span></a></li>
-      <li><a href="#L12">محاضرة 12 · الـ <span class="bidi">polymorphism</span> <span class="cnt">2</span></a></li>
-      <li><a href="#L13">محاضرة 13 · الـ <span class="bidi">constructors</span> والـ <span class="bidi">destructors</span> في الوراثة <span class="cnt">2</span></a></li>
-      <li><a href="#res">احتياطي · مش في محاضراتك <span class="cnt">5</span></a></li>
+      <li><a href="#L1">محاضرة 1 · الـ <span class="bidi">struct</span></a><span class="cnt">8</span></li>
+      <li><a href="#L2">محاضرة 2 · ليه <span class="bidi">OOP</span> أصلاً</a><span class="cnt">1</span></li>
+      <li><a href="#L3">محاضرة 3 · إنشاء كلاس وأوبجكت</a><span class="cnt">7</span></li>
+      <li><a href="#L4">محاضرة 4 · أول <span class="bidi">constructor</span></a><span class="cnt">2</span></li>
+      <li><a href="#L5">محاضرة 5 · أنواع الـ <span class="bidi">constructors</span></a><span class="cnt">7</span></li>
+      <li><a href="#L6">محاضرة 6 · الـ <span class="bidi">constructor</span> بره الكلاس</a><span class="cnt">6</span></li>
+      <li><a href="#L89">محاضرات <span class="bidi">8–9</span> · الوراثة</a><span class="cnt">6</span></li>
+      <li><a href="#L10">محاضرة 10 · الوراثة المتعددة</a><span class="cnt">9</span></li>
+      <li><a href="#L11">محاضرة 11 · مصفوفات جوه الكلاس</a><span class="cnt">9</span></li>
+      <li><a href="#L11b">محاضرة 11ب · إعادة تعريف الدوال (<span class="bidi">overriding</span>)</a><span class="cnt">2</span></li>
+      <li><a href="#L12">محاضرة 12 · الـ <span class="bidi">polymorphism</span></a><span class="cnt">2</span></li>
+      <li><a href="#L13">محاضرة 13 · الـ <span class="bidi">constructors</span> والـ <span class="bidi">destructors</span> في الوراثة</a><span class="cnt">2</span></li>
+      <li><a href="#res">احتياطي · مش في محاضراتك</a><span class="cnt">5</span></li>
     </ul>
   </div>
 
@@ -114,16 +118,19 @@ struct date
 
 int main()
 {
-    date mybirthday;              <span class="c">// variable from the struct</span>
+    // variable from the struct
+    date mybirthday;
     mybirthday.day = <mark>7</mark>;
     mybirthday.month = <mark>9</mark>;
     mybirthday.year = <mark>1982</mark>;
 
-    cout &lt;&lt; mybirthday.day &lt;&lt; "/" &lt;&lt; mybirthday.month
-         &lt;&lt; "/" &lt;&lt; mybirthday.year &lt;&lt; endl;
+    cout &lt;&lt; mybirthday.day &lt;&lt; "/"
+         &lt;&lt; mybirthday.month
+         &lt;&lt; "/" &lt;&lt; mybirthday.year
+              &lt;&lt; endl;
     return 0;
 }
-<span class="c">// Output: 7/9/1982</span></pre>
+// Output: 7/9/1982</pre>
     <p class="note">اللي بيتغير: اسم الـ <code class="i">struct</code> والحقول والقيم. الشكل ثابت: <code class="i">struct</code> + الاسم + أقواس فيها الحقول + <code class="i">;</code> في الآخر.</p>
   </section>
     <section class="step">
@@ -140,7 +147,8 @@ struct mytime
 int main()
 {
     mytime time1;
-    cin &gt;&gt; time1.s;              <span class="c">// 3735</span>
+    // 3735
+    cin &gt;&gt; time1.s;
     time1.m = time1.h = 0;
 
     while (time1.s &gt;= 60)
@@ -154,10 +162,12 @@ int main()
         time1.m = time1.m - 60;
     }
 
-    cout &lt;&lt; time1.h &lt;&lt; ":" &lt;&lt; time1.m &lt;&lt; ":" &lt;&lt; time1.s &lt;&lt; endl;
+    cout &lt;&lt; time1.h &lt;&lt; ":"
+         &lt;&lt; time1.m &lt;&lt; ":"
+         &lt;&lt; time1.s &lt;&lt; endl;
     return 0;
 }
-<span class="c">// Input 3735  Output 1:2:15</span></pre>
+// Input 3735  Output 1:2:15</pre>
     <p class="note">اللي بيتغير: عدد الثواني المدخل. اللوب الأول بيحوّل كل <code class="i">60</code> ثانية لدقيقة، والتاني بيحوّل كل <code class="i">60</code> دقيقة لساعة. الترتيب مهم: الثواني الأول وبعدين الدقايق. (المحاضرة سمّت الـ <code class="i">struct</code> باسم <code class="i">time</code> — سميته <code class="i">mytime</code> لأن الاسم ده بيتعارض مع دالة <code class="i">time</code> اللي جوه <code class="i">&lt;ctime&gt;</code> في الكومبايلرات الجديدة.)</p>
   </section>
     <section class="step">
@@ -191,8 +201,10 @@ int main()
         a.f = a.f + 1;
     }
 
-    cout &lt;&lt; "Feet= " &lt;&lt; a.f &lt;&lt; " inch= " &lt;&lt; a.h
-         &lt;&lt; " Centimeters= " &lt;&lt; a.c &lt;&lt; endl;
+    cout &lt;&lt; "Feet= " &lt;&lt; a.f
+         &lt;&lt; " inch= " &lt;&lt; a.h
+         &lt;&lt; " Centimeters= " &lt;&lt; a.c
+              &lt;&lt; endl;
     return 0;
 }</pre>
     <p class="note">اللي بيتغير: الثابت (2.5 أو 12) والوحدة. لازم تحوّل للبوصة الأول وبعدين للقدم، لأن القدم بتتحسب من البوصة.</p>
@@ -213,17 +225,23 @@ struct Person
 
     <mark>void display_info()</mark>
     {
-        cout &lt;&lt; "First Name: " &lt;&lt; first_name &lt;&lt; endl;
-        cout &lt;&lt; "Last Name: " &lt;&lt; last_name &lt;&lt; endl;
-        cout &lt;&lt; "Age: " &lt;&lt; age &lt;&lt; endl;
-        cout &lt;&lt; "Salary: " &lt;&lt; salary &lt;&lt; endl;
+        cout &lt;&lt; "First Name: "
+             &lt;&lt; first_name &lt;&lt; endl;
+        cout &lt;&lt; "Last Name: "
+             &lt;&lt; last_name &lt;&lt; endl;
+        cout &lt;&lt; "Age: " &lt;&lt; age
+             &lt;&lt; endl;
+        cout &lt;&lt; "Salary: " &lt;&lt; salary
+             &lt;&lt; endl;
     }
 };
 
 int main()
 {
     Person p1;
-    cin &gt;&gt; p1.first_name &gt;&gt; p1.last_name &gt;&gt; p1.age &gt;&gt; p1.salary;
+    cin &gt;&gt; p1.first_name
+         &gt;&gt; p1.last_name &gt;&gt; p1.age
+         &gt;&gt; p1.salary;
     p1.display_info();
     return 0;
 }</pre>
@@ -253,11 +271,16 @@ int main()
     myCar2.model = <mark>"Mustang"</mark>;
     myCar2.year = <mark>1969</mark>;
 
-    cout &lt;&lt; myCar1.brand &lt;&lt; " " &lt;&lt; myCar1.model &lt;&lt; " " &lt;&lt; myCar1.year &lt;&lt; "\n";
-    cout &lt;&lt; myCar2.brand &lt;&lt; " " &lt;&lt; myCar2.model &lt;&lt; " " &lt;&lt; myCar2.year &lt;&lt; "\n";
+    cout &lt;&lt; myCar1.brand &lt;&lt; " "
+         &lt;&lt; myCar1.model &lt;&lt; " "
+         &lt;&lt; myCar1.year &lt;&lt; "\n";
+    cout &lt;&lt; myCar2.brand &lt;&lt; " "
+         &lt;&lt; myCar2.model &lt;&lt; " "
+         &lt;&lt; myCar2.year &lt;&lt; "\n";
     return 0;
 }
-<span class="c">// Output: BMW X5 1999 / Ford Mustang 1969</span></pre>
+// Output: BMW X5 1999 / Ford Mustang
+//   1969</pre>
     <p class="note">اللي بيتغير: عدد المتغيرات وقيمها. المتغيرات ممكن تتعرف مع الـ <code class="i">struct</code> نفسها بفاصلة، أو بعدها بالشكل <code class="i">car myCar1;</code>.</p>
   </section>
     <section class="step">
@@ -276,20 +299,34 @@ struct Phone
 
 int main()
 {
-    Phone myNumber = { <mark> "086", "123", "4567" </mark> };
+    Phone myNumber = { <mark> "086", "123",</mark>
+<mark>         "4567" </mark> };
 
     Phone yourNumber;
-    cout &lt;&lt; "Enter your area code, exchange, and number: \n";
-    cin &gt;&gt; yourNumber.areaCode &gt;&gt; yourNumber.exchange &gt;&gt; yourNumber.number;
+    cout &lt;&lt;
+         "Enter your area code,"
+         " exchange, and number: \n";
+    cin &gt;&gt; yourNumber.areaCode
+         &gt;&gt; yourNumber.exchange
+         &gt;&gt; yourNumber.number;
 
-    cout &lt;&lt; "My number is (" &lt;&lt; myNumber.areaCode &lt;&lt; ") "
-         &lt;&lt; myNumber.exchange &lt;&lt; "-" &lt;&lt; myNumber.number &lt;&lt; endl;
-    cout &lt;&lt; "Your number is (" &lt;&lt; yourNumber.areaCode &lt;&lt; ") "
-         &lt;&lt; yourNumber.exchange &lt;&lt; "-" &lt;&lt; yourNumber.number &lt;&lt; endl;
+    cout &lt;&lt; "My number is ("
+         &lt;&lt; myNumber.areaCode &lt;&lt; ") "
+         &lt;&lt; myNumber.exchange &lt;&lt; "-"
+              &lt;&lt; myNumber.number
+              &lt;&lt; endl;
+    cout &lt;&lt; "Your number is ("
+         &lt;&lt; yourNumber.areaCode
+         &lt;&lt; ") "
+         &lt;&lt; yourNumber.exchange
+              &lt;&lt; "-"
+              &lt;&lt; yourNumber.number
+              &lt;&lt; endl;
     return 0;
 }
-<span class="c">// My number is (086) 123-4567
-// Your number is (086) 555-1212</span></pre>
+// Input 086 555 1212
+// My number is (086) 123-4567
+// Your number is (086) 555-1212</pre>
     <p class="note">اللي بيتغير: عدد الأجزاء ونوعها. الحقول هنا <code class="i">string</code> مش <code class="i">int</code> عشان الصفر الأول في <code class="i">086</code> ميتشالش — لو خزنتها <code class="i">int</code> هتظهر <code class="i">86</code>.</p>
   </section>
     <section class="step">
@@ -309,20 +346,42 @@ int main()
 {
     Employee emp1, emp2, emp3;
 
-    cout &lt;&lt; "Enter employee number and compensation for employee 1: ";
-    cin &gt;&gt; emp1.empNumber &gt;&gt; emp1.compensation;
-    cout &lt;&lt; "Enter employee number and compensation for employee 2: ";
-    cin &gt;&gt; emp2.empNumber &gt;&gt; emp2.compensation;
-    cout &lt;&lt; "Enter employee number and compensation for employee 3: ";
-    cin &gt;&gt; emp3.empNumber &gt;&gt; emp3.compensation;
+    cout &lt;&lt;
+         "Enter employee number and"
+         " compensation for employee"
+         " 1: ";
+    cin &gt;&gt; emp1.empNumber
+         &gt;&gt; emp1.compensation;
+    cout &lt;&lt;
+         "Enter employee number and"
+         " compensation for employee"
+         " 2: ";
+    cin &gt;&gt; emp2.empNumber
+         &gt;&gt; emp2.compensation;
+    cout &lt;&lt;
+         "Enter employee number and"
+         " compensation for employee"
+         " 3: ";
+    cin &gt;&gt; emp3.empNumber
+         &gt;&gt; emp3.compensation;
 
-    cout &lt;&lt; "\nEmployee Information:\n";
-    cout &lt;&lt; "Employee 1: Number = " &lt;&lt; emp1.empNumber
-         &lt;&lt; ", Compensation = $" &lt;&lt; emp1.compensation &lt;&lt; endl;
-    cout &lt;&lt; "Employee 2: Number = " &lt;&lt; emp2.empNumber
-         &lt;&lt; ", Compensation = $" &lt;&lt; emp2.compensation &lt;&lt; endl;
-    cout &lt;&lt; "Employee 3: Number = " &lt;&lt; emp3.empNumber
-         &lt;&lt; ", Compensation = $" &lt;&lt; emp3.compensation &lt;&lt; endl;
+    cout &lt;&lt;
+         "\nEmployee Information:\n";
+    cout &lt;&lt; "Employee 1: Number = "
+         &lt;&lt; emp1.empNumber
+         &lt;&lt; ", Compensation = $"
+              &lt;&lt; emp1.compensation
+              &lt;&lt; endl;
+    cout &lt;&lt; "Employee 2: Number = "
+         &lt;&lt; emp2.empNumber
+         &lt;&lt; ", Compensation = $"
+              &lt;&lt; emp2.compensation
+              &lt;&lt; endl;
+    cout &lt;&lt; "Employee 3: Number = "
+         &lt;&lt; emp3.empNumber
+         &lt;&lt; ", Compensation = $"
+              &lt;&lt; emp3.compensation
+              &lt;&lt; endl;
     return 0;
 }</pre>
     <p class="note">اللي بيتغير: عدد الموظفين والحقول. لو العدد كبير، بدل <code class="i">emp1, emp2, emp3</code> اعمل مصفوفة <code class="i">Employee emp[3]</code> ولوب.</p>
@@ -350,9 +409,12 @@ int main()
     cout &lt;&lt; "Enter seconds: ";
     cin &gt;&gt; t1.seconds;
 
-    <mark>long totalsecs = t1.hours * 3600 + t1.minutes * 60 + t1.seconds;</mark>
+    <mark>long totalsecs = t1.hours * 3600</mark>
+         + t1.minutes * 60
+<mark>         + t1.seconds;</mark>
 
-    cout &lt;&lt; "Total seconds = " &lt;&lt; totalsecs &lt;&lt; endl;
+    cout &lt;&lt; "Total seconds = "
+         &lt;&lt; totalsecs &lt;&lt; endl;
     return 0;
 }</pre>
     <p class="note">اللي بيتغير: المعادلة ووحدة الوقت. السطر المهم هو <code class="i">hours*3600 + minutes*60 + seconds</code>. النوع <code class="i">long</code> عشان الرقم يكفي.</p>
@@ -381,7 +443,8 @@ public:
     }
     void show_data()
     {
-        cout &lt;&lt; "Data are " &lt;&lt; a &lt;&lt; "\t" &lt;&lt; b &lt;&lt; endl;
+        cout &lt;&lt; "Data are " &lt;&lt; a
+             &lt;&lt; "\t" &lt;&lt; b &lt;&lt; endl;
     }
 };
 
@@ -394,8 +457,8 @@ int main()
     ob2.show_data();
     return 0;
 }
-<span class="c">// Data are 5   10
-// Data are 3   4</span></pre>
+// Data are 5   10
+// Data are 3   4</pre>
     <p class="note">اللي بيتغير: عدد الأوبجكتس وقيمها. كل أوبجكت ليه نسخة خاصة من <code class="i">a</code> و<code class="i">b</code>، فالقيم مش بتتشارك.</p>
   </section>
     </div></div>
@@ -417,7 +480,8 @@ private:
     <mark>int partnumber;</mark>
     <mark>float cost;</mark>
 public:
-    void setpart(int mn, int pn, float c)
+    void setpart(int mn, int pn,
+         float c)
     {
         modelnumber = mn;
         partnumber = pn;
@@ -425,9 +489,12 @@ public:
     }
     void showpart()
     {
-        cout &lt;&lt; "Model: " &lt;&lt; modelnumber &lt;&lt; endl;
-        cout &lt;&lt; "Part: " &lt;&lt; partnumber &lt;&lt; endl;
-        cout &lt;&lt; "Cost: " &lt;&lt; cost &lt;&lt; endl;
+        cout &lt;&lt; "Model: "
+             &lt;&lt; modelnumber &lt;&lt; endl;
+        cout &lt;&lt; "Part: "
+             &lt;&lt; partnumber &lt;&lt; endl;
+        cout &lt;&lt; "Cost: " &lt;&lt; cost
+             &lt;&lt; endl;
     }
 };
 
@@ -458,8 +525,13 @@ public:
     }
     void show_number()
     {
-        cout &lt;&lt; "the sum of numbers = " &lt;&lt; <mark>a + b</mark> &lt;&lt; endl;
-        cout &lt;&lt; "the multiplication of numbers =" &lt;&lt; <mark>a * b</mark> &lt;&lt; endl;
+        cout &lt;&lt;
+             "the sum of numbers = "
+             &lt;&lt; <mark>a + b</mark> &lt;&lt; endl;
+        cout &lt;&lt;
+             "the multiplication of"
+             " numbers =" &lt;&lt; <mark>a * b</mark>
+             &lt;&lt; endl;
     }
 } <mark>num1</mark>;
 
@@ -471,8 +543,9 @@ int main()
     num1.show_number();
     return 0;
 }
-<span class="c">// Input 5 4  Output: the sum of numbers = 9
-//                 the multiplication of numbers =20</span></pre>
+// Input 5 4
+// the sum of numbers = 9
+// the multiplication of numbers =20</pre>
     <p class="note">اللي بيتغير: العملية جوه <code class="i">show_number</code>. لاحظ إن الأوبجكت <code class="i">num1</code> معمول مع الكلاس نفسها بعد الـ <code class="i">}</code>.</p>
   </section>
     <section class="step">
@@ -491,12 +564,14 @@ public:
     {
         r = r1;
         area1 = <mark>3.14 * r * r</mark>;
-        cout &lt;&lt; "the area = " &lt;&lt; area1 &lt;&lt; endl;
+        cout &lt;&lt; "the area = "
+             &lt;&lt; area1 &lt;&lt; endl;
     }
     void circum()
     {
         circum1 = <mark>2 * 3.14 * r</mark>;
-        cout &lt;&lt; "circle circum = " &lt;&lt; circum1 &lt;&lt; endl;
+        cout &lt;&lt; "circle circum = "
+             &lt;&lt; circum1 &lt;&lt; endl;
     }
 };
 
@@ -509,7 +584,8 @@ int main()
     ob1.circum();
     return 0;
 }
-<span class="c">// Input 10  Output: the area = 314 / circle circum = 62.8</span></pre>
+// Input 10 Output: the area = 314 /
+//   circle circum = 62.8</pre>
     <p class="note">اللي بيتغير: المعادلة. <code class="i">area</code> بتاخد <code class="i">r</code> كباراميتر وتخزنه الأول، عشان <code class="i">circum</code> تلاقيه بعدها من غير ما تاخده تاني.</p>
   </section>
     <section class="step">
@@ -532,7 +608,8 @@ public:
         <mark>long long</mark> fact = 1;
         for (int i = 1; i &lt;= n; i++)
             fact = fact * i;
-        cout &lt;&lt; "fact= " &lt;&lt; fact &lt;&lt; endl;
+        cout &lt;&lt; "fact= " &lt;&lt; fact
+             &lt;&lt; endl;
     }
 };
 
@@ -543,7 +620,7 @@ int main()
     ob.calculate_fact();
     return 0;
 }
-<span class="c">// fact= 120</span></pre>
+// fact= 120</pre>
     <p class="note">اللي بيتغير: قيمة <code class="i">n</code>. استخدمت <code class="i">long long</code> بدل <code class="i">int</code> عشان الأرقام الكبيرة متقلبش. الكومبايلر بتاع المحاضرة بيقبل <code class="i">int</code>، بس الناتج بيبقى غلط بعد <code class="i">12!</code>.</p>
   </section>
     <section class="step">
@@ -562,7 +639,9 @@ public:
 
     void displayInfo()
     {
-        cout &lt;&lt; brand &lt;&lt; endl &lt;&lt; model &lt;&lt; endl &lt;&lt; year &lt;&lt; endl;
+        cout &lt;&lt; brand &lt;&lt; endl
+             &lt;&lt; model &lt;&lt; endl
+             &lt;&lt; year &lt;&lt; endl;
     }
     float accelerate(float amount)
     {
@@ -588,13 +667,16 @@ int main()
     c1.speed = 0;
 
     c1.displayInfo();
-    cout &lt;&lt; c1.accelerate(<mark>30</mark>) &lt;&lt; endl;
+    cout &lt;&lt; c1.accelerate(<mark>30</mark>)
+         &lt;&lt; endl;
     cout &lt;&lt; c1.brake(<mark>10</mark>) &lt;&lt; endl;
     return 0;
 }
-<span class="c">// Toyota / Corolla / 2022
+// Toyota
+// Corolla
+// 2022
 // 30
-// 20</span></pre>
+// 20</pre>
     <p class="note">اللي بيتغير: الماركة والقيم. الدوال بترجّع <code class="i">float</code> عشان تطبع الناتج على طول، و<code class="i">brake</code> بتمنع السرعة إنها تبقى بالسالب.</p>
   </section>
     <section class="step">
@@ -617,34 +699,41 @@ public:
     }
     void showFract()
     {
-        cout &lt;&lt; num &lt;&lt; "/" &lt;&lt; denom &lt;&lt; endl;
+        cout &lt;&lt; num &lt;&lt; "/" &lt;&lt; denom
+             &lt;&lt; endl;
     }
     <mark>Fraction addFract(Fraction f2)</mark>
     {
         Fraction result;
-        result.num = <mark>num * f2.denom + denom * f2.num</mark>;
-        result.denom = denom * f2.denom;
+        result.num = <mark>num * f2.denom</mark>
+<mark>             + denom * f2.num</mark>;
+        result.denom
+             = denom * f2.denom;
         return result;
     }
     Fraction subFract(Fraction f2)
     {
         Fraction result;
-        result.num = num * f2.denom - denom * f2.num;
-        result.denom = denom * f2.denom;
+        result.num = num * f2.denom
+             - denom * f2.num;
+        result.denom
+             = denom * f2.denom;
         return result;
     }
     Fraction mulFract(Fraction f2)
     {
         Fraction result;
         result.num = num * f2.num;
-        result.denom = denom * f2.denom;
+        result.denom
+             = denom * f2.denom;
         return result;
     }
     Fraction divFract(Fraction f2)
     {
         Fraction result;
         result.num = num * f2.denom;
-        result.denom = denom * f2.num;
+        result.denom
+             = denom * f2.num;
         return result;
     }
 };
@@ -691,18 +780,29 @@ private:
 public:
     void openAccount()
     {
-        cout &lt;&lt; "Enter the Account Number = ";
+        cout &lt;&lt;
+             "Enter the Account"
+             " Number = ";
         cin &gt;&gt; accountNumber;
-        cout &lt;&lt; "Enter the Account Holder Name = ";
+        cout &lt;&lt;
+             "Enter the Account"
+             " Holder Name = ";
         cin &gt;&gt; accountHolder;
-        cout &lt;&lt; "Enter the Account Balance = ";
+        cout &lt;&lt;
+             "Enter the Account"
+             " Balance = ";
         cin &gt;&gt; balance;
     }
     void displayAccount()
     {
-        cout &lt;&lt; "Number = " &lt;&lt; accountNumber &lt;&lt; endl;
-        cout &lt;&lt; "Holder = " &lt;&lt; accountHolder &lt;&lt; endl;
-        cout &lt;&lt; "Balance = " &lt;&lt; balance &lt;&lt; endl;
+        cout &lt;&lt; "Number = "
+             &lt;&lt; accountNumber
+             &lt;&lt; endl;
+        cout &lt;&lt; "Holder = "
+             &lt;&lt; accountHolder
+             &lt;&lt; endl;
+        cout &lt;&lt; "Balance = "
+             &lt;&lt; balance &lt;&lt; endl;
     }
     void deposit(double amount)
     {
@@ -711,18 +811,28 @@ public:
     void withdraw(double amount)
     {
         if ((balance - amount) &lt; 0)
-            cout &lt;&lt; "Error, Not Sufficient" &lt;&lt; endl;
+            cout &lt;&lt;
+                 "Error, Not"
+                 " Sufficient"
+                 &lt;&lt; endl;
         else
             balance -= amount;
     }
-    <mark>void transferTo(BankAccount &amp;anotherAccount, double amount)</mark>
+    <mark>void transferTo(</mark>
+         BankAccount &amp;anotherAccount,
+<mark>         double amount)</mark>
     {
-        double temp_balance = balance;
+        double temp_balance
+             = balance;
         withdraw(amount);
         if (balance != temp_balance)
-            <mark>anotherAccount.deposit(amount);</mark>
+            <mark>anotherAccount.deposit(</mark>
+<mark>                 amount);</mark>
         else
-            cout &lt;&lt; "The Transaction can not be Happen" &lt;&lt; endl;
+            cout &lt;&lt;
+                 "The Transaction"
+                 " can not be Happen"
+                 &lt;&lt; endl;
     }
 };
 
@@ -762,24 +872,27 @@ class myclass
 private:
     int a, b;
 public:
-    <mark>myclass(int i, int j)</mark>          <span class="c">// same name as the class</span>
+    // same name as the class
+    <mark>myclass(int i, int j)</mark>
     {
         a = i;
         b = j;
     }
     void show_data()
     {
-        cout &lt;&lt; "a= " &lt;&lt; a &lt;&lt; "\t" &lt;&lt; "b= " &lt;&lt; b &lt;&lt; endl;
+        cout &lt;&lt; "a= " &lt;&lt; a &lt;&lt; "\t"
+             &lt;&lt; "b= " &lt;&lt; b &lt;&lt; endl;
     }
 };
 
 int main()
 {
-    myclass ob1(<mark>5, 7</mark>);              <span class="c">// constructor runs here</span>
+    // constructor runs here
+    myclass ob1(<mark>5, 7</mark>);
     ob1.show_data();
     return 0;
 }
-<span class="c">// a= 5    b= 7</span></pre>
+// a= 5    b= 7</pre>
     <p class="note">اللي بيتغير: عدد الباراميترز. الـ <code class="i">constructor</code> اسمه زي الكلاس بالظبط، من غير نوع إرجاع، وبيتنفذ لوحده لحظة إنشاء الأوبجكت.</p>
   </section>
     <section class="step">
@@ -810,7 +923,8 @@ public:
     }
     void show_time()
     {
-        cout &lt;&lt; h &lt;&lt; ":" &lt;&lt; m &lt;&lt; ":" &lt;&lt; s &lt;&lt; endl;
+        cout &lt;&lt; h &lt;&lt; ":" &lt;&lt; m &lt;&lt; ":"
+             &lt;&lt; s &lt;&lt; endl;
     }
 };
 
@@ -820,7 +934,7 @@ int main()
     obj.show_time();
     return 0;
 }
-<span class="c">// 1:2:56</span></pre>
+// 1:2:56</pre>
     <p class="note">اللي بيتغير: عدد الثواني. التحويل كله في الـ <code class="i">constructor</code>، فالأوبجكت بيتولد بالقيم جاهزة. خد بالك: لو ناديت تحويل تاني على نفس الأوبجكت من غير ما تحط الثواني من الأول، الناتج بيتلخبط.</p>
   </section>
     </div></div>
@@ -842,12 +956,14 @@ public:
     string brand;
     string model;
 
-    <mark>Car()</mark>                           <span class="c">// no parameters</span>
+    // no parameters
+    <mark>Car()</mark>
     {
         brand = <mark>"Unknown"</mark>;
         model = <mark>"Unknown"</mark>;
     }
-    <mark>Car(string b, string m)</mark>          <span class="c">// two parameters</span>
+    // two parameters
+    <mark>Car(string b, string m)</mark>
     {
         brand = b;
         model = m;
@@ -856,18 +972,25 @@ public:
 
 int main()
 {
-    Car car1;                        <span class="c">// default one</span>
+    // default one
+    Car car1;
     Car car2(<mark>"BMW", "X5"</mark>);
     Car car3(<mark>"Ford", "Mustang"</mark>);
 
-    cout &lt;&lt; "Car1: " &lt;&lt; car1.brand &lt;&lt; " " &lt;&lt; car1.model &lt;&lt; "\n";
-    cout &lt;&lt; "Car2: " &lt;&lt; car2.brand &lt;&lt; " " &lt;&lt; car2.model &lt;&lt; "\n";
-    cout &lt;&lt; "Car3: " &lt;&lt; car3.brand &lt;&lt; " " &lt;&lt; car3.model &lt;&lt; endl;
+    cout &lt;&lt; "Car1: " &lt;&lt; car1.brand
+         &lt;&lt; " " &lt;&lt; car1.model
+         &lt;&lt; "\n";
+    cout &lt;&lt; "Car2: " &lt;&lt; car2.brand
+         &lt;&lt; " " &lt;&lt; car2.model
+         &lt;&lt; "\n";
+    cout &lt;&lt; "Car3: " &lt;&lt; car3.brand
+         &lt;&lt; " " &lt;&lt; car3.model
+         &lt;&lt; endl;
     return 0;
 }
-<span class="c">// Car1: Unknown Unknown
+// Car1: Unknown Unknown
 // Car2: BMW X5
-// Car3: Ford Mustang</span></pre>
+// Car3: Ford Mustang</pre>
     <p class="note">اللي بيتغير: عدد الـ <code class="i">constructors</code>. الكومبايلر بيختار على حسب الأقواس: <code class="i">Car car1;</code> بينادي الفاضي، و<code class="i">Car car2("BMW","X5");</code> بينادي اللي بقيمتين.</p>
   </section>
     <section class="step">
@@ -888,7 +1011,8 @@ public:
     }
     void show_data()
     {
-        cout &lt;&lt; "a= " &lt;&lt; a &lt;&lt; "\t" &lt;&lt; "b= " &lt;&lt; b &lt;&lt; endl;
+        cout &lt;&lt; "a= " &lt;&lt; a &lt;&lt; "\t"
+             &lt;&lt; "b= " &lt;&lt; b &lt;&lt; endl;
     }
 };
 
@@ -896,12 +1020,13 @@ int main()
 {
     myclass ob1(<mark>15, 70</mark>);
     ob1.show_data();
-    myclass ob2;                     <span class="c">// takes 5 and 7</span>
+    // takes 5 and 7
+    myclass ob2;
     ob2.show_data();
     return 0;
 }
-<span class="c">// a= 15   b= 70
-// a= 5    b= 7</span></pre>
+// a= 15   b= 70
+// a= 5    b= 7</pre>
     <p class="note">اللي بيتغير: القيم الافتراضية. القيم الافتراضية بتتكتب في مكان واحد بس — في البروتوتايب لو الـ <code class="i">constructor</code> معرّف بره الكلاس.</p>
   </section>
     <section class="step">
@@ -941,9 +1066,9 @@ int main()
     counter ob3('a');
     return 0;
 }
-<span class="c">// i=6
+// i=6
 // d=7.4
-// c=b</span></pre>
+// c=b</pre>
     <p class="note">اللي بيتغير: نوع الباراميتر. <code class="i">++i</code> معناها زوّد الأول وبعدين اطبع، عشان كده طلعت 6 مش 5. وزيادة <code class="i">char</code> بتنقل للحرف اللي بعده في الجدول.</p>
   </section>
     <section class="step">
@@ -958,27 +1083,40 @@ public:
     int length;
     int width;
 
-    Rectangle()                      <span class="c">// default</span>
+    // default
+    Rectangle()
     {
         length = 1;
         width = 1;
-        cout &lt;&lt; "Default constructor called." &lt;&lt; endl;
+        cout &lt;&lt;
+             "Default constructor"
+             " called." &lt;&lt; endl;
     }
-    Rectangle(<mark>int side</mark>)                <span class="c">// square</span>
+    // square
+    Rectangle(<mark>int side</mark>)
     {
         length = side;
         width = side;
-        cout &lt;&lt; "Single-parameter constructor called (square)." &lt;&lt; endl;
+        cout &lt;&lt;
+             "Single-parameter"
+             " constructor called"
+             " (square)." &lt;&lt; endl;
     }
-    Rectangle(<mark>int l, int w</mark>)             <span class="c">// rectangle</span>
+    // rectangle
+    Rectangle(<mark>int l, int w</mark>)
     {
         length = l;
         width = w;
-        cout &lt;&lt; "Two-parameter constructor called (rectangle)." &lt;&lt; endl;
+        cout &lt;&lt;
+             "Two-parameter"
+             " constructor called"
+             " (rectangle)." &lt;&lt; endl;
     }
     void displayArea()
     {
-        cout &lt;&lt; "Area: " &lt;&lt; length * width &lt;&lt; endl;
+        cout &lt;&lt; "Area: "
+             &lt;&lt; length * width
+             &lt;&lt; endl;
     }
 };
 
@@ -992,9 +1130,14 @@ int main()
     rect3.displayArea();
     return 0;
 }
-<span class="c">// Area: 1
+// Default constructor called.
+// Single-parameter constructor
+//   called (square).
+// Two-parameter constructor called
+//   (rectangle).
+// Area: 1
 // Area: 25
-// Area: 15</span></pre>
+// Area: 15</pre>
     <p class="note">اللي بيتغير: عدد الباراميترز والرسالة. نفس فكرة <span class="bidi">overload</span> بس على الـ <code class="i">constructor</code>، والكومبايلر بيفرّق بينهم بعدد الأرقام ونوعها.</p>
   </section>
     <section class="step">
@@ -1010,7 +1153,8 @@ private:
     float a, b, c;
     double s, area;
 public:
-    triangle(float x, float y, float z)
+    triangle(float x, float y,
+         float z)
     {
         a = x;
         b = y;
@@ -1019,13 +1163,19 @@ public:
     }
     void calc_area()
     {
-        area = sqrt(s * (s - a) * (s - b) * (s - c));
-        cout &lt;&lt; "area=" &lt;&lt; area &lt;&lt; endl;
+        area = sqrt(s * (s - a) * (s
+             - b) * (s - c));
+        cout &lt;&lt; "area=" &lt;&lt; area
+             &lt;&lt; endl;
     }
-    <mark>~triangle()</mark>                      <span class="c">// tilde + class name</span>
+    // tilde + class name
+    <mark>~triangle()</mark>
     {
-        cout &lt;&lt; "Destructor" &lt;&lt; "\t" &lt;&lt; "a=" &lt;&lt; a
-             &lt;&lt; "\t" &lt;&lt; "b=" &lt;&lt; b &lt;&lt; "\t" &lt;&lt; "c=" &lt;&lt; c &lt;&lt; endl;
+        cout &lt;&lt; "Destructor" &lt;&lt; "\t"
+             &lt;&lt; "a=" &lt;&lt; a
+             &lt;&lt; "\t" &lt;&lt; "b=" &lt;&lt; b
+                  &lt;&lt; "\t" &lt;&lt; "c="
+                  &lt;&lt; c &lt;&lt; endl;
     }
 };
 
@@ -1037,9 +1187,9 @@ int main()
     ob1.calc_area();
     return 0;
 }
-<span class="c">// Input 10 10 10
+// Input 10 10 10
 // area=43.3013
-// Destructor  a=10  b=10  c=10</span></pre>
+// Destructor  a=10  b=10  c=10</pre>
     <p class="note">اللي بيتغير: الرسالة اللي في الـ <code class="i">destructor</code>. اسمه <code class="i">~</code> + اسم الكلاس، من غير باراميترز ومن غير نوع إرجاع، وبيتنفذ لوحده آخر <code class="i">main</code>.</p>
   </section>
     <section class="step">
@@ -1056,9 +1206,11 @@ class Product
     <mark>int quantity;</mark>
 
 public:
-    Product(string productName, double price, int quantity)
+    Product(string productName,
+         double price, int quantity)
     {
-        this-&gt;productName = productName;
+        this-&gt;productName
+             = productName;
         this-&gt;price = price;
         this-&gt;quantity = quantity;
     }
@@ -1068,18 +1220,26 @@ public:
     }
     void displayInfo()
     {
-        cout &lt;&lt; productName &lt;&lt; endl &lt;&lt; price &lt;&lt; endl
-             &lt;&lt; quantity &lt;&lt; endl &lt;&lt; getTotalPrice() &lt;&lt; endl;
+        cout &lt;&lt; productName &lt;&lt; endl
+             &lt;&lt; price &lt;&lt; endl
+             &lt;&lt; quantity &lt;&lt; endl
+                  &lt;&lt; getTotalPrice()
+                  &lt;&lt; endl;
     }
-    void setProductName(string pn) { productName = pn; }
-    void setPrice(double p) { price = p; }
-    void setQuantity(int q) { quantity = q; }
+    void setProductName(string pn)
+         { productName = pn; }
+    void setPrice(double p) { price
+         = p; }
+    void setQuantity(int q)
+         { quantity = q; }
 };
 
 int main()
 {
-    Product p1(<mark> "productName", 0.0, 0 </mark>);
-    Product p2(<mark> "productName", 0.0, 0 </mark>);
+    Product p1(<mark> "productName", 0.0,</mark>
+<mark>         0 </mark>);
+    Product p2(<mark> "productName", 0.0,</mark>
+<mark>         0 </mark>);
 
     string pn; double p; int q;
     cin &gt;&gt; pn; p1.setProductName(pn);
@@ -1093,7 +1253,8 @@ int main()
     p1.displayInfo();
     double p2p = p2.getTotalPrice();
     p2.displayInfo();
-    cout &lt;&lt; "the sum = " &lt;&lt; p1p + p2p &lt;&lt; endl;
+    cout &lt;&lt; "the sum = " &lt;&lt; p1p
+         + p2p &lt;&lt; endl;
     return 0;
 }</pre>
     <p class="note">اللي بيتغير: القيم. البيانات <code class="i">private</code> فالقيم بتتحط بالـ <code class="i">constructor</code> وبعدين بالـ <span class="bidi">setters</span> — ده اللي السؤال عايزه.</p>
@@ -1114,12 +1275,18 @@ private:
     bool isAvailable;
 
 public:
-    Room(int roomNumber, double pricePerNight, bool isAvailable,
-         <mark>string roomType = "Standard"</mark>)
+    Room(int roomNumber,
+         double pricePerNight,
+         bool isAvailable,
+         <mark>string roomType</mark>
+<mark>              = "Standard"</mark>)
     {
-        this-&gt;roomNumber = roomNumber;
-        this-&gt;pricePerNight = pricePerNight;
-        this-&gt;isAvailable = isAvailable;
+        this-&gt;roomNumber
+             = roomNumber;
+        this-&gt;pricePerNight
+             = pricePerNight;
+        this-&gt;isAvailable
+             = isAvailable;
         this-&gt;roomType = roomType;
     }
     void bookRoom()
@@ -1127,33 +1294,54 @@ public:
         if (isAvailable)
         {
             isAvailable = false;
-            cout &lt;&lt; "The Room Booked Successfully\n";
+            cout &lt;&lt;
+                 "The Room Booked"
+                 " Successfully\n";
         }
         else
-            cout &lt;&lt; "The Room is Occupied and already Booked to someone else.\n";
+            cout &lt;&lt;
+                 "The Room is"
+                 " Occupied and"
+                 " already Booked to"
+                 " someone else.\n";
     }
     void releaseRoom()
     {
         if (!isAvailable)
         {
             isAvailable = true;
-            cout &lt;&lt; "The Room is now Empty and Available to Book it.\n";
+            cout &lt;&lt;
+                 "The Room is now"
+                 " Empty and"
+                 " Available to Book"
+                 " it.\n";
         }
         else
-            cout &lt;&lt; "The Room is Empty and already Available to Book.\n";
+            cout &lt;&lt;
+                 "The Room is Empty"
+                 " and already"
+                 " Available to"
+                 " Book.\n";
     }
     void displayInfo()
     {
-        cout &lt;&lt; "Room Number: " &lt;&lt; roomNumber &lt;&lt; endl;
-        cout &lt;&lt; "Room Type: " &lt;&lt; roomType &lt;&lt; endl;
-        cout &lt;&lt; "Room Price Per Night: " &lt;&lt; pricePerNight &lt;&lt; endl;
-        cout &lt;&lt; "Room Availability: " &lt;&lt; isAvailable &lt;&lt; endl;
+        cout &lt;&lt; "Room Number: "
+             &lt;&lt; roomNumber &lt;&lt; endl;
+        cout &lt;&lt; "Room Type: "
+             &lt;&lt; roomType &lt;&lt; endl;
+        cout &lt;&lt;
+             "Room Price Per Night: "
+             &lt;&lt; pricePerNight
+             &lt;&lt; endl;
+        cout &lt;&lt; "Room Availability: "
+             &lt;&lt; isAvailable &lt;&lt; endl;
     }
 };
 
 int main()
 {
-    Room r1(<mark>101, 150, true, "Deluxe"</mark>);
+    Room r1(<mark>101, 150, true,</mark>
+<mark>         "Deluxe"</mark>);
     r1.displayInfo();
     r1.bookRoom();
     r1.displayInfo();
@@ -1180,12 +1368,14 @@ class Rectangle
 private:
     double width, height;
 public:
-    void setData(double w, double h);   <span class="c">// prototype only</span>
+    // prototype only
+    void setData(double w, double h);
     double area();
     double perimeter();
 };
 
-void Rectangle::setData(double w, double h)
+void Rectangle::setData(double w,
+     double h)
 {
     width = w;
     height = h;
@@ -1203,11 +1393,14 @@ int main()
 {
     Rectangle r;
     r.setData(<mark>5, 3</mark>);
-    cout &lt;&lt; "Area = " &lt;&lt; r.area() &lt;&lt; endl;
-    cout &lt;&lt; "Perimeter = " &lt;&lt; r.perimeter() &lt;&lt; endl;
+    cout &lt;&lt; "Area = " &lt;&lt; r.area()
+         &lt;&lt; endl;
+    cout &lt;&lt; "Perimeter = "
+         &lt;&lt; r.perimeter() &lt;&lt; endl;
     return 0;
 }
-<span class="c">// Area = 15 / Perimeter = 16</span></pre>
+// Area = 15
+// Perimeter = 16</pre>
     <p class="note">اللي بيتغير: أسماء الدوال والباراميترز. القاعدة: جوه الكلاس بروتوتايب بس، وبره <code class="i">ClassName::functionName</code>. أي دالة مش بترجّع حاجة نوعها <code class="i">void</code>.</p>
   </section>
     <section class="step">
@@ -1220,18 +1413,22 @@ class my_class
 {
 public:
     int x, y;
-    <mark>my_class(int, int);</mark>             <span class="c">// declaration only</span>
+    // declaration only
+    <mark>my_class(int, int);</mark>
     void show_x_y()
     {
-        cout &lt;&lt; x &lt;&lt; " " &lt;&lt; y &lt;&lt; endl;
+        cout &lt;&lt; x &lt;&lt; " " &lt;&lt; y
+             &lt;&lt; endl;
     }
 };
 
-<mark>my_class::my_class(int a, int b)</mark>      <span class="c">// definition outside</span>
+// definition outside
+<mark>my_class::my_class(int a, int b)</mark>
 {
     x = a;
     y = b;
-    cout &lt;&lt; "Constructor called" &lt;&lt; endl;
+    cout &lt;&lt; "Constructor called"
+         &lt;&lt; endl;
 }
 
 int main()
@@ -1240,8 +1437,8 @@ int main()
     obj.show_x_y();
     return 0;
 }
-<span class="c">// Constructor called
-// 2 3</span></pre>
+// Constructor called
+// 2 3</pre>
     <p class="note">اللي بيتغير: اسم الكلاس والدوال. جوه الكلاس: <code class="i">my_class(int, int);</code> وبره: <code class="i">my_class::my_class(int a, int b)</code> — لاحظ إن الأسماء في التعريف بره ممكن تكون مختلفة.</p>
   </section>
     <section class="step">
@@ -1259,13 +1456,20 @@ public:
     DynamicArray(int s)
     {
         size = s;
-        data = <mark>new int[s]</mark>;             <span class="c">// allocate</span>
-        cout &lt;&lt; "Array of size " &lt;&lt; size &lt;&lt; " created." &lt;&lt; endl;
+        // allocate
+        data = <mark>new int[s]</mark>;
+        cout &lt;&lt; "Array of size "
+             &lt;&lt; size &lt;&lt; " created."
+             &lt;&lt; endl;
     }
     ~DynamicArray()
     {
-        <mark>delete[] data;</mark>              <span class="c">// free</span>
-        cout &lt;&lt; "Array of size " &lt;&lt; size &lt;&lt; " destroyed." &lt;&lt; endl;
+        // free
+        <mark>delete[] data;</mark>
+        cout &lt;&lt; "Array of size "
+             &lt;&lt; size
+             &lt;&lt; " destroyed."
+             &lt;&lt; endl;
     }
 };
 
@@ -1274,8 +1478,8 @@ int main()
     DynamicArray arr(<mark>5</mark>);
     return 0;
 }
-<span class="c">// Array of size 5 created.
-// Array of size 5 destroyed.</span></pre>
+// Array of size 5 created.
+// Array of size 5 destroyed.</pre>
     <p class="note">اللي بيتغير: الحجم. أي <code class="i">new[]</code> لازم يقابله <code class="i">delete[]</code> في الـ <code class="i">destructor</code>، وإلا الذاكرة بتتسرب. (المحاضرة كتبت <code class="i">int data;</code> بدل <code class="i">int* data;</code> — دي غلطة مطبعية، الصح مؤشر.)</p>
   </section>
     <section class="step">
@@ -1296,13 +1500,16 @@ public:
 Resource::Resource(int v)
 {
     value = <mark>new int(v)</mark>;
-    cout &lt;&lt; "Resource allocated with value " &lt;&lt; *value &lt;&lt; "\n";
+    cout &lt;&lt;
+         "Resource allocated with"
+         " value " &lt;&lt; *value &lt;&lt; "\n";
 }
 
 <mark>Resource::~Resource()</mark>
 {
     <mark>delete value;</mark>
-    cout &lt;&lt; "Resource deallocated." &lt;&lt; endl;
+    cout &lt;&lt; "Resource deallocated."
+         &lt;&lt; endl;
 }
 
 int main()
@@ -1310,8 +1517,8 @@ int main()
     Resource res(10);
     return 0;
 }
-<span class="c">// Resource allocated with value 10
-// Resource deallocated.</span></pre>
+// Resource allocated with value 10
+// Resource deallocated.</pre>
     <p class="note">اللي بيتغير: اسم الكلاس. الشكل: <code class="i">Resource::Resource(...)</code> للبناء و<code class="i">Resource::~Resource()</code> للهدم. هنا <code class="i">delete</code> من غير أقواس لأن الحجز كان لعنصر واحد.</p>
   </section>
     <section class="step">
@@ -1329,43 +1536,63 @@ private:
     double balance;
 
 public:
-    <mark>BankAccount(int accountNumber, string holderName, double balance);</mark>
+    <mark>BankAccount(int accountNumber,</mark>
+         string holderName,
+<mark>         double balance);</mark>
     void deposit(double amount);
     void withdraw(double amount);
     void displayInfo();
 };
 
-<mark>BankAccount::BankAccount(int accountNumber, string holderName, double balance)</mark>
+<mark>BankAccount::BankAccount(</mark>
+     int accountNumber,
+     string holderName,
+<mark>     double balance)</mark>
 {
-    this-&gt;accountNumber = accountNumber;
+    this-&gt;accountNumber
+         = accountNumber;
     this-&gt;holderName = holderName;
     this-&gt;balance = balance;
 }
-void BankAccount::deposit(double amount)
+void BankAccount::deposit(
+     double amount)
 {
     balance += amount;
-    cout &lt;&lt; "The New Balance After Deposit: " &lt;&lt; balance &lt;&lt; endl;
+    cout &lt;&lt;
+         "The New Balance After"
+         " Deposit: " &lt;&lt; balance
+         &lt;&lt; endl;
 }
-void BankAccount::withdraw(double amount)
+void BankAccount::withdraw(
+     double amount)
 {
     if (balance &gt;= amount)
     {
         balance -= amount;
-        cout &lt;&lt; "The New Balance After Withdraw: " &lt;&lt; balance &lt;&lt; endl;
+        cout &lt;&lt;
+             "The New Balance After"
+             " Withdraw: "
+             &lt;&lt; balance &lt;&lt; endl;
     }
     else
-        cout &lt;&lt; "Error! Insufficient Balance." &lt;&lt; endl;
+        cout &lt;&lt;
+             "Error! Insufficient"
+             " Balance." &lt;&lt; endl;
 }
 void BankAccount::displayInfo()
 {
-    cout &lt;&lt; "The Account Number: " &lt;&lt; accountNumber &lt;&lt; endl;
-    cout &lt;&lt; "The Account Holder: " &lt;&lt; holderName &lt;&lt; endl;
-    cout &lt;&lt; "The Account Balance: " &lt;&lt; balance &lt;&lt; endl;
+    cout &lt;&lt; "The Account Number: "
+         &lt;&lt; accountNumber &lt;&lt; endl;
+    cout &lt;&lt; "The Account Holder: "
+         &lt;&lt; holderName &lt;&lt; endl;
+    cout &lt;&lt; "The Account Balance: "
+         &lt;&lt; balance &lt;&lt; endl;
 }
 
 int main()
 {
-    BankAccount ba(<mark>1010, "Ahmed", 5000</mark>);
+    BankAccount ba(<mark>1010, "Ahmed",</mark>
+<mark>         5000</mark>);
     ba.deposit(<mark>100.50</mark>);
     ba.withdraw(<mark>1000</mark>);
     ba.displayInfo();
@@ -1387,17 +1614,21 @@ private:
     int availableCopies;
 
 public:
-    <mark>Book(string title, string author, int availableCopies);</mark>
+    <mark>Book(string title, string author,</mark>
+<mark>         int availableCopies);</mark>
     void borrowBook();
     void returnBook();
     void displayInfo();
 };
 
-<mark>Book::Book(string title, string author, int availableCopies)</mark>
+<mark>Book::Book(string title,</mark>
+     string author,
+<mark>     int availableCopies)</mark>
 {
     this-&gt;title = title;
     this-&gt;author = author;
-    this-&gt;availableCopies = availableCopies;
+    this-&gt;availableCopies
+         = availableCopies;
 }
 void Book::borrowBook()
 {
@@ -1412,18 +1643,25 @@ void Book::returnBook()
 }
 void Book::displayInfo()
 {
-    cout &lt;&lt; "The Book Title: " &lt;&lt; title &lt;&lt; endl;
-    cout &lt;&lt; "The Book Author: " &lt;&lt; author &lt;&lt; endl;
-    cout &lt;&lt; "The Book Available Copies: " &lt;&lt; availableCopies &lt;&lt; endl;
+    cout &lt;&lt; "The Book Title: "
+         &lt;&lt; title &lt;&lt; endl;
+    cout &lt;&lt; "The Book Author: "
+         &lt;&lt; author &lt;&lt; endl;
+    cout &lt;&lt;
+         "The Book Available Copies:"
+         " " &lt;&lt; availableCopies
+         &lt;&lt; endl;
 }
 
 int main()
 {
     string title, author;
     int availableCopies;
-    cin &gt;&gt; title &gt;&gt; author &gt;&gt; availableCopies;
+    cin &gt;&gt; title &gt;&gt; author
+         &gt;&gt; availableCopies;
 
-    Book b(title, author, availableCopies);
+    Book b(title, author,
+         availableCopies);
     b.borrowBook();
     b.displayInfo();
     b.returnBook();
@@ -1436,7 +1674,7 @@ int main()
   </section>
 
   <section class="sec" id="L89">
-    <button class="sec-h" type="button" aria-expanded="false" aria-controls="L89-b"><span class="face" data-f="wave"></span><span class="sec-t"><span class="sec-n">محاضرات 8–9</span><span class="sec-x">الوراثة</span></span><span class="sec-c">6 برامج</span><span class="chev" aria-hidden="true"></span></button>
+    <button class="sec-h" type="button" aria-expanded="false" aria-controls="L89-b"><span class="face" data-f="wave"></span><span class="sec-t"><span class="sec-n">محاضرات <span class="bidi">8–9</span></span><span class="sec-x">الوراثة</span></span><span class="sec-c">6 برامج</span><span class="chev" aria-hidden="true"></span></button>
     <div class="sec-b" id="L89-b"><div class="sec-i">
     <section class="step">
     <h2><span class="no">25</span>أول وراثة: الابن بياخد دوال الأب</h2>
@@ -1456,7 +1694,8 @@ public:
     }
     void show_data()
     {
-        cout &lt;&lt; i &lt;&lt; "\t" &lt;&lt; j &lt;&lt; endl;
+        cout &lt;&lt; i &lt;&lt; "\t" &lt;&lt; j
+             &lt;&lt; endl;
     }
 };
 
@@ -1478,13 +1717,14 @@ public:
 int main()
 {
     derived obj(<mark>7</mark>);
-    obj.set_data(<mark>5, 10</mark>);            <span class="c">// inherited function</span>
+    // inherited function
+    obj.set_data(<mark>5, 10</mark>);
     obj.show_data();
     obj.show_k();
     return 0;
 }
-<span class="c">// 5    10
-// k=7</span></pre>
+// 5    10
+// k=7</pre>
     <p class="note">اللي بيتغير: اسم الأب والابن والدالة الزيادة. <code class="i">i</code> و<code class="i">j</code> <code class="i">private</code> في الأب، فالابن بيوصلهم بالدوال بس مش مباشرة.</p>
   </section>
     <section class="step">
@@ -1505,7 +1745,8 @@ public:
     }
     void show_data()
     {
-        cout &lt;&lt; i &lt;&lt; "\t" &lt;&lt; j &lt;&lt; endl;
+        cout &lt;&lt; i &lt;&lt; "\t" &lt;&lt; j
+             &lt;&lt; endl;
     }
 };
 
@@ -1516,7 +1757,8 @@ private:
 public:
     void calc_k()
     {
-        <mark>k = i * j;</mark>                <span class="c">// reaches the base data</span>
+        // reaches the base data
+        <mark>k = i * j;</mark>
     }
     void show_k()
     {
@@ -1535,7 +1777,7 @@ int main()
     obj.show_k();
     return 0;
 }
-<span class="c">// Input 5 10  Output: 5    10 / k=50</span></pre>
+// Input 5 10  Output: 5    10 / k=50</pre>
     <p class="note">اللي بيتغير: العملية. <code class="i">private</code> مش بيتشاف من الابن خالص، و<code class="i">protected</code> بيتشاف من الابن ومش من بره. <code class="i">public</code> بيتشاف من الكل.</p>
   </section>
     <section class="step">
@@ -1554,7 +1796,8 @@ public:
     {
         r = x;
         area = <mark>3.14 * r * r</mark>;
-        cout &lt;&lt; "area=" &lt;&lt; area &lt;&lt; endl;
+        cout &lt;&lt; "area=" &lt;&lt; area
+             &lt;&lt; endl;
     }
 };
 
@@ -1564,7 +1807,8 @@ public:
     void calc_circum()
     {
         circum = <mark>2 * 3.14 * r</mark>;
-        cout &lt;&lt; "circum=" &lt;&lt; circum &lt;&lt; "\n";
+        cout &lt;&lt; "circum=" &lt;&lt; circum
+             &lt;&lt; "\n";
     }
 };
 
@@ -1575,8 +1819,8 @@ int main()
     ob1.calc_circum();
     return 0;
 }
-<span class="c">// area=78.5
-// circum=31.4</span></pre>
+// area=78.5
+// circum=31.4</pre>
     <p class="note">اللي بيتغير: المعادلة. <code class="i">r</code> لازم تكون <code class="i">protected</code> عشان الابن يشوفها، و<code class="i">calc_area</code> بتخزنها عشان الابن يستخدمها بعدها.</p>
   </section>
     <section class="step">
@@ -1622,7 +1866,7 @@ int main()
     ob1.show_fact();
     return 0;
 }
-<span class="c">// p=60</span></pre>
+// p=60</pre>
     <p class="note">اللي بيتغير: القيم <code class="i">n</code> و<code class="i">m</code>. الفرق المهم عن الأمثلة اللي قبلها: دالة الأب بترجّع قيمة (<code class="i">return f;</code>) عشان الابن يستخدمها في الحساب، مش بتطبع بس.</p>
   </section>
     <section class="step">
@@ -1646,7 +1890,8 @@ public:
     }
     void displayPersonInfo()
     {
-        cout &lt;&lt; name &lt;&lt; endl &lt;&lt; age &lt;&lt; endl;
+        cout &lt;&lt; name &lt;&lt; endl &lt;&lt; age
+             &lt;&lt; endl;
     }
 };
 
@@ -1657,7 +1902,9 @@ private:
     double gpa;
 
 public:
-    <mark>Student(string nm, int ag, int studentID, double gpa) : Person(nm, ag)</mark>
+    <mark>Student(string nm, int ag,</mark>
+         int studentID, double gpa)
+<mark>         : Person(nm, ag)</mark>
     {
         this-&gt;studentID = studentID;
         this-&gt;gpa = gpa;
@@ -1665,17 +1912,21 @@ public:
     void displayStudentInfo()
     {
         <mark>displayPersonInfo();</mark>
-        cout &lt;&lt; studentID &lt;&lt; endl &lt;&lt; gpa &lt;&lt; endl;
+        cout &lt;&lt; studentID &lt;&lt; endl
+             &lt;&lt; gpa &lt;&lt; endl;
     }
     void study()
     {
-        cout &lt;&lt; "Student is studying ...\n";
+        cout &lt;&lt;
+             "Student is studying"
+             " ...\n";
     }
 };
 
 int main()
 {
-    Student st(<mark> "Ahmed", 20, 123, 2.9 </mark>);
+    Student st(<mark> "Ahmed", 20, 123,</mark>
+<mark>         2.9 </mark>);
     st.displayStudentInfo();
     st.study();
     return 0;
@@ -1703,12 +1954,16 @@ public:
     }
     void showData()
     {
-        cout &lt;&lt; "X = " &lt;&lt; x &lt;&lt; endl &lt;&lt; "Y = " &lt;&lt; y &lt;&lt; endl &lt;&lt; "R = " &lt;&lt; r &lt;&lt; endl;
+        cout &lt;&lt; "X = " &lt;&lt; x &lt;&lt; endl
+             &lt;&lt; "Y = " &lt;&lt; y &lt;&lt; endl
+             &lt;&lt; "R = " &lt;&lt; r &lt;&lt; endl;
     }
     void getAreaCircle()
     {
         double area = <mark>3.14 * r * r</mark>;
-        cout &lt;&lt; "The Area of Circle = " &lt;&lt; area &lt;&lt; endl;
+        cout &lt;&lt;
+             "The Area of Circle = "
+             &lt;&lt; area &lt;&lt; endl;
     }
     double getR()
     {
@@ -1722,7 +1977,8 @@ private:
     double h;
 
 public:
-    Cylinder(int x, int y, double r, double h) : Circle(x, y, r)
+    Cylinder(int x, int y, double r,
+         double h) : Circle(x, y, r)
     {
         this-&gt;h = h;
     }
@@ -1733,8 +1989,14 @@ public:
     }
     void getAreaCylinder()
     {
-        double area = (2 * 3.14 * getR() * getR()) + (2 * 3.14 * getR() * h);
-        cout &lt;&lt; "The Area of Cylinder = " &lt;&lt; area &lt;&lt; endl;
+        double area
+             = (2 * 3.14 * getR()
+             * getR())
+             + (2 * 3.14 * getR()
+             * h);
+        cout &lt;&lt;
+             "The Area of Cylinder ="
+             " " &lt;&lt; area &lt;&lt; endl;
     }
 };
 
@@ -1747,7 +2009,9 @@ int main()
     for (int i = 1; i &lt;= N; i++)
     {
         string choice;
-        cout &lt;&lt; "Enter Choice: circle OR cylinder = ";
+        cout &lt;&lt;
+             "Enter Choice: circle"
+             " OR cylinder = ";
         cin &gt;&gt; choice;
 
         int x, y;
@@ -1760,7 +2024,8 @@ int main()
             cr.showData();
             cr.getAreaCircle();
         }
-        else if (choice == "cylinder")
+        else if (
+             choice == "cylinder")
         {
             cin &gt;&gt; h;
             Cylinder cy(x, y, r, h);
@@ -1791,7 +2056,9 @@ class Father
 public:
     Father()
     {
-        cout &lt;&lt; "Father's constructor called" &lt;&lt; endl;
+        cout &lt;&lt;
+             "Father's constructor"
+             " called" &lt;&lt; endl;
     }
 };
 
@@ -1800,16 +2067,21 @@ class Mother
 public:
     Mother()
     {
-        cout &lt;&lt; "Mother's constructor called" &lt;&lt; endl;
+        cout &lt;&lt;
+             "Mother's constructor"
+             " called" &lt;&lt; endl;
     }
 };
 
-<mark>class Child : public Father, public Mother</mark>
+<mark>class Child : public Father,</mark>
+<mark>     public Mother</mark>
 {
 public:
     Child()
     {
-        cout &lt;&lt; "Child's constructor called" &lt;&lt; endl;
+        cout &lt;&lt;
+             "Child's constructor"
+             " called" &lt;&lt; endl;
     }
 };
 
@@ -1818,9 +2090,9 @@ int main()
     Child c;
     return 0;
 }
-<span class="c">// Father's constructor called
+// Father's constructor called
 // Mother's constructor called
-// Child's constructor called</span></pre>
+// Child's constructor called</pre>
     <p class="note">اللي بيتغير: عدد الآباء. الترتيب على ترتيب الكتابة في سطر الوراثة: <code class="i">Father</code> ثم <code class="i">Mother</code> ثم <code class="i">Child</code>. لو عكستهم في السطر بيتعكس الناتج.</p>
   </section>
     <section class="step">
@@ -1851,7 +2123,8 @@ public:
     }
 };
 
-class drived : public base1, public base2
+class drived : public base1,
+     public base2
 {
 public:
     void set_data(int a, int b)
@@ -1869,8 +2142,8 @@ int main()
     obj.showy();
     return 0;
 }
-<span class="c">// x=5
-// y=10</span></pre>
+// x=5
+// y=10</pre>
     <p class="note">اللي بيتغير: عدد الآباء وأسماؤهم. كل أب بيدّي دالة طباعة، والابن بيكتب في بياناتهم من دالة واحدة.</p>
   </section>
     <section class="step">
@@ -1888,7 +2161,8 @@ public:
     void show_area()
     {
         area = <mark>r * r * 3.14</mark>;
-        cout &lt;&lt; "the area=" &lt;&lt; area &lt;&lt; endl;
+        cout &lt;&lt; "the area=" &lt;&lt; area
+             &lt;&lt; endl;
     }
 };
 
@@ -1901,11 +2175,13 @@ public:
     void show_circum()
     {
         circum1 = <mark>2 * 3.14 * r1</mark>;
-        cout &lt;&lt; "the circum=" &lt;&lt; circum1 &lt;&lt; endl;
+        cout &lt;&lt; "the circum="
+             &lt;&lt; circum1 &lt;&lt; endl;
     }
 };
 
-class derived : public circle, public circum
+class derived : public circle,
+     public circum
 {
 public:
     void set_data(float x)
@@ -1922,8 +2198,8 @@ int main()
     obj.show_circum();
     return 0;
 }
-<span class="c">// the area=314
-// the circum=62.8</span></pre>
+// the area=314
+// the circum=62.8</pre>
     <p class="note">اللي بيتغير: المعادلات. كل أب ليه متغيره الخاص (<code class="i">r</code> و<code class="i">r1</code>) لأن الاتنين مش متورثين من بعض، فالسطر <code class="i">r = r1 = x;</code> بيغذي الاتنين مرة واحدة.</p>
   </section>
     <section class="step">
@@ -1937,7 +2213,8 @@ class Vehicle
 public:
     Vehicle()
     {
-        cout &lt;&lt; "This is a Vehicle" &lt;&lt; endl;
+        cout &lt;&lt; "This is a Vehicle"
+             &lt;&lt; endl;
     }
 };
 
@@ -1946,7 +2223,8 @@ class FourWheeler : public Vehicle
 public:
     FourWheeler()
     {
-        cout &lt;&lt; "4 Wheeler Vehicles" &lt;&lt; endl;
+        cout &lt;&lt; "4 Wheeler Vehicles"
+             &lt;&lt; endl;
     }
 };
 
@@ -1955,7 +2233,9 @@ public:
 public:
     Car()
     {
-        cout &lt;&lt; "This 4 Wheeler Vehicle is a Car" &lt;&lt; endl;
+        cout &lt;&lt;
+             "This 4 Wheeler Vehicle"
+             " is a Car" &lt;&lt; endl;
     }
 };
 
@@ -1964,9 +2244,9 @@ int main()
     Car obj;
     return 0;
 }
-<span class="c">// This is a Vehicle
+// This is a Vehicle
 // 4 Wheeler Vehicles
-// This 4 Wheeler Vehicle is a Car</span></pre>
+// This 4 Wheeler Vehicle is a Car</pre>
     <p class="note">اللي بيتغير: عدد المستويات وأسماء الكلاسات. الـ <code class="i">constructors</code> بتتنفذ من فوق لتحت: الجد الأول ثم الأب ثم الابن.</p>
   </section>
     <section class="step">
@@ -1980,7 +2260,9 @@ class Animal
 public:
     void sound()
     {
-        cout &lt;&lt; "Animal makes a sound" &lt;&lt; endl;
+        cout &lt;&lt;
+             "Animal makes a sound"
+             &lt;&lt; endl;
     }
 };
 
@@ -2021,9 +2303,9 @@ int main()
     co.sound();
     return 0;
 }
-<span class="c">// Dog barks
+// Dog barks
 // Cat meows
-// Cow moos</span></pre>
+// Cow moos</pre>
     <p class="note">اللي بيتغير: عدد الأبناء والرسايل. الدالة اللي بتتنفذ هي بتاعة الكلاس اللي عملت منه الأوبجكت، لأن كل ابن بيعيد تعريف <code class="i">sound</code> بنفس الاسم.</p>
   </section>
     <section class="step">
@@ -2037,7 +2319,8 @@ class Vehicle
 public:
     Vehicle()
     {
-        cout &lt;&lt; "This is a Vehicle" &lt;&lt; endl;
+        cout &lt;&lt; "This is a Vehicle"
+             &lt;&lt; endl;
     }
 };
 
@@ -2046,7 +2329,8 @@ class Car : public Vehicle
 public:
     Car()
     {
-        cout &lt;&lt; "This is a Car" &lt;&lt; endl;
+        cout &lt;&lt; "This is a Car"
+             &lt;&lt; endl;
     }
 };
 
@@ -2055,16 +2339,20 @@ class Sports
 public:
     Sports()
     {
-        cout &lt;&lt; "This is a Sports category" &lt;&lt; endl;
+        cout &lt;&lt;
+             "This is a Sports"
+             " category" &lt;&lt; endl;
     }
 };
 
-<mark>class SportsCar : public Car, public Sports</mark>
+<mark>class SportsCar : public Car,</mark>
+<mark>     public Sports</mark>
 {
 public:
     SportsCar()
     {
-        cout &lt;&lt; "This is a SportsCar" &lt;&lt; endl;
+        cout &lt;&lt; "This is a SportsCar"
+             &lt;&lt; endl;
     }
 };
 
@@ -2073,10 +2361,10 @@ int main()
     SportsCar myObj;
     return 0;
 }
-<span class="c">// This is a Vehicle
+// This is a Vehicle
 // This is a Car
 // This is a Sports category
-// This is a SportsCar</span></pre>
+// This is a SportsCar</pre>
     <p class="note">اللي بيتغير: الكلاسات. الترتيب: <code class="i">Vehicle</code> ثم <code class="i">Car</code> ثم <code class="i">Sports</code> ثم <code class="i">SportsCar</code> — سلسلة <code class="i">Car</code> الأول، وبعدين الأب التاني، وبعدين الابن.</p>
   </section>
     <section class="step">
@@ -2100,8 +2388,10 @@ public:
     }
     void showEmployeeDetails()
     {
-        cout &lt;&lt; "Employee ID: " &lt;&lt; empID &lt;&lt; endl;
-        cout &lt;&lt; "Salary: " &lt;&lt; salary &lt;&lt; endl;
+        cout &lt;&lt; "Employee ID: "
+             &lt;&lt; empID &lt;&lt; endl;
+        cout &lt;&lt; "Salary: " &lt;&lt; salary
+             &lt;&lt; endl;
     }
 };
 
@@ -2111,18 +2401,24 @@ private:
     string department;
 
 public:
-    <mark>Manager(int id, double sal, string dep) : Employee(id, sal)</mark>
+    <mark>Manager(int id, double sal,</mark>
+         string dep) : Employee(id,
+<mark>         sal)</mark>
     {
         department = dep;
     }
     void showManagerDetails()
     {
-        <mark>showEmployeeDetails();</mark>      <span class="c">// base function</span>
-        cout &lt;&lt; "Department: " &lt;&lt; department &lt;&lt; endl;
+        // base function
+        <mark>showEmployeeDetails();</mark>
+        cout &lt;&lt; "Department: "
+             &lt;&lt; department &lt;&lt; endl;
     }
     void assignTask()
     {
-        cout &lt;&lt; "Manager is assigning tasks..." &lt;&lt; endl;
+        cout &lt;&lt;
+             "Manager is assigning"
+             " tasks..." &lt;&lt; endl;
     }
 };
 
@@ -2132,35 +2428,43 @@ private:
     string companyName;
 
 public:
-    Director(int id, double sal, string dep, string comp) : Manager(id, sal, dep)
+    Director(int id, double sal,
+         string dep, string comp)
+         : Manager(id, sal, dep)
     {
         companyName = comp;
     }
     void showDirectorDetails()
     {
         showManagerDetails();
-        cout &lt;&lt; "Company: " &lt;&lt; companyName &lt;&lt; endl;
+        cout &lt;&lt; "Company: "
+             &lt;&lt; companyName &lt;&lt; endl;
     }
     void makeStrategicDecision()
     {
-        cout &lt;&lt; "Director is making strategic decisions..." &lt;&lt; endl;
+        cout &lt;&lt;
+             "Director is making"
+             " strategic"
+             " decisions..." &lt;&lt; endl;
     }
 };
 
 int main()
 {
-    Director d(<mark>1, 5000, "IT", "Minya Tech"</mark>);
+    Director d(<mark>1, 5000, "IT",</mark>
+<mark>         "Minya Tech"</mark>);
     d.showDirectorDetails();
     d.assignTask();
     d.makeStrategicDecision();
     return 0;
 }
-<span class="c">// Employee ID: 1
+// Employee ID: 1
 // Salary: 5000
 // Department: IT
 // Company: Minya Tech
 // Manager is assigning tasks...
-// Director is making strategic decisions...</span></pre>
+// Director is making strategic
+//   decisions...</pre>
     <p class="note">اللي بيتغير: الحقول الزيادة والدوال. كل مستوى بينادي <code class="i">constructor</code> اللي فوقه في الـ <span class="bidi">initializer list</span>. أهم سطر في السؤال: <code class="i">Manager(int id, double sal, string dep) : Employee(id, sal)</code> — الجزء اللي بعد النقطتين بينادي <code class="i">constructor</code> الأب، ومن غيره مش هيعرف يبنيه.</p>
   </section>
     <section class="step">
@@ -2178,11 +2482,15 @@ protected:
 public:
     Engine(int horsePower)
     {
-        this-&gt;horsePower = horsePower;
+        this-&gt;horsePower
+             = horsePower;
     }
     void startEngine()
     {
-        cout &lt;&lt; "Engine started with " &lt;&lt; horsePower &lt;&lt; " HP." &lt;&lt; endl;
+        cout &lt;&lt;
+             "Engine started with "
+             &lt;&lt; horsePower &lt;&lt; " HP."
+             &lt;&lt; endl;
     }
 };
 
@@ -2198,7 +2506,9 @@ public:
     }
     void rotateWheels()
     {
-        cout &lt;&lt; "Wheels rotating: " &lt;&lt; numWheels &lt;&lt; " wheels." &lt;&lt; endl;
+        cout &lt;&lt; "Wheels rotating: "
+             &lt;&lt; numWheels
+             &lt;&lt; " wheels." &lt;&lt; endl;
     }
     int getNumWheels()
     {
@@ -2206,26 +2516,34 @@ public:
     }
 };
 
-<mark>class Car : public Engine, public Wheels</mark>
+<mark>class Car : public Engine,</mark>
+<mark>     public Wheels</mark>
 {
 private:
     string brand;
 
 public:
-    <mark>Car(int horsePower, int numWheels, string brand) :
-        Engine(horsePower), Wheels(numWheels)</mark>
+    <mark>Car(int horsePower,</mark>
+         int numWheels, string brand)
+         :
+        Engine(horsePower),
+<mark>             Wheels(numWheels)</mark>
     {
         this-&gt;brand = brand;
     }
     void displayCarDetails()
     {
-        cout &lt;&lt; horsePower &lt;&lt; endl &lt;&lt; <mark>getNumWheels()</mark> &lt;&lt; endl &lt;&lt; brand &lt;&lt; endl;
+        cout &lt;&lt; horsePower &lt;&lt; endl
+             &lt;&lt; <mark>getNumWheels()</mark>
+             &lt;&lt; endl &lt;&lt; brand
+             &lt;&lt; endl;
     }
     void drive()
     {
         startEngine();
         rotateWheels();
-        cout &lt;&lt; "Car is driving ...\n";
+        cout &lt;&lt;
+             "Car is driving ...\n";
     }
 };
 
@@ -2252,7 +2570,8 @@ class Clock
     bool is_pm;
 
 public:
-    Clock(int hr = 0, int min = 0, bool is_pm = 0)
+    Clock(int hr = 0, int min = 0,
+         bool is_pm = 0)
     {
         this-&gt;hr = hr;
         this-&gt;min = min;
@@ -2260,11 +2579,17 @@ public:
     }
     void getData()
     {
-        cout &lt;&lt; "Enter the Hours (1 - 12): ";
+        cout &lt;&lt;
+             "Enter the Hours (1 -"
+             " 12): ";
         cin &gt;&gt; hr;
-        cout &lt;&lt; "Enter the Minuts (0 - 59): ";
+        cout &lt;&lt;
+             "Enter the Minuts (0 -"
+             " 59): ";
         cin &gt;&gt; min;
-        cout &lt;&lt; "Enter 0 for AM OR 1 for PM: ";
+        cout &lt;&lt;
+             "Enter 0 for AM OR 1"
+             " for PM: ";
         cin &gt;&gt; is_pm;
     }
     void showData()
@@ -2285,7 +2610,8 @@ class Calendar
     int year;
 
 public:
-    Calendar(int day = 1, int month = 1, int year = 2000)
+    Calendar(int day = 1, int month
+         = 1, int year = 2000)
     {
         this-&gt;day = day;
         this-&gt;month = month;
@@ -2310,12 +2636,19 @@ public:
     }
 };
 
-<mark>class Clock_Calendar : public Clock, public Calendar</mark>
+<mark>class Clock_Calendar : public Clock,</mark>
+<mark>     public Calendar</mark>
 {
 public:
-    Clock_Calendar(int hr = 0, int min = 0, bool is_pm = 0,
-                   int day = 1, int month = 1, int year = 2000) :
-        <mark>Clock(hr, min, is_pm), Calendar(day, month, year)</mark> { }
+    Clock_Calendar(int hr = 0,
+         int min = 0, bool is_pm = 0,
+                   int day = 1,
+                        int month
+                        = 1, int year
+                        = 2000) :
+        <mark>Clock(hr, min, is_pm),</mark>
+             Calendar(day, month,
+<mark>             year)</mark> { }
 
     void getData()
     {
@@ -2334,22 +2667,29 @@ public:
 int main()
 {
     const int SIZE = 5;
-    <mark>Clock_Calendar appointments[SIZE];</mark>
+    <mark>Clock_Calendar</mark>
+<mark>         appointments[SIZE];</mark>
     int n;
-    cout &lt;&lt; "How many Appointments? (Max " &lt;&lt; SIZE &lt;&lt; "): ";
+    cout &lt;&lt;
+         "How many Appointments?"
+         " (Max " &lt;&lt; SIZE &lt;&lt; "): ";
     cin &gt;&gt; n;
     if (n &gt; SIZE) n = SIZE;
 
     for (int i = 0; i &lt; n; i++)
     {
-        cout &lt;&lt; "Appointment #" &lt;&lt; (i + 1) &lt;&lt; ":\n";
+        cout &lt;&lt; "Appointment #"
+             &lt;&lt; (i + 1) &lt;&lt; ":\n";
         appointments[i].getData();
     }
 
-    cout &lt;&lt; "\nAll Scheduled Appointments:\n";
+    cout &lt;&lt;
+         "\nAll Scheduled"
+         " Appointments:\n";
     for (int i = 0; i &lt; n; i++)
     {
-        cout &lt;&lt; "Appointment #" &lt;&lt; (i + 1) &lt;&lt; ": ";
+        cout &lt;&lt; "Appointment #"
+             &lt;&lt; (i + 1) &lt;&lt; ": ";
         appointments[i].showData();
     }
     return 0;
@@ -2368,13 +2708,13 @@ int main()
 <pre>#include &lt;iostream&gt;
 using namespace std;
 
-<mark>const int size = 5;</mark>
+<mark>const int STUDENT_SIZE = 5;</mark>
 
 class student
 {
 private:
     int roll_no;
-    <mark>int marks[size];</mark>
+    <mark>int marks[STUDENT_SIZE];</mark>
 public:
     void getdata();
     void tot_marks();
@@ -2383,9 +2723,12 @@ public:
 void student::getdata()
 {
     cin &gt;&gt; roll_no;
-    for (int i = 0; i &lt; size; i++)
+    for (int i = 0; i &lt; STUDENT_SIZE;
+         i++)
     {
-        cout &lt;&lt; "Enter marks in subject" &lt;&lt; (i + 1) &lt;&lt; ": ";
+        cout &lt;&lt;
+             "Enter marks in subject"
+             &lt;&lt; (i + 1) &lt;&lt; ": ";
         cin &gt;&gt; marks[i];
     }
 }
@@ -2393,9 +2736,11 @@ void student::getdata()
 void student::tot_marks()
 {
     int total = 0;
-    for (int i = 0; i &lt; size; i++)
+    for (int i = 0; i &lt; STUDENT_SIZE;
+         i++)
         <mark>total += marks[i];</mark>
-    cout &lt;&lt; "\nTotal marks " &lt;&lt; total &lt;&lt; endl;
+    cout &lt;&lt; "\nTotal marks "
+         &lt;&lt; total &lt;&lt; endl;
 }
 
 int main()
@@ -2405,7 +2750,7 @@ int main()
     stu.tot_marks();
     return 0;
 }</pre>
-    <p class="note">اللي بيتغير: حجم المصفوفة. الحجم لازم يكون ثابت معروف وقت الكومبايل — عشان كده <code class="i">const int size = 5;</code> بره الكلاس. لو السؤال عايز متوسط، اقسم على <code class="i">size</code> بـ <code class="i">double</code>.</p>
+    <p class="note">اللي بيتغير: حجم المصفوفة. الحجم لازم يكون ثابت معروف وقت الكومبايل — عشان كده <code class="i">const int STUDENT_SIZE = 5;</code> بره الكلاس. لو السؤال عايز متوسط، اقسم على <code class="i">STUDENT_SIZE</code> بـ <code class="i">double</code>.</p>
   </section>
     <section class="step">
     <h2><span class="no">23</span><span class="bidi">Stack:</span> <span class="bidi">push</span> و <span class="bidi">pop</span></h2>
@@ -2448,7 +2793,10 @@ int main()
     cout &lt;&lt; "4:" &lt;&lt; s1.pop() &lt;&lt; endl;
     return 0;
 }
-<span class="c">// 1:22   2:11   3:44   4:33</span></pre>
+// 1:22
+// 2:11
+// 3:44
+// 4:33</pre>
     <p class="note">اللي بيتغير: الأرقام وعدد العناصر. آخر واحد داخل أول واحد خارج. الـ <code class="i">top</code> بيبدأ من صفر عشان كده <code class="i">++top</code> قبل التخزين و<code class="i">top--</code> بعد القراية.</p>
   </section>
     <section class="step">
@@ -2471,13 +2819,15 @@ public:
     }
     void show_data()
     {
-        cout &lt;&lt; name &lt;&lt; " : " &lt;&lt; grade &lt;&lt; endl;
+        cout &lt;&lt; name &lt;&lt; " : "
+             &lt;&lt; grade &lt;&lt; endl;
     }
 };
 
 int main()
 {
-    <mark>Student s[3];</mark>                    <span class="c">// array of objects</span>
+    // array of objects
+    <mark>Student s[3];</mark>
     s[0].set_data(<mark>"Ali", 80</mark>);
     s[1].set_data(<mark>"Mona", 90</mark>);
     s[2].set_data(<mark>"Omar", 70</mark>);
@@ -2486,9 +2836,9 @@ int main()
         <mark>s[i].show_data();</mark>
     return 0;
 }
-<span class="c">// Ali : 80
+// Ali : 80
 // Mona : 90
-// Omar : 70</span></pre>
+// Omar : 70</pre>
     <p class="note">اللي بيتغير: عدد الأوبجكتس. لو الكلاس مالوش <code class="i">constructor</code> افتراضي، لازم تدّي القيم لكل عنصر واحد واحد — أو تعمل <code class="i">constructor</code> بياخد القيم وتكتب <code class="i">Student s[3] = {Student("Ali",80), ...};</code>.</p>
   </section>
     <section class="step">
@@ -2510,12 +2860,15 @@ private:
     int numGrades;
 
 public:
-    Student(int studentID, string name, int gradeLevel)
+    Student(int studentID,
+         string name, int gradeLevel)
     {
         this-&gt;studentID = studentID;
         this-&gt;name = name;
-        this-&gt;gradeLevel = gradeLevel;
-        for (int i = 0; i &lt; GRADES_COUNT; i++)
+        this-&gt;gradeLevel
+             = gradeLevel;
+        for (int i = 0;
+             i &lt; GRADES_COUNT; i++)
             grades[i] = 0;
         numGrades = 0;
     }
@@ -2527,31 +2880,43 @@ public:
     {
         if (numGrades &lt; GRADES_COUNT)
         {
-            grades[numGrades] = score;
+            grades[numGrades]
+                 = score;
             numGrades++;
         }
         else
-            cout &lt;&lt; "Grades array is full. Cannot add more." &lt;&lt; endl;
+            cout &lt;&lt;
+                 "Grades array is"
+                 " full. Cannot add"
+                 " more." &lt;&lt; endl;
     }
     double calculateAverage()
     {
         if (numGrades == 0)
             return 0;
         double sum = 0.0;
-        for (int i = 0; i &lt; numGrades; i++)
+        for (int i = 0;
+             i &lt; numGrades; i++)
             sum += grades[i];
         return sum / numGrades;
     }
     void showInfo()
     {
-        cout &lt;&lt; "Student ID: " &lt;&lt; studentID &lt;&lt; endl;
-        cout &lt;&lt; "Name: " &lt;&lt; name &lt;&lt; endl;
-        cout &lt;&lt; "Grade Level: " &lt;&lt; gradeLevel &lt;&lt; endl;
+        cout &lt;&lt; "Student ID: "
+             &lt;&lt; studentID &lt;&lt; endl;
+        cout &lt;&lt; "Name: " &lt;&lt; name
+             &lt;&lt; endl;
+        cout &lt;&lt; "Grade Level: "
+             &lt;&lt; gradeLevel &lt;&lt; endl;
         cout &lt;&lt; "Grades: ";
-        for (int i = 0; i &lt; numGrades; i++)
-            cout &lt;&lt; grades[i] &lt;&lt; " , ";
+        for (int i = 0;
+             i &lt; numGrades; i++)
+            cout &lt;&lt; grades[i]
+                 &lt;&lt; " , ";
         cout &lt;&lt; endl;
-        cout &lt;&lt; "Average: " &lt;&lt; calculateAverage() &lt;&lt; endl;
+        cout &lt;&lt; "Average: "
+             &lt;&lt; calculateAverage()
+             &lt;&lt; endl;
     }
 };
 
@@ -2586,17 +2951,20 @@ public:
     TodoList(string name)
     {
         owner = name;
-        for (int i = 0; i &lt; TASK_SIZE; i++)
+        for (int i = 0;
+             i &lt; TASK_SIZE; i++)
             tasks[i] = "Empty";
     }
     ~TodoList()
     {
-        cout &lt;&lt; "TodoList deleted!" &lt;&lt; endl;
+        cout &lt;&lt; "TodoList deleted!"
+             &lt;&lt; endl;
     }
     void addTask(string task)
     {
         bool added = false;
-        for (int i = 0; i &lt; TASK_SIZE; i++)
+        for (int i = 0;
+             i &lt; TASK_SIZE; i++)
         {
             if (tasks[i] == "Empty")
             {
@@ -2606,13 +2974,18 @@ public:
             }
         }
         if (!added)
-            cout &lt;&lt; "Task list is full!" &lt;&lt; endl;
+            cout &lt;&lt;
+                 "Task list is full!"
+                 &lt;&lt; endl;
     }
     void showTasks()
     {
-        cout &lt;&lt; "Todo list for " &lt;&lt; owner &lt;&lt; ":" &lt;&lt; endl;
-        for (int i = 0; i &lt; TASK_SIZE; i++)
-            cout &lt;&lt; i + 1 &lt;&lt; ". " &lt;&lt; tasks[i] &lt;&lt; endl;
+        cout &lt;&lt; "Todo list for "
+             &lt;&lt; owner &lt;&lt; ":" &lt;&lt; endl;
+        for (int i = 0;
+             i &lt; TASK_SIZE; i++)
+            cout &lt;&lt; i + 1 &lt;&lt; ". "
+                 &lt;&lt; tasks[i] &lt;&lt; endl;
     }
 };
 
@@ -2647,24 +3020,32 @@ public:
     Student(string name)
     {
         this-&gt;name = name;
-        for (int i = 0; i &lt; STUDENT_SIZE; i++)
+        for (int i = 0;
+             i &lt; STUDENT_SIZE; i++)
             grades[i] = 0;
     }
     ~Student()
     {
-        cout &lt;&lt; "Student object destroyed!" &lt;&lt; endl;
+        cout &lt;&lt;
+             "Student object"
+             " destroyed!" &lt;&lt; endl;
     }
-    void setGrade(int index, int grade)
+    void setGrade(int index,
+         int grade)
     {
-        if (index &gt;= 0 &amp;&amp; index &lt; STUDENT_SIZE)
+        if (index &gt;= 0
+             &amp;&amp; index &lt; STUDENT_SIZE)
             grades[index] = grade;
         else
-            cout &lt;&lt; "Invalid index!" &lt;&lt; endl;
+            cout &lt;&lt; "Invalid index!"
+                 &lt;&lt; endl;
     }
     void showGrades()
     {
-        cout &lt;&lt; "Student: " &lt;&lt; name &lt;&lt; "\nGrades: ";
-        for (int i = 0; i &lt; STUDENT_SIZE; i++)
+        cout &lt;&lt; "Student: " &lt;&lt; name
+             &lt;&lt; "\nGrades: ";
+        for (int i = 0;
+             i &lt; STUDENT_SIZE; i++)
             cout &lt;&lt; grades[i] &lt;&lt; " ";
         cout &lt;&lt; endl;
     }
@@ -2682,11 +3063,20 @@ int main()
     stds[1].setGrade(1, 95);
     stds[2].setGrade(2, 70);
 
-    for (int i = 0; i &lt; STUDENT_SIZE; i++)
+    for (int i = 0; i &lt; STUDENT_SIZE;
+         i++)
         stds[i].showGrades();
     return 0;
 }
-<span class="c">// Student object destroyed!  (three times, Omar first)</span></pre>
+// Student: Ali
+// Grades: 80 0 0
+// Student: Sara
+// Grades: 0 95 0
+// Student: Omar
+// Grades: 0 0 70
+// Student object destroyed!
+// Student object destroyed!
+// Student object destroyed!</pre>
     <p class="note">اللي بيتغير: عدد الطلاب والدرجات. المصفوفة بتتعمل بقيمها في نفس السطر، والـ <code class="i">destructor</code> بيتنفذ تلات مرات آخر <code class="i">main</code> بترتيب عكسي.</p>
   </section>
     <section class="step">
@@ -2710,7 +3100,8 @@ public:
     }
     ~Item()
     {
-        cout &lt;&lt; "Item deleted!" &lt;&lt; endl;
+        cout &lt;&lt; "Item deleted!"
+             &lt;&lt; endl;
     }
     void setItem(string n, int q)
     {
@@ -2719,14 +3110,19 @@ public:
     }
     void showItem()
     {
-        cout &lt;&lt; "Item Name: " &lt;&lt; name &lt;&lt; ", Quantity: " &lt;&lt; quantity &lt;&lt; endl;
+        cout &lt;&lt; "Item Name: "
+             &lt;&lt; name
+             &lt;&lt; ", Quantity: "
+             &lt;&lt; quantity &lt;&lt; endl;
     }
 };
 
 int main()
 {
     int size;
-    cout &lt;&lt; "Enter number of items to manage: ";
+    cout &lt;&lt;
+         "Enter number of items to"
+         " manage: ";
     cin &gt;&gt; size;
 
     <mark>Item* inventory = new Item[size];</mark>
@@ -2735,14 +3131,20 @@ int main()
     {
         string n;
         int q;
-        cout &lt;&lt; "Enter name for item " &lt;&lt; i + 1 &lt;&lt; ": ";
+        cout &lt;&lt;
+             "Enter name for item "
+             &lt;&lt; i + 1 &lt;&lt; ": ";
         cin &gt;&gt; n;
-        cout &lt;&lt; "Enter quantity for item " &lt;&lt; i + 1 &lt;&lt; ": ";
+        cout &lt;&lt;
+             "Enter quantity for"
+             " item " &lt;&lt; i + 1
+             &lt;&lt; ": ";
         cin &gt;&gt; q;
         inventory[i].setItem(n, q);
     }
 
-    cout &lt;&lt; "--- Inventory List ---\n";
+    cout &lt;&lt;
+         "--- Inventory List ---\n";
     for (int i = 0; i &lt; size; i++)
         inventory[i].showItem();
 
@@ -2772,7 +3174,8 @@ public:
     }
     ~Task()
     {
-        cout &lt;&lt; "Task removed!" &lt;&lt; endl;
+        cout &lt;&lt; "Task removed!"
+             &lt;&lt; endl;
     }
     void setTask(string desc)
     {
@@ -2784,8 +3187,10 @@ public:
     }
     void showTask()
     {
-        cout &lt;&lt; "Description: " &lt;&lt; description
-             &lt;&lt; ", Status: " &lt;&lt; status &lt;&lt; endl;
+        cout &lt;&lt; "Description: "
+             &lt;&lt; description
+             &lt;&lt; ", Status: "
+                  &lt;&lt; status &lt;&lt; endl;
     }
 };
 
@@ -2793,13 +3198,17 @@ int main()
 {
     Task teamTasks[5];
 
-    teamTasks[0].setTask("Write report");
-    teamTasks[1].setTask("Review code");
-    teamTasks[2].setTask("Test program");
+    teamTasks[0].setTask(
+         "Write report");
+    teamTasks[1].setTask(
+         "Review code");
+    teamTasks[2].setTask(
+         "Test program");
     teamTasks[1].completeTask();
     teamTasks[2].completeTask();
 
-    cout &lt;&lt; "--- Team Tasks ---" &lt;&lt; endl;
+    cout &lt;&lt; "--- Team Tasks ---"
+         &lt;&lt; endl;
     for (int i = 0; i &lt; 5; i++)
         teamTasks[i].showTask();
     return 0;
@@ -2827,7 +3236,8 @@ public:
     }
     ~Player()
     {
-        cout &lt;&lt; "Player removed!" &lt;&lt; endl;
+        cout &lt;&lt; "Player removed!"
+             &lt;&lt; endl;
     }
     void setPlayer(string n, int s)
     {
@@ -2836,31 +3246,44 @@ public:
     }
     void showPlayer()
     {
-        cout &lt;&lt; "Player: " &lt;&lt; name &lt;&lt; ", Score: " &lt;&lt; score &lt;&lt; endl;
+        cout &lt;&lt; "Player: " &lt;&lt; name
+             &lt;&lt; ", Score: " &lt;&lt; score
+             &lt;&lt; endl;
     }
 };
 
 int main()
 {
     int numPlayers;
-    cout &lt;&lt; "Enter number of players: ";
+    cout &lt;&lt;
+         "Enter number of players: ";
     cin &gt;&gt; numPlayers;
 
-    <mark>Player* leaderboard = new Player[numPlayers];</mark>
+    <mark>Player* leaderboard</mark>
+<mark>         = new Player[numPlayers];</mark>
 
-    for (int i = 0; i &lt; numPlayers; i++)
+    for (int i = 0; i &lt; numPlayers;
+         i++)
     {
         string playerName;
         int score;
-        cout &lt;&lt; "Enter name for player " &lt;&lt; i + 1 &lt;&lt; ": ";
+        cout &lt;&lt;
+             "Enter name for player "
+             &lt;&lt; i + 1 &lt;&lt; ": ";
         cin &gt;&gt; playerName;
-        cout &lt;&lt; "Enter score for player " &lt;&lt; i + 1 &lt;&lt; ": ";
+        cout &lt;&lt;
+             "Enter score for player"
+             " " &lt;&lt; i + 1 &lt;&lt; ": ";
         cin &gt;&gt; score;
-        leaderboard[i].setPlayer(playerName, score);
+        leaderboard[i].setPlayer(
+             playerName, score);
     }
 
-    cout &lt;&lt; "--- Game Leaderboard ---\n";
-    for (int i = 0; i &lt; numPlayers; i++)
+    cout &lt;&lt;
+         "--- Game Leaderboard"
+         " ---\n";
+    for (int i = 0; i &lt; numPlayers;
+         i++)
         leaderboard[i].showPlayer();
 
     <mark>delete[] leaderboard;</mark>
@@ -2885,16 +3308,21 @@ class base
 public:
     void notice()
     {
-        cout &lt;&lt; <mark>"This is my Base Class"</mark> &lt;&lt; endl;
+        cout &lt;&lt;
+             <mark>"This is my Base Class"</mark>
+             &lt;&lt; endl;
     }
 };
 
 class derived : public base
 {
 public:
-    void notice()                <span class="c">// same name, same parameters</span>
+    // same name, same parameters
+    void notice()
     {
-        cout &lt;&lt; <mark>"This is my Derived Class"</mark> &lt;&lt; endl;
+        cout &lt;&lt;
+             <mark>"This is my Derived"</mark>
+<mark>             " Class"</mark> &lt;&lt; endl;
     }
 };
 
@@ -2906,8 +3334,8 @@ int main()
     d.notice();
     return 0;
 }
-<span class="c">// This is my Base Class
-// This is my Derived Class</span></pre>
+// This is my Base Class
+// This is my Derived Class</pre>
     <p class="note">اللي بيتغير: الرسالة. لو الأوبجكت من الأب بتتنفذ نسخة الأب، ولو من الابن بتتنفذ نسخة الابن — والاختيار بيحصل وقت الكومبايل لأن الدالة مش <code class="i">virtual</code>.</p>
   </section>
     <section class="step">
@@ -2945,10 +3373,13 @@ public:
     void push(int a)
     {
         if (top &lt; max)
-            <mark>stack::push(a);</mark>        <span class="c">// base version</span>
+            // base version
+            <mark>stack::push(a);</mark>
         else
         {
-            cout &lt;&lt; "error:stack is full" &lt;&lt; endl;
+            cout &lt;&lt;
+                 "error:stack is"
+                 " full" &lt;&lt; endl;
             <mark>exit(1);</mark>
         }
     }
@@ -2958,7 +3389,9 @@ public:
             <mark>return stack::pop();</mark>
         else
         {
-            cout &lt;&lt; "error:stack is empty" &lt;&lt; endl;
+            cout &lt;&lt;
+                 "error:stack is"
+                 " empty" &lt;&lt; endl;
             exit(1);
         }
     }
@@ -2975,9 +3408,9 @@ int main()
     cout &lt;&lt; s1.pop() &lt;&lt; endl;
     return 0;
 }
-<span class="c">// 33
+// 33
 // 22
-// 11</span></pre>
+// 11</pre>
     <p class="note">اللي بيتغير: الشرط. <code class="i">stack::push(a)</code> معناها نادي النسخة الأصلية من الأب، و<code class="i">exit(1)</code> بيقفل البرنامج بعد رسالة الخطأ. <code class="i">#include &lt;cstdlib&gt;</code> مطلوب لـ <code class="i">exit</code>.</p>
   </section>
     </div></div>
@@ -2987,7 +3420,7 @@ int main()
     <button class="sec-h" type="button" aria-expanded="false" aria-controls="L12-b"><span class="face" data-f="proud"></span><span class="sec-t"><span class="sec-n">محاضرة 12</span><span class="sec-x">الـ <span class="bidi">polymorphism</span></span></span><span class="sec-c">برنامجين</span><span class="chev" aria-hidden="true"></span></button>
     <div class="sec-b" id="L12-b"><div class="sec-i">
     <section class="step">
-    <h2><span class="no">38</span><span class="bidi">polymorphism:</span> نفس الدالة بأشكال مختلفة</h2>
+    <h2><span class="no">38</span>إعادة تعريف دالة في الابن ونداءها من الأوبجكت</h2>
     <p><code class="i">point</code> بيرجّع مساحة صفر، و<code class="i">circle</code> بيرجّع مساحة الدايرة — بنفس اسم الدالة <code class="i">surface</code>.</p>
 <pre>#include &lt;iostream&gt;
 using namespace std;
@@ -3025,14 +3458,15 @@ int main()
     float r1;
     cin &gt;&gt; r1;
     circle1.set_radius(r1);
-    cout &lt;&lt; circle1.surface() &lt;&lt; endl;
+    cout &lt;&lt; circle1.surface()
+         &lt;&lt; endl;
     cout &lt;&lt; point1.surface() &lt;&lt; endl;
     return 0;
 }
-<span class="c">// Input 10
+// Input 10
 // 314
-// 0</span></pre>
-    <p class="note">اللي بيتغير: المعادلة. (في المحاضرة الـ <code class="i">main</code> مكنش بينادي <code class="i">set_radius</code> — ضفتها عشان الناتج يطلع صح.)</p>
+// 0</pre>
+    <p class="note">اللي بيتغير: المعادلة. الدالة هنا مش <code class="i">virtual</code>، فالنداء بيتحدد وقت الكومبايل: <code class="i">circle1.surface()</code> بتنفذ نسخة الابن و<code class="i">point1.surface()</code> بتنفذ نسخة الأب — مفيش تعدد أشكال حقيقي هنا، ده إعادة تعريف ونداء من الأوبجكت. النسخة اللي بتشتغل بالـ <code class="i">virtual</code> من خلال مؤشر للأب موجودة في قسم «احتياطي» (البطاقة 44). (وفي المحاضرة الـ <code class="i">main</code> مكنش بينادي <code class="i">set_radius</code> — ضفتها عشان الناتج يطلع صح.)</p>
   </section>
     <section class="step">
     <h2><span class="no">39</span><span class="bidi">overloading:</span> نفس الاسم بباراميترز مختلفة</h2>
@@ -3045,11 +3479,13 @@ class Geeks
 public:
     void add(<mark>int a, int b</mark>)
     {
-        cout &lt;&lt; "Integer Sum = " &lt;&lt; a + b &lt;&lt; endl;
+        cout &lt;&lt; "Integer Sum = "
+             &lt;&lt; a + b &lt;&lt; endl;
     }
     void add(<mark>double a, double b</mark>)
     {
-        cout &lt;&lt; "Float Sum = " &lt;&lt; a + b &lt;&lt; endl;
+        cout &lt;&lt; "Float Sum = " &lt;&lt; a
+             + b &lt;&lt; endl;
     }
 };
 
@@ -3060,8 +3496,8 @@ int main()
     gfg.add(<mark>5.3, 6.2</mark>);
     return 0;
 }
-<span class="c">// Integer Sum = 12
-// Float Sum = 11.5</span></pre>
+// Integer Sum = 12
+// Float Sum = 11.5</pre>
     <p class="note">اللي بيتغير: نوع الباراميتر. الكومبايلر بيختار على حسب القيم اللي بتبعتها: أرقام صحيحة تروح للـ <code class="i">int</code>، وأرقام فيها عشري تروح للـ <code class="i">double</code>. الـ <span class="bidi">overloading</span> جوه كلاس واحد، والـ <span class="bidi">overriding</span> بين أب وابن.</p>
   </section>
     </div></div>
@@ -3081,11 +3517,15 @@ class parent
 public:
     parent()
     {
-        cout &lt;&lt; <mark>"Parent class Constructor"</mark> &lt;&lt; endl;
+        cout &lt;&lt;
+             <mark>"Parent class"</mark>
+<mark>             " Constructor"</mark> &lt;&lt; endl;
     }
     ~parent()
     {
-        cout &lt;&lt; <mark>"Parent class Destructor"</mark> &lt;&lt; endl;
+        cout &lt;&lt;
+             <mark>"Parent class"</mark>
+<mark>             " Destructor"</mark> &lt;&lt; endl;
     }
 };
 
@@ -3094,11 +3534,15 @@ class child : public parent
 public:
     child()
     {
-        cout &lt;&lt; <mark>"Child class Constructor"</mark> &lt;&lt; endl;
+        cout &lt;&lt;
+             <mark>"Child class"</mark>
+<mark>             " Constructor"</mark> &lt;&lt; endl;
     }
     ~child()
     {
-        cout &lt;&lt; <mark>"Child class Destructor"</mark> &lt;&lt; endl;
+        cout &lt;&lt;
+             <mark>"Child class Destructor"</mark>
+<mark>             </mark> &lt;&lt; endl;
     }
 };
 
@@ -3107,10 +3551,10 @@ int main()
     child c;
     return 0;
 }
-<span class="c">// Parent class Constructor
+// Parent class Constructor
 // Child class Constructor
 // Child class Destructor
-// Parent class Destructor</span></pre>
+// Parent class Destructor</pre>
     <p class="note">اللي بيتغير: الرسايل. القاعدة: البناء من فوق لتحت (الأب ثم الابن)، والهدم من تحت لفوق (الابن ثم الأب). السؤال الشائع: «اكتب الناتج».</p>
   </section>
     <section class="step">
@@ -3122,22 +3566,27 @@ using namespace std;
 class A
 {
 public:
-    A() { cout &lt;&lt; "Constructor A\n"; }
-    ~A() { cout &lt;&lt; "Destructor A\n"; }
+    A() { cout &lt;&lt; "Constructor A\n";
+         }
+    ~A() { cout &lt;&lt; "Destructor A\n";
+         }
 };
 
 class B
 {
 public:
-    B() { cout &lt;&lt; "Constructor B\n"; }
-    ~B() { cout &lt;&lt; "Destructor B\n"; }
+    B() { cout &lt;&lt; "Constructor B\n";
+         }
+    ~B() { cout &lt;&lt; "Destructor B\n";
+         }
 };
 
 <mark>class C : public B, public A</mark>
 {
 public:
     C()  { cout &lt;&lt; "Class C\n"; }
-    ~C() { cout &lt;&lt; "Destructor C\n"; }
+    ~C() { cout &lt;&lt; "Destructor C\n";
+         }
 };
 
 int main()
@@ -3145,12 +3594,12 @@ int main()
     C obj;
     return 0;
 }
-<span class="c">// Constructor B
+// Constructor B
 // Constructor A
 // Class C
 // Destructor C
 // Destructor A
-// Destructor B</span></pre>
+// Destructor B</pre>
     <p class="note">اللي بيتغير: ترتيب الأبوين في السطر. لو كتبت <code class="i">public A, public B</code> بيتعكسوا: <code class="i">Constructor A</code> الأول. والـ <code class="i">destructors</code> بالعكس دايمًا.</p>
   </section>
     </div></div>
@@ -3170,7 +3619,8 @@ class Counter
 {
 private:
     int value;
-    <mark>static int count;</mark>             <span class="c">// one copy for all objects</span>
+    // one copy for all objects
+    <mark>static int count;</mark>
 public:
     Counter()
     {
@@ -3191,19 +3641,24 @@ public:
     }
 };
 
-<mark>int Counter::count = 0;</mark>           <span class="c">// defined once, outside</span>
+// defined once, outside
+<mark>int Counter::count = 0;</mark>
 
 int main()
 {
     Counter a, b, c;
     a.add(5);
     b.add(7);
-    cout &lt;&lt; a.getValue() &lt;&lt; " " &lt;&lt; b.getValue() &lt;&lt; " " &lt;&lt; c.getValue() &lt;&lt; endl;
-    cout &lt;&lt; "Objects created = " &lt;&lt; Counter::getCount() &lt;&lt; endl;
+    cout &lt;&lt; a.getValue() &lt;&lt; " "
+         &lt;&lt; b.getValue() &lt;&lt; " "
+         &lt;&lt; c.getValue() &lt;&lt; endl;
+    cout &lt;&lt; "Objects created = "
+         &lt;&lt; Counter::getCount()
+         &lt;&lt; endl;
     return 0;
 }
-<span class="c">// 5 7 0
-// Objects created = 3</span></pre>
+// 5 7 0
+// Objects created = 3</pre>
     <p class="note">اللي بيتغير: الاسم والقيمة اللي بتتزود. الـ <code class="i">static</code> بيتعرّف بره الكلاس مرة واحدة، ودالة <code class="i">static</code> بتتنادى بـ <code class="i">ClassName::</code> من غير أوبجكت.</p>
   </section>
     <section class="step">
@@ -3224,11 +3679,13 @@ public:
     }
     <mark>Point operator+(Point p)</mark>
     {
-        return Point(x + p.x, y + p.y);
+        return Point(x + p.x, y
+             + p.y);
     }
     void print()
     {
-        cout &lt;&lt; "(" &lt;&lt; x &lt;&lt; ", " &lt;&lt; y &lt;&lt; ")" &lt;&lt; endl;
+        cout &lt;&lt; "(" &lt;&lt; x &lt;&lt; ", "
+             &lt;&lt; y &lt;&lt; ")" &lt;&lt; endl;
     }
 };
 
@@ -3239,7 +3696,7 @@ int main()
     p3.print();
     return 0;
 }
-<span class="c">// (4, 6)</span></pre>
+// (4, 6)</pre>
     <p class="note">اللي بيتغير: العملية جوه <code class="i">operator+</code>. الكومبايلر بيحوّل <code class="i">p1 + p2</code> لـ <code class="i">p1.operator+(p2)</code>، و<code class="i">x</code> و<code class="i">y</code> بتوع <code class="i">p1</code>، و<code class="i">p.x</code> و<code class="i">p.y</code> بتوع <code class="i">p2</code>.</p>
   </section>
     <section class="step">
@@ -3251,10 +3708,12 @@ using namespace std;
 class Shape
 {
 public:
-    <mark>virtual double area() = 0;</mark>      <span class="c">// pure virtual: abstract</span>
+    // pure virtual: abstract
+    <mark>virtual double area() = 0;</mark>
     void show()
     {
-        cout &lt;&lt; "Area = " &lt;&lt; <mark>area()</mark> &lt;&lt; endl;
+        cout &lt;&lt; "Area = " &lt;&lt; <mark>area()</mark>
+             &lt;&lt; endl;
     }
 };
 
@@ -3275,7 +3734,8 @@ class Rectangle : public Shape
 private:
     double w, h;
 public:
-    Rectangle(double a, double b) { w = a; h = b; }
+    Rectangle(double a, double b)
+         { w = a; h = b; }
     double area()
     {
         return w * h;
@@ -3293,8 +3753,8 @@ int main()
     p-&gt;show();
     return 0;
 }
-<span class="c">// Area = 314
-// Area = 15</span></pre>
+// Area = 314
+// Area = 15</pre>
     <p class="note">اللي بيتغير: المعادلة في كل ابن. <code class="i">virtual</code> هي اللي بتخلي النداء يروح لنسخة الابن وقت التشغيل، والكلاس اللي فيه دالة <code class="i">= 0</code> مش بيتعمل منه أوبجكت (<span class="bidi">abstract</span>).</p>
   </section>
     <section class="step">
@@ -3317,7 +3777,8 @@ public:
 
 void printWidth(Box b)
 {
-    cout &lt;&lt; "Width = " &lt;&lt; <mark>b.width</mark> &lt;&lt; endl;
+    cout &lt;&lt; "Width = " &lt;&lt; <mark>b.width</mark>
+         &lt;&lt; endl;
 }
 
 int main()
@@ -3326,7 +3787,7 @@ int main()
     printWidth(b);
     return 0;
 }
-<span class="c">// Width = 15</span></pre>
+// Width = 15</pre>
     <p class="note">اللي بيتغير: اسم الدالة والحقل. <code class="i">friend</code> بتتكتب جوه الكلاس، والدالة نفسها بتتعرف بره عادي ومن غير <code class="i">Box::</code>.</p>
   </section>
     <section class="step">
@@ -3342,7 +3803,9 @@ class OverflowException
 public:
     void showError()
     {
-        cout &lt;&lt; "An overflow occurred!" &lt;&lt; endl;
+        cout &lt;&lt;
+             "An overflow occurred!"
+             &lt;&lt; endl;
     }
 };
 
@@ -3361,7 +3824,8 @@ public:
     void increment()
     {
         if (count == maxcnt)
-            <mark>throw OverflowException();</mark>
+            <mark>throw OverflowException(</mark>
+<mark>                 );</mark>
         count++;
     }
     int get_count()
@@ -3373,22 +3837,35 @@ public:
 int main()
 {
     int maxCount = 100;
-    Counter a(maxCount), e(maxCount), i(maxCount), o(maxCount), u(maxCount);
+    Counter a(maxCount), e(maxCount),
+         i(maxCount), o(maxCount),
+         u(maxCount);
 
     cout &lt;&lt; "Enter any Sentence: ";
     string sentence;
     getline(cin, sentence);
 
-    for (int j = 0; j &lt; sentence.length(); j++)
+    for (int j = 0;
+         j &lt; sentence.length(); j++)
     {
         char ch = sentence[j];
         <mark>try</mark>
         {
-            if (ch == 'a' || ch == 'A') a.increment();
-            else if (ch == 'e' || ch == 'E') e.increment();
-            else if (ch == 'i' || ch == 'I') i.increment();
-            else if (ch == 'o' || ch == 'O') o.increment();
-            else if (ch == 'u' || ch == 'U') u.increment();
+            if (ch == 'a'
+                 || ch == 'A')
+                 a.increment();
+            else if (ch == 'e'
+                 || ch == 'E')
+                 e.increment();
+            else if (ch == 'i'
+                 || ch == 'I')
+                 i.increment();
+            else if (ch == 'o'
+                 || ch == 'O')
+                 o.increment();
+            else if (ch == 'u'
+                 || ch == 'U')
+                 u.increment();
         }
         <mark>catch (OverflowException ex)</mark>
         {
@@ -3397,12 +3874,19 @@ int main()
     }
 
     fstream file;
-    file.open("Vowel_Frequencies.txt", ios::out);
-    file &lt;&lt; "a: " &lt;&lt; a.get_count() &lt;&lt; endl;
-    file &lt;&lt; "e: " &lt;&lt; e.get_count() &lt;&lt; endl;
-    file &lt;&lt; "i: " &lt;&lt; i.get_count() &lt;&lt; endl;
-    file &lt;&lt; "o: " &lt;&lt; o.get_count() &lt;&lt; endl;
-    file &lt;&lt; "u: " &lt;&lt; u.get_count() &lt;&lt; endl;
+    file.open(
+         "Vowel_Frequencies.txt",
+         ios::out);
+    file &lt;&lt; "a: " &lt;&lt; a.get_count()
+         &lt;&lt; endl;
+    file &lt;&lt; "e: " &lt;&lt; e.get_count()
+         &lt;&lt; endl;
+    file &lt;&lt; "i: " &lt;&lt; i.get_count()
+         &lt;&lt; endl;
+    file &lt;&lt; "o: " &lt;&lt; o.get_count()
+         &lt;&lt; endl;
+    file &lt;&lt; "u: " &lt;&lt; u.get_count()
+         &lt;&lt; endl;
     file.close();
     return 0;
 }</pre>
