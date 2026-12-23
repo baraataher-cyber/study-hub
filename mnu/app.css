@@ -1370,3 +1370,14 @@ html[data-theme="dark"] .card.focus-list:hover{background:var(--green,#8FC0A0)}
   .pm-x{width:44px;height:44px}
   .topbar .icon-btn{min-width:44px;min-height:44px}
 }
+
+/* 2. secondary text in the app: what a student reads (state, counts, dates)
+   comes up to reading size; only decorative labels stay small */
+.sub{font-size:14px;line-height:21px}
+.subj-row .sr-main i{font-size:12.5px;line-height:18px}
+.subj-row .sr-pct{font-size:12.5px}
+.section-head .meta{font-size:12px}
+.ex-line .ex-tag{font-size:12px}
+.ex-tag{font-size:11px;line-height:14px}
+.who-reg,.who-hint,.who-note,.who-src,.who-name{font-size:12px}
+.nav-item .count,.nav-item .pill{font-size:12px}
