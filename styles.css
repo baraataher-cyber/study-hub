@@ -652,3 +652,18 @@ body[lang="en"]{font-size:15.5px;line-height:25px}
   .btn{min-height:44px}
   .qlink{min-height:44px;display:inline-flex;align-items:center}
 }
+
+/* ---------- design pass 4, 10: the phone header keeps four controls, each a
+   thumb-sized target, in both languages ---------- */
+@media (max-width:639px){
+  .tools{gap:6px}
+  .tools .login,.tools .langbtn,.tools .theme-btn{min-height:44px;min-width:44px;height:44px;border-radius:12px}
+  .tools .login{padding:0 12px}
+  .tools .langbtn{font-size:12px}
+}
+@media (max-width:430px){
+  /* one name per control: the owner link is the shield and the word, the
+     account is the first name, so the row fits without shrinking the targets */
+  .tools .login{padding:0 10px;font-size:12px}
+  .tools .langbtn{padding:0 10px;font-size:11.5px}
+}
