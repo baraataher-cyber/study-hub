@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=Alexandria:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261224a">
+<link rel="stylesheet" href="styles.css?v=20261224b">
 <script src="icons.js?v=20261220n"></script>
 <script src="lang.js?v=20261224a"></script>
 <style>
@@ -152,6 +152,7 @@ console.log(next());</textarea>
     <span><span class="en">Files open to anyone with the link · sign in only to save progress.</span></span>
     <span class="ar" lang="ar" dir="rtl">الملفات مفتوحة لأي حد عنده اللينك، والحساب بيحفظ تقدّمك بس.</span>
     <span style="flex-basis:100%;margin-top:2px"><span><span class="en">Made by Baraa Taher</span></span><span class="ar" lang="ar" dir="rtl" style="display:block">من عمل براء طاهر</span></span>
+    <span class="build">v2026-12-24b</span>
   </footer>
 </div>
 
@@ -284,7 +285,7 @@ console.log(next());</textarea>
     if (host && mk) { host.appendChild(mk); mk.hidden = false; }
     var isDone = !!d[target];
     btn.disabled = isDone;
-    SHL.set(btn, isDone ? 'Completed' : 'Mark complete', isDone ? 'خلّصت' : 'علّمها خلّصت');
+    SHL.set(btn, isDone ? 'Completed' : 'Mark complete', isDone ? 'خلّصت' : 'خلّصتها');
     if (isDone) SHL.set(st,'Saved to your account','اتحفظ على حسابك'); else st.textContent = '';
   }
 

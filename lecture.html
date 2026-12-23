@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=Alexandria:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261224a">
+<link rel="stylesheet" href="styles.css?v=20261224b">
 <script src="icons.js?v=20261220n"></script>
 <script src="lang.js?v=20261224a"></script>
 <style>
@@ -146,13 +146,13 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
   </section>
 
   <div class="mk" style="margin:24px 0 8px">
-    <button id="mkdone" class="btn btn-p" type="button"><span class="en">Mark complete</span><span class="ar" lang="ar" dir="rtl">علّمها كخلّصت</span></button>
+    <button id="mkdone" class="btn btn-p" type="button"><span class="en">Mark complete</span><span class="ar" lang="ar" dir="rtl">خلّصتها</span></button>
     <span id="mkstat" class="mkstat" role="status" aria-live="polite"></span>
   </div>
   <p style="margin:8px 0 32px;font-size:12.5px;line-height:24px;color:var(--ink-2)"><span class="en">Marking it complete saves your place, so Continue brings you back here.</span><span class="ar" lang="ar" dir="rtl" style="display:block">لما تعلّمها خلصت، مكانك بيتحفظ وزرار «كمّل» بيرجّعك هنا.</span></p>
   <footer>
     <span style="flex-basis:100%"><span><span class="en">Made by Baraa Taher</span></span><span class="ar" lang="ar" dir="rtl" style="display:block">من عمل براء طاهر</span></span>
-    <span class="build">v2026-12-24a</span>
+    <span class="build">v2026-12-24b</span>
   </footer>
 </div>
 
@@ -294,7 +294,7 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
   var btn = document.getElementById('mkdone'), st = document.getElementById('mkstat');
   function paint(done){
     btn.disabled = done;
-    SHL.set(btn, done ? 'Completed' : 'Mark complete', done ? 'خلّصت' : 'علّمها خلّصت');
+    SHL.set(btn, done ? 'Completed' : 'Mark complete', done ? 'خلّصت' : 'خلّصتها');
     if (done) SHL.set(st, 'Saved to your account', 'اتحفظ على حسابك');
   }
   if (window.SH) {
