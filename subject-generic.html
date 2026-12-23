@@ -18,11 +18,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=Alexandria:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261220l">
+<link rel="stylesheet" href="styles.css?v=20261223d">
 <script src="icons.js?v=20261220n"></script>
 <script src="lang.js?v=20261219y"></script>
 </head>
-<body>
+<body class="subj-page">
 <div class="wrap">
   <header class="top">
     <div class="brand">
@@ -55,6 +55,8 @@
     </div>
   </section>
 
+  <div class="subj-grid">
+  <div class="subj-main">
   <div class="head">
     <h2 class="bi"><span class="en">Lectures</span><span class="ar" lang="ar" dir="rtl">المحاضرات</span></h2>
     <span class="count"><span class="en">path</span><span class="ar" lang="ar" dir="rtl">المسار</span></span>
@@ -73,6 +75,9 @@
   </div>
 
   <p class="bi" id="gapnote" style="margin-top:18px;font-size:12.5px;color:var(--ink-2);line-height:21px"></p>
+  </div>
+  <aside class="subj-side" id="subj-side" aria-label="subject information"></aside>
+  </div>
 
   <p class="bi" style="margin-top:10px;font-size:12px;color:var(--ink-2);line-height:20px">
     <span class="en">Every file here comes from Baraa's own study library; nothing is invented. If a lecture has no file, it says so instead of showing a guess.</span>
@@ -171,7 +176,7 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
     var titleAr = g.n > 1 ? ('المحاضرات ' + toArabicNumStr(g.a) + '–' + toArabicNumStr(g.b)) : ('المحاضرة ' + toArabicNumStr(g.a) + (suffix ? suffix.replace(/b/i, 'ب') : ''));
     n.innerHTML = '<div class="t"><span class="en">' + title + '</span><span class="ar" lang="ar" dir="rtl">' + titleAr + '</span></div>' +
       '<div class="s"><span class="badge"><span class="en">Not started</span><span class="ar" lang="ar" dir="rtl">لسه</span></span></div>' +
-      '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">' + chips + '</div>';
+      '<div class="chips">' + chips + '</div>';
     path.appendChild(n);
     nodes.push(n);
     (function(node, key){
@@ -217,6 +222,52 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
     ? '<span class="en">No files yet for lecture ' + missing.join(', ') + '.</span><span class="ar" lang="ar" dir="rtl">مفيش ملفات لسه للمحاضرة ' + missing.join('، ') + '.</span>'
     : '<span class="en">Every lecture of this subject has at least one file.</span><span class="ar" lang="ar" dir="rtl">كل محاضرات المادة فيها ملف واحد على الأقل.</span>';
 
+  /* the extra desktop room carries the subject's own information, not decoration */
+  var DESC = {
+    oop: ['Structures, classes and constructors, then inheritance and polymorphism; the practical builds on these programs.',
+          'من الـ structs للكلاسات والـ constructors، وبعدها الوراثة وتعددية الأشكال؛ والعملي مبني على البرامج دي.'],
+    web: ['HTML, CSS and JavaScript, from the first page to the practical models.',
+          'من أول صفحة HTML لـ CSS وJavaScript، لحد موديلات العملي.'],
+    network: ['Topologies and the OSI model, then IP addresses, subnetting and routing, with the practical sheets.',
+              'من الطوبولوجيات وموديل OSI لعناوين IP والتقسيم الفرعي والتوجيه، مع شيتات العملي.'],
+    os: ['Processes, threads, CPU scheduling, synchronization and memory, with the labs and the practical shapes.',
+         'العمليات والـ threads وجدولة المعالج والمزامنة والذاكرة، مع اللابات وأشكال العملي.'],
+    db: ['ER modelling to SQL: DDL, DML and joins, with the section labs.',
+         'من تصميم الـ ERD لـ SQL: تعريف البيانات ومعالجتها والـ joins، مع لابات السكاشن.'],
+    discrete: ['Logic and proofs, sets, functions and sequences, with the question bank and the oral review.',
+               'المنطق والإثبات، والمجموعات والدوال والمتتابعات، مع بنك الأسئلة والمراجعة الشفوية.']
+  };
+  var side = document.getElementById('subj-side');
+  function paintSide(doneRows, nextG){
+    if (!side) return;
+    var d = DESC[SID] || ['', ''];
+    var filesN = rows.length, lecN = groups.length;
+    var pct = lecN ? Math.round(doneRows / lecN * 100) : 0;
+    var nextTitleEn = nextG ? ('Lecture ' + nextG.label) : '';
+    var nextTitleAr = nextG ? ('المحاضرة ' + toArabicNumStr(nextG.a) + (String(nextG.label).replace(/^[0-9\u2013-]+/, '') || '')) : '';
+    side.innerHTML =
+      '<div class="side-card">' +
+        '<div class="side-k"><span class="en">IN THIS SUBJECT</span><span class="ar" lang="ar" dir="rtl">في المادة</span></div>' +
+        '<div class="side-stats">' +
+          '<div><b>' + filesN + '</b><span><span class="en">files</span><span class="ar" lang="ar" dir="rtl">ملف</span></span></div>' +
+          '<div><b>' + lecN + '</b><span><span class="en">lectures</span><span class="ar" lang="ar" dir="rtl">محاضرة</span></span></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="side-card">' +
+        '<div class="side-k"><span class="en">DONE</span><span class="ar" lang="ar" dir="rtl">خلّصت</span></div>' +
+        '<div class="progressline"><i style="width:' + pct + '%"></i></div>' +
+        '<p class="side-p">' +
+          '<span class="en">' + doneRows + ' of ' + lecN + ' lectures</span>' +
+          '<span class="ar" lang="ar" dir="rtl">' + toArabicNumStr(doneRows) + ' من ' + toArabicNumStr(lecN) + ' محاضرة</span>' +
+        '</p>' +
+      '</div>' +
+      (nextTitleEn ? '<div class="side-card">' +
+        '<div class="side-k"><span class="en">NEXT UP</span><span class="ar" lang="ar" dir="rtl">الجاية</span></div>' +
+        '<p class="side-t"><span class="en"><bdi>' + nextTitleEn + '</bdi></span><span class="ar" lang="ar" dir="rtl"><bdi>' + nextTitleAr + '</bdi></span></p>' +
+      '</div>' : '') +
+      (d[0] ? '<p class="side-desc bi"><span class="en">' + d[0] + '</span><span class="ar" lang="ar" dir="rtl">' + d[1] + '</span></p>' : '');
+  }
+
   var mk = document.getElementById('mk');
   var btn = document.getElementById('mkdone'), st = document.getElementById('mkstat');
   var progress = {}, cur = null;
@@ -243,18 +294,23 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
   function paint(p){
     if (p) progress = p;
     var d = doneIdx(progress);
+    /* four states, and only one of them per row: completed, reading now, next up,
+       not started. A lecture that is completed is never labelled "you are here". */
     var here = (progress.lastLecture && progress.lastLecture.subject === SID) ? progress.lastLecture.lecture : null;
-    var target = null;
-    if (here !== null) { for (var i = 0; i < groups.length; i++) if (groups[i].a === here) target = i + 1; }
-    if (!target) { for (var j = 0; j < groups.length; j++) if (!d[groups[j].a]) { target = j + 1; break; } }
-    if (!target) target = 1;
+    var hereIdx = 0, nextIdx = 0;
+    if (here !== null) { for (var i = 0; i < groups.length; i++) if (groups[i].a === here) hereIdx = i + 1; }
+    if (hereIdx && d[groups[hereIdx - 1].a]) hereIdx = 0;      // done beats here
+    for (var j = 0; j < groups.length; j++) if (!d[groups[j].a]) { nextIdx = j + 1; break; }
+    if (nextIdx && nextIdx === hereIdx) nextIdx = 0;           // one row, one state
+    var target = hereIdx || nextIdx || 1;                       // where Mark complete sits
     cur = target;
     nodes.forEach(function(n, i){
       var g = groups[i];
-      n.classList.remove('done', 'here');
+      n.classList.remove('done', 'here', 'next');
       var badge = n.querySelector('.badge');
-      if (i + 1 === target) { n.classList.add('here'); if (badge) { badge.className = 'badge'; SHL.set(badge, 'You are here', 'إنت هنا'); } }
-      else if (d[g.a]) { n.classList.add('done'); if (badge) { badge.className = 'badge ok'; SHL.set(badge, 'Done', 'خلّصت'); } }
+      if (d[g.a]) { n.classList.add('done'); if (badge) { badge.className = 'badge ok'; SHL.set(badge, 'Done', 'خلصتها'); } }
+      else if (i + 1 === hereIdx) { n.classList.add('here'); if (badge) { badge.className = 'badge'; SHL.set(badge, 'You are here', 'إنت هنا'); } }
+      else if (i + 1 === nextIdx) { n.classList.add('next'); if (badge) { badge.className = 'badge'; SHL.set(badge, 'Next up', 'الجاية'); } }
       else if (badge) { badge.className = 'badge'; SHL.set(badge, 'Not started', 'لسه'); }
     });
     var host = nodes[target - 1];
@@ -265,11 +321,13 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
     SHL.set(btn, isDone ? 'Completed' : 'Mark complete', isDone ? 'خلّصت' : 'علّمها خلّصت');
     if (isDone) SHL.set(st, 'Saved to your account', 'اتحفظ على حسابك'); else st.textContent = '';
 
+    /* the count is lectures actually completed: one row, one lecture */
     var doneLectures = 0;
-    groups.forEach(function(gg){ if (d[gg.a]) doneLectures += gg.n; });
+    groups.forEach(function(gg){ if (d[gg.a]) doneLectures += 1; });
     document.getElementById('progbar').style.width = Math.round(doneLectures / totalLectures * 100) + '%';
     document.getElementById('progtxt').textContent = doneLectures + ' of ' + totalLectures + ' lectures done';
     document.getElementById('progtxt-ar').textContent = toArabicNumStr(doneLectures) + ' من ' + toArabicNumStr(totalLectures) + ' محاضرات خلصت';
+    paintSide(doneLectures, groups[nextIdx ? nextIdx - 1 : null]);
   }
 
   btn.addEventListener('click', function(){

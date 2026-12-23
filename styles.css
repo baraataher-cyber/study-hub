@@ -574,3 +574,68 @@ html[data-lang="en"] .exam-sub,html[data-lang="en"] .submini .t{
 .findme{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:16px 16px 14px;margin-top:16px}
 /* the run panel's empty line sits on its own ground */
 .run-empty{color:var(--ink-2)}
+
+/* ---------- design pass: desktop subject layout, type scale, spacing ----------
+   One scale for the whole site: 32-40 between page sections, 16-20 between
+   cards, 20-24 card padding, 8 from a title to its description, 12-16 between
+   list items. Sizes separate what a student must read from what is only
+   context: headings stay as they are, body 15-16, secondary 13-14, metadata
+   12-13. No new motion; the two transitions that exist are turned off when the
+   reader asks for reduced motion. */
+
+body{font-size:15px;line-height:25px}
+body[lang="en"]{font-size:15.5px;line-height:25px}
+
+.head{margin:36px 0 12px}
+.head h2{font-size:21px;line-height:30px}
+.head .count{font-size:13px;line-height:18px}
+.lede{font-size:15px;line-height:25px}
+.hint{font-size:12.5px;line-height:18px}
+.mock-note{font-size:12px;line-height:18px}
+.bi .ar{font-size:.92em}
+
+/* the lecture row: what it is, then its state, then its files */
+.node{padding-block:10px}
+.node .t{font-size:15.5px;line-height:24px;font-weight:500}
+.node .s{font-size:13px;line-height:18px;margin-top:2px}
+.badge{font-size:12px;line-height:18px;padding:2px 8px}
+.node .t,.node .s{overflow-wrap:anywhere}
+.node .t bdi,.node .s bdi{unicode-bidi:isolate}
+
+/* the fourth state gets its own ring so the four never look alike */
+.node.next::before{border-color:var(--ink-2);border-style:dashed}
+
+/* desktop: a real content column, with the subject's information beside it */
+.subj-grid{display:grid;gap:20px;align-items:start}
+.subj-main{min-width:0}
+.subj-side{display:none}
+@media (min-width:1024px){
+  body.subj-page .wrap{max-width:1040px}
+  .subj-grid{grid-template-columns:minmax(0,680px) minmax(0,1fr);gap:24px}
+  .subj-side{display:block}
+}
+.side-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+.side-k{font-size:12px;line-height:18px;letter-spacing:.06em;font-weight:600;color:var(--ink-2);margin-bottom:12px}
+.side-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.side-stats div{display:flex;flex-direction:column;gap:2px}
+.side-stats b{font-size:26px;line-height:30px;font-weight:600}
+.side-stats span{font-size:13px;line-height:18px;color:var(--ink-2)}
+.side-p{margin:8px 0 0;font-size:13.5px;line-height:20px;color:var(--ink-2)}
+.side-t{margin:0;font-size:15px;line-height:24px;font-weight:500}
+.side-desc{margin:0;font-size:14px;line-height:24px;color:var(--ink-2);padding-inline:4px}
+.side-desc .ar{font-size:13.5px;line-height:24px;margin-top:4px}
+
+@media (prefers-reduced-motion: reduce){
+  .node::before,.progressline i{transition:none}
+}
+
+/* desktop lecture rows use the column: title and state on one side, the files
+   on the other, so a 680px column is a row, not a narrow strip */
+@media (min-width:1024px){
+  .subj-main .node{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:center;padding-block:10px}
+  .subj-main .node > .t{grid-column:1;grid-row:1}
+  .subj-main .node > .s{grid-column:1;grid-row:2}
+  .subj-main .node > .chips{grid-column:2;grid-row:1 / span 2;margin:0;justify-content:flex-end;align-self:center}
+  .subj-main .node > .mk{grid-column:1;grid-row:3;margin-top:6px}
+  .subj-main .node .t{font-size:16px}
+}
