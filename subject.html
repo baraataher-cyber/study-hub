@@ -44,7 +44,7 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
 .out2 .err{color:#8E3B2E}
 </style>
 </head>
-<body>
+<body class="subj-page">
 
 
 <div class="wrap">
@@ -78,6 +78,8 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
       </div>
     </div>
   </section>
+  <div class="subj-grid">
+  <div class="subj-main">
 
   <div class="head">
     <h2 class="bi"><span class="en">Lectures</span><span class="ar" lang="ar" dir="rtl">المحاضرات</span></h2>
@@ -93,10 +95,11 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
 <div class="node"><div class="t"><span class="en">Lecture 8: CSS Grid</span><span class="ar" lang="ar" dir="rtl">المحاضرة ٨: CSS Grid</span></div><div class="s"><span class="badge"><span class="en">Not started</span><span class="ar" lang="ar" dir="rtl">لسه</span></span></div></div>
 <div class="node"><div class="t"><span class="en">Lecture 9: JavaScript</span><span class="ar" lang="ar" dir="rtl">المحاضرة ٩: JavaScript</span></div><div class="s"><span class="badge"><span class="en">Not started</span><span class="ar" lang="ar" dir="rtl">لسه</span></span></div></div>
 </div>
-    </div>
-  </div>
 
   <div class="mk" id="mk" hidden><button id="mkdone" class="btn btn-p" type="button"></button><span id="mkstat" class="mkstat" role="status" aria-live="polite"></span></div>
+  </div>
+  <aside class="subj-side" id="subj-side" aria-label="subject information"></aside>
+  </div>
 
   <div class="head">
     <h2 class="bi"><span class="en">Practice after lecture 9</span><span class="ar" lang="ar" dir="rtl">تدريب بعد المحاضرة ٩</span></h2>
@@ -252,12 +255,20 @@ console.log(next());</textarea>
     var target = here || firstUndone(d);
     if (!nodes[target - 1]) target = 1;
     cur = target;
+    /* four states, one per row: completed, reading now, next up, not started */
+    var hereL = 0, nextL = 0;
+    if (here !== null && here >= 1 && here <= nodes.length && !d[here]) hereL = here;
+    for (var q = 1; q <= nodes.length; q++) if (!d[q]) { nextL = q; break; }
+    if (nextL && nextL === hereL) nextL = 0;
+    target = hereL || nextL || 1;
+    cur = target;
     nodes.forEach(function(n, i){
       var L = i + 1;
-      n.classList.remove('done', 'here');
+      n.classList.remove('done', 'here', 'next');
       var badge = n.querySelector('.badge');
-      if (L === target) { n.classList.add('here'); if (badge) { badge.className = 'badge'; SHL.set(badge,'You are here','إنت هنا'); } }
-      else if (d[L]) { n.classList.add('done'); if (badge) { badge.className = 'badge ok'; SHL.set(badge,'Done','خلّصت'); } }
+      if (d[L]) { n.classList.add('done'); if (badge) { badge.className = 'badge ok'; SHL.set(badge,'Done','خلصتها'); } }
+      else if (L === hereL) { n.classList.add('here'); if (badge) { badge.className = 'badge'; SHL.set(badge,'You are here','إنت هنا'); } }
+      else if (L === nextL) { n.classList.add('next'); if (badge) { badge.className = 'badge'; SHL.set(badge,'Next up','الجاية'); } }
       else if (badge) { badge.className = 'badge'; SHL.set(badge,'Not started','لسه'); }
     });
     // header count and bar come from the same saved progress
@@ -376,5 +387,44 @@ console.log(next());</textarea>
 })();
 </script>
 <script src="mnu/mark.js?v=1"></script>
+<script>
+/* the subject's own information, beside the lecture list on a wide screen:
+   filled here so it does not depend on the progress script above */
+(function(){
+  var side = document.getElementById('subj-side');
+  if (!side) return;
+  var DESC = ['HTML, CSS and JavaScript, from the first page to the practical models.',
+              'من أول صفحة لحد موديلات العملي: بناء الصفحة وتنسيقها وسلوكها.'];
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+  /* Latin tokens inside Arabic get their own direction, so punctuation and
+     numbers do not jump around them */
+  function iso(t){ return String(t).replace(/([A-Za-z][A-Za-z0-9+#.\/-]*)/g, '<bdi>$1</bdi>'); }
+  function render(doneN){
+    var files = (window.CATALOG || []).filter(function(x){ return x.sid === 'web'; }).length;
+    var lecs = document.querySelectorAll('.path .node').length;
+    var pct = lecs ? Math.round(doneN / lecs * 100) : 0;
+    var nextL = 0;
+    for (var i = 1; i <= lecs; i++) { if (!(doneN >= i)) { nextL = i; break; } }
+    side.innerHTML =
+      '<div class="side-card"><div class="side-k"><span class="en">IN THIS SUBJECT</span><span class="ar" lang="ar" dir="rtl">في المادة</span></div>' +
+        '<div class="side-stats"><div><b>' + files + '</b><span><span class="en">files</span><span class="ar" lang="ar" dir="rtl">ملف</span></span></div>' +
+        '<div><b>' + lecs + '</b><span><span class="en">lectures</span><span class="ar" lang="ar" dir="rtl">محاضرة</span></span></div></div></div>' +
+      '<div class="side-card"><div class="side-k"><span class="en">DONE</span><span class="ar" lang="ar" dir="rtl">خلّصت</span></div>' +
+        '<div class="progressline"><i style="width:' + pct + '%"></i></div>' +
+        '<p class="side-p"><span class="en">' + doneN + ' of ' + lecs + ' lectures</span><span class="ar" lang="ar" dir="rtl">' + ar(doneN) + ' من ' + ar(lecs) + ' محاضرة</span></p></div>' +
+      (nextL ? '<div class="side-card"><div class="side-k"><span class="en">NEXT UP</span><span class="ar" lang="ar" dir="rtl">الجاية</span></div>' +
+        '<p class="side-t"><span class="en"><bdi>Lecture ' + nextL + '</bdi></span><span class="ar" lang="ar" dir="rtl"><bdi>المحاضرة ' + ar(nextL) + '</bdi></span></p></div>' : '') +
+      '<p class="side-desc bi"><span class="en">' + DESC[0] + '</span><span class="ar" lang="ar" dir="rtl">' + iso(DESC[1]) + '</span></p>';
+  }
+  render(0);
+  if (window.SH && window.SH.getProgress) {
+    window.SH.getProgress().then(function(p){
+      var d = 0;
+      Object.keys(p || {}).forEach(function(k){ if (k.indexOf('prog.web.lecture') === 0 && p[k]) d++; });
+      render(d);
+    }).catch(function(){});
+  }
+})();
+</script>
 </body>
 </html>

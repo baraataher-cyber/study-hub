@@ -225,19 +225,20 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
   /* the extra desktop room carries the subject's own information, not decoration */
   var DESC = {
     oop: ['Structures, classes and constructors, then inheritance and polymorphism; the practical builds on these programs.',
-          'من الـ structs للكلاسات والـ constructors، وبعدها الوراثة وتعددية الأشكال؛ والعملي مبني على البرامج دي.'],
+          'من الهياكل للكلاسات وبنائها، وبعدها الوراثة وتعددية الأشكال؛ والعملي مبني على البرامج دي.'],
     web: ['HTML, CSS and JavaScript, from the first page to the practical models.',
-          'من أول صفحة HTML لـ CSS وJavaScript، لحد موديلات العملي.'],
+          'من أول صفحة لحد موديلات العملي: بناء الصفحة وتنسيقها وسلوكها.'],
     network: ['Topologies and the OSI model, then IP addresses, subnetting and routing, with the practical sheets.',
-              'من الطوبولوجيات وموديل OSI لعناوين IP والتقسيم الفرعي والتوجيه، مع شيتات العملي.'],
+              'من الطوبولوجيات وموديل الشبكات لعناوين الشبكة والتقسيم الفرعي والتوجيه، مع شيتات العملي.'],
     os: ['Processes, threads, CPU scheduling, synchronization and memory, with the labs and the practical shapes.',
          'العمليات والـ threads وجدولة المعالج والمزامنة والذاكرة، مع اللابات وأشكال العملي.'],
     db: ['ER modelling to SQL: DDL, DML and joins, with the section labs.',
-         'من تصميم الـ ERD لـ SQL: تعريف البيانات ومعالجتها والـ joins، مع لابات السكاشن.'],
+         'من تصميم قواعد البيانات لجداولها: تعريف البيانات ومعالجتها والربط بين الجداول، مع لابات السكاشن.'],
     discrete: ['Logic and proofs, sets, functions and sequences, with the question bank and the oral review.',
                'المنطق والإثبات، والمجموعات والدوال والمتتابعات، مع بنك الأسئلة والمراجعة الشفوية.']
   };
   var side = document.getElementById('subj-side');
+  function iso(t){ return String(t).replace(/([A-Za-z][A-Za-z0-9+#.\/-]*)/g, '<bdi>$1</bdi>'); }
   function paintSide(doneRows, nextG){
     if (!side) return;
     var d = DESC[SID] || ['', ''];
@@ -265,7 +266,7 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
         '<div class="side-k"><span class="en">NEXT UP</span><span class="ar" lang="ar" dir="rtl">الجاية</span></div>' +
         '<p class="side-t"><span class="en"><bdi>' + nextTitleEn + '</bdi></span><span class="ar" lang="ar" dir="rtl"><bdi>' + nextTitleAr + '</bdi></span></p>' +
       '</div>' : '') +
-      (d[0] ? '<p class="side-desc bi"><span class="en">' + d[0] + '</span><span class="ar" lang="ar" dir="rtl">' + d[1] + '</span></p>' : '');
+      (d[0] ? '<p class="side-desc bi"><span class="en">' + d[0] + '</span><span class="ar" lang="ar" dir="rtl">' + iso(d[1]) + '</span></p>' : '');
   }
 
   var mk = document.getElementById('mk');
