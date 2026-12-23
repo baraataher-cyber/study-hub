@@ -1041,6 +1041,13 @@
     var s = subjById("os");
     return s ? examOf(s, "final") : null;
   }
+  /* the seating list is for a sitting he has not sat yet: it goes away once every
+     OS practical on the schedule is behind him, and comes back if another is added */
+  function osSeatLive() {
+    return D.exams.practical.some(function (e) {
+      return subjForExam(e) === "os" && examEndMs(e, committeeFor(e)) > Date.now();
+    });
+  }
   /* before the paper: the day-word card and the brief. After it: one quiet card
      that says it is done and points at the final. */
   function osFocusCards(ar) {
@@ -1191,7 +1198,7 @@
         "<b>" + (ar ? "الشفوي — 84 سؤال بالتوضيح" : "The oral — 84 questions with explanations") + "</b>" +
         '<span class="bl-topics">Threads · CPU Scheduling · Process Synchronization</span>' +
         '<span class="bl-go">' + (ar ? "ذاكر الأسئلة ↗" : "Practise the questions ↗") + "</span></a>" : "") +
-      (s.id === "os" ? '<a class="card bank-link seat-link" href="/study-hub/mnu/files/os/os-practical-seating.html?v=2">' +
+      (s.id === "os" && osSeatLive() ? '<a class="card bank-link seat-link" href="/study-hub/mnu/files/os/os-practical-seating.html?v=2">' +
         '<span class="bl-k">' + (ar ? "كشف الجلوس" : "SEATING") + "</span>" +
         "<b>" + (ar ? "دور على اسمك في كشف العملي — 20 معمل" : "Find your seat in the practical list — 20 labs") + "</b>" +
         '<span class="bl-topics">Lab 5-8 · 9:00 to 3:30 · 23 Dec</span>' +
