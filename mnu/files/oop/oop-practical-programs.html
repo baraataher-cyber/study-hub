@@ -4037,5 +4037,42 @@ int main()
     });
   });
 })();
+</script>
+<script>
+/* English terms inside Arabic prose take their own direction, so the Arabic
+   around them keeps its order. Direction only: nothing is styled, boxed or
+   decorated, and code blocks are left exactly as they are. */
+(function () {
+  var SKIP = { SCRIPT: 1, STYLE: 1, PRE: 1, CODE: 1, TEXTAREA: 1, BDI: 1, BDO: 1 };
+  var RUN = /[A-Za-z][A-Za-z0-9_+#.\-]*/g;
+  function wrap(node) {
+    var text = node.nodeValue;
+    if (!/[A-Za-z]/.test(text) || !/[\u0600-\u06FF]/.test(text)) return;
+    var m, last = 0, frag = null;
+    RUN.lastIndex = 0;
+    while ((m = RUN.exec(text))) {
+      if (!frag) frag = document.createDocumentFragment();
+      if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+      var b = document.createElement("bdi");
+      b.setAttribute("dir", "ltr");
+      b.textContent = m[0];
+      frag.appendChild(b);
+      last = m.index + m[0].length;
+    }
+    if (!frag) return;
+    if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  }
+  function walk(root) {
+    var kids = root.childNodes, i, n, list = [];
+    for (i = 0; i < kids.length; i++) {
+      n = kids[i];
+      if (n.nodeType === 3) list.push(n);
+      else if (n.nodeType === 1 && !SKIP[n.tagName.toUpperCase()]) walk(n);
+    }
+    for (i = 0; i < list.length; i++) wrap(list[i]);
+  }
+  walk(document.body);
+})();
 </script></body>
 </html>
