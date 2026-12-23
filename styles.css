@@ -636,7 +636,10 @@ body[lang="en"]{font-size:15.5px;line-height:25px}
 /* desktop lecture rows use the column: title and state on one side, the files
    on the other, so a 680px column is a row, not a narrow strip */
 @media (min-width:1024px){
-  .subj-main .node{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:center;padding-block:10px}
+  .subj-main .node{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:center;padding-block:12px}
+  .subj-main .node+.node{border-top:1px solid var(--line-soft)}
+  .subj-main .node > .s{display:inline-flex;align-items:center;gap:10px}
+  .subj-main .node > .t{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
   .subj-main .node > .t{grid-column:1;grid-row:1}
   .subj-main .node > .s{grid-column:1;grid-row:2}
   .subj-main .node > .lec-files{grid-column:2;grid-row:1 / span 2;margin:0;justify-content:flex-end;align-self:center}
