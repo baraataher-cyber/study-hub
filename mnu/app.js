@@ -1496,11 +1496,29 @@
     if (out.length && out.indexOf(OWN_SHEET_NAME) === -1) out.push(OWN_SHEET_NAME);
     return out;
   }
+  /* Is the question about him? Empty means «my seat»; otherwise the name asked for
+     has to be his own name or the start of it. Another student's name is not his. */
+  function askedIsMe(asked) {
+    if (!asked) return true;
+    var q = normAr(asked);
+    if (!q) return true;
+    return profileNames().some(function (n) {
+      var nm = normAr(n);
+      return !!nm && (nm.indexOf(q) === 0 || q.indexOf(nm) === 0);
+    });
+  }
   function seatRowsFor(q) {
     var asked = nameFromQuestion(q);
     var names = [];
     if (asked) names.push(asked);
-    if (profileNames().length && (!asked || asked.split(" ").length < 2)) names = names.concat(profileNames());
+    if (profileNames().length && (!asked || asked.split(" ").length < 2)) {
+      var mine = askedIsMe(asked);
+      profileNames().forEach(function (n) {
+        /* the full sheet name answers for his own row only, never for a name he typed about someone else */
+        if (n === OWN_SHEET_NAME && !mine) return;
+        names = names.concat([n]);
+      });
+    }
     var seen = {}, rows = [];
     names.forEach(function (nm) {
       searchLists(nm).forEach(function (r) {
