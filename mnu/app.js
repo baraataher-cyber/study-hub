@@ -1134,7 +1134,7 @@
          lectures, and the row counts what is ticked instead of calling it done */
       var openD = st["doneOpen" + kind] !== false;
       var tot = total || rows.length, all = rows.length >= tot;
-      var noun = kind === "L" ? (tot === 1 ? "محاضرة" : "محاضرات") : (tot === 1 ? "سكشن" : "سكاشن");
+      var noun = countWord(tot, kind === "L" ? "lec" : "sec", true);
       var ticked = ar ? ("خلصت " + digits(rows.length) + " من " + digits(tot) + " " + noun)
         : (digits(rows.length) + " of " + digits(tot) + (kind === "L" ? (tot === 1 ? " lecture" : " lectures") : (tot === 1 ? " section" : " sections")) + " done");
       /* the tick only rides along when every one of them is ticked: the row counts
@@ -2254,17 +2254,17 @@
     }
     if (subj && has("lecture", "محاضر", "section", "سكشن", "سكاشن", "ملف", "files", "كام", "how many", "count")) {
       var c = contentOf(subj), n2 = counts(subj);
-      var t2 = T(subj.name) + ": " + n2.l + T2({ en: " lectures", ar: " محاضرة" }) + " · " + n2.sec + T2({ en: " sections", ar: " سكشن" });
+      var t2 = T(subj.name) + ": " + n2.l + T2({ en: n2.l === 1 ? " lecture" : " lectures", ar: " " + countWord(n2.l, "lec", true) }) + " · " + n2.sec + T2({ en: n2.sec === 1 ? " section" : " sections", ar: " " + countWord(n2.sec, "sec", true) });
       if (!n2.sec) t2 += "\n" + T2({ en: "No section files for this subject on the hub yet.", ar: "مفيش ملفات سكشن للمادة دي على الموقع لحد دلوقتي." });
       return { t: t2, acts: [{ label: T2({ en: "Open " + T(subj.name), ar: "افتح " + T(subj.name) }), route: "subject/" + subj.id }] };
     }
     if (has("lecture", "محاضر", "section", "سكشن", "سكاشن", "ملف", "files", "كام", "how many", "count")) {
-      var lines3 = D.subjects.map(function (x) { var k = counts(x); return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " محاضرة، " }) + k.sec + T2({ en: " sections", ar: " سكشن" }); }).join("\n");
+return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k.l, "lec", true) + "، " }) + k.sec + T2({ en: " sections", ar: " " + countWord(k.sec, "sec", true) });
       return { t: (ar ? "الأرقام الحقيقية من ملفات الموقع:\n" : "Real counts from your hub:\n") + lines3 };
     }
     if (subj) {
       var c3 = contentOf(subj), k3 = counts(subj);
-      return { t: T(subj.name) + ": " + k3.l + T2({ en: " lectures", ar: " محاضرة" }) + " · " + k3.sec + T2({ en: " sections", ar: " سكشن" }) + "\n" + doneOf(subj) + "/" + (k3.l + k3.sec) + T2({ en: " done", ar: " مكتمل" }), acts: [{ label: T2({ en: "Open " + T(subj.name), ar: "افتح " + T(subj.name) }), route: "subject/" + subj.id }] };
+      return { t: T(subj.name) + ": " + k3.l + T2({ en: k3.l === 1 ? " lecture" : " lectures", ar: " " + countWord(k3.l, "lec", true) }) + " · " + k3.sec + T2({ en: k3.sec === 1 ? " section" : " sections", ar: " " + countWord(k3.sec, "sec", true) }) + "\n" + doneOf(subj) + "/" + (k3.l + k3.sec) + T2({ en: " done", ar: " مكتمل" }), acts: [{ label: T2({ en: "Open " + T(subj.name), ar: "افتح " + T(subj.name) }), route: "subject/" + subj.id }] };
     }
     return { t: T2({ en: "I don't have that. I only answer from your hub: the next exam, the full schedule, a subject's lecture and section counts, or your progress. Try \"next exam\" or \"OOP lectures\".", ar: "معنديش ده. بجاوب بس من الموقع: الامتحان الجاي، الجدول كله، عدد المحاضرات والسكاشن لأي مادة، أو تقدّمك. جرّب \"الامتحان الجاي\" أو \"محاضرات OOP\"." }), acts: [openExams] };
   }
