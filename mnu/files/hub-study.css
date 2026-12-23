@@ -336,6 +336,15 @@ footer .sum-mark,footer a.sum-subj{display:inline-flex;align-items:center;gap:4p
 footer .sum-mark{background:var(--green)!important;color:#fff!important;border:1px solid var(--green)!important}
 footer .sum-mark.on{background:var(--gsoft)!important;color:var(--green)!important;border-color:var(--green)!important}
 footer a.sum-subj{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+/* a lecture's own handout, on that lecture's summary page: one per lecture */
+a.handout{display:flex;align-items:center;gap:12px;margin:16px 0 0;padding:12px 16px;min-height:56px;
+  background:var(--card)!important;border:1px solid var(--line)!important;border-radius:14px;
+  text-decoration:none!important;color:var(--ink)!important}
+a.handout:active{background:var(--card2)!important}
+a.handout .ho-ico{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--gsoft);
+  color:var(--green);display:flex;align-items:center;justify-content:center;font-size:1.05rem;line-height:1}
+a.handout b{display:block;font-size:1rem;font-weight:600;color:var(--ink)!important}
+a.handout i{display:block;font-style:normal;font-size:.85rem;color:var(--muted)!important;margin-top:3px}
 /* the "before the exam" boxes are tappable now */
 ul.chk li.chk-live{cursor:pointer;-webkit-tap-highlight-color:transparent}
 ul.chk li.chk-live:active{background:var(--card2)}
