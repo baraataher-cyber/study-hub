@@ -518,7 +518,7 @@
     }
     var picks = [];
     if (id === "net") { picks = [asset(/practice-92/i), asset(/practical-sheet/i)]; }
-    else if (id === "os") { picks = [asset(/six-shapes/i), lecture(6) || lecture(5)]; }
+    else if (id === "os") { picks = [asset(/five-shapes|six-shapes/i), lecture(6) || lecture(5)]; }
     else if (id === "oop") { picks = [asset(/checklist-30/i), asset(/review-lec1-11/i)]; }
     else if (id === "prog2") { picks = [asset(/practical-checklist/i), asset(/quiz-explained/i)]; }
     else if (id === "db") { picks = [lecture(5) || lecture("5-6"), lecture(3) || lecture("3-4")]; }
