@@ -223,7 +223,7 @@ body[lang="ar"] .eyebrow,body[lang="ar"] .note .tag{letter-spacing:0}
 .sample{border:1px dashed var(--line);border-radius:16px;padding:16px;background:var(--sample-bg);margin-top:8px}
 
 /* countdown */
-.timer{background:var(--ink);color:var(--inset);border-radius:16px;padding:16px 18px;margin-top:16px}
+.timer{background:var(--ink);color:var(--inset);border-radius:16px;padding:20px;margin-top:16px}
 .timer .lbl{font-size:11px;line-height:16px;color:var(--line)}
 .timer .t{font-size:15px;line-height:24px;font-weight:600;margin-top:4px}
 .timer .nums{display:flex;gap:16px;margin-top:16px}
