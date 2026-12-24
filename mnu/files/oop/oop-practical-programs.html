@@ -41,6 +41,7 @@ code.i{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"JetB
 .plain .face{width:40px;height:40px;border-radius:50%}
 .plain .txt{flex:1 1 auto;min-width:0}
 .sec{margin:14px 0 0}
+.step{scroll-margin-top:12px}
 .sec-h{scroll-margin-top:12px;display:flex;gap:11px;align-items:center;width:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:11px 13px;font:inherit;color:var(--ink);text-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .sec-h:hover{border-color:#C9D3C2}
 .sec-h:focus-visible{outline:2px solid var(--green);outline-offset:2px}
@@ -4029,12 +4030,28 @@ int main()
       var wasOpen = sec.classList.contains("on");
       setOpen(sec, true);
       var go = function () {
-        sec.querySelector(".sec-h").scrollIntoView({ behavior: "smooth", block: "start" });
+        /* an index link to one program lands on that program, not on its lecture header */
+        var target = el.classList.contains("step") ? el : sec.querySelector(".sec-h");
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
       };
       /* let a closing section finish collapsing first, or the target is stale */
       if (wasOpen) go(); else setTimeout(go, 320);
     });
   });
+
+  /* a link that opens the page on one program opens its lecture and lands on it */
+  function revealHash() {
+    var id = (location.hash || "").slice(1);
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el || !el.classList.contains("step")) return;
+    var sec = el.closest(".sec");
+    if (!sec) return;
+    setOpen(sec, true);
+    setTimeout(function () { el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 340);
+  }
+  window.addEventListener("hashchange", revealHash);
+  revealHash();
 
   /* A face belongs to the section header, not to the topic: a header that
      arrives without one takes the next expression in the rotation, skipping
