@@ -41,6 +41,14 @@ footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
 footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
 footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
 footer a.hub{background:#1d2b57;color:var(--txt)}
+.hubbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 0 10px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.hubbar-home{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--txt)}
+.hubmark{width:26px;height:26px;display:inline-block;color:#3B5B4B;flex:0 0 auto}
+.hubmark svg{width:26px;height:26px;display:block}
+.hubbar-name{font-size:15px;font-weight:600;line-height:1}
+.hubbar-back{font-size:.85rem;color:var(--dim);text-decoration:none}
+.hubbar-back:hover{color:var(--txt)}
+footer .credit{flex-basis:100%;font-size:.78rem;color:var(--dim);margin-top:4px}
 </style>
 <style id="bil-style">
 /* ---- bilingual separation layer (EN / AR) ---- */
@@ -68,7 +76,10 @@ td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 </head>
 <body>
 <div class="wrap">
-<a class="back" href="../../index.html#subject/oop">← دافور</a>
+<header class="hubbar">
+<a class="hubbar-home" href="../../index.html#subject/oop"><span class="hubmark" data-mnu-mark data-mnu-mark-bg="#EFF2EB" data-mnu-mark-tan="#C8A878" aria-hidden="true"></span><span class="hubbar-name">دافور</span></a>
+<a class="hubbar-back" href="../../index.html">← المركز · Hub</a>
+</header>
 <p class="sub" data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">OOP (C++) · </bdi>البرمجة الكائنية</p>
 <h1>Lecture 10<span class="bil-h-ar" dir="rtl" lang="ar">Multiple Inheritance المحاضرة 10 · أنواع الوراثة المتعددة</span></h1>
 <a class="handout" href="../../files/oop/OOP%20Lecture%2010.pdf" download><span class="ho-ico" aria-hidden="true">⬇</span><span><b>ورقة المحاضرة · Lecture 10 handout</b><i>PDF · 13 صفحة · 2.0 MB — نزّلها للطبع أو المذاكرة</i></span></a>
@@ -173,9 +184,11 @@ return 0;
 <footer>
 <a class="pdf" href="../../files/oop/inheritanc_lecture10_new.pdf">محاضرة PDF</a>
 <a class="hub" href="../../index.html">كل المواد</a>
+<span class="credit">Made by Baraa Taher · <bdi dir="ltr">v2026-12-24b</bdi></span>
 </footer>
 <p class="sub" style="text-align:center;margin-top:22px">Made by Baraa Taher 🖤 · © 2026 براء طاهر</p>
 </div>
+<script src="../../mark.js?v=1" defer></script>
 <script src="../../notice.js?v=3" defer></script>
 <script src="../next-lecture.js?v=2" defer></script>
 <script src="../summary-tools.js?v=2" defer></script>
