@@ -1454,3 +1454,9 @@ html[data-theme="dark"] .mark.quiet.on .box{color:#141812}
   .home-xp .xp-hint{grid-area:hint;justify-self:end;white-space:nowrap}
   .home-xp .xp-row-link{grid-area:link;justify-self:end}
 }
+
+/* the exam card fills its row: no capped width, and the card's own foot spans it */
+.card.hero-exam{max-width:none;width:100%}
+.hero-exam .xe-foot{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap}
+.hero-exam .xe-cta{flex:1 1 auto;width:auto;margin-top:0}
+.hero-exam .xe-link{align-self:center;margin-top:0}
