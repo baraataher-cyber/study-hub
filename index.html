@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=Alexandria:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261224b">
+<link rel="stylesheet" href="styles.css?v=20261225a">
 <script src="icons.js?v=20261220n"></script>
 <script src="lang.js?v=20261224a"></script>
 </head>
@@ -43,6 +43,18 @@
 
 
     <div class="sec" id="sec-home" data-sec="home">
+  <section class="start" id="start" hidden>
+    <div class="start-top">
+      <span class="start-k" id="start-k"></span>
+      <span class="start-chip" id="start-chip" hidden></span>
+    </div>
+    <h2 class="start-t" id="start-t"></h2>
+    <p class="start-meta" id="start-meta"></p>
+    <div class="start-acts">
+      <a class="btn btn-p" id="start-go" href="#"><span class="en">Study now</span><span class="ar" lang="ar" dir="rtl">ذاكر دلوقتي</span></a>
+      <button class="btn btn-s" id="start-all" type="button"><span class="en">The full schedule</span><span class="ar" lang="ar" dir="rtl">الجدول كله</span></button>
+    </div>
+  </section>
   <section class="hero-bi" style="padding-block:22px 18px;border-bottom:1px solid var(--line-soft)">
     <h1>
       <span class="en">Your whole term, one shelf.</span>
@@ -221,7 +233,7 @@
     <span><span class="en">Files open to anyone with the link · sign in only to save progress.</span></span>
     <span class="ar" lang="ar" dir="rtl">الملفات مفتوحة لأي حد عنده اللينك، والحساب بيحفظ تقدّمك بس.</span>
     <span style="flex-basis:100%;margin-top:2px"><span><span class="en">Made by Baraa Taher</span></span><span class="ar" lang="ar" dir="rtl" style="display:block">من عمل براء طاهر</span></span>
-    <span class="build">v2026-12-25a</span>
+    <span class="build">v2026-12-25b</span>
   </footer>
 </div>
 
@@ -577,48 +589,104 @@
 
 <script>
 (function(){
-  // Continue reflects what this student actually saved, not a fixed card.
-  if(!window.SH) return;
-  var TOTAL=9, SUBJ='programming2';
-  window.SH.getProgress().then(function(p){
-    if(!p) return;
-    var done=[];
-    Object.keys(p).forEach(function(k){
-      var m=k.match(/^prog\.([^.]+)\.lecture(\d+)$/);
-      if(!m||!p[k]) return;
-      if(m[1]!==SUBJ && m[1]!=='web') return;
-      var n=parseInt(m[2],10);
-      if(done.indexOf(n)<0) done.push(n);
-    });
-    done.sort(function(a,b){return a-b;});
-    var last=(p.lastLecture&&p.lastLecture.subject===SUBJ)?p.lastLecture.lecture:(done.length?done[done.length-1]:null);
-    var t=document.getElementById('cont-t');
-    var n=document.getElementById('cont-n'), na=document.getElementById('cont-na');
-    var bar=document.getElementById('cont-bar');
-    if(bar){ bar.setAttribute('aria-label', done.length+' of '+TOTAL+' lectures done'); bar.firstElementChild.style.width=Math.round(done.length/TOTAL*100)+'%'; }
-    var cnt = document.getElementById('cont-count');
-    if (cnt) SHL.set(cnt,
-      done.length ? done.length + ' of ' + TOTAL : 'Not started',
-      done.length ? SHL.num(done.length) + '\u00a0من\u00a0' + SHL.num(TOTAL) : 'لسه ما بدأتش');
+  if (!window.SH) return;
+  var SLOT = '+03:00';
+  var AR_WD = ['الأحد','الاتنين','الثلاثاء','الأربع','الخميس','الجمعة','السبت'];
+  var EN_WD = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var AR_D  = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var EN_D  = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+  function startTs(e){ return Date.parse(e.d + 'T' + (e.t || '09:00') + ':00' + SLOT); }
+  function endTs(e){
+    var b = Date.parse(e.d + 'T' + (e.e || e.t || '09:00') + ':00' + SLOT);
+    return e.e ? b : (e.t ? b + 3600000 : Date.parse(e.d + 'T23:59:00' + SLOT));
+  }
+  function cairoToday(){ return new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }); }
+  function daysTo(d){ return Math.round((Date.parse(d + 'T00:00:00' + SLOT) - Date.parse(cairoToday() + 'T00:00:00' + SLOT)) / 864e5); }
+  function subjectOf(sid){
+    var cat = window.CATALOG || [];
+    for (var i = 0; i < cat.length; i++) if (cat[i].sid === sid) return { en: cat[i].sEn, ar: cat[i].sAr };
+    return { en: sid, ar: sid };
+  }
+  function lectureHref(sid, lec){ return 'lecture.html?subject=' + sid + '&lecture=' + (lec || 1); }
+
+  var up = (window.HUB_EXAMS || []).slice().sort(function(a, b){ return startTs(a) - startTs(b); })
+             .filter(function(e){ return endTs(e) > Date.now(); });
+  var next = up[0] || null;
+
+  /* the starting point: the nearest exam and the one action that matters */
+  var start = document.getElementById('start');
+  if (start && next) {
+    var dt = new Date(next.d + 'T12:00:00' + SLOT);
+    var d = daysTo(next.d);
+    var whenEn = d <= 0 ? 'today' : d === 1 ? 'tomorrow' : 'in ' + d + ' days';
+    var whenAr = d <= 0 ? 'النهاردة' : d === 1 ? 'بكرة' : 'بعد ' + SHL.count(d, 'day', true);
+    var dateEn = EN_WD[dt.getDay()] + ' ' + dt.getDate() + ' ' + EN_D[dt.getMonth()];
+    var dateAr = AR_WD[dt.getDay()] + ' ' + dt.getDate() + ' ' + AR_D[dt.getMonth()];
+    var restEn = next.t ? (next.room ? ' · ' + next.room : '') : ' · time and lab not announced yet';
+    var restAr = next.t ? (next.room ? ' · ' + next.room : '') : ' · الوقت والمعمل لسه متعلنش';
+    SHL.set(document.getElementById('start-k'), 'Your next exam', 'امتحانك الجاي');
+    SHL.set(document.getElementById('start-t'), next.en, next.ar);
+    SHL.set(document.getElementById('start-meta'), dateEn + ' · ' + whenEn + restEn, dateAr + ' · ' + whenAr + restAr);
+    var chip = document.getElementById('start-chip');
+    if (chip) { chip.textContent = next.k === 'practical' ? 'عملي' : 'نهائي'; chip.hidden = false; }
+    start.hidden = false;
+  }
+
+  /* continue follows the nearest exam, not the last thing opened */
+  window.SH.getProgress().then(paint).catch(function(){ paint({}); });
+
+  function paint(p){
+    p = p || {};
+    var sid = next ? next.sid : 'web';
+    var total = next ? Number(next.lectures) || 0 : 0;
+    var done = [];
+    for (var n = 1; total && n <= total; n++) if (p['prog.' + sid + '.lecture' + n]) done.push(n);
+    var pct = total ? Math.round(done.length / total * 100) : 0;
+    var where = done.length ? done[done.length - 1] : null;
+
+    var goStart = document.getElementById('start-go');
+    if (goStart) goStart.href = lectureHref(sid, where || 1);
+
+    var subj = subjectOf(sid);
+    SHL.set(document.getElementById('cont-sub'), subj.en, subj.ar);
+
+    var t = document.getElementById('cont-t');
+    var bar = document.getElementById('cont-bar');
     var pctEl = document.getElementById('cont-pct');
-    var go=document.getElementById('cont-go');
-    var pctVal = Math.round(done.length/TOTAL*100);
-    var paintPct = function(){ if(pctEl) SHL.set(pctEl, pctVal + '%', SHL.num(pctVal) + '٪'); };
+    var cnt = document.getElementById('cont-count');
+    var go = document.getElementById('cont-go');
+
+    if (bar) {
+      bar.setAttribute('aria-label', done.length + ' of ' + total + ' lectures done');
+      bar.firstElementChild.style.width = pct + '%';
+    }
+    var paintPct = function(){ if (pctEl) SHL.set(pctEl, pct + '%', pct + '٪'); };
     paintPct();
     document.addEventListener('sh:lang', paintPct);
-    if(!done.length){
-      if(t) SHL.set(t,'Start with the first lecture','ابدأ بالمحاضرة الأولى');
-      if(n) n.textContent='Nothing marked complete yet. The first lecture is open when you are ready.';
-      if(na) na.textContent='لسه مفيش محاضرة معلّمة خلصت. الأولى مستنياك لما تكون جاهز.';
-      if(go) go.href='lecture.html?subject='+SUBJ+'&lecture=1';
+
+    if (!done.length) {
+      /* a real first-run state: nothing to continue yet */
+      if (cnt) SHL.set(cnt, 'Not started', 'لسه ما بدأتش');
+      if (t) SHL.set(t, 'Nothing started in ' + subj.en + ' yet', 'لسه ما بدأتش ' + subj.ar);
+      if (go) {
+        go.href = lectureHref(sid, 1);
+        SHL.set(go, 'Start the first lecture', 'ابدأ المحاضرة الأولى');
+      }
       return;
     }
-    var where = (last !== null) ? last : done[done.length-1];
-    if(t) SHL.set(t,'Lecture '+where,'المحاضرة '+SHL.num(where));
-    if(go) go.href='lecture.html?subject='+SUBJ+'&lecture='+where;
-    if(n) n.textContent='You stopped at lecture '+where+'. '+done.length+' of '+TOTAL+' done.';
-    if(na) na.textContent='وقفت عند المحاضرة '+SHL.num(where)+'. خلّصت '+SHL.num(done.length)+' من '+SHL.count(TOTAL,'lec')+'.';
-  }).catch(function(){});
+    if (cnt) SHL.set(cnt, done.length + ' of ' + total, done.length + ' من ' + total);
+    if (t) SHL.set(t, subj.en + ' · lecture ' + where, subj.ar + ' · المحاضرة ' + where);
+    if (go) { go.href = lectureHref(sid, where); SHL.set(go, 'Continue', 'كمّل'); }
+  }
+
+  var all = document.getElementById('start-all');
+  if (all) all.addEventListener('click', function(){
+    var tab = document.querySelector('.tab[data-go="exams"]');
+    if (tab) tab.click();
+    var sec = document.getElementById('sec-exams');
+    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 })();
 </script>
 <script>
