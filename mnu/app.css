@@ -1436,3 +1436,21 @@ html[data-theme="dark"] .mark.quiet.on .box{color:#141812}
 
 /* the level number keeps its whole word, whatever the width */
 .home-xp .xp-lvl-w{width:auto!important;min-width:0;overflow:visible;white-space:nowrap}
+
+/* the level block fills its row on wide screens: level and XP at the start,
+   the bar through the middle, the remaining line and the arrow at the far end */
+@media (min-width:640px){
+  .home-xp .xp-row{
+    display:grid;
+    grid-template-columns:auto auto minmax(0,1fr) auto auto;
+    grid-template-areas:"lvl xp bar hint link";
+    align-items:center;
+    column-gap:var(--s3);
+    row-gap:0;
+  }
+  .home-xp .xp-row-lvl{grid-area:lvl;display:flex;align-items:center;gap:var(--s2)}
+  .home-xp .xp-row-xp{grid-area:xp;justify-self:start;align-items:baseline}
+  .home-xp .xp-row-bar{grid-area:bar;width:100%;height:6px}
+  .home-xp .xp-hint{grid-area:hint;justify-self:end;white-space:nowrap}
+  .home-xp .xp-row-link{grid-area:link;justify-self:end}
+}
