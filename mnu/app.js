@@ -843,10 +843,10 @@
     var body = rows.map(function (e) {
       var sb = subjById(e.subjId);
       var nm = sb ? T(sb.name) : T(e.name);
-      var listed = !!(e.listKey || committeeFor(e));
+      var listed = false;
       var timeKnown2 = !!committeeFor(e) || timeKnown(e);
       var roomKnown2 = !!committeeFor(e) || !/متعلنش|not announced/i.test(String((e.room && e.room.en) || ""));
-      var state = listed ? (ar ? "كشف المقاعد منشور" : "Seating list published") : (ar ? "الكشف لسه مش منشور" : "Seating list not published");
+      var state = (timeKnown2 && roomKnown2) ? (ar ? "الميعاد والقاعة معلومين" : "Time and room known") : (ar ? "لسه متعلنش" : "Not announced yet");
       var when = [];
       if (timeKnown2) when.push(committeeFor(e) ? committeeFor(e).start : T(e.time));
       if (roomKnown2) when.push(committeeFor(e) ? ((ar ? "معمل " : "Lab ") + committeeFor(e).lab) : T(e.room));
@@ -909,9 +909,6 @@
           "</div>";
       }
       if (e.subjId === "os" && !past) facts += '<div class="cm-line oral-line">' + oralLine(ar) + "</div>";
-      if (cm) facts += '<div class="cm-line">' + (ar ? "مقعدك في الامتحان: معمل " : "Your committee from the list: Lab ") + cm.lab + " · " + (ar ? "رقم " : "No. ") + cm.n + " · " + rangeText(cm.start, cm.end) + "</div>";
-      else if (e.listKey && signedIn()) facts += '<div class="cm-line muted">' + (ar ? "اختار اسمك من كشف المقاعد فوق عشان تشوف مقعدك في الامتحان ده." : "Pick your name in the seating list above to see your seat for this exam.") + "</div>";
-      else if (e.listKey) facts += '<div class="cm-line muted">' + (ar ? "كشف المقاعد للطلبة المسجّلين — سجّل دخولك وشوف مقعدك." : "The seating list is for signed-in students — sign in to see your seat.") + "</div>";
       else if (timeUnknown) facts += '<div class="cm-line muted">' + (ar ? "أول ما الوقت والقاعة ينزلوا هيظهروا هنا على الكارت." : "Once the time and room are announced they show up here on this card.") + "</div>";
       return '<div class="card exam' + (past ? " done" : next ? " next" : "") + '">' +
         '<div class="top"><span class="date">' + I.cal + " " + T(e.day) + '</span><span class="badge">' + badge + "</span></div>" +
@@ -2406,7 +2403,7 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
         '<div class="wel-kicker">' + (ar ? "تقدّمك بيتحفظ" : "SAVE YOUR PROGRESS") + "</div>" +
         '<h2 id="welTitle">' + (ar ? "سجّل دخولك عشان تقدّمك يفضل معاك" : "Sign in so your progress stays with you") + "</h2>" +
         '<p class="wel-sub">' + (ar ? "تقدّمك بيتحفظ على حسابك، وتلاقيه على أي جهاز تفتح منه." : "Your progress saves to your account, so it is there on any device you open.") + "</p>" +
-        '<p class="wel-name">' + (ar ? "واكتب اسمك الحقيقي زي ما هو مكتوب في كشف اللجان — البحث في الكشوف بالاسم." : "Use your real name, exactly as it is written in the seating list — the search goes by name.") + "</p>" +
+        '<p class="wel-name">' + (ar ? "واكتب اسمك الحقيقي." : "Use your real name.") + "</p>" +
         '<button class="wel-go" id="welSignIn">' + (ar ? "تسجيل الدخول أو حساب جديد" : "Sign in or create an account") + "</button>" +
         '<button class="wel-skip" id="welSkip">' + (ar ? "كمّل من غير حساب" : "Continue without an account") + "</button>" +
       "</div>";
