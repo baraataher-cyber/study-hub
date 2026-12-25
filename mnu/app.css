@@ -1454,3 +1454,19 @@ html[data-theme="dark"] .mark.quiet.on .box{color:#141812}
   .home-xp .xp-hint{grid-area:hint;justify-self:end;white-space:nowrap}
   .home-xp .xp-row-link{grid-area:link;justify-self:end}
 }
+
+/* the level card: its own size on its own row, aligned to the start, no dead space */
+.home-xp{max-width:360px}
+.home-xp .xp-row{
+  display:grid;
+  grid-template-columns:auto auto;
+  grid-template-areas:"lvl xp" "bar bar" "hint hint";
+  align-items:center;
+  column-gap:var(--s2);
+  row-gap:8px;
+}
+.home-xp .xp-row-lvl{grid-area:lvl;display:flex;align-items:center;gap:8px}
+.home-xp .xp-row-xp{grid-area:xp;justify-self:end;align-items:baseline}
+.home-xp .xp-row-bar{grid-area:bar;width:100%;height:6px}
+.home-xp .xp-hint{grid-area:hint;justify-self:start;white-space:normal}
+.home-xp .xp-row-link{display:none}
