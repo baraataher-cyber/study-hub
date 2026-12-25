@@ -218,7 +218,11 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
       else if (u.indexOf('quiz') > -1) { kEn = 'Quiz'; kAr = 'كويز'; }
       var kind = '<span class="en">' + kEn + '</span><span class="ar" lang="ar" dir="rtl">' + kAr + '</span>';
       var file = decodeName(String(x.u || '').split('/').pop());
-      var nm = '<span class="en">' + (x.tEn || file) + '</span><span class="ar" lang="ar" dir="rtl">' + (x.tAr || x.tEn || file) + '</span>';
+      /* a heading a person reads: the kind first, then the name with its extension
+         and its dashes taken out, instead of the raw file name as a title */
+      var pretty = String(file).replace(/\.[a-z0-9]+$/i, '').replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
+      var headEn = x.tEn || (kEn + ' · ' + pretty), headAr = x.tAr || (kAr + ' · ' + pretty);
+      var nm = '<span class="en">' + headEn + '</span><span class="ar" lang="ar" dir="rtl">' + headAr + '</span>';
       return '<a href="' + x.u + '" target="_blank" rel="noopener" style="display:block;padding:9px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);font-size:13px">' +
         '<b>' + kind + '</b><div style="margin-top:2px">' + nm + '</div>' +
         '<div style="color:var(--ink-2);font-size:11.5px;margin-top:3px">' + file + '</div></a>';

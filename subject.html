@@ -283,7 +283,7 @@ console.log(next());</textarea>
       var badge = n.querySelector('.badge');
       if (d[L]) { n.classList.add('done'); if (badge) { badge.className = 'badge ok'; SHL.set(badge,'Done','خلصتها'); } }
       else if (L === hereL) { n.classList.add('here'); if (badge) { badge.className = 'badge'; SHL.set(badge,'You are here','إنت هنا'); } }
-      else if (L === nextL) { n.classList.add('next'); if (badge) { badge.className = 'badge'; SHL.set(badge,'Next up','الجاية'); } }
+      else if (L === nextL) { n.classList.add('next'); if (badge) { badge.className = 'badge'; SHL.set(badge,'Carry on here','كمّل من هنا'); } }
       else if (badge) { badge.className = 'badge'; SHL.set(badge,'Not started','لسه'); }
     });
     // header count and bar come from the same saved progress
@@ -427,7 +427,7 @@ console.log(next());</textarea>
       '<div class="side-card"><div class="side-k"><span class="en">DONE</span><span class="ar" lang="ar" dir="rtl">خلّصت</span></div>' +
         '<div class="progressline"><i style="width:' + pct + '%"></i></div>' +
         '<p class="side-p"><span class="en">' + doneN + ' of ' + lecs + ' lectures</span><span class="ar" lang="ar" dir="rtl">' + ar(doneN) + ' من ' + ar(lecs) + ' محاضرة</span></p></div>' +
-      (nextL ? '<div class="side-card"><div class="side-k"><span class="en">NEXT UP</span><span class="ar" lang="ar" dir="rtl">الجاية</span></div>' +
+      (nextL ? '<div class="side-card"><div class="side-k"><span class="en">NEXT UP</span><span class="ar" lang="ar" dir="rtl">كمّل من هنا</span></div>' +
         '<p class="side-t"><span class="en"><bdi>Lecture ' + nextL + '</bdi></span><span class="ar" lang="ar" dir="rtl"><bdi>المحاضرة ' + ar(nextL) + '</bdi></span></p></div>' : '') +
       '<p class="side-desc bi"><span class="en">' + DESC[0] + '</span><span class="ar" lang="ar" dir="rtl">' + iso(DESC[1]) + '</span></p>';
   }
