@@ -973,7 +973,9 @@ html[dir="rtl"] .arw{transform:scaleX(-1)}
 /* on a laptop the column is taller than the screen, so the figure sticks to the
    bottom edge of the sidebar instead of sitting below the fold */
 @media (min-width:701px){
-  .side-fig{position:sticky;bottom:0;margin-top:auto;background:var(--paper);box-shadow:0 -10px 14px -10px rgba(20,20,15,.10)}
+  /* the figure sits at the end of the column, in its own place: sticking it to the
+     bottom made it ride over the last item whenever the column scrolled */
+  .side-fig{margin-top:auto}
 }
 @media (max-width:700px){
   .side-fig{display:none}

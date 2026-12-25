@@ -16,6 +16,40 @@
 
   var state = { user: null, auth: null, db: null, ready: false, error: null };
 
+  /* The hub and the app keep progress in two places. The app's marks (one key per
+     file: "subject|L|lecture") are the record; everything else is derived from them,
+     so no two surfaces can show different numbers. */
+  var LS_MNU = 'mnu-hub-v1';
+  function readMarksLocal() {
+    try { var s = JSON.parse(localStorage.getItem(LS_MNU) || '{}'); return (s && s.marks) || {}; } catch (e) { return {}; }
+  }
+  function writeMarkLocal(key, on) {
+    try {
+      var s = JSON.parse(localStorage.getItem(LS_MNU) || '{}');
+      s.marks = s.marks || {}; s.marks[key] = !!on;
+      s.marksDirty = s.marksDirty || {}; s.marksDirty[key] = true;
+      localStorage.setItem(LS_MNU, JSON.stringify(s));
+    } catch (e) {}
+  }
+  function marksToProg(marks) {
+    var out = {};
+    Object.keys(marks || {}).forEach(function (k) {
+      var m = /^([^|]+)\|L\|(\d+)$/.exec(k);
+      if (m && marks[k] === true) out['prog.' + m[1] + '.lecture' + m[2]] = true;
+    });
+    return out;
+  }
+  async function readMarks() {
+    var local = readMarksLocal();
+    if (cfg && state.user) {
+      try {
+        var snap = await state.mod.db.getDoc(state.mod.db.doc(state.db, 'mnuProgress', state.user.uid));
+        if (snap.exists()) return Object.assign(local, snap.data().marks || {});
+      } catch (e) {}
+    }
+    return local;
+  }
+
   function readLocal() {
     try { return JSON.parse(localStorage.getItem(LS_PROGRESS) || '{}'); } catch (e) { return {}; }
   }
@@ -142,6 +176,19 @@
   }
 
   async function setProgress(key, value) {
+    /* a lecture tick is written to the one record, then mirrored into the old key
+       so a page that still asks for it keeps working */
+    var mk = /^prog\.([^.]+)\.lecture(\d+)$/.exec(key);
+    if (mk) {
+      var mkey = mk[1] + '|L|' + mk[2];
+      writeMarkLocal(mkey, !!value);
+      if (cfg && state.user) {
+        try {
+          var marks = {}; marks[mkey] = !!value;
+          await state.mod.db.setDoc(state.mod.db.doc(state.db, 'mnuProgress', state.user.uid), { marks: marks }, { merge: true });
+        } catch (e) {}
+      }
+    }
     var all = readLocal();
     all[key] = value;
     writeLocal(all);
@@ -161,10 +208,11 @@
     if (cfg && state.user) {
       try {
         var snap = await state.mod.db.getDoc(state.mod.db.doc(state.db, 'progress', state.user.uid));
-        if (snap.exists()) return Object.assign(local, snap.data());
+        if (snap.exists()) local = Object.assign(local, snap.data());
       } catch (e) {}
     }
-    return local;
+    /* the marks win: they are what the app counts and what every page now shows */
+    return Object.assign({}, local, marksToProg(await readMarks()));
   }
 
   function isOwner() {
@@ -230,6 +278,7 @@
     firebase: function(){ return { app: state.app, auth: state.auth }; },
     appCheck: function(){ return state.appCheck || null; }, signIn: signIn, signOut: signOut,
     setProgress: setProgress, getProgress: getProgress,
+    marks: readMarks, marksToProg: marksToProg,
     listSignups: listSignups, isOwner: isOwner,
     user: function () { return state.user; },
     configured: function () { return !!cfg; },
