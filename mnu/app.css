@@ -497,8 +497,6 @@ html[data-theme="light"] .ed-status{background:#1E2024}
 .chat-fab{width:48px;height:48px;border-radius:50%;background:var(--green);color:var(--card);border:0;display:grid;place-items:center;box-shadow:0 8px 22px rgba(20,20,15,.22);cursor:pointer;transition:background .12s,transform .12s,opacity .16s ease}
 .chat-fab:hover{background:var(--green2);transform:translateY(-1px)}
 .chat-fab svg{width:20px;height:20px}
-.xp-row-link{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--gline);border-radius:11px;background:var(--card2);color:var(--ink2);font-size:15px;line-height:1;cursor:pointer;box-shadow:0 1px 0 rgba(20,20,15,.04)}
-.xp-row-link:hover{border-color:var(--green);background:var(--gsoft)}
 .chat-fab.hide{display:none}
 .chat-panel{position:fixed;inset-inline-end:24px;bottom:24px;width:336px;max-width:calc(100vw - 32px);height:456px;max-height:calc(100vh - 64px);background:var(--card);border:1px solid var(--line);border-radius:16px;display:none;flex-direction:column;box-shadow:0 20px 54px rgba(20,20,15,.24);overflow:hidden}
 .chat-panel.open{display:flex}
