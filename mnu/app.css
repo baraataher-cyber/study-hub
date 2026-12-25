@@ -1427,3 +1427,9 @@ html[data-theme="dark"] .mark.quiet.on .box{color:#141812}
   background:var(--inset);color:var(--green);font-size:15px;font-weight:700}
 .nav-subj .nav-item{gap:8px}
 .nav-subj .nav-item .count{margin-inline-start:0;font-size:11.5px;color:var(--muted)}
+
+/* the level block: its own full-width row under the exam card, nothing clipped */
+.home-xp{margin-top:var(--s2);min-width:0;overflow:visible}
+.home-xp .xp-row{grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s3)}
+.home-xp .xp-row > *{min-width:0}
+@media (max-width:639px){.home-xp{padding:12px 14px}}

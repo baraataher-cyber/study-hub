@@ -773,9 +773,8 @@
       '<div class="home-top"><div class="ht-main">' +
         safe(function () { return nextExamCard(ar); },
           '<div class="card hero-exam"><div class="wk-msg">' + (ar ? "تعذر تحميل الامتحان الجاي" : "Could not load the next exam") + "</div>" + retryBtn + "</div>") +
-      '</div><div class="ht-side">' +
-        safe(function () { return xpStrip(); }, "") +
-      "</div></div>" +
+      '</div></div>' +
+      safe(function () { return xpStrip(); }, "") +
       safe(function () { return homeSections(ar); }, "") +
       safe(function () { return signInRow(ar); }, "") +
       safe(function () { return planCard(ar); }, "") +
