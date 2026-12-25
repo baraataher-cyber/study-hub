@@ -717,3 +717,7 @@ html[data-theme="dark"] :where(a,button,summary,input,select,textarea,[tabindex]
   .start-t{font-size:19px;line-height:27px}
   .start-acts .btn-p{flex:1}
 }
+
+/* the study-days strip: a label so the dots are not a riddle */
+.srun{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dots-k{font-size:12px;line-height:18px;color:var(--ink-2)}
