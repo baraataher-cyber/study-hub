@@ -804,16 +804,6 @@
     }
   }
 
-  /* The named seating lists live in Firestore, not in a public file: the rules
-     only let a signed-in account read them. Signed out this rejects. */
-  window.MNU_FETCH_SEATS = function () {
-    if (!S.db || !S.user) return Promise.reject(new Error("signed out"));
-    var db = S.m.db;
-    return db.getDoc(db.doc(S.db, "mnuSeats", "main")).then(function (snap) {
-      return snap.exists() ? String((snap.data() || {}).json || "") : "";
-    });
-  };
-
   /* ---------- suggestions: a student writes, only the owner reads ---------- */
   var IDEA_LAST = "mnu.idea.last.v1";
   var IDEA_MAX = 600;
