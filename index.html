@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=Alexandria:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261225b">
+<link rel="stylesheet" href="styles.css?v=20261225c">
 <script src="icons.js?v=20261220n"></script>
 <script src="lang.js?v=20261224a"></script>
 </head>
@@ -346,11 +346,11 @@
     doneEl.hidden=false;
     var rows = finished.slice().reverse().map(function(e){
       var p=parts(e);
-      return '<div style="font-size:12.5px;line-height:26px;color:var(--ink-2)">'+
+      return '<div style="font-size:13px;line-height:28px;color:var(--ink)">'+
         '<span class="en">✓ '+e.en+' · '+kindEn(e)+' · '+p.day+' '+EN_D[p.m]+'</span>'+
         '<span class="ar" lang="ar" dir="rtl">✓ '+e.ar+' · '+kindAr(e)+' · '+SHL.num(p.day)+' '+AR_D[p.m]+'</span></div>';
     }).join('');
-    doneEl.innerHTML = '<div style="font-size:12.5px;line-height:26px;font-weight:600">'+
+    doneEl.innerHTML = '<div style="font-size:13px;line-height:26px;font-weight:600">'+
       '<span class="en">Finished</span><span class="ar" lang="ar" dir="rtl">خلصت</span></div>' + rows;
   }
   function paintAllDone(){
@@ -447,7 +447,8 @@
   }
   function paintMath(daysLeft){
     var el = document.getElementById('cd-math');
-    if (!el || !next) return;
+    if (!el) return;
+    if (!next || true) { el.hidden = true; el.innerHTML = ''; return; }
     var nowD = new Date(), exD = new Date(EXAM_DATE+'T00:00:00'+SLOT);
     var en = 'From ' + nowD.getDate() + ' ' + EN_D[nowD.getMonth()] + ' to ' + exD.getDate() + ' ' + EN_D[exD.getMonth()] + ' = ' + daysLeft + (daysLeft === 1 ? ' day' : ' days');
     var ar = 'من ' + SHL.num(nowD.getDate()) + ' ' + AR_D[nowD.getMonth()] + ' لـ ' + SHL.num(exD.getDate()) + ' ' + AR_D[exD.getMonth()] + ' = ' + SHL.count(daysLeft, 'day');
