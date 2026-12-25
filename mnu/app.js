@@ -703,8 +703,11 @@
     var leftKnown = !!(cm || timeKnown(e));
     var roomKnown = !!(cm || !/متعلنش|not announced/i.test(String((e.room && e.room.en) || "")));
     var d = daysAway(leftAt);
-    var rel = d <= 0 ? (ar ? "النهارده" : "today") : d === 1 ? (ar ? "بكرة" : "tomorrow")
-      : (ar ? "بعد " + count(d, "day", true) : "in " + digits(d) + " days");
+    /* the same wording the ticker below rewrites, so the first paint and every
+       later tick agree. When the only thing the chip can say is "tomorrow", the
+       date beside it has already said it, and the chip stays out of the way. */
+    var rel = leftFor(leftAt, leftKnown, ar);
+    var relDup = /^(بكرة|tomorrow)$/i.test(rel);
     var isPrac = e.kind ? e.kind === "practical" : D.exams.practical.indexOf(e) > -1;
     var kindChip = '<span class="xe-kind">' + (isPrac ? (ar ? "عملي" : "Practical") : (ar ? "نهائي" : "Final")) + "</span>";
     var startsAt = cm ? rangeText(cm.start, cm.end) : T(e.time);
@@ -716,7 +719,7 @@
     return '<section class="card hero-exam" id="nextExamCard">' +
       '<div class="xe-head">' +
         '<div class="xe-top"><span class="xe-k">' + (ar ? "امتحانك الجاي" : "YOUR NEXT EXAM") + '</span>' +
-          '<span class="xe-day ec-left" data-left="' + leftAt + '" data-left-known="' + (leftKnown ? "1" : "0") + '">' + rel + "</span></div>" +
+          '<span class="xe-day ec-left" data-left="' + leftAt + '" data-left-known="' + (leftKnown ? "1" : "0") + '"' + (relDup ? " hidden" : "") + '>' + rel + "</span></div>" +
         '<h2 class="xe-name">' + nameHTML(T(e.name)) + kindChip + "</h2>" +
         '<div class="xe-meta"><span>' + when + '</span>' + (where ? '<span class="xe-sep">·</span><span>' + where + "</span>" : "") + "</div>" +
         '<div class="xe-foot">' +
@@ -740,10 +743,29 @@
     }
     var soonIds = {};
     upcomingExams().forEach(function (x) { if (x.when - Date.now() < 7 * 864e5) soonIds[x.sid] = true; });
+    /* two subjects open with the same letter («البرمجة الكائنية» and «برمجة 2»):
+       the first keeps it, the next takes the letter of its own last word, so a
+       badge still points at one subject only */
+    var MARKS = (function (list) {
+      function words(n) { return String(T(n)).trim().replace(/^(ال|al-)/i, "").split(/\s+/).filter(Boolean); }
+      var used = {}, out = {};
+      list.forEach(function (s) {
+        var w = words(s.name), mk = (w[0] || "?").charAt(0);
+        if (used[mk]) {
+          var dig = String(T(s.name)).match(/[0-9]/);
+          var alt = w.length > 1 ? w[w.length - 1].charAt(0) : "";
+          if (dig && !used[dig[0]]) mk = dig[0];
+          else if (alt && !used[alt]) mk = alt;
+          else if (w[0].charAt(1) && !used[w[0].charAt(1)]) mk = w[0].charAt(1);
+        }
+        used[mk] = 1; out[s.id] = mk;
+      });
+      return out;
+    })(D.subjects);
     var subs = D.subjects.map(function (s) {
       var n = counts(s), d = doneOf(s), tot = n.l + n.sec, fin = contentDone(s), pct = pctOf(s);
       return '<button class="card subj-row" data-go="subject/' + s.id + '">' +
-        '<span class="sr-mk" aria-hidden="true">' + String(T(s.name)).trim().replace(/^(ال|al-)/i, '').charAt(0) + "</span>" +
+        '<span class="sr-mk" aria-hidden="true">' + (MARKS[s.id] || "?") + "</span>" +
         '<span class="sr-main"><b>' + T(s.name) + "</b><i>" + count(n.l, "lec", ar) + " · " + (n.sec ? count(n.sec, "sec", ar) + " · " : "") +
           (fin ? (ar ? "خلصت كلها" : "all done") : (ar ? "خلصت " + digits(d) + " من " + digits(tot) : digits(d) + " of " + digits(tot) + " done")) +
           (soonIds[s.id] ? ' <span class="sr-tag">' + (ar ? "امتحان قريب" : "exam soon") + "</span>" : "") + "</i></span>" +
@@ -2494,7 +2516,9 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
     if (!at) return;
     var isAr = L() === "ar";
     var txt = leftFor(at, el.getAttribute("data-left-known") === "1", isAr);
-    if (el.textContent !== txt) el.textContent = txt;
+    var dup = /^(بكرة|tomorrow)$/i.test(txt);
+    if (el.hidden !== dup) el.hidden = dup;
+    if (!dup && el.textContent !== txt) el.textContent = txt;
   }
   setInterval(tickExamLeft, 20000);
 })();

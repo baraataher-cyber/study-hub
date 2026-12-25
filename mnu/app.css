@@ -88,7 +88,7 @@ html[dir="rtl"] .sidebar{border-right:0;border-left:1px solid var(--line)}
 /* ---------- main ---------- */
 .main{flex:1;min-width:0;display:flex;flex-direction:column}
 .topbar{
-  height:56px;flex:0 0 56px;display:flex;align-items:center;gap:var(--s3);
+  height:56px;flex:0 0 56px;display:flex;align-items:center;gap:var(--s4);
   padding:0 var(--s5);border-bottom:1px solid var(--line);position:sticky;top:0;
   background:var(--paper);z-index:30;
 }
@@ -97,6 +97,11 @@ html[dir="rtl"] .sidebar{border-right:0;border-left:1px solid var(--line)}
 .crumbs .cur{color:var(--ink2)}
 .topbar-right{margin-inline-start:auto;display:flex;align-items:center;gap:var(--s2)}
 .saved{display:flex;align-items:center;gap:var(--s1);font-size:11px;color:var(--muted)}
+/* on a wide screen the level card already says where progress is kept, so the
+   top bar drops the sentence rather than repeating it between the controls */
+@media (min-width:1024px){
+  .saved{display:none}
+}
 .dot{width:4px;height:4px;border-radius:50%;background:var(--green);display:inline-block}
 .icon-btn{
   width:32px;height:32px;border-radius:var(--rs);border:1px solid var(--line);background:var(--card);
@@ -491,6 +496,9 @@ html[data-theme="light"] .ed-status{background:#1E2024}
 #chatRoot{position:fixed;inset-inline-end:24px;bottom:24px;z-index:60}
 .chat-fab{width:48px;height:48px;border-radius:50%;background:var(--green);color:var(--card);border:0;display:grid;place-items:center;box-shadow:0 8px 22px rgba(20,20,15,.22);cursor:pointer;transition:background .12s,transform .12s,opacity .16s ease}
 .chat-fab:hover{background:var(--green2);transform:translateY(-1px)}
+.chat-fab svg{width:20px;height:20px}
+.xp-row-link{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--gline);border-radius:11px;background:var(--card2);color:var(--ink2);font-size:15px;line-height:1;cursor:pointer;box-shadow:0 1px 0 rgba(20,20,15,.04)}
+.xp-row-link:hover{border-color:var(--green);background:var(--gsoft)}
 .chat-fab.hide{display:none}
 .chat-panel{position:fixed;inset-inline-end:24px;bottom:24px;width:336px;max-width:calc(100vw - 32px);height:456px;max-height:calc(100vh - 64px);background:var(--card);border:1px solid var(--line);border-radius:16px;display:none;flex-direction:column;box-shadow:0 20px 54px rgba(20,20,15,.24);overflow:hidden}
 .chat-panel.open{display:flex}
@@ -901,8 +909,8 @@ html[dir="rtl"] .arw{transform:scaleX(-1)}
 .subj-row .sr-ico svg{width:16px;height:16px}
 .subj-row .sr-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .subj-row .sr-main b{font-size:13.5px;font-weight:600;color:var(--ink);line-height:19px}
-.subj-row .sr-main i{font-style:normal;font-size:11.5px;color:var(--muted);line-height:16px}
-.subj-row .sr-tag{display:inline-block;font-size:11px;line-height:16px;padding:1px 8px;border-radius:999px;background:#F3E7D6;border:1px solid #E4D2B8;color:#7A5A33;white-space:nowrap;vertical-align:1px}
+.subj-row .sr-main i{font-style:normal;font-size:11.5px;color:var(--muted);line-height:16px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.subj-row .sr-tag{display:inline-block;font-size:10.5px;line-height:16px;padding:0 7px;border-radius:999px;background:var(--gsoft);border:0;color:var(--green);white-space:nowrap;vertical-align:1px}
 .subj-row .sr-pct{font-size:11.5px;color:var(--muted);min-width:38px;text-align:center;flex:0 0 auto;font-variant-numeric:tabular-nums}
 .subj-row .sr-pct.done{color:var(--green);font-weight:600}
 .subj-row .chev{flex:0 0 auto;color:var(--faint)}
@@ -912,11 +920,11 @@ html[dir="rtl"] .arw{transform:scaleX(-1)}
 @media (max-width:700px){
   .home-xp .xp-row{padding:12px var(--s3)}
   .xp-row-lvl{grid-column:1;grid-row:1}
-  .xp-row-xp{grid-column:2;grid-row:1;justify-self:end;align-items:baseline}
+  .xp-row-link{grid-column:2;grid-row:1;justify-self:end;width:36px;height:36px;font-size:14px}
+  .xp-row-bar{grid-column:1/-1;grid-row:2;width:100%;height:7px}
+  .xp-row-xp{grid-column:1;grid-row:3;justify-self:start;align-items:baseline;gap:4px}
   .xp-row-xp b{font-size:15px}
-  .xp-row-bar{grid-column:1/-1;grid-row:2;width:100%;height:6px}
-  .xp-row-left{grid-column:1;grid-row:3;font-size:12.5px;line-height:18px;color:var(--muted)}
-  .xp-row-link{grid-column:2;grid-row:3;width:36px;height:36px;font-size:14px}
+  .xp-row-left{grid-column:2;grid-row:3;justify-self:end;text-align:end;font-size:12px;line-height:17px;color:var(--muted)}
 }
 @media (max-width:400px){
   /* the phone header only gets breathing room: smaller gaps, the wordmark gives way to the mark */
@@ -1188,7 +1196,8 @@ html[dir="ltr"] .out .out-note{direction:ltr;text-align:left}
 .card.hero-exam{margin:0;padding:var(--s4);display:flex;flex-direction:column;gap:var(--s2);background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:none}
 .hero-exam .xe-k{font-size:11px;font-weight:600;color:var(--green)}
 .hero-exam .xe-name{font-size:24px;line-height:1.3;font-weight:700;margin:0;color:var(--ink)}
-.hero-exam .xe-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.hero-exam .xe-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);overflow-wrap:normal;word-break:normal}
+.hero-exam .xe-meta>span{text-wrap:balance}
 .hero-exam .xe-sep{color:var(--faint)}
 .hero-exam .xe-left{display:flex;align-items:baseline;gap:var(--s2);margin-top:var(--s1)}
 .hero-exam .xe-left-k{font-size:11px;color:var(--faint)}
@@ -1358,7 +1367,8 @@ html[data-theme="dark"] .card.focus-list:hover{background:var(--green,#8FC0A0)}
 }
 @media (max-width:430px){
   .topbar .lang-btn span,.topbar .ask-btn span{display:none}
-  .topbar .lang-btn,.topbar .ask-btn{min-width:44px;justify-content:center;padding:0}
+  .topbar .lang-btn,.topbar .ask-btn{min-width:46px;min-height:46px;justify-content:center;padding:0}
+  .topbar .ask-btn svg{width:19px;height:19px}
 }
 
 /* 5. sidebar: bigger names, quieter counts, and the subject list kept apart
@@ -1466,3 +1476,18 @@ html[data-theme="dark"] .mark.quiet.on .box{color:#141812}
 /* the exam row is one column now that the level block sits below it: the card
    takes the whole width instead of leaving an empty second column */
 .home-top{grid-template-columns:minmax(0,1fr)}
+
+/* ---------- the level strip in the home sidebar ----------
+   the row was built for a wide line: inside the 230-300px side column its five
+   cells squeezed the bar to a stub. Here the bar takes a line of its own. */
+@media (min-width:640px){
+  .ht-side .home-xp .xp-row{
+    grid-template-columns:auto minmax(0,1fr) auto;
+    grid-template-areas:"lvl xp link" "bar bar bar" "hint hint hint";
+    row-gap:9px;
+    column-gap:var(--s2);
+  }
+  .ht-side .home-xp .xp-row-bar{grid-area:bar;width:100%;min-width:0;height:7px}
+  .ht-side .home-xp .xp-hint{grid-area:hint;justify-self:start;font-size:12px;line-height:17px}
+  .ht-side .home-xp .xp-row-link{grid-area:link}
+}

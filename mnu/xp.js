@@ -345,7 +345,7 @@
       "\u0627\u0644\u0645\u0633\u062a\u0648\u0649 " + num(lv) + (left ? " \u00b7 \u0628\u0627\u0642\u064a " + num(left) + " XP \u0644\u0644\u0645\u0633\u062a\u0648\u0649 " + num(lv + 1) : ""));
     return '<button type="button" class="lv-chip" data-lv-chip data-go="board" title="' + esc(tip) + '" aria-label="' + esc(tip) + '">' +
       '<span class="lv-chip-t">' + esc(t("LEVEL", "\u0627\u0644\u0645\u0633\u062a\u0648\u0649")) + "</span>" +
-      "<b>" + num(lv) + "</b>" +
+      "<b>" + (lvlWord(lv) || num(lv)) + "</b>" +
       '<i class="lv-chip-bar" style="width:' + pct + '%"></i></button>';
   };
 
