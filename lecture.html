@@ -152,7 +152,7 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
   <p style="margin:8px 0 32px;font-size:12.5px;line-height:24px;color:var(--ink-2)"><span class="en">Marking it complete saves your place, so Continue brings you back here.</span><span class="ar" lang="ar" dir="rtl" style="display:block">لما تعلّمها خلصت، مكانك بيتحفظ وزرار «كمّل» بيرجّعك هنا.</span></p>
   <footer>
     <span style="flex-basis:100%"><span><span class="en">Made by Baraa Taher</span></span><span class="ar" lang="ar" dir="rtl" style="display:block">من عمل براء طاهر</span></span>
-    <span class="build">v2026-12-24b</span>
+    <span class="build">v2026-12-25a</span>
   </footer>
 </div>
 
@@ -215,7 +215,7 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
   };
   var lec = qs.get('lecture') || '3';
   var MAP = {
-    programming2:{en:'Programming 2 (Web)', ar:'برمجة ٢ (ويب)', tone:'--web', mark:'WEB', file:'subject.html'},
+    programming2:{en:'Programming 2 (Web)', ar:'برمجة 2 (ويب)', tone:'--web', mark:'WEB', file:'subject.html'},
     network:{en:'Computer Network', ar:'شبكات الحاسب', tone:'--net', mark:'NET', file:'subject.html'},
     database:{en:'Database Management', ar:'قواعد البيانات', tone:'--db', mark:'SQL', file:'subject.html'},
     os:{en:'Operating System', ar:'نظم التشغيل', tone:'--os', mark:'OS', file:'subject.html'},
@@ -522,7 +522,7 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
     if(booted){ cb(); return; }
     pending=cb;
     if(frame) return;
-    SHL.set(sizeEl,'Loading the engine, 0.7 MB…','بيتحمّل المحرّك، ٠٫٧ ميجا…');
+    SHL.set(sizeEl,'Loading the engine, 0.7 MB…','بيتحمّل المحرّك، 0٫7 ميجا…');
     fetch('sql-wasm.wasm?v=20261220a').then(function(r){
       if(!r.ok) throw new Error('HTTP '+r.status);
       return r.arrayBuffer();

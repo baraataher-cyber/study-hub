@@ -64,7 +64,7 @@
     var q = (input.value || '').trim();
     if (q.length < 3) { SHL.set(out, 'Type a question first', 'اكتب سؤالك الأول'); return; }
     if (usedToday() >= CAP) {
-      SHL.set(out, 'That is 20 questions today. The limit resets tomorrow.', 'وصلت حد ٢٠ سؤال في اليوم، بيتجدد بكره.');
+      SHL.set(out, 'That is 20 questions today. The limit resets tomorrow.', 'وصلت حد 20 سؤال في اليوم، بيتجدد بكره.');
       return;
     }
     btn.disabled = true; SHL.set(out, 'Thinking…', 'بيفكر…');

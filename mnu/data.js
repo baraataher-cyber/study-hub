@@ -151,7 +151,7 @@ const D = {
       desc: { en: "Practise Flexbox with a responsive team layout.", ar: "اتمرن على Flexbox بتخطيط فريق متجاوب." },
       task: {
         en: '"Create a responsive team page for a software company. Show a heading and three team members with their role and a short bio. Arrange the cards in a row on wide screens and let them wrap on smaller screens."',
-        ar: '"اعمل صفحة فريق متجاوبة لشركة برمجيات. اعرض عنوان و٣ أعضاء فريق مع دور كل واحد ونبذة قصيرة. رتب الكروت في صف على الشاشات الكبيرة وسيبها تلف على الشاشات الصغيرة."'
+        ar: '"اعمل صفحة فريق متجاوبة لشركة برمجيات. اعرض عنوان و3 أعضاء فريق مع دور كل واحد ونبذة قصيرة. رتب الكروت في صف على الشاشات الكبيرة وسيبها تلف على الشاشات الصغيرة."'
       },
       by: { en: "— Dr. Asmaa · Web Programming Practical", ar: "— د. أسماء · برمجة الويب العملي" },
       reqs: [
@@ -665,13 +665,13 @@ const SUBJ_CONTENT = [
    {
     "n": 1,
     "title": "Section: FCFS",
-    "pdf": "/study-hub/mnu/files/os/secFCFS_١٠٢٦٠٦.pdf",
+    "pdf": "/study-hub/mnu/files/os/secFCFS_102606.pdf",
     "sum": null
    },
    {
     "n": 2,
     "title": "Section: Semaphore",
-    "pdf": "/study-hub/mnu/files/os/sec_semaphore_١٠١٠٣٣.pdf",
+    "pdf": "/study-hub/mnu/files/os/sec_semaphore_101033.pdf",
     "sum": null
    }
   ]

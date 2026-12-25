@@ -117,7 +117,7 @@
         { c: "gap", ar: "مسافة بين العناصر جوه flex أو grid.", en: "Space between items in flex or grid." },
         { c: "@media", ar: "قواعد بتتطبق على مقاس شاشة معين.", en: "Rules that apply at a given screen size." }
       ],
-      example: "<section class=\"card\">\n  <h1>جدول اليوم</h1>\n  <p>مذاكرة من ٦ لـ ٨.</p>\n  <a href=\"https://example.com\">افتح الجدول</a>\n</section>",
+      example: "<section class=\"card\">\n  <h1>جدول اليوم</h1>\n  <p>مذاكرة من 6 لـ 8.</p>\n  <a href=\"https://example.com\">افتح الجدول</a>\n</section>",
       exampleCss: ".card {\n  padding: 16px;\n  border-radius: 10px;\n  border: 1px solid #E5E7EB;\n}\n.card h1 {\n  font-size: 20px;\n  margin: 0 0 8px;\n}",
       mistakes: [
         { ar: "نسيان قفل الوسم: <p> من غير </p>.", en: "A missing closing tag: <p> with no </p>." },

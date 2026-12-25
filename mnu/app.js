@@ -88,7 +88,7 @@
     return FILE_KINDS[e] || [e ? e.toUpperCase() : "ملف", e ? e.toUpperCase() : "file", 1];
   }
   /* One set of digits across the whole site: Western. A few places used to
-     switch to Arabic-Indic (٠١٢٣) while everything else stayed Western, so the
+     switch to Arabic-Indic (0123) while everything else stayed Western, so the
      page mixed two systems. */
   function digits(v) {
     return String(v);
@@ -529,7 +529,7 @@
     picks = picks.filter(Boolean);
     var fmt = {
       net: { ar: "الشكل مش متأكد منه من الدكتور", en: "the format was never confirmed by the doctor", unsure: true },
-      os: { ar: "المذاكرة على آخر ٣ محاضرات", en: "revision is on the last three lectures" },
+      os: { ar: "المذاكرة على آخر 3 محاضرات", en: "revision is on the last three lectures" },
       oop: { ar: "أسئلة اختيار من متعدد أو أسئلة كود", en: "MCQ or output questions" },
       prog2: { ar: "اختيار من متعدد", en: "MCQ" },
       db: { ar: "خمسة صح/غلط ومعاهم SQL بس", en: "five true/false plus SQL only" },
@@ -704,7 +704,7 @@
     var roomKnown = !!(cm || !/متعلنش|not announced/i.test(String((e.room && e.room.en) || "")));
     var d = daysAway(leftAt);
     var rel = d <= 0 ? (ar ? "النهارده" : "today") : d === 1 ? (ar ? "بكرة" : "tomorrow")
-      : (ar ? "بعد " + digits(d) + " أيام" : "in " + digits(d) + " days");
+      : (ar ? "بعد " + count(d, "day", true) : "in " + digits(d) + " days");
     var isPrac = e.kind ? e.kind === "practical" : D.exams.practical.indexOf(e) > -1;
     var kindChip = '<span class="xe-kind">' + (isPrac ? (ar ? "عملي" : "Practical") : (ar ? "نهائي" : "Final")) + "</span>";
     var startsAt = cm ? rangeText(cm.start, cm.end) : T(e.time);
@@ -1360,7 +1360,7 @@
     var d = Math.round((Date.parse(cairoDay(w) + "T00:00:00Z") - Date.parse(cairoToday() + "T00:00:00Z")) / 864e5);
     if (d <= 0) return { k: "prac-today", ar: "\u0627\u0644\u0639\u0645\u0644\u064a \u0627\u0644\u0646\u0647\u0627\u0631\u062f\u0629", en: "Practical today" };
     if (d === 1) return { k: "prac-tmr", ar: "\u0627\u0644\u0639\u0645\u0644\u064a \u0628\u0643\u0631\u0629", en: "Practical tomorrow" };
-    if (d <= 10) return { k: "prac-in", ar: "\u0627\u0644\u0639\u0645\u0644\u064a \u0628\u0639\u062f " + d + " \u0623\u064a\u0627\u0645", en: "Practical in " + d + " days" };
+    if (d <= 10) return { k: "prac-in", ar: "\u0627\u0644\u0639\u0645\u0644\u064a \u0628\u0639\u062f " + count(d, "day", true), en: "Practical in " + d + " days" };
     return null;
   }
   function exTag(s, ar) {
@@ -1375,7 +1375,7 @@
     var d = daysAway(examWhen(e));
     if (d <= 0) return ar ? "النهاردة" : "Today's";
     if (d === 1) return ar ? "بكرة" : "Tomorrow's";
-    if (d <= 10) return ar ? (d === 2 ? "بعد يومين" : "بعد " + d + " أيام") : ("In " + d + " days'");
+    if (d <= 10) return ar ? ("بعد " + count(d, "day", true)) : ("In " + d + " days'");
     return ar ? "الامتحان" : "The";
   }
   function practicalExam(s) {
@@ -1875,7 +1875,7 @@
     if (has("next exam", "next", "الجاي", "القادم", "امتى", "إمتى", "متى", "when", "امتحاني", "exam")) {
       if (!next) return { t: T2({ en: "No upcoming exam on the schedule right now.", ar: "مفيش امتحان جاي في الجدول دلوقتي." }), acts: [openExams] };
       var dd = daysTo(next.date);
-      return { t: T2({ en: "Next exam: " + T(next.name) + "\n" + T(next.day) + " · time: " + T(next.time) + " · room: " + T(next.room) + (next.seat ? " · seat: " + next.seat : "") + "\n" + (dd <= 0 ? "Today." : dd === 1 ? "Tomorrow." : dd + " days left."), ar: "الامتحان الجاي: " + T(next.name) + "\n" + T(next.day) + " · الوقت: " + T(next.time) + " · القاعة: " + T(next.room) + (next.seat && signedIn() ? " · رقمك: " + next.seat : "") + "\n" + (dd <= 0 ? "النهاردة." : dd === 1 ? "بكرة." : "فاضل " + dd + " يوم.") }), acts: [openExams] };
+      return { t: T2({ en: "Next exam: " + T(next.name) + "\n" + T(next.day) + " · time: " + T(next.time) + " · room: " + T(next.room) + (next.seat ? " · seat: " + next.seat : "") + "\n" + (dd <= 0 ? "Today." : dd === 1 ? "Tomorrow." : dd + " days left."), ar: "الامتحان الجاي: " + T(next.name) + "\n" + T(next.day) + " · الوقت: " + T(next.time) + " · القاعة: " + T(next.room) + (next.seat && signedIn() ? " · رقمك: " + next.seat : "") + "\n" + (dd <= 0 ? "النهاردة." : dd === 1 ? "بكرة." : "فاضل " + count(dd, "day", true) + ".") }), acts: [openExams] };
     }
     if (has("schedule", "جدول", "كل الامتحانات", "all exams", "exams", "امتحانات", "الامتحانات")) {
       var lines2 = all.map(function (x) {

@@ -4,7 +4,8 @@
   var KEY = 'studyhub.lang.v1';
   function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function lang() { return document.documentElement.getAttribute('data-lang') || 'ar'; }
-  function num(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+  /* one numeral system on the whole site: Western digits, like the app. */
+  function num(n) { return String(n); }
   function t(en, ar) { return lang() === 'ar' ? ar : en; }
   function set(el, en, ar) {
     if (!el) return;

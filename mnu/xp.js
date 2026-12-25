@@ -88,7 +88,7 @@
     var cells = chars.map(function (c) { return '<span class="xpn-s">' + c + "</span>"; }).join("");
     return '<span class="xpn-d" data-d="' + d + '"><span class="xpn-col" style="transform:translateY(' + (-d * 10) + '%)">' + cells + "</span></span>";
   }
-  /* a lone Arabic-Indic ١ is the shape of an exclamation mark: small levels
+  /* a lone Arabic-Indic 1 is the shape of an exclamation mark: small levels
      are written as words so nobody has to read a digit as a value. */
   var LVL_WORDS = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر"];
   function lvlWord(lv) { return (ar() && lv >= 1 && lv <= LVL_WORDS.length) ? LVL_WORDS[lv - 1] : null; }

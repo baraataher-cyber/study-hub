@@ -3,8 +3,8 @@
   const el = id => document.getElementById(id);
   const auth = () => window.MNUAUTH;
   const ownerUid = () => { const a = auth(); return a && a.isOwner() && a.user() ? a.user().uid : null; };
-  const number = new Intl.NumberFormat('ar-EG');
-  const clock = new Intl.DateTimeFormat('ar-EG', { dateStyle:'medium', timeStyle:'short', timeZone:'Africa/Cairo' });
+  const number = { format: n => String(n) };
+  const clock = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { dateStyle:'medium', timeStyle:'short', timeZone:'Africa/Cairo' });
   const week = 7 * 24 * 60 * 60 * 1000;
   const LEVELS = [0, 80, 200, 380, 620, 920, 1280, 1700, 2180, 2720];
   let uid = null, rows = [], xpById = {}, fetchedAt = null, serial = 0, loading = false, filter = 'all';
@@ -170,7 +170,7 @@
     el('latest').setAttribute('aria-pressed', String(filter === 'latest'));
     const fresh = fetchedAt ? rows.filter(r => isRecent(r, now)).length : null;
     text('meta', fetchedAt
-      ? number.format(rows.length) + ' حساب · ' + number.format(fresh) + ' جداد في آخر ٧ أيام · آخر تحديث ' + clock.format(fetchedAt)
+      ? number.format(rows.length) + ' حساب · ' + number.format(fresh) + ' جداد في آخر 7 أيام · آخر تحديث ' + clock.format(fetchedAt)
       : (loading ? 'بنحمّل البيانات…' : 'لسه البيانات ما اتحمّلتش'));
     text('tabStudentsN', fetchedAt ? number.format(rows.length) : '');
     const list = el('students');
@@ -197,7 +197,7 @@
     }));
     list.hidden = !matches.length;
     const empty = el('empty'); empty.hidden = !!matches.length;
-    empty.textContent = !fetchedAt ? (loading ? 'بنحمّل بيانات الطلاب…' : 'اضغط تحديث عشان تحمّل البيانات.') : q.length ? 'مفيش طالب مطابق للبحث ده.' : filter === 'latest' ? 'مفيش حسابات جديدة في آخر ٧ أيام.' : 'مفيش حسابات مسجّلة في مركز الدراسة لسه.';
+    empty.textContent = !fetchedAt ? (loading ? 'بنحمّل بيانات الطلاب…' : 'اضغط تحديث عشان تحمّل البيانات.') : q.length ? 'مفيش طالب مطابق للبحث ده.' : filter === 'latest' ? 'مفيش حسابات جديدة في آخر 7 أيام.' : 'مفيش حسابات مسجّلة في مركز الدراسة لسه.';
   }
   async function refresh() {
     if (!uid || uid !== ownerUid() || loading) return;

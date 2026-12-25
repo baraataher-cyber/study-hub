@@ -210,7 +210,7 @@
     $("mnuNameL").className = up ? "" : "mnu-hide";
     if ($("mnuPass2L")) $("mnuPass2L").className = up ? "" : "mnu-hide";
     if ($("mnuPassL")) $("mnuPassL").className = rs ? "mnu-hide" : "";
-    if ($("mnuPassHint")) $("mnuPassHint").textContent = up ? tr("At least 6 characters.", "٦ حروف على الأقل.") : "";
+    if ($("mnuPassHint")) $("mnuPassHint").textContent = up ? tr("At least 6 characters.", "6 حروف على الأقل.") : "";
     if ($("mnuForgot")) $("mnuForgot").className = up ? "mnu-link mnu-hide" : "mnu-link";
     if ($("mnuBack")) $("mnuBack").className = rs ? "mnu-link" : "mnu-link mnu-hide";
     if ($("mnuOr")) $("mnuOr").className = rs ? "mnu-or mnu-hide" : "mnu-or";
@@ -252,7 +252,7 @@
       if (!up) return true;
       var p = $("mnuPass") ? $("mnuPass").value || "" : "";
       if (!p) { fmsg("mnuPassMsg", tr("Type a password.", "اكتب كلمة سر.")); return false; }
-      if (p.length < 6) { fmsg("mnuPassMsg", tr("At least 6 characters.", "٦ حروف على الأقل.")); return false; }
+      if (p.length < 6) { fmsg("mnuPassMsg", tr("At least 6 characters.", "6 حروف على الأقل.")); return false; }
       fmsg("mnuPassMsg", ""); return true;
     }
     if (which === "pass2") {
@@ -344,7 +344,7 @@
       "auth/invalid-credential": ["No account with that email and password.", "مفيش حساب بالإيميل وكلمة السر دول."],
       "auth/invalid-login-credentials": ["No account with that email and password.", "مفيش حساب بالإيميل وكلمة السر دول."],
       "auth/email-already-in-use": ["There is already an account with this email. Sign in instead.", "فيه حساب بالإيميل ده بالفعل. سجّل دخول بدل كده."],
-      "auth/weak-password": ["Use at least 6 characters for the password.", "كلمة السر لازم ٦ حروف على الأقل."],
+      "auth/weak-password": ["Use at least 6 characters for the password.", "كلمة السر لازم 6 حروف على الأقل."],
       "auth/missing-password": ["Type your password.", "اكتب كلمة السر."],
       "auth/too-many-requests": ["Too many tries. Wait a minute, then try again.", "محاولات كتير. استنى دقيقة وجرب تاني."],
       "auth/network-request-failed": ["Network problem. Check the connection and try again.", "مشكلة في الشبكة. اتأكد من الاتصال وجرب تاني."],
@@ -387,7 +387,7 @@
     if (up && !name) { markBad("mnuName"); fmsg("mnuNameMsg", tr("Write your name — the account is saved with it.", "اكتب اسمك — الحساب بيتحفظ بيه.")); $("mnuName").focus(); return; }
     if (up && name && !nameOk(name)) { markBad("mnuName"); fmsg("mnuNameMsg", tr("Write your real name — that one is not accepted.", "اكتب اسمك الحقيقي، الاسم ده مش مقبول.")); $("mnuName").focus(); return; }
     if (!pass) { markBad("mnuPass"); fmsg("mnuPassMsg", tr("Type your password.", "اكتب كلمة السر.")); $("mnuPass").focus(); return; }
-    if (up && pass.length < 6) { markBad("mnuPass"); fmsg("mnuPassMsg", tr("The password needs at least 6 characters.", "كلمة السر لازم ٦ حروف على الأقل.")); $("mnuPass").focus(); return; }
+    if (up && pass.length < 6) { markBad("mnuPass"); fmsg("mnuPassMsg", tr("The password needs at least 6 characters.", "كلمة السر لازم 6 حروف على الأقل.")); $("mnuPass").focus(); return; }
     if (up && pass !== pass2) { markBad("mnuPass2"); fmsg("mnuPass2Msg", tr("The two passwords do not match.", "كلمتين السر مش زي بعض.")); $("mnuPass2").focus(); return; }
     markBad(null);
     S.busy = true;

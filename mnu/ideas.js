@@ -14,7 +14,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function num(n) { return ar() ? Number(n).toLocaleString("ar-EG") : String(n); }
+  function num(n) { return String(n); }
   function signed() { try { return !!(window.MNUAUTH && window.MNUAUTH.user && window.MNUAUTH.user()); } catch (e) { return false; } }
 
   window.MNU_IDEAS_VIEW = function () {
