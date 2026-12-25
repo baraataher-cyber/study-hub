@@ -743,7 +743,7 @@
     var subs = D.subjects.map(function (s) {
       var n = counts(s), d = doneOf(s), tot = n.l + n.sec, fin = contentDone(s), pct = pctOf(s);
       return '<button class="card subj-row" data-go="subject/' + s.id + '">' +
-        '<span class="sr-ico">' + I.book + "</span>" +
+        '<span class="sr-mk" aria-hidden="true">' + String(T(s.name)).trim().charAt(0) + "</span>" +
         '<span class="sr-main"><b>' + T(s.name) + "</b><i>" + count(n.l, "lec", ar) + " · " + (n.sec ? count(n.sec, "sec", ar) + " · " : "") +
           (fin ? (ar ? "خلصت كلها" : "all done") : (ar ? "خلصت " + digits(d) + " من " + digits(tot) : digits(d) + " of " + digits(tot) + " done")) +
           (soonIds[s.id] ? ' <span class="sr-tag">' + (ar ? "امتحان قريب" : "exam soon") + "</span>" : "") + "</i></span>" +
