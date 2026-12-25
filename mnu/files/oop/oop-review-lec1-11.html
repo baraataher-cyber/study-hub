@@ -2454,7 +2454,10 @@ cout &lt;&lt; s &lt;&lt; endl;</pre>
 </div>
 <div class="q">
 <h4>4) مصفوفة كائنات بكونستراكتور</h4>
-<pre>class C
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class C
 {
 public:
     int x;
@@ -2477,7 +2480,10 @@ arr[2].x = 7   -&gt;  arr[1].x = 0, arr[2].x = 7</div>
 </div>
 <div class="q">
 <h4>5) ترتيب البناء والهدم</h4>
-<pre>class A
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class A
 {
 public:
     A()  { cout &lt;&lt; "A() "; }
@@ -2506,7 +2512,10 @@ destructors:   ~B() then  ~A()</div>
 </div>
 <div class="q">
 <h4>6) مؤشر أب من غير virtual</h4>
-<pre>class A
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class A
 {
 public:
     void f() { cout &lt;&lt; "A"; }
@@ -2537,7 +2546,10 @@ output: AB</div>
 </div>
 <div class="q">
 <h4>7) نفس الكود بس <span class="mono">virtual</span></h4>
-<pre>class A
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class A
 {
 public:
     virtual void f() { cout &lt;&lt; "A"; }
@@ -2568,7 +2580,10 @@ output: BB</div>
 </div>
 <div class="q">
 <h4>8) <span class="mono">delete</span> على مؤشر أب من غير virtual destructor</h4>
-<pre>class Base
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Base
 {
 public:
     Base()  { cout &lt;&lt; "Base() "; }
