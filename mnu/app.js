@@ -730,7 +730,7 @@
   function xpStrip() {
     var f = window.MNU_XP_HOME;
     if (typeof f !== "function") return "";
-    var ar = L2 === "ar";
+    var ar = (st.lang || "ar") === "ar";
     return '<div class="home-xp"><span class="xp-k">' + (ar ? "مستواك" : "Your level") + '</span>' + f() + "</div>";
   }
 
