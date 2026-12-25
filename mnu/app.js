@@ -719,7 +719,9 @@
           '<span class="xe-day ec-left" data-left="' + leftAt + '" data-left-known="' + (leftKnown ? "1" : "0") + '">' + rel + "</span></div>" +
         '<h2 class="xe-name">' + nameHTML(T(e.name)) + kindChip + "</h2>" +
         '<div class="xe-meta"><span>' + when + '</span>' + (where ? '<span class="xe-sep">·</span><span>' + where + "</span>" : "") + "</div>" +
-        '<div class="xe-foot"><button class="xe-link" data-go="exams">' + (ar ? "الجدول كله" : "The full schedule") + "</button></div>" +
+        '<div class="xe-foot">' +
+          (sid ? '<button class="xe-cta" data-go="subject/' + sid + '">' + (ar ? "ذاكر دلوقتي" : "Study now") + "</button>" : "") +
+          '<button class="xe-link" data-go="exams">' + (ar ? "الجدول كله" : "The full schedule") + "</button></div>" +
       "</div>" +
       "</section>";
   }
@@ -728,7 +730,8 @@
   function xpStrip() {
     var f = window.MNU_XP_HOME;
     if (typeof f !== "function") return "";
-    return '<div class="home-xp">' + f() + "</div>";
+    var ar = L2 === "ar";
+    return '<div class="home-xp"><span class="xp-k">' + (ar ? "مستواك" : "Your level") + '</span>' + f() + "</div>";
   }
 
   function homeSections(ar) {

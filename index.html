@@ -649,7 +649,9 @@
     if (goStart) goStart.href = lectureHref(sid, where || 1);
 
     var subj = subjectOf(sid);
-    SHL.set(document.getElementById('cont-sub'), subj.en, subj.ar);
+    var subEl = document.getElementById('cont-sub'), subAr = document.getElementById('cont-sub-ar');
+    if (subEl) subEl.textContent = subj.en;
+    if (subAr) subAr.textContent = subj.ar;
 
     var t = document.getElementById('cont-t');
     var bar = document.getElementById('cont-bar');

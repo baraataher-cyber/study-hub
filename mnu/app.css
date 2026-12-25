@@ -1414,3 +1414,10 @@ html[data-theme="dark"] .hero-exam .xe-cta,
 html[data-theme="dark"] .hero-exam .xs-go,
 html[data-theme="dark"] .step.done .n,
 html[data-theme="dark"] .mark.quiet.on .box{color:#141812}
+
+/* the level strip reads as a block with a name, not a floating number */
+.home-xp{margin-top:var(--s2);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.home-xp .xp-k{font-size:11px;line-height:16px;color:var(--muted)}
+/* the sidebar keeps its room for subjects: a smaller figure, gone on short screens */
+.side-fig img{height:72px}
+@media (max-height:860px){.side-fig{display:none}}
