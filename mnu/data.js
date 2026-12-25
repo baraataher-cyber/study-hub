@@ -7,7 +7,7 @@ const D = {
   subjects: [
     { id: "oop", kicker: { en: "C++", ar: "C++" }, name: { en: "Object-Oriented Programming", ar: "البرمجة الكائنية" }, short: { en: "OOP", ar: "OOP" } },
     { id: "prog2", kicker: { en: "WEB", ar: "ويب" }, name: { en: "Programming 2 · Web", ar: "برمجة 2 · ويب" }, short: { en: "Programming 2", ar: "برمجة 2" }, manifestId: "web" },
-    { id: "discrete", kicker: { en: "MATH", ar: "رياضة" }, name: { en: "Discrete Structure", ar: "التركيب المتقطع" }, short: { en: "Discrete", ar: "المتقطعة" } },
+    { id: "discrete", kicker: { en: "MATH", ar: "رياضة" }, name: { en: "Discrete Structure", ar: "الرياضيات المنفصلة" }, short: { en: "Discrete", ar: "المتقطعة" } },
     { id: "os", kicker: { en: "SYSTEMS", ar: "أنظمة" }, name: { en: "Operating System", ar: "نظم التشغيل" }, short: { en: "Operating System", ar: "نظم التشغيل" } },
     { id: "db", kicker: { en: "SQL", ar: "SQL" }, name: { en: "Database Management", ar: "إدارة قواعد البيانات" }, short: { en: "Database", ar: "قواعد البيانات" } },
     { id: "net", kicker: { en: "TCP/IP", ar: "TCP/IP" }, name: { en: "Networks", ar: "الشبكات" }, short: { en: "Networks", ar: "الشبكات" }, manifestId: "network" }

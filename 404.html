@@ -9,7 +9,7 @@
 <link rel="icon" href="/study-hub/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/study-hub/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/study-hub/icon-180.png">
-<link rel="stylesheet" href="/study-hub/styles.css?v=20261226b">
+<link rel="stylesheet" href="/study-hub/styles.css?v=20261226c">
 <script>
 /* same keys the hub uses, applied before paint so there is no flash */
 (function(){var t=null;try{t=localStorage.getItem('studyhub.theme.v1')}catch(e){}
@@ -39,6 +39,7 @@ var h=document.documentElement;h.setAttribute('data-lang',l);h.setAttribute('lan
 
 /* ---- the 404 page itself: 8pt grid, brand tokens from styles.css ---- */
 html,body{min-height:100%}
+body{display:flex;flex-direction:column;min-height:100vh}
 .nf{min-height:100vh;display:flex;flex-direction:column;width:100%;max-width:896px;margin-inline:auto;padding-inline:16px}
 .nf-top{display:flex;align-items:center;gap:16px;padding-top:24px}
 .nf-mark{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;color:var(--accent);

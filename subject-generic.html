@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=Alexandria:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261226b">
+<link rel="stylesheet" href="styles.css?v=20261226c">
 <script src="icons.js?v=20261220n"></script>
 <script src="lang.js?v=20261224a"></script>
 </head>
@@ -190,7 +190,7 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
     var titleAr = g.n > 1 ? ('المحاضرات ' + toArabicNumStr(g.a) + '–' + toArabicNumStr(g.b)) : ('المحاضرة ' + toArabicNumStr(g.a) + (suffix ? suffix.replace(/b/i, 'ب') : ''));
     n.innerHTML = '<div class="t"><span class="en">' + title + '</span><span class="ar" lang="ar" dir="rtl">' + titleAr + '</span></div>' +
       '<div class="s"><span class="badge"><span class="en">Not started</span><span class="ar" lang="ar" dir="rtl">لسه</span></span></div>' +
-      '<div class="lec-files">' + chips + '</div>';
+      '<div class="lec-files">' + chips + '<button type="button" class="rowmk" data-a="' + g.a + '"><span class="en">Mark complete</span><span class="ar" lang="ar" dir="rtl">خلّصتها</span></button></div>';
     path.appendChild(n);
     nodes.push(n);
     (function(node, key){
@@ -200,6 +200,8 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
       var go = function(){ location.href = 'lecture.html?subject=' + SID + '&lecture=' + key; };
       node.addEventListener('click', go);
       node.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') go(); });
+      var rm = node.querySelector('.rowmk');
+      if (rm) rm.addEventListener('click', function(e){ e.stopPropagation(); e.preventDefault(); toggleRow(key, node); });
     })(n, g.label.replace('\u2013', '-'));
   });
 
@@ -283,7 +285,7 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
       (d[0] ? '<p class="side-desc bi"><span class="en">' + d[0] + '</span><span class="ar" lang="ar" dir="rtl">' + iso(d[1]) + '</span></p>' : '');
   }
 
-  var mk = document.getElementById('mk');
+  var mk = document.getElementById('mk'), lastDone = null;
   var btn = document.getElementById('mkdone'), st = document.getElementById('mkstat');
   var progress = {}, cur = null;
   if (mk) mk.addEventListener('click', function(e){ e.stopPropagation(); });
@@ -291,10 +293,8 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
   function decodeName(v){
     try { return decodeURIComponent(String(v).replace(/\+/g, ' ')); } catch(e){ return String(v); }
   }
-  function toArabicNumStr(n){
-    var map = ['\u0660','\u0661','\u0662','\u0663','\u0664','\u0665','\u0666','\u0667','\u0668','\u0669'];
-    return String(n).split('').map(function(c){ return map[+c] || c; }).join('');
-  }
+  /* one set of digits for the whole site: Western, the same as the hub and the app */
+  function toArabicNumStr(n){ return String(n); }
   function doneIdx(p){
     var d = {};
     Object.keys(p || {}).forEach(function(k){
@@ -309,6 +309,7 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
   function paint(p){
     if (p) progress = p;
     var d = doneIdx(progress);
+    lastDone = d;
     /* four states, and only one of them per row: completed, reading now, next up,
        not started. A lecture that is completed is never labelled "you are here". */
     /* two different facts, so two different marks: the lecture he last opened, and
@@ -335,8 +336,16 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
       else if (isHere) { n.classList.add('here'); if (badge) { badge.className = 'badge'; badge.title = 'آخر محاضرة فتحتها'; SHL.set(badge, 'Last opened', 'آخر مرة'); } }
       else if (badge) { badge.className = 'badge'; badge.title = ''; SHL.set(badge, 'Not started', 'لسه'); }
     });
-    var host = nodes[target - 1];
-    if (host && mk) { (host.querySelector('.lec-files') || host).appendChild(mk); mk.hidden = false; }
+    nodes.forEach(function(n, i){
+      var b = n.querySelector('.rowmk');
+      if (!b) return;
+      var done = !!d[groups[i].a];
+      b.disabled = false;
+      b.classList.toggle('on', done);
+      b.setAttribute('aria-pressed', done ? 'true' : 'false');
+      SHL.set(b, done ? 'Completed' : 'Mark complete', done ? 'خلصتها' : 'خلّصتها');
+    });
+    if (mk) mk.hidden = true;
     var g = groups[target - 1];
     var isDone = !!(g && d[g.a]);
     btn.disabled = isDone;
@@ -352,6 +361,19 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
       ? ('خلّصت ' + toArabicNumStr(doneLectures) + ' من ' + toArabicNumStr(totalLectures) + ' محاضرة')
       : ('لسه ما بدأتش من ' + toArabicNumStr(totalLectures) + ' محاضرة');
     paintSide(doneLectures, groups[nextIdx ? nextIdx - 1 : null]);
+  }
+
+  /* one row, one lecture, one mark: any lecture can be ticked where it sits */
+  function toggleRow(label, node){
+    var g = groups.filter(function(x){ return String(x.label) === String(label); })[0];
+    if (!g || !window.SH) return;
+    var wasDone = !!(lastDone && lastDone[g.a]);
+    var b = node.querySelector('.rowmk');
+    if (b) { b.disabled = true; SHL.set(b, wasDone ? 'Undoing…' : 'Saving…', wasDone ? 'بيتشال…' : 'بيتحفظ…'); }
+    window.SH.setProgress('prog.' + SID + '.lecture' + g.a, !wasDone)
+      .then(function(){ return window.SH.getProgress(); })
+      .then(function(p2){ paint(p2); })
+      .catch(function(){ paint(progress); });
   }
 
   btn.addEventListener('click', function(){

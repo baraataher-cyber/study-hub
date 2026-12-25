@@ -32,7 +32,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=Alexandria:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261226b">
+<link rel="stylesheet" href="styles.css?v=20261226c">
+<style>
+/* on a laptop the page was 830px of 1280 and the exam card sat empty inside it */
+@media (min-width:1100px){.wrap{max-width:1040px}}
+</style>
 <script src="icons.js?v=20261220n"></script>
 <script src="lang.js?v=20261224a"></script>
 </head>
@@ -226,7 +230,7 @@
       <button id="askgo" class="btn btn-p" type="button"><span class="en">Ask</span><span class="ar" lang="ar" dir="rtl">اسأل</span></button>
     </div>
     <div class="chips" id="ask-examples">
-      <button class="chip" type="button" data-q="Where is the ARP practical?"><span class="en">Where is the ARP practical?</span><span class="ar" lang="ar" dir="rtl">فين عملي الـ ARP؟</span></button>
+      <button class="chip" type="button" data-q="Where is the ARP practical?"><span class="en">Where is the ARP practical?</span><span class="ar" lang="ar" dir="rtl">فين عملي الـ <bdi>ARP</bdi>؟</span></button>
       <button class="chip" type="button" data-q="Which file explains normalisation?"><span class="en">Which file explains normalisation?</span><span class="ar" lang="ar" dir="rtl">أنهي ملف بيشرح التطبيع؟</span></button>
       <button class="chip" type="button" data-q="What is in the OS practical?"><span class="en">What is in the OS practical?</span><span class="ar" lang="ar" dir="rtl">العملي في نظم التشغيل فيه إيه؟</span></button>
     </div>
@@ -450,12 +454,16 @@
     if (tgt) {
       var need = Math.max(0, TOTAL - done);
       var per = daysLeft > 0 ? Math.ceil(need / daysLeft) : need;
+      /* a plan is only worth printing if a person can keep it: three lectures a day
+         is the ceiling, and when the maths needs more than that the line says so
+         instead of handing him a number nobody can hit */
+      var CAP = 3, shown = Math.min(per, CAP), over = per > CAP;
       var enT = need === 0
         ? 'all lectures done'
-        : (per <= 1 ? 'one lecture a day' : per + ' lectures a day') + ' · ' + daysLeft + ' days left';
+        : (shown <= 1 ? 'one lecture a day' : shown + ' lectures a day') + ' · ' + daysLeft + ' days left' + (over ? ' · the rest needs more time than that' : '');
       var arT = need === 0
         ? 'كل المحاضرات خلصت'
-        : (per <= 1 ? 'محاضرة كل يوم' : SHL.count(per, 'lec') + ' كل يوم') + ' · فاضل ' + SHL.count(daysLeft, 'day', true);
+        : (shown <= 1 ? 'محاضرة كل يوم' : SHL.count(shown, 'lec') + ' كل يوم') + ' · فاضل ' + SHL.count(daysLeft, 'day', true) + (over ? ' · والباقي محتاج وقت أطول' : '');
       SHL.set(tgt, enT, arT);
     }
   }

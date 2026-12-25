@@ -2,12 +2,12 @@
 *{box-sizing:border-box}
 :root{
   --paper:#EFF2EB; --card:#FFFFFF; --card2:#E9EDE3; --card3:#E9EDE3; --inset:#E4E9DD;
-  --line:#D5DCCC; --line2:#E3E8DA;
+  --line:#C9D2BE; --line2:#E3E8DA;
   --ink:#1F2A24; --ink2:#41544A; --muted:#4A5A50; --faint:#54655B;
   --green:#3B5B4B; --green2:#2E4A3C; --gsoft:#E2EAD9; --gline:#C3D0BA;
   --tan:#8A5C27; --tan-fill:#C8A878; --tan-soft:#E7D6BC; --warn:#8A5E22; --bad:#A6382F;
   --shadow:0 1px 2px rgba(24,32,26,.07);
-  --sans:"DM Sans","Alexandria",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --sans:"Alexandria","DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --r:12px; --rs:8px;
   /* 8pt spacing scale (4 is the half step) */
@@ -842,6 +842,7 @@ html[data-theme=dark] .wel-go{color:#10201A}
 .ex-tag{font-size:10px;color:var(--faint);line-height:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .nav-item .sn{display:flex;flex-direction:column;gap:var(--s1);min-width:0;flex:1}
 .nav-item .sn>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[lang="en"] .nav-item .sn>span:first-child,html[dir="ltr"] .nav-item .sn>span:first-child{white-space:normal;overflow:visible;line-height:1.25;font-size:12.5px}
 .pm-name{display:flex;flex-direction:column;gap:var(--s1);min-width:0}
 .ex-line{margin:var(--s2) 0 0}
 .ex-line .ex-tag{font-size:11px;color:var(--muted);display:inline-flex;align-items:center;gap:var(--s1)}
