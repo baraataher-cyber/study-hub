@@ -54,7 +54,6 @@ try {
     <div class="ow-tabs" role="tablist" aria-label="أقسام الإدارة">
       <button type="button" role="tab" id="tabStudents" class="ow-tab" aria-controls="viewStudents" aria-selected="true">الطلاب <span class="ow-tab-n" id="tabStudentsN"></span></button>
       <button type="button" role="tab" id="tabIdeas" class="ow-tab" aria-controls="viewIdeas" aria-selected="false">الاقتراحات <span class="ow-tab-n" id="tabIdeasN"></span></button>
-      <button type="button" role="tab" id="tabSeats" class="ow-tab" aria-controls="viewSeats" aria-selected="false">الجلوس</button>
       <button type="button" role="tab" id="tabLive" class="ow-tab" aria-controls="viewLive" aria-selected="false">لايف <span class="ow-tab-n" id="tabLiveN"></span></button>
     </div>
 
@@ -89,18 +88,6 @@ try {
       </div>
       <ul id="ideas" class="ow-rows ow-ideas" hidden></ul>
       <p id="ideasEmpty" class="ow-empty" role="status" hidden><img class="face-i" src="faces/thinking.png" alt="" width="28" height="28" loading="lazy" decoding="async">مفيش اقتراحات لسه.</p>
-    </section>
-
-    <section id="viewSeats" role="tabpanel" aria-labelledby="tabSeats" tabindex="0" hidden>
-      <div class="ow-bar">
-        <div class="ow-search">
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4.5 4.5"/></svg>
-          <input id="seatSearch" type="search" dir="auto" autocomplete="off" aria-label="ابحث باسم طالب في كشوف الجلوس" placeholder="اسم الطالب في الكشوف">
-        </div>
-      </div>
-      <div id="seatSummary" class="ow-seat-summary"></div>
-      <ul id="seatResults" class="ow-rows" hidden></ul>
-      <p id="seatEmpty" class="ow-empty" role="status" hidden></p>
     </section>
 
     <section id="viewLive" role="tabpanel" aria-labelledby="tabLive" tabindex="0" hidden>
@@ -149,9 +136,8 @@ try {
 
 <script src="firebase-config.js?v=26"></script>
 <script src="auth.js?v=45"></script>
-<script src="lists.js?v=28"></script>
 <script src="mark.js?v=1"></script>
-<script src="owner.js?v=12"></script>
+<script src="owner.js?v=13"></script>
 <script src="notice.js?v=4" defer></script>
 </body>
 </html>

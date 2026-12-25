@@ -8,7 +8,7 @@
   const week = 7 * 24 * 60 * 60 * 1000;
   const LEVELS = [0, 80, 200, 380, 620, 920, 1280, 1700, 2180, 2720];
   let uid = null, rows = [], xpById = {}, fetchedAt = null, serial = 0, loading = false, filter = 'all';
-  let picked = null, deleting = false, tab = 'students', ideas = [], ideasAt = 0, seatsTried = false;
+  let picked = null, deleting = false, tab = 'students', ideas = [], ideasAt = 0;
   let store;
   const studentDialog = el('student'), confirmDialog = el('confirm');
 
@@ -52,15 +52,13 @@
 
   /* ---------- tabs ---------- */
   function setTab(name) {
-    tab = name;
-    [['Students','students'], ['Ideas','ideas'], ['Seats','seats'], ['Live','live']].forEach(([id, key]) => {
+    tab = name; [['Students','students'], ['Ideas','ideas'], ['Live','live']].forEach(([id, key]) => {
       const btn = el('tab' + id), view = el('view' + id);
       const on = key === name;
       if (btn) btn.setAttribute('aria-selected', String(on));
       if (view) view.hidden = !on;
     });
     if (name === 'ideas') loadIdeas();
-    if (name === 'seats') loadSeats();
     if (name === 'live') { renderLive(); startLive(); } else { stopLive(); }
   }
   function bindTab(id, name) {
@@ -70,7 +68,7 @@
     btn.addEventListener('keydown', e => {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
       e.preventDefault();
-      const order = ['students','ideas','seats','live'];
+      const order = ['students','ideas','live'];
       const i = order.indexOf(tab), step = (e.key === 'ArrowRight' ? 1 : -1) * (document.documentElement.dir === 'rtl' ? -1 : 1);
       const next = order[(i + step + order.length) % order.length];
       setTab(next);
@@ -357,88 +355,6 @@
   }
   const ideasBtn = el('ideasRefresh');
   if (ideasBtn) ideasBtn.onclick = () => { ideasBtn.disabled = true; loadIdeas().then(() => { ideasBtn.disabled = false; }); };
-
-  /* ---------- seating ---------- */
-  const AR_MAP = { 'أ':'ا','إ':'ا','آ':'ا','ٱ':'ا','ى':'ي','ة':'ه','ؤ':'و','ئ':'ي' };
-  const LATIN = { ahmed:'ahmad', ahmad:'ahmad', mohamed:'mohamed', mohammed:'mohamed', muhammad:'mohamed', mohamad:'mohamed',
-    mahmoud:'mahmoud', mahmood:'mahmoud', youssef:'youssef', yousef:'youssef', yusuf:'youssef', yossef:'youssef',
-    omar:'omar', amr:'amr', hassan:'hassan', hasan:'hassan', hussein:'hussein', hussien:'hussein', ebrahim:'ibrahim', ibrahim:'ibrahim',
-    mostafa:'mostafa', mustafa:'mostafa', sayed:'sayed', seif:'seif', khaled:'khaled', haled:'khaled', walid:'walid' };
-  function keyOf(v) {
-    let s = String(v == null ? '' : v).toLocaleLowerCase().replace(/[\u0640\u064B-\u065F\u0670]/g,'');
-    s = s.replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[ؤئ]/g,'و').replace(/[^\p{L}\p{N} ]/gu,' ').replace(/\s+/g,' ').trim();
-    return s.split(' ').map(w => LATIN[w] || w).join(' ');
-  }
-  function nameOf(v) {
-    if (!v) return '';
-    if (typeof v === 'string') return v;
-    return String(v.ar || v.en || '');
-  }
-  function seatLists() {
-    const out = [];
-    if (typeof EXAM_LISTS === 'undefined' || !EXAM_LISTS) return out;
-    Object.keys(EXAM_LISTS).forEach(k => {
-      const L = EXAM_LISTS[k] || {};
-      if (L && L.blocks) out.push({ key:k, name:nameOf(L.name) || k, date:nameOf(L.date), blocks:L.blocks });
-    });
-    return out;
-  }
-  function paintSeats() {
-    const lists = seatLists();
-    const summary = el('seatSummary'), results = el('seatResults'), empty = el('seatEmpty');
-    if (!summary) return;
-    if (!lists.length) {
-      summary.replaceChildren();
-      results.hidden = true;
-      empty.hidden = false;
-      empty.textContent = (typeof MNU_SEATS_STATE !== 'undefined' && MNU_SEATS_STATE === 'error') ? 'الكشوف ما اتحمّلتش. جرّب تحديث الصفحة.' : 'بجيب الكشوف…';
-      return;
-    }
-    empty.hidden = true;
-    summary.replaceChildren(...lists.map(L => {
-      const total = L.blocks.reduce((n,b) => n + ((b.s && b.s.length) || 0), 0);
-      const box = make('div','ow-seat-list');
-      const h = make('div','ow-seat-h');
-      h.append(make('span','',L.name), make('span','ow-seat-t', number.format(total) + ' اسم'));
-      box.append(h);
-      if (L.date) box.append(make('span','ow-seat-date', L.date));
-      const labs = make('div','ow-seat-labs');
-      L.blocks.forEach(b => labs.append(make('span','ow-seat-lab', 'معمل ' + b.lab + ' · ' + number.format((b.s && b.s.length) || 0))));
-      box.append(labs);
-      return box;
-    }));
-    const q = keyOf(el('seatSearch').value);
-    if (!q || q.length < 2) { results.hidden = true; results.replaceChildren(); return; }
-    const words = q.split(' ');
-    const found = [];
-    lists.forEach(L => L.blocks.forEach(b => (b.s || []).forEach(row => {
-      const nk = keyOf(row[0]);
-      if (!words.every(w => nk.includes(w))) return;
-      found.push({ name:row[0], exam:L.name, lab:b.lab, start:b.start || '', seat:row[1] });
-    })));
-    found.sort((a,b) => String(a.name).localeCompare(String(b.name),'ar-EG'));
-    results.replaceChildren(...found.slice(0, 60).map(r => {
-      const li = make('li','ow-row');
-      const main = make('span','ow-seat-res');
-      main.append(make('bdi','',r.name), make('span','',r.exam + ' · معمل ' + r.lab + (r.start ? ' · ' + r.start : '')));
-      const seat = make('span','ow-seat-num', 'رقم ' + r.seat);
-      li.append(main, seat);
-      return li;
-    }));
-    results.hidden = !found.length;
-    if (!found.length) { empty.hidden = false; empty.textContent = 'مفيش اسم مطابق في الكشوف. جرّب كلمة أقصر.'; }
-    else empty.hidden = true;
-  }
-  function loadSeats() {
-    if (!el('seatSummary')) return;
-    paintSeats();
-    if (seatsTried) return;
-    seatsTried = true;
-    if (typeof mnuLoadSeats === 'function' && !(typeof mnuHasSeats === 'function' && mnuHasSeats())) {
-      Promise.resolve(mnuLoadSeats()).then(paintSeats).catch(() => paintSeats());
-    }
-  }
-  if (el('seatSearch')) el('seatSearch').oninput = paintSeats;
 
   /* ---------- account ---------- */
   function syncAccount() {

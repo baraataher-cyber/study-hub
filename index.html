@@ -141,12 +141,6 @@
     <div class="fine"><span class="en">The plan under it spreads the lectures over the days left.</span> <span class="ar" lang="ar" dir="rtl">الخطة تحت بتوزّع المحاضرات على الأيام الباقية.</span></div>
   </div>
 
-    <div class="findme" id="findme">
-      <label for="fname" style="display:block;font-size:13px;line-height:24px"><span class="en">Find your place on the list</span><span class="ar" lang="ar" dir="rtl" style="display:block">دوّر على اسمك في الكشف</span></label>
-      <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
-        <input id="fname" type="text" autocomplete="off" placeholder="Your full name as printed" data-ph-en="Your full name as printed" data-ph-ar="اسمك زي ما هو مكتوب في الكشف" style="flex:1 1 240px;height:40px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:14px">
-        <button id="fgo" class="btn" type="button" style="height:40px"><span class="en">Find</span><span class="ar" lang="ar" dir="rtl">دوّر</span></button>
-      </div>
       <div id="fout" role="status" aria-live="polite" style="margin-top:12px;font-size:13.5px;line-height:24px"></div>
       <p style="margin:8px 0 0;font-size:12.5px;line-height:24px"><span class="en">If your name is not found, ask your section rep rather than guessing.</span><span class="ar" lang="ar" dir="rtl" style="display:block">لو اسمك مش موجود، اسأل ممثل السكشن بدل ما تخمّن.</span></p>
     </div>
@@ -580,62 +574,6 @@
 <script src="app.js?v=20261220g"></script>
 <script src="assistant.js?v=20261220d"></script>
 
-<script>
-(function(){
-  var input=document.getElementById('fname'), btn=document.getElementById('fgo'), out=document.getElementById('fout');
-  if(!input) return;
-  var API='https://firestore.googleapis.com/v1/projects/study-hub-batch/databases/%28default%29/documents/roster/';
-  function norm(x){
-    x=x.replace(/[\u064B-\u0652\u0640]/g,'');
-    x=x.replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647');
-    return x.replace(/\s+/g,' ').trim();
-  }
-  function line(en, ar, d){
-    return '<div style="margin-bottom:8px"><b><span class="en">'+en+'</span><span class="ar" lang="ar" dir="rtl">'+ar+'</span></b>'+
-      ' · <span class="en">Lab '+d.lab+' · '+d.time+' · No. '+d.number+'</span>'+
-      '<span class="ar" lang="ar" dir="rtl">معمل '+SHL.num(d.lab)+' · '+d.time+' · رقم '+SHL.num(d.number)+'</span>'+
-      '<div style="color:var(--ink-2)">'+d.name+'</div></div>';
-  }
-  async function get(key){
-    var r=await fetch(API+encodeURIComponent(key)+'?key=AIzaSyBy6JVRSMCg57Ir1Ldl6Q4cK6WFDfTjXYs');
-    if(r.status===404) return null;
-    if(!r.ok) throw new Error('http '+r.status);
-    var j=await r.json(), f=j.fields;
-    return {name:f.name.stringValue,lab:f.lab.stringValue||'',time:f.time.stringValue||'',number:f.number.integerValue,
-            matches:(f.matches&&f.matches.integerValue)?parseInt(f.matches.integerValue,10):1};
-  }
-  btn.addEventListener('click', async function(){
-    var name=norm(input.value);
-    if(name.length<6||name.split(' ').length<2){ SHL.set(out,'Type at least two names from your full name','اكتب اسمين على الأقل من اسمك'); return; }
-    btn.disabled=true; SHL.set(out,'Looking…','بيدوّر');
-    try{
-      var net=await get(name+'__network'), db=await get(name+'__database');
-      var amb=[];
-      if(net && net.matches>1){ amb.push('Computer Network'); net=null; }
-      if(db && db.matches>1){ amb.push('Database'); db=null; }
-      if(!net && !db){
-        out.innerHTML = amb.length
-          ? '<span class="en"><b>More than one student has that name.</b> Type your full name as it is printed.</span><span class="ar" lang="ar" dir="rtl">أكتر من طالب ليه نفس الاسم، اكتب اسمك كامل زي الكشف.</span>'
-          : '<span class="en"><b>Not found.</b> Check the spelling.</span><span class="ar" lang="ar" dir="rtl">مش لاقيين الاسم، راجع الكتابة.</span>';
-      } else {
-        out.innerHTML=(net?line('Computer Network · 21 Dec','شبكات الحاسب · ٢١ ديسمبر', net):'')+(db?line('Database · 22 Dec','قواعد البيانات · ٢٢ ديسمبر', db):'');
-        if(amb.length){
-          out.innerHTML += '<div style="margin-top:6px;color:var(--ink-2)"><span class="en">Your '+amb.join(' and ')+' row needs your full name.</span><span class="ar" lang="ar" dir="rtl">صف '+amb.join(' و')+' محتاج اسمك كامل.</span></div>';
-        }
-        if(window.SH){
-          window.SH.getProgress().then(function(p){
-            var all=(p&&p.examPlace)||{};
-            if(net) all.network={lab:net.lab,time:net.time,number:net.number};
-            if(db) all.database={lab:db.lab,time:db.time,number:db.number};
-            return window.SH.setProgress('examPlace', all);
-          }).catch(function(){});
-        }
-      }
-    }catch(e){ SHL.set(out,'Lookup failed, try again','البحث فشل، جرّب تاني'); }
-    btn.disabled=false;
-  });
-})();
-</script>
 
 <script>
 (function(){

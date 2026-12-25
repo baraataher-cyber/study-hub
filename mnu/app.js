@@ -4,7 +4,7 @@
 
   /* ---------- state ---------- */
   var LS = "mnu-hub-v1";
-  var st = { theme: "light", lang: "ar", route: "home", concept: 0, model: "m8", step: 0, tab: "practical", wk: 0, wkDay: "", labTab: "html", done: { m8: [false, false, false], m9: [false, false, false] }, lab: null, marks: {}, marksDirty: {}, lastMark: null, chatOpen: false, chat: [], whoQuery: "", whoPick: null, labLang: "", labCodes: {}, lastSubject: "", runOut: null, chatTyping: false, chatSeen: false };
+  var st = { theme: "light", lang: "ar", route: "home", concept: 0, model: "m8", step: 0, tab: "practical", wk: 0, wkDay: "", labTab: "html", done: { m8: [false, false, false], m9: [false, false, false] }, lab: null, marks: {}, marksDirty: {}, lastMark: null, chatOpen: false, chat: [], whoQuery: "", labLang: "", labCodes: {}, lastSubject: "", runOut: null, chatTyping: false, chatSeen: false };
   try { var saved = JSON.parse(localStorage.getItem(LS) || "{}"); Object.keys(saved).forEach(function (k) { st[k] = saved[k]; }); } catch (e) {}
   /* the ask panel never opens itself: it was restored open on every visit once it
      had been opened once, and on a phone it then covered the card underneath */
@@ -941,9 +941,7 @@
     return '<h1 class="h">' + (ar ? "جدول الامتحانات" : "Exam schedule") + "</h1>" +
       '<p class="sub">' + (ar ? "مواعيد العملي والنهائي، مع عدّاد مباشر بتوقيت القاهرة." : "Practical and final dates, with a live countdown in Cairo time.") + "</p>" +
       strip + '<div class="tabs"><button class="tab' + (st.tab === "practical" ? " on" : "") + '" data-tab="practical">' + (ar ? "العملي" : "Practicals") + '<span class="pill">' + D.exams.practical.length + '</span></button><button class="tab' + (st.tab === "final" ? " on" : "") + '" data-tab="final">' + (ar ? "النهائي" : "Finals") + '<span class="pill">' + D.exams.final.length + "</span></button></div>" +
-      (signedIn() ? whoCard(ar) : "") +
-      '<div class="list-surface exam-grid">' + cards + "</div>" +
-      (signedIn() ? "" : whoCard(ar));
+      '<div class="list-surface exam-grid">' + cards + "</div>";
   }
 
   function viewModels() {
@@ -1051,11 +1049,6 @@
   }
   /* the seating list is for a sitting he has not sat yet: it goes away once every
      OS practical on the schedule is behind him, and comes back if another is added */
-  function osSeatLive() {
-    return D.exams.practical.some(function (e) {
-      return subjForExam(e) === "os" && examEndMs(e, committeeFor(e)) > Date.now();
-    });
-  }
   /* before the paper: the day-word card and the brief. After it: one quiet card
      that says it is done and points at the final. */
   function osFocusCards(ar) {
@@ -1215,11 +1208,6 @@
         "<b>" + (ar ? "الشفوي — 84 سؤال بالتوضيح" : "The oral — 84 questions with explanations") + "</b>" +
         '<span class="bl-topics">Threads · CPU Scheduling · Process Synchronization</span>' +
         '<span class="bl-go">' + (ar ? "ذاكر الأسئلة ↗" : "Practise the questions ↗") + "</span></a>" : "") +
-      (s.id === "os" && osSeatLive() ? '<a class="card bank-link seat-link" href="/study-hub/mnu/files/os/os-practical-seating.html?v=2">' +
-        '<span class="bl-k">' + (ar ? "كشف الجلوس" : "SEATING") + "</span>" +
-        "<b>" + (ar ? "دور على اسمك في كشف العملي — 20 معمل" : "Find your seat in the practical list — 20 labs") + "</b>" +
-        '<span class="bl-topics">Lab 5-8 · 9:00 to 3:30 · 23 Dec</span>' +
-        '<span class="bl-go">' + (ar ? "افتح الكشف ↗" : "Open the list ↗") + "</span></a>" : "") +
       '<div class="section-head"><h2>' + (ar ? "السكاشن" : "SECTIONS") + "</h2></div>" + secBlock +
       extrasBlock;
   }
@@ -1331,283 +1319,9 @@
   }
   function hasLatin(s) { return /[a-z]/i.test(s); }
   function hasArabic(s) { return /[\u0621-\u064A]/.test(s); }
-  // Compare whole name parts, not substrings. An explicit alias cannot collide
-  // with an unrelated name just because their vowel-free keys look alike.
-  var LATIN_NAME_ALIASES = Object.create(null);
-  [
-    "أحمد|ahmed|ahmad",
-    "محمد|mohamed|mohammed|mohammad|mohamad|muhammad|muhammed|muhamed|m7md",
-    "محمود|mahmoud|mahmood|mahmud|mehmoud",
-    "يوسف|youssef|yousuf|yousef|yusuf|yusef|youssif|yosef|yousseph",
-    "ثروت|tharwat|sarwat|tharwet|sarwet|tharwath",
-    "علي|ali|aly|3ali|3aly",
-    "عمر|omar|umar|3omar",
-    "عمرو|amr|amro|3amr|3amro",
-    "مصطفى|mostafa|mustafa|moustafa",
-    "إبراهيم|ibrahim|ebrahim|ibraheem",
-    "خالد|khaled|khalid|5aled",
-    "حسن|hassan|hasan",
-    "حسين|hussein|hussain|husain|husein",
-    "حسام|hossam|hussam|hosam|husam",
-    "هشام|hesham|hisham",
-    "يحيى|yehia|yehya|yahya",
-    "أسامة|osama|usama|oussama",
-    "إسماعيل|ismail|ismael|esmail",
-    "براء|baraa|bara|baraah",
-    "طاهر|taher|tahir",
-    "أيمن|ayman|aiman|aimen|aymen",
-    "إيمان|eman|iman|eiman",
-    "فاطمة|fatma|fatima|fatmah",
-    "شريف|sherif|sharif|shareef",
-    "آلاء|alaa|ala'a|alaa'",
-    "آية|aya|ayah|aaya",
-    "مريم|mariam|maryam|meryem",
-    "نور|nour|noor|nur",
-    "عبد الله|عبدالله|abdallah|abdullah|abdellah|abd allah|abd el lah",
-    "عبد الرحمن|عبدالرحمن|abdulrahman|abdurrahman|abdelrahman|abd el rahman|abd al rahman",
-    "عبد الغني|عبدالغني|abdelghani|abdelghany|abdulghani|abd el ghani|abd el ghany",
-    "عبد العزيز|عبدالعزيز|abdelaziz|abdulaziz|abdelazeez|abd el aziz|abd al aziz"
-  ].forEach(function (group, i) {
-    group.split("|").forEach(function (v) { LATIN_NAME_ALIASES[normAr(v.replace(/['’]/g, ""))] = "@" + i; });
-  });
-  function latinNameKeys(name) {
-    var words = normAr(String(name).replace(/['’]/g, "")).split(" ").filter(function (w) { return w && !/^[0-9]+$/.test(w); });
-    if (words.length > 12) return [];
-    var keys = [];
-    for (var i = 0; i < words.length; i++) {
-      var length = Math.min(3, words.length - i);
-      for (; length > 0; length--) {
-        var alias = LATIN_NAME_ALIASES[words.slice(i, i + length).join(" ")];
-        if (alias) { keys.push(alias); i += length - 1; break; }
-      }
-      if (!length) keys.push(soundKey(words[i]));
-    }
-    return keys;
-  }
-  function latinScore(query, name) {
-    if (!query.length || query.some(function (k) { return k.length < 2; })) return 0;
-    var words = latinNameKeys(name);
-    var next = 0, first = -1, last = -1;
-    for (var i = 0; i < words.length && next < query.length; i++) {
-      if (words[i] === query[next]) { if (first < 0) first = i; last = i; next++; }
-    }
-    if (next !== query.length) return 0;
-    if (query.length === words.length) return 1;
-    if (first === 0 && last === query.length - 1) return 0.97;
-    if (first === 0) return 0.94;
-    if (last - first + 1 === query.length) return 0.92;
-    return 0.9;
-  }
-  function nameTokens(s) {
-    return normAr(s).split(" ").filter(function (t) { return t && !/^[0-9]+$/.test(t); });
-  }
-  function hasLists() { return signedIn() && typeof mnuHasSeats === "function" && mnuHasSeats(); }
-  var seatsUid = null;
-  var seatsRequest = null;
-  function repaintSeats() {
-    if (st.route !== "exams") return;
-    var scroll = window.scrollY;
-    render();
-    window.scrollTo(0, scroll);
-  }
-  function ensureSeats() {
-    if (!signedIn() || typeof mnuLoadSeats !== "function" || MNU_SEATS_STATE !== "idle") return;
-    var request = mnuLoadSeats();
-    seatsRequest = request;
-    request.then(function () {
-      if (seatsRequest !== request || !signedIn()) return;
-      seatsRequest = null;
-      repaintSeats();
-    });
-  }
-  window.MNU_SEATS_AUTH_CHANGED = function (uid) {
-    if (uid === seatsUid) return;
-    seatsUid = uid;
-    seatsRequest = null;
-    st.whoQuery = "";
-    st.whoPick = null;
-    if (typeof mnuClearSeats === "function") mnuClearSeats();
-    repaintSeats();
-    ensureSeats();
-  };
-  function searchLists(q) {
-    if (!hasLists()) return [];
-    var toks = nameTokens(q);
-    var qLatin = hasLatin(q) && !hasArabic(q);
-    var qKeys = qLatin ? latinNameKeys(q) : null;
-    if (!toks.length && !qKeys) return [];
-    var byId = {};
-    Object.keys(EXAM_LISTS).forEach(function (k) {
-      var L2 = EXAM_LISTS[k];
-      L2.blocks.forEach(function (b) {
-        b.s.forEach(function (row) {
-          var score;
-          if (qLatin) { score = latinScore(qKeys, row[0]); }
-          else {
-            var nm = normAr(row[0]);
-            var nt = nm.split(" ");
-            var hit = 0;
-            toks.forEach(function (t) {
-              var found = nm.indexOf(t) > -1 || nt.some(function (w) { return w.indexOf(t) === 0 && t.length >= 3; });
-              if (found) hit++;
-            });
-            // every word of the query matches, or a strong majority does
-            // (a pasted row can carry a label or a seat number the name lacks)
-            var arabicScore = toks.length ? (hit === toks.length || (hit >= 2 && hit / toks.length >= 0.6) ? hit / toks.length : 0) : 0;
-            score = arabicScore;
-          }
-          if (!score) return;
-          var id = k + "|" + b.lab + "|" + b.start + "|" + row[1] + "|" + row[0];
-          if (byId[id] && byId[id].score >= score) return;
-          byId[id] = { key: k, examName: L2.name, date: L2.date, lab: b.lab, start: b.start, end: b.end, n: row[1], name: row[0], score: score };
-        });
-      });
-    });
-    var out = Object.keys(byId).map(function (id) { return byId[id]; });
-    out.sort(function (a, b) { return b.score - a.score || String(a.name).localeCompare(String(b.name)); });
-    return out;
-  }
-  /* ---------- seat lookup for the assistant: same matcher as the search box ---------- */
-  function seatStopWords() {
-    return ["فين", "فينه", "مقعدي", "مقعدى", "مقعد", "جلوس", "قاعه", "لجنه", "لجان", "كشف", "كشوف", "رقم", "بتاعي", "بتاعى", "انا", "اسمي", "اسمى", "اسم",
-      "my", "seat", "sitting", "where", "is", "are", "the", "committee", "list", "lists", "in", "of", "and", "exam", "امتحان", "الامتحان", "امتحانات"];
-  }
-  function seatIntent(s) { return /(مقعد|جلوس|قاعه|لجنه|لجان|كشف|كشوف|seat|sitting|committee)/.test(s); }
-  function seatTimeIntent(s) { return /(امتي|امتى|متي|وقت|ساعه|يوم|when|time|date|day)/.test(s); }
-  function nameFromQuestion(q) {
-    var stop = seatStopWords();
-    return normAr(q).split(/\s+/).filter(function (t) {
-      return t && t.length > 1 && stop.indexOf(t) === -1 && !/^[0-9]+$/.test(t);
-    }).join(" ").trim();
-  }
-  /* The seating sheets write his name in full; the profile keeps the short one.
-     This one alias answers for his own row only — no other student's matching changes. */
-  var OWN_SHEET_NAME = "براء طاهر فاروق حسن عبد الغنى";
-  function profileNames() {
-    var out = [];
-    try {
-      if (window.MNUAUTH && typeof window.MNUAUTH.user === "function" && window.MNUAUTH.user()) {
-        var p = (window.MNUAUTH.profile ? window.MNUAUTH.profile() : null) || {};
-        if (p.nameAr) out.push(String(p.nameAr));
-        if (p.nameEn) out.push(String(p.nameEn));
-        if (!out.length && window.MNUAUTH.name) { var nm = String(window.MNUAUTH.name("ar") || ""); if (nm) out.push(nm); }
-      }
-    } catch (e) {}
-    if (out.length && out.indexOf(OWN_SHEET_NAME) === -1) out.push(OWN_SHEET_NAME);
-    return out;
-  }
-  /* Is the question about him? Empty means «my seat»; otherwise the name asked for
-     has to be his own name or the start of it. Another student's name is not his. */
-  function askedIsMe(asked) {
-    if (!asked) return true;
-    var q = normAr(asked);
-    if (!q) return true;
-    return profileNames().some(function (n) {
-      var nm = normAr(n);
-      return !!nm && (nm.indexOf(q) === 0 || q.indexOf(nm) === 0);
-    });
-  }
-  function seatRowsFor(q) {
-    var asked = nameFromQuestion(q);
-    var names = [];
-    if (asked) names.push(asked);
-    /* His own names, profile and sheet, answer only when the question is about him:
-       a name he typed about someone else gets that person's rows and nothing of his. */
-    if (profileNames().length && (!asked || asked.split(" ").length < 2) && askedIsMe(asked)) {
-      names = names.concat(profileNames());
-    }
-    var seen = {}, rows = [];
-    names.forEach(function (nm) {
-      searchLists(nm).forEach(function (r) {
-        var id = r.key + "|" + r.lab + "|" + r.start + "|" + r.n + "|" + r.name;
-        var rank = nameRank(r.name, nm);
-        if (seen[id] !== undefined) {
-          if (rank < rows[seen[id]].rank) rows[seen[id]].rank = rank;
-          return;
-        }
-        seen[id] = rows.length;
-        r.rank = rank;
-        rows.push(r);
-      });
-    });
-    rows.sort(function (a, b) { return a.rank - b.rank || b.score - a.score || String(a.name).localeCompare(String(b.name)); });
-    return { asked: asked, names: names, rows: rows };
-  }
-  /* how well a list name answers the query: 0 exact, 1 starts with it, 2 has the
-     words inside it, 3 only a loose substring (ابراء for براء is a different person). */
-  function nameRank(name, q) {
-    if (hasLatin(q) && !hasArabic(q)) {
-      var score = latinScore(latinNameKeys(q), name);
-      return score === 1 ? 0 : score >= 0.94 ? 1 : score ? 2 : 9;
-    }
-    var nm = normAr(name), qq = normAr(q);
-    if (!qq) return 9;
-    if (nm === qq) return 0;
-    var toks = nm.split(" "), qt = qq.split(" ");
-    var starts = qt.every(function (t, i) { return toks[i] === t; });
-    if (starts) return 1;
-    if (qt.length === 1) {
-      if (toks[0] === qt[0]) return 1;
-      if (toks.indexOf(qt[0]) > -1) return 2;
-      return 3;
-    }
-    var inside = qt.every(function (t) { return toks.indexOf(t) > -1; });
-    return inside ? 2 : 3;
-  }
-  function seatLine(r) {
-    var ar = L() === "ar";
-    return (ar ? "كشف " : "") + T(r.examName) + (ar ? " · معمل " : " · Lab ") + r.lab + " · " + r.start +
-      (ar ? " · رقم " : " · seat ") + r.n + (ar ? " · الاسم في الكشف: " : " · name in the list: ") + r.name;
-  }
-  function seatAnswer(q) {
-    if (!hasLists()) {
-      var sq0 = normAr(q);
-      if (signedIn() && seatIntent(sq0) && !seatTimeIntent(sq0)) {
-        ensureSeats();
-        return { t: { en: "I'm loading the seating lists — ask me again in a second.", ar: "بجيب الكشوف دلوقتي — اسألني تاني بعد ثانية." }, acts: [] };
-      }
-      return null;
-    }
-    var s = normAr(q);
-    if (!seatIntent(s) || seatTimeIntent(s)) return null;
-    var res = seatRowsFor(q);
-    var ar = L() === "ar";
-    var openExams = { label: ar ? "افتح جدول الامتحانات" : "Open the exam schedule", route: "exams" };
-    if (!res.rows.length) {
-      return {
-        t: {
-          en: "No name in the seating lists matches " + (res.asked ? "\u00ab" + res.asked + "\u00bb" : "your account name") + ". Try it the way it is written in the list, or search on the exam page.",
-          ar: "مفيش اسم في الكشوف بيطابق " + (res.asked ? "\u00ab" + res.asked + "\u00bb" : "الاسم اللي على حسابك") + ". جرّبه زي ما هو مكتوب في الكشف، أو دوّر من صفحة الامتحانات."
-        },
-        acts: [openExams]
-      };
-    }
-    if (res.rows.length === 1) {
-      return {
-        t: { en: "Found it: " + seatLine(res.rows[0]) + ".", ar: "لقيتك: " + seatLine(res.rows[0]) + "." },
-        acts: [openExams]
-      };
-    }
-    var best = res.rows.filter(function (r) { return r.rank === res.rows[0].rank; });
-    var shown = best.length ? best : res.rows;
-    var top = shown.slice(0, 5).map(function (r) { return "\u2022 " + seatLine(r); }).join("\n");
-    return {
-      t: {
-        en: shown.length + " rows match. Pick yours by lab and time:\n" + top + (shown.length > 5 ? "\n\u2026and " + (shown.length - 5) + " more." : ""),
-        ar: shown.length + " نتيجة بالاسم ده. اختار بتاعك بالمعمل والوقت:\n" + top + (shown.length > 5 ? "\nوفيه " + (shown.length - 5) + " كمان." : "")
-      },
-      acts: [openExams]
-    };
-  }
-
-  function myRows(listKey) {
-    if (!st.whoPick) return [];
-    return [st.whoPick].filter(function (r) { return !listKey || r.key === listKey; });
-  }
-  function committeeFor(e) {
-    if (!e || !e.listKey || !st.whoPick) return null;
-    return st.whoPick.key === e.listKey ? st.whoPick : null;
-  }
+  /* The seating lists are not on the site any more. An exam shows the time and
+     room the schedule itself carries, never a row picked out of a list. */
+  function committeeFor(e) { return null; }
   /* An exam runs until its end time, not until its start: at 09:05 the paper
      he is sitting is still his next exam, and only after it is over is it done.
      With no announced time it stays current until the end of its Cairo day. */
@@ -1628,105 +1342,6 @@
     var t = row && row.start ? hmEarly(row.start, row.end) : (e.date.slice(11, 16) || "09:00");
     return new Date(d + "T" + t + ":00+02:00");
   }
-  function listExams() {
-    return D.exams.practical.concat(D.exams.final).filter(function (e) { return e.listKey; });
-  }
-  /* only a list whose exam is still ahead can feed the countdown */
-  function examAhead(key) {
-    var all = D.exams.practical.concat(D.exams.final);
-    for (var i = 0; i < all.length; i++) {
-      if (all[i].listKey === key) return examWhen(all[i]) > Date.now();
-    }
-    return false;
-  }
-  function listCounts() {
-    var out = {};
-    if (!hasLists()) return out;
-    Object.keys(EXAM_LISTS).forEach(function (k) {
-      var n = 0, labs = {};
-      EXAM_LISTS[k].blocks.forEach(function (b) { n += b.s.length; labs[b.lab] = (labs[b.lab] || 0) + b.s.length; });
-      out[k] = { total: n, labs: labs };
-    });
-    return out;
-  }
-  function whoCard(ar) {
-    if (!signedIn()) {
-      return '<div class="card who">' +
-        '<div class="who-head"><span class="kicker">' + (ar ? "كشوف الامتحانات" : "SEATING LISTS") + '</span><h3>' + (ar ? "الكشوف للطلبة اللي مسجّلين دخول" : "The seating lists are for signed-in students") + "</h3></div>" +
-        '<div class="who-note">' + I.info + "<p>" + (ar ? "الكشوف فيها أسماء الطلبة، فمش منشورة على النت. سجّل دخولك بحسابك وشوف مقعدك. باقي الهَب — الجدول والمواد والملفات وخطة المذاكرة — شغّال من غير حساب." : "The lists hold students' names, so they are not public. Sign in with your account to see your seat. The rest of the hub — schedule, subjects, files and the study plan — works without an account.") + "</p></div>" +
-        '<button class="btn btn-primary btn-sm" id="whoSignIn">' + (ar ? "تسجيل الدخول" : "Sign in") + "</button>" +
-        "</div>";
-    }
-    if (!hasLists()) {
-      var failed = typeof MNU_SEATS_STATE !== "undefined" && MNU_SEATS_STATE === "error";
-      return '<div class="card who">' +
-        '<div class="who-head"><span class="kicker">' + (ar ? "كشوف الامتحانات" : "SEATING LISTS") + '</span><h3 aria-live="polite">' +
-        (failed ? (ar ? "الكشوف ما اتحمّلتش" : "Could not load the seating lists") : (ar ? "بجيب الكشوف…" : "Loading the lists…")) + "</h3></div>" +
-        (failed ? '<button class="btn btn-primary btn-sm" type="button" id="whoRetry">' + (ar ? "حاول تاني" : "Try again") + '</button>' : "") +
-        "</div>";
-    }
-    var q = st.whoQuery || "";
-    var rows = q ? searchLists(q) : [];
-    /* the account carries his name and the page greets him by it, so the list
-       marks the rows that are his: several students share the first name, and
-       one tap on the wrong card hands him someone else's lab and seat */
-    var myToks = (function () {
-      try {
-        var prof = (window.MNUAUTH && window.MNUAUTH.profile) ? (window.MNUAUTH.profile() || {}) : {};
-        var nm = String(prof.nameAr || prof.nameEn || "").trim();
-        if (!nm && window.MNUAUTH && window.MNUAUTH.name) nm = String(window.MNUAUTH.name("ar") || "").trim();
-        var t = normAr(nm).split(" ").filter(function (x) { return x.length >= 2; });
-        return t.length >= 2 ? t : [];
-      } catch (e) { return []; }
-    })();
-    function isMine(r) {
-      if (!myToks.length) return false;
-      var nm = normAr(r.name);
-      for (var i = 0; i < myToks.length; i++) if (nm.indexOf(myToks[i]) < 0) return false;
-      return true;
-    }
-    if (rows.length > 1 && myToks.length) {
-      rows = rows.slice().sort(function (x, y) { return (isMine(y) ? 1 : 0) - (isMine(x) ? 1 : 0); });
-    }
-    var out = "";
-    var CAP = hasLatin(q) && !hasArabic(q) ? 12 : 30;
-    if (q && rows.length) {
-      var shown = rows.slice(0, CAP);
-      out = (rows.length > 1 ? '<div class="who-hint">' + (ar ? "دي الأسماء اللي طلعت من الكشوف — اختار اللي مطابق لاسمك بالظبط." : "These are the names the lists returned — pick the one that matches your name exactly.") + "</div>" : "") +
-        (!myToks.length && rows.length > 1 ? '<div class="who-hint warn">' + (ar ? "في أكتر من طالب بنفس الاسم الأول. الكارت مش بيقول أنهي واحد أنت، فبص على الاسم الكامل قبل ما تختار." : "More than one student shares that first name. The cards cannot tell which one is you, so read the full name before picking.") + "</div>" : "") +
-        (rows.length > CAP ? '<div class="who-hint">' + (ar ? "ده أول " + CAP + " من " + rows.length + " اسم — كمّل اسمك عشان القايمة تقلّ." : "First " + CAP + " of " + rows.length + " names — add more of your name to narrow it.") + "</div>" : "") +
-        '<div class="who-out">' + shown.map(function (r) {
-        var picked = st.whoPick && st.whoPick.key === r.key && st.whoPick.n === r.n && st.whoPick.lab === r.lab && st.whoPick.start === r.start;
-        var mine = isMine(r);
-        return '<div class="who-row' + (picked ? " picked" : "") + (mine ? " mine" : "") + '">' +
-          (mine ? '<span class="who-mine">' + (ar ? "ده أنت" : "This is you") + "</span>" : (myToks.length ? '<span class="who-other">' + (ar ? "مش أنت" : "Not you") + "</span>" : "")) +
-          '<span class="who-lab">' + (ar ? "معمل " : "Lab ") + r.lab + "</span>" +
-          '<span class="who-num">' + (ar ? "رقم " : "No. ") + r.n + "</span>" +
-          '<span class="who-time">' + rangeText(r.start, r.end) + "</span>" +
-          '<span class="who-exam">' + T(r.examName) + " · " + r.date + "</span>" +
-          '<span class="who-name">' + esc(r.name) + "</span>" +
-          (examAhead(r.key) ? '<button class="who-use" data-pick="' + r.key + "|" + r.lab + "|" + r.start + "|" + r.n + '">' + (ar ? "استخدم الميعاد ده في العدّاد" : "Use this row's time in the countdown") + "</button>" : "") +
-          "</div>";
-      }).join("") + "</div>";
-    } else if (q) {
-      out = '<div class="who-note">' + faceImg("thinking") + I.info + "<p>" + (ar ? "الاسم ده مش موجود في الكشوف المنشورة. مش هخمّن لجنة ولا ميعاد." : "That name is not in the published lists. I will not guess a committee or a time.") + "</p></div>";
-    }
-    var missing = D.exams.practical.filter(function (e) { return !e.listKey; }).map(function (e) {
-      return '<div class="who-row muted"><span class="who-name">' + nameHTML(T(e.name)) + '</span><span class="who-note-t">' + (ar ? "الكشف لسه مش منشور" : "List not published yet") + "</span></div>";
-    }).join("");
-    var pickNote = st.whoPick
-      ? '<div class="who-picked">' + (ar ? "العدّاد دلوقتي بيحسب على صف: معمل " : "Countdown is using this row: Lab ") + st.whoPick.lab + " · " + (ar ? "رقم " : "No. ") + st.whoPick.n + " · " + st.whoPick.start + ' <button class="who-clear" data-pick="clear">' + (ar ? "شيل" : "Clear") + "</button></div>"
-      : "";
-    return '<div class="card who">' +
-      '<div class="who-head"><span class="kicker">' + (ar ? "كشوف الامتحانات" : "SEATING LISTS") + "</span><h3>" + (ar ? "اكتب اسمك وشوف مقعدك" : "Type your name to see your seat") + "</h3></div>" +
-      '<form class="who-form" id="whoForm"><input id="whoInput" type="text" autocomplete="off" value="' + esc(q) + '" placeholder="' + (ar ? "اكتب الاسم زي ما هو في الكشف" : "Type a name as it appears in the list") + '">' +
-      '<button class="btn btn-primary btn-sm" type="submit">' + (ar ? "دوّر" : "Search") + "</button></form>" +
-      pickNote + out +
-      "" +
-      '<div class="who-src">' + (ar ? "ده بحث في الكشوف اللي بعتها بس. مش تسجيل ولا تحقق من الهوية، ومش بيتحفظ أي حاجة." : "This only searches the lists you sent. It is not a sign-up or identity check, and nothing is saved.") + "</div>" +
-      "</div>";
-  }
-
   /* ---------- subject practical status, from the real schedule ---------- */
   /* Two different things, kept apart: content progress (his own ticks) and the
      exam status (from the schedule already on the hub). A passed practical is not
@@ -2305,7 +1920,6 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
       var k = counts(s2), tot = k.l + k.sec;
       lines.push("- " + T(s2.name) + ": " + k.l + " lecture files, " + k.sec + " section files, ticked " + doneOf(s2) + "/" + tot);
     });
-    if (st.whoPick) lines.push("A seating-list row is selected for this exam: Lab " + st.whoPick.lab + " | time " + st.whoPick.start + ". No names or seat numbers are shared with you.");
     lines.push("Pages on the site: Home, Exam schedule (with seating-list search), Coding lab (real compiler runs), six subject pages with PDFs and summaries.");
     return lines.join("\n").slice(0, 6000);
   }
@@ -2423,12 +2037,6 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
     chatSay("u", q);
     var i2 = document.getElementById("chatInput");
     if (i2) i2.value = "";
-    var directSeat = seatAnswer(q);
-    if (directSeat) {
-      chatSay("a", directSeat.t, directSeat.acts);
-      renderChat();
-      return;
-    }
     st.chatTyping = true;
     renderChat();
     aiAsk(q).then(function (reply) {
@@ -2545,7 +2153,6 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
     wire();
     paintNote();
     wireChatActs();
-    ensureSeats();
     if (window.MNU_XP_AFTER_RENDER) { try { window.MNU_XP_AFTER_RENDER(); } catch (e) {} }
     if (window.MNU_IDEAS_AFTER_RENDER) { try { window.MNU_IDEAS_AFTER_RENDER(); } catch (e) {} }
     if (window.MNU_QUIZ_AFTER_RENDER) { try { window.MNU_QUIZ_AFTER_RENDER(); } catch (e) {} }
@@ -2636,29 +2243,7 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
     });
     document.querySelectorAll("[data-retry]").forEach(function (b) {
       b.onclick = function () { wkLast = null; render(); };
-    });
-    var wsi = document.getElementById("whoSignIn");
-    if (wsi) wsi.onclick = function () { if (window.MNUAUTH) window.MNUAUTH.open(); };
-    var retry = document.getElementById("whoRetry");
-    if (retry) retry.onclick = function () { mnuClearSeats(); repaintSeats(); };
-    var wf = document.getElementById("whoForm");
-    if (wf) wf.onsubmit = function (e) {
-      e.preventDefault();
-      var wi = document.getElementById("whoInput");
-      st.whoQuery = (wi && wi.value || "").trim();
-      render();
-    };
-    document.querySelectorAll("[data-pick]").forEach(function (b) {
-      b.onclick = function () {
-        var v = b.getAttribute("data-pick");
-        if (v === "clear") { st.whoPick = null; render(); return; }
-        var parts = v.split("|");
-        var row = searchLists(st.whoQuery).filter(function (r) { return r.key === parts[0] && String(r.lab) === parts[1] && r.start === parts[2] && String(r.n) === parts[3]; })[0];
-        st.whoPick = row ? { key: row.key, lab: row.lab, start: row.start, end: row.end, n: row.n, name: row.name } : null;
-        render();
-      };
-    });
-    var fab = document.querySelector('[data-chat="toggle"]');
+    });    var fab = document.querySelector('[data-chat="toggle"]');
     if (fab) fab.onclick = function () { st.chatOpen = true; st.chatSeen = true; save(); renderChat(); wireChatActs(); var i0 = document.getElementById("chatInput"); if (i0) i0.focus(); };
     var cxl = document.querySelector('[data-chat="close"]');
     if (cxl) cxl.onclick = function () { st.chatOpen = false; save(); renderChat(); };
@@ -2851,7 +2436,7 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
     var keepTheme = st.theme, keepLang = st.lang;
     st.chat = []; st.chatOpen = false; st.chatSeen = false; st.chatTyping = false;
     st.labCodes = {}; st.lab = null; st.labLang = ""; st.runOut = null; st.labTab = "html";
-    st.marks = {}; st.marksDirty = {}; st.lastMark = null; st.whoQuery = ""; st.whoPick = null;
+    st.marks = {}; st.marksDirty = {}; st.lastMark = null; st.whoQuery = "";
     st.done = { m8: [false, false, false], m9: [false, false, false] };
     st.lastSubject = ""; st.step = 0; st.concept = 0; st.tab = "practical";
     st.theme = keepTheme; st.lang = keepLang;
