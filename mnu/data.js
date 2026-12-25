@@ -431,59 +431,59 @@ const SUBJ_CONTENT = [
    {
     "n": 1,
     "title": "Structures",
-    "pdf": "/study-hub/mnu/files/oop/lec1.pdf",
+    "pdf": "/study-hub/mnu/files/oop/OOP%20Lecture%201.pdf",
     "sum": "/study-hub/mnu/files/oop/lec1-summary.html"
    },
    {
     "n": 2,
     "title": "Why OOP: what structured programming cannot do",
-    "pdf": "/study-hub/mnu/files/oop/lec2.pdf",
+    "pdf": "/study-hub/mnu/files/oop/OOP%20Lecture%202.pdf",
     "sum": "/study-hub/mnu/files/oop/lec2-summary.html"
    },
    {
     "n": 3,
     "title": "Creating a class and an object",
-    "pdf": "/study-hub/mnu/files/oop/lec3.pdf",
+    "pdf": "/study-hub/mnu/files/oop/OOP%20Lecture%203.pdf",
     "sum": "/study-hub/mnu/files/oop/lec3-summary.html"
    },
    {
     "n": 4,
     "title": "Objects and instantiation",
-    "pdf": "/study-hub/mnu/files/oop/lec4.pdf",
+    "pdf": "/study-hub/mnu/files/oop/OOP%20Lecture%204.pdf",
     "sum": "/study-hub/mnu/files/oop/lec4-summary.html"
    },
    {
     "n": 5,
     "title": "Constructors",
-    "pdf": "/study-hub/mnu/files/oop/lec5.pdf",
+    "pdf": "/study-hub/mnu/files/oop/OOP%20Lecture%205.pdf",
     "sum": "/study-hub/mnu/files/oop/lec5-summary.html"
    },
    {
     "n": 6,
     "d": 6,
     "title": "Constructor defined outside the class",
-    "pdf": "/study-hub/mnu/files/oop/oop_lectures_6pdf_new6.pdf",
+    "pdf": "/study-hub/mnu/files/oop/OOP%20Lecture%206.pdf",
     "sum": "/study-hub/mnu/files/oop/lec6-summary.html"
    },
    {
     "n": "8-9",
     "d": 8,
     "title": "Inheritance: public, protected, private",
-    "pdf": "/study-hub/mnu/files/oop/inheritanc_lecture8%269new_new.pdf",
+    "pdf": "/study-hub/mnu/files/oop/OOP%20Lecture%208-9.pdf",
     "sum": "/study-hub/mnu/files/oop/lec8-9-summary.html"
    },
    {
     "n": 10,
     "d": 10,
     "title": "Multiple inheritance",
-    "pdf": "/study-hub/mnu/files/oop/inheritanc_lecture10_new.pdf",
+    "pdf": "/study-hub/mnu/files/oop/OOP%20Lecture%2010.pdf",
     "sum": "/study-hub/mnu/files/oop/lec10-summary.html"
    },
    {
     "n": 11,
     "d": 11,
     "title": "Arrays as class members",
-    "pdf": "/study-hub/mnu/files/oop/Arras_as_Class_Members_Lec11.pdf",
+    "pdf": "/study-hub/mnu/files/oop/OOP%20Lecture%2011.pdf",
     "sum": "/study-hub/mnu/files/oop/lec11-arrays-summary.html"
    },
    {
@@ -491,21 +491,21 @@ const SUBJ_CONTENT = [
     "num": "11b",
     "d": 11.5,
     "title": "Overriding member functions",
-    "pdf": "/study-hub/mnu/files/oop/lec11_overriding%20member%20function_NEW.pdf",
+    "pdf": "/study-hub/mnu/files/oop/OOP%20Lecture%2011b.pdf",
     "sum": "/study-hub/mnu/files/oop/lec11-overriding-summary.html"
    },
    {
     "n": 12,
     "d": 12,
     "title": "Polymorphism",
-    "pdf": "/study-hub/mnu/files/oop/Polymorphism.pdf",
+    "pdf": "/study-hub/mnu/files/oop/OOP%20Lecture%2012.pdf",
     "sum": "/study-hub/mnu/files/oop/lec12-summary.html"
    },
    {
     "n": 13,
     "d": 13,
     "title": "Constructors and destructors in inheritance",
-    "pdf": "/study-hub/mnu/files/oop/Constructors%20and%20Destructors%20in%20Inheritance_Lec13.pdf",
+    "pdf": "/study-hub/mnu/files/oop/OOP%20Lecture%2013.pdf",
     "sum": "/study-hub/mnu/files/oop/lec13-summary.html"
    }
   ],
