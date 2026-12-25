@@ -472,8 +472,8 @@
     buildNameStep();
     $("mnuStepTitle").textContent = tr("Your name", "اسمك");
     $("mnuStepSub").textContent = tr(
-      "Write your real name the way it is written on the seating list, so you can find yourself in it.",
-      "اكتب اسمك الحقيقي زي ما هو مكتوب في كشف المادة، عشان تلاقي نفسك فيه.");
+      "Write your real name in Arabic and English, so the site knows what to call you.",
+      "اكتب اسمك الحقيقي بالعربي والإنجليزي، عشان الموقع يعرف يناديك بيه.");
     $("mnuStepArL").innerHTML = tr("Your real name in Arabic", "اسمك الحقيقي بالعربي") + '<input id="mnuStepAr" type="text" dir="rtl" autocomplete="off">';
     $("mnuStepEnL").innerHTML = tr("Your real name in English", "اسمك الحقيقي بالإنجليزي") + '<input id="mnuStepEn" type="text" dir="ltr" autocomplete="off">';
     $("mnuStepSave").textContent = tr("Save my name", "احفظ اسمي");
