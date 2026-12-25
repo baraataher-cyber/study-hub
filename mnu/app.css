@@ -1460,3 +1460,7 @@ html[data-theme="dark"] .mark.quiet.on .box{color:#141812}
 .hero-exam .xe-foot{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap}
 .hero-exam .xe-cta{flex:1 1 auto;width:auto;margin-top:0}
 .hero-exam .xe-link{align-self:center;margin-top:0}
+
+/* the exam row is one column now that the level block sits below it: the card
+   takes the whole width instead of leaving an empty second column */
+.home-top{grid-template-columns:minmax(0,1fr)}
