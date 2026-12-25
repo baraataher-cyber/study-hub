@@ -1433,3 +1433,6 @@ html[data-theme="dark"] .mark.quiet.on .box{color:#141812}
 .home-xp .xp-row{grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s3)}
 .home-xp .xp-row > *{min-width:0}
 @media (max-width:639px){.home-xp{padding:12px 14px}}
+
+/* the level number keeps its whole word, whatever the width */
+.home-xp .xp-lvl-w{width:auto!important;min-width:0;overflow:visible;white-space:nowrap}
