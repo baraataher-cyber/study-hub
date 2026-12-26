@@ -365,7 +365,9 @@
     el.innerHTML =
       '<div class="pm-head"><span>' + (ar ? "\u0627\u0644\u0642\u0627\u0626\u0645\u0629" : "MENU") + '</span><button class="pm-x" id="pmClose" aria-label="' + (ar ? "\u0642\u0641\u0644" : "Close") + '">' + I.close + "</button></div>" +
       '<div class="pm-body">' +
-      '<div><div class="pm-lbl">' + (ar ? "\u0631\u0648\u062d \u0644\u064a\u0646" : "GO TO") + '</div><div class="pm-grid">' + nav + "</div></div>" +
+      '<div><div class="pm-lbl">' + (ar ? "\u0631\u0648\u062d \u0644\u064a\u0646" : "GO TO") + '</div><div class="pm-grid">' + nav +
+        '<a class="pm-btn" href="../index.html">' + I.book + "<span>" + (ar ? "\u0627\u0644\u0645\u0648\u0627\u062f" : "Subjects") + "</span></a>" +
+        "</div></div>" +
       '<div><div class="pm-lbl">' + (ar ? "\u0627\u0644\u0645\u0648\u0627\u062f" : "SUBJECTS") + '</div><div class="pm-subjlist">' + subj + "</div></div>" +
       '<div><div class="pm-lbl">' + (ar ? "\u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a" : "SETTINGS") + '</div><div class="pm-grid">' +
       '<button class="pm-btn" id="pmTheme">' + (st.theme === "dark" ? I.sun : I.moon) + "<span>" + (ar ? "\u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0644\u064a\u0644\u064a" : "Dark mode") + "</span></button>" +
@@ -449,6 +451,7 @@
       '<div class="topbar-right">' +
       '<button class="ask-btn" id="askBtn" type="button">' + I.chat + "<span>" + (L() === "ar" ? "اسألني" : "Ask me") + "</span></button>" +
       '<span class="saved" title="' + (signedIn() ? (L() === "ar" ? "بيتحفظ على حسابك" : "Saved to your account") : (L() === "ar" ? "بيتحفظ في المتصفح ده بس" : "Stored in this browser only")) + '"><i class="dot"></i>' + (signedIn() ? (L() === "ar" ? "التقدّم محفوظ على حسابك" : "Progress saved to your account") : (L() === "ar" ? "التقدّم محفوظ على الجهاز ده" : "Progress saved on this device")) + "</span>" +
+      '<a class="shelf-link" href="../index.html" title="' + (L() === "ar" ? "المواد — الرف" : "The shelf") + '">' + I.book + '<span>' + (L() === "ar" ? "المواد" : "Subjects") + "</span></a>" +
       (isOwnerNow() ? '<a class="owner-link" href="owner.html" title="' + (L() === "ar" ? "صفحة المالك" : "Owner area") + '"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6l7-3z"/></svg><span>' + (L() === "ar" ? "المالك" : "Owner") + "</span></a>" : "") +
       '<button class="icon-btn" id="themeBtn" aria-label="theme">' + (st.theme === "dark" ? I.sun : I.moon) + "</button>" +
       '<button class="lang-btn" id="langBtn">' + I.globe + "<span>" + (L() === "ar" ? "English" : "العربية") + "</span></button>" +
@@ -887,6 +890,35 @@
       '<h3>' + (ar ? "كل العملي" : "All practicals") + '</h3></div>' + body + '</div>';
   }
 
+  /* What the days left ask for, in one quiet line under the card. The shelf used
+     to print this next to its countdown; the countdown lives here now, so the
+     pacing lives here with it. */
+  function pacingLine(e, ar) {
+    var sid = subjForExam(e);
+    if (!sid) return "";
+    var s = subjById(sid);
+    if (!s) return "";
+    var lecs = contentOf(s).lectures, total = lecs.length;
+    if (!total) return "";
+    var done = 0;
+    lecs.forEach(function (l) { if (isMarked(s.id, "L", l.n)) done++; });
+    var left = Math.max(0, total - done), txt;
+    if (!left) {
+      txt = ar ? "كل " + count(total, "lec", true) + " خلصت · راجع بدل ما تبدأ جديد"
+               : "All " + total + " lectures done · revise instead of starting new ones";
+    } else {
+      var dayMs = Date.parse(String(e.date).slice(0, 10) + "T00:00:00+02:00");
+      var days = Math.max(1, Math.ceil((dayMs - Date.now()) / 864e5));
+      var need = Math.ceil(left / days), cap = Math.min(need, 3), over = need > 3;
+      var head = done
+        ? (ar ? "خلّصت " + digits(done) + " من " + count(total, "lec", true) : digits(done) + " of " + total + " done")
+        : (ar ? count(total, "lec", true) + " · لسه ما بدأتش" : total + " lectures · nothing done yet");
+      var pace = ar ? "ذاكر " + count(cap, "lec", true) + " في اليوم" : "study " + (cap <= 1 ? "one a day" : cap + " a day");
+      txt = head + " · " + pace + (over ? (ar ? " · والباقي محتاج وقت أطول" : " · the rest needs more time") : "");
+    }
+    return '<div class="cm-line muted">' + txt + "</div>";
+  }
+
   function viewExams() {
     var ar = L() === "ar", list = D.exams[st.tab] || D.exams.practical;
     var nowMs = Date.now();
@@ -960,7 +992,9 @@
           function unit(n, kind) {
             var w = countWord(n, kind, ar);
             if (ar && n === 1) return "<span>" + w + "</span>";
-            return "<b>" + digits(n) + "</b><span>" + w + "</span>";
+            /* the next exam's first number counts up once, so the reader sees it change */
+            var id = (next && !bits.length && !nxCounted) ? ' id="nxCount"' : "";
+            return "<b" + id + ">" + digits(n) + "</b><span>" + w + "</span>";
           }
           /* under twenty-four hours the day word lies: fourteen hours left is not
              "a day", and on exam eve the hours are what he needs */
@@ -973,7 +1007,7 @@
           }
           return '<div class="countdown">' + I.clock + " " + label + '<span class="v">' + bits.join(ar ? '<em class="cnt-and">و</em>' : "") + "</span></div>";
         })() : "") +
-        facts + "</div>";
+        facts + (past ? "" : pacingLine(e, ar)) + "</div>";
     }).join("");
     return '<h1 class="h">' + (ar ? "جدول الامتحانات" : "Exam schedule") + "</h1>" +
       '<p class="sub">' + (ar ? "مواعيد العملي والنهائي، مع عدّاد مباشر بتوقيت القاهرة." : "Practical and final dates, with a live countdown in Cairo time.") + "</p>" +
@@ -2190,6 +2224,7 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
     wire();
     paintNote();
     wireChatActs();
+    if (base === "exams") countUpNext();
     if (window.MNU_XP_AFTER_RENDER) { try { window.MNU_XP_AFTER_RENDER(); } catch (e) {} }
     if (window.MNU_IDEAS_AFTER_RENDER) { try { window.MNU_IDEAS_AFTER_RENDER(); } catch (e) {} }
     if (window.MNU_QUIZ_AFTER_RENDER) { try { window.MNU_QUIZ_AFTER_RENDER(); } catch (e) {} }
@@ -2204,7 +2239,24 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
   function go(route) { closePhoneMenu(); st.route = route; if (route.indexOf("subject/") === 0) st.lastSubject = route.split("/")[1]; save(); if (location.hash !== "#/" + route) location.hash = "#/" + route; else render(); }
 
   function reduceMotion() { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
-  var undoTick = null, undoTimer = null;
+  var undoTick = null, undoTimer = null, nxCounted = false;
+  /* the exam card's number counts to its value once per visit, off under reduced motion */
+  function countUpNext() {
+    var el = document.getElementById("nxCount");
+    if (!el || nxCounted) return;
+    nxCounted = true;
+    var to = parseInt(String(el.textContent).replace(/[^0-9]/g, ""), 10);
+    if (!isFinite(to) || to < 2 || reduceMotion()) return;
+    var start = null, dur = 620;
+    el.textContent = "0";
+    function step(t) {
+      if (start === null) start = t;
+      var p = Math.min(1, (t - start) / dur);
+      el.textContent = digits(Math.round(to * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
   function nextDone(sid, kind, n) {
     var key = markKey(sid, kind, n);
     setMark(key, true);

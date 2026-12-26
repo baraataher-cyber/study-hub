@@ -808,6 +808,11 @@ html[data-theme=dark] .wel-go{color:#10201A}
 .owner-link{display:inline-flex;align-items:center;gap:var(--s1);height:32px;padding:0 var(--s2);border-radius:8px;border:1px solid var(--gline);background:var(--gsoft);color:var(--green);font-size:12px;font-weight:500;text-decoration:none;line-height:12px}
 .owner-link:hover{filter:brightness(.97)}
 @media (max-width:700px){.owner-link span{display:none}.owner-link{padding:0;width:32px;justify-content:center}}
+/* the way back to the shelf: the desk is one of the two front doors, not the whole site */
+.shelf-link{display:inline-flex;align-items:center;gap:var(--s1);height:32px;padding:0 var(--s2);border-radius:8px;border:1px solid var(--gline);background:var(--gsoft);color:var(--green);font-size:12px;font-weight:500;text-decoration:none;line-height:12px}
+.shelf-link:hover{filter:brightness(.97)}
+.shelf-link svg{width:13px;height:13px}
+@media (max-width:700px){.topbar .shelf-link{display:none}}
 
 /* ---------- phone header: one compact row, everything else in the menu ---------- */
 .phone-menu,.pm-scrim{display:none}
