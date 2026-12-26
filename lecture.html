@@ -394,15 +394,6 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
     more.hidden = false;
   })();
 
-  var exd=findEx();
-  if(exd && exd.preview){
-    var dv=document.getElementById('ex-data');
-    if(dv){
-      dv.innerHTML='<table class="exd"><thead><tr>'+exd.preview.columns.map(function(c){return '<th>'+c+'</th>'}).join('')+'</tr></thead><tbody>'+
-        exd.preview.rows.map(function(r){return '<tr>'+r.map(function(v){return '<td>'+String(v).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>';
-    }
-  }
-
   var KEY = 'prog.' + CSID + '.lecture' + lec;
   var btn = document.getElementById('mkdone'), st = document.getElementById('mkstat');
   function paint(done){
@@ -463,13 +454,13 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
   if(!ex||!sec||!window.SHL) return;
   sec.hidden=false;
   var kind=ex.kind||'sql';
+  var out=document.getElementById('ex-out'), code=document.getElementById('code'),
+      runBtn=document.getElementById('ex-run'), chkBtn=document.getElementById('ex-check'),
+      note=document.getElementById('ex-note'), sizeEl=document.getElementById('ex-size');
   /* one language in the DOM, so nothing that copies or reads the page gets both */
   if(runBtn) SHL.set(runBtn,'Run','شغّل');
   if(chkBtn) SHL.set(chkBtn,'Check answer','افحص الإجابة');
   if(out && !out.children.length) out.innerHTML='<span class="run-empty">'+SHL.t('Output appears here','الناتج يظهر هنا')+'</span>';
-  var out=document.getElementById('ex-out'), code=document.getElementById('code'),
-      runBtn=document.getElementById('ex-run'), chkBtn=document.getElementById('ex-check'),
-      note=document.getElementById('ex-note'), sizeEl=document.getElementById('ex-size');
 
   function esc(v){ return String(v).replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
   function note2(en,ar){ SHL.set(note,en,ar); }
