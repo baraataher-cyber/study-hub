@@ -944,7 +944,10 @@
           (showSeat ? '<div class="fact"><div class="lbl">' + I.seat + " " + (ar ? "المقعد" : "Seat") + "</div><b>" + showSeat + "</b></div>" : "") +
           "</div>";
       }
-      if (e.subjId === "os" && !past) facts += '<div class="cm-line oral-line">' + oralLine(ar) + "</div>";
+      /* the oral line belongs to the practical, not to every OS exam: on the January
+         final it read as if the final were today and had an oral part */
+      var isPrac = e.kind ? e.kind === "practical" : D.exams.practical.indexOf(e) > -1;
+      if (e.subjId === "os" && isPrac && !past) facts += '<div class="cm-line oral-line">' + oralLine(ar) + "</div>";
       else if (timeUnknown && !past) facts += '<div class="cm-line muted">' + (ar ? "أول ما الوقت والقاعة ينزلوا هيظهروا هنا على الكارت." : "Once the time and room are announced they show up here on this card.") + "</div>";
       return '<div class="card exam' + (past ? " done" : next ? " next" : "") + '">' +
         '<div class="top"><span class="date">' + I.cal + " " + T(e.day) + '</span><span class="badge">' + badge + "</span></div>" +
