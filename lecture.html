@@ -32,9 +32,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=Alexandria:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261226h">
+<link rel="stylesheet" href="styles.css?v=20261226i">
 <script src="icons.js?v=20261220n"></script>
-<script src="lang.js?v=20261226a"></script>
+<script src="lang.js?v=20261226b"></script>
 <style>
 /* the lecture has one column of real content: it takes the width instead of
    sitting in the middle of empty space on a laptop */
@@ -325,7 +325,7 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
   var cEl = document.getElementById('lec-count');
   if (cEl) {
     if (!hits.length) SHL.set(cEl, 'No files yet', 'مفيش ملفات');
-    else SHL.set(cEl, hits.length + (hits.length === 1 ? ' file' : ' files'), SHL.num(hits.length) + ' ملف');
+    else SHL.set(cEl, hits.length + (hits.length === 1 ? ' file' : ' files'), SHL.count(hits.length, 'file'));
   }
   if (!hits.length) {
     /* an exercise can sit under this message, so it must not read like an empty page */
@@ -365,7 +365,7 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
       var FS = (window.MNU_FILESIZES || {})[x.u] || {};
       var fsz = meta.s || FS.s, fpg = meta.p || FS.p;
       var bits = [];
-      if (fpg) bits.push('<span class="en">' + fpg + (fpg === 1 ? ' page' : ' pages') + '</span><span class="ar" lang="ar" dir="rtl">' + fpg + (fpg === 1 ? ' صفحة' : ' صفحات') + '</span>');
+      if (fpg) bits.push('<span class="en">' + fpg + (fpg === 1 ? ' page' : ' pages') + '</span><span class="ar" lang="ar" dir="rtl">' + SHL.count(fpg, 'page') + '</span>');
       var z = sz(fsz); if (z) bits.push(z[0]);
       if (!bits.length) bits.push(isSum ? '<span class="en">Page</span><span class="ar" lang="ar" dir="rtl">صفحة</span>' : '<span class="en">PDF</span><span class="ar" lang="ar" dir="rtl">PDF</span>');
       var icon = (window.SHI && SHI.svg) ? SHI.svg(isSum ? 'pen' : 'file') : '';
@@ -587,7 +587,7 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
   }
   function runWandbox(src, stdin){
     var ctrl=null, timer=null, t0=Date.now();
-    try{ ctrl=new AbortController(); timer=setTimeout(function(){ ctrl.abort(); }, 70000); }catch(e){}
+    try{ ctrl=new AbortController(); timer=setTimeout(function(){ ctrl.abort(); }, 25000); }catch(e){}
     var body={ compiler: COMPILER[ex.lang] || 'gcc-13.2.0', code: src };
     if(stdin) body.stdin=stdin;
     return fetch(WANDBOX,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ctrl?ctrl.signal:undefined})
@@ -608,7 +608,7 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
   }
   function runJudge0(src, stdin){
     var ctrl=null, timer=null, t0=Date.now();
-    try{ ctrl=new AbortController(); timer=setTimeout(function(){ ctrl.abort(); }, 20000); }catch(e){}
+    try{ ctrl=new AbortController(); timer=setTimeout(function(){ ctrl.abort(); }, 12000); }catch(e){}
     // only the code goes out: no name, no account, nothing about the student
     var payload={source_code:b64(src), language_id:ex.langId};
     if(stdin) payload.stdin=b64(stdin);
@@ -648,9 +648,15 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
     var iv=document.getElementById('ex-in');
     var stdin=(ex.stdin && iv && iv.value) ? iv.value : '';
     if(sizeEl) SHL.set(sizeEl,'','');
+    /* a free compiler can take a few seconds; say so instead of leaving the student
+       looking at one line that never changes */
+    var slow=setTimeout(function(){
+      if(busy) note2('Still running, give it a moment.','لسه شغّال، استنى شوية.');
+    }, 5000);
     runRemote(src, stdin).then(function(res){
-      show(res);
+      clearTimeout(slow); show(res);
     }).then(function(){
+      clearTimeout(slow);
       busy=false; runBtn.disabled=false; if(chkBtn) chkBtn.disabled=false;
       setBtn(runBtn,'Run','شغّل');
     });

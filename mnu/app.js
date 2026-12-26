@@ -925,7 +925,12 @@
       var roomUnknown = !cm && /متعلنش|not announced/i.test(String((e.room && e.room.en) || ""));
 
       var facts;
-      if (timeUnknown && roomUnknown) {
+      if (past && timeUnknown) {
+        /* the exam is over and its time was never published: saying "not announced yet"
+           promises something that will never come */
+        facts = '<div class="facts"><div class="fact" style="grid-column:1/-1"><div class="lbl">' + I.clock + " " + (ar ? "الوقت والقاعة" : "Time and room") + '</div><b>' + (ar ? "مفيش تفاصيل متسجلة للامتحان ده" : "No details recorded for this exam") + "</b></div>" +
+          (showSeat ? '<div class="fact"><div class="lbl">' + I.seat + " " + (ar ? "المقعد" : "Seat") + "</div><b>" + showSeat + "</b></div>" : "") + "</div>";
+      } else if (timeUnknown && roomUnknown) {
         facts = '<div class="facts"><div class="fact" style="grid-column:1/-1"><div class="lbl">' + I.clock + " " + (ar ? "الوقت والقاعة" : "Time and room") + '</div><b>' + (ar ? "لسه متعلنش" : "Not announced yet") + "</b></div>" +
           (showSeat ? '<div class="fact"><div class="lbl">' + I.seat + " " + (ar ? "المقعد" : "Seat") + "</div><b>" + showSeat + "</b></div>" : "") + "</div>";
       } else {
@@ -936,11 +941,11 @@
           "</div>";
       }
       if (e.subjId === "os" && !past) facts += '<div class="cm-line oral-line">' + oralLine(ar) + "</div>";
-      else if (timeUnknown) facts += '<div class="cm-line muted">' + (ar ? "أول ما الوقت والقاعة ينزلوا هيظهروا هنا على الكارت." : "Once the time and room are announced they show up here on this card.") + "</div>";
+      else if (timeUnknown && !past) facts += '<div class="cm-line muted">' + (ar ? "أول ما الوقت والقاعة ينزلوا هيظهروا هنا على الكارت." : "Once the time and room are announced they show up here on this card.") + "</div>";
       return '<div class="card exam' + (past ? " done" : next ? " next" : "") + '">' +
         '<div class="top"><span class="date">' + I.cal + " " + T(e.day) + '</span><span class="badge">' + badge + "</span></div>" +
         "<h3>" + nameHTML(T(e.name)) + "</h3>" +
-        (timeUnknown && !past && !next ? '<div class="countdown">' + I.clock + " " + (ar ? "الامتحان" : "Exam") + '<span class="v">' + leftFor(examDateTime(e, cm).getTime(), false, ar) + "</span></div>" : "") +
+        (timeUnknown && !past ? '<div class="countdown">' + I.clock + " " + (ar ? "الامتحان" : "Exam") + '<span class="v">' + leftFor(examDateTime(e, cm).getTime(), false, ar) + "</span></div>" : "") +
         (!timeUnknown && c ? (function () {
           var showH = !!(cm || timeKnown(e));
           var bits = [];

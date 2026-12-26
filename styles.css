@@ -296,7 +296,7 @@ html[data-theme="dark"] .code .ln{color:#93998A}
 html[data-theme="dark"] .out2{background:#1F2A24;color:var(--line)}
 html[data-theme="dark"] .out2 .ok{color:#8FC0A0}
 html[data-theme="dark"] .out2 .err{color:#E8A0A4}
-html[data-theme="dark"] textarea.editor{background:var(--ink);color:var(--line);border-bottom-color:var(--line-soft)}
+html[data-theme="dark"] textarea.editor:not(.ed-ta){background:var(--ink);color:var(--line);border-bottom-color:var(--line-soft)}
 html[data-theme="dark"] .tab{background:transparent;border-color:var(--line);color:var(--ink-2)}
 html[data-theme="dark"] .tab.on{background:var(--inset);color:var(--ink);border-color:#33443B}
 html[data-theme="dark"] .runbtn,.runbtn-live{background:var(--inset);color:#93998A;border-color:var(--line)}
@@ -359,7 +359,7 @@ html:not([data-theme="light"]) .code .ln{color:#93998A}
 html:not([data-theme="light"]) .out2{background:#1F2A24;color:var(--line)}
 html:not([data-theme="light"]) .out2 .ok{color:#8FC0A0}
 html:not([data-theme="light"]) .out2 .err{color:#E8A0A4}
-html:not([data-theme="light"]) textarea.editor{background:var(--ink);color:var(--line);border-bottom-color:var(--line-soft)}
+html:not([data-theme="light"]) textarea.editor:not(.ed-ta){background:var(--ink);color:var(--line);border-bottom-color:var(--line-soft)}
 html:not([data-theme="light"]) .tab{background:transparent;border-color:var(--line);color:var(--ink-2)}
 html:not([data-theme="light"]) .tab.on{background:var(--inset);color:var(--ink);border-color:#33443B}
 html:not([data-theme="light"]) .runbtn,.runbtn-live{background:var(--inset);color:#93998A;border-color:var(--line)}
@@ -768,3 +768,14 @@ html[data-theme="dark"] .skel::after{background:linear-gradient(90deg,transparen
 .skel-stack .skel-line:last-child{width:46%}
 .skel-head{display:grid;gap:10px;margin:0 0 6px}
 @media (prefers-reduced-motion: reduce){.skel::after{animation:none;display:none}}
+
+/* the code the student reads is painted by .ed-hl, so in dark mode it needs its own
+   colours: the light-theme tokens are too dark to read on a dark panel */
+html[data-theme="dark"] .ed-hl .k{color:#8FB6E8}
+html[data-theme="dark"] .ed-hl .s{color:#C6A9E8}
+html[data-theme="dark"] .ed-hl .n{color:#E4B47C}
+html[data-theme="dark"] .ed-hl .p{color:#E8A08E}
+html:not([data-theme="light"]) .ed-hl .k{color:#8FB6E8}
+html:not([data-theme="light"]) .ed-hl .s{color:#C6A9E8}
+html:not([data-theme="light"]) .ed-hl .n{color:#E4B47C}
+html:not([data-theme="light"]) .ed-hl .p{color:#E8A08E}
