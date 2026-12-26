@@ -804,7 +804,7 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
   /* No server, no key, no CORS: the browser builds the page itself. The frame is
      sandboxed with allow-scripts and nothing else, so the page cannot reach this one;
      it reports back only its own text and the computed styles the exercise asks about. */
-  var webFrame=null, webAfter=null;
+  var webFrame=null, webAfter=null, webJudge=false;
   function webDoc(src){
     var doc=/<html[\s>]/i.test(src) ? src
       : '<!doctype html><html lang="en"><head><meta charset="utf-8"><style>body{font-family:system-ui,-apple-system,sans-serif;margin:14px;color:#1b1b1b;background:#fff;line-height:1.5}</style></head><body>'+src+'</body></html>';
@@ -832,6 +832,7 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
     if(!webFrame) webFrame=document.getElementById('ex-frame');
     if(!webFrame) return;
     webAfter=after||null;
+    if(!after) webJudge=false;
     out.innerHTML='<span class="run-empty">'+SHL.t('Building the page…','بيتبني الصفحة…')+'</span>';
     webFrame.srcdoc=webDoc(src);
   }
@@ -850,13 +851,14 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
     if(webAfter){
       clearTimeout(webTimer);
       webTimer=setTimeout(function(){ var f=webAfter; webAfter=null; if(f) f(webLast||d); }, 320);
-    } else {
+    } else if(!webJudge) {
       note2('The page is running above. Press Check answer to compare it with the exercise.',
             'الصفحة شغّالة فوق. دوس «افحص الإجابة» عشان تقارنها بالتمرين.');
     }
   }
   function webCheck(){
     if(!ex.expectText && !ex.probe){ webRun(); return; }
+    webJudge=true;
     if(chkBtn){ chkBtn.disabled=true; setBtn(chkBtn,'Checking…','بيتأكد…'); }
     webRun(function(d){
       var rows=[], want=(ex.expectText||[]), got=webLines(d.text), gi=0;
