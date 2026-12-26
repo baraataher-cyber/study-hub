@@ -894,10 +894,6 @@
       if (examEndMs(e, cm) <= nowMs) return;
       if (!nxAny || t < nxAny.t) nxAny = { e: e, cm: cm, t: t, k: D.exams.practical.indexOf(e) > -1 ? "practical" : "final" };
     });
-    var strip = nxAny ? '<button type="button" class="card next-strip" data-tab="' + nxAny.k + '">' +
-      '<span class="ns-k">' + (ar ? "امتحانك الجاي" : "YOUR NEXT EXAM") + "</span>" +
-      '<span class="ns-main"><b>' + esc(T(nxAny.e.name)) + "</b><span>" + esc(T(nxAny.e.day)) + "</span></span>" +
-      '<span class="ns-when">' + leftFor(nxAny.t, !!(nxAny.cm || timeKnown(nxAny.e)), ar) + "</span></button>" : "";
     function endOf(x) { return examEndMs(x, committeeFor(x)); }
     list = list.slice().sort(function (x, y) {
       var ex = endOf(x), ey = endOf(y), px = ex <= nowMs, py = ey <= nowMs;
@@ -907,6 +903,13 @@
     /* one exam is "the next one" across the whole site, not once per tab: the
        home card names it, and only that card here wears the same badge */
     var gNext = nextExam(ar), gWhen = gNext ? gNext.date : null;
+    /* the strip only earns its place when the next exam is on the other tab: when its
+       own card is right here, that card already says it and the strip repeats it */
+    var nextOnScreen = !!gWhen && list.some(function (e) { return e.date === gWhen; });
+    var strip = (nxAny && !nextOnScreen) ? '<button type="button" class="card next-strip" data-tab="' + nxAny.k + '">' +
+      '<span class="ns-k">' + (ar ? "امتحانك الجاي" : "YOUR NEXT EXAM") + "</span>" +
+      '<span class="ns-main"><b>' + esc(T(nxAny.e.name)) + "</b><span>" + esc(T(nxAny.e.day)) + "</span></span>" +
+      '<span class="ns-when">' + leftFor(nxAny.t, !!(nxAny.cm || timeKnown(nxAny.e)), ar) + "</span></button>" : "";
     var cards = list.map(function (e, idx) {
       var cm = committeeFor(e);
       var c = cdExam(e, cm), past = endOf(e) <= nowMs, next = !!gWhen && e.date === gWhen;
