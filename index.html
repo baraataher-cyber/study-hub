@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=Alexandria:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261226j">
+<link rel="stylesheet" href="styles.css?v=20261226k">
 <style>
 /* on a laptop the page was 830px of 1280 and the exam card sat empty inside it */
 @media (min-width:1100px){.wrap{max-width:1040px}}
@@ -166,7 +166,7 @@
 <div class="head">
     <h2 class="bi"><span class="en">Subjects</span><span class="ar" lang="ar" dir="rtl">المواد</span></h2>
   </div>
-  <div class="subgrid">
+  <div class="subgrid" data-stagger>
     <a class="submini wide" data-sid="programming2" style="--tone:var(--web)" href="subject.html"><span><span class="t"><span class="en">Programming 2</span><span class="ar" lang="ar" dir="rtl">برمجة 2 (ويب)</span></span><span class="s"><span class="en">…</span><span class="ar" lang="ar" dir="rtl">…</span></span></span><span class="now" hidden><span class="en">In progress</span><span class="ar" lang="ar" dir="rtl">شغال عليه</span></span></a>
     <a class="submini" data-sid="network" style="--tone:var(--net)" href="subject-generic.html?sid=network"><span><span class="t"><span class="en">Computer Network</span><span class="ar" lang="ar" dir="rtl">شبكات الحاسب</span></span><span class="s"><span class="en">…</span><span class="ar" lang="ar" dir="rtl">…</span></span></span></a>
     <a class="submini" data-sid="os" style="--tone:var(--os)" href="subject-generic.html?sid=os"><span><span class="t"><span class="en">Operating System</span><span class="ar" lang="ar" dir="rtl">نظم التشغيل</span></span><span class="s"><span class="en">…</span><span class="ar" lang="ar" dir="rtl">…</span></span></span></a>
@@ -237,11 +237,12 @@
     }).slice(0,5);
     hint.hidden=true;res.hidden=false;
     if(!hits.length){res.innerHTML='<div class="empty"><span class="en">No match. Try a subject name or a shorter word.</span><span class="ar" lang="ar" dir="rtl">مفيش نتيجة. جرّب اسم مادة أو كلمة أقصر.</span></div>';return;}
-    res.innerHTML=hits.map(function(e){
+    var renderRows=function(){ res.innerHTML=hits.map(function(e){
       return '<div class="r"><div class="rb"><div class="rt">'+e.tEn+'</div>'+
         '<div class="rp"><span class="en">'+e.sEn+' → '+e.lEn+'</span><span class="ar" lang="ar" dir="rtl">'+e.sAr+' ← '+e.lAr+'</span></div></div>'+
         '<a class="ro" href="'+e.u+'" target="_blank" rel="noopener"><span class="en">Open</span><span class="ar" lang="ar" dir="rtl">افتح</span></a></div>';
-    }).join('');
+    }).join(''); };
+    if(window.HUB_ANIM) HUB_ANIM.flip(res, renderRows); else renderRows();
   }
   q.addEventListener('input',render);
 })();
@@ -346,7 +347,9 @@
   function tick(){
     if(!target){ return; }
     var ms=target-new Date(); if(ms<0)ms=0; var m=Math.floor(ms/60000);
-    dEl.textContent=SHL.t(String(Math.floor(m/1440)),SHL.num(Math.floor(m/1440)));
+    var daysN=Math.floor(m/1440);
+    if(window.HUB_ANIM && !dEl.dataset.counted){ dEl.dataset.counted='1'; HUB_ANIM.countUp(dEl, daysN, function(v){ return SHL.num(String(v)); }); }
+    else dEl.textContent=SHL.t(String(daysN),SHL.num(daysN));
     hEl.textContent=SHL.t(pad(Math.floor((m%1440)/60)),SHL.num(pad(Math.floor((m%1440)/60))));
     mEl.textContent=SHL.t(pad(m%60),SHL.num(pad(m%60)));
   }
@@ -899,5 +902,6 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
 </script>
+<script src="anim.js?v=20261226a"></script>
 </body>
 </html>

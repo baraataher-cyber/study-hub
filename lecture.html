@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=Alexandria:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261226j">
+<link rel="stylesheet" href="styles.css?v=20261226k">
 <script src="icons.js?v=20261220n"></script>
 <script src="lang.js?v=20261226c"></script>
 <style>
@@ -126,7 +126,7 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
     <h2 class="bi"><span class="en">This lecture</span><span class="ar" lang="ar" dir="rtl">المحاضرة دي</span></h2>
     <span class="count" id="lec-count"></span>
   </div>
-  <div class="continue" id="files">
+  <div class="continue" id="files" data-stagger>
     <p class="bi" style="margin:0 0 2px;font-size:13px;color:var(--ink-2)"><span class="en">Loading the files…</span><span class="ar" lang="ar" dir="rtl">بيحمّل الملفات…</span></p>
     <div class="skel-list" aria-hidden="true">
       <div class="skel-row"><span class="skel skel-icon"></span><span class="skel-stack"><span class="skel skel-line" style="width:54%"></span><span class="skel skel-line" style="width:82%"></span></span><span class="skel skel-pill"></span></div>
@@ -942,5 +942,6 @@ apply(localStorage.getItem(KEY));
 if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';localStorage.setItem(KEY,n);apply(n);});})();
 </script>
 <script src="mnu/mark.js?v=1"></script>
+<script src="anim.js?v=20261226a"></script>
 </body>
 </html>
