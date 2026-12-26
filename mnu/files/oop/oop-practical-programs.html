@@ -75,6 +75,16 @@ code.i{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"JetB
 footer{margin-top:24px;font-size:12.5px;color:var(--mut);text-align:center;line-height:1.9}
 footer a{color:var(--green2)}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}}
+@media (max-width:520px){
+  /* the lecture list keeps its number in its own column on a phone, so a long
+     topic wraps under itself instead of breaking the row in two */
+  .said ul.ln2 li>a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:baseline}
+  .said ul.ln2 .ln{white-space:nowrap;min-width:62px;font-size:11.5px;color:var(--mut);font-family:"DM Sans",sans-serif}
+  .said ul.ln2 .lx{font-size:13.4px;line-height:1.7}
+  .said ul.ln2 li{align-items:flex-start}
+  /* the kicker is a full-width line on a phone instead of a pill that runs out of room */
+  .kick{display:block;width:100%;text-align:center;border-radius:12px;padding:6px 10px;line-height:1.7;font-size:11.5px}
+}
 @media (max-width:520px){h1{font-size:22px}pre{font-size:12px}.step{padding:13px}
   .lead{font-size:15px;line-height:1.9}
   .said li{font-size:14px;line-height:1.75}
@@ -116,20 +126,20 @@ cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15
 
   <div class="said">
     <h2>المحاضرات</h2>
-    <ul>
-      <li><a href="#L1">محاضرة 1 · الـ <span class="bidi">struct</span></a><span class="cnt">8</span></li>
-      <li><a href="#L2">محاضرة 2 · ليه <span class="bidi">OOP</span> أصلاً</a><span class="cnt">1</span></li>
-      <li><a href="#L3">محاضرة 3 · إنشاء كلاس وأوبجكت</a><span class="cnt">7</span></li>
-      <li><a href="#L4">محاضرة 4 · أول <span class="bidi">constructor</span></a><span class="cnt">2</span></li>
-      <li><a href="#L5">محاضرة 5 · أنواع الـ <span class="bidi">constructors</span></a><span class="cnt">7</span></li>
-      <li><a href="#L6">محاضرة 6 · الـ <span class="bidi">constructor</span> بره الكلاس</a><span class="cnt">6</span></li>
-      <li><a href="#L89">محاضرات <span class="bidi">8–9</span> · الوراثة</a><span class="cnt">6</span></li>
-      <li><a href="#L10">محاضرة 10 · الوراثة المتعددة</a><span class="cnt">9</span></li>
-      <li><a href="#L11">محاضرة 11 · مصفوفات جوه الكلاس</a><span class="cnt">9</span></li>
-      <li><a href="#L11b">محاضرة 11ب · إعادة تعريف الدوال (<span class="bidi">overriding</span>)</a><span class="cnt">2</span></li>
-      <li><a href="#L12">محاضرة 12 · الـ <span class="bidi">polymorphism</span></a><span class="cnt">2</span></li>
-      <li><a href="#L13">محاضرة 13 · الـ <span class="bidi">constructors</span> والـ <span class="bidi">destructors</span> في الوراثة</a><span class="cnt">2</span></li>
-      <li><a href="#res">احتياطي · مش في محاضراتك</a><span class="cnt">5</span></li>
+    <ul class="ln2">
+      <li><a href="#L1"><span class="ln">محاضرة 1</span><span class="lx">الـ <span class="bidi">struct</span></span></a><span class="cnt">8</span></li>
+      <li><a href="#L2"><span class="ln">محاضرة 2</span><span class="lx">ليه <span class="bidi">OOP</span> أصلاً</span></a><span class="cnt">1</span></li>
+      <li><a href="#L3"><span class="ln">محاضرة 3</span><span class="lx">إنشاء كلاس وأوبجكت</span></a><span class="cnt">7</span></li>
+      <li><a href="#L4"><span class="ln">محاضرة 4</span><span class="lx">أول <span class="bidi">constructor</span></span></a><span class="cnt">2</span></li>
+      <li><a href="#L5"><span class="ln">محاضرة 5</span><span class="lx">أنواع الـ <span class="bidi">constructors</span></span></a><span class="cnt">7</span></li>
+      <li><a href="#L6"><span class="ln">محاضرة 6</span><span class="lx">الـ <span class="bidi">constructor</span> بره الكلاس</span></a><span class="cnt">6</span></li>
+      <li><a href="#L89"><span class="ln">محاضرات <span class="bidi">8–9</span></span><span class="lx">الوراثة</span></a><span class="cnt">6</span></li>
+      <li><a href="#L10"><span class="ln">محاضرة 10</span><span class="lx">الوراثة المتعددة</span></a><span class="cnt">9</span></li>
+      <li><a href="#L11"><span class="ln">محاضرة 11</span><span class="lx">مصفوفات جوه الكلاس</span></a><span class="cnt">9</span></li>
+      <li><a href="#L11b"><span class="ln">محاضرة 11ب</span><span class="lx">إعادة تعريف الدوال (<span class="bidi">overriding</span>)</span></a><span class="cnt">2</span></li>
+      <li><a href="#L12"><span class="ln">محاضرة 12</span><span class="lx">الـ <span class="bidi">polymorphism</span></span></a><span class="cnt">2</span></li>
+      <li><a href="#L13"><span class="ln">محاضرة 13</span><span class="lx">الـ <span class="bidi">constructors</span> والـ <span class="bidi">destructors</span> في الوراثة</span></a><span class="cnt">2</span></li>
+      <li><a href="#res"><span class="ln">احتياطي</span><span class="lx">مش في محاضراتك</span></a><span class="cnt">5</span></li>
     </ul>
   </div>
 

@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=Alexandria:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261226c">
+<link rel="stylesheet" href="styles.css?v=20261226d">
 <script src="icons.js?v=20261220n"></script>
 <script src="lang.js?v=20261224a"></script>
 <style>
@@ -47,6 +47,26 @@ textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;bor
 .out2 .ok{color:#3C5B3B}
 .out2 .err{color:#8E3B2E}
 .excard{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;overflow:hidden}
+/* a file row says what it is before you open it: type, name, size and pages */
+#files.continue{display:block;padding:2px 16px}
+.frow{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line-soft);text-decoration:none;color:var(--ink)}
+.frow:last-child{border-bottom:0}
+.frow .fi{flex:0 0 auto;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--inset);border:1px solid var(--line);color:var(--ink-2)}
+.frow .fi svg{width:16px;height:16px}
+.frow .ft{flex:1 1 auto;min-width:0}
+.frow .ft b{display:block;font-size:14px;line-height:22px;font-weight:600}
+.frow .fn{display:block;font-size:11.5px;line-height:17px;color:var(--ink-2);overflow-wrap:anywhere}
+.frow .fm{flex:0 0 auto;font-size:11.5px;line-height:18px;color:var(--ink-2);white-space:nowrap}
+/* the rest of the subject, so the page does not end in empty space */
+.lec-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lec-nav a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--surface)}
+.lec-nav a:hover{border-color:var(--ink-3)}
+.lec-nav .k{display:block;font-size:11px;line-height:16px;color:var(--ink-2)}
+.lec-nav .t{display:block;font-size:13.5px;line-height:21px;margin-top:2px}
+.alllec{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.alllec a{font-size:12.5px;line-height:18px;padding:6px 10px;border:1px solid var(--line);border-radius:9px;text-decoration:none;color:var(--ink);background:var(--surface)}
+.alllec a[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:#F3F5EE;font-weight:600}
+@media (max-width:420px){.lec-nav{grid-template-columns:1fr}}
 .excard .q{padding:13px;border-bottom:1px solid var(--line-soft)}
 .excard code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;background:var(--inset);padding:1px 4px;border-radius:4px;direction:ltr;display:inline-block;unicode-bidi:isolate}
 .exdata{padding:0 13px 11px}
@@ -109,6 +129,18 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
   <div class="continue" id="files">
     <p class="bi" style="margin:0;font-size:13px;color:var(--ink-2)"><span class="en">Loading…</span><span class="ar" lang="ar" dir="rtl">بيتحمّل…</span></p>
   </div>
+
+  <section id="more" hidden>
+    <div class="head" style="margin-top:26px">
+      <h2 class="bi"><span class="en">Other lectures in this subject</span><span class="ar" lang="ar" dir="rtl">باقي محاضرات المادة</span></h2>
+      <span class="count" id="more-count"></span>
+    </div>
+    <div class="lec-nav">
+      <a id="prevLec" hidden><span class="k"><span class="en">Previous lecture</span><span class="ar" lang="ar" dir="rtl">المحاضرة اللي قبلها</span></span><span class="t" id="prevLecT"></span></a>
+      <a id="nextLec" hidden><span class="k"><span class="en">Next lecture</span><span class="ar" lang="ar" dir="rtl">المحاضرة اللي بعدها</span></span><span class="t" id="nextLecT"></span></a>
+    </div>
+    <div class="alllec" id="alllec"></div>
+  </section>
 
 <script>
 /* A page that cannot load its files has to say so, not sit on "Loading…". */
@@ -174,6 +206,9 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
 </div>
 
 <script src="exercises.js?v=20261220h"></script>
+<script src="topics.js?v=20261226a"></script>
+<script src="mnu/assets.js?v=20261226a"></script>
+<script src="mnu/filesizes.js?v=20261226a"></script>
 <script src="catalog.js?v=20261223cb"></script>
 <script src="firebase-config.js?v=20261220g"></script>
 <script src="app.js?v=20261226b"></script>
@@ -267,7 +302,7 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
   function arLec(v){ return SHL.num(String(v)).replace(/b$/i, '\u0628'); }   // 11b reads «11ب», like the practical page
   SHL.set(document.getElementById('crumb-l'),'Lecture ' + lec,'المحاضرة ' + arLec(lec));
   document.getElementById('back').href = m.file + '#' + subj;
-  var topic = (TOPICS[subj] || {})[lec];
+  var topic = ((window.LEC_TOPICS || {})[CSID] || {})[String(lec)] || (TOPICS[subj] || {})[lec];
   document.getElementById('lec-t').textContent = topic ? topic[0] : ('Lecture ' + lec);
   if(document.getElementById('lec-ta')) document.getElementById('lec-ta').textContent = topic ? topic[1] : ('المحاضرة ' + arLec(lec));
   SHL.set(document.getElementById('lec-meta'), m.en + ' · ' + (m.mark) + ' track', m.ar);
@@ -287,16 +322,72 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
     box.innerHTML = '<p class="bi" style="margin:0;font-size:13px;color:var(--ink-2)"><span class="en">No files are linked for this lecture yet.</span><span class="ar" lang="ar" dir="rtl">مفيش ملفات مربوطة بالمحاضرة دي لسه.</span></p>' +
       '<p style="margin:8px 0 0"><a class="qlink" href="' + m.file + '#' + subj + '"><span class="en">See the other lectures in this subject</span><span class="ar" lang="ar" dir="rtl">شوف باقي محاضرات المادة</span></a></p>';
   } else {
+    /* size and page count come from the library's own manifest, so a student knows
+       what they are about to download before they open it */
+    var AMAP = {};
+    try {
+      var A = (typeof SUBJ_ASSETS !== 'undefined') ? SUBJ_ASSETS : null;
+      var AKEY = ({ oop:'oop', web:'prog2', db:'db', os:'os', discrete:'discrete', network:'net' })[CSID] || CSID;
+      if (A && A[AKEY]) ['sections','solutions','other','extra'].forEach(function(g){
+        (A[AKEY][g] || []).forEach(function(f){ if (f && f.u) AMAP[f.u] = f; });
+      });
+    } catch (_) {}
+    function sz(n){
+      if (!n) return null;
+      return n >= 1048576
+        ? ['<span class="en">' + (n/1048576).toFixed(1) + ' MB</span><span class="ar" lang="ar" dir="rtl">' + (n/1048576).toFixed(1) + ' م.ب</span>']
+        : ['<span class="en">' + Math.round(n/1024) + ' KB</span><span class="ar" lang="ar" dir="rtl">' + Math.round(n/1024) + ' ك.ب</span>'];
+    }
     box.innerHTML = hits.map(function(x){
-      var kind = (x.tEn === 'Summary') ? '<span class="en">Summary</span><span class="ar" lang="ar" dir="rtl">ملخص</span>'
+      var isSum = (x.tEn === 'Summary');
+      var kind = isSum ? '<span class="en">Summary</span><span class="ar" lang="ar" dir="rtl">ملخص</span>'
                : (x.tEn === 'PDF') ? 'PDF'
-               : '<span class="en">File</span><span class="ar" lang="ar" dir="rtl">ملف</span>';
+               : '<span class="en">' + x.tEn + '</span><span class="ar" lang="ar" dir="rtl">' + (x.tAr || x.tEn) + '</span>';
       var fname = decodeURIComponent(String(x.u || '').split('/').pop());
-      var extra = (x.tEn && x.tEn !== 'Summary' && x.tEn !== 'PDF') ? ('<span class="en">' + x.tEn + '</span><span class="ar" lang="ar" dir="rtl">' + (x.tAr || x.tEn) + '</span>') : '';
-      return '<a href="' + x.u + '" target="_blank" rel="noopener" style="display:block;padding:10px 8px;border-bottom:1px solid var(--line-soft);text-decoration:none">' +
-        '<b>' + kind + '</b>' + (extra ? '<div style="color:var(--ink-2);font-size:13px;margin-top:2px">' + extra + '</div>' : '') + '</a>';
+      var meta = AMAP[x.u] || {};
+      var FS = (window.MNU_FILESIZES || {})[x.u] || {};
+      var fsz = meta.s || FS.s, fpg = meta.p || FS.p;
+      var bits = [];
+      if (fpg) bits.push('<span class="en">' + fpg + (fpg === 1 ? ' page' : ' pages') + '</span><span class="ar" lang="ar" dir="rtl">' + fpg + (fpg === 1 ? ' صفحة' : ' صفحات') + '</span>');
+      var z = sz(fsz); if (z) bits.push(z[0]);
+      if (!bits.length) bits.push(isSum ? '<span class="en">Page</span><span class="ar" lang="ar" dir="rtl">صفحة</span>' : '<span class="en">PDF</span><span class="ar" lang="ar" dir="rtl">PDF</span>');
+      var icon = (window.SHI && SHI.svg) ? SHI.svg(isSum ? 'pen' : 'file') : '';
+      return '<a class="frow" href="' + x.u + '" target="_blank" rel="noopener">' +
+        '<span class="fi" aria-hidden="true">' + icon + '</span>' +
+        '<span class="ft"><b>' + kind + '</b><span class="fn"><bdi>' + fname + '</bdi></span></span>' +
+        '<span class="fm">' + bits.join(' · ') + '</span></a>';
     }).join('');
   }
+
+  /* the rest of the subject's lectures: the page carries its own way on instead
+     of ending in an empty half screen */
+  (function(){
+    var more = document.getElementById('more');
+    if (!more) return;
+    var seenL = {}, order = [];
+    cat.forEach(function(x){ if (x.sid === CSID && x.ln && !seenL[x.ln]) { seenL[x.ln] = 1; order.push(String(x.ln)); } });
+    if (order.length < 2) return;
+    var here = String(lec), idx = order.indexOf(here);
+    var TT = (window.LEC_TOPICS || {})[CSID] || {};
+    function titleOf(l){
+      var v = TT[l] || ((TOPICS[subj] || {})[l]);
+      var en = v ? v[0] : ('Lecture ' + l), ar = v ? (v[1] || v[0]) : ('المحاضرة ' + arLec(l));
+      return '<span class="en"><bdi>' + en + '</bdi></span><span class="ar" lang="ar" dir="rtl"><bdi>' + ar + '</bdi></span>';
+    }
+    var prev = idx > 0 ? order[idx-1] : null;
+    var next = (idx > -1 && idx < order.length-1) ? order[idx+1] : null;
+    var pv = document.getElementById('prevLec'), nx = document.getElementById('nextLec');
+    if (prev && pv) { pv.hidden = false; pv.href = 'lecture.html?subject=' + encodeURIComponent(subj) + '&lecture=' + encodeURIComponent(prev); document.getElementById('prevLecT').innerHTML = titleOf(prev); }
+    if (next && nx) { nx.hidden = false; nx.href = 'lecture.html?subject=' + encodeURIComponent(subj) + '&lecture=' + encodeURIComponent(next); document.getElementById('nextLecT').innerHTML = titleOf(next); }
+    if (!prev && !next) { var nav = more.querySelector('.lec-nav'); if (nav) nav.hidden = true; }
+    document.getElementById('alllec').innerHTML = order.map(function(l){
+      return '<a href="lecture.html?subject=' + encodeURIComponent(subj) + '&lecture=' + encodeURIComponent(l) + '"' + (l === here ? ' aria-current="true"' : '') + '>' +
+        '<span class="en">Lecture ' + l + '</span><span class="ar" lang="ar" dir="rtl">المحاضرة ' + arLec(l) + '</span></a>';
+    }).join('');
+    var mc = document.getElementById('more-count');
+    if (mc) SHL.set(mc, order.length + ' lectures', SHL.num(String(order.length)) + ' محاضرة');
+    more.hidden = false;
+  })();
 
   var exd=(window.SQEX||{})[CSID+':'+lec];
   if(exd && exd.preview){

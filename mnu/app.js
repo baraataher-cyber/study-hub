@@ -937,7 +937,7 @@
       return '<div class="card exam' + (past ? " done" : next ? " next" : "") + '">' +
         '<div class="top"><span class="date">' + I.cal + " " + T(e.day) + '</span><span class="badge">' + badge + "</span></div>" +
         "<h3>" + nameHTML(T(e.name)) + "</h3>" +
-        (timeUnknown && !past ? '<div class="countdown">' + I.clock + " " + (ar ? "الامتحان" : "Exam") + '<span class="v">' + leftFor(examDateTime(e, cm).getTime(), false, ar) + "</span></div>" : "") +
+        (timeUnknown && !past && !next ? '<div class="countdown">' + I.clock + " " + (ar ? "الامتحان" : "Exam") + '<span class="v">' + leftFor(examDateTime(e, cm).getTime(), false, ar) + "</span></div>" : "") +
         (!timeUnknown && c ? (function () {
           var showH = !!(cm || timeKnown(e));
           var bits = [];

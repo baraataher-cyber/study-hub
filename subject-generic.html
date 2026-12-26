@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=Alexandria:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261226c">
+<link rel="stylesheet" href="styles.css?v=20261226d">
 <script src="icons.js?v=20261220n"></script>
 <script src="lang.js?v=20261224a"></script>
 </head>
@@ -108,6 +108,7 @@ function apply(t){if(t)root.setAttribute('data-theme',t);if(btn)btn.innerHTML=(w
 apply(localStorage.getItem(KEY));
 if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';localStorage.setItem(KEY,n);apply(n);});})();
 </script>
+<script src="topics.js?v=20261226a"></script>
 <script src="catalog.js?v=20261223cb"></script>
 <script src="firebase-config.js?v=20261220g"></script>
 <script src="app.js?v=20261226b"></script>
@@ -175,7 +176,22 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
   document.getElementById('s-lects').innerHTML = '<span class="en">' + totalLectures + ' lectures</span><span class="ar" lang="ar" dir="rtl">' + SHL.count(totalLectures, 'lec') + '</span>';
 
   var path = document.getElementById('path'), nodes = [];
+  var TOP = (window.LEC_TOPICS || {})[SID] || {};
+  var lastEnd = 0;
   groups.forEach(function(g, idx){
+    /* a jump in the lecture numbers is a gap in the library itself, so the page
+       says it where the eye hits it, not only in a line at the bottom */
+    if (g.a > lastEnd + 1) {
+      var miss = [];
+      for (var gL = lastEnd + 1; gL < g.a; gL++) miss.push(gL);
+      var gapEl = document.createElement('div');
+      gapEl.className = 'gap-row';
+      gapEl.innerHTML = miss.length === 1
+        ? '<span class="en">Lecture ' + miss[0] + ' has no file in the library yet, so the numbering skips it.</span><span class="ar" lang="ar" dir="rtl">المحاضرة ' + toArabicNumStr(miss[0]) + ' مش في المكتبة لسه، فالترقيم بينطّي عليها.</span>'
+        : '<span class="en">Lectures ' + miss.join(', ') + ' have no file in the library yet, so the numbering skips them.</span><span class="ar" lang="ar" dir="rtl">المحاضرات ' + miss.map(toArabicNumStr).join('، ') + ' مش في المكتبة لسه، فالترقيم بينطّي عليها.</span>';
+      path.appendChild(gapEl);
+    }
+    lastEnd = g.b;
     var n = document.createElement('div');
     n.className = 'node';
     var chips = g.files.map(function(x){
@@ -188,7 +204,10 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
     var title = g.n > 1 ? ('Lectures ' + g.label) : ('Lecture ' + g.label);
     var suffix = String(g.label).replace(/^[0-9\u2013-]+/, '');   // "11b" keeps its b, said «ب» in Arabic
     var titleAr = g.n > 1 ? ('المحاضرات ' + toArabicNumStr(g.a) + '–' + toArabicNumStr(g.b)) : ('المحاضرة ' + toArabicNumStr(g.a) + (suffix ? suffix.replace(/b/i, 'ب') : ''));
-    n.innerHTML = '<div class="t"><span class="en">' + title + '</span><span class="ar" lang="ar" dir="rtl">' + titleAr + '</span></div>' +
+    var tp = TOP[String(g.label).replace('\u2013', '-')];
+    n.innerHTML = '<div class="t"><span class="en">' + title + '</span><span class="ar" lang="ar" dir="rtl">' + titleAr + '</span>' +
+      (tp ? '<span class="lec-tt"><span class="en"><bdi>' + tp[0] + '</bdi></span><span class="ar" lang="ar" dir="rtl"><bdi>' + tp[1] + '</bdi></span></span>' : '') +
+      '</div>' +
       '<div class="s"><span class="badge"><span class="en">Not started</span><span class="ar" lang="ar" dir="rtl">لسه</span></span></div>' +
       '<div class="lec-files">' + chips + '<button type="button" class="rowmk" data-a="' + g.a + '"><span class="en">Mark complete</span><span class="ar" lang="ar" dir="rtl">خلّصتها</span></button></div>';
     path.appendChild(n);

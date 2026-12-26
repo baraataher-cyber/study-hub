@@ -204,6 +204,15 @@
     startLive();
     const currentUid = uid, request = ++serial;
     loading = true; el('refresh').disabled = true; render();
+    /* a load that hangs must not leave the page on an empty list with no way out */
+    const watchdog = setTimeout(() => {
+      if (currentUid === ownerUid() && request === serial && loading) {
+        loading = false;
+        el('refresh').disabled = false;
+        notice('التحميل واخد وقت أطول من المعتاد. جرّب تحديث، ولو مااشتغلتش افتح الصفحة تاني.', true);
+        render();
+      }
+    }, 15000);
     try {
       const {api, db} = await useStore();
       if (currentUid !== ownerUid() || request !== serial) return;
@@ -226,6 +235,7 @@
     } catch (_) {
       if (currentUid === ownerUid() && request === serial) notice('ما قدرناش نحدّث البيانات. جرّب تاني.', true);
     } finally {
+      clearTimeout(watchdog);
       if (currentUid === ownerUid() && request === serial) { loading = false; el('refresh').disabled = false; render(); paintLiveCount(); if (tab === 'live') renderLive(); }
     }
   }
@@ -302,6 +312,8 @@
   el('latest').onclick = () => { filter = 'latest'; render(); };
   el('refresh').onclick = () => { notice(''); refresh(); };
   el('signIn').onclick = () => { if (auth()) auth().open(); };
+  const gateAgain = el('gateReload');
+  if (gateAgain) gateAgain.onclick = () => location.reload();
   el('google').onclick = async () => {
     const a = auth(); if (!a) return;
     try { await a.signInGoogle(); }
@@ -394,4 +406,13 @@
     if (!uid && (!a || (a.resolved && a.resolved()))) syncAccount();
     if (!a || (a.ready() && !a.user() && !a.configured())) text('gateMessage','تسجيل الدخول مش متاح دلوقتي. جرّب تحدّث الصفحة.');
   }, 2500);
+  /* auth that never answers is a state of its own: say so and offer the way back */
+  setTimeout(function () {
+    const a = auth();
+    if (a && a.resolved && a.resolved()) return;
+    text('gateMessage','مش قادرين نتأكد من تسجيل الدخول. جرّب تحدّث الصفحة.');
+    const again = el('gateReload'), acts = el('gateActions');
+    if (again) again.hidden = false;
+    if (acts) acts.hidden = false;
+  }, 12000);
 })();
