@@ -749,3 +749,22 @@ html[data-theme="dark"] .start-chip{background:color-mix(in srgb,var(--accent) 2
   .start-acts{grid-column:2;grid-row:1 / span 3;align-self:center;margin:0}
   .start-top{justify-content:flex-start;gap:10px}
 }
+
+/* ---------- loading skeletons: a page that is still fetching shows the shape of
+   what is coming, so it never reads as broken. Pure CSS, no extra request. ---------- */
+.skel{display:block;border-radius:8px;background:var(--inset);position:relative;overflow:hidden}
+.skel::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);
+  transform:translateX(-100%);animation:skelSweep 1.2s ease-in-out infinite}
+html[data-theme="dark"] .skel::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent)}
+@keyframes skelSweep{to{transform:translateX(100%)}}
+.skel-line{height:12px;border-radius:6px}
+.skel-pill{width:64px;height:22px;border-radius:11px;flex:0 0 auto}
+.skel-icon{width:34px;height:34px;border-radius:9px;flex:0 0 auto}
+.skel-list{display:grid;gap:0}
+.skel-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line-soft)}
+.skel-row:last-child{border-bottom:0}
+.skel-stack{display:grid;gap:7px;flex:1 1 auto;min-width:0}
+.skel-stack .skel-line:last-child{width:46%}
+.skel-head{display:grid;gap:10px;margin:0 0 6px}
+@media (prefers-reduced-motion: reduce){.skel::after{animation:none;display:none}}

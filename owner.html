@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=Alexandria:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261226g">
+<link rel="stylesheet" href="styles.css?v=20261226h">
 <script src="icons.js?v=20261220n"></script>
 <script src="lang.js?v=20261226a"></script>
 <style>
@@ -67,7 +67,14 @@
   
 <div class="auth-wrap">
   <div class="auth-card">
-    <p id="st-load" class="auth-p"><span class="en">Loading…</span><span class="ar" lang="ar" dir="rtl">بيتحمّل…</span></p>
+    <div id="st-load">
+      <p class="auth-p" style="margin:0 0 4px"><span class="en">Loading…</span><span class="ar" lang="ar" dir="rtl">بيتحمّل…</span></p>
+      <div class="skel-list" aria-hidden="true">
+        <div class="skel-row"><span class="skel-stack"><span class="skel skel-line" style="width:48%"></span></span><span class="skel skel-pill" style="width:78px"></span></div>
+        <div class="skel-row"><span class="skel-stack"><span class="skel skel-line" style="width:62%"></span></span><span class="skel skel-pill" style="width:78px"></span></div>
+        <div class="skel-row"><span class="skel-stack"><span class="skel skel-line" style="width:40%"></span></span><span class="skel skel-pill" style="width:78px"></span></div>
+      </div>
+    </div>
 
     <div id="st-signin" class="ow-hide">
       <h1 class="auth-h"><span class="en">Sign in first</span></h1>

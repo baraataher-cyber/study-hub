@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=Alexandria:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261226g">
+<link rel="stylesheet" href="styles.css?v=20261226h">
 <script src="icons.js?v=20261220n"></script>
 <script src="lang.js?v=20261226a"></script>
 <style>
@@ -127,7 +127,12 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
     <span class="count" id="lec-count"></span>
   </div>
   <div class="continue" id="files">
-    <p class="bi" style="margin:0;font-size:13px;color:var(--ink-2)"><span class="en">Loading…</span><span class="ar" lang="ar" dir="rtl">بيتحمّل…</span></p>
+    <p class="bi" style="margin:0 0 2px;font-size:13px;color:var(--ink-2)"><span class="en">Loading the files…</span><span class="ar" lang="ar" dir="rtl">بيحمّل الملفات…</span></p>
+    <div class="skel-list" aria-hidden="true">
+      <div class="skel-row"><span class="skel skel-icon"></span><span class="skel-stack"><span class="skel skel-line" style="width:54%"></span><span class="skel skel-line" style="width:82%"></span></span><span class="skel skel-pill"></span></div>
+      <div class="skel-row"><span class="skel skel-icon"></span><span class="skel-stack"><span class="skel skel-line" style="width:44%"></span><span class="skel skel-line" style="width:70%"></span></span><span class="skel skel-pill"></span></div>
+      <div class="skel-row"><span class="skel skel-icon"></span><span class="skel-stack"><span class="skel skel-line" style="width:60%"></span><span class="skel skel-line" style="width:76%"></span></span><span class="skel skel-pill"></span></div>
+    </div>
   </div>
 
   <section id="more" hidden>
@@ -149,7 +154,7 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
   if (!box) return;
   setTimeout(function(){
     var t = box.textContent || '';
-    if (box.children.length <= 1 && /Loading|بيتحمّل/.test(t)) {
+    if (box.querySelector('.skel-list') || (box.children.length <= 1 && /Loading|بيتحمّل/.test(t))) {
       box.innerHTML = '<p class="bi" style="margin:0;font-size:13px;line-height:24px"><span class="en">This page could not load its files. Check your connection, then open it again.</span><span class="ar" lang="ar" dir="rtl">الصفحة مش قادرة تحمّل ملفاتها. اتأكد من النت وافتحها تاني.</span></p>' +
         '<p style="margin:10px 0 0"><a class="qlink" href="subject.html"><span class="en">All subjects</span><span class="ar" lang="ar" dir="rtl">كل المواد</span></a> · <a class="qlink" href="index.html"><span class="en">Back to the hub</span><span class="ar" lang="ar" dir="rtl">ارجع للهب</span></a></p>';
     }
