@@ -650,7 +650,7 @@ body[lang="en"]{font-size:15.5px;line-height:25px}
 .subj-side{display:none}
 @media (min-width:1024px){
   body.subj-page .wrap{max-width:1040px}
-  .subj-grid{grid-template-columns:minmax(0,680px) minmax(0,1fr);gap:24px}
+  .subj-grid{grid-template-columns:minmax(0,1fr) 272px;gap:28px}
   .subj-side{display:block}
 }
 .side-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
