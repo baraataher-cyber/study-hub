@@ -909,12 +909,11 @@
     } else {
       var dayMs = Date.parse(String(e.date).slice(0, 10) + "T00:00:00+02:00");
       var days = Math.max(1, Math.ceil((dayMs - Date.now()) / 864e5));
-      var need = Math.ceil(left / days), cap = Math.min(need, 3), over = need > 3;
-      var head = done
-        ? (ar ? "خلّصت " + digits(done) + " من " + count(total, "lec", true) : digits(done) + " of " + total + " done")
-        : (ar ? count(total, "lec", true) + " · لسه ما بدأتش" : total + " lectures · nothing done yet");
-      var pace = ar ? "ذاكر " + count(cap, "lec", true) + " في اليوم" : "study " + (cap <= 1 ? "one a day" : cap + " a day");
-      txt = head + " · " + pace + (over ? (ar ? " · والباقي محتاج وقت أطول" : " · the rest needs more time") : "");
+      /* Two numbers, both true as the date moves: the days left and the lectures
+         left. A lectures-a-day figure was wrong on the night before an exam. */
+      txt = ar
+        ? "فاضل " + count(days, "day", true) + " و" + count(left, "lec", true)
+        : (days === 1 ? "1 day" : days + " days") + " and " + left + (left === 1 ? " lecture" : " lectures") + " left";
     }
     return '<div class="cm-line muted">' + txt + "</div>";
   }
@@ -922,11 +921,12 @@
   /* The practical formats left the shelf: they are read here, under the exam
      cards they describe. The same words, in the page's own language. */
   function formatsCard(ar) {
+    /* OOP first: it is the one he has not sat yet. The rest keep their order. */
     var rows = [
+      ["OOP", ar ? "سؤال ناتج أو اختياري، لسه مش مؤكد" : "an output question or MCQ, not confirmed yet"],
       [ar ? "قواعد البيانات" : "Database", ar ? "خمسة صح وغلط" : "five true/false questions"],
       ["OS", ar ? "آخر 3 محاضرات، غالباً مسألة أو رسمة أو اختياري" : "last three lectures, likely a problem, a diagram or MCQ"],
       ["Web", ar ? "اختياري، عدد الأسئلة غير محدد" : "MCQ, number of questions not fixed"],
-      ["OOP", ar ? "سؤال ناتج أو اختياري، لسه مش مؤكد" : "an output question or MCQ, not confirmed yet"],
       ["Networks", ar ? "الدكتور ما حددش، ممكن سؤال عملي بـ20 أو شفوي" : "the doctor would not specify; possibly a 20-mark practical question or oral"],
       [ar ? "الإجمالي" : "Total", ar ? "100 درجة للعملي كله" : "100 marks across the practicals"]
     ];
