@@ -32,9 +32,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=Alexandria:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261226g">
+<link rel="stylesheet" href="styles.css?v=20261226i">
 <script src="icons.js?v=20261220n"></script>
-<script src="lang.js?v=20261226a"></script>
+<script src="lang.js?v=20261226c"></script>
 <style>
 textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;border-bottom:1px solid var(--line-soft);padding:11px 13px;
   font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:18px;color:var(--ink);direction:ltr;text-align:left;resize:vertical}
@@ -240,7 +240,7 @@ console.log(next());</textarea>
 </script>
 <script src="catalog.js?v=20261223cb"></script>
 <script src="firebase-config.js?v=20261220g"></script>
-<script src="app.js?v=20261226b"></script>
+<script src="app.js?v=20261226c"></script>
 <script>
 (function(){
   var SUBJ = 'programming2';
@@ -253,7 +253,7 @@ console.log(next());</textarea>
   function doneSet(p){
     var d = {};
     Object.keys(p || {}).forEach(function(k){
-      if (k.indexOf('prog.' + SUBJ + '.lecture') === 0 && p[k]) d[parseInt(k.split('lecture').pop(), 10)] = true;
+      if (k.indexOf('prog.' + (window.SHL && SHL.sid ? SHL.sid(SUBJ) : SUBJ) + '.lecture') === 0 && p[k]) d[parseInt(k.split('lecture').pop(), 10)] = true;
     });
     return d;
   }
@@ -305,14 +305,14 @@ console.log(next());</textarea>
 
   btn.addEventListener('click', function(){
     if (cur === null) return;
-    var L = cur, KEY = 'prog.' + SUBJ + '.lecture' + L;
+    var L = cur, KEY = 'prog.' + (window.SHL && SHL.sid ? SHL.sid(SUBJ) : SUBJ) + '.lecture' + L;
     btn.disabled = true; SHL.set(st,'Saving…','بيتحفظ');
     if (window.SH && window.SH.markDay) window.SH.markDay();
     if (!window.SH) { paint(progress); SHL.set(st,'Saved on this device','اتحفظ على الجهاز'); return; }
     window.SH.setProgress(KEY, true)
       .then(function(){
         var next = L < nodes.length ? L + 1 : L;
-        return window.SH.setProgress('lastLecture', { subject: SUBJ, lecture: next });
+        return window.SH.setProgress('lastLecture', { subject: (window.SHL && SHL.sid ? SHL.sid(SUBJ) : SUBJ), lecture: next });
       })
       .then(function(){ return window.SH.getProgress(); })
       .then(function(p2){

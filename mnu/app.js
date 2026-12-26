@@ -250,6 +250,10 @@
   }
   /* progress = only what he ticked himself, over the real number of files */
   function markKey(sid, kind, n) { return sid + "|" + kind + "|" + n; }
+  /* one subject id for progress: the app counts with its own ids, and older pages wrote
+     the same lecture under web / programming2 / network */
+  var SID_ALIAS = { oop:'oop', prog2:'prog2', web:'prog2', programming2:'prog2', db:'db', database:'db', net:'net', network:'net', os:'os', discrete:'discrete', disc:'discrete' };
+
   function isMarked(sid, kind, n) { return st.marks[markKey(sid, kind, n)] === true; }
   /* a removed mark is stored as false, never as a missing key, so a merge write can
      only ever set one key and can never empty the map */
@@ -2398,7 +2402,14 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
       st.labCodes = {};
       Object.keys(st.done).forEach(function (m) { st.done[m] = [false, false, false]; });
     }
-    if (p.marks && typeof p.marks === "object") { Object.keys(p.marks).forEach(function (k) { if (st.marksDirty[k]) return; st.marks[k] = !!p.marks[k]; }); }
+    if (p.marks && typeof p.marks === "object") { Object.keys(p.marks).forEach(function (k) {
+      /* a lecture ticked on an older page was saved under another subject name; the same
+         lecture has to read as done here, or the app counts zero for a subject he studied */
+      var m = /^([^|]+)\|L\|(\d+)$/.exec(k);
+      var kk = m ? (SID_ALIAS[String(m[1]).toLowerCase()] || m[1]) + "|L|" + m[2] : k;
+      if (st.marksDirty[kk]) return;
+      st.marks[kk] = !!p.marks[k];
+    }); }
     if (p.done && typeof p.done === "object") {
       Object.keys(p.done).forEach(function (m) {
         if (!st.done[m] || !st.done[m].length) st.done[m] = [false, false, false];

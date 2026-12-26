@@ -35,7 +35,9 @@
     var out = {};
     Object.keys(marks || {}).forEach(function (k) {
       var m = /^([^|]+)\|L\|(\d+)$/.exec(k);
-      if (m && marks[k] === true) out['prog.' + m[1] + '.lecture' + m[2]] = true;
+      /* a mark written under an older subject name still counts for the same lecture */
+      var s = (window.SHL && SHL.sid) ? SHL.sid(m ? m[1] : '') : (m ? m[1] : '');
+      if (m && marks[k] === true) out['prog.' + s + '.lecture' + m[2]] = true;
     });
     return out;
   }
@@ -180,7 +182,7 @@
        so a page that still asks for it keeps working */
     var mk = /^prog\.([^.]+)\.lecture(\d+)$/.exec(key);
     if (mk) {
-      var mkey = mk[1] + '|L|' + mk[2];
+      var mkey = ((window.SHL && SHL.sid) ? SHL.sid(mk[1]) : mk[1]) + '|L|' + mk[2];
       writeMarkLocal(mkey, !!value);
       if (cfg && state.user) {
         try {

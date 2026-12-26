@@ -37,6 +37,13 @@
     if (n === 2) return p.two;
     return num(n) + ' ' + ((n >= 3 && n <= 10) ? p.few : p.many);
   }
+  /* One subject id for progress, whatever a page calls the subject. The app counts with
+     its own ids (prog2, net), the catalog uses web/net, the older pages use programming2
+     and network; a tick written under one of those must land on the same lecture. */
+  var SID_ALIAS = { oop:'oop', prog2:'prog2', web:'prog2', programming2:'prog2',
+                    db:'db', database:'db', net:'net', network:'net',
+                    os:'os', discrete:'discrete', disc:'discrete' };
+  function sid(x) { var k = String(x == null ? '' : x).trim().toLowerCase(); return SID_ALIAS[k] || k; }
   function each(sel, attr, prefix, l) {
     var els = document.querySelectorAll(sel);
     for (var i = 0; i < els.length; i++) {
@@ -71,7 +78,7 @@
     }
     try { document.dispatchEvent(new CustomEvent('sh:lang', { detail: { lang: l } })); } catch (e) {}
   }
-  window.SHL = { lang: lang, num: num, count: count, t: t, set: set, apply: apply };
+  window.SHL = { lang: lang, num: num, count: count, t: t, set: set, apply: apply, sid: sid };
   apply(read() || 'ar');
   document.addEventListener('DOMContentLoaded', function () {
     apply(read() || 'ar');

@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=Alexandria:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="styles.css?v=20261226i">
 <script src="icons.js?v=20261220n"></script>
-<script src="lang.js?v=20261226b"></script>
+<script src="lang.js?v=20261226c"></script>
 <style>
 /* the lecture has one column of real content: it takes the width instead of
    sitting in the middle of empty space on a laptop */
@@ -220,7 +220,7 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
 <script src="mnu/filesizes.js?v=20261226a"></script>
 <script src="catalog.js?v=20261223cb"></script>
 <script src="firebase-config.js?v=20261220g"></script>
-<script src="app.js?v=20261226b"></script>
+<script src="app.js?v=20261226c"></script>
 <script>
 (function(){
   var qs = new URLSearchParams(location.search);
@@ -406,7 +406,8 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
     more.hidden = false;
   })();
 
-  var KEY = 'prog.' + CSID + '.lecture' + lec;
+  var SIDP = SHL.sid(CSID);          /* one id for progress, whichever name this page uses */
+  var KEY = 'prog.' + SIDP + '.lecture' + lec;
   var btn = document.getElementById('mkdone'), st = document.getElementById('mkstat');
   function paint(done){
     btn.disabled = done;
@@ -419,7 +420,7 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
     var tries = 0;
     var remember = function(){
       if (window.SH.user && window.SH.user()) {
-        window.SH.setProgress('lastLecture', {subject: CSID, lecture: lec}).catch(function(){});
+        window.SH.setProgress('lastLecture', {subject: SIDP, lecture: lec}).catch(function(){});
         return;
       }
       if (tries++ < 12) setTimeout(remember, 500);
@@ -431,7 +432,7 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
     if (!window.SH) { paint(true); st.textContent = 'Saved on this device · اتحفظ على الجهاز'; return; }
     if (window.SH.markDay) window.SH.markDay();
     window.SH.setProgress(KEY, true)
-      .then(function(){ return window.SH.setProgress('lastLecture', {subject: CSID, lecture: lec}); })
+      .then(function(){ return window.SH.setProgress('lastLecture', {subject: SIDP, lecture: lec}); })
       .then(function(){ paint(true); })
       .catch(function(){ btn.disabled = false; st.textContent = 'Could not save. Try again · معرفش يتحفظ، جرّب تاني'; });
   });
@@ -506,7 +507,7 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
   }
 
   function markDone(){
-    try{ if(window.SH&&window.SH.user&&window.SH.user()) window.SH.setProgress('prog.'+CSID+'.lecture'+lec,true); }catch(err){}
+    try{ if(window.SH&&window.SH.user&&window.SH.user()) window.SH.setProgress('prog.'+SIDP+'.lecture'+lec,true); }catch(err){}
     try{ if(window.SH&&window.SH.markDay) window.SH.markDay(); }catch(err){}
     var mb=document.getElementById('mkdone');
     if(mb){ mb.disabled=true; SHL.set(mb,'Completed','خلّصت'); var ms=document.getElementById('mkstat'); if(ms) SHL.set(ms,'Saved to your account','اتحفظ على حسابك'); }

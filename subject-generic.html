@@ -32,9 +32,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=Alexandria:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261226g">
+<link rel="stylesheet" href="styles.css?v=20261226i">
 <script src="icons.js?v=20261220n"></script>
-<script src="lang.js?v=20261226a"></script>
+<script src="lang.js?v=20261226c"></script>
 </head>
 <body class="subj-page">
 <div class="wrap">
@@ -111,7 +111,7 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
 <script src="topics.js?v=20261226a"></script>
 <script src="catalog.js?v=20261223cb"></script>
 <script src="firebase-config.js?v=20261220g"></script>
-<script src="app.js?v=20261226b"></script>
+<script src="app.js?v=20261226c"></script>
 <script>
 (function(){
   var SID = (new URLSearchParams(location.search).get('sid') || 'web');
@@ -392,13 +392,13 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
     if (!cur) return;
     var g = groups[cur - 1];
     if (!g) return;
-    var KEY = 'prog.' + SID + '.lecture' + g.a;
+    var KEY = 'prog.' + (window.SHL && SHL.sid ? SHL.sid(SID) : SID) + '.lecture' + g.a;
     btn.disabled = true; st.textContent = 'Saving… · بيتحفظ';
     if (!window.SH) { paint(progress); return; }
     window.SH.setProgress(KEY, true)
       .then(function(){
         var nextA = (cur < groups.length) ? groups[cur].a : g.a;
-        return window.SH.setProgress('lastLecture', { subject: SID, lecture: nextA });
+        return window.SH.setProgress('lastLecture', { subject: (window.SHL && SHL.sid ? SHL.sid(SID) : SID), lecture: nextA });
       })
       .then(function(){ return window.SH.getProgress(); })
       .then(function(p2){ paint(p2); })

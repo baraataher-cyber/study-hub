@@ -38,7 +38,7 @@
 @media (min-width:1100px){.wrap{max-width:1040px}}
 </style>
 <script src="icons.js?v=20261220n"></script>
-<script src="lang.js?v=20261226b"></script>
+<script src="lang.js?v=20261226c"></script>
 </head>
 <body>
 
@@ -484,7 +484,7 @@
       window.SH.getProgress().then(function(p){
         var done = 0;
         Object.keys(p || {}).forEach(function(k){
-          if (k.indexOf('prog.' + SUBJ + '.lecture') === 0 && p[k]) done++;
+          if (k.indexOf('prog.' + (window.SHL && SHL.sid ? SHL.sid(SUBJ) : SUBJ) + '.lecture') === 0 && p[k]) done++;
         });
         paintPrep(done, daysLeft); paintMath(daysLeft);
       }).catch(function(){ paintPrep(0, daysLeft); paintMath(daysLeft); });
@@ -607,7 +607,7 @@
 })();
 </script>
 <script src="firebase-config.js?v=20261220g"></script>
-<script src="app.js?v=20261226b"></script>
+<script src="app.js?v=20261226c"></script>
 <script src="assistant.js?v=20261220d"></script>
 
 
@@ -669,7 +669,8 @@
     var sid = next ? next.sid : 'web';
     var total = next ? Number(next.lectures) || 0 : 0;
     var done = [];
-    for (var n = 1; total && n <= total; n++) if (p['prog.' + sid + '.lecture' + n]) done.push(n);
+    var psid = (window.SHL && SHL.sid) ? SHL.sid(sid) : sid;
+    for (var n = 1; total && n <= total; n++) if (p['prog.' + psid + '.lecture' + n]) done.push(n);
     var pct = total ? Math.round(done.length / total * 100) : 0;
     var where = done.length ? done[done.length - 1] : null;
 
