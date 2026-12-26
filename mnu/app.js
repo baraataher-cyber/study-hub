@@ -919,6 +919,27 @@
     return '<div class="cm-line muted">' + txt + "</div>";
   }
 
+  /* The practical formats left the shelf: they are read here, under the exam
+     cards they describe. The same words, in the page's own language. */
+  function formatsCard(ar) {
+    var rows = [
+      [ar ? "قواعد البيانات" : "Database", ar ? "خمسة صح وغلط" : "five true/false questions"],
+      ["OS", ar ? "آخر 3 محاضرات، غالباً مسألة أو رسمة أو اختياري" : "last three lectures, likely a problem, a diagram or MCQ"],
+      ["Web", ar ? "اختياري، عدد الأسئلة غير محدد" : "MCQ, number of questions not fixed"],
+      ["OOP", ar ? "سؤال ناتج أو اختياري، لسه مش مؤكد" : "an output question or MCQ, not confirmed yet"],
+      ["Networks", ar ? "الدكتور ما حددش، ممكن سؤال عملي بـ20 أو شفوي" : "the doctor would not specify; possibly a 20-mark practical question or oral"],
+      [ar ? "الإجمالي" : "Total", ar ? "100 درجة للعملي كله" : "100 marks across the practicals"]
+    ];
+    return '<div class="card fmts" style="margin-top:14px">' +
+      '<div class="pl-head" style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px">' +
+        '<h3 style="margin:0">' + (ar ? "شكل العملي" : "Practical formats") + "</h3>" +
+        '<span class="muted" style="font-size:12px">' + (ar ? "من الدكاترة" : "from the doctors") + "</span></div>" +
+      '<ul style="list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:13.5px;line-height:24px">' +
+      rows.map(function (r) {
+        return "<li><b>" + nameHTML(r[0]) + "</b> <span>· " + nameHTML(r[1]) + "</span></li>";
+      }).join("") + "</ul></div>";
+  }
+
   function viewExams() {
     var ar = L() === "ar", list = D.exams[st.tab] || D.exams.practical;
     var nowMs = Date.now();
@@ -1012,7 +1033,7 @@
     return '<h1 class="h">' + (ar ? "جدول الامتحانات" : "Exam schedule") + "</h1>" +
       '<p class="sub">' + (ar ? "مواعيد العملي والنهائي، مع عدّاد مباشر بتوقيت القاهرة." : "Practical and final dates, with a live countdown in Cairo time.") + "</p>" +
       strip + '<div class="tabs"><button class="tab' + (st.tab === "practical" ? " on" : "") + '" data-tab="practical">' + (ar ? "العملي" : "Practicals") + '<span class="pill">' + D.exams.practical.length + '</span></button><button class="tab' + (st.tab === "final" ? " on" : "") + '" data-tab="final">' + (ar ? "النهائي" : "Finals") + '<span class="pill">' + D.exams.final.length + "</span></button></div>" +
-      '<div class="list-surface exam-grid">' + cards + "</div>";
+      '<div class="list-surface exam-grid">' + cards + "</div>" + formatsCard(ar);
   }
 
   function viewModels() {

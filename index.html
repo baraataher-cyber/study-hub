@@ -89,20 +89,6 @@
 
   </div>
 
-  <div class="sec" id="sec-exams" data-sec="exams">
-  <div class="head">
-    <h2 class="bi"><span class="en">Practical formats</span><span class="ar" lang="ar" dir="rtl">شكل العملي</span></h2>
-    <span class="count"><span class="en">from the doctors</span><span class="ar" lang="ar" dir="rtl">من الدكاترة</span></span>
-  </div>
-  <ul class="fmt" style="list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:13.5px;line-height:24px">
-    <li><b><span class="en">Database</span><span class="ar" lang="ar" dir="rtl">قواعد البيانات</span></b> <span class="en">· five true/false questions</span><span class="ar" lang="ar" dir="rtl"> · خمسة صح وغلط</span></li>
-    <li><b><span class="nt">OS</span></b> <span class="en">· last three lectures, likely a problem, a diagram or MCQ</span><span class="ar" lang="ar" dir="rtl"> · آخر 3 محاضرات، غالباً مسألة أو رسمة أو اختياري</span></li>
-    <li><b><span class="nt">Web</span></b> <span class="en">· MCQ, number of questions not fixed</span><span class="ar" lang="ar" dir="rtl"> · اختياري، عدد الأسئلة غير محدد</span></li>
-    <li><b><span class="nt">OOP</span></b> <span class="en">· an output question or MCQ, not confirmed yet</span><span class="ar" lang="ar" dir="rtl"> · سؤال ناتج أو اختياري، لسه مش مؤكد</span></li>
-    <li><b><span class="nt">Networks</span></b> <span class="en">· the doctor would not specify; possibly a 20-mark practical question or oral</span><span class="ar" lang="ar" dir="rtl"> · الدكتور ما حددش، ممكن سؤال عملي بـ20 أو شفوي</span></li>
-    <li><b><span class="en">Total</span><span class="ar" lang="ar" dir="rtl">الإجمالي</span></b> <span class="en">· 100 marks across the practicals</span><span class="ar" lang="ar" dir="rtl"> · 100 درجة للعملي كله</span></li>
-  </ul>
-    </div>
 
   <div class="sec" id="sec-subjects" data-sec="subjects">
 <div class="head">
@@ -145,7 +131,6 @@
 
   <nav class="tabbar" aria-label="Sections" data-al-en="Sections" data-al-ar="الأقسام">
     <button class="tab" type="button" data-go="home" aria-current="page"><span class="ico" aria-hidden="true" data-ic="play"></span><span class="lbl" data-en="Shelf" data-ar="الرف">الرف</span></button>
-    <button class="tab" type="button" data-go="exams"><span class="ico" aria-hidden="true" data-ic="clock"></span><span class="lbl" data-en="Exams" data-ar="الامتحانات">الامتحانات</span></button>
     <button class="tab" type="button" data-go="subjects"><span class="ico" aria-hidden="true" data-ic="file"></span><span class="lbl" data-en="Subjects" data-ar="المواد">المواد</span></button>
     <button class="tab" type="button" data-go="assistant"><span class="ico" aria-hidden="true" data-ic="pen"></span><span class="lbl" data-en="Ask" data-ar="اسأل">اسأل</span></button>
   </nav>
@@ -331,13 +316,6 @@
     if (go) { go.href = lectureHref(sid, where); SHL.set(go, 'Continue', 'كمّل'); }
   }
 
-  var all = document.getElementById('start-all');
-  if (all) all.addEventListener('click', function(){
-    var tab = document.querySelector('.tab[data-go="exams"]');
-    if (tab) tab.click();
-    var sec = document.getElementById('sec-exams');
-    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
 })();
 </script>
 <script>
