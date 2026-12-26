@@ -292,6 +292,7 @@
       "</nav>" +
       '<div class="side-label">' + (L2 === "ar" ? "المواد" : "Subjects") + "</div>" +
       '<nav class="nav nav-subj">' + subj + "</nav>" +
+      '<div class="home-xp side-xp">' + (window.MNU_XP_HOME ? window.MNU_XP_HOME() : "") + "</div>" +
       '<div class="side-label plan-label">' + (L2 === "ar" ? "خطة دراستك" : "Your study plan") + "</div>" +
       '<div class="plan"><button class="plan-item" data-go="home"><span class="plan-num">' + I.check + '</span><span><span class="plan-t">' + (L2 === "ar" ? "خطة المذاكرة" : "Study plan") + '</span><br><span class="plan-s">' + (L2 === "ar" ? "اللي فاضل قبل الامتحان الجاي" : "What is left before your next exam") + "</span></span></button></div>" +
       '<button class="side-idea' + (st.route === "ideas" ? " active" : "") + '" data-go="ideas">' + I.idea + "<span>" + (L2 === "ar" ? "اقتراحات" : "Suggestions") + "</span></button>" +
@@ -796,7 +797,6 @@
         safe(function () { return nextExamCard(ar); },
           '<div class="card hero-exam"><div class="wk-msg">' + (ar ? "تعذر تحميل الامتحان الجاي" : "Could not load the next exam") + "</div>" + retryBtn + "</div>") +
       '</div></div>' +
-      safe(function () { return xpStrip(); }, "") +
       safe(function () { return homeSections(ar); }, "") +
       safe(function () { return signInRow(ar); }, "") +
       safe(function () { return planCard(ar); }, "") +

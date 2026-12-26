@@ -1222,6 +1222,16 @@ html[dir="ltr"] .out .out-note{direction:ltr;text-align:left}
 .study-line .sl-go,.study-line .sl-plan{background:none;border:0;padding:2px 0;color:var(--green);font-family:inherit;font-size:12.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px}
 .study-line .sl-plan{margin-inline-start:auto}
 .home-xp{margin-top:var(--s2)}
+/* ---------- the level strip, in the sidebar ----------
+   one line: the level, the bar, the number. The arrow goes to the board. */
+.sidebar .side-xp{margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.sidebar .side-xp .xp-row{display:flex;align-items:center;gap:8px;padding:0;margin:0;background:none;border:0;box-shadow:none;grid-template-columns:none}
+.sidebar .side-xp .xp-row-lvl{flex:0 0 auto}
+.sidebar .side-xp .xp-lvl-t{display:none}
+.sidebar .side-xp .xp-row-bar{flex:1 1 auto;height:6px;min-width:0;width:auto}
+.sidebar .side-xp .xp-row-xp{flex:0 0 auto;font-size:11.5px}
+.sidebar .side-xp .xp-hint{display:none}
+.sidebar .side-xp .xp-row-link{flex:0 0 auto;width:28px;height:28px;font-size:13px;margin:0}
 .home-xp .xp-row{padding:0;margin:0;background:none;border:0;box-shadow:none}
 @media (min-width:900px){
   .home-top{grid-template-columns:minmax(0,1.5fr) minmax(230px,.5fr);gap:var(--s6);align-items:start}
