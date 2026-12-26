@@ -84,5 +84,107 @@ window.SQEX = {
       { en: 'the table printed with Console.WriteLine', ar: 'طباعة الجدول بـ Console.WriteLine', re: 'Console\\.WriteLine' },
       { en: 'an average printed', ar: 'طباعة المتوسط', re: 'Average' }
     ]
+  },
+
+  'web:1': {
+    kind: 'web',
+    sizeEn: '',
+    sizeAr: '',
+    mockEn: "Runs entirely in your browser: the page is built in a sandboxed frame on this device. No server, no key, and nothing about you is sent anywhere.",
+    mockAr: "بيشتغل كله جوه متصفحك: الصفحة بتتبني في إطار معزول على جهازك. من غير سيرفر ومن غير مفتاح، ومفيش أي حاجة عنك بتتبعت.",
+    taskEn: "Every page starts as one HTML file. Write a page with an <code>&lt;h1&gt;</code> that says <code>Welcome to my page</code>, and a <code>&lt;p&gt;</code> under it that says <code>I am learning HTML.</code>",
+    taskAr: "أي صفحة بتبدأ بملف HTML واحد. اكتب صفحة فيها <code>&lt;h1&gt;</code> مكتوب فيه <code>Welcome to my page</code>، وتحته <code>&lt;p&gt;</code> مكتوب فيه <code>I am learning HTML.</code>",
+    starter: "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My first page</title>\n</head>\n<body>\n  <!-- your page here -->\n</body>\n</html>\n",
+    expectText: ["Welcome to my page", "I am learning HTML."],
+    checks: [
+      { en: "an h1 element", ar: "عنصر h1", re: "<h1[\\s>]" },
+      { en: "a p element", ar: "عنصر p", re: "<p[\\s>]" }
+    ]
+  },
+
+  'web:2': {
+    kind: 'web',
+    sizeEn: '',
+    sizeAr: '',
+    mockEn: "Runs entirely in your browser: the page is built in a sandboxed frame on this device. No server, no key, and nothing about you is sent anywhere.",
+    mockAr: "بيشتغل كله جوه متصفحك: الصفحة بتتبني في إطار معزول على جهازك. من غير سيرفر ومن غير مفتاح، ومفيش أي حاجة عنك بتتبعت.",
+    taskEn: "A list, a link and an image. Write an unordered list with three items: <code>Apple</code>, <code>Banana</code>, <code>Mango</code>. Under it one paragraph that holds a single link to <code>https://developer.mozilla.org</code> with the text <code>MDN</code>, and an <code>&lt;img&gt;</code> that has both a <code>src</code> and an <code>alt</code> attribute.",
+    taskAr: "قايمة ولينك وصورة. اكتب قايمة نقط (<code>&lt;ul&gt;</code>) فيها ثلاث عناصر: <code>Apple</code> و<code>Banana</code> و<code>Mango</code>. وتحتها باراجراف فيه لينك واحد لـ <code>https://developer.mozilla.org</code> مكتوب عليه <code>MDN</code>، وصورة <code>&lt;img&gt;</code> فيها <code>src</code> و<code>alt</code>.",
+    starter: "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Lists and links</title>\n</head>\n<body>\n  <!-- the list, the paragraph with the link, and the image -->\n</body>\n</html>\n",
+    expectText: ["Apple", "Banana", "Mango", "MDN"],
+    checks: [
+      { en: "a ul element", ar: "عنصر ul", re: "<ul[\\s>]" },
+      { en: "three li items", ar: "ثلاث عناصر li", re: "(<li[\\s>][\\s\\S]*){3}" },
+      { en: "a link to developer.mozilla.org", ar: "لينك على developer.mozilla.org", re: "<a[^>]+href=[\"']https?://developer\\.mozilla\\.org" },
+      { en: "an img with a src and an alt", ar: "صورة فيها src و alt", re: "<img[^>]*src=[^>]*alt=|<img[^>]*alt=[^>]*src=" }
+    ]
+  },
+
+  'web:3': {
+    kind: 'web',
+    sizeEn: '',
+    sizeAr: '',
+    mockEn: "Runs entirely in your browser: the page is built in a sandboxed frame on this device. No server, no key, and nothing about you is sent anywhere.",
+    mockAr: "بيشتغل كله جوه متصفحك: الصفحة بتتبني في إطار معزول على جهازك. من غير سيرفر ومن غير مفتاح، ومفيش أي حاجة عنك بتتبعت.",
+    taskEn: "Tables and forms. Write a table with a header row <code>Name</code> and <code>Mark</code>, and one row of data: <code>Sara</code> and <code>90</code>. Under it a form with a label that says <code>Email</code> for a text input, and a submit button that says <code>Send</code>.",
+    taskAr: "جداول وفورمات. اكتب جدول فيه صف رأس بأعمدة <code>Name</code> و<code>Mark</code>، وصف بيانات واحد: <code>Sara</code> و<code>90</code>. وتحته فورم فيه <code>label</code> مكتوب عليه <code>Email</code> لمربع نص، وزرار <code>submit</code> مكتوب عليه <code>Send</code>.",
+    starter: "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Tables and forms</title>\n</head>\n<body>\n  <!-- the table, then the form -->\n</body>\n</html>\n",
+    expectText: ["Name", "Mark", "Sara", "90"],
+    checks: [
+      { en: "a table with a header row", ar: "جدول فيه صف رأس", re: "<table[\\s>][\\s\\S]*<th[\\s>]" },
+      { en: "a form", ar: "فورم", re: "<form[\\s>]" },
+      { en: "a label for the input", ar: "label للمربع", re: "<label[^>]*>[\\s\\S]*?<input" },
+      { en: "a text input", ar: "مربع نص", re: "<input[^>]*type=[\"']?text" },
+      { en: "a submit button", ar: "زرار submit", re: "<button[^>]*type=[\"']?submit|type=[\"']?submit[^>]*>" }
+    ]
+  },
+
+  'web:4': {
+    kind: 'web',
+    sizeEn: '',
+    sizeAr: '',
+    mockEn: "Runs entirely in your browser: the page is built in a sandboxed frame on this device. No server, no key, and nothing about you is sent anywhere.",
+    mockAr: "بيشتغل كله جوه متصفحك: الصفحة بتتبني في إطار معزول على جهازك. من غير سيرفر ومن غير مفتاح، ومفيش أي حاجة عنك بتتبعت.",
+    taskEn: "CSS lives in a <code>&lt;style&gt;</code> block. Give the paragraph the class <code>note</code>, then make <code>.note</code> green (<code>green</code> or <code>#008000</code>) and <code>16px</code>.",
+    taskAr: "الـ CSS بيتكتب جوه <code>&lt;style&gt;</code>. خلّي الباراجراف عليه كلاس <code>note</code>، وبعدين خلّي <code>.note</code> لونه أخضر (<code>green</code> أو <code>#008000</code>) وحجم خطه <code>16px</code>.",
+    starter: "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>First CSS</title>\n  <style>\n    /* your rule here */\n  </style>\n</head>\n<body>\n  <p class=\"note\">This is a note</p>\n</body>\n</html>\n",
+    expectText: ["This is a note"],
+    probe: {"selector": ".note", "style": {"color": "rgb(0, 128, 0)", "fontSize": "16px"}},
+    checks: [
+      { en: "a style block", ar: "بلوك style", re: "<style[\\s>]" },
+      { en: "a rule for .note", ar: "قاعدة لـ .note", re: "\\.note\\s*\\{" }
+    ]
+  },
+
+  'web:5': {
+    kind: 'web',
+    sizeEn: '',
+    sizeAr: '',
+    mockEn: "Runs entirely in your browser: the page is built in a sandboxed frame on this device. No server, no key, and nothing about you is sent anywhere.",
+    mockAr: "بيشتغل كله جوه متصفحك: الصفحة بتتبني في إطار معزول على جهازك. من غير سيرفر ومن غير مفتاح، ومفيش أي حاجة عنك بتتبعت.",
+    taskEn: "The box model. A <code>&lt;div&gt;</code> with the class <code>box</code> and the text <code>Box</code> inside it. Give <code>.box</code> <code>padding: 20px</code>, a <code>2px solid black</code> border, and <code>box-sizing: border-box</code>.",
+    taskAr: "الـ box model. اعمل <code>&lt;div&gt;</code> عليه كلاس <code>box</code> وجواه نص <code>Box</code>. وخلّي <code>.box</code> فيه <code>padding: 20px</code>، وبرواز <code>2px solid black</code>، و<code>box-sizing: border-box</code>.",
+    starter: "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>The box model</title>\n  <style>\n    /* your rule here */\n  </style>\n</head>\n<body>\n  <div class=\"box\">Box</div>\n</body>\n</html>\n",
+    expectText: ["Box"],
+    probe: {"selector": ".box", "style": {"paddingTop": "20px", "borderTopWidth": "2px", "borderTopStyle": "solid", "boxSizing": "border-box"}},
+    checks: [
+      { en: "a rule for .box", ar: "قاعدة لـ .box", re: "\\.box\\s*\\{" }
+    ]
+  },
+
+  'web:6': {
+    kind: 'web',
+    sizeEn: '',
+    sizeAr: '',
+    mockEn: "Runs entirely in your browser: the page is built in a sandboxed frame on this device. No server, no key, and nothing about you is sent anywhere.",
+    mockAr: "بيشتغل كله جوه متصفحك: الصفحة بتتبني في إطار معزول على جهازك. من غير سيرفر ومن غير مفتاح، ومفيش أي حاجة عنك بتتبعت.",
+    taskEn: "Float and position. Two divs: one with the class <code>badge</code> holding the text <code>Sale</code>, and one with the class <code>text</code> holding <code>New arrivals</code>. Pin <code>.badge</code> to the top-right corner with <code>position: absolute</code>, <code>top: 0</code> and <code>right: 0</code>.",
+    taskAr: "الـ float والـ position. اتنين div: واحد عليه كلاس <code>badge</code> وجواه نص <code>Sale</code>، وواحد عليه كلاس <code>text</code> وجواه <code>New arrivals</code>. ثبّت <code>.badge</code> في الركن اليمين فوق بـ <code>position: absolute</code> و<code>top: 0</code> و<code>right: 0</code>.",
+    starter: "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Float and position</title>\n  <style>\n    /* your rule here */\n  </style>\n</head>\n<body>\n  <div class=\"badge\">Sale</div>\n  <div class=\"text\">New arrivals</div>\n</body>\n</html>\n",
+    expectText: ["Sale", "New arrivals"],
+    probe: {"selector": ".badge", "style": {"position": "absolute", "top": "0px", "right": "0px"}},
+    checks: [
+      { en: "position: absolute on .badge", ar: "position: absolute على .badge", re: "position\\s*:\\s*absolute" }
+    ]
   }
 };

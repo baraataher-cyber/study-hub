@@ -184,6 +184,10 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
           <textarea class="editor ed-ta" id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
         </div>
       </div>
+      <div id="ex-web" hidden style="padding:0 13px 12px">
+        <p style="margin:0 0 6px;font-size:12px;line-height:20px;color:var(--ink-2)"><span class="en">Your page, running here in a sandboxed frame: no server, no key.</span><span class="ar" lang="ar" dir="rtl">صفحتك شغّالة هنا في إطار معزول: من غير سيرفر ومن غير مفتاح.</span></p>
+        <iframe id="ex-frame" sandbox="allow-scripts" title="Your page" style="display:block;width:100%;height:250px;border:1px solid var(--line-soft);border-radius:10px;background:#fff"></iframe>
+      </div>
       <div id="ex-in-wrap" hidden style="padding:0 13px 10px">
         <label for="ex-in" style="display:block;font-size:12px;line-height:20px;color:var(--ink-2);margin:8px 0 4px"><span class="en">Input the program reads, one value per line</span><span class="ar" lang="ar" dir="rtl">الدخل اللي البرنامج بيقراه، قيمة في كل سطر</span></label>
         <textarea class="editor" id="ex-in" spellcheck="false" autocapitalize="off" autocomplete="off" style="min-height:64px"></textarea>
@@ -210,7 +214,7 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
   </footer>
 </div>
 
-<script src="exercises.js?v=20261226a"></script>
+<script src="exercises.js?v=20261226b"></script>
 <script src="topics.js?v=20261226a"></script>
 <script src="mnu/assets.js?v=20261226a"></script>
 <script src="mnu/filesizes.js?v=20261226a"></script>
@@ -426,7 +430,7 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
   } catch (err) { showFail('data'); }
 })();
 </script>
-<script src="hl.js?v=20261220b"></script>
+<script src="hl.js?v=20261226c"></script>
 <script>
 (function(){
   var qs=new URLSearchParams(location.search);
@@ -470,7 +474,7 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
   var taskEl=document.getElementById('ex-task');
   if(taskEl) taskEl.innerHTML='<span class="en">'+ex.taskEn+'</span><span class="ar" lang="ar" dir="rtl">'+ex.taskAr+'</span>';
   code.value = ex.starter || '';
-  if(window.SQEX_SETLANG) window.SQEX_SETLANG(kind==='code' ? (ex.lang==='c#'?'c#':'c++') : 'sql');
+  if(window.SQEX_SETLANG) window.SQEX_SETLANG(kind==='code' ? (ex.lang==='c#'?'c#':'c++') : (kind==='web' ? 'html' : 'sql'));
   if(ex.stdin){
     var iw=document.getElementById('ex-in-wrap');
     if(iw){ iw.hidden=false; var iv=document.getElementById('ex-in'); if(iv && ex.stdinSample) iv.value=ex.stdinSample; }
@@ -753,7 +757,14 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
       note2('The database rejected that. Read the message above.','قاعدة البيانات رفضت الاستعلام. اقرأ الرسالة فوق.');
       sqlDone(); return;
     }
-    if(d.type==='result'){ sqlShow(d); }
+    if(d.type==='result'){ sqlShow(d); return; }
+    if(d.type==='web-render'){ webShow(d); return; }
+    if(d.type==='web-error'){
+      out.innerHTML='<span class="err">'+esc(d.message||'error')+'</span>';
+      note2('The page stopped with an error. Read the message above.','الصفحة وقفت بخطأ. اقرا الرسالة فوق.');
+      if(chkBtn){ chkBtn.disabled=false; setBtn(chkBtn,'Check answer','افحص الإجابة'); }
+      webAfter=null; return;
+    }
   });
 
   function same(got, want){ return JSON.stringify(got)===JSON.stringify(want); }
@@ -789,11 +800,115 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
     });
   }
 
+  /* ---------- web exercises: the student's page runs in a sandboxed frame ---------- */
+  /* No server, no key, no CORS: the browser builds the page itself. The frame is
+     sandboxed with allow-scripts and nothing else, so the page cannot reach this one;
+     it reports back only its own text and the computed styles the exercise asks about. */
+  var webFrame=null, webAfter=null;
+  function webDoc(src){
+    var doc=/<html[\s>]/i.test(src) ? src
+      : '<!doctype html><html lang="en"><head><meta charset="utf-8"><style>body{font-family:system-ui,-apple-system,sans-serif;margin:14px;color:#1b1b1b;background:#fff;line-height:1.5}</style></head><body>'+src+'</body></html>';
+    var probe=JSON.stringify(ex.probe||null).replace(/</g,'\\u003c');
+    /* the frame reports its own lines of text, taken from the elements themselves so
+       the answer does not depend on how a browser lays the page out */
+    var rep='<script>(function(){var P='+probe+';'+
+      'function walk(el,out){var buf="",i,n;for(i=0;i<el.childNodes.length;i++){n=el.childNodes[i];'+
+      'if(n.nodeType===3){buf+=n.nodeValue;}'+
+      'else if(n.nodeType===1){if(/^(SCRIPT|STYLE|TEMPLATE)$/.test(n.tagName))continue;'+
+      'if(buf.trim()){out.push(buf.trim());buf="";}walk(n,out);}}'+
+      'if(buf.trim())out.push(buf.trim());}'+
+      'function txt(){var out=[];try{walk(document.body,out);}catch(e){}return out;}'+
+      'function pr(){if(!P||!P.selector)return null;var el=document.querySelector(P.selector);if(!el)return {missing:true};var cs=getComputedStyle(el),o={};Object.keys(P.style||{}).forEach(function(k){o[k]=cs[k];});return {found:true,values:o};}'+
+      'function send(){try{parent.postMessage({type:"web-render",lines:txt(),text:txt().join("\\n"),probe:pr()},"*");}catch(e){}}'+
+      'send();setTimeout(send,350);setTimeout(send,900);'+
+      'window.onerror=function(m){try{parent.postMessage({type:"web-error",message:String(m)},"*");}catch(e){}};'+
+      '})();<\/script>';
+    return /<\/body>/i.test(doc) ? doc.replace(/<\/body>/i,rep+'</body>') : doc+rep;
+  }
+  function webRun(after){
+    var src=code.value||'';
+    if(!src.trim()){ note2('Write the page first.','اكتب الصفحة الأول.'); return; }
+    var bx=document.getElementById('ex-web'); if(bx) bx.hidden=false;
+    if(!webFrame) webFrame=document.getElementById('ex-frame');
+    if(!webFrame) return;
+    webAfter=after||null;
+    out.innerHTML='<span class="run-empty">'+SHL.t('Building the page…','بيتبني الصفحة…')+'</span>';
+    webFrame.srcdoc=webDoc(src);
+  }
+  function webLines(t){
+    return String(t||'').replace(/\r/g,'').split('\n')
+      .map(function(l){ return l.replace(/[\t ]+/g,' ').trim(); })
+      .filter(function(l){ return l!==''; });
+  }
+  var webTimer=null, webLast=null;
+  function webShow(d){
+    webLast=d;
+    var got=Array.isArray(d.lines) ? d.lines.map(function(l){return String(l).replace(/[\t ]+/g,' ').trim();}).filter(function(l){return l!=='';}) : webLines(d.text);
+    out.innerHTML = got.length
+      ? '<div style="font-size:12.5px;line-height:20px">'+got.map(function(l){return '<div>'+esc(l)+'</div>'}).join('')+'</div>'
+      : '<span class="run-empty">'+SHL.t('The page shows no text.','الصفحة مفيش فيها نص.')+'</span>';
+    if(webAfter){
+      clearTimeout(webTimer);
+      webTimer=setTimeout(function(){ var f=webAfter; webAfter=null; if(f) f(webLast||d); }, 320);
+    } else {
+      note2('The page is running above. Press Check answer to compare it with the exercise.',
+            'الصفحة شغّالة فوق. دوس «افحص الإجابة» عشان تقارنها بالتمرين.');
+    }
+  }
+  function webCheck(){
+    if(!ex.expectText && !ex.probe){ webRun(); return; }
+    if(chkBtn){ chkBtn.disabled=true; setBtn(chkBtn,'Checking…','بيتأكد…'); }
+    webRun(function(d){
+      var rows=[], want=(ex.expectText||[]), got=webLines(d.text), gi=0;
+      want.forEach(function(w){
+        var target=String(w).replace(/[\t ]+/g,' ').trim(), found=false;
+        for(;gi<got.length;gi++){ if(got[gi]===target){ found=true; gi++; break; } }
+        rows.push({ok:found,
+          en:(found?'':'missing: ')+target,
+          ar:(found?'':'ناقص: ')+target});
+      });
+      if(d.probe){
+        if(d.probe.missing){
+          rows.push({ok:false, en:'the element '+ex.probe.selector+' is not on the page', ar:'العنصر '+ex.probe.selector+' مش موجود في الصفحة'});
+        } else {
+          Object.keys(ex.probe.style||{}).forEach(function(k){
+            var w=String(ex.probe.style[k]), g=String(d.probe.values[k]||'');
+            rows.push({ok:w===g, en:k+': '+w+(w===g?'':' — got: '+g), ar:k+': '+w+(w===g?'':' — ظهر: '+g)});
+          });
+        }
+      }
+      (ex.checks||[]).forEach(function(c){
+        var ok=new RegExp(c.re,'i').test(code.value||'');
+        rows.push({ok:ok, en:c.en+(ok?'':' — not found'), ar:c.ar+(ok?'':' — مش موجود')});
+      });
+      var box=document.getElementById('ex-req'); box.hidden=false;
+      box.innerHTML='<ul class="reqlist">'+rows.map(function(r){
+        return '<li class="'+(r.ok?'ok':'no')+'">'+(r.ok?'✓ ':'✕ ')+'<span class="en">'+esc(r.en)+'</span><span class="ar" lang="ar" dir="rtl">'+esc(r.ar)+'</span></li>';
+      }).join('')+'</ul>';
+      var bad=rows.filter(function(r){return !r.ok;}).length;
+      var extra=got.length-want.length;
+      if(!bad){
+        note2('The page does what the exercise asks for'+(extra>0?' (it shows '+extra+' more line'+(extra===1?'':'s')+' than asked)':'')+'. Counted on this lecture.',
+              'الصفحة عملت اللي التمرين بيطلبه'+(extra>0?' (وفيها '+SHL.num(extra)+' سطر زيادة)':'')+'. اتحسب على المحاضرة دي.');
+        markDone();
+      } else {
+        note2('Still '+bad+' thing'+(bad===1?'':'s')+' short. Fix those, then check again.',
+              'لسه ناقص '+SHL.num(bad)+'. صلّحهم وبعدين افحص تاني.');
+      }
+      if(chkBtn){ chkBtn.disabled=false; setBtn(chkBtn,'Check answer','افحص الإجابة'); }
+    });
+  }
+
   /* ---------- wiring ---------- */
 
   if(kind==='code'){
     if(chkBtn){ chkBtn.hidden=false; chkBtn.addEventListener('click', analyse); }
     runBtn.addEventListener('click', judge);
+    SHL.set(sizeEl, ex.sizeEn||'', ex.sizeAr||'');
+    SHL.set(document.getElementById('ex-mock'), ex.mockEn||'', ex.mockAr||'');
+  } else if(kind==='web'){
+    if(chkBtn){ chkBtn.hidden=false; chkBtn.addEventListener('click', webCheck); }
+    runBtn.addEventListener('click', function(){ webRun(); });
     SHL.set(sizeEl, ex.sizeEn||'', ex.sizeAr||'');
     SHL.set(document.getElementById('ex-mock'), ex.mockEn||'', ex.mockAr||'');
   } else {
