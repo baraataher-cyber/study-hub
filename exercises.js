@@ -186,5 +186,44 @@ window.SQEX = {
     checks: [
       { en: "position: absolute on .badge", ar: "position: absolute على .badge", re: "position\\s*:\\s*absolute" }
     ]
+  },
+
+  'network:6': {
+    kind: 'code',
+    lang: 'c++',
+    langId: 54,
+    sizeEn: '',
+    sizeAr: '',
+    mockEn: "Check answer works with no network at all. Run sends only your code to a shared free service (Wandbox, with Judge0 as a fallback) and shows the real output; nothing is installed on your phone and nothing about you is sent.",
+    mockAr: "«افحص الإجابة» بيشتغل من غير نت خالص. «شغّل» بيبعت الكود بس لخدمة مجانية مشتركة (Wandbox, with Judge0 as a fallback) وبيوريك الناتج الحقيقي؛ مفيش حاجة بتتحمّل على موبايلك ومفيش أي بيانات عنك بتتبعت.",
+    taskEn: "Subnetting by machine. The address is <code>192.168.10.0</code> with prefix <code>/26</code>. Write a C++ program that takes the prefix in a variable, works out the subnet from it, and prints exactly these six lines: the network address, the broadcast, the first host, the last host, how many hosts are usable, and the subnet mask in dotted decimal.",
+    taskAr: "التقسيم الفرعي بالبرمجة. العنوان <code>192.168.10.0</code> والبريفكس <code>/26</code>. اكتب برنامج C++ بياخد البريفكس في متغير، ويحسب منه الشبكة، ويطبع بالظبط ستة أسطر: عنوان الشبكة، والبث، وأول عنوان، وآخر عنوان، وعدد الأجهزة القابلة للاستخدام، وقناع الشبكة بالنقط.",
+    starter: "#include <iostream>\n#include <cmath>\nusing namespace std;\n\nint main() {\n  int prefix = 26;          // the /26 from the question\n  int ip[4] = {192, 168, 10, 0};\n  // work out the host bits, then the range and the mask\n  return 0;\n}\n",
+    expectOut: "Network: 192.168.10.0\nBroadcast: 192.168.10.63\nFirst host: 192.168.10.1\nLast host: 192.168.10.62\nUsable hosts: 62\nMask: 255.255.255.192",
+    checks: [
+      { en: "the prefix kept in a variable", ar: "البريفكس في متغير", re: "int\\s+prefix" },
+      { en: "a calculation, not a printed constant", ar: "حساب مش قيمة مطبوعة", re: "32\\s*-\\s*prefix|pow\\s*\\(|1\\s*<<" },
+      { en: "all six lines printed", ar: "الستة أسطر مطبوعين", re: "cout\\s*<<" },
+      { en: "the mask in dotted decimal", ar: "القناع بالنقط", re: "255\\.255\\.255" }
+    ]
+  },
+
+  'discrete:1': {
+    kind: 'code',
+    lang: 'c++',
+    langId: 54,
+    sizeEn: '',
+    sizeAr: '',
+    mockEn: "Check answer works with no network at all. Run sends only your code to a shared free service (Wandbox, with Judge0 as a fallback) and shows the real output; nothing is installed on your phone and nothing about you is sent.",
+    mockAr: "«افحص الإجابة» بيشتغل من غير نت خالص. «شغّل» بيبعت الكود بس لخدمة مجانية مشتركة (Wandbox, with Judge0 as a fallback) وبيوريك الناتج الحقيقي؛ مفيش حاجة بتتحمّل على موبايلك ومفيش أي بيانات عنك بتتبعت.",
+    taskEn: "Logic and Proofs. A truth table is the quickest way to see that a rule holds. Write a C++ program that prints the truth table of <code>p → q</code> for every combination of p and q, with a header line, starting from p = 1.",
+    taskAr: "المنطق والإثبات. جدول الحقيقة أسرع طريقة تتأكد بيها إن قاعدة صحيحة. اكتب برنامج C++ بيطبع جدول الحقيقة لـ <code>p → q</code> لكل احتمالات p و q، بسطر عنوان في الأول، ويبدأ من p = 1.",
+    starter: "#include <iostream>\nusing namespace std;\n\nint main() {\n  cout << \"p q p->q\" << endl;\n  // print the four rows\n  return 0;\n}\n",
+    expectOut: "p q p->q\n1 1 1\n1 0 0\n0 1 1\n0 0 1",
+    checks: [
+      { en: "a loop over the four cases", ar: "لوب على الأربع حالات", re: "for\\s*\\(|while\\s*\\(" },
+      { en: "the implication worked out, not typed", ar: "الاستلزام محسوب مش مكتوب", re: "!\\s*p\\s*\\|\\||\\?|==|\\bp\\s*&&" },
+      { en: "every row printed", ar: "كل سطر مطبوع", re: "cout\\s*<<" }
+    ]
   }
 };
