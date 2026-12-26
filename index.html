@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=Alexandria:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261226i">
+<link rel="stylesheet" href="styles.css?v=20261226j">
 <style>
 /* on a laptop the page was 830px of 1280 and the exam card sat empty inside it */
 @media (min-width:1100px){.wrap{max-width:1040px}}
@@ -55,24 +55,20 @@
     <div class="tools">
       <button class="langbtn" type="button" aria-label="Switch to English">English</button>
       <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" data-al-en="Toggle dark mode" data-al-ar="الوضع الليلي" title="Dark mode" data-ti-en="Dark mode" data-ti-ar="الوضع الليلي"><span class="nt" data-ic="moon"></span></button>
+      <a class="login desk-door" href="mnu/" data-en="My desk" data-ar="مكتبي">مكتبي</a>
       <button class="login" type="button" data-login data-label="Sign in" data-label-en="Sign in" data-label-ar="تسجيل الدخول"><span class="en">Sign in</span><span class="ar" lang="ar" dir="rtl">تسجيل الدخول</span></button>
     </div>
   </header>
 
 
     <div class="sec" id="sec-home" data-sec="home">
-  <section class="start" id="start" hidden>
-    <div class="start-top">
-      <span class="start-k" id="start-k"></span>
-      <span class="start-chip" id="start-chip" hidden></span>
-    </div>
-    <h2 class="start-t" id="start-t"></h2>
-    <p class="start-meta" id="start-meta"></p>
-    <div class="start-acts">
-      <a class="btn btn-p" id="start-go" href="#"><span class="en">Study now</span><span class="ar" lang="ar" dir="rtl">ذاكر دلوقتي</span></a>
-      <button class="btn btn-s" id="start-all" type="button"><span class="en">The full schedule</span><span class="ar" lang="ar" dir="rtl">الجدول كله</span></button>
-    </div>
-  </section>
+  <!-- one line for the next exam: the shelf does not keep a desk of its own -->
+  <a class="start-strip" id="start" href="mnu/" hidden>
+    <span class="ss-k" data-en="Next exam" data-ar="امتحانك الجاي">امتحانك الجاي</span>
+    <b class="ss-t" id="start-t"></b>
+    <span class="ss-d" id="start-meta"></span>
+    <span class="ss-go" data-en="My desk" data-ar="مكتبي">مكتبي</span>
+  </a>
   <section class="hero-bi" style="padding-block:22px 18px;border-bottom:1px solid var(--line-soft)">
     <h1>
       <span class="en">Your whole term, one shelf.</span>
@@ -89,50 +85,13 @@
     <div id="res" class="res" hidden></div>
     <p class="hint" id="hint"><span class="en">Try “inheritance” or “inner join”.</span> <span class="ar" lang="ar" dir="rtl">جرّب «الوراثة» أو «inner join».</span></p>
   </section>
-<div class="head" style="margin-top:22px">
-    <h2 class="bi"><span class="en">Continue where you stopped</span><span class="ar" lang="ar" dir="rtl">كمّل من حيث وقفت</span></h2>
-    <span class="count" id="cont-count"><span class="en">…</span><span class="ar" lang="ar" dir="rtl">…</span></span>
-  </div>
-  <div class="cont-card" id="cont">
-    <div class="cont-sub">
-      <span class="en" id="cont-sub">Programming 2</span>
-      <span class="ar" lang="ar" dir="rtl" id="cont-sub-ar">برمجة 2</span>
-    </div>
-    <h3 class="cont-t" id="cont-t"><span class="en">Loading…</span><span class="ar" lang="ar" dir="rtl">بيتحمّل…</span></h3>
-    <div class="cont-prog">
-      <div class="progressline" id="cont-bar" role="img" aria-label="progress" data-al-en="progress" data-al-ar="التقدم"><i style="width:0%"></i></div>
-      <span class="cont-pct" id="cont-pct"><span class="en">…</span><span class="ar" lang="ar" dir="rtl">…</span></span>
-    </div>
-    <a class="btn btn-p cont-go" id="cont-go" href="lecture.html?subject=programming2&lecture=1">
-      <span data-en="Continue" data-ar="كمّل">كمّل</span>
-    </a>
-  </div>
 
-  <div class="srun" id="run" hidden>
-    <span class="dots-k"><span class="en">last 7 days</span><span class="ar" lang="ar" dir="rtl">آخر 7 أيام</span></span>
-    <span class="dots" id="run-dots" aria-hidden="true"></span>
-    <span class="lbl2" id="run-txt" role="status" aria-live="polite"></span>
-  </div>
 
-  <div class="head">
-    <h2 class="bi"><span class="en">Still open</span><span class="ar" lang="ar" dir="rtl">لسه فاضل عليك</span></h2>
-    <span class="count" id="tasks-count"><span class="en">…</span><span class="ar" lang="ar" dir="rtl">…</span></span>
-  </div>
-  <div class="tasks">
-    <div class="task"><span class="tt"><span class="en">Loading…</span><span class="ar" lang="ar" dir="rtl">بيتحمّل…</span></span></div>
-  </div>
 
-  <div class="head">
-    <h2 class="bi"><span class="en">Your progress</span><span class="ar" lang="ar" dir="rtl">تقدّمك</span></h2>
-    <span class="count" id="week-count"><span class="en">…</span><span class="ar" lang="ar" dir="rtl">…</span></span>
-  </div>
-  <div class="continue">
-    <div class="bi">
-      <span class="en" id="week-s-en" style="font-size:13.5px">…</span>
-      <span class="ar" id="week-s-ar" lang="ar" dir="rtl" style="font-size:12.5px;color:var(--ink-2);margin-top:2px">…</span>
-    </div>
-    <div class="progressline"><i id="week-bar" style="width:0%"></i></div>
-  </div>
+
+
+
+
 
   </div>
 
@@ -243,7 +202,7 @@
     </div>
 
   <nav class="tabbar" aria-label="Sections" data-al-en="Sections" data-al-ar="الأقسام">
-    <button class="tab" type="button" data-go="home" aria-current="page"><span class="ico" aria-hidden="true" data-ic="play"></span><span class="lbl" data-en="Continue" data-ar="كمّل">كمّل</span></button>
+    <button class="tab" type="button" data-go="home" aria-current="page"><span class="ico" aria-hidden="true" data-ic="play"></span><span class="lbl" data-en="Shelf" data-ar="المواد">المواد</span></button>
     <button class="tab" type="button" data-go="exams"><span class="ico" aria-hidden="true" data-ic="clock"></span><span class="lbl" data-en="Exams" data-ar="الامتحانات">الامتحانات</span></button>
     <button class="tab" type="button" data-go="subjects"><span class="ico" aria-hidden="true" data-ic="file"></span><span class="lbl" data-en="Subjects" data-ar="المواد">المواد</span></button>
     <button class="tab" type="button" data-go="assistant"><span class="ico" aria-hidden="true" data-ic="pen"></span><span class="lbl" data-en="Ask" data-ar="اسأل">اسأل</span></button>
@@ -649,15 +608,11 @@
     var dateAr = AR_WD[dt.getDay()] + ' ' + dt.getDate() + ' ' + AR_D[dt.getMonth()];
     var restEn = next.t ? (next.room ? ' · ' + next.room : '') : ' · time and lab not announced yet';
     var restAr = next.t ? (next.room ? ' · ' + next.room : '') : ' · الوقت والمعمل لسه متعلنش';
-    SHL.set(document.getElementById('start-k'), 'Your next exam', 'امتحانك الجاي');
+    /* one line only: the exam, the day, and the way into the desk that holds the rest */
     SHL.set(document.getElementById('start-t'), next.en, next.ar);
-    /* the exact date already says when it is; the relative word is kept only
-       when there is no date to read */
-    var metaEn = (dateEn ? dateEn : whenEn) + restEn;
-    var metaAr = (dateAr ? dateAr : whenAr) + restAr;
+    var metaEn = (dateEn ? dateEn : whenEn) + (next.k === 'practical' ? ' · practical' : ' · final');
+    var metaAr = (dateAr ? dateAr : whenAr) + (next.k === 'practical' ? ' · عملي' : ' · نهائي');
     SHL.set(document.getElementById('start-meta'), metaEn, metaAr);
-    var chip = document.getElementById('start-chip');
-    if (chip) { SHL.set(chip, next.k === 'practical' ? 'Practical' : 'Final', next.k === 'practical' ? 'عملي' : 'نهائي'); chip.hidden = false; }
     start.hidden = false;
   }
 

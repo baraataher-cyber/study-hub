@@ -750,6 +750,22 @@ html[data-theme="dark"] .start-chip{background:color-mix(in srgb,var(--accent) 2
   .start-top{justify-content:flex-start;gap:10px}
 }
 
+.desk-door{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;
+  border:1px solid var(--green);color:var(--green);background:transparent;border-radius:10px;padding:0 12px;height:38px}
+.desk-door:hover{background:var(--gsoft)}
+html[data-theme="dark"] .desk-door{color:#9DC6A9;border-color:#3F5B49}
+
+/* ---------- the shelf's one line about the next exam ---------- */
+.start-strip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 6px;padding:11px 14px;
+  border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;
+  font-size:13.5px;line-height:22px}
+.start-strip:hover{border-color:var(--green)}
+.start-strip .ss-k{font-size:11.5px;letter-spacing:.02em;color:var(--ink-2);font-weight:600}
+.start-strip .ss-t{font-size:14.5px;font-weight:700}
+.start-strip .ss-d{color:var(--ink-2)}
+.start-strip .ss-go{margin-inline-start:auto;font-weight:700;color:var(--green);white-space:nowrap}
+html[data-theme="dark"] .start-strip .ss-go{color:#9DC6A9}
+
 /* ---------- loading skeletons: a page that is still fetching shows the shape of
    what is coming, so it never reads as broken. Pure CSS, no extra request. ---------- */
 .skel{display:block;border-radius:8px;background:var(--inset);position:relative;overflow:hidden}
