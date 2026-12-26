@@ -32,9 +32,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=Alexandria:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261226e">
+<link rel="stylesheet" href="styles.css?v=20261226f">
 <script src="icons.js?v=20261220n"></script>
-<script src="lang.js?v=20261224a"></script>
+<script src="lang.js?v=20261226a"></script>
 <style>
 /* the lecture has one column of real content: it takes the width instead of
    sitting in the middle of empty space on a laptop */
@@ -205,7 +205,7 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
   </footer>
 </div>
 
-<script src="exercises.js?v=20261220h"></script>
+<script src="exercises.js?v=20261226a"></script>
 <script src="topics.js?v=20261226a"></script>
 <script src="mnu/assets.js?v=20261226a"></script>
 <script src="mnu/filesizes.js?v=20261226a"></script>
@@ -389,7 +389,7 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
     more.hidden = false;
   })();
 
-  var exd=(window.SQEX||{})[CSID+':'+lec];
+  var exd=findEx();
   if(exd && exd.preview){
     var dv=document.getElementById('ex-data');
     if(dv){
@@ -437,11 +437,31 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
   var raw=qs.get('subject')||'web', lec=qs.get('lecture')||'3';
   var subj=({db:'database',web:'programming2'})[raw]||raw;
   var CSID=({database:'db',programming2:'web'})[subj]||subj;
-  var ex=(window.SQEX||{})[CSID+':'+lec];
+  /* the exercise for this lecture: the key may be written "5-6", "5–6" or just "5",
+     and all of them have to land on the same exercise */
+  function findEx(){
+    var all=window.SQEX||{}, k=String(lec);
+    var tries=[CSID+':'+k, CSID+':'+k.replace(/\u2013/g,'-'), CSID+':'+k.replace(/-/g,'\u2013')];
+    for(var i=0;i<tries.length;i++) if(all[tries[i]]) return all[tries[i]];
+    var keys=Object.keys(all);
+    for(var j=0;j<keys.length;j++){
+      var p=keys[j].split(':');
+      if(p[0]!==CSID) continue;
+      var parts=String(p[1]).split(/[-\u2013]/);
+      if(parts.indexOf(k)>-1) return all[keys[j]];
+    }
+    return null;
+  }
+
+  var ex=findEx();
   var sec=document.getElementById('ex');
   if(!ex||!sec||!window.SHL) return;
   sec.hidden=false;
   var kind=ex.kind||'sql';
+  /* one language in the DOM, so nothing that copies or reads the page gets both */
+  if(runBtn) SHL.set(runBtn,'Run','شغّل');
+  if(chkBtn) SHL.set(chkBtn,'Check answer','افحص الإجابة');
+  if(out && !out.children.length) out.innerHTML='<span class="run-empty">'+SHL.t('Output appears here','الناتج يظهر هنا')+'</span>';
   var out=document.getElementById('ex-out'), code=document.getElementById('code'),
       runBtn=document.getElementById('ex-run'), chkBtn=document.getElementById('ex-check'),
       note=document.getElementById('ex-note'), sizeEl=document.getElementById('ex-size');
@@ -494,8 +514,28 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
       .replace(/'(?:[^'\\]|\\.)*'/g,"''");
   }
 
+  /* an unbalanced brace, paren or bracket is a syntax problem the shape check can
+     see without a compiler, so it says so instead of passing the program */
+  function balance(src){
+    var pairs={'}':'{',')':'(',']':'['}, stack=[], i, c;
+    for(i=0;i<src.length;i++){
+      c=src[i];
+      if(c==='{'||c==='('||c==='[') stack.push(c);
+      else if(pairs[c]){ if(stack.pop()!==pairs[c]) return c; }
+    }
+    return stack.length ? stack[stack.length-1] : '';
+  }
   function analyse(){
     var clean=stripComments(code.value||'');
+    var bad=balance(clean);
+    if(bad){
+      var bb=document.getElementById('ex-req');
+      bb.hidden=false;
+      bb.innerHTML='<ul class="reqlist"><li class="no">✕ <span class="en">An unbalanced '+bad+': one is opened and never closed.</span><span class="ar" lang="ar" dir="rtl">فيه '+bad+' مفتوح ومش مقفول.</span></li></ul>';
+      note2('Fix the bracket first: the code cannot compile while one is left open.',
+            'اقفل القوس الأول: الكود مش هيكومبايل وهو مفتوح.');
+      return false;
+    }
     var checks=ex.checks||[], met=[], miss=[];
     checks.forEach(function(c){ (new RegExp(c.re).test(clean)?met:miss).push(c); });
     var box=document.getElementById('ex-req');
@@ -506,8 +546,8 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
       '</ul>';
     if(!checks.length) return true;
     if(!miss.length){
-      note2('Every part the exercise asks for is in your code. This is a check of the shape, not a run: press Run to see what it really prints.',
-            'كل اللي التمرين بيطلبه موجود في الكود. ده فحص لشكل الكود مش تشغيل: دوس شغّل عشان تشوف بيطبع إيه فعلاً.');
+      note2('Every part the exercise asks for is in your code. This is a shape check, not a compiler: it does not catch a missing ; or a wrong type. Press Run to see what it really prints.',
+            'كل اللي التمرين بيطلبه موجود في الكود. ده فحص لشكل الكود مش كومبايلر: مش بيشوف غلطة زي ناقص ; أو نوع غلط. دوس شغّل عشان تشوف بيطبع إيه فعلاً.');
       return true;
     }
     note2('Still missing '+miss.length+' of '+checks.length+'. Fix those, then check again.',
@@ -515,9 +555,15 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
     return false;
   }
 
-  /* ---------- stage two: a real run on Judge0 ---------- */
-
+  /* ---------- stage two: a real run on a public compiler service ---------- */
+  /* Two services, tried in order, because a free one can die: on 26 Dec every POST to
+     ce.judge0.com answered 502 while a GET to the same host answered 200, and Piston's
+     public API had turned whitelist-only. Wandbox answers with CORS and runs C++ and C#.
+     Every provider is normalised into the same five outcomes, so the student is told
+     which one happened instead of one word for all of them. */
+  var WANDBOX='https://wandbox.org/api/compile.json';
   var JUDGE='https://ce.judge0.com/submissions?base64_encoded=true&wait=true';
+  var COMPILER={'c++':'gcc-13.2.0','c#':'mono-6.12.0.199'};
   function b64(str){
     var bytes=new TextEncoder().encode(String(str)), bin='';
     for(var i=0;i<bytes.length;i++) bin+=String.fromCharCode(bytes[i]);
@@ -531,7 +577,57 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
       return new TextDecoder('utf-8').decode(bytes);
     }catch(e){ return ''; }
   }
+  function runWandbox(src, stdin){
+    var ctrl=null, timer=null, t0=Date.now();
+    try{ ctrl=new AbortController(); timer=setTimeout(function(){ ctrl.abort(); }, 70000); }catch(e){}
+    var body={ compiler: COMPILER[ex.lang] || 'gcc-13.2.0', code: src };
+    if(stdin) body.stdin=stdin;
+    return fetch(WANDBOX,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ctrl?ctrl.signal:undefined})
+      .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+      .then(function(d){
+        if(timer) clearTimeout(timer);
+        var ms=Date.now()-t0, st=String(d.status||'0'), sig=String(d.signal||'');
+        var cerr=String(d.compiler_error||d.compiler_message||'');
+        if(cerr.trim()) return {kind:'compile', text:cerr.trim(), ms:ms};
+        var o=String(d.program_output||''), e=String(d.program_error||'');
+        if(st!=='0'){
+          if(st==='137'||st==='124'||st==='143'||/killed|timeout/i.test(sig)) return {kind:'timeout', text:'', ms:ms};
+          return {kind:'runtime', text:(e||o||('exit '+st)).trim(), ms:ms};
+        }
+        return {kind:'ok', text:o, ms:ms};
+      })
+      .catch(function(err){ if(timer) clearTimeout(timer); throw err; });
+  }
+  function runJudge0(src, stdin){
+    var ctrl=null, timer=null, t0=Date.now();
+    try{ ctrl=new AbortController(); timer=setTimeout(function(){ ctrl.abort(); }, 20000); }catch(e){}
+    // only the code goes out: no name, no account, nothing about the student
+    var payload={source_code:b64(src), language_id:ex.langId};
+    if(stdin) payload.stdin=b64(stdin);
+    return fetch(JUDGE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:ctrl?ctrl.signal:undefined})
+      .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+      .then(function(d){
+        if(timer) clearTimeout(timer);
+        var ms=Date.now()-t0, st=d.status||{}, id=st.id;
+        var so=unb64(d.stdout), se=unb64(d.stderr), co=unb64(d.compile_output), msg=unb64(d.message);
+        if(id===6 || (co && !so)) return {kind:'compile', text:(co||'compile error').trim(), ms:ms};
+        if(id===5) return {kind:'timeout', text:'', ms:ms};
+        if(id!==3) return {kind:'runtime', text:(se||msg||st.description||'error').trim(), ms:ms};
+        return {kind:'ok', text:so, ms:ms};
+      })
+      .catch(function(err){ if(timer) clearTimeout(timer); throw err; });
+  }
   var busy=false;
+
+  function runRemote(src, stdin){
+    var list=[runWandbox, runJudge0], i=0;
+    function next(){
+      if(i>=list.length) return Promise.resolve({kind:'down'});
+      var f=list[i++];
+      return f(src, stdin).catch(function(){ return next(); });
+    }
+    return next();
+  }
 
   function judge(){
     if(busy) return;
@@ -539,64 +635,57 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
     if(!src.trim()){ note2('Write the code first.','اكتب الكود الأول.'); return; }
     busy=true; runBtn.disabled=true; if(chkBtn) chkBtn.disabled=true;
     setBtn(runBtn,'Running…','بيتشغّل…');
-    out.innerHTML='<span class="run-empty"><span class="en">Running on the server…</span><span class="ar" lang="ar" dir="rtl">بيتشغّل على السيرفر…</span></span>';
+    out.innerHTML='<span class="run-empty">'+SHL.t('Running on the server…','بيتشغّل على السيرفر…')+'</span>';
     note2('Waiting for the server.','مستني السيرفر.');
-    var ctrl=null, timer=null;
-    try{ ctrl=new AbortController(); timer=setTimeout(function(){ ctrl.abort(); }, 14000); }catch(e){}
-    // only the code goes out: no name, no account, nothing about the student
-    fetch(JUDGE,{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify((function(){
-        var p={source_code:b64(src), language_id:ex.langId};
-        var iv=document.getElementById('ex-in');
-        if(ex.stdin && iv && iv.value) p.stdin=b64(iv.value);
-        return p;
-      })()),
-      signal: ctrl?ctrl.signal:undefined
-    }).then(function(r){
-      if(timer) clearTimeout(timer);
-      if(!r.ok) throw new Error('http '+r.status);
-      return r.json();
-    }).then(function(d){ show(d); })
-      .catch(function(err){
-        if(timer) clearTimeout(timer);
-        var aborted = err && (err.name==='AbortError');
-        out.innerHTML='<span class="err">'+esc(aborted?'timeout':'unavailable')+'</span>';
-        if(aborted) note2('The server did not answer in time. Check answer above still works, without the network.',
-                          'السيرفر مردش في الوقت. «افحص الإجابة» فوق شغّالة من غير نت.');
-        else note2('Running is unavailable right now. Check answer above still works, without the network.',
-                   'التشغيل مش متاح دلوقتي. «افحص الإجابة» فوق شغّالة من غير نت.');
-      })
-      .then(function(){
-        busy=false; runBtn.disabled=false; if(chkBtn) chkBtn.disabled=false;
-        setBtn(runBtn,'Run','شغّل');
-      });
+    var iv=document.getElementById('ex-in');
+    var stdin=(ex.stdin && iv && iv.value) ? iv.value : '';
+    if(sizeEl) SHL.set(sizeEl,'','');
+    runRemote(src, stdin).then(function(res){
+      show(res);
+    }).then(function(){
+      busy=false; runBtn.disabled=false; if(chkBtn) chkBtn.disabled=false;
+      setBtn(runBtn,'Run','شغّل');
+    });
   }
 
-  function show(d){
-    var st=d.status||{}, id=st.id;
-    var so=unb64(d.stdout), se=unb64(d.stderr), co=unb64(d.compile_output), msg=unb64(d.message);
-    if(id===6 || (co && !so)){
-      out.innerHTML='<span class="err">'+esc(co||'compile error')+'</span>';
+  function secs(ms){
+    var s=Math.max(0.1, Math.round((ms||0)/100)/10);
+    return s;
+  }
+
+  function show(res){
+    var kind=res.kind;
+    if(sizeEl && res.ms){
+      var v=secs(res.ms);
+      SHL.set(sizeEl, 'ran in '+v+' s', 'اشتغل في '+SHL.num(v)+' ثانية');
+    }
+    if(kind==='down'){
+      out.innerHTML='<span class="err">'+SHL.t('the service is down','الخدمة واقعة')+'</span>';
+      note2('The compiler service did not answer, so nothing was run. This is not your code: nothing in your program was even looked at. Try again in a minute; the check above still works without the network.',
+            'خدمة التشغيل مردتش، فمحصلش تشغيل أصلاً. دي مش غلطة في كودك: البرنامج ما اتقريش حتى. جرّب تاني بعد شوية، و«افحص الإجابة» فوق شغّالة من غير نت.');
+      return;
+    }
+    if(kind==='compile'){
+      out.innerHTML='<span class="err">'+esc(res.text||'compile error')+'</span>';
       note2('This is a compile error: the compiler could not build your code. It is a problem in the code, not in the connection.',
             'ده خطأ كومبايل: الكومبايلر مقدرش يبني الكود. المشكلة في الكود نفسه مش في الاتصال.');
       return;
     }
-    if(id===5){
-      out.innerHTML='<span class="err">'+esc('Time limit exceeded')+'</span>';
+    if(kind==='timeout'){
+      out.innerHTML='<span class="err">'+SHL.t('Time limit exceeded','الوقت خلص')+'</span>';
       note2('Your program ran too long and was stopped. Look for a loop that never ends.',
             'الكود أخد وقت أطول من المسموح واتوقف. شوف لو فيه لوب مش بتخلص.');
       return;
     }
-    if(id!==3){
-      out.innerHTML='<span class="err">'+esc(se||msg||st.description||'error')+'</span>';
-      note2('The program started and stopped with an error. The message is above.',
-            'الكود اشتغل ووقف بخطأ. الرسالة فوق.');
+    if(kind==='runtime'){
+      out.innerHTML='<span class="err">'+esc(res.text||SHL.t('stopped with an error','وقف بخطأ'))+'</span>';
+      note2('The program compiled and started, then stopped with an error. The message is above.',
+            'الكود اتركب واشتغل، وبعدين وقف بخطأ. الرسالة فوق.');
       return;
     }
+    var so=res.text||'';
     if(!so.trim()){
-      out.innerHTML='<span class="run-empty">'+esc('(no output)')+'</span>';
+      out.innerHTML='<span class="run-empty">'+SHL.t('(no output)','(مفيش ناتج)')+'</span>';
       note2('It ran, but printed nothing. Check what you send to cout.','الكود اشتغل بس مطبعش حاجة. اتأكد إنك بتطبع بـ cout.');
       return;
     }

@@ -7,11 +7,18 @@
   /* one numeral system on the whole site: Western digits, like the app. */
   function num(n) { return String(n); }
   function t(en, ar) { return lang() === 'ar' ? ar : en; }
+  /* one language in the DOM, not two hidden by CSS: a copied line, a screen reader
+     or a text extraction should never see "Runشغّل" */
+  function paint(el, l) {
+    var v = el.getAttribute(l === 'ar' ? 'data-ar' : 'data-en');
+    el.textContent = v == null ? '' : v;
+    if (l === 'ar') el.setAttribute('lang', 'ar'); else el.removeAttribute('lang');
+  }
   function set(el, en, ar) {
     if (!el) return;
-    el.innerHTML = '<span class="en"></span><span class="ar" lang="ar" dir="rtl"></span>';
-    el.firstChild.textContent = en;
-    el.lastChild.textContent = ar;
+    el.setAttribute('data-en', en == null ? '' : en);
+    el.setAttribute('data-ar', ar == null ? '' : ar);
+    paint(el, lang());
   }
   /* Arabic counts the way Arabic counts: 1, 2, 3-10 and 11+ each take a different form. */
   var PLURAL = {
@@ -50,6 +57,8 @@
       var v = ti.getAttribute(l === 'ar' ? 'data-ar' : 'data-en');
       if (v) ti.textContent = v;
     }
+    var bi = document.querySelectorAll('[data-en][data-ar]');
+    for (var b = 0; b < bi.length; b++) paint(bi[b], l);
     each('[data-ph-en]', 'placeholder', 'data-ph-', l);
     each('[data-al-en]', 'aria-label', 'data-al-', l);
     each('[data-ti-en]', 'title', 'data-ti-', l);
