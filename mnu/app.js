@@ -928,6 +928,8 @@
       var timeUnknown = !cm && !timeKnown(e);
       var roomUnknown = !cm && /متعلنش|not announced/i.test(String((e.room && e.room.en) || ""));
 
+      /* which kind of exam this card is: the venue word and the oral line both need it */
+      var isPrac = e.kind ? e.kind === "practical" : D.exams.practical.indexOf(e) > -1;
       var facts;
       if (past && timeUnknown) {
         /* the exam is over and its time was never published: saying "not announced yet"
@@ -940,13 +942,12 @@
       } else {
         facts = '<div class="facts">' +
           '<div class="fact"><div class="lbl">' + I.clock + " " + (ar ? "الوقت" : "Time") + "</div><b>" + showTime + "</b></div>" +
-          '<div class="fact"><div class="lbl">' + I.pin + " " + (ar ? "المعمل" : "Room / lab") + "</div><b>" + showRoom + "</b></div>" +
+          '<div class="fact"><div class="lbl">' + I.pin + " " + (isPrac ? (ar ? "المعمل" : "Room / lab") : (ar ? "المكان" : "Venue")) + "</div><b>" + showRoom + "</b></div>" +
           (showSeat ? '<div class="fact"><div class="lbl">' + I.seat + " " + (ar ? "المقعد" : "Seat") + "</div><b>" + showSeat + "</b></div>" : "") +
           "</div>";
       }
       /* the oral line belongs to the practical, not to every OS exam: on the January
          final it read as if the final were today and had an oral part */
-      var isPrac = e.kind ? e.kind === "practical" : D.exams.practical.indexOf(e) > -1;
       if (e.subjId === "os" && isPrac && !past) facts += '<div class="cm-line oral-line">' + oralLine(ar) + "</div>";
       else if (timeUnknown && !past) facts += '<div class="cm-line muted">' + (ar ? "أول ما الوقت والقاعة ينزلوا هيظهروا هنا على الكارت." : "Once the time and room are announced they show up here on this card.") + "</div>";
       return '<div class="card exam' + (past ? " done" : next ? " next" : "") + '">' +
