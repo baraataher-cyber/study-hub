@@ -924,6 +924,17 @@
     return '<div class="cm-line muted">' + txt + "</div>";
   }
 
+  /* The department's own schedule, as the file they sent: the dates on this page
+     are read from it, so the page carries the paper he can check them against. */
+  var SCHEDULE_PDF = "/study-hub/mnu/files/exams/\u062c\u062f\u0648\u0644_\u0627\u0645\u062a\u062d\u0627\u0646\u0627\u062a_\u0627\u0644\u0641\u0635\u0644_\u0627\u0644\u062f\u0631\u0627\u0633\u064a_\u0627\u0644\u0623\u0648\u0644_12-5.pdf";
+  function schedulePdfCard(ar) {
+    return '<a class="card bank-link" href="' + SCHEDULE_PDF + '" target="_blank" rel="noopener">' +
+      '<span class="bl-k">' + (ar ? "\u0627\u0644\u062c\u062f\u0648\u0644 \u0627\u0644\u0631\u0633\u0645\u064a" : "THE OFFICIAL SCHEDULE") + "</span>" +
+      "<b>" + (ar ? "\u062c\u062f\u0648\u0644 \u0627\u0645\u062a\u062d\u0627\u0646\u0627\u062a \u0627\u0644\u0641\u0635\u0644 \u0627\u0644\u062f\u0631\u0627\u0633\u064a \u2014 2026/2027" : "The semester exam schedule \u2014 2026/2027") + "</b>" +
+      '<span class="bl-topics">' + (ar ? "\u0645\u0646 \u0627\u0644\u0643\u0644\u064a\u0629 \u00b7 \u0635\u0641\u062d\u062a\u064a\u0646" : "from the faculty \u00b7 two pages") + "</span>" +
+      '<span class="bl-go">' + (ar ? "\u0627\u0641\u062a\u062d \u0627\u0644\u062c\u062f\u0648\u0644 \u2197" : "Open the PDF \u2197") + "</span></a>";
+  }
+
   /* The practical formats left the shelf: they are read here, under the exam
      cards they describe. The same words, in the page's own language. */
   function formatsCard(ar) {
@@ -1040,7 +1051,7 @@
     return '<h1 class="h">' + (ar ? "جدول الامتحانات" : "Exam schedule") + "</h1>" +
       '<p class="sub">' + (ar ? "مواعيد العملي والنهائي، مع عدّاد مباشر بتوقيت القاهرة." : "Practical and final dates, with a live countdown in Cairo time.") + "</p>" +
       strip + '<div class="tabs"><button class="tab' + (st.tab === "practical" ? " on" : "") + '" data-tab="practical">' + (ar ? "العملي" : "Practicals") + '<span class="pill">' + D.exams.practical.length + '</span></button><button class="tab' + (st.tab === "final" ? " on" : "") + '" data-tab="final">' + (ar ? "النهائي" : "Finals") + '<span class="pill">' + D.exams.final.length + "</span></button></div>" +
-      '<div class="list-surface exam-grid">' + cards + "</div>" + formatsCard(ar);
+      '<div class="list-surface exam-grid">' + cards + "</div>" + schedulePdfCard(ar) + formatsCard(ar);
   }
 
   function viewModels() {
