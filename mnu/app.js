@@ -903,12 +903,18 @@
     var done = 0;
     lecs.forEach(function (l) { if (isMarked(s.id, "L", l.n)) done++; });
     var left = Math.max(0, total - done), txt;
-    if (!left) {
+    var dayMs = Date.parse(String(e.date).slice(0, 10) + "T00:00:00+02:00");
+    var days = Math.ceil((dayMs - Date.now()) / 864e5); /* 0 on the day itself */
+    if (days <= 0) {
+      /* exam day: there is no "days left" to print, and the hour may not be out yet.
+         This line carries the announce note on the day itself, so the card says it
+         once instead of twice. */
+      txt = ar ? "امتحانك النهاردة · أول ما الوقت والقاعة ينزلوا هيظهروا هنا على الكارت."
+               : "Your exam is today · the time and room show up here once they are announced.";
+    } else if (!left) {
       txt = ar ? "كل " + count(total, "lec", true) + " خلصت · راجع بدل ما تبدأ جديد"
                : "All " + total + " lectures done · revise instead of starting new ones";
     } else {
-      var dayMs = Date.parse(String(e.date).slice(0, 10) + "T00:00:00+02:00");
-      var days = Math.max(1, Math.ceil((dayMs - Date.now()) / 864e5));
       /* Two numbers, both true as the date moves: the days left and the lectures
          left. A lectures-a-day figure was wrong on the night before an exam. */
       txt = ar
@@ -983,6 +989,7 @@
 
       /* which kind of exam this card is: the venue word and the oral line both need it */
       var isPrac = e.kind ? e.kind === "practical" : D.exams.practical.indexOf(e) > -1;
+      var isToday = daysAway(examDateTime(e, cm).getTime()) === 0;
       var facts;
       if (past && timeUnknown) {
         /* the exam is over and its time was never published: saying "not announced yet"
@@ -1002,7 +1009,7 @@
       /* the oral line belongs to the practical, not to every OS exam: on the January
          final it read as if the final were today and had an oral part */
       if (e.subjId === "os" && isPrac && !past) facts += '<div class="cm-line oral-line">' + oralLine(ar) + "</div>";
-      else if (timeUnknown && !past) facts += '<div class="cm-line muted">' + (ar ? "أول ما الوقت والقاعة ينزلوا هيظهروا هنا على الكارت." : "Once the time and room are announced they show up here on this card.") + "</div>";
+      else if (timeUnknown && !past && !isToday) facts += '<div class="cm-line muted">' + (ar ? "أول ما الوقت والقاعة ينزلوا هيظهروا هنا على الكارت." : "Once the time and room are announced they show up here on this card.") + "</div>";
       return '<div class="card exam' + (past ? " done" : next ? " next" : "") + '">' +
         '<div class="top"><span class="date">' + I.cal + " " + T(e.day) + '</span><span class="badge">' + badge + "</span></div>" +
         "<h3>" + nameHTML(T(e.name)) + "</h3>" +
@@ -1274,6 +1281,7 @@
       : '<div class="card empty-note">' + I.info + "<p>" + (ar ? "مفيش محاضرات مرفوعة للمادة دي." : "No lecture files for this subject yet.") + "</p></div>";
     return '<h1 class="h">' + T(s.name) + "</h1>" +
       '<p class="sub">' + lectLabel + (S.length ? " · " + count(S.length, "sec", ar) : "") + (examStatus(s) ? " · " + exTag(s, ar) : "") + "</p>" +
+      examTodayLine(s, ar) +
       '<div class="subj-actions"><button class="btn btn-sm" data-labfor="' + s.id + '">' + I.code + " " + (ar ? "جرّب كود في المعمل" : "Practice in the coding lab") + "</button>" +
         (s.id === "prog2" ? '<button class="btn btn-sm" data-go="quiz">' + (ar ? "امتحن نفسك · " + ((window.MNU_QUIZ_MCQ || []).length) + " سؤال" : "Test yourself · " + ((window.MNU_QUIZ_MCQ || []).length) + " questions") + "</button>" +
           '<button class="btn btn-sm" data-go="models">' + I.layers + " " + (ar ? "موديلات الامتحان" : "Exam models") + "</button>" +
@@ -1458,6 +1466,21 @@
     if (d <= 10) return { k: "prac-in", ar: "\u0627\u0644\u0639\u0645\u0644\u064a \u0628\u0639\u062f " + count(d, "day", true), en: "Practical in " + d + " days" };
     return null;
   }
+  /* On the day itself the subject page says so, and says when the hour will show.
+     Without this the tag under the title went silent the moment the clock passed a
+     guessed hour, and the page said nothing about an exam he was about to sit. */
+  function examTodayLine(s, ar) {
+    var e = practicalExam(s) || examOf(s, "practical");
+    if (!e) return "";
+    if (daysAway(examWhen(e)) !== 0) return "";
+    var note = (timeKnown(e) || committeeFor(e))
+      ? (ar ? "الوقت والقاعة معروضين في جدول الامتحانات." : "The time and room are on the exam schedule.")
+      : (ar ? "الوقت والقاعة لسه متعلنش، وأول ما ينزلوا هيظهروا هنا." : "The time and room are not announced yet; they show up here as soon as they are.");
+    return '<div class="card exam-today" style="padding:12px 14px">' +
+      '<div class="cm-line" style="font-weight:700">' + (ar ? "العملي النهاردة" : "The practical is today") + "</div>" +
+      '<div class="cm-line muted">' + note + "</div></div>";
+  }
+
   function exTag(s, ar) {
     var e = examStatus(s);
     return e ? '<span class="ex-tag">' + (ar ? e.ar : e.en) + "</span>" : "";
