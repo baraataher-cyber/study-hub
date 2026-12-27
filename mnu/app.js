@@ -1138,29 +1138,41 @@
 
   /* the practical is behind him the moment its end time passes, not when the next
      day starts: from then on the subject page stops telling him to revise it */
-  function osPracDone() {
-    var s = subjById("os"), e = s ? practicalExam(s) : null;
+  function pracDone(s) {
+    var e = s ? (practicalExam(s) || examOf(s, "practical")) : null;
     return !!(e && examEndMs(e, committeeFor(e)) <= Date.now());
   }
+  function osPracDone() { return pracDone(subjById("os")); }
   function osFinalExam() {
     var s = subjById("os");
     return s ? examOf(s, "final") : null;
+  }
+  /* after the paper a subject page says it is behind him and points at that
+     subject's own final. Only the links the subject really has: the OS seating
+     list and question bank exist for OS alone, the programs page for OOP. */
+  function pracDoneLinks(s, ar) {
+    if (s.id === "os") return '<div class="od-links">' +
+      '<a href="/study-hub/mnu/files/os/os-practical-doctor-list.html?v=6">' + (ar ? "قايمة العملي ↗" : "The practical list ↗") + "</a>" +
+      '<a href="/study-hub/mnu/files/os/os-question-bank-6-8.html">' + (ar ? "بنك الأسئلة — 84 سؤال ↗" : "The question bank — 84 questions ↗") + "</a>" +
+      "</div>";
+    if (s.id === "oop") return '<div class="od-links">' +
+      '<a href="/study-hub/mnu/files/oop/oop-practical-programs.html">' + (ar ? "برامج العملي ↗" : "The practical programs ↗") + "</a>" +
+      "</div>";
+    return "";
+  }
+  function pracDoneCard(s, ar) {
+    var fin = examOf(s, "final"), when = fin ? T(fin.day) : "";
+    return '<div class="card os-done">' +
+      '<span class="od-k">' + (ar ? "العملي خلص" : "THE PRACTICAL IS DONE") + "</span>" +
+      "<b>" + (ar ? "اللي جاي: النظري" + (when ? " — " + when : "") : "Next up: the final" + (when ? " — " + when : "")) + "</b>" +
+      pracDoneLinks(s, ar) + "</div>";
   }
   /* the seating list is for a sitting he has not sat yet: it goes away once every
      OS practical on the schedule is behind him, and comes back if another is added */
   /* before the paper: the day-word card and the brief. After it: one quiet card
      that says it is done and points at the final. */
   function osFocusCards(ar) {
-    if (osPracDone()) {
-      var fin = osFinalExam(), when = fin ? T(fin.day) : "";
-      return '<div class="card os-done">' +
-        '<span class="od-k">' + (ar ? "العملي خلص" : "THE PRACTICAL IS DONE") + "</span>" +
-        "<b>" + (ar ? "اللي جاي: النظري" + (when ? " — " + when : "") : "Next up: the final" + (when ? " — " + when : "")) + "</b>" +
-        '<div class="od-links">' +
-          '<a href="/study-hub/mnu/files/os/os-practical-doctor-list.html?v=6">' + (ar ? "قايمة العملي ↗" : "The practical list ↗") + "</a>" +
-          '<a href="/study-hub/mnu/files/os/os-question-bank-6-8.html">' + (ar ? "بنك الأسئلة — 84 سؤال ↗" : "The question bank — 84 questions ↗") + "</a>" +
-        "</div></div>";
-    }
+    if (osPracDone()) return pracDoneCard(subjById("os"), ar);
     return '<a class="card focus-list" href="/study-hub/mnu/files/os/os-practical-doctor-list.html?v=6">' +
       '<span class="fl-k">' + (ar ? "امتحان " + examDayWord(true) + " · من كلام الدكتور" : examDayWord(false).toUpperCase() + " EXAM · WHAT THE DOCTOR SAID") + "</span>" +
       "<b>" + (ar ? "العملي — اللي الدكتور قال عليه" : "The practical — what the doctor named") + "</b>" +
@@ -1287,8 +1299,8 @@
           '<button class="btn btn-sm" data-go="models">' + I.layers + " " + (ar ? "موديلات الامتحان" : "Exam models") + "</button>" +
           '<button class="btn btn-sm" data-go="web">' + I.code + " " + (ar ? "برمجة الويب العملي" : "Web practical") + "</button>" +
           '<button class="btn btn-sm" data-go="concepts">' + I.book + " HTML &amp; CSS</button>" : "") + "</div>" +
-      (s.id === "os" ? osFocusCards(ar) : "") +
-      (s.id === "oop" ? '<a class="card focus-list" href="/study-hub/mnu/files/oop/oop-practical-programs.html">' +
+      (s.id === "os" ? osFocusCards(ar) : (pracDone(s) ? pracDoneCard(s, ar) : "")) +
+      (s.id === "oop" && !pracDone(s) ? '<a class="card focus-list" href="/study-hub/mnu/files/oop/oop-practical-programs.html">' +
         '<span class="fl-k">' + (ar ? "العملي · من كل المحاضرات" : "THE PRACTICAL · FROM ALL THE LECTURES") + "</span>" +
         "<b>" + (ar ? "برامج العملي — 66 برنامج" : "The practical programs — 66 programs") + "</b>" +
         '<span class="fl-topics">Structures · Classes · Constructors · Inheritance · Polymorphism</span>' +
