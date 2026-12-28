@@ -1226,7 +1226,12 @@ html[dir="ltr"] .out .out-note{direction:ltr;text-align:left}
 .home-xp{margin-top:var(--s2)}
 /* ---------- the level strip, in the sidebar ----------
    one line: the level, the bar, the number. The arrow goes to the board. */
-.sidebar .side-xp{margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+/* the level card takes a row of its own: sharing the header's leftover column
+   squeezed it until the arrow hung outside its border. Nothing pinned to an edge
+   may cross it, so the row also shrinks its own text before it pushes the control out. */
+.sidebar .side-xp{grid-column:1/-1;grid-row:2;margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-width:0}
+.sidebar .side-xp .xp-row-lvl,.sidebar .side-xp .xp-row-xp{min-width:0}
+.sidebar .side-xp .xp-lvl-t{overflow:hidden;text-overflow:ellipsis}
 .sidebar .side-xp .xp-row{display:flex;align-items:center;gap:8px;padding:0;margin:0;background:none;border:0;box-shadow:none;grid-template-columns:none}
 .sidebar .side-xp .xp-row-lvl{flex:0 0 auto;display:flex;align-items:center;gap:6px;white-space:nowrap}
 .sidebar .side-xp .xp-lvl-t{font-size:10.5px;line-height:1}
