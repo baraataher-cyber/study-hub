@@ -1145,7 +1145,6 @@ html[dir="rtl"] .subj-row .sr-tag{line-height:1.6 !important}
 .lv-chip,.site-note-x,.brand-menu,.ask-btn,.wk-tab,.chat-send,.ed-tab{position:relative}
 .site-note-x{width:32px;height:32px;top:2px;font-size:18px}
 .wk-tab{min-height:28px}
-@media (max-width:700px){.wk-tab{min-height:44px;padding:0 14px}}
 .chat-send{min-width:44px;min-height:44px}
 
 /* ---------- surfaces: one grouped list surface per collection ----------
