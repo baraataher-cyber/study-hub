@@ -302,7 +302,10 @@
 
   function attempt(why, n) {
     if (S.done || S.open) return;
-    if (document.visibilityState !== "visible") return;      // the page is not the one in front
+    if (document.visibilityState !== "visible") {             // the page is not the one in front
+      if (n < 40) { clearTimeout(S.timer); S.timer = setTimeout(function () { attempt(why, n + 1); }, 5000); }
+      return;
+    }
     if (now() - lastShown() < WINDOW) { S.done = true; return; }   // one impression per 14 days
     var f = fileAt();
     if (f && now() - f < FILE_GAP) {                          // a file was just opened
@@ -359,7 +362,7 @@
     document.addEventListener("visibilitychange", function () {
       if (document.visibilityState !== "visible") { clearTimeout(S.timer); return; }
       // back on the hub after a file: this is the moment the rules allow
-      if (S.kind === "subject" || S.kind === "lecture") engage(S.kind);
+      if (S.kind === "subject" || S.kind === "lecture") { S.engaged = false; engage(S.kind); }
     });
 
     if (S.kind === "subject") setTimeout(function () { engage("subject"); }, SUBJECT_DWELL);
