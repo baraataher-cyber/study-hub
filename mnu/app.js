@@ -6,6 +6,9 @@
   var LS = "mnu-hub-v1";
   var st = { theme: "light", lang: "ar", route: "home", concept: 0, model: "m8", step: 0, tab: "practical", wk: 0, wkDay: "", labTab: "html", done: { m8: [false, false, false], m9: [false, false, false] }, lab: null, marks: {}, marksDirty: {}, lastMark: null, chatOpen: false, chat: [], whoQuery: "", labLang: "", labCodes: {}, lastSubject: "", runOut: null, chatTyping: false, chatSeen: false };
   try { var saved = JSON.parse(localStorage.getItem(LS) || "{}"); Object.keys(saved).forEach(function (k) { st[k] = saved[k]; }); } catch (e) {}
+  /* the document was themed before paint (stored choice, else the device setting);
+     whatever it carries is the truth, so a first visit on a dark phone stays dark */
+  try { var _dt = document.documentElement.getAttribute("data-theme"); if (_dt === "dark" || _dt === "light") st.theme = _dt; } catch (e) {}
   /* the ask panel never opens itself: it was restored open on every visit once it
      had been opened once, and on a phone it then covered the card underneath */
   st.chatOpen = false;

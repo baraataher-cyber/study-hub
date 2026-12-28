@@ -1,6 +1,16 @@
 <!doctype html>
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
+<script>
+/* the theme is set before anything paints: a stored choice wins, otherwise the
+   device's own dark setting does, so a phone with the lights off never opens white */
+(function(){try{
+  var s=JSON.parse(localStorage.getItem("mnu-hub-v1")||"{}");
+  var t=(s.theme==="dark"||s.theme==="light")?s.theme:((window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");
+  document.documentElement.setAttribute("data-theme",t);
+}catch(e){}})();
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
@@ -32,7 +42,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=Alexandria:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=237">
+<link rel="stylesheet" href="app.css?v=238">
 <link rel="stylesheet" href="copyright.css?v=2">
 <link rel="stylesheet" href="xp.css?v=25">
 <link rel="stylesheet" href="ideas.css?v=8">
@@ -72,7 +82,7 @@
 <script src="ideas.js?v=4"></script>
 <script src="quiz-data.js?v=2"></script>
 <script src="quiz.js?v=8"></script>
-<script src="app.js?v=236"></script>
+<script src="app.js?v=237"></script>
 <script src="presence.js?v=1" defer></script>
 <script>
 /* If the app cannot load its data, the screen would stay empty for ever.

@@ -5,7 +5,8 @@
   function save(o) { try { localStorage.setItem(LS, JSON.stringify(o)); } catch (e) {} }
   var st = read();
   var lang = st.lang === "en" ? "en" : "ar";
-  var theme = st.theme === "dark" ? "dark" : "light";
+  var theme = (st.theme === "dark" || st.theme === "light") ? st.theme
+    : ((window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light");
 
   function apply() {
     document.documentElement.setAttribute("data-lang", lang);
