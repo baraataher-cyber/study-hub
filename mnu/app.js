@@ -293,7 +293,7 @@
       { r: "board", i: "board", t: ar ? "التقدّم" : "Progress" }
     ];
     el.innerHTML = items.map(function (x) {
-      var active = x.r === "shelf" ? false : on(x.r);
+      var active = x.r === "shelf" ? st.route === "subjects" : on(x.r);
       return '<button class="tb' + (active ? " on" : "") + '" type="button" data-tb="' + x.r + '"' + (active ? ' aria-current="page"' : "") + ">" +
         '<span class="tb-i">' + (I[x.i] || I.home) + '</span><span class="tb-t">' + x.t + "</span></button>";
     }).join("");
@@ -301,7 +301,7 @@
     for (var i = 0; i < bs.length; i++) {
       bs[i].onclick = function () {
         var r = this.getAttribute("data-tb");
-        if (r === "shelf") { location.href = "../index.html"; return; }
+        if (r === "shelf") { go("subjects"); return; }
         go(r);
       };
     }
@@ -339,6 +339,7 @@
     home: [{ t: { en: "DAFOOR", ar: "دافور" } }],
     web: [{ t: { en: "DAFOOR", ar: "دافور" } }, { t: { en: "Programming 2 · Web", ar: "برمجة 2 · ويب" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }],
     concepts: [{ t: { en: "DAFOOR", ar: "دافور" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "HTML & CSS", ar: "HTML & CSS" } }],
+    subjects: [{ t: { en: "DAFOOR", ar: "دافور" } }, { t: { en: "Subjects", ar: "المواد" } }],
     exams: [{ t: { en: "DAFOOR", ar: "دافور" } }, { t: { en: "Exam schedule", ar: "جدول الامتحانات" } }],
     models: [{ t: { en: "DAFOOR", ar: "دافور" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "Exam models", ar: "موديلات الامتحان" } }],
     lab: [{ t: { en: "DAFOOR", ar: "دافور" } }, { t: { en: "Try code", ar: "جرّب كود" } }],
@@ -828,7 +829,7 @@
     return '<div class="home-xp">' + f() + "</div>";
   }
 
-  function homeSections(ar) {
+  function homeSections(ar, only) {
     function block(title, meta, cards, face) {
       return '<div class="section-head"><h2>' + (face ? '<img class="sh-i" src="faces/' + face + '.png?v=2" alt="">' : "") + title + '</h2><span class="meta">' + meta + '</span></div><div class="list-surface home-sec">' + cards + "</div>";
     }
@@ -862,8 +863,21 @@
         '<span class="chev">' + I.chev + "</span></button>";
     }).join("");
     var exams = '<button class="card subj-row exam-row" data-go="exams"><span class="sr-ico">' + I.cal + '</span><span class="sr-main"><b>' + (ar ? "جدول الامتحانات" : "Exam schedule") + "</b><i>" + (ar ? "العملي والنهائي" : "Practicals and finals") + '</i></span><span class="chev">' + I.chev + "</span></button>";
-    return block(ar ? "المواد" : "SUBJECTS", ar ? "كل مادة وملفاتها" : "Every subject and its files", subs, "calm") +
-      block(ar ? "الامتحانات" : "EXAMS", ar ? "الجدول" : "The schedule", exams, "determined");
+    var subsBlock = block(ar ? "المواد" : "SUBJECTS", ar ? "كل مادة وملفاتها" : "Every subject and its files", subs, "calm");
+    /* on its own page the title already says the word, so the block header would
+       only repeat it: the rows go straight under the page title */
+    if (only === "subjects") return '<div class="list-surface home-sec">' + subs + "</div>";
+    return subsBlock + block(ar ? "الامتحانات" : "EXAMS", ar ? "الجدول" : "The schedule", exams, "determined");
+  }
+
+  /* The bottom bar's «المواد» used to point at the old landing page, which only
+     forwards back to the hub: the tap landed on the home page again and read as
+     a dead button. This is the page it was meant to open. */
+  function viewSubjects() {
+    var ar = L() === "ar";
+    return '<h1 class="h">' + (ar ? "المواد" : "Subjects") + "</h1>" +
+      '<p class="home-lede">' + (ar ? "كل مادة وملفاتها، والتقدّم في كل واحدة." : "Every subject, its files, and how far you got.") + "</p>" +
+      homeSections(ar, "subjects");
   }
 
   function viewHome() {
@@ -2425,6 +2439,7 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
     if (base === "home") v.innerHTML = viewHome();
     else if (base === "web") v.innerHTML = viewWeb();
     else if (base === "concepts") v.innerHTML = viewConcepts();
+    else if (base === "subjects") v.innerHTML = viewSubjects();
     else if (base === "exams") v.innerHTML = viewExams();
     else if (base === "models") v.innerHTML = viewModels();
     else if (base === "lab") v.innerHTML = viewLab();
