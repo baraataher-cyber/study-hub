@@ -390,7 +390,7 @@
     var cl = document.getElementById("pmClose");
     if (cl) cl.onclick = closePhoneMenu;
     var th = document.getElementById("pmTheme");
-    if (th) th.onclick = function () { st.theme = st.theme === "dark" ? "light" : "dark"; applyTheme(); save(); renderTopbar(); renderPhoneMenu(); };
+    if (th) th.onclick = function () { switchTheme(th, renderPhoneMenu); };
     var lg = document.getElementById("pmLang");
     if (lg) lg.onclick = function () { st.lang = st.lang === "ar" ? "en" : "ar"; save(); applyLang(); render(); if (window.MNU_REBUILD_WELCOME) { try { window.MNU_REBUILD_WELCOME(); } catch (e) {} } };
     var ac = document.getElementById("pmAcct");
@@ -466,7 +466,7 @@
       (window.MNU_XP_HEADER ? window.MNU_XP_HEADER() : "") +
       '<button class="mnu-acct-btn" id="acctBtn" type="button"></button>' +
       "</div>";
-    document.getElementById("themeBtn").onclick = function () { st.theme = st.theme === "dark" ? "light" : "dark"; applyTheme(); save(); renderTopbar(); };
+    document.getElementById("themeBtn").onclick = function () { switchTheme(this); };
     document.getElementById("langBtn").onclick = function () { st.lang = st.lang === "ar" ? "en" : "ar"; save(); applyLang(); render(); if (window.MNU_REBUILD_WELCOME) { try { window.MNU_REBUILD_WELCOME(); } catch (e) {} } };
     var askD = document.getElementById("askBtn");
     if (askD) askD.onclick = openAsk;
@@ -475,6 +475,39 @@
     if (window.MNUAUTH && window.MNUAUTH.paintChip) window.MNUAUTH.paintChip();
   }
   function applyTheme() { document.documentElement.setAttribute("data-theme", st.theme); }
+  /* the theme flips as a circle that grows out of the control that was tapped,
+     revealing the new colours over the old ones. The circle is animated on the
+     snapshot layer itself so the page never re-lays-out mid-wipe and the wipe
+     runs at the display's own refresh rate. Anything that cannot snapshot the
+     page, or a reader who asked for less motion, gets an instant flip. */
+  function themeOrigin(el) {
+    var x = window.innerWidth / 2, y = 0;
+    try {
+      var b = el && el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+      if (b && (b.width || b.height)) { x = b.left + b.width / 2; y = b.top + b.height / 2; }
+    } catch (e) {}
+    var dx = Math.max(x, window.innerWidth - x), dy = Math.max(y, window.innerHeight - y);
+    return { x: Math.round(x), y: Math.round(y), r: Math.ceil(Math.sqrt(dx * dx + dy * dy)) };
+  }
+  function flipTheme(el, commit) {
+    var reduce = false;
+    try { reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) {}
+    if (reduce || !document.startViewTransition || !document.documentElement.animate) { commit(); return; }
+    var o = themeOrigin(el), t;
+    try { t = document.startViewTransition(commit); } catch (e2) { commit(); return; }
+    try {
+      t.ready.then(function () {
+        document.documentElement.animate(
+          { clipPath: ["circle(0px at " + o.x + "px " + o.y + "px)", "circle(" + o.r + "px at " + o.x + "px " + o.y + "px)"] },
+          { duration: 450, easing: "cubic-bezier(.24,.66,.3,1)", fill: "both", pseudoElement: "::view-transition-new(root)" }
+        );
+      })["catch"](function () {});
+    } catch (e3) {}
+  }
+  function switchTheme(el, after) {
+    var next = st.theme === "dark" ? "light" : "dark";
+    flipTheme(el, function () { st.theme = next; applyTheme(); save(); renderTopbar(); if (after) after(); });
+  }
   function applyLang() {
     document.documentElement.setAttribute("lang", st.lang);
     document.documentElement.setAttribute("dir", st.lang === "ar" ? "rtl" : "ltr");
@@ -1294,8 +1327,11 @@
           if (x.s) bits.push(bytes(x.s, ar));
           if (x.p) bits.push(count(x.p, "page", ar));
           if (k[2]) bits.push(ar ? "ينزّل" : "downloads");
-          return '<a class="card extra-card" href="' + href + '" target="_blank" rel="noopener"' + (k[2] && !isTxt ? " download" : "") + ">" +
-            "<span><b><bdi>" + esc(x.n) + "</bdi></b><i>" + bits.map(function (t) { return "<bdi>" + esc(t) + "</bdi>"; }).join(" · ") + "</i></span></a>";
+          /* a file can carry its own name: the timed mock is a page whose filename
+             says nothing, so it reads as what it is and keeps the filename on hover */
+          var label = x.t ? (ar ? x.t.ar : x.t.en) : x.n;
+          return '<a class="card extra-card" href="' + href + '" target="_blank" rel="noopener"' + (k[2] && !isTxt ? " download" : "") + ' title="' + esc(x.n) + '">' +
+            "<span><b><bdi>" + esc(label) + "</bdi></b><i>" + bits.map(function (t) { return "<bdi>" + esc(t) + "</bdi>"; }).join(" · ") + "</i></span></a>";
         }).join("") + "</div>";
     }
     /* the Database page is read the night before the practical: the one file that

@@ -922,8 +922,8 @@ html[dir="rtl"] .arw{transform:scaleX(-1)}
 .subj-row{display:flex;align-items:center;gap:var(--s2);width:100%;padding:8px var(--s3);text-align:start}
 /* every number in the app keeps its width while it changes, and keeps its order inside Arabic */
 .count,.sr-pct,.prog-line b,.xp-row-xp,.xp-xpn,.lb-xp,.lb-rank,.nav-item .pill,.plan-s{font-variant-numeric:tabular-nums}
-.subj-row .sr-ico{width:32px;height:32px;border-radius:9px;background:var(--gsoft);color:var(--green);display:grid;place-items:center;flex:0 0 32px}
-.subj-row .sr-ico svg{width:16px;height:16px}
+.subj-row .sr-ico{width:36px;height:36px;border-radius:10px;background:var(--gsoft);color:var(--green);display:grid;place-items:center;flex:0 0 36px}
+.subj-row .sr-ico svg{width:19px;height:19px}
 .subj-row .sr-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .subj-row .sr-main b{font-size:13.5px;font-weight:600;color:var(--ink);line-height:19px}
 .subj-row .sr-main i{font-style:normal;font-size:11.5px;color:var(--muted);line-height:16px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -996,7 +996,7 @@ html[dir="rtl"] .arw{transform:scaleX(-1)}
 
 /* ---------- brand presence: the standing figure and the heading faces ---------- */
 .side-fig{padding:var(--s3) 0 0;display:flex;justify-content:center;--lock-fig:72px}
-.sh-i{width:18px;height:18px;object-fit:contain;vertical-align:-4px;margin-inline-end:4px}
+.sh-i{width:24px;height:24px;object-fit:contain;vertical-align:-5px;margin-inline-end:6px}
 /* the brand lockup: the standing figure and the word «دافور» together, the same
    pairing the splash uses (character first, word at 41% of its height, the gap
    at 9% of it), sized per place with --lock-fig. direction:ltr keeps the
@@ -1016,7 +1016,7 @@ html[dir="rtl"] .arw{transform:scaleX(-1)}
 }
 @media (max-width:700px){
   .side-fig{display:none}
-  .sh-i{width:16px;height:16px;vertical-align:-2px;margin-inline-end:4px}
+  .sh-i{width:20px;height:20px;vertical-align:-4px;margin-inline-end:5px}
 }
 /* the quiz hides the standing notice (it sits right above "سؤال 1 من 40") */
 .is-quiz .site-note{display:none}
@@ -1557,3 +1557,15 @@ html[data-theme="dark"] .mark.quiet.on .box{color:#141812}
 .brand-wm{display:block;height:30px;width:auto;color:#2F4A3C}
 html[data-theme="dark"] .brand-wm{color:#F6F2E7}
 @media (max-width:639px){.brand-wm{height:25px}}
+
+/* theme flip: the new theme wipes in as a circle from the tapped control
+   (see switchTheme in app.js). The default cross-fade is replaced by that
+   circle, and only the incoming snapshot is animated, so the wipe is one
+   composited layer moving instead of the whole page repainting. */
+::view-transition-old(root),
+::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:2}
+@media (prefers-reduced-motion: reduce){
+  ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none!important}
+}
