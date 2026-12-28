@@ -1143,6 +1143,10 @@ html[dir="rtl"] .subj-row .sr-tag{line-height:1.6 !important}
 /* every tap target reaches 44px without changing how anything looks */
 .lv-chip::after,.site-note-x::after,.brand-menu::after,.ask-btn::after,.wk-tab::after,.chat-send::after,.ed-tab::after{content:"";position:absolute;inset:-6px;border-radius:inherit}
 .lv-chip,.site-note-x,.brand-menu,.ask-btn,.wk-tab,.chat-send,.ed-tab{position:relative}
+/* anything smaller than a thumb keeps its drawn size and grows its hit area instead:
+   the same trick the header controls already use, applied to the rest */
+.xp-row-link,.lr-close,.lr-term,.lec-done-head,.mark{position:relative}
+.xp-row-link::after,.lr-close::after,.lr-term::after,.lec-done-head::after,.mark::after{content:"";position:absolute;inset:-9px;border-radius:inherit}
 .site-note-x{width:32px;height:32px;top:2px;font-size:18px}
 .wk-tab{min-height:28px}
 .chat-send{min-width:44px;min-height:44px}
