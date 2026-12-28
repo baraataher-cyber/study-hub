@@ -172,6 +172,9 @@
     var inTitle = 0;
     words.forEach(function (w) { if (title.indexOf(w) > -1) inTitle++; });
     if (inTitle) f *= 1.4;
+    var phrase = words.join(' ');
+    var ch = j.chunks[hit.i];
+    if (phrase.indexOf(' ') > -1 && normAr(ch[2].toLowerCase()).indexOf(phrase) > -1) f *= 1.5;
     return hit.score * f;
   }
 
