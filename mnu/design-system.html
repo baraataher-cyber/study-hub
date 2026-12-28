@@ -54,8 +54,12 @@
 @media (max-width:900px){
   .ds-side{display:none}
   .ds-main{max-width:none;padding:var(--s3) var(--s3) var(--s11)}
+  /* the row scrolls sideways, so the breathing room comes from margins: Chrome
+     drops a scroll container's inline padding in RTL and the first chip got cut */
   .ds-phone{display:flex;gap:var(--s1);overflow-x:auto;scrollbar-width:none;position:sticky;top:56px;z-index:50;
-    background:var(--paper);border-bottom:1px solid var(--line);padding:var(--s1) var(--s3)}
+    background:var(--paper);border-bottom:1px solid var(--line);padding:var(--s1) 0}
+  .ds-phone>*:first-child{margin-inline-start:var(--s3)}
+  .ds-phone>*:last-child{margin-inline-end:var(--s3)}
   .ds-phone::-webkit-scrollbar{display:none}
   .ds-phone .lang-tab{flex:0 0 auto;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;padding:0 var(--s3);font-size:12px}
 }
