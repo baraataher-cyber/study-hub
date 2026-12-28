@@ -1524,5 +1524,4 @@ html[data-theme="dark"] .mark.quiet.on .box{color:#141812}
 .brand-logo .bl-d{display:none}
 html[data-theme="dark"] .brand-logo .bl-l{display:none}
 html[data-theme="dark"] .brand-logo .bl-d{display:block}
-.h-mascot{height:58px;width:auto;object-fit:contain;vertical-align:-16px;margin-inline-end:10px}
-@media (max-width:639px){.brand-logo img{height:26px}.h-mascot{height:48px;vertical-align:-13px;margin-inline-end:8px}}
+@media (max-width:639px){.brand-logo img{height:26px}}

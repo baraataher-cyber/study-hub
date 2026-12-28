@@ -234,7 +234,7 @@
   /* The face beside the greeting is the page's one piece of branding, so it is
      there on every visit rather than only on the first one. */
   function waveOnce() {
-    return '<img class="h-mascot" src="brand/mascot.png?v=1" alt="" width="58" height="65" decoding="async">';
+    return '<img class="h-face" src="faces/wave.png?v=2" alt="" width="34" height="34">';
   }
   function modelsDone() { var d = st.done; return (d.m8.every(Boolean) ? 1 : 0) + (d.m9.every(Boolean) ? 1 : 0); }
 
