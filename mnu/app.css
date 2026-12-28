@@ -1489,9 +1489,10 @@ html[data-theme="dark"] .mark.quiet.on .box{color:#141812}
 /* the level strip reads as a block with a name, not a floating number */
 .home-xp{margin-top:var(--s2);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;display:flex;flex-direction:column;gap:6px}
 .home-xp .xp-k{font-size:11px;line-height:16px;color:var(--muted)}
-/* the sidebar keeps its room for subjects: a smaller figure, gone on short screens */
+/* the sidebar keeps its room for subjects: a smaller figure, and on a short screen
+   the lockup shrinks rather than vanishing, so the brand still closes the column */
 .side-fig{--lock-fig:72px}
-@media (max-height:860px){.side-fig{display:none}}
+@media (max-height:860px){.side-fig{--lock-fig:56px;padding-top:var(--s2)}}
 
 /* subject rows: a marker that means something, and the count next to the name */
 .sr-mk{flex:0 0 34px;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
