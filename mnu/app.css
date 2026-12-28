@@ -1264,8 +1264,12 @@ html[dir="ltr"] .out .out-note{direction:ltr;text-align:left}
 .hero-exam .xe-k{font-size:14px;line-height:1.55;font-weight:600;color:var(--green);letter-spacing:0}
 .hero-exam .xe-day{font-size:14px;line-height:1.55;color:var(--muted);letter-spacing:0}
 .hero-exam .xe-name{font-size:22px;line-height:1.4;font-weight:700;margin:0;color:var(--ink);letter-spacing:0}
-.hero-exam .xe-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;line-height:1.55;color:var(--ink2);letter-spacing:0}
-.hero-exam .xe-sep{color:var(--faint)}
+.hero-exam .xe-meta{display:block;font-size:14px;line-height:1.55;color:var(--ink2);letter-spacing:0}
+/* the meta is one run of text, not three flex items: the separator stays inline
+   with the room, so it can never end up alone on a line of its own */
+.hero-exam .xe-sep{display:inline;color:var(--faint);margin-inline-end:.3em}
+/* the room wraps as one piece with its separator, never word by word */
+.hero-exam .xe-where{white-space:nowrap}
 .hero-exam .xe-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:2px}
 .hero-exam .xe-foot .ec-left{font-size:14px;line-height:1.55;font-weight:600;color:var(--green);white-space:nowrap}
 .hero-exam .xe-link{margin:0;padding:0;background:none;border:0;color:var(--green);font-family:inherit;font-size:14px;line-height:1.55;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px;letter-spacing:0}

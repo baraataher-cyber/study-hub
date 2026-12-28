@@ -729,7 +729,7 @@
         '<div class="xe-top"><span class="xe-k">' + (ar ? "امتحانك الجاي" : "YOUR NEXT EXAM") + '</span>' +
           '<span class="xe-day ec-left" data-left="' + leftAt + '" data-left-known="' + (leftKnown ? "1" : "0") + '"' + (relDup ? " hidden" : "") + '>' + rel + "</span></div>" +
         '<h2 class="xe-name">' + nameHTML(T(e.name)) + kindChip + "</h2>" +
-        '<div class="xe-meta"><span>' + when + '</span>' + (where ? '<span class="xe-sep">·</span><span>' + where + "</span>" : "") + "</div>" +
+        '<div class="xe-meta"><span>' + when + '</span>' + (where ? '<span class="xe-sep">·</span>&nbsp;<span class="xe-where" style="white-space:nowrap">' + where + "</span>" : "") + "</div>" +
         '<div class="xe-foot">' +
           (sid ? '<button class="xe-cta" data-go="subject/' + sid + '">' + (ar ? "ذاكر دلوقتي" : "Study now") + "</button>" : "") +
           '<button class="xe-link" data-go="exams">' + (ar ? "الجدول كله" : "The full schedule") + "</button></div>" +
