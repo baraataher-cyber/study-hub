@@ -1,107 +1,445 @@
-<!DOCTYPE html>
-
-<html lang="en">
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar" data-theme="light">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
-<meta content="noindex,nofollow" name="robots"/>
-<meta content="#0a0f1e" name="theme-color"/>
-<title>Chapter 2: Basic Structures · دافور</title>
-<style>
-:root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-.wrap{max-width:720px;margin:0 auto;padding:18px 16px 64px}
-a{color:var(--accent)}
-.back{display:inline-block;text-decoration:none;color:var(--dim);font-size:.9rem;padding:6px 0}
-.sub{color:var(--dim);font-size:.85rem;margin:10px 0 0}
-h1{font-size:1.45rem;margin:4px 0 0;line-height:1.3}
-h1 small{display:block;font-size:.95rem;color:var(--dim);font-weight:400;margin-top:4px}
-.star{background:var(--goldbg);border:1px solid var(--gold);border-radius:16px;padding:16px;margin:20px 0 8px;box-shadow:0 0 0 4px rgba(251,191,36,.06)}
-.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:#0a0f1e;background:var(--gold);border-radius:999px;padding:3px 10px}
-.star .en{font-size:1.08rem;font-weight:600;margin:12px 0 0;color:#fff8e6}
-.ar{direction:rtl;text-align:right;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--dim);margin:6px 0 0}
-.star .ar{color:#f3e2b6;font-size:1rem}
-h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:28px 0 8px}
-ol.pts{list-style:none;counter-reset:p;padding:0;margin:0}
-ol.pts li{counter-increment:p;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 46px;margin:10px 0;position:relative}
-ol.pts li::before{content:counter(p);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
-ol.pts b{display:block;font-size:1rem;margin-bottom:2px}
-ol.pts .en{margin:0;font-size:.95rem}
-ol.pts .ar{font-size:.92rem;margin-top:4px}
-.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
-.ex p{margin:6px 0 0;font-size:.95rem}
-.ex .q{color:var(--dim);font-size:.85rem;margin:0}
-.ex .a{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:#0e1730;border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;font-size:.92rem}
-ul.chk{padding:0;margin:0;list-style:none}
-ul.chk li{padding:8px 0 8px 26px;position:relative;border-bottom:1px solid #1b2850;font-size:.95rem}
-ul.chk li:last-child{border-bottom:0}
-ul.chk li::before{content:"☐";position:absolute;left:2px;top:7px;color:var(--accent)}
-footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
-footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
-footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
-footer a.hub{background:#1d2b57;color:var(--txt)}
-</style>
-<style id="bil-style">
-/* ---- bilingual separation layer (EN / AR) ---- */
-[data-bil]{unicode-bidi:isolate}
-[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,#fbbf24);
-  background:color-mix(in srgb, var(--bil-ar,#fbbf24) 7%, transparent);
-  padding:9px 12px 9px 10px;border-radius:12px;margin:10px 0}
-[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
-  background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
-  padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
-[data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
-  letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
-  font-family:"Segoe UI",Tahoma,Arial,sans-serif}
-[data-bil="en"][data-bil-lab]::before{content:"EN";display:block;font-size:.62rem;font-weight:700;
-  letter-spacing:.12em;color:var(--bil-en,#4f8cff);opacity:.85;margin:0 0 4px;line-height:1;
-  font-family:"Segoe UI",system-ui,Arial,sans-serif}
-bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8cff) 16%, transparent);
-  border-radius:4px;padding:0 3px;font-style:normal}
-bdi.bil-nw{white-space:nowrap}
-h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
-  font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
-td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
-@media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
-</style></head>
-<link rel="stylesheet" href="../hub-study.css?v=28">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>الفصل الثاني · البنى الأساسية · دافور</title>
+<meta name="theme-color" content="#141812">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../ds-sum.css?v=1">
+</head>
 <body>
 <div class="wrap">
-<a class="back" href="../../index.html#subject/discrete">← دافور</a>
-<p class="sub" data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">Discrete Structure · </bdi>الرياضيات المنفصلة</p>
-<h1>Chapter 2<span class="bil-h-ar" dir="rtl" lang="ar">Basic Structures الفصل الثاني · المجموعات والدوال والمتتابعات والمصفوفات</span></h1>
-<section class="star">
-<span class="tag">أهم حاجة في المحاضرة · the one thing</span>
-<p class="en" data-bil="en" data-bil-lab="1">To prove two sets are equal you prove A ⊆ B and B ⊆ A, or you chase an element x. That one idea answers most set questions in this chapter.</p>
-<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">أي سؤال «اثبت إن المجموعتين متساويتين» بيتحل بطريقتين بس<bdi class="bil-en" dir="ltr">: A⊆B </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> B⊆A</bdi>، أو تمسك عنصر<bdi class="bil-en bil-nw" dir="ltr"> x </bdi>وتلاحقه خطوة خطوة. دي الزتونة.</p>
-</section>
-<h2>key points<span class="bil-h-ar" dir="rtl" lang="ar">أهم النقاط</span></h2>
-<ol class="pts">
-<li><b>Sets, cardinality, power set</b><p class="en" data-bil="en" data-bil-lab="1">Order and repetition do not matter: {1,3,5} = {3,5,1}. |S| counts distinct elements, P(S) has 2^|S| elements, and ∅ ⊆ every set.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الترتيب والتكرار مش مؤثرين. عدد عناصر<bdi class="bil-en" dir="ltr"> power set = 2 </bdi>أس<bdi class="bil-en bil-nw" dir="ltr"> |S|</bdi>، والـ ∅ مجموعة جزئية من أي مجموعة.</p></li>
-<li><b>Set operations</b><p class="en" data-bil="en" data-bil-lab="1">A ∪ B (in either), A ∩ B (in both), A − B (in A and not in B), complement always relative to U. Disjoint means A ∩ B = ∅.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">A−B = </bdi>اللي في<bdi class="bil-en bil-nw" dir="ltr"> A </bdi>ومش في<bdi class="bil-en bil-nw" dir="ltr"> B</bdi>، وخد بالك الفرق مش تبديلي. الـ<bdi class="bil-en bil-nw" dir="ltr"> complement </bdi>دايمًا بالنسبة للـ<bdi class="bil-en bil-nw" dir="ltr"> U.</bdi></p></li>
-<li><b>Set identities</b><p class="en" data-bil="en" data-bil-lab="1">Same laws as logic with sets instead of propositions: De Morgan (A ∪ B)' = A' ∩ B', distributive, identity, complement. Prove by element chasing or by a membership table of 0s and 1s.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">نفس قوانين المنطق بس بحروف مجموعات. الإثبات<bdi class="bil-en" dir="ltr">: element chasing</bdi>، أو<bdi class="bil-en" dir="ltr"> membership table </bdi>زي الـ<bdi class="bil-en" dir="ltr"> truth table.</bdi></p></li>
-<li><b>Functions</b><p class="en" data-bil="en" data-bil-lab="1">f: A → B gives every a exactly one image. f(S) is the set of images of the elements of S. Same input twice must give the same output.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">كل عنصر في<bdi class="bil-en bil-nw" dir="ltr"> A </bdi>ليه صورة واحدة بس. لو الدالة رجّعت قيمتين لنفس الـ<bdi class="bil-en bil-nw" dir="ltr"> x </bdi>فهي مش دالة.</p></li>
-<li><b>Injective, surjective, bijective</b><p class="en" data-bil="en" data-bil-lab="1">One-to-one: f(a) = f(b) implies a = b. Onto: every b in B is hit by some a. Bijection = both, and only a bijection has an inverse.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">injective: </bdi>مفيش اتنين ليهم نفس الصورة<bdi class="bil-en" dir="ltr">. surjective: </bdi>كل عنصر في<bdi class="bil-en bil-nw" dir="ltr"> B </bdi>متغطي. الاتنين<bdi class="bil-en" dir="ltr"> = bijection</bdi>، وبعدها بس ينفع<bdi class="bil-en bil-nw" dir="ltr"> f⁻¹.</bdi></p></li>
-<li><b>Sequences and summations</b><p class="en" data-bil="en" data-bil-lab="1">Arithmetic: a, a+d, a+2d (general a + nd). Geometric: a, ar, ar² (general a·rⁿ). Fibonacci adds the two before. Σ has a lower limit, an upper limit and an index.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">arithmetic </bdi>بفرق ثابت<bdi class="bil-en bil-nw" dir="ltr"> d</bdi>،<bdi class="bil-en bil-nw" dir="ltr"> geometric </bdi>بنسبة ثابتة<bdi class="bil-en bil-nw" dir="ltr"> r. </bdi>اعرف تطلع الحد العام وتفك الـ Σ وتغيّر متغيرها.</p></li>
-<li><b>Matrices</b><p class="en" data-bil="en" data-bil-lab="1">A + B is elementwise. AB needs columns of A = rows of B, and AB ≠ BA. Aᵗ swaps rows and columns; A is symmetric when A = Aᵗ. Zero-one matrices use join (∨) and meet (∧).</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الضرب مش تبديلي، وشرطه أعمدة الأولى = صفوف التانية. الـ<bdi class="bil-en bil-nw" dir="ltr"> transpose </bdi>بتبدل الصفوف بالأعمدة، والـ<bdi class="bil-en bil-nw" dir="ltr"> symmetric </bdi>معناها<bdi class="bil-en" dir="ltr"> A = Aᵗ.</bdi></p></li>
-</ol>
-<h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
-<div class="ex"><p class="q">A = {1,2,3}, B = {3,4}. Find A ∪ B, A ∩ B, A − B, and |P(A)|.</p><p class="a">A ∪ B = {1,2,3,4}
-A ∩ B = {3}
-A − B  = {1,2}      (in A, not in B)
-|P(A)| = 2^|A| = 2^3 = 8</p></div>
-<h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
-<ul class="chk">
-<li data-bil="ar" dir="rtl" lang="ar">أثبت<bdi class="bil-en" dir="ltr"> A∩(B∪C) = (A∩B)∪(A∪C) </bdi>بالـ<bdi class="bil-en" dir="ltr"> element chasing </bdi>من غير ما أبص</li>
-<li data-bil="ar" dir="rtl" lang="ar">أحدد<bdi class="bil-en" dir="ltr"> injective / surjective / bijection </bdi>من رسمة أو من دالة جبرية</li>
-<li data-bil="ar" dir="rtl" lang="ar">أطلع الحد العام لمتتابعة<bdi class="bil-en bil-nw" dir="ltr"> arithmetic </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> geometric </bdi>وأفك Σ</li>
-</ul>
-<footer>
-<a class="pdf" href="../../files/discrete/chapter2.pdf">محاضرة PDF</a>
-<a class="hub" href="../../index.html">كل المواد</a>
-</footer>
+<div class="top">
+  <a class="back" href="../../index.html#subject/discrete">← <span class="ar">دافور</span><span class="en">Hub</span></a>
+  <span class="sp"></span>
+  <button class="tg" id="langBtn" type="button">English</button>
+  <button class="tg" id="themeBtn" type="button">☾</button>
 </div>
+
+<header class="hero">
+  <div class="fig"><img src="../../faces/wave.png" alt="" width="76" height="76" loading="eager" decoding="async"></div>
+  <div>
+    <div class="kick">DISCRETE · CS201 · CHAPTER 2</div>
+    <h1>البنى الأساسية <small>Basic Structures — المحاضرة 2 · د. رحاب عماد</small></h1>
+  </div>
+</header>
+<div class="meta">
+  <span class="chip ar">143 شريحة</span><span class="chip en">143 slides</span>
+  <span class="chip ar">4 محاور</span><span class="chip en">4 parts</span>
+  <span class="chip ar">22 سؤال في الآخر</span><span class="chip en">22 questions at the end</span>
+  <span class="chip ar">من شرائح الدكتور نفسها</span><span class="chip en">Built from the doctor's own slides</span>
+</div>
+
+<div class="map">
+  <h2><span class="ar">خريطة الفصل — كل حاجة فيه</span><span class="en">Chapter map — everything in it</span></h2>
+  <ol>
+    <li><a href="#s1"><span class="ar">المجموعات: التعريف والرموز</span><span class="en">Sets: definitions and notation</span></a><span class="n">1</span></li>
+    <li><a href="#s2"><span class="ar">عمليات المجموعات</span><span class="en">Set operations</span></a><span class="n">1</span></li>
+    <li><a href="#s3"><span class="ar">متطابقات المجموعات</span><span class="en">Set identities</span></a><span class="n">1</span></li>
+    <li><a href="#s4"><span class="ar">الدوال</span><span class="en">Functions</span></a><span class="n">2</span></li>
+    <li><a href="#s5"><span class="ar">المتتابعات والمجاميع</span><span class="en">Sequences and summations</span></a><span class="n">3</span></li>
+    <li><a href="#s6"><span class="ar">المصفوفات</span><span class="en">Matrices</span></a><span class="n">4</span></li>
+    <li><a href="#quiz"><span class="ar">أسئلة الفصل + التصحيح</span><span class="en">Questions with checking</span></a><span class="n">22</span></li>
+  </ol>
+</div>
+
+<section class="sec" id="s1">
+  <div class="sech"><span class="n">1</span><h2><span class="ar">المجموعات: التعريف والرموز</span><span class="en">Sets: definitions and notation</span><span>SETS</span></h2></div>
+  <p><span class="ar">المجموعة هي تجميعة <b>غير مرتبة</b> من العناصر. الترتيب مش مهم والتكرار مش مهم: <span class="m">{1,3,5}</span> هي نفسها <span class="m">{3,5,1}</span> ونفسها <span class="m">{1,3,3,5,5,5}</span>.</span>
+  <span class="en">A set is an unordered collection: order and repetition do not matter.</span></p>
+
+  <div class="def">
+    <div class="t"><span class="ar">رموز لازم تكون دقيقة فيها</span><span class="en">Notation to get exactly right</span></div>
+    <p><span class="ar"><span class="m">a ∈ S</span> عنصر في المجموعة، <span class="m">e ∉ S</span> مش عنصر. المجموعة بحروف كبيرة والعنصر بحرف صغير عادة.</span>
+    <span class="en"><span class="m">a ∈ S</span> means membership; <span class="m">e ∉ S</span> means it is not a member.</span></p>
+    <p><span class="ar"><b>صيغة بناء المجموعة:</b> <span class="m">O = {x | x عدد فردي موجب وأقل من 10}</span> = <span class="m">{1,3,5,7,9}</span>. و<span class="m">Q = {p/q | p,q ∈ Z , q ≠ 0}</span> هي الأعداد النسبية.</span>
+    <span class="en">Set-builder notation: <span class="m">{x | condition}</span>; the rationals are <span class="m">{p/q | p,q ∈ Z, q ≠ 0}</span>.</span></p>
+  </div>
+
+  <h3><span class="ar">المجموعة الفاضية، الأحادية، والحجم</span><span class="en">Empty set, singleton, cardinality</span></h3>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th><span class="ar">المفهوم</span><span class="en">Concept</span></th><th><span class="ar">المعنى</span><span class="en">Meaning</span></th></tr></thead>
+    <tbody>
+      <tr><td><span class="ar">المجموعة الفاضية</span><span class="en">Empty set</span></td><td><span class="m">∅</span> <span class="ar">أو</span> <span class="m">{ }</span> — <span class="ar">مفيش فيها عناصر</span></td></tr>
+      <tr><td><span class="ar">أحادية</span><span class="en">Singleton</span></td><td><span class="ar">مجموعة فيها عنصر واحد بس</span><span class="en">exactly one element</span></td></tr>
+      <tr><td><span class="ar">الحجم</span><span class="en">Cardinality</span></td><td><span class="m">|S|</span> <span class="ar">= عدد العناصر المختلفة</span></td></tr>
+      <tr><td><span class="ar">لانهائية</span><span class="en">Infinite</span></td><td><span class="ar">مش منتهية، زي</span> <span class="m">Z⁺ = {1,2,3,…}</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="def">
+    <div class="t"><span class="ar">المجموعة الجزئية</span><span class="en">Subset</span></div>
+    <p><span class="ar"><span class="m">A ⊆ B</span> لو كل عنصر في A موجود في B. ولإثبات إن مجموعتين متساويتين: أثبت <span class="m">A ⊆ B</span> و <span class="m">B ⊆ A</span>. ولإثبات إنها مش جزئية: عنصر واحد يكفي.</span>
+    <span class="en"><span class="m">A ⊆ B</span> when every element of A is in B. Equality needs both directions; a single element disproves a subset claim.</span></p>
+    <p><span class="ar"><span class="m">A ⊂ B</span> تعني جزئية فعلية (proper): <span class="m">A ⊆ B</span> و <span class="m">A ≠ B</span>.</span>
+    <span class="en"><span class="m">A ⊂ B</span> is a proper subset: contained and not equal.</span></p>
+  </div>
+
+  <div class="note">
+    <div class="t"><span class="ar">المجموعة الفاضية جزئية من أي مجموعة (شريحة 13)</span><span class="en">The empty set is a subset of every set (slide 13)</span></div>
+    <p><span class="ar">المطلوب إثبات <span class="m">∀x (x ∈ ∅ → x ∈ S)</span>. الجزء <span class="m">x ∈ ∅</span> دايمًا غلط، والشرط بمقدمة غلط يبقى صح — وده <b>vacuous proof</b>.</span>
+    <span class="en">The hypothesis <span class="m">x ∈ ∅</span> is always false, so the implication is vacuously true.</span></p>
+  </div>
+
+  <h3><span class="ar">مجموعة القوى والضرب الديكارتي</span><span class="en">Power set and Cartesian product</span></h3>
+  <p><span class="ar">مجموعة القوى <span class="m">P(S)</span> هي مجموعة كل المجموعات الجزئية من S، وعدد عناصرها <span class="m">2^|S|</span>. والزوج المرتب <span class="m">(a,b)</span> ترتيبه مهم، عكس المجموعة.</span>
+  <span class="en">The power set holds every subset, with <span class="m">2^|S|</span> elements. Ordered pairs keep their order, unlike sets.</span></p>
+  <div class="def">
+    <div class="t"><span class="ar">الضرب الديكارتي</span><span class="en">Cartesian product</span></div>
+    <p><span class="m">A × B = {(a,b) | a ∈ A ∧ b ∈ B}</span> <span class="ar">وعدد عناصره</span> <span class="m">|A| × |B|</span>.</p>
+    <p><span class="ar">ولأكتر من مجموعتين: <span class="m">A₁ × A₂ × … × Aₙ</span> هي كل الـ n-tuples المرتبة.</span>
+    <span class="en">For several sets the product holds ordered n-tuples.</span></p>
+  </div>
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال محسوب</span><span class="en">Worked example</span></span>
+      <span class="ar">لو <span class="m">S = {a,b}</span>، اكتب <span class="m">P(S)</span> واحسب <span class="m">|P(S)|</span>، وبعدين <span class="m">S × {1,2}</span>.</span>
+      <span class="en">For <span class="m">S = {a,b}</span>, list <span class="m">P(S)</span>, its size, and <span class="m">S × {1,2}</span>.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar"><span class="m">P(S) = {∅, {a}, {b}, {a,b}}</span> — أربع مجموعات، و<span class="m">2^2 = 4</span> ✓<br>
+      <span class="m">S × {1,2} = {(a,1),(a,2),(b,1),(b,2)}</span> — <span class="m">2 × 2 = 4</span> أزواج.</span>
+      <span class="en">Four subsets including ∅ and S itself; the product has 2×2 pairs.</span></div>
+  </div>
+</section>
+
+<section class="sec" id="s2">
+  <div class="sech"><span class="n">2</span><h2><span class="ar">عمليات المجموعات</span><span class="en">Set operations</span><span>OPERATIONS</span></h2></div>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th><span class="ar">العملية</span><span class="en">Operation</span></th><th><span class="ar">التعريف</span><span class="en">Definition</span></th><th><span class="ar">مثال</span><span class="en">Example</span></th></tr></thead>
+    <tbody>
+      <tr><td><span class="ar">الاتحاد</span><span class="en">Union</span></td><td><span class="m">A ∪ B = {x | x ∈ A ∨ x ∈ B}</span></td><td><span class="m">{1,3,5} ∪ {1,2,3} = {1,2,3,5}</span></td></tr>
+      <tr><td><span class="ar">التقاطع</span><span class="en">Intersection</span></td><td><span class="m">A ∩ B = {x | x ∈ A ∧ x ∈ B}</span></td><td><span class="m">{1,3,5} ∩ {1,2,3} = {1,3}</span></td></tr>
+      <tr><td><span class="ar">الفرق</span><span class="en">Difference</span></td><td><span class="m">A − B = {x | x ∈ A ∧ x ∉ B}</span></td><td><span class="m">{1,3,5} − {1,2,3} = {5}</span></td></tr>
+      <tr><td><span class="ar">المتمم</span><span class="en">Complement</span></td><td><span class="m">Ā = {x ∈ U | x ∉ A}</span></td><td><span class="ar">لو</span> <span class="m">A = {x | x &gt; 10}</span> <span class="ar">في</span> <span class="m">Z⁺</span> <span class="ar">يبقى</span> <span class="m">Ā = {1,…,10}</span></td></tr>
+    </tbody>
+  </table></div>
+  <p><span class="ar">مجموعتين <b>منفصلتين</b> (disjoint) لو تقاطعهما فاضي: <span class="m">A ∩ B = ∅</span>. و<span class="m">A − B</span> بتتسمى كمان متمم B بالنسبة لـ A. وفيه اتحادات وتقاطعات معمّمة لمجموعة من المجموعات.</span>
+  <span class="en">Two sets are disjoint when <span class="m">A ∩ B = ∅</span>; <span class="m">A − B</span> is also the complement of B relative to A.</span></p>
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال (شريحة 31)</span><span class="en">Example (slide 31)</span></span>
+      <span class="ar">احسب <span class="m">{1,3,5} − {1,2,3}</span> و <span class="m">{1,2,3} − {1,3,5}</span> و <span class="m">{1,3,5} ∩ {1,2,3}</span>.</span>
+      <span class="en">Compute the two differences and the intersection.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar"><span class="m">{1,3,5} − {1,2,3} = {5}</span><br>
+      <span class="m">{1,2,3} − {1,3,5} = {2}</span><br>
+      <span class="m">{1,3,5} ∩ {1,2,3} = {1,3}</span><br>
+      الفرق مش تبديلي: عكس الترتيب بيغيّر الناتج.</span>
+      <span class="en">{5}, {2}, {1,3} — difference is not commutative.</span></div>
+  </div>
+</section>
+
+<section class="sec" id="s3">
+  <div class="sech"><span class="n">3</span><h2><span class="ar">متطابقات المجموعات</span><span class="en">Set identities</span><span>IDENTITIES</span></h2></div>
+  <p><span class="ar">كل قوانين المنطق ليها نسخة في المجموعات: <span class="m">∪</span> مكان <span class="m">∨</span>، و <span class="m">∩</span> مكان <span class="m">∧</span>، والمتمم مكان النفي.</span>
+  <span class="en">Every logic law has a set twin: ∪ for ∨, ∩ for ∧, complement for negation.</span></p>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th><span class="ar">القانون</span><span class="en">Law</span></th><th><span class="ar">الصيغة</span><span class="en">Form</span></th></tr></thead>
+    <tbody>
+      <tr><td><span class="ar">دي مورجان</span><span class="en">De Morgan</span></td><td><span class="m">(A ∪ B)̄ = Ā ∩ B̄ , (A ∩ B)̄ = Ā ∪ B̄</span></td></tr>
+      <tr><td><span class="ar">التوزيع</span><span class="en">Distributive</span></td><td><span class="m">A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)</span></td></tr>
+      <tr><td><span class="ar">الامتصاص</span><span class="en">Absorption</span></td><td><span class="m">A ∪ (A ∩ B) = A , A ∩ (A ∪ B) = A</span></td></tr>
+      <tr><td><span class="ar">التطابق</span><span class="en">Identity</span></td><td><span class="m">A ∪ ∅ = A , A ∩ U = A</span></td></tr>
+      <tr><td><span class="ar">السيطرة</span><span class="en">Domination</span></td><td><span class="m">A ∪ U = U , A ∩ ∅ = ∅</span></td></tr>
+      <tr><td><span class="ar">النقيض</span><span class="en">Complement</span></td><td><span class="m">A ∪ Ā = U , A ∩ Ā = ∅</span></td></tr>
+    </tbody>
+  </table></div>
+  <p><span class="ar">فيه تلات طرق للإثبات: <b>عضوية العنصر</b> (خد عنصر عشوائي x واشتغل بالتعريفات)، و<b>جدول العضوية</b> (زي جدول الحقيقة بس 1 و 0 لكل مجموعة)، و<b>القوانين</b> (تعويض متسلسل).</span>
+  <span class="en">Three proof styles: element membership, membership tables (1/0 per set), and chaining the laws.</span></p>
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال 3 (شريحة 41)</span><span class="en">Example 3 (slide 41)</span></span>
+      <span class="ar">اثبت <span class="m">A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)</span> بطريقة عضوية العنصر.</span>
+      <span class="en">Prove the distributive law by element membership.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar">خد <span class="m">x ∈ A ∩ (B ∪ C)</span>:<br>
+      1) <span class="m">x ∈ A</span> و <span class="m">x ∈ (B ∪ C)</span> (تعريف التقاطع)<br>
+      2) <span class="m">x ∈ B</span> أو <span class="m">x ∈ C</span> (تعريف الاتحاد)<br>
+      3) يبقى <span class="m">(x ∈ A ∧ x ∈ B)</span> أو <span class="m">(x ∈ A ∧ x ∈ C)</span> (التوزيع في المنطق)<br>
+      4) <span class="m">x ∈ (A ∩ B)</span> أو <span class="m">x ∈ (A ∩ C)</span><br>
+      5) <span class="m">x ∈ (A ∩ B) ∪ (A ∩ C)</span> — ونفس الخطوات بالعكس للاتجاه التاني.</span>
+      <span class="en">Unfold both definitions, apply the logical distributive law, fold them back; then repeat in reverse for the other inclusion.</span></div>
+  </div>
+</section>
+<section class="sec" id="s4">
+  <div class="sech"><span class="n">4</span><h2><span class="ar">الدوال</span><span class="en">Functions</span><span>FUNCTIONS</span></h2></div>
+  <div class="def">
+    <div class="t"><span class="ar">التعريف</span><span class="en">Definition</span></div>
+    <p><span class="ar">الدالة من A لـ B بتربط <b>كل</b> عنصر في A بـ<b>عنصر واحد بالظبط</b> في B. بنكتب <span class="m">f: A → B</span>، و A اسمها الـ domain و B الـ codomain.</span>
+    <span class="en">A function assigns exactly one element of B to every element of A.</span></p>
+    <p><span class="ar">ولو <span class="m">f1</span> و <span class="m">f2</span> دالتين من A لـ R، يبقى <span class="m">(f1 + f2)(x) = f1(x) + f2(x)</span> و <span class="m">(f1f2)(x) = f1(x)f2(x)</span>.</span>
+    <span class="en">Functions to R can be added and multiplied pointwise.</span></p>
+  </div>
+  <div class="def">
+    <div class="t"><span class="ar">صورة مجموعة جزئية</span><span class="en">Image of a subset</span></div>
+    <p><span class="m">f(S) = {f(s) | s ∈ S}</span> — <span class="ar">مجموعة صور عناصر S.</span></p>
+  </div>
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال (شريحة 53)</span><span class="en">Example (slide 53)</span></span>
+      <span class="ar"><span class="m">A = {a,b,c,d,e}</span>، <span class="m">B = {1,2,3,4}</span>، و<span class="m">f(a)=2, f(b)=1, f(c)=4, f(d)=1, f(e)=1</span>. اوجد صورة <span class="m">S = {b,c,d}</span>.</span>
+      <span class="en">Find the image of <span class="m">S = {b,c,d}</span>.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar"><span class="m">f(S) = {f(b), f(c), f(d)} = {1, 4, 1} = {1,4}</span> — التكرار بيتشال لأنها مجموعة.</span>
+      <span class="en"><span class="m">{1,4}</span>; duplicates collapse because it is a set.</span></div>
+  </div>
+
+  <h3><span class="ar">واحد لواحد، وشاملة، وتناظر</span><span class="en">One-to-one, onto, bijection</span></h3>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th><span class="ar">الخاصية</span><span class="en">Property</span></th><th><span class="ar">الشرط</span><span class="en">Condition</span></th><th><span class="ar">إزاي تنفيها</span><span class="en">How it fails</span></th></tr></thead>
+    <tbody>
+      <tr><td><span class="ar">واحد لواحد (injective)</span><span class="en">One-to-one</span></td><td><span class="m">f(a) = f(b) → a = b</span></td><td><span class="ar">عنصرين مختلفين ليهم نفس الصورة</span><span class="en">two inputs share an image</span></td></tr>
+      <tr><td><span class="ar">شاملة (surjective)</span><span class="en">Onto</span></td><td><span class="ar">لكل</span> <span class="m">b ∈ B</span> <span class="ar">فيه</span> <span class="m">a</span> <span class="ar">بحيث</span> <span class="m">f(a) = b</span></td><td><span class="ar">عنصر في codomain من غير أصل</span><span class="en">an element of B with no preimage</span></td></tr>
+      <tr><td><span class="ar">تقابل (bijection)</span><span class="en">Bijection</span></td><td><span class="ar">الاتنين مع بعض</span><span class="en">both</span></td><td><span class="ar">أي واحدة تفشل</span><span class="en">either one fails</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال (شريحة 73)</span><span class="en">Example (slide 73)</span></span>
+      <span class="ar"><span class="m">f(x) = x + 1</span> من Z لـ Z: واحد لواحد؟ شاملة؟</span>
+      <span class="en">Is <span class="m">f(x) = x + 1</span> from Z to Z injective? Onto?</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar">واحد لواحد: أيوه. لو <span class="m">a + 1 = b + 1</span> يبقى <span class="m">a = b</span>.<br>
+      شاملة: أيوه. أي عدد صحيح b عنده أصل <span class="m">a = b − 1</span> وهو صحيح.<br>
+      يبقى تقابل، وليها دالة عكسية <span class="m">f⁻¹(x) = x − 1</span>.<br>
+      أما <span class="m">f(x) = x²</span> من Z لـ Z: مش واحد لواحد (<span class="m">2</span> و <span class="m">−2</span>) ومش شاملة (مفيش أصل لـ 3).</span>
+      <span class="en">Both, so it is a bijection with inverse <span class="m">x−1</span>; <span class="m">x²</span> is neither.</span></div>
+  </div>
+
+  <h3><span class="ar">العكسية والتركيب</span><span class="en">Inverse and composition</span></h3>
+  <p><span class="ar">الدالة العكسية <span class="m">f⁻¹</span> موجودة <b>بس</b> لو f تقابل (one-to-one correspondence)، وبتاخد b وترجّعه لأصله a. والدالة اللي مش تقابل مش قابلة للعكس.</span>
+  <span class="en">The inverse exists only for a bijection, and it maps each b back to its unique preimage.</span></p>
+  <p><span class="ar">والتركيب: <span class="m">(f ∘ g)(a) = f(g(a))</span> — بتبدأ بـ g الأول. و<span class="m">f ∘ g</span> ≠ <span class="m">g ∘ f</span> في العموم.</span>
+  <span class="en">Composition runs the inner function first; it is not commutative in general.</span></p>
+</section>
+
+<section class="sec" id="s5">
+  <div class="sech"><span class="n">5</span><h2><span class="ar">المتتابعات والمجاميع</span><span class="en">Sequences and summations</span><span>SEQUENCES</span></h2></div>
+  <div class="def">
+    <div class="t"><span class="ar">المتتابعة</span><span class="en">Sequence</span></div>
+    <p><span class="ar">قائمة أعداد <b>بالترتيب</b>: <span class="m">{a_n} = {a₁, a₂, a₃, …}</span>، و<span class="m">a_n</span> هو الحد العام، والـ domain هو <span class="m">N</span> أو <span class="m">Z⁺</span>.</span>
+    <span class="en">An ordered list; <span class="m">a_n</span> is the general term.</span></p>
+  </div>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th><span class="ar">النوع</span><span class="en">Type</span></th><th><span class="ar">الصيغة</span><span class="en">Form</span></th><th><span class="ar">إزاي تعرفه</span><span class="en">How to spot it</span></th></tr></thead>
+    <tbody>
+      <tr><td><span class="ar">حسابية</span><span class="en">Arithmetic</span></td><td><span class="m">a_n = a + nd</span></td><td><span class="ar">بتضيف نفس المقدار كل مرة</span><span class="en">add a constant each step</span></td></tr>
+      <tr><td><span class="ar">هندسية</span><span class="en">Geometric</span></td><td><span class="m">a_n = a r^n</span></td><td><span class="ar">بتضرب في نفس النسبة كل مرة</span><span class="en">multiply by a constant ratio</span></td></tr>
+      <tr><td><span class="ar">تراجعية</span><span class="en">Recurrence</span></td><td><span class="m">f_n = f_{n−1} + f_{n−2}</span></td><td><span class="ar">كل حد من اللي قبله، زي فيبوناتشي</span><span class="en">each term from earlier ones, like Fibonacci</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال (شريحة 102)</span><span class="en">Example (slide 102)</span></span>
+      <span class="ar"><span class="m">a_n = −1 + 4n</span> و <span class="m">t_n = 7 − 3n</span>: النوع، الحد الأول، الفرق، وأول أربع حدود.</span>
+      <span class="en">For both: type, first term, common difference, first four terms.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar"><span class="m">a_n</span>: حسابية، الحد الأول <span class="m">−1</span>، الفرق <span class="m">4</span>، الحدود <span class="m">−1, 3, 7, 11, …</span><br>
+      <span class="m">t_n</span>: حسابية، الحد الأول <span class="m">7</span>، الفرق <span class="m">−3</span>، الحدود <span class="m">7, 4, 1, −2, …</span></span>
+      <span class="en">Both arithmetic: −1 with d = 4, and 7 with d = −3.</span></div>
+  </div>
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال (شرائح 94–98)</span><span class="en">Example (slides 94–98)</span></span>
+      <span class="ar">اكتب الصيغة الهندسية للمتتابعات: <span class="m">1, −1, 1, −1, …</span> و <span class="m">2, 10, 50, …</span> و <span class="m">3, 12, 48, …</span>.</span>
+      <span class="en">Write the geometric formula for each.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar">الأولى: <span class="m">a = 1</span>، <span class="m">r = −1</span> ← <span class="m">{(-1)^n}</span><br>
+      التانية: <span class="m">a = 2</span>، <span class="m">r = 5</span> ← <span class="m">{2 · 5^n}</span><br>
+      التالتة: <span class="m">a = 3</span>، <span class="m">r = 4</span> ← <span class="m">{3 · 4^n}</span><br>
+      والـ r بتتحسب بقسمة أي حد على اللي قبله.</span>
+      <span class="en"><span class="m">(−1)ⁿ</span>, <span class="m">2·5ⁿ</span>, <span class="m">3·4ⁿ</span>; the ratio comes from dividing a term by the previous one.</span></div>
+  </div>
+
+  <h3><span class="ar">المجاميع</span><span class="en">Summations</span></h3>
+  <p><span class="ar">الرمز <span class="m">Σ</span> بيجمع حدود المتتابعة من الحد السفلي لـ العلوي: <span class="m">Σ_{j=m}^{n} a_j</span>. والمتغير j اسمه index وبيتغيّر من m لـ n.</span>
+  <span class="en">The sigma notation adds the terms from the lower to the upper limit; the index runs across them.</span></p>
+  <div class="law">Σ_{k=1}^{n} k = n(n+1)/2
+Σ_{k=1}^{n} k² = n(n+1)(2n+1)/6
+Σ_{j=0}^{n} a r^j = a (r^{n+1} − 1)/(r − 1) , r ≠ 1</div>
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال</span><span class="en">Example</span></span>
+      <span class="ar">احسب <span class="m">Σ_{k=1}^{100} k</span> و <span class="m">Σ_{j=0}^{3} 2·3^j</span>.</span>
+      <span class="en">Evaluate both sums.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar">الأولى: <span class="m">100 · 101 / 2 = 5050</span>.<br>
+      التانية: <span class="m">2 + 6 + 18 + 54 = 80</span>، وبالقانون <span class="m">2(3⁴ − 1)/(3 − 1) = 2 · 80/2 = 80</span> ✓</span>
+      <span class="en">5050, and 2+6+18+54 = 80 (the geometric formula agrees).</span></div>
+  </div>
+</section>
+
+<section class="sec" id="s6">
+  <div class="sech"><span class="n">6</span><h2><span class="ar">المصفوفات</span><span class="en">Matrices</span><span>MATRICES</span></h2></div>
+  <p><span class="ar">المصفوفة جدول أعداد مستطيل: <span class="m">m</span> صفوف و <span class="m">n</span> أعمدة اسمها <span class="m">m × n</span>. ولو عدد الصفوف = عدد الأعمدة تبقى <b>مربعة</b>.</span>
+  <span class="en">An m×n array; square when rows equal columns.</span></p>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th><span class="ar">العملية</span><span class="en">Operation</span></th><th><span class="ar">القاعدة</span><span class="en">Rule</span></th></tr></thead>
+    <tbody>
+      <tr><td><span class="ar">الجمع</span><span class="en">Sum</span></td><td><span class="m">A + B = [a_ij + b_ij]</span> — <span class="ar">بنفس المقاسات</span></td></tr>
+      <tr><td><span class="ar">الضرب</span><span class="en">Product</span></td><td><span class="m">c_ij = Σ_k a_ik b_kj</span> — <span class="ar">أعمدة الأولى = صفوف التانية</span></td></tr>
+      <tr><td><span class="ar">القوى</span><span class="en">Powers</span></td><td><span class="m">A^r</span> <span class="ar">للمربعة بس، بالضرب المتكرر</span></td></tr>
+      <tr><td><span class="ar">المنقول</span><span class="en">Transpose</span></td><td><span class="m">A^t</span> — <span class="ar">الصفوف تبقى أعمدة والعكس</span></td></tr>
+      <tr><td><span class="ar">متماثلة</span><span class="en">Symmetric</span></td><td><span class="m">A = A^t</span></td></tr>
+      <tr><td><span class="ar">صفرية-واحدية</span><span class="en">Zero-one</span></td><td><span class="ar">كل عناصرها 0 أو 1، وفيها join (OR) و meet (AND)</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال 2 (شريحة 130)</span><span class="en">Example 2 (slide 130)</span></span>
+      <span class="ar"><span class="m">A = [[1,1],[2,1]]</span> و <span class="m">B = [[2,1],[1,1]]</span>. احسب <span class="m">AB</span> و <span class="m">BA</span> وقارن.</span>
+      <span class="en">Compute AB and BA and compare.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar"><span class="m">AB = [[1·2+1·1, 1·1+1·1],[2·2+1·1, 2·1+1·1]] = [[3,2],[5,3]]</span><br>
+      <span class="m">BA = [[2·1+1·2, 2·1+1·1],[1·1+1·2, 1·1+1·1]] = [[4,3],[3,2]]</span><br>
+      الناتجين مختلفين: <b>ضرب المصفوفات مش تبديلي</b>.</span>
+      <span class="en"><span class="m">AB = [[3,2],[5,3]]</span>, <span class="m">BA = [[4,3],[3,2]]</span> — matrix product is not commutative.</span></div>
+  </div>
+  <div class="mis">
+    <div class="t"><span class="ar">شرط الضرب</span><span class="en">The product condition</span></div>
+    <p><span class="ar">مينفعش تضرب <span class="m">A</span> في <span class="m">B</span> إلا لو عدد أعمدة A = عدد صفوف B. والناتج مقاسه: صفوف A × أعمدة B.</span>
+    <span class="en">AB needs columns of A = rows of B; the result is (rows of A) × (columns of B).</span></p>
+  </div>
+</section>
+
+<section class="sec" id="before">
+  <div class="sech"><span class="n">✓</span><h2><span class="ar">قبل الامتحان</span><span class="en">Before the exam</span><span>CHECKLIST</span></h2></div>
+  <ul class="chk">
+    <li><span class="ar">أكتب <span class="m">P(S)</span> وأحسب <span class="m">2^|S|</span> وأحسب <span class="m">|A × B|</span></span><span class="en">Write the power set and count it, and size a Cartesian product</span></li>
+    <li><span class="ar">أفرّق بين <span class="m">⊆</span> و <span class="m">⊂</span> وأثبت تساوي مجموعتين بالاتجاهين</span><span class="en">Distinguish ⊆ from ⊂ and prove equality both ways</span></li>
+    <li><span class="ar">أحسب اتحاد وتقاطع وفرق ومتمم من غير غلط</span><span class="en">Compute union, intersection, difference and complement</span></li>
+    <li><span class="ar">أثبت متطابقة مجموعات بعضوية العنصر أو بجدول العضوية</span><span class="en">Prove a set identity by membership or a membership table</span></li>
+    <li><span class="ar">أفحص واحد لواحد وشاملة وأحدد لو فيه دالة عكسية</span><span class="en">Test injective/onto and decide on invertibility</span></li>
+    <li><span class="ar">أميّز الحسابية من الهندسية وأكتب الحد العام</span><span class="en">Tell arithmetic from geometric and write the general term</span></li>
+    <li><span class="ar">أحسب مجموع بالقانون وبتوسيع الحدود للتأكد</span><span class="en">Evaluate sums by formula and by expanding</span></li>
+    <li><span class="ar">أضرب مصفوفتين وأعرف إن الضرب مش تبديلي</span><span class="en">Multiply matrices, knowing the product is not commutative</span></li>
+  </ul>
+</section>
+
+<section class="quiz" id="quiz">
+  <div class="qhead">
+    <div class="row">
+      <img src="../../faces/proud.png" alt="" width="52" height="52">
+      <div>
+        <b><span class="ar">أسئلة الفصل — 22 سؤال</span><span class="en">Chapter questions — 22</span></b>
+        <p><span class="ar">دوس على الإجابة، هتعرف على طول صح ولا غلط وليه. الإجابات بتتحفظ، فتقدر تقفل الصفحة وترجع.</span>
+        <span class="en">Tap an answer: right/wrong plus the reason immediately. Your answers are saved.</span></p>
+      </div>
+    </div>
+    <div class="scorebar">
+      <span class="score" id="score"></span>
+      <button class="reset" id="resetQuiz" type="button"><span class="ar">ابدأ من الأول</span><span class="en">Start over</span></button>
+    </div>
+  </div>
+  <div id="quizlist"></div>
+</section>
+
+<section class="sec" id="written">
+  <div class="sech"><span class="n">✎</span><h2><span class="ar">أسئلة مقالية</span><span class="en">Written questions</span><span>WRITTEN</span></h2></div>
+  <div class="ex">
+    <div class="q"><span class="ar">1) لو <span class="m">A = {1,2}</span> و <span class="m">B = {2,3}</span>: اكتب <span class="m">A ∪ B</span> و <span class="m">A ∩ B</span> و <span class="m">A − B</span> و <span class="m">A × B</span> و <span class="m">P(A)</span>.</span>
+    <span class="en">1) List the union, intersection, difference, product and power set.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar"><span class="m">A ∪ B = {1,2,3}</span>، <span class="m">A ∩ B = {2}</span>، <span class="m">A − B = {1}</span>،<br>
+      <span class="m">A × B = {(1,2),(1,3),(2,2),(2,3)}</span>، <span class="m">P(A) = {∅,{1},{2},{1,2}}</span>.</span>
+      <span class="en">{1,2,3}, {2}, {1}, four pairs, four subsets.</span></div>
+  </div>
+  <div class="ex">
+    <div class="q"><span class="ar">2) <span class="m">f(x) = 2x + 1</span> من Z لـ Z: واحد لواحد؟ شاملة؟ ولو لأ، غيّر الـ codomain عشان تبقى شاملة.</span>
+    <span class="en">2) Is <span class="m">2x+1</span> injective/onto from Z to Z? Fix the codomain to make it onto.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar">واحد لواحد: أيوه (<span class="m">2a+1 = 2b+1 → a = b</span>).<br>
+      شاملة على Z: لأ، لأن الناتج دايمًا فردي، فالأعداد الزوجية ملهاش أصل.<br>
+      الحل: الـ codomain يبقى مجموعة الأعداد الفردية، وبكده تبقى تقابل.</span>
+      <span class="en">Injective, not onto Z (only odd values); restrict the codomain to the odd integers.</span></div>
+  </div>
+  <div class="ex">
+    <div class="q"><span class="ar">3) متتابعة: <span class="m">5, 8, 11, 14, …</span> — اكتب الحد العام، واحسب مجموع أول 20 حد.</span>
+    <span class="en">3) Write the general term and the sum of the first 20 terms.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar">حسابية بـ <span class="m">a = 5</span> و <span class="m">d = 3</span>: <span class="m">a_n = 5 + 3(n−1)</span>.<br>
+      الحد العشرين <span class="m">= 5 + 57 = 62</span>، والمجموع <span class="m">= 20(5 + 62)/2 = 670</span>.</span>
+      <span class="en"><span class="m">a_n = 5+3(n−1)</span>; the twentieth term is 62 and the sum is 670.</span></div>
+  </div>
+</section>
+
+<footer>
+  <a class="main" href="chapter2.pdf"><span class="ar">محاضرة PDF</span><span class="en">Lecture PDF</span></a>
+  <a href="Revision.pdf"><span class="ar">ورقة المراجعة</span><span class="en">Revision sheet</span></a>
+  <a href="../../index.html#subject/discrete"><span class="ar">كل مواد الديسكريت</span><span class="en">All Discrete files</span></a>
+</footer>
+<div class="credit"><span class="ar">مبني على شرائح د. رحاب عماد (143 شريحة) — المجموعات والدوال والمتتابعات والمصفوفات.</span><span class="en">Built from Dr. Rehab Emad's 143 slides.</span></div>
+</div>
+
+<script>
+window.DS_CH = "ch2";
+window.DS_QUIZ = [
+{id:"q1",q:"Which pair of sets is equal?",o:["{1,3,5} and {3,5,1}","{1,3} and {1,3,5}","{1} and {{1}}","∅ and {∅}"],a:0,
+ whyAr:"ترتيب العناصر مش مهم في المجموعة. {1} مجموعة فيها عنصر، و{{1}} مجموعة فيها مجموعة.",
+ whyEn:"Order is irrelevant; {1} holds an element while {{1}} holds a set."},
+{id:"q2",q:"If |S| = 4, how many elements does P(S) have?",o:["4","8","16","2"],a:2,
+ whyAr:"عدد المجموعات الجزئية = 2^|S| = 2⁴ = 16.",
+ whyEn:"The power set has 2^|S| = 16 subsets."},
+{id:"q3",q:"|A × B| when |A| = 3 and |B| = 5 is:",o:["8","15","2^15","3"],a:1,
+ whyAr:"الضرب الديكارتي فيه |A| × |B| زوج مرتب = 15.",
+ whyEn:"The product has |A|·|B| ordered pairs."},
+{id:"q4",q:"A ⊆ B means:",o:["Every element of A is in B","Every element of B is in A","A and B are disjoint","A has fewer elements than B"],a:0,
+ whyAr:"الجزئية: كل عنصر في A موجود في B. أما B ⊆ A فاتجاه تاني.",
+ whyEn:"Containment in one direction only."},
+{id:"q5",q:"To prove A = B you must show:",o:["A ⊆ B and B ⊆ A","A ⊆ B only","|A| = |B|","A ∩ B = ∅"],a:0,
+ whyAr:"التساوي محتاج الاتجاهين. حجمين متساويين مش دليل على التساوي.",
+ whyEn:"Both inclusions; equal sizes prove nothing."},
+{id:"q6",q:"∅ ⊆ S is true because:",o:["The hypothesis x ∈ ∅ is always false","∅ has no subsets","S is finite","∅ = S"],a:0,
+ whyAr:"الشرط بمقدمة غلط يبقى صح دايمًا (vacuous proof).",
+ whyEn:"A false hypothesis makes the implication vacuously true."},
+{id:"q7",q:"{1,3,5} − {1,2,3} equals:",o:["{5}","{2}","{1,3}","{1,2,3,5}"],a:0,
+ whyAr:"الفرق بياخد اللي في الأولى ومش في التانية: 5 بس.",
+ whyEn:"Keep elements of the first set that are not in the second."},
+{id:"q8",q:"Two sets are disjoint when:",o:["A ∩ B = ∅","A ∪ B = ∅","A − B = ∅","A ⊆ B"],a:0,
+ whyAr:"منفصلتين يعني مفيش عنصر مشترك.",
+ whyEn:"No shared element."},
+{id:"q9",q:"(A ∪ B)̄ equals:",o:["Ā ∩ B̄","Ā ∪ B̄","A ∩ B","A ∪ B"],a:0,
+ whyAr:"دي مورجان: متمم الاتحاد = تقاطع المتممات.",
+ whyEn:"De Morgan: the complement of a union is the intersection of complements."},
+{id:"q10",q:"Which law gives A ∪ (A ∩ B) = A?",o:["Absorption","Distributive","Domination","Complement"],a:0,
+ whyAr:"قانون الامتصاص. والتوزيع بيوزّع، والسيطرة بتطلع U أو ∅.",
+ whyEn:"That is absorption."},
+{id:"q11",q:"A membership table proves a set identity by:",o:["Giving 1/0 for each element's membership in each set","Listing all elements","Drawing a Venn diagram only","Using cardinalities"],a:0,
+ whyAr:"جدول العضوية زي جدول الحقيقة: 1 لو العنصر في المجموعة و0 لو مش فيها، وتقارن الأعمدة.",
+ whyEn:"It mirrors a truth table, one column per set."},
+{id:"q12",q:"A function f: A → B assigns to each element of A:",o:["Exactly one element of B","At least one element of B","Any subset of B","Zero or more elements of B"],a:0,
+ whyAr:"ده تعريف الدالة: عنصر واحد بالظبط لكل عنصر في الـ domain.",
+ whyEn:"Exactly one image per input."},
+{id:"q13",q:"f(x) = x² from Z to Z is:",o:["One-to-one but not onto","Onto but not one-to-one","Both","Neither"],a:3,
+ whyAr:"مش واحد لواحد (2 و −2 ليهم نفس الصورة) ومش شاملة (مفيش أصل لـ 3).",
+ whyEn:"f(2)=f(−2) kills injectivity; 3 has no preimage, so not onto."},
+{id:"q14",q:"A function has an inverse only when it is:",o:["A bijection","Injective only","Surjective only","Increasing"],a:0,
+ whyAr:"العكسية محتاجة كل b له أصل واحد بالظبط، يعني واحد لواحد وشاملة مع بعض.",
+ whyEn:"Only a bijection gives every b a unique preimage."},
+{id:"q15",q:"The image f(S) of S = {b,c,d} under f(b)=1, f(c)=4, f(d)=1 is:",o:["{1,4}","{1,4,1}","{1}","{4}"],a:0,
+ whyAr:"مجموعة الصور بتشيل التكرار لأنها مجموعة: {1,4}.",
+ whyEn:"A set drops the duplicate 1."},
+{id:"q16",q:"(f ∘ g)(a) means:",o:["f(g(a))","g(f(a))","f(a) · g(a)","f(a) + g(a)"],a:0,
+ whyAr:"التركيب بيمشي من الداخل للخارج: g الأول بعدين f.",
+ whyEn:"The inner function runs first."},
+{id:"q17",q:"The sequence 3, 12, 48, … is:",o:["Geometric with r = 4","Arithmetic with d = 9","Geometric with r = 3","Fibonacci"],a:0,
+ whyAr:"كل حد = اللي قبله × 4، والحد العام 3·4ⁿ.",
+ whyEn:"Each term is 4× the previous: 3·4ⁿ."},
+{id:"q18",q:"a_n = 7 − 3n has first term and common difference:",o:["7 and −3","−3 and 7","7 and 3","−3 and −7"],a:0,
+ whyAr:"عند n = 0 الحد 7، والفرق −3، فالحدود 7, 4, 1, −2.",
+ whyEn:"Start 7, step −3."},
+{id:"q19",q:"Σ_{k=1}^{100} k equals:",o:["5050","1000","10100","550"],a:0,
+ whyAr:"n(n+1)/2 = 100·101/2 = 5050.",
+ whyEn:"n(n+1)/2."},
+{id:"q20",q:"For the product AB to exist:",o:["Columns of A must equal rows of B","Both must be square","Rows of A must equal rows of B","A must equal B"],a:0,
+ whyAr:"شرط الضرب إن أعمدة الأولى = صفوف التانية، والناتج صفوف A × أعمدة B.",
+ whyEn:"Inner dimensions must match."},
+{id:"q21",q:"A square matrix is symmetric when:",o:["A = Aᵗ","A = A²","All entries are 1","It is invertible"],a:0,
+ whyAr:"التماثل معناه إن المصفوفة تساوي منقولها، يعني العناصر متماثلة حوالين القطر.",
+ whyEn:"A equals its transpose."},
+{id:"q22",q:"For matrices A = [[1,1],[2,1]] and B = [[2,1],[1,1]], AB is:",o:["[[3,2],[5,3]]","[[4,3],[3,2]]","[[2,1],[2,1]]","Not defined"],a:0,
+ whyAr:"c₁₁ = 1·2 + 1·1 = 3 وهكذا. وBA مختلف، لأن الضرب مش تبديلي.",
+ whyEn:"Row-by-column gives [[3,2],[5,3]]; BA differs."}
+];
+</script>
+<script src="../ds-sum.js?v=1" defer></script>
 <script src="../../notice.js?v=3" defer></script>
+<script src="../next-lecture.js?v=1" defer></script>
+<script src="../summary-tools.js?v=1" defer></script>
 </body>
 </html>
