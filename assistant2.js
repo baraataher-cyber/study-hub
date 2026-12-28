@@ -66,7 +66,16 @@
     deadlock: ['الجمود', 'ديدلوك', 'deadlocks'],
     paging: ['الترقيم', 'بيدجنج', 'page', 'pages', 'segmentation'],
     semaphore: ['سيمافور', 'semaphores', 'mutex', 'lock'],
-    logic: ['المنطق', 'logic', 'proposition', 'predicate'],
+    logic: ['المنطق', 'logic', 'logical', 'proposition', 'predicate', 'قضيه', 'عباره'],
+    proposition: ['قضيه', 'عباره', 'proposition', 'statement', 'logic', 'منطق'],
+    truthtable: ['صدق', 'truth', 'truthtable', 'جدولالصدق', 'values'],
+    negation: ['نفي', 'النفي', 'negation', 'negate', 'نقض', 'not'],
+    conjunction: ['وصل', 'الوصل', 'conjunction', 'and', 'عطف'],
+    disjunction: ['فصل', 'الفصل', 'disjunction', 'or'],
+    implication: ['استلزام', 'الاستلزام', 'implication', 'conditional', 'implies', 'شرطيه'],
+    equivalence: ['تكافؤ', 'التكافؤ', 'equivalence', 'biconditional', 'مكافئ'],
+    quantifier: ['مكممات', 'المكممات', 'quantifier', 'quantifiers', 'forall', 'exists', 'سالب'],
+    validity: ['صحه', 'صحة', 'valid', 'validity', 'tautology', 'تناقض', 'contradiction'],
     set: ['المجموعه', 'sets', 'subset', 'union', 'intersection'],
     graph: ['الرسم', 'الجراف', 'graphs', 'tree', 'trees'],
     proof: ['الاثبات', 'برهان', 'proof', 'induction', 'contradiction'],
@@ -99,6 +108,7 @@
       var w = raw[i].replace(/^[.+#]+|[.+#]+$/g, '');
       if (!w || w.length < 2) continue;
       w = stem(w);
+      if (w.length > 4 && w.slice(0, 2) === '\u0627\u0644') w = w.slice(2);
       if (STOP[w]) continue;
       res.push(w);
     }
@@ -172,9 +182,13 @@
     var inTitle = 0;
     words.forEach(function (w) { if (title.indexOf(w) > -1) inTitle++; });
     if (inTitle) f *= 1.4;
-    var phrase = words.join(' ');
     var ch = j.chunks[hit.i];
-    if (phrase.indexOf(' ') > -1 && normAr(ch[2].toLowerCase()).indexOf(phrase) > -1) f *= 1.5;
+    var body = normAr(String(ch[2]).toLowerCase());
+    var pairs = 0;
+    for (var k = 1; k < words.length; k++) {
+      if (body.indexOf(words[k - 1] + ' ' + words[k]) > -1) pairs++;
+    }
+    if (pairs) f *= Math.min(2.5, 1 + 0.35 * pairs);
     return hit.score * f;
   }
 
