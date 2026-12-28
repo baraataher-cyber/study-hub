@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-lang="both">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="robots" content="noindex">
+<title>Discrete Structures · Final Mock Exam</title>
+<style>
+:root{
+  --bg:#EEF3F8; --surface:#FFFFFF; --inset:#E4EBF3; --line:#CFDBE8; --line-soft:#DFE7F1;
+  --ink:#202B3A; --ink2:#586575; --ink3:#495868; --accent:#355F91; --on-accent:#FFFFFF;
+  --good:#1E7A4B; --good-bg:#E3F3EA; --bad:#A32B2B; --bad-bg:#FBE7E7; --warn:#8F6120;
+  --shadow:0 1px 2px rgba(16,26,40,.06),0 8px 24px -12px rgba(16,26,40,.18);
+  --r-card:14px; --r-input:12px; --r-btn:8px;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --font-ar:"IBM Plex Sans Arabic","Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+html[data-theme="dark"]{
+  --bg:#0D141B; --surface:#151E28; --inset:#1C2733; --line:#26323F; --line-soft:#1F2A36;
+  --ink:#E9EFF6; --ink2:#9DAEC0; --ink3:#AEBECC; --accent:#7FA9D8; --on-accent:#0D141B;
+  --good:#66C79A; --good-bg:#12291F; --bad:#F08A8A; --bad-bg:#2A1618; --warn:#E0B472;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -16px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;transition:background .2s ease,color .2s ease}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
+.wrap{max-width:896px;margin:0 auto;padding:0 16px}
+@media(min-width:640px){.wrap{padding:0 24px}}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:8px;min-height:56px;padding-block:8px}
+.hub{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--line);
+  border-radius:10px;background:var(--surface);color:var(--ink);font-size:13px;font-weight:600;flex:0 0 auto}
+.hub:hover{text-decoration:none;border-color:var(--accent);color:var(--accent)}
+.brand{flex:1 1 auto;min-width:0}
+.brand b{display:block;font-size:14px;font-weight:650;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand span{display:block;font-size:11px;line-height:16px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:transparent;color:var(--ink2);font-size:11.5px;font-weight:600;padding:0 8px;height:36px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.iconbtn{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;
+  background:var(--surface);color:var(--ink);cursor:pointer;font-size:15px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+@media(max-width:520px){.brand span{display:none}.brand b{font-size:13px}.seg button{padding:0 7px;font-size:11px}.top .wrap{gap:6px}}
+
+/* ---------- cards ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:20px;box-shadow:var(--shadow)}
+.card+.card{margin-top:16px}
+h1{font-size:30px;line-height:38px;margin:0 0 8px;letter-spacing:-.02em;font-weight:700}
+@media(min-width:640px){h1{font-size:32px;line-height:40px}}
+h2{font-size:19px;line-height:28px;margin:0;font-weight:650;letter-spacing:-.01em}
+h3{font-size:16px;line-height:24px;margin:0;font-weight:650}
+p{margin:0 0 8px}
+p:last-child{margin-bottom:0}
+.sub{color:var(--ink2);font-size:13.5px;line-height:21px}
+.hero{padding-top:28px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+
+/* ---------- format grid ---------- */
+.fmt{display:grid;gap:12px;grid-template-columns:1fr;margin-top:16px}
+@media(min-width:560px){.fmt{grid-template-columns:1fr 1fr}}
+.fmt .box{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--inset)}
+.fmt .box .k{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);font-weight:700}
+.fmt .box .v{font-size:22px;line-height:28px;font-weight:700;margin-top:4px;letter-spacing:-.01em}
+.fmt .box .d{font-size:12.5px;line-height:20px;color:var(--ink3);margin-top:4px}
+.bar{display:flex;height:10px;border-radius:99px;overflow:hidden;margin-top:16px;background:var(--inset)}
+.bar i{display:block;height:100%}
+.bar i.m{width:60%;background:var(--accent)}
+.bar i.e{width:40%;background:var(--warn)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:8px;height:8px;border-radius:2px;display:inline-block}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:44px;padding:8px 16px;
+  border-radius:var(--r-btn);border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  font-size:14px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .12s}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn:active{transform:translateY(1px)}
+.btn-p{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.btn-p:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.btn-sm{min-height:36px;padding:6px 12px;font-size:13px}
+.btn .ar{font-size:12.5px;line-height:1.45;color:inherit;opacity:.82;margin:0;font-weight:500}
+.btn .en{font-size:14px;font-weight:600}
+.bub{flex:0 0 auto}
+
+/* ---------- exam shell ---------- */
+#exam{display:none;padding-top:16px}
+.hud{position:sticky;top:56px;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(8px);padding:8px 0 10px}
+.hud-in{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;
+  background:var(--surface);padding:8px 12px;box-shadow:var(--shadow)}
+.hud .who{flex:1 1 auto;min-width:0}
+.hud .who b{display:block;font-size:13px;font-weight:650}
+.hud .who span{display:block;font-size:11.5px;color:var(--ink2)}
+.timer{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-variant-numeric:tabular-nums;
+  font-size:18px;font-weight:700;letter-spacing:.02em;padding:6px 12px;border-radius:10px;
+  background:var(--inset);color:var(--ink);border:1px solid transparent}
+.timer.warn{color:var(--warn);border-color:var(--warn)}
+.timer.danger{color:var(--bad);border-color:var(--bad);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+.timer small{font-family:var(--font);font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.timer.warn small,.timer.danger small{color:inherit}
+
+/* ---------- question list ---------- */
+.qgrid{display:grid;gap:16px;grid-template-columns:1fr;align-items:start;margin-top:16px}
+@media(min-width:960px){.qgrid{grid-template-columns:minmax(0,1fr) 300px}}
+.qcol{min-width:0}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:16px 16px 14px;box-shadow:var(--shadow)}
+.q+.q{margin-top:12px}
+.qh{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.qn{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--accent);flex:0 0 auto;padding-top:2px}
+.qt{font-size:15px;line-height:24px;font-weight:600;letter-spacing:-.005em;flex:1 1 auto}
+.qmeta{font-size:11px;color:var(--ink2);white-space:nowrap;flex:0 0 auto}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:start;border:1px solid var(--line);
+  background:var(--surface);border-radius:10px;padding:10px 12px;margin-top:8px;cursor:pointer;color:var(--ink);
+  font-size:14px;line-height:22px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--accent)}
+.opt .k{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;
+  place-items:center;font-size:11.5px;font-weight:700;color:var(--ink2);margin-top:1px}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+.opt[aria-pressed="true"] .k{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.opt.correct{border-color:var(--good);background:var(--good-bg)}
+.opt.correct .k{background:var(--good);border-color:var(--good);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.why{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px;font-size:13.5px;line-height:21px}
+.why .tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--ink2);margin-bottom:4px}
+
+/* ---------- bubble sheet ---------- */
+.sheet{position:sticky;top:128px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);
+  box-shadow:var(--shadow);overflow:hidden}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line-soft)}
+.sheet-h b{font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2)}
+.sheet-b{padding:10px 8px 12px;max-height:calc(100vh - 220px);overflow:auto}
+.sheet-cols{display:grid;grid-template-columns:26px repeat(4,minmax(0,1fr));gap:2px 4px;font-size:9.5px;color:var(--ink2);
+  font-weight:700;text-align:center;padding:0 4px 4px}
+.brow{display:grid;grid-template-columns:26px repeat(4,minmax(0,1fr));align-items:center;gap:2px;
+  padding:2px 4px;border-radius:8px}
+.brow:hover{background:var(--inset)}
+.brow .n{font-family:var(--mono);font-size:11px;color:var(--ink2);text-align:end;padding-inline-end:4px}
+.bub{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);
+  color:var(--ink2);font-size:11px;font-weight:700;display:grid;place-items:center;cursor:pointer;margin:0 auto;
+  transition:background .12s,border-color .12s,color .12s,transform .12s}
+.bub:hover{border-color:var(--accent);color:var(--accent)}
+.bub:active{transform:scale(.94)}
+.bub[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.brow.cur{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.brow.ok .bub[aria-pressed="true"]{background:var(--good);border-color:var(--good);color:#fff}
+.brow.no .bub[aria-pressed="true"]{background:var(--bad);border-color:var(--bad);color:#fff}
+.sheet-f{padding:10px 14px;border-top:1px solid var(--line-soft);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pill{font-size:12px;font-weight:650;color:var(--ink2);background:var(--inset);border-radius:99px;padding:4px 10px}
+.sheetbtn{display:none}
+
+/* ---------- essay ---------- */
+.essay{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:var(--r-card);
+  padding:18px;box-shadow:var(--shadow)}
+.essay+.essay{margin-top:16px}
+.essay-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.essay-h .t{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--warn)}
+.essay-h .m{font-size:12px;font-weight:700;color:var(--ink2);background:var(--inset);border-radius:99px;padding:3px 10px}
+.part{border-top:1px solid var(--line-soft);padding-top:12px;margin-top:12px}
+.part-h{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.part-h .l{font-weight:700;font-size:14px}
+.part-h .mk{font-size:11px;font-weight:700;color:var(--ink2);background:var(--inset);border-radius:6px;padding:2px 6px}
+.sol{display:none;margin-top:12px;border-radius:12px;background:var(--inset);padding:14px}
+.sol.open{display:block}
+.sol-h{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.step{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;margin-bottom:10px}
+.step .sn{font-family:var(--mono);font-size:11px;color:var(--ink2);padding-top:2px}
+.step .sc{min-width:0}
+.step .sc code{font-family:var(--mono);font-size:13px;background:var(--surface);border:1px solid var(--line);
+  border-radius:6px;padding:1px 5px}
+.eq{font-family:var(--mono);font-size:13.5px;line-height:22px;background:var(--surface);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;margin:6px 0;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+.answer-final{font-weight:700;color:var(--good)}
+
+/* ---------- results ---------- */
+.score{display:flex;gap:20px;align-items:flex-end;flex-wrap:wrap}
+.score .big{font-size:52px;line-height:1;font-weight:800;letter-spacing:-.03em}
+.score .of{font-size:15px;color:var(--ink2);font-weight:600;padding-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line-soft)}
+th{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);font-weight:700}
+td.num{font-family:var(--mono);text-align:end}
+.tbar{height:6px;border-radius:99px;background:var(--inset);overflow:hidden;min-width:60px}
+.tbar i{display:block;height:100%;background:var(--accent)}
+.tbar.low i{background:var(--bad)}
+.tbar.mid i{background:var(--warn)}
+.rev-q{border-top:1px solid var(--line-soft);padding-top:14px;margin-top:14px}
+.rev-h{display:flex;gap:8px;align-items:baseline;margin-bottom:6px}
+.chip{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:99px}
+.chip.ok{background:var(--good-bg);color:var(--good)}
+.chip.no{background:var(--bad-bg);color:var(--bad)}
+.chip.skip{background:var(--inset);color:var(--ink2)}
+
+/* ---------- arabic ---------- */
+.ar{display:block;font-family:var(--font-ar);direction:rtl;text-align:start;line-height:1.7;color:var(--ink3);font-size:14px}
+html[data-lang="en"] .ar{display:none!important}
+html[data-lang="ar"] .en{display:none!important}
+.ar .en{display:none}
+html[data-lang="ar"] .ar .en{display:inline}
+html[data-lang="ar"] .ar{color:var(--ink)}
+.q .ar,.why .ar{margin-top:6px;font-size:13.5px;line-height:1.75}
+
+/* ---------- misc ---------- */
+.note{display:flex;gap:10px;border:1px solid var(--line);background:var(--inset);border-radius:12px;padding:12px 14px;
+  font-size:13px;line-height:20px;color:var(--ink3)}
+.note b{color:var(--ink);display:block}
+footer{margin:40px 0 32px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;line-height:18px;color:var(--ink2);
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+dialog{border:0;padding:0;background:transparent;max-width:min(440px,92vw);width:100%}
+dialog::backdrop{background:rgba(8,12,18,.55);backdrop-filter:blur(2px)}
+.dlg{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);
+  max-height:84vh;display:flex;flex-direction:column}
+.dlg-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.dlg-b{overflow:auto;padding:4px 0}
+.hide{display:none!important}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:520px){.step .sc .en,.step .sc .ar,.eq{font-size:12.5px;line-height:1.6}}
+@media(max-width:959px){
+  .sheet{display:none}
+  .sheetbtn{display:inline-flex}
+  .hud .who span{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="hub" href="https://baraataher-cyber.github.io/study-hub/" title="Back to the study hub">&#8592; Hub</a>
+    <div class="brand">
+      <b>Discrete Structures · Final Mock</b>
+      <span>CS201 · Dr. Rehab Emad El-Dein · Saturday 2 January</span>
+    </div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Language">
+        <button type="button" data-lang="both" aria-pressed="true">EN+AR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="ar" aria-pressed="false">AR</button>
+      </div>
+      <button class="iconbtn" id="themeBtn" type="button" aria-label="Switch theme" title="Switch theme">&#9788;</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ BRIEF ============ -->
+  <section id="brief" class="hero">
+    <div class="eyebrow"><span class="dot"></span><span>Timed mock · real exam shape</span></div>
+    <h1><span class="en">One full mock, in the doctor's format.</span><span class="ar" style="font-family:var(--font-ar)">امتحان تجريبي كامل، بنفس شكل الدكتور.</span></h1>
+    <p class="sub en">Two parts, two timers, marked the way she marks. Part 1 is the essay, Part 2 is the bubble sheet. Everything is built from Chapter 9 (Relations), her 2024 and 2025 revision sheets, and your Ch 1&ndash;2 question bank, using her definitions, her laws and her order.</p>
+    <p class="sub ar" style="font-family:var(--font-ar)">جزئين و مؤقتين، و تصحيح زي ما الدكتور بتصحح. الجزء الأول مقالي و التاني اختيار من متعدد على ورقة إجابة. كل حاجة مبنية على شابتر 9 (العلاقات)، و ريفيجن 2024 و 2025، و بنك الأسئلة بتاعك — بنفس تعريفاتها و قوانينها و ترتيبها.</p>
+
+    <div class="card" style="margin-top:24px">
+      <div class="fmt">
+        <div class="box">
+          <div class="k">Part 1 · Essay</div>
+          <div class="v">2 &times; 12 = 24</div>
+          <div class="d">40% of the exam · 30 minutes · answers written with her definitions and laws</div>
+        </div>
+        <div class="box">
+          <div class="k">Part 2 · MCQ</div>
+          <div class="v">40 &times; 0.9 = 36</div>
+          <div class="d">60% of the exam · 90 minutes · bubble sheet · instant marking</div>
+        </div>
+      </div>
+      <div class="bar" aria-hidden="true"><i class="m"></i><i class="e"></i></div>
+      <div class="legend"><span><i style="background:var(--accent)"></i>MCQ 60%</span><span><i style="background:var(--warn)"></i>Essay 40%</span><span>Total 100%</span></div>
+      <div class="note" style="margin-top:16px">
+        <span aria-hidden="true">&#9432;</span>
+        <div>
+          <b class="en">Before you start.</b><b class="ar" style="font-family:var(--font-ar)">قبل ما تبدأ.</b>
+          <div class="en">Sit with a pencil and paper, no notes, no phone. The timers run on their own once a part starts and the MCQ part marks itself when you submit or when its time ends. Your answers are saved on this device, so a refresh will not lose them.</div>
+          <div class="ar" style="font-family:var(--font-ar)">اقعد بورقة و قلم، من غير مذكرات و لا موبايل. المؤقت بيبدأ لوحده أول ما الجزء يبدأ، و جزء الاختيار بيتصحح لوحده لما تسلّم أو لما الوقت يخلص. إجاباتك محفوظة على الجهاز، ف لو الصفحة عملت ريفريش مش هتضيع.</div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-p" id="startBtn" type="button"><span class="en">Start Part 1 · Essay (30 min)</span><span class="ar" style="font-family:var(--font-ar)">ابدأ الجزء الأول · مقالي (٣٠ دقيقة)</span></button>
+        <button class="btn" id="resumeBtn" type="button" style="display:none"><span class="en">Resume where you stopped</span><span class="ar" style="font-family:var(--font-ar)">كمّل من حيث وقفت</span></button>
+        <button class="btn" id="resetBtn" type="button"><span class="en">Clear saved attempt</span><span class="ar" style="font-family:var(--font-ar)">امسح المحاولة</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXAM ============ -->
+  <section id="exam">
+    <div class="hud">
+      <div class="hud-in">
+        <div class="who">
+          <b id="hudTitle">Part 1 · Essay</b>
+          <span id="hudSub">2 questions · 24 marks · 30 minutes</span>
+        </div>
+        <div class="timer" id="timer"><small id="timerLbl">Left</small><span id="timerVal">30:00</span></div>
+        <button class="btn btn-sm sheetbtn" id="sheetOpen" type="button">Sheet <span id="sheetCount">0/40</span></button>
+      </div>
+    </div>
+
+    <!-- Part 1 -->
+    <div id="part1" class="hide">
+      <div class="note" style="margin-top:8px">
+        <span aria-hidden="true">&#9998;</span>
+        <div>
+          <b class="en">Answer on paper first.</b><b class="ar" style="font-family:var(--font-ar)">حل على الورق الأول.</b>
+          <div class="en">Write the full answer with the law or definition named at each step, then open the model answer and compare line by line. Marks are shown per part.</div>
+          <div class="ar" style="font-family:var(--font-ar)">اكتب الإجابة كاملة و اسم القانون أو التعريف عند كل خطوة، و بعدين افتح الإجابة النموذجية و قارن سطر بسطر. الدرجات مكتوبة على كل بند.</div>
+        </div>
+      </div>
+      <div id="essays" style="margin-top:16px"></div>
+      <div class="btn-row" style="margin-bottom:8px">
+        <button class="btn btn-p" id="toPart2" type="button"><span class="en">Finish Part 1 · start Part 2 (90 min)</span><span class="ar" style="font-family:var(--font-ar)">خلصت الجزء الأول · ابدأ التاني (٩٠ دقيقة)</span></button>
+      </div>
+    </div>
+
+    <!-- Part 2 -->
+    <div id="part2" class="hide">
+      <div class="qgrid">
+        <div class="qcol" id="mcqList"></div>
+        <aside class="sheet" aria-label="Answer sheet">
+          <div class="sheet-h"><b>Answer sheet</b><span class="pill" id="sheetPill">0 / 40</span></div>
+          <div class="sheet-cols"><span></span><span>A</span><span>B</span><span>C</span><span>D</span></div>
+          <div class="sheet-b" id="sheetBody"></div>
+          <div class="sheet-f">
+            <span class="pill" id="sheetMarks">0.0 / 36</span>
+            <button class="btn btn-sm btn-p" id="submitBtn" type="button">Submit</button>
+          </div>
+        </aside>
+      </div>
+      <div class="btn-row" style="margin-bottom:8px">
+        <button class="btn btn-p" id="submitBtn2" type="button"><span class="en">Submit and mark (36 marks)</span><span class="ar" style="font-family:var(--font-ar)">سلّم و صحّح (٣٦ درجة)</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section id="results" class="hide" style="padding-top:16px">
+    <div class="card">
+      <div class="eyebrow"><span class="dot"></span><span>Marked</span></div>
+      <div class="score">
+        <div><div class="big" id="scoreNum">0.0</div><div class="of" id="scoreOf">out of 36 · MCQ only</div></div>
+        <div style="flex:1 1 200px;min-width:180px">
+          <div class="sub" id="scoreLine">0 correct · 0 wrong · 0 left blank</div>
+          <div class="tbar" style="height:8px;margin-top:8px"><i id="scoreBar" style="width:0%"></i></div>
+        </div>
+      </div>
+      <div class="note" style="margin-top:16px">
+        <span aria-hidden="true">&#9432;</span>
+        <div>
+          <div class="en">The MCQ part is 60% of the real paper. Your essay part is not auto-marked: compare it with the two model answers above and count what you would lose for a missing law name or a skipped step.</div>
+          <div class="ar" style="font-family:var(--font-ar)">الاختيار ٦٠٪ من الورقة الحقيقية. الجزء المقالي مش بيتصحح لوحده: قارنه بالإجابتين النموذجيتين و احسب هتخسر كام لو نسيت اسم قانون أو سبت خطوة.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Per-topic breakdown</h2>
+      <p class="sub en">Where the marks went. Anything under 70% in a row is the thing to fix before Saturday.</p>
+      <p class="sub ar" style="font-family:var(--font-ar)">كل موضوع و درجاته. أي سطر تحت ٧٠٪ هو اللي تصلحه قبل السبت.</p>
+      <div style="overflow-x:auto;margin-top:12px">
+        <table id="topicTable"><thead><tr><th>Topic</th><th class="num">Correct</th><th class="num">Marks</th><th style="width:34%">Strength</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Question by question</h2>
+      <p class="sub">Right answer and why, in her wording.</p>
+      <div id="review" style="margin-top:8px"></div>
+    </div>
+
+    <div class="btn-row" style="margin-bottom:8px">
+      <button class="btn" id="againBtn" type="button">Sit it again</button>
+      <button class="btn" id="backBrief" type="button">Back to the briefing</button>
+    </div>
+  </section>
+
+  <footer>
+    <span>Discrete Structures · CS201 · final mock · made for Baraa Taher</span>
+    <span>Works offline once loaded · <a href="https://baraataher-cyber.github.io/study-hub/">study hub</a></span>
+  </footer>
+</main>
+
+<dialog id="sheetDlg" aria-label="Answer sheet">
+  <div class="dlg">
+    <div class="dlg-h"><b style="font-size:14px">Answer sheet</b><button class="iconbtn" id="sheetClose" type="button" aria-label="Close">&#10005;</button></div>
+    <div class="dlg-b">
+      <div class="sheet-cols"><span></span><span>A</span><span>B</span><span>C</span><span>D</span></div>
+      <div id="sheetBody2"></div>
+    </div>
+    <div class="sheet-f" style="border-top:1px solid var(--line-soft);margin-top:8px">
+      <span class="pill" id="sheetPill2">0 / 40</span>
+      <button class="btn btn-sm btn-p" id="submitBtn3" type="button">Submit</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+const DATA = {"essays": [{"id": 1, "topic": "Relations", "marks": 12, "stem": {"en": "Let A = {1, 2, 3, 4} and let R be the relation on A given by R = {(1, 1), (1, 2), (2, 1), (2, 2), (3, 3), (3, 4), (4, 4)}.", "ar": "خلي A = {1, 2, 3, 4} و R علاقة على A حيث R = {(1, 1), (1, 2), (2, 1), (2, 2), (3, 3), (3, 4), (4, 4)}."}, "parts": [{"label": "(a)", "marks": 2, "q": {"en": "Write the zero–one matrix M_R that represents R, with the rows and the columns in the order 1, 2, 3, 4.", "ar": "اكتب مصفوفة الصفر و الواحد M_R اللي بتمثل R، و الصفوف و الأعمدة بترتيب 1, 2, 3, 4."}, "model": [{"en": "A row and a column for every element of A, in the order 1, 2, 3, 4. Put mᵢⱼ = 1 when (i, j) ∈ R, and 0 otherwise.", "ar": "صف و عمود لكل عنصر في A بترتيب 1, 2, 3, 4. بنحط mᵢⱼ = 1 لو (i, j) ∈ R، و 0 غير كده."}, {"en": "(1, 1), (1, 2) ∈ R      ⇒  row 1 = 1 1 0 0\n(2, 1), (2, 2) ∈ R      ⇒  row 2 = 1 1 0 0\n(3, 3), (3, 4) ∈ R      ⇒  row 3 = 0 0 1 1\n(4, 4) ∈ R              ⇒  row 4 = 0 0 0 1", "ar": "(1, 1) و (1, 2) في R، ف الصف الأول 1 1 0 0. و (2, 1) و (2, 2) ف التاني 1 1 0 0. و (3, 3) و (3, 4) ف التالت 0 0 1 1. و (4, 4) بس ف الرابع 0 0 0 1."}, {"en": "M_R =\n       1  2  3  4\n   1 [ 1  1  0  0 ]\n   2 [ 1  1  0  0 ]\n   3 [ 0  0  1  1 ]\n   4 [ 0  0  0  1 ]", "ar": "المصفوفة زي اللي فوق: القطر كله ١، و برّاه ١ بس في (1, 2) و (2, 1) و (3, 4)، و أي خانة تانية صفر."}]}, {"label": "(b)", "marks": 6, "q": {"en": "Determine whether R is reflexive, symmetric, antisymmetric and transitive. Justify each answer with a reason or a counterexample.", "ar": "حدد إذا كانت R reflexive و symmetric و antisymmetric و transitive. و برر كل إجابة بسبب أو بمثال مضاد."}, "model": [{"en": "Reflexive. A relation R on A is reflexive when (a, a) ∈ R for every element a ∈ A.\n(1, 1), (2, 2), (3, 3), (4, 4) ∈ R, and every diagonal entry of M_R is 1.\n∴ R is reflexive.  (1½ marks)", "ar": "Reflexive: العلاقة reflexive لما (a, a) ∈ R لكل عنصر a ∈ A. و هنا (1, 1) و (2, 2) و (3, 3) و (4, 4) كلهم في R، و كل عناصر القطر في M_R = 1. يبقى R reflexive."}, {"en": "Symmetric. R is symmetric when (b, a) ∈ R whenever (a, b) ∈ R.\nTake (3, 4) ∈ R, but (4, 3) ∉ R.\n∴ R is not symmetric.  (1½ marks)", "ar": "Symmetric: العلاقة symmetric لما (b, a) ∈ R كل ما (a, b) ∈ R. و هنا (3, 4) ∈ R لكن (4, 3) ∉ R. يبقى مش symmetric."}, {"en": "Antisymmetric. R is antisymmetric when (a, b) ∈ R and (b, a) ∈ R together force a = b.\nTake (1, 2) ∈ R and (2, 1) ∈ R, but 1 ≠ 2.\n∴ R is not antisymmetric.  (1½ marks)", "ar": "Antisymmetric: العلاقة antisymmetric لما (a, b) و (b, a) في R مع بعض يفرضوا a = b. و هنا (1, 2) و (2, 1) الاتنين في R لكن 1 ≠ 2. يبقى مش antisymmetric."}, {"en": "Transitive. R is transitive when (a, b) ∈ R and (b, c) ∈ R always give (a, c) ∈ R. Check every chain:\n(1, 2), (2, 1) ⇒ (1, 1) ∈ R     (2, 1), (1, 2) ⇒ (2, 2) ∈ R\n(1, 1), (1, 2) ⇒ (1, 2) ∈ R     (2, 2), (2, 1) ⇒ (2, 1) ∈ R\n(3, 4), (4, 4) ⇒ (3, 4) ∈ R     (3, 3), (3, 4) ⇒ (3, 4) ∈ R\nNo chain produces a pair that is missing from R.\n∴ R is transitive.  (1½ marks)", "ar": "Transitive: لازم كل (a, b) و (b, c) في R يدوا (a, c) في R. بنجرب كل السلاسل: (1, 2) مع (2, 1) بتدي (1, 1) ✔، و (2, 1) مع (1, 2) بتدي (2, 2) ✔، و (3, 4) مع (4, 4) بتدي (3, 4) ✔. مفيش سلسلة طلعت زوج مش موجود في R. يبقى R transitive."}, {"en": "Summary: reflexive ✓, symmetric ✗, antisymmetric ✗, transitive ✓.", "ar": "الخلاصة: reflexive ✔، symmetric ✘، antisymmetric ✘، transitive ✔."}]}, {"label": "(c)", "marks": 2, "q": {"en": "Find the symmetric closure of R.", "ar": "إوجد الـ symmetric closure بتاعة R."}, "model": [{"en": "The symmetric closure of R is R ∪ R⁻¹, where R⁻¹ = {(b, a) | (a, b) ∈ R}.", "ar": "الـ symmetric closure هي R ∪ R⁻¹، و R⁻¹ = {(b, a) | (a, b) ∈ R}."}, {"en": "R⁻¹ = {(1, 1), (2, 1), (1, 2), (2, 2), (3, 3), (4, 3), (4, 4)}\nR ∪ R⁻¹ = {(1, 1), (1, 2), (2, 1), (2, 2), (3, 3), (3, 4), (4, 3), (4, 4)}\nOnly (4, 3) had to be added.", "ar": "R⁻¹ = {(1, 1), (2, 1), (1, 2), (2, 2), (3, 3), (4, 3), (4, 4)}، و الاتحاد بيضيف (4, 3) بس. يبقى الـ closure = {(1, 1), (1, 2), (2, 1), (2, 2), (3, 3), (3, 4), (4, 3), (4, 4)}."}]}, {"label": "(d)", "marks": 2, "q": {"en": "Is R an equivalence relation on A? Justify your answer using your results in (b).", "ar": "هل R علاقة تكافؤ على A؟ برر إجابتك بالنتايج اللي طلعتلك في (b)."}, "model": [{"en": "No. A relation on A is an equivalence relation when it is reflexive, symmetric and transitive.\nR is reflexive and transitive, but it is not symmetric because (3, 4) ∈ R and (4, 3) ∉ R.\n∴ R is not an equivalence relation.", "ar": "لأ. العلاقة تكون تكافؤ لما تكون reflexive و symmetric و transitive مع بعض. و هنا R reflexive و transitive، بس مش symmetric لأن (3, 4) ∈ R و (4, 3) ∉ R. يبقى مش علاقة تكافؤ."}]}]}, {"id": 2, "topic": "Logic & proofs", "marks": 12, "stem": {"en": "Let S(x) be “x is a student”, D(x) be “x studies Discrete Structures” and P(x) be “x passes the final”. The domain is all people.", "ar": "خلي S(x) معناها «x طالب»، و D(x) معناها «x بيدرس Discrete Structures»، و P(x) معناها «x نجح في الفاينل». الـ domain كل الناس."}, "parts": [{"label": "(a)", "marks": 3, "q": {"en": "Write in symbols: “Every student who studies Discrete Structures passes the final.”", "ar": "اكتب بالرموز: «كل طالب بيدرس Discrete Structures بينجح في الفاينل»."}, "model": [{"en": "“Every” gives ∀, and “who” restricts the statement to students who study the subject, so the two conditions are joined with ∧ inside the antecedent of an implication.", "ar": "«كل» بتدي ∀، و «اللي بيدرس» بتقصر الجملة على الطلبة اللي بيدرسوا المادة، ف بنوصل الشرطين بـ ∧ جوه مقدمة الـ implication."}, {"en": "∀x ((S(x) ∧ D(x)) → P(x))", "ar": "∀x ((S(x) ∧ D(x)) → P(x))"}, {"en": "Check: the → is the main connective, never ∧ between the condition and the conclusion. ∀x (S(x) ∧ D(x) ∧ P(x)) would say everyone is a student who studies and passes.", "ar": "اتأكد إن الـ → هي الرابط الأساسي، مش ∧ بين الشرط و النتيجة. لو كتبت ∀x (S(x) ∧ D(x) ∧ P(x)) تبقى بتقول كل الناس طلبة و بيدرسوا و ناجحين، و ده غلط."}]}, {"label": "(b)", "marks": 3, "q": {"en": "Negate your answer to (a), and simplify it so that no negation sign stands in front of a quantifier.", "ar": "انفي إجابة (a)، و بسّطها بحيث مفيش علامة نفي واقفة قدام أي مُكمِّم (quantifier)."}, "model": [{"en": "¬∀x ((S(x) ∧ D(x)) → P(x))", "ar": "¬∀x ((S(x) ∧ D(x)) → P(x))"}, {"en": "Negation of a universal quantifier: ¬∀x Q(x) ≡ ∃x ¬Q(x).", "ar": "نفي المُكمِّم الكلي: ¬∀x Q(x) ≡ ∃x ¬Q(x)."}, {"en": "≡ ∃x ¬((S(x) ∧ D(x)) → P(x))", "ar": "≡ ∃x ¬((S(x) ∧ D(x)) → P(x))"}, {"en": "Negation of an implication: ¬(p → q) ≡ p ∧ ¬q.", "ar": "نفي الـ implication: ¬(p → q) ≡ p ∧ ¬q."}, {"en": "≡ ∃x (S(x) ∧ D(x) ∧ ¬P(x))\nRead back: there is a student who studies Discrete Structures and does not pass the final.", "ar": "≡ ∃x (S(x) ∧ D(x) ∧ ¬P(x))\nو معناها: فيه طالب بيدرس Discrete Structures و مش ناجح في الفاينل."}]}, {"label": "(c)", "marks": 6, "q": {"en": "Prove by contraposition: for all integers n, if n² is odd then n is odd.", "ar": "أثبت بالـ contraposition: لكل عدد صحيح n، لو n² فردي يبقى n فردي."}, "model": [{"en": "Step 1 – Write the statement as p → q.\np: n² is odd,  q: n is odd.  The statement is p → q for all integers n.", "ar": "الخطوة 1: نكتب الجملة على شكل p → q. هنا p: n² فردي، و q: n فردي، و المطلوب p → q لكل عدد صحيح n."}, {"en": "Step 2 – Contraposition.\np → q ≡ ¬q → ¬p, so it is enough to prove: if n is even then n² is even.", "ar": "الخطوة 2: الـ contraposition. p → q ≡ ¬q → ¬p، ف يكفي نثبت: لو n زوجي يبقى n² زوجي."}, {"en": "Step 3 – Assume ¬q.\nAssume n is even. Then n = 2k for some integer k  (definition of an even integer).", "ar": "الخطوة 3: نفرض ¬q. يعني نفرض إن n زوجي، فيبقى n = 2k لعدد صحيح k (تعريف العدد الزوجي)."}, {"en": "Step 4 – Show ¬p.\nn² = (2k)² = 4k² = 2(2k²).\nSince k is an integer, 2k² is an integer, so n² = 2m with m = 2k², and n² is even.\n∴ n² is not odd.", "ar": "الخطوة 4: نثبت ¬p. n² = (2k)² = 4k² = 2(2k²). و بما إن k صحيح يبقى 2k² صحيح، ف n² = 2m و m = 2k²، يعني n² زوجي. يبقى n² مش فردي."}, {"en": "Step 5 – Conclude.\nWe proved ¬q → ¬p, which is equivalent to p → q by contraposition.\n∴ For all integers n, if n² is odd then n is odd.  ∎", "ar": "الخطوة 5: الخلاصة. أثبتنا ¬q → ¬p، و دي مكافئة لـ p → q بالـ contraposition. يبقى لكل عدد صحيح n، لو n² فردي يبقى n فردي. ∎"}, {"en": "Marking note: the marks are for naming contraposition, writing the contrapositive correctly, the definition n = 2k, and closing with the equivalence. Skipping the last line loses a mark even when the algebra is right.", "ar": "ملاحظة تصحيح: الدرجات على إنك تسمّي الـ contraposition، و تكتب العكس النقيض صح، و تستخدم n = 2k، و تقفل بالتكافؤ. لو سبت السطر الأخير بتخسر درجة حتى لو الجبر صح."}]}]}], "mcqs": [{"n": 1, "topic": "Logic & proofs", "q": {"en": "Let S(x) be “x is a student”, C(y) be “y is a course”, and T(x, y) be “x has taken y”. Which expression represents: “There is a student who has taken every course offered”?", "ar": "خلي S(x) معناها «x طالب»، و C(y) معناها «y كورس»، و T(x, y) معناها «x خد y». إيه التعبير اللي بيمثل: «فيه طالب خد كل الكورسات»؟"}, "opts": [{"en": "∃x (S(x) ∧ ∀y (C(y) → T(x, y)))", "ar": ""}, {"en": "∃x (S(x) → ∀y (C(y) → T(x, y)))", "ar": ""}, {"en": "∀x (S(x) ∧ ∃y (C(y) ∧ T(x, y)))", "ar": ""}, {"en": "∃x ∀y (S(x) ∧ T(x, y))", "ar": ""}], "ans": 0, "why": {"en": "“There is” gives ∃, and the object must stay a student, so S(x) is joined with ∧ (not →). “Every course” gives ∀ with →. Option B uses → for the student, which is true for anything that is not a student.", "ar": "«فيه» بتدي ∃، و لازم اللي بنتكلم عنه يفضل طالب، ف بنوصل S(x) بـ ∧ مش →. و «كل كورس» بتدي ∀ مع →. الاختيار ب حاطط → مكان ∧، وده معناه إن أي حاجة مش طالب تبقى الجملة صحيحة، وده غلط."}}, {"n": 2, "topic": "Logic & proofs", "q": {"en": "Which statement is logically equivalent to ¬∃x ∀y (P(x) ∨ P(y))?", "ar": "أنهي جملة مكافئة منطقياً لـ ¬∃x ∀y (P(x) ∨ P(y))؟"}, "opts": [{"en": "∀x ∃y (¬P(x) ∨ ¬P(y))", "ar": ""}, {"en": "∀x ∃y (¬P(x) ∧ ¬P(y))", "ar": ""}, {"en": "∃x ∀y (¬P(x) ∧ ¬P(y))", "ar": ""}, {"en": "∀x ∀y (¬P(x) ∧ ¬P(y))", "ar": ""}], "ans": 1, "why": {"en": "Push the negation in: ¬∃ becomes ∀, ¬∀ becomes ∃, and by De Morgan the ∨ turns into ∧ while each part is negated.", "ar": "بنُدخّل النفي لجوه: ¬∃ بتبقى ∀، و ¬∀ بتبقى ∃، و بقانون دي مورجان الـ ∨ بتقلب ∧ و كل جزء بياخد نفي."}}, {"n": 3, "topic": "Logic & proofs", "q": {"en": "Which rule of inference gives the conclusion q ∨ r from the premises p ∨ q and ¬p ∨ r?", "ar": "أنهي قاعدة استنتاج بتوصلنا لـ q ∨ r من المقدمتين p ∨ q و ¬p ∨ r؟"}, "opts": [{"en": "Disjunctive Syllogism", "ar": "القياس الانفصالي"}, {"en": "Hypothetical Syllogism", "ar": "القياس الشرطي"}, {"en": "Resolution", "ar": "الـ Resolution"}, {"en": "Modus Ponens", "ar": "مودس بونينز"}], "ans": 2, "why": {"en": "Resolution: (p ∨ q) and (¬p ∨ r) cancel p and ¬p and give q ∨ r.", "ar": "قاعدة الـ Resolution: (p ∨ q) مع (¬p ∨ r) بيلغوا p و ¬p و يطلعوا q ∨ r."}}, {"n": 4, "topic": "Logic & proofs", "q": {"en": "From ∀x (P(x) → Q(x)) and ¬Q(a), which rules give ¬P(a)?", "ar": "من ∀x (P(x) → Q(x)) و ¬Q(a)، أنهي قاعدتين بيدونا ¬P(a)؟"}, "opts": [{"en": "Universal Instantiation, then Modus Tollens", "ar": "Universal Instantiation و بعدها Modus Tollens"}, {"en": "Universal Generalization, then Modus Ponens", "ar": "Universal Generalization و بعدها Modus Ponens"}, {"en": "Existential Instantiation, then Modus Ponens", "ar": "Existential Instantiation و بعدها Modus Ponens"}, {"en": "Universal Instantiation, then Modus Ponens", "ar": "Universal Instantiation و بعدها Modus Ponens"}], "ans": 0, "why": {"en": "Universal Instantiation gives P(a) → Q(a). With ¬Q(a), Modus Tollens gives ¬P(a).", "ar": "Universal Instantiation بتدي P(a) → Q(a). و مع ¬Q(a) تبقى Modus Tollens و تطلع ¬P(a)."}}, {"n": 5, "topic": "Logic & proofs", "q": {"en": "What valid conclusion follows from (p ∧ q) → r and ¬r?", "ar": "إيه الاستنتاج الصحيح من (p ∧ q) → r و ¬r؟"}, "opts": [{"en": "¬p", "ar": ""}, {"en": "¬q", "ar": ""}, {"en": "¬p ∧ ¬q", "ar": ""}, {"en": "¬p ∨ ¬q", "ar": ""}], "ans": 3, "why": {"en": "Modus Tollens gives ¬(p ∧ q), and De Morgan turns it into ¬p ∨ ¬q. You cannot know which one is false, so ¬p alone, ¬q alone and ¬p ∧ ¬q are all too strong.", "ar": "Modus Tollens بتدي ¬(p ∧ q)، و دي مورجان بيحولها لـ ¬p ∨ ¬q. مش معروف أنهي واحد الغلط، ف ¬p لوحدها أو ¬q لوحدها أو ¬p ∧ ¬q كلهم أقوى من اللازم."}}, {"n": 6, "topic": "Logic & proofs", "q": {"en": "“If the butler committed the crime, then he was in the mansion at midnight. The butler was not in the mansion at midnight. Therefore the butler did not commit the crime.” Which rule is used?", "ar": "«لو البُتلر عمل الجريمة يبقى كان في القصر الساعة ١٢. البُتلر مكانش في القصر الساعة ١٢. يبقى معملش الجريمة.» دي أنهي قاعدة؟"}, "opts": [{"en": "Modus Ponens", "ar": "مودس بونينز"}, {"en": "Modus Tollens", "ar": "مودس تولينز"}, {"en": "Disjunctive Syllogism", "ar": "القياس الانفصالي"}, {"en": "Hypothetical Syllogism", "ar": "القياس الشرطي"}], "ans": 1, "why": {"en": "The form is p → q with ¬q, giving ¬p. That is Modus Tollens.", "ar": "الشكل p → q مع ¬q و النتيجة ¬p، و دي Modus Tollens."}}, {"n": 7, "topic": "Logic & proofs", "q": {"en": "To prove “for all integers n, if n² is odd then n is odd” by contraposition, what is the correct first assumption?", "ar": "لإثبات «لكل عدد صحيح n، لو n² فردي يبقى n فردي» بالـ contraposition، إيه الفرض الأول الصح؟"}, "opts": [{"en": "Assume n is odd", "ar": "نفرض إن n فردي"}, {"en": "Assume n² is even", "ar": "نفرض إن n² زوجي"}, {"en": "Assume n is even", "ar": "نفرض إن n زوجي"}, {"en": "Assume n is odd and n² is even", "ar": "نفرض إن n فردي و n² زوجي"}], "ans": 2, "why": {"en": "The contrapositive of p → q is ¬q → ¬p. Here q is “n is odd”, so you start by assuming n is even and prove n² is even.", "ar": "الـ contrapositive لـ p → q هو ¬q → ¬p. هنا q هي «n فردي»، ف بتبدأ بفرض إن n زوجي و تثبت إن n² زوجي."}}, {"n": 8, "topic": "Logic & proofs", "q": {"en": "C(x) means “x is a car” and F(x) means “x is fast”. Which symbolizes “Only fast vehicles are cars”?", "ar": "C(x) معناها «x عربية» و F(x) معناها «x سريعة». أنهي تعبير بيمثل «العربيات بس هي السريعة»؟"}, "opts": [{"en": "∀x (C(x) → F(x))", "ar": ""}, {"en": "∀x (F(x) → C(x))", "ar": ""}, {"en": "∀x (C(x) ↔ F(x))", "ar": ""}, {"en": "∃x (C(x) ∧ F(x))", "ar": ""}], "ans": 0, "why": {"en": "“Only F are C” means every car is fast: if it is a car then it is fast. Option B says the opposite (every fast thing is a car).", "ar": "«العربيات بس» معناها كل عربية سريعة: لو عربية يبقى سريعة. الاختيار ب بيقول العكس (كل حاجة سريعة عربية)."}}, {"n": 9, "topic": "Logic & proofs", "q": {"en": "D(x) means “x is a doctor” and H(x) means “x works in a hospital”. What is the symbolic form of “Not all doctors work in hospitals”?", "ar": "D(x) معناها «x دكتور» و H(x) معناها «x بيشتغل في مستشفى». إيه الشكل الرمزي لـ «مش كل الدكاترة بيشتغلوا في مستشفيات»؟"}, "opts": [{"en": "∀x (D(x) → ¬H(x))", "ar": ""}, {"en": "∃x (D(x) ∧ ¬H(x))", "ar": ""}, {"en": "¬∀x (D(x) → H(x))", "ar": ""}, {"en": "Both B and C", "ar": "ب و ج الاتنين"}], "ans": 3, "why": {"en": "B is the negation of C pushed inside: ¬∀ gives ∃, and ¬(D → H) gives D ∧ ¬H. The two are equivalent, so both are correct.", "ar": "ب هي نفس ج بعد ما ندخل النفي لجوه: ¬∀ بتبقى ∃، و ¬(D → H) بتبقى D ∧ ¬H. الاتنين متكافئين، ف الاتنين صح."}}, {"n": 10, "topic": "Sets", "q": {"en": "Which of these statements is true?", "ar": "أنهي عبارة من دول صحيحة؟"}, "opts": [{"en": "∅ ∈ {0}", "ar": ""}, {"en": "{0} ⊂ ∅", "ar": ""}, {"en": "∅ ⊂ {0}", "ar": ""}, {"en": "{x} ∈ {x}", "ar": ""}], "ans": 2, "why": {"en": "∅ has no elements, so it is not an element of {0}. Nothing is a proper subset of ∅. ∅ ⊆ {0} and ∅ ≠ {0}, so ∅ ⊂ {0} is true. The only element of {x} is x, not {x}.", "ar": "∅ ملهاش عناصر ف مش عنصر في {0}. و مفيش حاجة مجموعة جزئية حقيقية من ∅. ∅ ⊆ {0} و ∅ ≠ {0} يبقى ∅ ⊂ {0} صح. و العنصر الوحيد في {x} هو x مش {x}."}}, {"n": 11, "topic": "Sets", "q": {"en": "A = {a, b, c}, B = {x, y}, C = {0, 1}. How many elements are in A × B × C?", "ar": "A = {a, b, c}، B = {x, y}، C = {0, 1}. عدد عناصر A × B × C كام؟"}, "opts": [{"en": "6", "ar": ""}, {"en": "8", "ar": ""}, {"en": "12", "ar": ""}, {"en": "27", "ar": ""}], "ans": 2, "why": {"en": "|A × B × C| = |A| · |B| · |C| = 3 · 2 · 2 = 12. Every choice of one element from each set gives one triple.", "ar": "|A × B × C| = |A| · |B| · |C| = 3 · 2 · 2 = 12. كل اختيار لعنصر من كل مجموعة بيدي ثلاثي واحد."}}, {"n": 12, "topic": "Sets", "q": {"en": "What is the cardinality of {∅, {∅}, {∅, {∅}}}?", "ar": "إيه عدد عناصر {∅, {∅}, {∅, {∅}}}؟"}, "opts": [{"en": "0", "ar": ""}, {"en": "1", "ar": ""}, {"en": "2", "ar": ""}, {"en": "3", "ar": ""}], "ans": 3, "why": {"en": "The set has three elements: ∅, {∅} and {∅, {∅}}. Each nested set counts as one element, whatever is inside it.", "ar": "المجموعة فيها تلات عناصر: ∅ و {∅} و {∅, {∅}}. كل مجموعة جواها بتتحسب عنصر واحد، مهما كان اللي جواها."}}, {"n": 13, "topic": "Sets", "q": {"en": "A = {1, 2, 3, 4, 5} and B = {0, 2, 4, 6}. Which set is A − B?", "ar": "A = {1, 2, 3, 4, 5} و B = {0, 2, 4, 6}. أنهي مجموعة هي A − B؟"}, "opts": [{"en": "{1, 3, 5}", "ar": ""}, {"en": "{0, 6}", "ar": ""}, {"en": "{1, 3, 5, 0, 6}", "ar": ""}, {"en": "{2, 4}", "ar": ""}], "ans": 0, "why": {"en": "A − B keeps the elements of A that are not in B: 2 and 4 go, so {1, 3, 5}.", "ar": "A − B بتاخد عناصر A اللي مش في B: 2 و 4 بيشيلوا، ف تفضل {1, 3, 5}."}}, {"n": 14, "topic": "Functions", "q": {"en": "Which of these functions from ℝ to ℝ is a bijection?", "ar": "أنهي دالة من ℝ لـ ℝ تعتبر bijection؟"}, "opts": [{"en": "f(x) = −3x + 4", "ar": ""}, {"en": "f(x) = −3x² + 7", "ar": ""}, {"en": "f(x) = x²", "ar": ""}, {"en": "f(x) = |x|", "ar": ""}], "ans": 0, "why": {"en": "One-to-one: f(x₁) = f(x₂) ⇒ −3x₁ + 4 = −3x₂ + 4 ⇒ x₁ = x₂. Onto: y = −3x + 4 ⇒ x = (4 − y)/3, which is real for every y. So it is a bijection.", "ar": "One-to-one: من f(x₁) = f(x₂) نوصل لـ x₁ = x₂. و Onto: من y = −3x + 4 نطلع x = (4 − y)/3 و دي حقيقية لأي y. يبقى bijection."}}, {"n": 15, "topic": "Functions", "q": {"en": "f(x) = −3x² + 7 from ℝ to ℝ is:", "ar": "الدالة f(x) = −3x² + 7 من ℝ لـ ℝ تكون:"}, "opts": [{"en": "injective but not surjective", "ar": "injective بس مش surjective"}, {"en": "surjective but not injective", "ar": "surjective بس مش injective"}, {"en": "neither injective nor surjective", "ar": "لا دي و لا دي"}, {"en": "a bijection", "ar": "bijection"}], "ans": 2, "why": {"en": "x₁² = x₂² gives x₁ = ±x₂, so f(2) = f(−2) and it is not injective. y = −3x² + 7 ⇒ x² = (7 − y)/3 needs y ≤ 7, so no real x gives y > 7 and it is not surjective.", "ar": "من x₁² = x₂² نطلع x₁ = ±x₂، يعني f(2) = f(−2) و مش injective. و عشان x² = (7 − y)/3 لازم y ≤ 7، ف مفيش x حقيقي بيدي y > 7 و مش surjective."}}, {"n": 16, "topic": "Functions", "q": {"en": "f(x) = ⌊x²/3⌋ and S = {−2, −1, 0, 1, 2, 3}. What is f(S)?", "ar": "f(x) = ⌊x²/3⌋ و S = {−2, −1, 0, 1, 2, 3}. إيه f(S)؟"}, "opts": [{"en": "{0, 1, 3}", "ar": ""}, {"en": "{0, 1, 2, 3}", "ar": ""}, {"en": "{1, 3}", "ar": ""}, {"en": "{0, 1}", "ar": ""}], "ans": 0, "why": {"en": "x = −2 gives ⌊4/3⌋ = 1; −1 gives ⌊1/3⌋ = 0; 0 and 1 give 0; 2 gives 1; 3 gives 3. So f(S) = {0, 1, 3}.", "ar": "x = −2 بتدي ⌊4/3⌋ = 1، و −1 بتدي ⌊1/3⌋ = 0، و 0 و 1 بيدوا 0، و 2 بتدي 1، و 3 بتدي 3. يبقى f(S) = {0, 1, 3}."}}, {"n": 17, "topic": "Functions", "q": {"en": "f(x) = x² + 1 and g(x) = x + 2, both from ℝ to ℝ. Find (f ∘ g)(x).", "ar": "f(x) = x² + 1 و g(x) = x + 2، الاتنين من ℝ لـ ℝ. إيه (f ∘ g)(x)؟"}, "opts": [{"en": "x² + 4x + 5", "ar": ""}, {"en": "x² + 3", "ar": ""}, {"en": "x² + 4x + 4", "ar": ""}, {"en": "x² + 5", "ar": ""}], "ans": 0, "why": {"en": "(f ∘ g)(x) = f(g(x)) = f(x + 2) = (x + 2)² + 1 = x² + 4x + 5. Note (g ∘ f)(x) = x² + 3, which is different.", "ar": "(f ∘ g)(x) = f(g(x)) = f(x + 2) = (x + 2)² + 1 = x² + 4x + 5. خد بالك إن (g ∘ f)(x) = x² + 3 و دي حاجة تانية."}}, {"n": 18, "topic": "Functions", "q": {"en": "Which function from ℤ to ℤ is injective but not surjective?", "ar": "أنهي دالة من ℤ لـ ℤ تكون injective بس مش surjective؟"}, "opts": [{"en": "f(x) = 2x", "ar": ""}, {"en": "f(x) = x − 1", "ar": ""}, {"en": "f(x) = x²", "ar": ""}, {"en": "f(x) = |x|", "ar": ""}], "ans": 0, "why": {"en": "2x is injective, and no odd integer is ever reached, so it is not surjective. x − 1 is a bijection. x² and |x| are not injective (f(2) = f(−2)).", "ar": "2x injective، و مفيش عدد فردي بيطلع منها، ف مش surjective. أما x − 1 فهي bijection. و x² و |x| مش injective لأن f(2) = f(−2)."}}, {"n": 19, "topic": "Sequences & sums", "q": {"en": "aₙ = −2aₙ₋₁ with a₀ = −1. Which list gives the first six terms?", "ar": "aₙ = −2aₙ₋₁ و a₀ = −1. أنهي قائمة فيها أول ست حدود؟"}, "opts": [{"en": "−1, 2, −4, 8, −16, 32", "ar": ""}, {"en": "−1, −2, −4, −8, −16, −32", "ar": ""}, {"en": "−1, 2, 4, −8, 16, −32", "ar": ""}, {"en": "1, −2, 4, −8, 16, −32", "ar": ""}], "ans": 0, "why": {"en": "a₁ = −2(−1) = 2, a₂ = −2(2) = −4, a₃ = 8, a₄ = −16, a₅ = 32. The sign flips each step.", "ar": "a₁ = −2(−1) = 2، و a₂ = −2(2) = −4، و a₃ = 8، و a₄ = −16، و a₅ = 32. الإشارة بتتقلب كل خطوة."}}, {"n": 20, "topic": "Sequences & sums", "q": {"en": "3, 6, 11, 18, 27, 38, 51, … Which formula generates the list, and what are the next three terms?", "ar": "3, 6, 11, 18, 27, 38, 51, … إيه الصيغة اللي بتولد القائمة، و إيه التلات حدود اللي بعدها؟"}, "opts": [{"en": "aₙ = n² + 2; next 123, 146, 171", "ar": "aₙ = n² + 2؛ بعدها 123, 146, 171"}, {"en": "aₙ = n² + 2; next 102, 123, 146", "ar": "aₙ = n² + 2؛ بعدها 102, 123, 146"}, {"en": "aₙ = 2n + 1; next 39, 41, 43", "ar": "aₙ = 2n + 1؛ بعدها 39, 41, 43"}, {"en": "aₙ = n² + 1; next 122, 145, 170", "ar": "aₙ = n² + 1؛ بعدها 122, 145, 170"}], "ans": 0, "why": {"en": "The differences are 3, 5, 7, 9, … so aₙ = n² + 2 with n ≥ 1 (1 + 2 = 3, 4 + 2 = 6, 9 + 2 = 11). The list stops at 102 = 10² + 2, so the next three are 11² + 2 = 123, 12² + 2 = 146, 13² + 2 = 171.", "ar": "الفرق بين الحدود 3, 5, 7, 9, … ف الصيغة aₙ = n² + 2 و n ≥ 1. القائمة واقفة عند 102 = 10² + 2، يبقى اللي بعدها 123 و 146 و 171."}}, {"n": 21, "topic": "Sequences & sums", "q": {"en": "Compute the double sum ∑ (i = 0 to 3) ∑ (j = 0 to 2) (3i + 2j).", "ar": "احسب المجموع المزدوج ∑ (i = 0 لـ 3) ∑ (j = 0 لـ 2) (3i + 2j)."}, "opts": [{"en": "78", "ar": ""}, {"en": "60", "ar": ""}, {"en": "96", "ar": ""}, {"en": "54", "ar": ""}], "ans": 0, "why": {"en": "Inner sum: ∑ (j = 0 to 2) (3i + 2j) = 3i + (3i + 2) + (3i + 4) = 9i + 6. Then ∑ (i = 0 to 3) (9i + 6) = 6 + 15 + 24 + 33 = 78.", "ar": "المجموع الداخلي: 3i + (3i + 2) + (3i + 4) = 9i + 6. و بعدين 6 + 15 + 24 + 33 = 78."}}, {"n": 22, "topic": "Sequences & sums", "q": {"en": "7, 11, 15, 19, 23, … Which rule generates the list, and what are the next three terms?", "ar": "7, 11, 15, 19, 23, … إيه القاعدة اللي بتولد القائمة، و إيه التلات حدود اللي بعدها؟"}, "opts": [{"en": "aₙ = 4n + 3; next 27, 31, 35", "ar": "aₙ = 4n + 3؛ بعدها 27, 31, 35"}, {"en": "aₙ = 4n + 3; next 47, 51, 55", "ar": "aₙ = 4n + 3؛ بعدها 47, 51, 55"}, {"en": "aₙ = 3n + 4; next 22, 25, 28", "ar": "aₙ = 3n + 4؛ بعدها 22, 25, 28"}, {"en": "aₙ = 4n − 1; next 23, 27, 31", "ar": "aₙ = 4n − 1؛ بعدها 23, 27, 31"}], "ans": 0, "why": {"en": "The common difference is 4, and a₁ = 4(1) + 3 = 7, so aₙ = 4n + 3 with n ≥ 1. The last term shown is 23 = 4(5) + 3, so the next three are 4(6) + 3 = 27, 31 and 35.", "ar": "الفرق الثابت 4، و a₁ = 4 + 3 = 7، يبقى aₙ = 4n + 3. آخر حد ظاهر 23 = 4(5) + 3، فاللي بعده 27 و 31 و 35."}}, {"n": 23, "topic": "Matrices & Boolean ops", "q": {"en": "A = [[1, 1], [0, 1]] and B = [[0, 1], [1, 0]]. Find the Boolean product A ⊙ B.", "ar": "A = [[1, 1], [0, 1]] و B = [[0, 1], [1, 0]]. احسب الضرب البوليني A ⊙ B."}, "opts": [{"en": "[[1, 1], [1, 0]]", "ar": ""}, {"en": "[[0, 1], [0, 0]]", "ar": ""}, {"en": "[[1, 0], [0, 1]]", "ar": ""}, {"en": "[[0, 0], [0, 0]]", "ar": ""}], "ans": 0, "why": {"en": "Entry (i, j) = (row i of A AND column j of B) OR-ed together: (1,1): (1∧0)∨(1∧1) = 1; (1,2): (1∧1)∨(1∧0) = 1; (2,1): (0∧0)∨(1∧1) = 1; (2,2): (0∧1)∨(1∧0) = 0.", "ar": "كل خانة = (صف i من A ∧ عمود j من B) و بعدين OR: الخانة (1,1) = (1∧0)∨(1∧1) = 1، و (1,2) = 1، و (2,1) = 1، و (2,2) = (0∧1)∨(1∧0) = 0."}}, {"n": 24, "topic": "Matrices & Boolean ops", "q": {"en": "A relation R on {1, 2, 3} has the matrix M_R = [[1, 1, 0], [1, 1, 0], [0, 0, 1]]. Which properties does R have?", "ar": "علاقة R على {1, 2, 3} مصفوفتها M_R = [[1, 1, 0], [1, 1, 0], [0, 0, 1]]. أنهي خصائص عندها؟"}, "opts": [{"en": "reflexive and symmetric, but not antisymmetric", "ar": "reflexive و symmetric بس مش antisymmetric"}, {"en": "reflexive and antisymmetric, but not symmetric", "ar": "reflexive و antisymmetric بس مش symmetric"}, {"en": "symmetric and antisymmetric", "ar": "symmetric و antisymmetric"}, {"en": "irreflexive", "ar": "irreflexive"}], "ans": 0, "why": {"en": "Every diagonal entry is 1, so R is reflexive. The matrix equals its transpose, so R is symmetric. But (1, 2) and (2, 1) are both in R while 1 ≠ 2, so R is not antisymmetric.", "ar": "كل عناصر القطر = 1 يبقى reflexive. و المصفوفة زي منقولها (transpose) يبقى symmetric. بس (1, 2) و (2, 1) الاتنين في R و 1 ≠ 2، يبقى مش antisymmetric."}}, {"n": 25, "topic": "Relations", "q": {"en": "Let A = {0, 1, 2} and B = {a, b}. Which of these is a relation from A to B?", "ar": "A = {0, 1, 2} و B = {a, b}. أنهي واحدة علاقة من A لـ B؟"}, "opts": [{"en": "{(0, a), (1, a), (2, b)}", "ar": ""}, {"en": "{(a, 0), (b, 1)}", "ar": ""}, {"en": "{(0, 0), (1, 1)}", "ar": ""}, {"en": "{(0, a), (b, 2)}", "ar": ""}], "ans": 0, "why": {"en": "A relation from A to B is a subset of A × B, so the first element of every pair comes from A and the second from B. Only option A does that.", "ar": "العلاقة من A لـ B هي مجموعة جزئية من A × B، يعني أول عنصر في كل زوج من A و التاني من B. مفيش غير أ اللي بيعمل كده."}}, {"n": 26, "topic": "Relations", "q": {"en": "On A = {1, 2, 3, 4}, R = {(a, b) | a divides b}. Which ordered pair belongs to R?", "ar": "على A = {1, 2, 3, 4}، R = {(a, b) | a بيقسم b}. أنهي زوج مرتب في R؟"}, "opts": [{"en": "(2, 4)", "ar": ""}, {"en": "(4, 2)", "ar": ""}, {"en": "(3, 4)", "ar": ""}, {"en": "(4, 3)", "ar": ""}], "ans": 0, "why": {"en": "2 divides 4, so (2, 4) ∈ R. But 4 does not divide 2, 3 does not divide 4 and 4 does not divide 3.", "ar": "2 بيقسم 4 يبقى (2, 4) ∈ R. لكن 4 مش بيقسم 2، و 3 مش بيقسم 4، و 4 مش بيقسم 3."}}, {"n": 27, "topic": "Relations", "q": {"en": "How many relations are there on a set with 3 elements?", "ar": "كام علاقة ممكن تكون على مجموعة فيها 3 عناصر؟"}, "opts": [{"en": "8", "ar": ""}, {"en": "9", "ar": ""}, {"en": "512", "ar": ""}, {"en": "64", "ar": ""}], "ans": 2, "why": {"en": "A relation on A is a subset of A × A. Here |A × A| = 3² = 9, so the number of subsets is 2⁹ = 512.", "ar": "العلاقة على A هي مجموعة جزئية من A × A. هنا |A × A| = 9، ف عدد المجموعات الجزئية = 2⁹ = 512."}}, {"n": 28, "topic": "Relations", "q": {"en": "Which of these relations on {1, 2, 3} is irreflexive?", "ar": "أنهي علاقة على {1, 2, 3} تكون irreflexive؟"}, "opts": [{"en": "{(1, 2), (2, 3), (3, 1)}", "ar": ""}, {"en": "{(1, 1), (2, 2), (3, 3)}", "ar": ""}, {"en": "{(1, 1), (1, 2)}", "ar": ""}, {"en": "{(1, 2), (2, 2)}", "ar": ""}], "ans": 0, "why": {"en": "R is irreflexive when (a, a) ∉ R for every element a ∈ A. Only option A has no pair (a, a).", "ar": "R تكون irreflexive لما (a, a) ∉ R لكل عنصر a. مفيش غير أ اللي مفيهاش أي زوج (a, a)."}}, {"n": 29, "topic": "Relations", "q": {"en": "R = {(1, 1), (1, 2), (2, 1), (2, 2), (3, 3)} on {1, 2, 3}. Which statement is correct?", "ar": "R = {(1, 1), (1, 2), (2, 1), (2, 2), (3, 3)} على {1, 2, 3}. أنهي عبارة صحيحة؟"}, "opts": [{"en": "symmetric and antisymmetric", "ar": "symmetric و antisymmetric"}, {"en": "symmetric but not antisymmetric", "ar": "symmetric بس مش antisymmetric"}, {"en": "antisymmetric but not symmetric", "ar": "antisymmetric بس مش symmetric"}, {"en": "neither symmetric nor antisymmetric", "ar": "لا دي و لا دي"}], "ans": 1, "why": {"en": "Every pair has its reverse in R, so R is symmetric. But (1, 2) and (2, 1) are both in R with 1 ≠ 2, which breaks antisymmetry.", "ar": "كل زوج ليه عكسه في R يبقى symmetric. بس (1, 2) و (2, 1) الاتنين في R و 1 ≠ 2، و ده بيكسر الـ antisymmetry."}}, {"n": 30, "topic": "Relations", "q": {"en": "Which of these relations on {1, 2, 3, 4} is transitive?", "ar": "أنهي علاقة على {1, 2, 3, 4} تكون transitive؟"}, "opts": [{"en": "{(1, 2), (2, 1)}", "ar": ""}, {"en": "{(1, 2), (2, 3), (1, 3)}", "ar": ""}, {"en": "{(1, 3), (3, 4), (1, 4), (4, 1)}", "ar": ""}, {"en": "{(2, 3), (3, 1)}", "ar": ""}], "ans": 1, "why": {"en": "In B, the only chain is (1, 2) then (2, 3), and (1, 3) is present. A needs (1, 1) and (2, 2), C needs (1, 1) from (1, 4) and (4, 1), D needs (2, 1).", "ar": "في ب السلسلة الوحيدة (1, 2) بعدها (2, 3) و (1, 3) موجود. أما أ محتاجة (1, 1) و (2, 2)، و ج محتاجة (1, 1) من (1, 4) و (4, 1)، و د محتاجة (2, 1)."}}, {"n": 31, "topic": "Relations", "q": {"en": "The relation R = {(a, b) | a divides b} on the positive integers is:", "ar": "العلاقة R = {(a, b) | a بيقسم b} على الأعداد الصحيحة الموجبة تكون:"}, "opts": [{"en": "reflexive, antisymmetric and transitive", "ar": "reflexive و antisymmetric و transitive"}, {"en": "symmetric", "ar": "symmetric"}, {"en": "irreflexive", "ar": "irreflexive"}, {"en": "an equivalence relation", "ar": "علاقة تكافؤ"}], "ans": 0, "why": {"en": "a | a, so it is reflexive. If a | b and b | a then a = b, so it is antisymmetric. If b = ak and c = bl then c = a(kl), so it is transitive. It is not symmetric (1 | 2 but 2 ∤ 1), so it is not an equivalence relation.", "ar": "a | a يبقى reflexive. و لو a | b و b | a يبقى a = b ف antisymmetric. و لو b = ak و c = bl يبقى c = a(kl) ف transitive. بس مش symmetric (1 | 2 لكن 2 ∤ 1)، ف مش علاقة تكافؤ."}}, {"n": 32, "topic": "Relations", "q": {"en": "R = {(1, 2), (1, 3), (2, 3), (2, 4), (3, 1)} and S = {(2, 1), (3, 1), (3, 2), (4, 2)}. Find S ∘ R.", "ar": "R = {(1, 2), (1, 3), (2, 3), (2, 4), (3, 1)} و S = {(2, 1), (3, 1), (3, 2), (4, 2)}. احسب S ∘ R."}, "opts": [{"en": "{(1, 1), (1, 2), (2, 1), (2, 2)}", "ar": ""}, {"en": "{(1, 2), (2, 3), (3, 1)}", "ar": ""}, {"en": "{(2, 1), (3, 1), (3, 2), (4, 2)}", "ar": ""}, {"en": "{(1, 1), (2, 2), (3, 1)}", "ar": ""}], "ans": 0, "why": {"en": "Follow the arrows a → b in R then b → c in S: (1, 2) then (2, 1) gives (1, 1); (1, 3) gives (1, 1) and (1, 2); (2, 3) gives (2, 1) and (2, 2); (2, 4) gives (2, 2); (3, 1) gives nothing.", "ar": "اتبع السهم a → b في R و بعدها b → c في S: (1, 2) مع (2, 1) تدي (1, 1)؛ و (1, 3) تدي (1, 1) و (1, 2)؛ و (2, 3) تدي (2, 1) و (2, 2)؛ و (2, 4) تدي (2, 2)؛ و (3, 1) مش بتدي حاجة."}}, {"n": 33, "topic": "Relations", "q": {"en": "R = {(1, 1), (2, 1), (3, 2), (4, 3)} on {1, 2, 3, 4}. Find R².", "ar": "R = {(1, 1), (2, 1), (3, 2), (4, 3)} على {1, 2, 3, 4}. احسب R²."}, "opts": [{"en": "{(1, 1), (2, 1), (3, 1), (4, 2)}", "ar": ""}, {"en": "{(1, 1), (2, 1), (3, 2), (4, 3)}", "ar": ""}, {"en": "{(1, 1), (2, 1), (3, 1), (4, 1)}", "ar": ""}, {"en": "{(1, 1), (3, 1), (4, 1)}", "ar": ""}], "ans": 0, "why": {"en": "R² = R ∘ R, so follow two arrows: (3, 2) then (2, 1) gives (3, 1); (4, 3) then (3, 2) gives (4, 2); (2, 1) then (1, 1) gives (2, 1); (1, 1) gives (1, 1).", "ar": "R² = R ∘ R، يعني سهمين ورا بعض: (3, 2) بعدها (2, 1) تدي (3, 1)؛ و (4, 3) بعدها (3, 2) تدي (4, 2)؛ و (2, 1) بعدها (1, 1) تدي (2, 1)؛ و (1, 1) تدي (1, 1)."}}, {"n": 34, "topic": "Relations", "q": {"en": "A = {1, 2, 3}, B = {1, 2}, and (a, b) ∈ R exactly when a > b. Which matrix is M_R, with the rows in the order 1, 2, 3 and the columns in the order 1, 2?", "ar": "A = {1, 2, 3}، B = {1, 2}، و (a, b) ∈ R لما a > b. أنهي مصفوفة هي M_R، و الصفوف بترتيب 1, 2, 3 و الأعمدة بترتيب 1, 2؟"}, "opts": [{"en": "[[0, 0], [1, 0], [1, 1]]", "ar": ""}, {"en": "[[1, 0], [0, 1], [1, 1]]", "ar": ""}, {"en": "[[0, 1], [0, 1], [1, 0]]", "ar": ""}, {"en": "[[1, 1], [1, 0], [0, 0]]", "ar": ""}], "ans": 0, "why": {"en": "R = {(2, 1), (3, 1), (3, 2)}, and mᵢⱼ = 1 exactly when (i, j) ∈ R. So row 1 is all zeros, row 2 has a 1 in column 1, row 3 has 1s in both columns.", "ar": "R = {(2, 1), (3, 1), (3, 2)}، و mᵢⱼ = 1 لما (i, j) ∈ R. ف الصف الأول كله أصفار، و التاني فيه 1 في العمود الأول، و التالت فيه 1 في العمودين."}}, {"n": 35, "topic": "Relations", "q": {"en": "The directed graph of a relation R on {1, 2, 3, 4} has the edges 1→3, 1→4, 2→1, 2→2, 3→3, 4→2. Which ordered pairs are in R?", "ar": "الرسم الموجّه لعلاقة R على {1, 2, 3, 4} فيه الأسهم 1→3، 1→4، 2→1، 2→2، 3→3، 4→2. أنهي أزواج مرتبة في R؟"}, "opts": [{"en": "{(1, 3), (1, 4), (2, 1), (2, 2), (3, 3), (4, 2)}", "ar": ""}, {"en": "{(1, 3), (1, 4), (2, 1), (3, 3), (4, 2)}", "ar": ""}, {"en": "{(3, 1), (4, 1), (1, 2), (2, 2), (3, 3), (2, 4)}", "ar": ""}, {"en": "{(1, 3), (4, 1), (1, 2), (2, 3)}", "ar": ""}], "ans": 0, "why": {"en": "Each edge u → v gives the pair (u, v), and a loop u → u gives (u, u). Every edge in the list becomes one pair, including the loop 2→2.", "ar": "كل سهم u → v بيدي الزوج (u, v)، و الحلقة u → u بتدي (u, u). كل سهم في القائمة بيبقى زوج، بما فيهم الحلقة 2→2."}}, {"n": 36, "topic": "Relations", "q": {"en": "R = {(1, 1), (1, 2), (2, 1), (3, 2)} on {1, 2, 3}. What is the reflexive closure of R?", "ar": "R = {(1, 1), (1, 2), (2, 1), (3, 2)} على {1, 2, 3}. إيه الـ reflexive closure بتاعة R؟"}, "opts": [{"en": "{(1, 1), (1, 2), (2, 1), (2, 2), (3, 2), (3, 3)}", "ar": ""}, {"en": "{(1, 1), (2, 2), (3, 3)}", "ar": ""}, {"en": "{(1, 1), (1, 2), (2, 1), (3, 2), (2, 3)}", "ar": ""}, {"en": "{(1, 1), (1, 2), (2, 1), (2, 2), (3, 3)}", "ar": ""}], "ans": 0, "why": {"en": "The reflexive closure is R ∪ {(a, a) | a ∈ A}. R already has (1, 1), so add (2, 2) and (3, 3) and keep every pair of R, including (3, 2).", "ar": "الـ reflexive closure هي R ∪ {(a, a) | a ∈ A}. R فيها (1, 1) أصلاً، فنضيف (2, 2) و (3, 3) و نسيب كل أزواج R زي ما هي، بما فيها (3, 2)."}}, {"n": 37, "topic": "Relations", "q": {"en": "What is the symmetric closure of R = {(a, b) | a > b} on the positive integers?", "ar": "إيه الـ symmetric closure لـ R = {(a, b) | a > b} على الأعداد الصحيحة الموجبة؟"}, "opts": [{"en": "{(a, b) | a ≠ b}", "ar": ""}, {"en": "{(a, b) | a ≥ b}", "ar": ""}, {"en": "{(a, b) | a > b}", "ar": ""}, {"en": "ℤ⁺ × ℤ⁺", "ar": ""}], "ans": 0, "why": {"en": "Add every (b, a) for a > b. Together with the original pairs this is every pair with a ≠ b, in both directions.", "ar": "بنضيف كل (b, a) لكل a > b. مع الأزواج الأصلية يبقى عندنا كل زوج فيه a ≠ b، في الاتجاهين."}}, {"n": 38, "topic": "Relations", "q": {"en": "M_R is the zero–one matrix of a relation R on a set with n elements. Which matrix is the zero–one matrix of the transitive closure R*?", "ar": "M_R هي مصفوفة الصفر و الواحد لعلاقة R على مجموعة فيها n عنصر. أنهي مصفوفة بتاعت الـ transitive closure R*؟"}, "opts": [{"en": "M_R ∨ M_R[2] ∨ M_R[3] ∨ ⋯ ∨ M_R[n]", "ar": ""}, {"en": "M_R ⊙ M_R", "ar": ""}, {"en": "M_R ∨ Iₙ", "ar": ""}, {"en": "M_R ∧ M_R[2]", "ar": ""}], "ans": 0, "why": {"en": "R* holds the pairs joined by a path of length at least one, and no shortest path in a set of n elements needs more than n edges, so OR the Boolean powers from 1 up to n. M_R ∨ Iₙ is the reflexive closure, not the transitive one.", "ar": "R* فيها الأزواج اللي بينها مسار طوله 1 على الأقل، و مفيش أقصر مسار في مجموعة n عنصر محتاج أكتر من n سهم، ف بنعمل OR للقوى البولينية من 1 لـ n. أما M_R ∨ Iₙ فهي reflexive closure مش transitive."}}, {"n": 39, "topic": "Relations", "q": {"en": "Which relation on the set of real numbers is an equivalence relation?", "ar": "أنهي علاقة على الأعداد الحقيقية تعتبر علاقة تكافؤ؟"}, "opts": [{"en": "R = {(a, b) | a − b is an integer}", "ar": "R = {(a, b) | a − b عدد صحيح}"}, {"en": "R = {(a, b) | a > b}", "ar": "R = {(a, b) | a > b}"}, {"en": "R = {(a, b) | a = b + 1}", "ar": "R = {(a, b) | a = b + 1}"}, {"en": "R = {(a, b) | a · b = 1}", "ar": "R = {(a, b) | a · b = 1}"}], "ans": 0, "why": {"en": "Reflexive: a − a = 0 is an integer. Symmetric: if a − b is an integer then b − a = −(a − b) is too. Transitive: (a − b) + (b − c) = a − c is an integer. The others fail: a > b is not symmetric, a = b + 1 is not reflexive, and a · a = 1 fails for a ≠ ±1.", "ar": "Reflexive: a − a = 0 صحيح. Symmetric: لو a − b صحيح يبقى b − a = −(a − b) صحيح. Transitive: (a − b) + (b − c) = a − c صحيح. الباقي بيفشل: a > b مش symmetric، و a = b + 1 مش reflexive، و a · a = 1 مش صح لأي a غير ±1."}}, {"n": 40, "topic": "Relations", "q": {"en": "R = {(a, b) | a ≡ b (mod 4)} on the integers. How many distinct equivalence classes does R have?", "ar": "R = {(a, b) | a ≡ b (mod 4)} على الأعداد الصحيحة. كام فئة تكافؤ مختلفة للعلاقة دي؟"}, "opts": [{"en": "4", "ar": ""}, {"en": "2", "ar": ""}, {"en": "3", "ar": ""}, {"en": "Infinitely many", "ar": "عدد لا نهائي"}], "ans": 0, "why": {"en": "Each integer leaves one of the remainders 0, 1, 2, 3 when divided by 4, and two integers are related exactly when they leave the same remainder. So the classes are [0], [1], [2], [3]: four of them.", "ar": "كل عدد صحيح بيسيب باقي واحد من 0, 1, 2, 3 عند القسمة على 4، و عددين مرتبطين لو باقيهم واحد. ف الفئات هي [0] و [1] و [2] و [3]: أربعة."}}]};
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const LET = ['A', 'B', 'C', 'D'];
+const KEY = 'ds-final-mock-v1';
+const P1 = 30 * 60, P2 = 90 * 60, MARK = 0.9;
+
+/* ---------- state ---------- */
+let S = { stage: 'brief', answers: Array(40).fill(null), p1Left: P1, p2Left: P2, submitted: false, started: 0 };
+try { const raw = localStorage.getItem(KEY); if (raw) { const o = JSON.parse(raw); if (o && Array.isArray(o.answers) && o.answers.length === 40) S = Object.assign(S, o); } } catch (e) { }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
+
+/* ---------- theme + language ---------- */
+function applyTheme(t) { document.documentElement.dataset.theme = t; $('#themeBtn').textContent = t === 'dark' ? '\u263C' : '\u263E'; }
+applyTheme(localStorage.getItem('ds-mock-theme') || 'dark');
+$('#themeBtn').addEventListener('click', () => {
+  const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('ds-mock-theme', t); applyTheme(t);
+});
+function applyLang(l) {
+  document.documentElement.dataset.lang = l;
+  $$('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+  localStorage.setItem('ds-mock-lang', l);
+}
+applyLang(localStorage.getItem('ds-mock-lang') || 'both');
+$$('.seg button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+
+/* ---------- render essays ---------- */
+function renderEssays() {
+  const host = $('#essays');
+  host.innerHTML = DATA.essays.map((e, i) => `
+    <article class="essay">
+      <div class="essay-h">
+        <div><div class="t">Question ${i + 1} · ${esc(e.topic)}</div></div>
+        <div class="m">${e.marks} marks</div>
+      </div>
+      <div class="en" style="font-size:14.5px;line-height:23px">${esc(e.stem.en)}</div>
+      <div class="ar" style="margin-top:6px">${esc(e.stem.ar)}</div>
+      ${e.parts.map(p => `
+        <div class="part">
+          <div class="part-h"><span class="l">${esc(p.label)}</span><span class="mk">${p.marks} ${p.marks === 1 ? 'mark' : 'marks'}</span></div>
+          <div class="en" style="font-size:14px;line-height:22px">${esc(p.q.en)}</div>
+          <div class="ar">${esc(p.q.ar)}</div>
+          <div class="btn-row" style="margin-top:10px">
+            <button class="btn btn-sm" type="button" data-sol="${i}-${p.label}">Show model answer</button>
+          </div>
+          <div class="sol" id="sol-${i}-${p.label}">
+            <div class="sol-h">Model answer · ${esc(p.label)}</div>
+            ${p.model.map((m, k) => `
+              <div class="step"><span class="sn">${k + 1}</span><div class="sc">
+                <div class="en" style="white-space:pre-wrap">${esc(m.en)}</div>
+                <div class="ar" style="white-space:pre-wrap">${esc(m.ar)}</div>
+              </div></div>`).join('')}
+          </div>
+        </div>`).join('')}
+    </article>`).join('');
+  $$('[data-sol]').forEach(b => b.addEventListener('click', () => {
+    const box = document.getElementById('sol-' + b.dataset.sol);
+    const open = box.classList.toggle('open');
+    b.textContent = open ? 'Hide model answer' : 'Show model answer';
+  }));
+}
+
+/* ---------- render mcq ---------- */
+function renderMcq() {
+  const host = $('#mcqList');
+  host.innerHTML = DATA.mcqs.map((q, i) => `
+    <article class="q" id="q-${i + 1}">
+      <div class="qh">
+        <span class="qn">${String(i + 1).padStart(2, '0')}</span>
+        <span class="qt"><span class="en">${esc(q.q.en)}</span>${q.q.ar ? `<span class="ar">${esc(q.q.ar)}</span>` : ''}</span>
+        <span class="qmeta">${esc(q.topic)}</span>
+      </div>
+      ${q.opts.map((o, k) => `
+        <button class="opt" type="button" data-q="${i}" data-k="${k}" aria-pressed="${S.answers[i] === k}">
+          <span class="k">${LET[k]}</span>
+          <span><span class="en">${esc(o.en)}</span>${o.ar ? `<span class="ar">${esc(o.ar)}</span>` : ''}</span>
+        </button>`).join('')}
+      <div class="why hide" id="why-${i}"></div>
+    </article>`).join('');
+  host.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => pick(+b.dataset.q, +b.dataset.k)));
+  renderSheets();
+}
+
+/* ---------- answer sheet ---------- */
+function rowHtml(i) {
+  const a = S.answers[i];
+  const st = S.submitted ? (a === null ? '' : (a === DATA.mcqs[i].ans ? 'ok' : 'no')) : '';
+  return `<div class="brow ${st}" data-row="${i}">
+    <span class="n" role="button" tabindex="0" data-jump="${i}">${i + 1}</span>
+    ${LET.map((l, k) => `<button class="bub" type="button" data-q="${i}" data-k="${k}" aria-pressed="${a === k}" aria-label="Question ${i + 1} ${l}">${l}</button>`).join('')}
+  </div>`;
+}
+function renderSheets() {
+  const html = DATA.mcqs.map((_, i) => rowHtml(i)).join('');
+  ['#sheetBody', '#sheetBody2'].forEach(sel => { const el = $(sel); if (el) el.innerHTML = html; });
+  bindSheet();
+  const done = S.answers.filter(a => a !== null).length;
+  const marks = (S.answers.filter((a, i) => a !== null && a === DATA.mcqs[i].ans).length * MARK).toFixed(1);
+  ['#sheetPill', '#sheetPill2'].forEach(sel => { const el = $(sel); if (el) el.textContent = done + ' / 40'; });
+  const c = $('#sheetCount'); if (c) c.textContent = done + '/40';
+  const m = $('#sheetMarks'); if (m) m.textContent = S.submitted ? marks + ' / 36' : '0.0 / 36';
+}
+function bindSheet() {
+  $$('.bub').forEach(b => b.addEventListener('click', () => pick(+b.dataset.q, +b.dataset.k, true)));
+  $$('[data-jump]').forEach(n => {
+    const go = () => {
+      if (S.stage !== 'p2') return;
+      const q = document.getElementById('q-' + (+n.dataset.jump + 1));
+      if (q) q.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const dlg = $('#sheetDlg'); if (dlg.open) dlg.close();
+    };
+    n.addEventListener('click', go);
+    n.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+}
+function pick(qi, k, fromSheet) {
+  if (S.submitted || S.stage !== 'p2') return;
+  S.answers[qi] = S.answers[qi] === k ? null : k;
+  save();
+  const card = document.getElementById('q-' + (qi + 1));
+  card.querySelectorAll('.opt').forEach(o => o.setAttribute('aria-pressed', String(+o.dataset.k === S.answers[qi])));
+  renderSheets();
+}
+
+/* ---------- timers ---------- */
+let tick = null, deadline = 0;
+function fmt(s) { s = Math.max(0, Math.round(s)); const m = Math.floor(s / 60), r = s % 60; return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0'); }
+function startTimer(seconds) {
+  clearInterval(tick);
+  deadline = Date.now() + seconds * 1000;
+  const paint = () => {
+    const left = (deadline - Date.now()) / 1000;
+    const el = $('#timer'), v = $('#timerVal');
+    v.textContent = fmt(left);
+    el.classList.toggle('warn', left <= 300 && left > 60);
+    el.classList.toggle('danger', left <= 60);
+    if (S.stage === 'p1') { S.p1Left = Math.max(0, Math.round(left)); }
+    if (S.stage === 'p2') { S.p2Left = Math.max(0, Math.round(left)); }
+    if (left <= 0) {
+      clearInterval(tick);
+      if (S.stage === 'p2') submit(true);
+      else { $('#timerLbl').textContent = 'Time'; $('#hudSub').textContent = 'Essay time is over. Compare with the model answers, then start Part 2.'; }
+    }
+  };
+  paint(); tick = setInterval(paint, 500);
+}
+
+/* ---------- stage machine ---------- */
+function showStage(st) {
+  S.stage = st; save();
+  $('#brief').classList.toggle('hide', st !== 'brief');
+  $('#exam').style.display = st === 'p1' || st === 'p2' ? 'block' : 'none';
+  $('#part1').classList.toggle('hide', st !== 'p1');
+  $('#part2').classList.toggle('hide', st !== 'p2');
+  $('#results').classList.toggle('hide', st !== 'done');
+  if (st === 'p1') {
+    $('#hudTitle').textContent = 'Part 1 · Essay';
+    $('#hudSub').textContent = '2 questions · 24 marks · 30 minutes';
+    $('#timerLbl').textContent = 'Left';
+    startTimer(S.p1Left);
+  }
+  if (st === 'p2') {
+    $('#hudTitle').textContent = 'Part 2 · MCQ';
+    $('#hudSub').textContent = '40 questions · 0.9 each · 36 marks · 90 minutes';
+    $('#timerLbl').textContent = 'Left';
+    startTimer(S.p2Left);
+  }
+  if (st === 'brief' || st === 'done') { clearInterval(tick); }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+$('#startBtn').addEventListener('click', () => { S.p1Left = P1; save(); showStage('p1'); });
+$('#resumeBtn').addEventListener('click', () => showStage(S.stage === 'brief' ? 'p1' : S.stage));
+$('#toPart2').addEventListener('click', () => showStage('p2'));
+$('#backBrief').addEventListener('click', () => showStage('brief'));
+$('#againBtn').addEventListener('click', () => {
+  S = { stage: 'brief', answers: Array(40).fill(null), p1Left: P1, p2Left: P2, submitted: false, started: 0 };
+  save(); renderMcq(); showStage('brief');
+});
+$('#resetBtn').addEventListener('click', () => {
+  if (!confirm('Clear the saved attempt on this device?')) return;
+  localStorage.removeItem(KEY);
+  S = { stage: 'brief', answers: Array(40).fill(null), p1Left: P1, p2Left: P2, submitted: false, started: 0 };
+  renderMcq(); showStage('brief');
+});
+
+/* ---------- submit + marking ---------- */
+function submit(auto) {
+  if (S.submitted) return;
+  if (!auto) {
+    const blank = S.answers.filter(a => a === null).length;
+    if (blank && !confirm(blank + ' question(s) are still blank. Submit anyway?')) return;
+  }
+  S.submitted = true; S.stage = 'done'; save(); clearInterval(tick);
+  mark();
+  showStage('done');
+}
+$('#submitBtn').addEventListener('click', () => submit(false));
+$('#submitBtn2').addEventListener('click', () => submit(false));
+$('#submitBtn3').addEventListener('click', () => { const d = $('#sheetDlg'); if (d.open) d.close(); submit(false); });
+
+function mark() {
+  const M = DATA.mcqs;
+  let right = 0, wrong = 0, blank = 0;
+  const topics = {};
+  M.forEach((q, i) => {
+    const a = S.answers[i];
+    const t = topics[q.topic] || (topics[q.topic] = { right: 0, n: 0 });
+    t.n++;
+    if (a === null) blank++;
+    else if (a === q.ans) { right++; t.right++; }
+    else wrong++;
+    // paint the question card
+    const card = document.getElementById('q-' + (i + 1));
+    if (card) {
+      card.querySelectorAll('.opt').forEach(o => {
+        const k = +o.dataset.k;
+        o.setAttribute('aria-pressed', String(a === k));
+        o.classList.toggle('correct', k === q.ans);
+        o.classList.toggle('wrong', a === k && k !== q.ans);
+      });
+      const why = document.getElementById('why-' + i);
+      why.classList.remove('hide');
+      why.innerHTML = `<div class="tag">Why · ${esc(q.topic)}</div>
+        <div class="en">${esc(q.why.en)}</div>
+        ${q.why.ar ? `<div class="ar">${esc(q.why.ar)}</div>` : ''}`;
+    }
+  });
+  const marks = (right * MARK);
+  $('#scoreNum').textContent = marks.toFixed(1);
+  $('#scoreLine').textContent = `${right} correct · ${wrong} wrong · ${blank} left blank · ${(marks / 36 * 100).toFixed(0)}% of the MCQ part`;
+  const pct = marks / 36 * 100;
+  const bar = $('#scoreBar'); bar.style.width = Math.max(2, pct) + '%';
+  bar.parentElement.className = 'tbar' + (pct < 50 ? ' low' : pct < 70 ? ' mid' : '');
+
+  const tb = $('#topicTable tbody');
+  tb.innerHTML = Object.keys(topics).map(name => {
+    const t = topics[name], p = t.right / t.n * 100;
+    return `<tr><td>${esc(name)}</td><td class="num">${t.right}/${t.n}</td><td class="num">${(t.right * MARK).toFixed(1)} / ${(t.n * MARK).toFixed(1)}</td>
+      <td><div style="display:flex;align-items:center;gap:8px"><div class="tbar ${p < 50 ? 'low' : p < 70 ? 'mid' : ''}" style="flex:1"><i style="width:${Math.max(2, p)}%"></i></div><span class="num" style="font-size:12px;min-width:34px">${p.toFixed(0)}%</span></div></td></tr>`;
+  }).join('');
+
+  $('#review').innerHTML = M.map((q, i) => {
+    const a = S.answers[i];
+    const st = a === null ? 'skip' : (a === q.ans ? 'ok' : 'no');
+    const label = a === null ? 'Blank' : (a === q.ans ? 'Correct' : 'Wrong');
+    return `<div class="rev-q">
+      <div class="rev-h"><span class="qn">${String(i + 1).padStart(2, '0')}</span><span class="chip ${st}">${label}</span><span class="qmeta">${esc(q.topic)}</span></div>
+      <div class="en" style="font-size:14px;line-height:22px">${esc(q.q.en)}</div>
+      ${q.q.ar ? `<div class="ar">${esc(q.q.ar)}</div>` : ''}
+      <div style="margin-top:8px;font-size:13.5px">
+        <div><b>Answer:</b> ${LET[q.ans]} · <span class="en">${esc(q.opts[q.ans].en)}</span></div>
+        ${a !== null && a !== q.ans ? `<div style="color:var(--bad)"><b>You picked:</b> ${LET[a]} · ${esc(q.opts[a].en)}</div>` : ''}
+      </div>
+      <div class="why" style="border-top:1px dashed var(--line);margin-top:8px">
+        <div class="en">${esc(q.why.en)}</div>
+        ${q.why.ar ? `<div class="ar">${esc(q.why.ar)}</div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+  renderSheets();
+}
+
+/* ---------- sheet dialog ---------- */
+$('#sheetOpen').addEventListener('click', () => { renderSheets(); $('#sheetDlg').showModal(); });
+$('#sheetClose').addEventListener('click', () => $('#sheetDlg').close());
+
+/* ---------- boot ---------- */
+renderEssays();
+renderMcq();
+if (S.stage === 'p1' || S.stage === 'p2') { $('#resumeBtn').style.display = 'inline-flex'; }
+if (S.submitted) { mark(); showStage('done'); }
+
+</script>
+</body>
+</html>
