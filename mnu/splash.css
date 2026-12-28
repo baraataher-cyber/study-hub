@@ -4,7 +4,6 @@
   pointer-events:none;opacity:1;transition:opacity .28s ease}
 .splash.out{opacity:0}
 .splash-in{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
-  transform:translateY(min(9.5vh,90px));
   opacity:0;animation:splashIn .26s ease forwards}
 .splash-lock{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:14px}
 .splash-figure{display:block;flex:0 0 auto;height:156px;width:auto}
