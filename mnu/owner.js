@@ -199,6 +199,38 @@
     const empty = el('empty'); empty.hidden = !!matches.length;
     empty.textContent = !fetchedAt ? (loading ? 'بنحمّل بيانات الطلاب…' : 'اضغط تحديث عشان تحمّل البيانات.') : q.length ? 'مفيش طالب مطابق للبحث ده.' : filter === 'latest' ? 'مفيش حسابات جديدة في آخر 7 أيام.' : 'مفيش حسابات مسجّلة في مركز الدراسة لسه.';
   }
+
+  /* Visits are written by visit.js on every page. Only the owner may read them,
+     so these counts are four small count queries, not a scan of the records. */
+  let visitStats = null;
+  async function loadVisits(api, db) {
+    try {
+      const col = api.collection(db, 'mnuVisits'), vcol = api.collection(db, 'mnuVisitors');
+      const midnight = new Date(); midnight.setHours(0, 0, 0, 0);
+      const weekAgo = new Date(midnight.getTime() - 6 * 864e5);
+      const count = q => api.getCountFromServer(q).then(s => s.data().count).catch(() => null);
+      const [total, today, week, visitors, visitorsToday] = await Promise.all([
+        count(col),
+        count(api.query(col, api.where('ts', '>=', midnight))),
+        count(api.query(col, api.where('ts', '>=', weekAgo))),
+        count(vcol),
+        count(api.query(vcol, api.where('first', '>=', midnight)))
+      ]);
+      visitStats = { total, today, week, visitors, visitorsToday };
+      paintVisits();
+    } catch (_) {}
+  }
+  function paintVisits() {
+    const p = el('visits');
+    if (!p) return;
+    const v = visitStats;
+    if (!v) { p.hidden = true; return; }
+    const f = n => n == null ? '—' : number.format(n);
+    p.textContent = 'الزيارات · النهاردة ' + f(v.today) + ' · آخر 7 أيام ' + f(v.week)
+      + ' · الإجمالي ' + f(v.total) + ' · الزوار ' + f(v.visitors) + ' (' + f(v.visitorsToday) + ' النهاردة)';
+    p.hidden = false;
+  }
+
   async function refresh() {
     if (!uid || uid !== ownerUid() || loading) return;
     startLive();
@@ -230,6 +262,7 @@
         const v = doc.data() || {};
         xpById[doc.id] = { xp: Math.max(0, +v.xp || 0) };
       });
+      loadVisits(api, db);
       fetchedAt = Date.now();
       if (el('notice') && el('notice').classList.contains('ow-error')) notice('');
     } catch (_) {

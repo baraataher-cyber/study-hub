@@ -801,4 +801,5 @@ function save(){try{localStorage.setItem('discrete-v7-answers',JSON.stringify([.
 document.addEventListener('click',function(ev){var b=ev.target.closest('button.opt');if(b)answer(b.closest('.ex'),+b.dataset.i,false)});
 try{setLang(localStorage.getItem('discrete-v7-mode')||'ar');var data=JSON.parse(localStorage.getItem('discrete-v7-answers')||'[]');document.querySelectorAll('.ex').forEach(function(c,i){var d=data[i];if(d&&d.first!==undefined){c.dataset.first=d.first;answer(c,+d.picked,true)}})}catch(e){setLang('ar')}
 </script><script src="../../notice.js?v=3" defer></script>
+<script src="/study-hub/visit.js?v=1" defer></script>
 </body></html>
