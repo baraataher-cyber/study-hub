@@ -38,6 +38,12 @@ h1{font-size:1.5rem;margin:0 0 6px;line-height:1.5}
   border:1px solid var(--line);background:var(--card);color:var(--ink);
   border-radius:999px;padding:6px 14px;font-size:.85rem;cursor:pointer;font-family:inherit;
 }
+/* the toggle is the hub's icon pair, not a word: same glyph, size and stroke */
+.themeBtn.icon-tg{width:40px;height:40px;padding:0;display:grid;place-items:center}
+.themeBtn.icon-tg svg{display:block;width:15px;height:15px}
+.themeBtn.icon-tg .ic-sun{display:none}
+html[data-theme="dark"] .themeBtn.icon-tg .ic-moon{display:none}
+html[data-theme="dark"] .themeBtn.icon-tg .ic-sun{display:block}
 nav.tabs{
   position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);
   padding:8px 10px;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;
@@ -143,7 +149,7 @@ td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 <h1><span class="ltr">OOP</span> في <span class="ltr">C++</span>: من الـ <span class="ltr">Structs</span> لحد الـ <span class="ltr">Polymorphism</span></h1>
 <p class="sub" data-bil="ar" dir="rtl" lang="ar">مراجعة واحدة مبنية على محاضراتك من 1 لـ 11 وبرامج السكشن من 1 لـ 22. الشرح بالمصري، والكود إنجليزي، وكل كود هنا متجمّع وشغّال فعلاً والناتج اللي تحته هو ناتج التشغيل الحقيقي.</p>
 </div>
-<button class="themeBtn" id="themeBtn" type="button">الوضع الليلي</button>
+<button class="themeBtn icon-tg" id="themeBtn" type="button" aria-label="الوضع الليلي"><svg class="ic-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="ic-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></button>
 </div>
 </div></header>
 <nav class="tabs" id="nav">
@@ -2724,17 +2730,17 @@ result:    t[0]=10, t[1]=25, t[2]=30</div>
   var savedTheme = localStorage.getItem('oopTheme');
   if (savedTheme === 'dark') {
     document.documentElement.setAttribute('data-theme','dark');
-    themeBtn.textContent = 'الوضع النهاري';
+    themeBtn.setAttribute('aria-label', 'الوضع النهاري');
   }
   themeBtn.addEventListener('click', function(){
     var dark = document.documentElement.getAttribute('data-theme') === 'dark';
     if (dark) {
       document.documentElement.removeAttribute('data-theme');
-      themeBtn.textContent = 'الوضع الليلي';
+      themeBtn.setAttribute('aria-label', 'الوضع الليلي');
       localStorage.setItem('oopTheme','light');
     } else {
       document.documentElement.setAttribute('data-theme','dark');
-      themeBtn.textContent = 'الوضع النهاري';
+      themeBtn.setAttribute('aria-label', 'الوضع النهاري');
       localStorage.setItem('oopTheme','dark');
     }
   });
