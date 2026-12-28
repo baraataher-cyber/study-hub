@@ -1520,8 +1520,6 @@ html[data-theme="dark"] .mark.quiet.on .box{color:#141812}
 /* brand art: the wordmark in the header, the mascot beside the greeting.
    Two files, one per theme, so neither has a background of its own. */
 .brand-logo{display:flex;align-items:center}
-.brand-logo img{display:block;height:32px;width:auto}
-.brand-logo .bl-d{display:none}
-html[data-theme="dark"] .brand-logo .bl-l{display:none}
-html[data-theme="dark"] .brand-logo .bl-d{display:block}
-@media (max-width:639px){.brand-logo img{height:26px}}
+.brand-wm{display:block;height:34px;width:auto;color:#2F4A3C}
+html[data-theme="dark"] .brand-wm{color:#F6F2E7}
+@media (max-width:639px){.brand-wm{height:27px}}
