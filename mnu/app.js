@@ -75,7 +75,7 @@
   /* The practical page names the extra overriding lecture «11ب», so every label
      here says the same. A row keeps its own number, letter included. */
   function numText(n, ar) { var s = String(n); return ar ? s.replace(/b$/i, "\u0628") : s; }
-  /* the Dafour mark itself lives in mark.js, one source for every page */
+  /* the Dafoor mark itself lives in mark.js, one source for every page */
   function markSVG(onGreen) { return window.MNU_MARK_SVG(onGreen); }
   /* what a file really is, and whether tapping it opens or downloads it */
   var FILE_KINDS = { pdf:["ملف PDF","PDF",0], html:["صفحة","page",0], htm:["صفحة","page",0],
@@ -305,15 +305,15 @@
   }
 
   var CRUMBS = {
-    home: [{ t: { en: "DAFOUR", ar: "دافور" } }],
-    web: [{ t: { en: "DAFOUR", ar: "دافور" } }, { t: { en: "Programming 2 · Web", ar: "برمجة 2 · ويب" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }],
-    concepts: [{ t: { en: "DAFOUR", ar: "دافور" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "HTML & CSS", ar: "HTML & CSS" } }],
-    exams: [{ t: { en: "DAFOUR", ar: "دافور" } }, { t: { en: "Exam schedule", ar: "جدول الامتحانات" } }],
-    models: [{ t: { en: "DAFOUR", ar: "دافور" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "Exam models", ar: "موديلات الامتحان" } }],
-    lab: [{ t: { en: "DAFOUR", ar: "دافور" } }, { t: { en: "Try code", ar: "جرّب كود" } }],
-    board: [{ t: { en: "DAFOUR", ar: "دافور" } }, { t: { en: "Progress", ar: "التقدّم" } }]
-    ,ideas: [{ t: { en: "DAFOUR", ar: "دافور" } }, { t: { en: "Suggestions", ar: "اقتراحات" } }]
-    ,quiz: [{ t: { en: "DAFOUR", ar: "دافور" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "Revision quiz", ar: "مراجعة" } }]
+    home: [{ t: { en: "DAFOOR", ar: "دافور" } }],
+    web: [{ t: { en: "DAFOOR", ar: "دافور" } }, { t: { en: "Programming 2 · Web", ar: "برمجة 2 · ويب" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }],
+    concepts: [{ t: { en: "DAFOOR", ar: "دافور" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "HTML & CSS", ar: "HTML & CSS" } }],
+    exams: [{ t: { en: "DAFOOR", ar: "دافور" } }, { t: { en: "Exam schedule", ar: "جدول الامتحانات" } }],
+    models: [{ t: { en: "DAFOOR", ar: "دافور" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "Exam models", ar: "موديلات الامتحان" } }],
+    lab: [{ t: { en: "DAFOOR", ar: "دافور" } }, { t: { en: "Try code", ar: "جرّب كود" } }],
+    board: [{ t: { en: "DAFOOR", ar: "دافور" } }, { t: { en: "Progress", ar: "التقدّم" } }]
+    ,ideas: [{ t: { en: "DAFOOR", ar: "دافور" } }, { t: { en: "Suggestions", ar: "اقتراحات" } }]
+    ,quiz: [{ t: { en: "DAFOOR", ar: "دافور" } }, { t: { en: "Web practical", ar: "برمجة الويب العملي" } }, { t: { en: "Revision quiz", ar: "مراجعة" } }]
   };
   function signedIn() { return !!(window.MNUAUTH && window.MNUAUTH.user && window.MNUAUTH.user()); }
   /* The owner area link exists only for the owner's account. No one else gets a
@@ -2042,7 +2042,7 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
   var CHAT_API = "https://mnu-chat.baraataher.workers.dev/";
   function chatContext(q) {
     var ar = L() === "ar", lines = [];
-    lines.push("Site: دافور Study Hub (DAFOUR). Faculty of Computer Science and Artificial Intelligence, Minya National University.");
+    lines.push("Site: دافور Study Hub (DAFOOR). Faculty of Computer Science and Artificial Intelligence, Minya National University.");
     var nx = nextExam(ar);
     if (nx) {
       var cm = nx.committee;
@@ -2564,7 +2564,7 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
     w.innerHTML =
       '<div class="wel-card" role="dialog" aria-modal="true" aria-labelledby="welTitle">' +
         '<button class="wel-x" id="welClose" aria-label="' + (ar ? "إغلاق" : "Close") + '">&times;</button>' +
-        '<div class="wel-mark"><span lang="ar">دافور</span><span lang="en">DAFOUR</span></div>' +
+        '<div class="wel-mark"><span lang="ar">دافور</span><span lang="en">DAFOOR</span></div>' +
         '<div class="wel-kicker">' + (ar ? "تقدّمك بيتحفظ" : "SAVE YOUR PROGRESS") + "</div>" +
         '<h2 id="welTitle">' + (ar ? "سجّل دخولك عشان تقدّمك يفضل معاك" : "Sign in so your progress stays with you") + "</h2>" +
         '<p class="wel-sub">' + (ar ? "تقدّمك بيتحفظ على حسابك، وتلاقيه على أي جهاز تفتح منه." : "Your progress saves to your account, so it is there on any device you open.") + "</p>" +

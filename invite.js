@@ -79,7 +79,7 @@
     },
     en: {
       sub: "Study centre · open to everyone",
-      title: "Send Dafour to your classmates",
+      title: "Send Dafoor to your classmates",
       body: "Anyone with the link can open the lectures and files straight away, no account needed. There is no reward and no points for sharing - the link itself is the help.",
       wa: "Send on WhatsApp",
       copy: "Copy the link",
@@ -87,7 +87,7 @@
       later: "Later",
       toast: "Copied - send it to a classmate who needs it",
       close: "Close",
-      waMsg: "This is Dafour, our class study hub - every subject and lecture file in one place, open to read without an account:\n"
+      waMsg: "This is Dafoor, our class study hub - every subject and lecture file in one place, open to read without an account:\n"
     }
   };
 
