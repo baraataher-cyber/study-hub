@@ -572,6 +572,13 @@ html[data-theme="light"] .ed-status{background:#1E2024}
 .lang-tab{font-family:inherit;font-size:11px;padding:var(--s1) var(--s3);border:1px solid var(--line);border-radius:999px;background:var(--card2);color:var(--muted);cursor:pointer}
 .lang-tab:hover{color:var(--ink);border-color:var(--muted)}
 .lang-tab.on{background:var(--green);border-color:var(--green);color:var(--card)}
+/* the language row in the lab is the one control a phone student hits first:
+   thumb-sized, and it scrolls sideways instead of stacking two rows of 27px pills */
+@media (max-width:639px){
+  .lang-tabs{gap:var(--s1);overflow-x:auto;scrollbar-width:none;padding-bottom:var(--s1)}
+  .lang-tabs::-webkit-scrollbar{display:none}
+  .lang-tab{flex:0 0 auto;min-height:44px;padding:0 var(--s3);font-size:12px}
+}
 .out{border:1px solid var(--line);border-radius:var(--r);background:var(--card2);padding:var(--s3) var(--s3);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;min-height:96px}
 .out.tall{min-height:424px}
 .out-note{color:var(--faint);font-family:inherit;font-size:11px}
