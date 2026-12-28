@@ -2784,9 +2784,16 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
   setTimeout(bootWelcome, 500);
 
   /* ---------- boot ---------- */
+  /* Old names for the same screens. The bottom bar writes lab/board, but links
+     and bookmarks in the wild still say code/progress (and the shelf page used
+     to be its own screen), and a hash nobody knows must never quietly fall back
+     to the home page: it lands on the screen it was always meant to open. */
+  var ROUTE_ALIAS = { code: "lab", try: "lab", playground: "lab", progress: "board", xp: "board", shelf: "subjects", materials: "subjects" };
   function routeFromHash() {
-    var h = (location.hash || "#/home").replace(/^#\/?/, "");
-    return h || "home";
+    var h = (location.hash || "#/home").replace(/^#\/?/, "") || "home";
+    var base = h.split("/")[0];
+    if (ROUTE_ALIAS[base]) h = ROUTE_ALIAS[base] + h.slice(base.length);
+    return h;
   }
   try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
   window.addEventListener("hashchange", function () { st.route = routeFromHash(); render(); });
