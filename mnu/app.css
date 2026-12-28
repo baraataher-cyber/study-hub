@@ -929,6 +929,9 @@ html[dir="rtl"] .arw{transform:scaleX(-1)}
 .subj-row .sr-main b{font-size:13.5px;font-weight:600;color:var(--ink);line-height:19px}
 .subj-row .sr-main i{font-style:normal;font-size:11.5px;color:var(--muted);line-height:16px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .subj-row .sr-tag{display:inline-block;font-size:10.5px;line-height:16px;padding:0 7px;border-radius:999px;background:var(--gsoft);border:0;color:var(--green);white-space:nowrap;vertical-align:1px}
+/* the nearest exam is the one tag that is filled, so the shelf answers «which is
+   closest» before anything is read: the others stay quiet on the soft green */
+.subj-row .sr-tag-near{background:var(--green);color:var(--paper);font-weight:700}
 .subj-row .sr-pct{font-size:11.5px;color:var(--muted);min-width:38px;text-align:center;flex:0 0 auto;font-variant-numeric:tabular-nums}
 .subj-row .sr-pct.done{color:var(--green);font-weight:600}
 .subj-row .chev{flex:0 0 auto;color:var(--faint)}

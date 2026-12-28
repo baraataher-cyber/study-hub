@@ -751,8 +751,12 @@
     function block(title, meta, cards, face) {
       return '<div class="section-head"><h2>' + (face ? '<img class="sh-i" src="faces/' + face + '.png?v=2" alt="">' : "") + title + '</h2><span class="meta">' + meta + '</span></div><div class="list-surface home-sec">' + cards + "</div>";
     }
-    var soonIds = {};
-    upcomingExams().forEach(function (x) { if (x.when - Date.now() < 7 * 864e5) soonIds[x.sid] = true; });
+    /* 1 = the subject whose exam is nearest; the rest are 2. The shelf colours the
+       tag by that rank, so the closest exam reads first without opening anything. */
+    var soonIds = {}, soonRank = 0;
+    upcomingExams().filter(function (x) { return x.when - Date.now() < 7 * 864e5; })
+      .sort(function (a, b) { return a.when - b.when; })
+      .forEach(function (x) { if (!soonIds[x.sid]) soonIds[x.sid] = ++soonRank; });
     /* two subjects open with the same letter («البرمجة الكائنية» and «برمجة 2»):
        the first keeps it, the next takes the letter of its own last word, so a
        badge still points at one subject only */
@@ -778,7 +782,7 @@
         '<span class="sr-mk" aria-hidden="true">' + (MARKS[s.id] || "?") + "</span>" +
         '<span class="sr-main"><b>' + T(s.name) + "</b><i>" + count(n.l, "lec", ar) + " · " + (n.sec ? count(n.sec, "sec", ar) + " · " : "") +
           (fin ? (ar ? "خلصت كلها" : "all done") : (ar ? "خلصت " + digits(d) + " من " + digits(tot) : digits(d) + " of " + digits(tot) + " done")) +
-          (soonIds[s.id] ? ' <span class="sr-tag">' + (ar ? "امتحان قريب" : "exam soon") + "</span>" : "") + "</i></span>" +
+          (soonIds[s.id] ? ' <span class="sr-tag' + (soonIds[s.id] === 1 ? " sr-tag-near" : "") + '">' + (ar ? "امتحان قريب" : "exam soon") + "</span>" : "") + "</i></span>" +
         '<span class="sr-pct' + (fin ? " done" : "") + '"><bdi dir="ltr">' + digits(pct) + "%</bdi></span>" +
         '<span class="chev">' + I.chev + "</span></button>";
     }).join("");
