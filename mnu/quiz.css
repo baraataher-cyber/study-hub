@@ -64,6 +64,6 @@
 
 /* the character, once, at the score */
 .qz-score-t{display:flex;align-items:center;justify-content:center;gap:var(--s2)}
-.qz-face{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:0 0 40px}
+.qz-face{width:40px;height:40px;object-fit:contain;flex:0 0 40px}
 
 .qz-face-s{width:32px;height:32px;flex:0 0 32px;margin-inline-end:8px;vertical-align:-8px}

@@ -234,7 +234,7 @@
   /* The face beside the greeting is the page's one piece of branding, so it is
      there on every visit rather than only on the first one. */
   function waveOnce() {
-    return '<img class="h-face" src="faces/wave.png" alt="" width="34" height="34">';
+    return '<img class="h-face" src="faces/wave.png?v=2" alt="" width="34" height="34">';
   }
   function modelsDone() { var d = st.done; return (d.m8.every(Boolean) ? 1 : 0) + (d.m9.every(Boolean) ? 1 : 0); }
 
@@ -747,7 +747,7 @@
 
   function homeSections(ar) {
     function block(title, meta, cards, face) {
-      return '<div class="section-head"><h2>' + (face ? '<img class="sh-i" src="faces/' + face + '.png" alt="">' : "") + title + '</h2><span class="meta">' + meta + '</span></div><div class="list-surface home-sec">' + cards + "</div>";
+      return '<div class="section-head"><h2>' + (face ? '<img class="sh-i" src="faces/' + face + '.png?v=2" alt="">' : "") + title + '</h2><span class="meta">' + meta + '</span></div><div class="list-surface home-sec">' + cards + "</div>";
     }
     var soonIds = {};
     upcomingExams().forEach(function (x) { if (x.when - Date.now() < 7 * 864e5) soonIds[x.sid] = true; });
@@ -1538,7 +1538,7 @@
   function subjTip(s, ar) {
     var tp = SUBJ_TIPS[s.id];
     if (!tp || !ar) return "";
-    return '<div class="card subj-tip"><img class="subj-face" src="faces/' + tp.face + '.png" alt="" width="30" height="30"><p>' + tp.ar + "</p></div>";
+    return '<div class="card subj-tip"><img class="subj-face" src="faces/' + tp.face + '.png?v=2" alt="" width="30" height="30"><p>' + tp.ar + "</p></div>";
   }
 
   /* ---------- coding lab: real execution ---------- */
@@ -1841,7 +1841,7 @@
       "</div>";
   }
   function faceImg(n) {
-    return '<img class="face-i" src="faces/' + n + '.png" alt="" width="28" height="28" loading="lazy" decoding="async">';
+    return '<img class="face-i" src="faces/' + n + '.png?v=2" alt="" width="28" height="28" loading="lazy" decoding="async">';
   }
   /* the subject the next exam is about, so the home page gives one answer, not two */
   function nextExamSubject() {

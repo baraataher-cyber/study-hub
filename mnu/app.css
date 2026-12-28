@@ -878,7 +878,7 @@ html[dir="rtl"] .arw{transform:scaleX(-1)}
 .code-area{direction:ltr;text-align:left}
 
 /* the greeting character: inline, once, no animation */
-.h-face{width:40px;height:40px;border-radius:50%;object-fit:cover;vertical-align:-7px;margin-inline-end:var(--s2)}
+.h-face{width:40px;height:40px;object-fit:contain;vertical-align:-7px;margin-inline-end:var(--s2)}
 
 /* the menu button lives in the brand row, on the thumb side */
 .brand-menu{width:40px;height:40px;min-width:40px;flex:0 0 auto;border-radius:var(--r);margin-inline-end:var(--s2)}
@@ -887,10 +887,10 @@ html[dir="rtl"] .arw{transform:scaleX(-1)}
 /* the subject tip: one line, one face, nothing else */
 .subj-tip{display:flex;align-items:flex-start;gap:var(--s2);padding:var(--s2) var(--s3);margin:var(--s3) 0 var(--s1)}
 .subj-tip p{font-size:13px;line-height:20px;color:var(--ink2);margin:0}
-.subj-face{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:0 0 32px;margin-top:var(--s1)}
+.subj-face{width:32px;height:32px;object-fit:contain;flex:0 0 32px;margin-top:var(--s1)}
 
 /* one small face beside a line of text, never a block of its own */
-.face-i{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:0 0 32px;display:inline-block;vertical-align:-8px;margin-inline-end:8px}
+.face-i{width:32px;height:32px;object-fit:contain;flex:0 0 32px;display:inline-block;vertical-align:-8px;margin-inline-end:8px}
 
 /* ---------- the compact next-exam card ---------- */
 .exam-card{padding:20px}
@@ -988,7 +988,7 @@ html[dir="rtl"] .arw{transform:scaleX(-1)}
 /* ---------- brand presence: the standing figure and the heading faces ---------- */
 .side-fig{padding:var(--s3) 0 0;display:flex;justify-content:center}
 .side-fig img{height:96px;width:auto;display:block}
-.sh-i{width:16px;height:16px;border-radius:50%;object-fit:cover;vertical-align:-3px;margin-inline-end:4px}
+.sh-i{width:18px;height:18px;object-fit:contain;vertical-align:-4px;margin-inline-end:4px}
 /* on a laptop the column is taller than the screen, so the figure sticks to the
    bottom edge of the sidebar instead of sitting below the fold */
 @media (min-width:701px){
