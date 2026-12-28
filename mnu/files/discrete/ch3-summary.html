@@ -1,318 +1,525 @@
-<!DOCTYPE html>
-
-<html lang="en">
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar" data-theme="light">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
-<meta content="noindex,nofollow" name="robots"/>
-<meta content="#0a0f1e" name="theme-color"/>
-<title>المحاضرة ٣ · العلاقات · دافور</title>
-<style>
-:root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.65;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-.wrap{max-width:720px;margin:0 auto;padding:18px 16px 64px}
-a{color:var(--accent)}
-.back{display:inline-block;text-decoration:none;color:var(--dim);font-size:.9rem;padding:6px 0}
-.sub{color:var(--dim);font-size:.85rem;margin:10px 0 0}
-h1{font-size:1.4rem;margin:4px 0 0;line-height:1.35}
-h1 small{display:block;font-size:.9rem;color:var(--dim);font-weight:400;margin-top:6px}
-.star{background:var(--goldbg);border:1px solid var(--gold);border-radius:16px;padding:16px;margin:18px 0 8px;box-shadow:0 0 0 4px rgba(251,191,36,.06)}
-.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:#0a0f1e;background:var(--gold);border-radius:999px;padding:3px 10px}
-.star .en{font-size:1.05rem;font-weight:600;margin:12px 0 0;color:#20303f}
-.ar{direction:rtl;text-align:right;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--dim);margin:6px 0 0}
-.star .ar{color:#5d4406;font-size:.98rem}
-h2{font-size:1.02rem;color:var(--txt);margin:30px 0 10px;direction:rtl;text-align:right}
-h2 .h-en{display:block;font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin-top:2px;direction:ltr;text-align:right}
-.topic{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
-.topic h3{margin:0 0 10px;font-size:1.02rem}
-.topic h3 span{display:block;direction:rtl;text-align:right;font-size:.92rem;font-weight:500;color:var(--dim);margin-top:3px}
-.law{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:#0e1730;color:#e8eefc;border:1px solid #1b2850;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:.92rem;white-space:pre-wrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
-.en{font-size:.97rem;margin:8px 0 0}
-.ar p{margin:0 0 8px}
-.ar p:last-child{margin-bottom:0}
-.aham{background:#10203c;border:1px solid #2c4370;border-right:4px solid var(--gold);border-radius:12px;padding:10px 12px;margin:12px 0 0}
-.aham b{display:block;direction:rtl;text-align:right;font-size:.8rem;letter-spacing:.02em;color:var(--gold);margin-bottom:4px}
-.aham p{direction:rtl;text-align:right;margin:0;font-size:.95rem;color:#f3e2b6}
-.wrap .aham p{color:#f3e2b6}
-.wrap .aham b{color:#fbbf24}
-.wrap .law{color:#e8eefc}
-.wrap .ex .a{color:#e8eefc}
-.wrap .star .en{color:#20303f}
-.wrap .star .ar{color:#5d4406}
-.ex{background:#0e1730;border:1px solid #1b2850;border-radius:12px;padding:12px;margin:12px 0 0}
-.ex .q{margin:0;color:var(--dim);font-size:.86rem;direction:rtl;text-align:right}
-.ex .a{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:#0a1226;color:#e8eefc;border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;font-size:.9rem;overflow-x:auto;-webkit-overflow-scrolling:touch}
-.ex .why{direction:rtl;text-align:right;margin:10px 0 0;font-size:.93rem;color:var(--dim)}
-.note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
-.note ul{margin:0;padding:0 18px 0 0;direction:rtl;text-align:right}
-.note li{margin:6px 0;font-size:.94rem}
-footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
-footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
-footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
-footer a.hub{background:#1d2b57;color:var(--txt)}
-@media(max-width:700px){.back{position:sticky;top:0;z-index:9;display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border:1px solid currentColor;border-radius:999px;background:#eff2eb;font-size:1rem}
-.wrap{padding:12px 14px 56px}h1{font-size:1.25rem}.law,.ex .a{font-size:.84rem}}
-</style>
-<link rel="stylesheet" href="../hub-study.css?v=29">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>الفصل الثالث · العلاقات · دافور</title>
+<meta name="theme-color" content="#141812">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../ds-sum.css?v=1">
 </head>
 <body>
 <div class="wrap">
-<a class="back" href="../../index.html#subject/discrete">← دافور</a>
-<p class="sub" dir="rtl" lang="ar">التركيب المتقطع · المحاضرة ٣</p>
-<h1>المحاضرة ٣ · العلاقات<small dir="ltr" lang="en" style="direction:ltr;text-align:right">Relations</small><small dir="rtl" lang="ar">الشرائح بتسمّي الفصل ده رقم ٩، وهو المحاضرة ٣ في المادة</small></h1>
+<div class="top">
+  <a class="back" href="../../index.html#subject/discrete">← <span class="ar">دافور</span><span class="en">Hub</span></a>
+  <span class="sp"></span>
+  <button class="tg" id="langBtn" type="button">English</button>
+  <button class="tg" id="themeBtn" type="button">☾</button>
+</div>
 
-<section class="star">
-<span class="tag">أهم حاجة في المحاضرة</span>
-<p class="en" dir="ltr" lang="en">A relation is nothing more than a set of ordered pairs. Every property and every operation in this lecture is a statement about which pairs are in that set.</p>
-<p class="ar" dir="rtl" lang="ar">العلاقة ببساطة مجموعة أزواج مرتبة، وكل خاصية أو عملية في المحاضرة دي بتتكلم عن الأزواج اللي جوه المجموعة دي: مين موجود ومين مش موجود. لو مسكت الفكرة دي، الباقي كله تفاصيل بتتبنى عليها.</p>
+<header class="hero">
+  <div class="fig"><img src="../../faces/wave.png" alt="" width="76" height="76" loading="eager" decoding="async"></div>
+  <div>
+    <div class="kick">DISCRETE · CS201 · CHAPTER 3</div>
+    <h1>العلاقات <small>Relations — المحاضرة 3 (الفصل 9 في المرجع) · د. رحاب عماد</small></h1>
+  </div>
+</header>
+<div class="meta">
+  <span class="chip ar">85 شريحة</span><span class="chip en">85 slides</span>
+  <span class="chip ar">4 أقسام</span><span class="chip en">4 sections</span>
+  <span class="chip ar">20 سؤال في الآخر</span><span class="chip en">20 questions at the end</span>
+  <span class="chip ar">من شرائح الدكتور نفسها</span><span class="chip en">Built from the doctor's own slides</span>
+</div>
+
+<div class="map">
+  <h2><span class="ar">خريطة الفصل — كل حاجة فيه</span><span class="en">Chapter map — everything in it</span></h2>
+  <ol>
+    <li><a href="#s1"><span class="ar">العلاقات وخصائصها</span><span class="en">Relations and their properties</span></a><span class="n">45</span></li>
+    <li><a href="#s2"><span class="ar">تمثيل العلاقات: مصفوفات ورسومات</span><span class="en">Representing relations</span></a><span class="n">18</span></li>
+    <li><a href="#s3"><span class="ar">إغلاقات العلاقات والمسارات</span><span class="en">Closures of relations</span></a><span class="n">13</span></li>
+    <li><a href="#s4"><span class="ar">علاقات التكافؤ</span><span class="en">Equivalence relations</span></a><span class="n">5</span></li>
+    <li><a href="#quiz"><span class="ar">أسئلة الفصل + التصحيح</span><span class="en">Chapter questions with checking</span></a><span class="n">20</span></li>
+  </ol>
+</div>
+
+<section class="sec" id="s1">
+  <div class="sech"><span class="n">1</span><h2><span class="ar">العلاقات وخصائصها</span><span class="en">Relations and their properties</span><span>RELATIONS &amp; PROPERTIES</span></h2></div>
+
+  <p><span class="ar">الفصل كله مبني على فكرة واحدة: <b>العلاقة = مجموعة أزواج مرتّبة</b>. أي كلام بعد كده عن الخصائص أو المصفوفات أو الإغلاقات هو مجرد طرق لوصف نفس المجموعة أو فحصها. لو ثبّتت الفكرة دي، الباقي تفاصيل.</span>
+  <span class="en">The whole chapter rests on one idea: a <b>relation is a set of ordered pairs</b>. Properties, matrices, digraphs and closures are just ways to describe or test that same set.</span></p>
+
+  <div class="def">
+    <div class="t"><span class="ar">تعريف 1 — علاقة ثنائية</span><span class="en">Definition 1 — binary relation</span></div>
+    <p><span class="ar">لو <span class="m">A</span> و <span class="m">B</span> مجموعتين، فأي علاقة ثنائية من <span class="m">A</span> لـ <span class="m">B</span> هي <b>مجموعة جزئية من <span class="m">A × B</span></b>. العنصر الأول في كل زوج من <span class="m">A</span> والتاني من <span class="m">B</span>.</span>
+    <span class="en">A binary relation from <span class="m">A</span> to <span class="m">B</span> is a <b>subset of <span class="m">A × B</span></b>: each pair's first element comes from A, the second from B.</span></p>
+    <p><span class="ar">بنكتب <span class="m">a R b</span> لما <span class="m">(a,b) ∈ R</span>، وبنقول إن <span class="m">a</span> مرتبط بـ <span class="m">b</span> بالعلاقة <span class="m">R</span>.</span>
+    <span class="en">We write <span class="m">a R b</span> when <span class="m">(a,b) ∈ R</span>: a is related to b by R.</span></p>
+  </div>
+
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال (شريحة 5)</span><span class="en">Example (slide 5)</span></span>
+      <span class="ar">لو <span class="m">A = {0,1,2}</span> و <span class="m">B = {a,b}</span>، هل <span class="m">{(0,a),(0,b),(1,a),(2,b)}</span> علاقة من A لـ B؟</span>
+      <span class="en">With <span class="m">A = {0,1,2}</span> and <span class="m">B = {a,b}</span>, is <span class="m">{(0,a),(0,b),(1,a),(2,b)}</span> a relation from A to B?</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar">أيوه. كل زوج أوله من <span class="m">A</span> وتانيه من <span class="m">B</span>، والمجموعة جزئية من <span class="m">A × B</span> اللي فيه 6 أزواج. لاحظ إن العلاقة مش لازم تستخدم كل الأزواج — دي مجرد اختيار.</span>
+    <span class="en">Yes: every pair starts in A and ends in B, so the set is a subset of <span class="m">A × B</span> (which has 6 pairs). A relation need not use every possible pair.</span></div>
+  </div>
+
+  <h3><span class="ar">الدالة كعلاقة، والعلاقة على مجموعة</span><span class="en">Functions as relations, relations on a set</span></h3>
+  <p><span class="ar">الدالة <span class="m">f: A → B</span> بتربط كل عنصر في <span class="m">A</span> بعنصر واحد بالظبط في <span class="m">B</span>. ورسمها هو مجموعة الأزواج <span class="m">(a, f(a))</span>، ولأنها جزئية من <span class="m">A × B</span> تبقى <b>علاقة</b>. الفرق إن الدالة شرطها أشد: كل عنصر في <span class="m">A</span> لازم يظهر مرة واحدة كأول عنصر.</span>
+  <span class="en">A function <span class="m">f: A → B</span> assigns exactly one element of B to each element of A. Its graph is a subset of <span class="m">A × B</span>, so every function <b>is</b> a relation — a stricter one: every element of A appears exactly once as a first element.</span></p>
+  <div class="def">
+    <div class="t"><span class="ar">العلاقة على مجموعة + علاقة التطابق</span><span class="en">Relation on a set + identity relation</span></div>
+    <p><span class="ar">العلاقة على <span class="m">A</span> هي علاقة من <span class="m">A</span> لـ <span class="m">A</span>، يعني جزئية من <span class="m">A × A</span>. وعلاقة التطابق <span class="m">I_A = {(a,a) | a ∈ A}</span>؛ مثلًا <span class="m">A = {1,2,3}</span> يبقى <span class="m">I_A = {(1,1),(2,2),(3,3)}</span>.</span>
+    <span class="en">A relation on A is a relation from A to A, i.e. a subset of <span class="m">A × A</span>. The identity relation is <span class="m">I_A = {(a,a) | a ∈ A}</span>.</span></p>
+  </div>
+
+  <div class="note">
+    <div class="t"><span class="ar">كام علاقة ممكنة؟ (شريحة 14)</span><span class="en">How many relations exist? (slide 14)</span></div>
+    <p><span class="ar">العلاقة على مجموعة فيها <span class="m">n</span> عنصر هي جزئية من <span class="m">A × A</span>، وعدد أزواجها <span class="m">n²</span>. وكل زوج ليه قرارين: يبقى في العلاقة أو لأ، فالعدد الكلي <span class="m">2^(n²)</span>. على سبيل المثال لو <span class="m">n = 3</span> يبقى عدد العلاقات <span class="m">2^9 = 512</span>.</span>
+    <span class="en">A relation on an n-element set is a subset of <span class="m">A × A</span>, and <span class="m">|A × A| = n²</span>, so there are <span class="m">2^(n²)</span> relations. For n = 3 that is <span class="m">2^9 = 512</span>.</span></p>
+  </div>
+
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال (شرائح 9–11)</span><span class="en">Example (slides 9–11)</span></span>
+      <span class="ar">على <span class="m">A = {1,2,3,4}</span>، اكتب أزواج <span class="m">R = {(a,b) | a يقسم b}</span>.</span>
+      <span class="en">On <span class="m">A = {1,2,3,4}</span>, list the pairs of <span class="m">R = {(a,b) | a divides b}</span>.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar"><span class="m">R = {(1,1),(1,2),(1,3),(1,4),(2,2),(2,4),(3,3),(4,4)}</span>. الـ 1 بيقسم كل حاجة، وكل رقم بيقسم نفسه، و2 بيقسم 4. مفيش (2,3) لأن 2 مش بيقسم 3.</span>
+    <span class="en"><span class="m">R = {(1,1),(1,2),(1,3),(1,4),(2,2),(2,4),(3,3),(4,4)}</span>. 1 divides everything, each number divides itself, and 2 divides 4.</span></div>
+  </div>
+
+  <h3><span class="ar">الخصائص الخمسة — التعريفات اللي بتتحفظ</span><span class="en">The five properties — definitions to memorise</span></h3>
+  <div class="scroll"><table class="tbl">
+    <thead><tr>
+      <th><span class="ar">الخاصية</span><span class="en">Property</span></th>
+      <th><span class="ar">الشرط</span><span class="en">Condition</span></th>
+      <th><span class="ar">إزاي تتأكد بسرعة</span><span class="en">Quick test</span></th>
+    </tr></thead>
+    <tbody>
+      <tr><td>Reflexive</td><td><span class="m">(a,a) ∈ R</span> <span class="ar">لكل</span> <span class="m">a ∈ A</span></td><td><span class="ar">كل عنصر لازم يكون مرتبط بنفسه — من غير استثناء</span><span class="en">every element must relate to itself</span></td></tr>
+      <tr><td>Irreflexive</td><td><span class="m">(a,a) ∉ R</span> <span class="ar">لكل</span> <span class="m">a</span></td><td><span class="ar">ولا عنصر مرتبط بنفسه</span><span class="en">no element relates to itself</span></td></tr>
+      <tr><td>Symmetric</td><td><span class="m">(a,b) ∈ R → (b,a) ∈ R</span></td><td><span class="ar">كل سهم له سهم عكسي</span><span class="en">every edge has its reverse</span></td></tr>
+      <tr><td>Antisymmetric</td><td><span class="m">(a,b) ∈ R ∧ (b,a) ∈ R → a = b</span></td><td><span class="ar">مفيش سهمين متعاكسين بين عنصرين مختلفين</span><span class="en">no two-way edge between distinct elements</span></td></tr>
+      <tr><td>Transitive</td><td><span class="m">(a,b) ∈ R ∧ (b,c) ∈ R → (a,c) ∈ R</span></td><td><span class="ar">لو فيه طريق من a لـ b ومن b لـ c، لازم الزوج المختصر موجود</span><span class="en">a path of two edges needs its shortcut</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="mis">
+    <div class="t"><span class="ar">غلطة شائعة</span><span class="en">Common mistake</span></div>
+    <p><span class="ar">Symmetric و Antisymmetric <b>مش عكس بعض</b>. علاقة ممكن تكون الاتنين مع بعض (زي <span class="m">I_A</span> أو العلاقة الفاضية)، وممكن تكون ولا واحدة منهم. كمان Reflexive و Irreflexive مش عكس بعض: ممكن علاقة تكون ولا دي ولا دي (لو بعض العناصر بس مرتبطة بنفسها).</span>
+    <span class="en">Symmetric and antisymmetric are <b>not</b> opposites: a relation can be both (e.g. <span class="m">I_A</span> or the empty relation) or neither. Likewise reflexive and irreflexive are not opposites — a relation can be neither.</span></p>
+  </div>
 </section>
 
-<h2>١ · العلاقة وخواصها<span class="h-en">relations and their properties</span></h2>
+<section class="sec" id="s1b">
+  <div class="sech"><span class="n">1</span><h2><span class="ar">فحص الخصائص — أمثلة الدكتور خطوة بخطوة</span><span class="en">Testing the properties — the doctor's examples</span><span>CHECKING PROPERTIES</span></h2></div>
 
-<div class="topic">
-<h3>Definition: binary relation<span>تعريف العلاقة الثنائية</span></h3>
-<p class="en" dir="ltr" lang="en">Let A and B be sets. A binary relation from A to B is a subset of A × B: a set R of ordered pairs where the first element of each pair comes from A and the second comes from B. We write a R b when (a, b) ∈ R.</p>
-<div class="law">R ⊆ A × B
-a R b  means  (a, b) ∈ R</div>
-<div class="ar" dir="rtl" lang="ar"><p>العلاقة بين مجموعتين هي أي مجموعة من الأزواج المرتبة، الزوج الأول بتاعه من المجموعة الأولى والتاني من المجموعة التانية. مفيش أي شرط زيادة: أي مجموعة أزواج مرتبة تعتبر علاقة، حتى لو فاضية.</p><p>الرمز اللي بيقول إن العنصر الأول مرتبط بالتاني هو نفس معنى إن الزوج موجود جوه المجموعة.</p></div>
-<div class="ex">
-<p class="q">مثال ١ من الفصل: المجموعة الأولى {0, 1, 2} والمجموعة التانية {a, b}</p>
-<div class="a">A = {0, 1, 2}    B = {a, b}
-R = {(0, a), (0, b), (1, a), (2, b)}   is a relation from A to B</div>
-<p class="why">أي مجموعة أزواج مرتبة زي دي علاقة، لأن كل زوج بياخد أوله من المجموعة الأولى وتانيه من التانية.</p>
-</div>
-<div class="aham"><b style="color:#fbbf24">أهم حاجة</b><p>العلاقة مجموعة أزواج، مش قاعدة ولا معادلة. القاعدة بتاعة «يقسم» أو «أصغر من» مجرد طريقة تختار بيها الأزواج.</p></div>
-</div>
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال (شريحة 21)</span><span class="en">Example (slide 21)</span></span>
+      <span class="ar">هل علاقة «يقسم» على الأعداد الصحيحة الموجبة انعكاسية؟ وعلى كل الأعداد الصحيحة؟</span>
+      <span class="en">Is “divides” reflexive on the positive integers? On all integers?</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar">على الموجبة: أيوه، لأن <span class="m">a | a</span> لأي <span class="m">a > 0</span>. على كل الأعداد الصحيحة: لأ، لأن <span class="m">0</span> مش بيقسم <span class="m">0</span> (القسمة على صفر ممنوعة)، فالزوج <span class="m">(0,0)</span> ناقص. <b>الـ domain بيغيّر الإجابة</b>.</span>
+    <span class="en">On the positive integers: yes, since <span class="m">a | a</span> for every <span class="m">a &gt; 0</span>. On all integers: no, because 0 does not divide 0, so <span class="m">(0,0)</span> is missing. <b>The domain changes the answer.</b></span></div>
+  </div>
 
-<div class="topic">
-<h3>Relation on a set, and how many there are<span>العلاقة على مجموعة، وعدد العلاقات</span></h3>
-<p class="en" dir="ltr" lang="en">A relation on the set A is a relation from A to A, that is, a subset of A × A. The identity relation on A is I<sub>A</sub> = {(a, a) | a ∈ A}. A relation on a set with n elements is a subset of a set with n² elements, so there are 2<sup>n²</sup> relations on it.</p>
-<div class="law">I_A = {(a, a) | a ∈ A}
-|A × A| = n²        number of relations on A = 2^(n²)</div>
-<div class="ar" dir="rtl" lang="ar"><p>لما المجموعتين يبقوا نفس المجموعة، العلاقة اسمها علاقة على المجموعة، وبتكون جزء من حاصل ضرب المجموعة في نفسها.</p><p>علاقة الهوية هي الأزواج اللي كل عنصر فيها مرتبط بنفسه وبس.</p><p>وعدد العلاقات بيطلع من عدد الأزواج الممكنة: كل زوج ممكن يكون موجود أو مش موجود، فالعدد بيبقى اتنين أس عدد الأزواج الممكنة.</p></div>
-<div class="ex">
-<p class="q">مثال ٢ من الفصل: المجموعة {1, 2, 3, 4} والعلاقة «الأول يقسم التاني»</p>
-<div class="a">R = {(a, b) | a divides b}
-  = {(1,1), (1,2), (1,3), (1,4),
-     (2,2), (2,4), (3,3), (4,4)}</div>
-<p class="why">كل عنصر بيقسم نفسه، فكل زوج فيه العنصر مع نفسه موجود، وزوّدنا الأزواج اللي الأول بيقسم فيها التاني.</p>
-</div>
-<div class="aham"><b style="color:#fbbf24">أهم حاجة</b><p>عدد العلاقات على مجموعة من n عنصر هو ٢ أس n تربيع، مش ٢ أس n.</p></div>
-</div>
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال (شرائح 28–29)</span><span class="en">Example (slides 28–29)</span></span>
+      <span class="ar">هل «يقسم» على الموجبة متماثلة؟ وهل هي ضد التماثل؟</span>
+      <span class="en">Is “divides” on the positive integers symmetric? Antisymmetric?</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar">مش متماثلة: <span class="m">1 | 2</span> لكن <span class="m">2 ∤ 1</span>. لكنها <b>ضد التماثل</b>: لو <span class="m">a | b</span> و <span class="m">b | a</span> مع أعداد موجبة، يبقى <span class="m">a = b</span>.</span>
+    <span class="en">Not symmetric (<span class="m">1|2</span> but <span class="m">2∤1</span>), but <b>antisymmetric</b>: if <span class="m">a|b</span> and <span class="m">b|a</span> for positive integers then <span class="m">a = b</span>.</span></div>
+  </div>
 
-<div class="topic">
-<h3>The five properties<span>الخواص الخمسة</span></h3>
-<p class="en" dir="ltr" lang="en">A relation R on a set A is reflexive if (a, a) ∈ R for every a ∈ A, and irreflexive if (a, a) ∉ R for every a ∈ A. It is symmetric if (b, a) ∈ R whenever (a, b) ∈ R. It is antisymmetric if (a, b) ∈ R and (b, a) ∈ R together force a = b. It is transitive if (a, b) ∈ R and (b, c) ∈ R force (a, c) ∈ R.</p>
-<div class="law">reflexive      (a, a) ∈ R                    for every a ∈ A
-irreflexive    (a, a) ∉ R                    for every a ∈ A
-symmetric      (a, b) ∈ R  ⇒  (b, a) ∈ R
-antisymmetric  (a, b) ∈ R and (b, a) ∈ R  ⇒  a = b
-transitive     (a, b) ∈ R and (b, c) ∈ R  ⇒  (a, c) ∈ R</div>
-<div class="ar" dir="rtl" lang="ar"><p>الانعكاسية معناها كل عنصر لازم يكون مرتبط بنفسه، واللا انعكاسية عكسها بالظبط: ولا عنصر مرتبط بنفسه.</p><p>التماثلية معناها لو فيه زوج في اتجاه، لازم يبقى فيه زوج في الاتجاه المعاكس. ضد التماثل مختلفة: لو الاتجاهين موجودين، يبقى العنصرين نفس العنصر، يعني ممنوع يكون فيه تبادل بين عنصرين مختلفين.</p><p>المتعدية هي السلسلة: لو فيه طريق من الأول للتاني ومن التاني للتالت، لازم يبقى فيه طريق مباشر من الأول للتالت.</p></div>
-<div class="ex">
-<p class="q">أمثلة الفصل على الأعداد الصحيحة الموجبة: علاقة «يقسم»</p>
-<div class="a">reflexive       a | a for every positive a          ✔
-not symmetric   1 | 2 but 2 ∤ 1                    ✘
-antisymmetric   a | b and b | a  ⇒  a = b          ✔
-transitive      b = a·k and c = b·l  ⇒  c = a·(k·l) ✔</div>
-<p class="why">نفس العلاقة بتجمع أربع خواص مع بعض، وده اللي بيخلي الحفظ صعب لو حاولت تحفظها من غير سبب. كل خاصية بتتأكد من شكل الأزواج، مش من اسم العلاقة.</p>
-</div>
-<div class="aham"><b style="color:#fbbf24">أهم حاجة</b><p>الانعكاسية واللا انعكاسية بيتكلموا عن الأزواج اللي العنصر فيها مع نفسه، والتماثل وضد التماثل بيتكلموا عن اتجاه الزوج، والمتعدية عن السلسلة. تلات أسئلة مختلفة على نفس المجموعة.</p></div>
-</div>
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال (شريحة 36)</span><span class="en">Example (slide 36)</span></span>
+      <span class="ar">اثبت إن «يقسم» متعدية على الموجبة.</span>
+      <span class="en">Prove that “divides” is transitive on the positive integers.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar">لو <span class="m">a | b</span> و <span class="m">b | c</span> يبقى فيه أعداد موجبة <span class="m">k</span> و <span class="m">l</span> بحيث <span class="m">b = ak</span> و <span class="m">c = bl</span>. بالتعويض: <span class="m">c = (ak)l = a(kl)</span>، و<span class="m">kl</span> عدد موجب، يبقى <span class="m">a | c</span>.</span>
+    <span class="en">If <span class="m">a|b</span> and <span class="m">b|c</span>, there are positive integers <span class="m">k, l</span> with <span class="m">b = ak</span>, <span class="m">c = bl</span>. Then <span class="m">c = (ak)l = a(kl)</span>, so <span class="m">a|c</span>.</span></div>
+  </div>
 
-<div class="topic">
-<h3>Combining relations, composite and powers<span>التركيب والقوى</span></h3>
-<p class="en" dir="ltr" lang="en">Relations are sets, so they combine with union, intersection, difference and symmetric difference. The composite S ∘ R consists of the pairs (a, c) for which some b satisfies (a, b) ∈ R and (b, c) ∈ S. The powers of a relation on a set are defined by R¹ = R and R<sup>n+1</sup> = R<sup>n</sup> ∘ R. A relation is transitive if and only if R<sup>n</sup> ⊆ R for every n ≥ 1.</p>
-<div class="law">S ∘ R = {(a, c) | ∃ b : (a, b) ∈ R and (b, c) ∈ S}
-R¹ = R        R^(n+1) = R^n ∘ R
-R is transitive  if and only if  R^n ⊆ R
-for n = 1, 2, 3, …</div>
-<div class="ar" dir="rtl" lang="ar"><p>بما إن العلاقة مجموعة، فكل عمليات المجموعات شغالة عليها: الاتحاد والتقاطع والفرق والفرق المتماثل.</p><p>التركيب معناه تمشي خطوتين: خطوة في العلاقة الأولى وخطوة في التانية، والناتج زوج من أول الطريق لآخره. الترتيب مهم: العلاقة اللي بتتكتب على الشمال بتتنفذ التانية.</p><p>القوى هي إنك تكرر التركيب على نفس العلاقة، والقوة الأولى هي العلاقة نفسها.</p></div>
-<div class="ex">
-<p class="q">مسألة ١٤ من ورقة المراجعة: العلاقة الأولى والثانية على المجموعة من ١ لـ ٤</p>
-<div class="a">R = {(1,2), (1,3), (2,3), (2,4), (3,1)}
-S = {(2,1), (3,1), (3,2), (4,2)}
+  <div class="note">
+    <div class="t"><span class="ar">ملاحظات الشرائح 37 — بتتسأل كتير</span><span class="en">Slide 37 notes — exam favourites</span></div>
+    <p><span class="ar">1) لو <span class="m">A = ∅</span>: العلاقة الفاضية <b>انعكاسية ومتماثلة ومتعدية</b> بشكل فراغي (vacuously) — مفيش عنصر ينقض الشرط.</span>
+    <span class="en">1) If <span class="m">A = ∅</span>, the empty relation is <b>reflexive, symmetric and transitive</b> vacuously.</span></p>
+    <p><span class="ar">2) لأي مجموعة <span class="m">A</span> والعلاقة <span class="m">R = ∅</span>: هي <b>irreflexive, symmetric, antisymmetric, transitive</b>.</span>
+    <span class="en">2) For any set A with <span class="m">R = ∅</span>: irreflexive, symmetric, antisymmetric, transitive.</span></p>
+    <p><span class="ar">3) العلاقة الشاملة <span class="m">R = A × A</span>: <b>reflexive, symmetric, transitive</b>. ولو <span class="m">A</span> فيها أكتر من عنصر فهي مش antisymmetric (لأن <span class="m">(a,b)</span> و <span class="m">(b,a)</span> موجودين و<span class="m">a ≠ b</span>).</span>
+    <span class="en">3) The universal relation <span class="m">R = A × A</span>: reflexive, symmetric, transitive; not antisymmetric once A has more than one element.</span></p>
+  </div>
 
-(1,2) → 2 → 1   gives (1,1)
-(1,2) → 2 → 2   gives (1,2)
-(1,3) → 3 → 1   gives (1,1)
-(1,3) → 3 → 2   gives (1,2)
-(2,3) → 3 → 1   gives (2,1)
-(2,3) → 3 → 2   gives (2,2)
-(2,4) → 4 → 2   gives (2,2)
-(3,1) → 1 → none
+  <div class="tip"><img src="../../faces/thinking.png" alt="" width="44" height="44">
+    <p><span class="ar"><b>طريقة الفحص السريعة</b>اقرأ الأزواج مرة واحدة وعلّم: كل عنصر ليه (a,a)؟ فيه زوج من غير عكسه؟ فيه سلسلة من غير اختصارها؟ الإجابة على التلاتة دي هي الإجابة على السؤال كله.</span>
+    <span class="en"><b>Fast method</b>Scan the pairs once and ask three questions: does every element have (a,a)? is any pair missing its reverse? is any two-step chain missing its shortcut?</span></p></div>
+</section>
 
-S ∘ R = {(1,1), (1,2), (2,1), (2,2)}</div>
-<p class="why">الطريقة كلها: خد كل زوج من العلاقة الأولى، وشف آخر عنصر فيه بيوصل لمين في العلاقة التانية. لو مفيش تكملة، الزوج بيتشال.</p>
-</div>
-<div class="ex">
-<p class="q">مثال القوى من الفصل: العلاقة على المجموعة من ١ لـ ٤</p>
-<div class="a">R  = {(1,1), (2,1), (3,2), (4,3)}
-R² = {(1,1), (2,1), (3,1), (4,2)}
-R³ = {(1,1), (2,1), (3,1), (4,1)}
-R⁴ = R³   so  R^n = R³ for n = 5, 6, 7, …</div>
-<p class="why">لما القوة تفضل تطلع نفس المجموعة، كل القوى اللي بعدها هتفضل زيها، وده اللي بيخلي السؤال عن قوة كبيرة سهل.</p>
-</div>
-<div class="aham"><b style="color:#fbbf24">أهم حاجة</b><p>التركيب مش ضرب عادي: هو تمشية خطوتين. والقوة اللي بتساوي اللي قبلها بتوقف السلسلة، فمش محتاج تحسب لحد ما توصل للقوة الكبيرة.</p></div>
-</div>
+<section class="sec" id="s1c">
+  <div class="sech"><span class="n">1</span><h2><span class="ar">دمج العلاقات، التركيب، والقوى</span><span class="en">Combining relations, composition, powers</span><span>COMBINING</span></h2></div>
 
-<h2>٢ · تمثيل العلاقات<span class="h-en">representing relations</span></h2>
+  <p><span class="ar">بما إن العلاقة مجموعة، فكل عمليات المجموعات شغالة عليها عادي: <span class="m">∪</span> و <span class="m">∩</span> و <span class="m">−</span> و <span class="m">⊕</span> (الفرق المتماثل).</span>
+  <span class="en">Because a relation is a set, ordinary set operations apply: union, intersection, difference, symmetric difference.</span></p>
 
-<div class="topic">
-<h3>Zero-one matrices<span>مصفوفة الصفر والواحد</span></h3>
-<p class="en" dir="ltr" lang="en">A relation between finite sets can be written as a zero-one matrix. If A = {a₁, …, a_m} and B = {b₁, …, b_n}, the matrix M_R has m rows and n columns, and the entry in row i, column j is 1 exactly when (a_i, b_j) ∈ R.</p>
-<div class="law">M_R = [m_ij]
-m_ij = 1  exactly when
-(a_i, b_j) ∈ R</div>
-<div class="ar" dir="rtl" lang="ar"><p>المصفوفة مجرد طريقة تانية لكتابة نفس الأزواج: الصفوف بتمثل عناصر المجموعة الأولى والأعمدة عناصر المجموعة التانية، والخانة بتتعلّم واحد لو الزوج موجود وصفر لو مش موجود.</p><p>فقراءة المصفوفة رجوع للأزواج: كل واحد في المصفوفة بيبقى زوج، وترتيبه هو رقم الصف ورقم العمود.</p></div>
-<div class="ex">
-<p class="q">مسألة ١٦ من ورقة المراجعة: مصفوفة على المجموعة {1, 2, 3}</p>
-<div class="a">M = 1 1 1
-    1 0 1
-    1 1 1
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال (شريحة 38)</span><span class="en">Example (slide 38)</span></span>
+      <span class="ar"><span class="m">R1 = {(1,1),(2,2),(3,3)}</span> و <span class="m">R2 = {(1,1),(1,2),(1,3),(1,4)}</span>. احسب الاتحاد والتقاطع والفرق والفرق المتماثل.</span>
+      <span class="en">Compute the union, intersection, both differences and the symmetric difference of <span class="m">R1</span> and <span class="m">R2</span>.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol">
+      <span class="ar"><span class="m">R1 ∪ R2 = {(1,1),(1,2),(1,3),(1,4),(2,2),(3,3)}</span><br>
+      <span class="m">R1 ∩ R2 = {(1,1)}</span><br>
+      <span class="m">R1 − R2 = {(2,2),(3,3)}</span><br>
+      <span class="m">R2 − R1 = {(1,2),(1,3),(1,4)}</span><br>
+      <span class="m">R1 ⊕ R2 = {(1,2),(1,3),(1,4),(2,2),(3,3)}</span> — كل اللي في واحدة بس.</span>
+      <span class="en"><span class="m">R1 ∪ R2</span> = all six pairs; <span class="m">R1 ∩ R2 = {(1,1)}</span>; <span class="m">R1 − R2 = {(2,2),(3,3)}</span>; <span class="m">R2 − R1</span> = the three pairs starting with 1; the symmetric difference keeps everything in exactly one of them.</span>
+    </div>
+  </div>
 
-R = {(1,1), (1,2), (1,3),
-     (2,1), (2,3),
-     (3,1), (3,2), (3,3)}
+  <div class="def">
+    <div class="t"><span class="ar">التركيب S ∘ R</span><span class="en">The composite S ∘ R</span></div>
+    <p><span class="ar">لو <span class="m">R</span> علاقة من <span class="m">A</span> لـ <span class="m">B</span> و <span class="m">S</span> علاقة من <span class="m">B</span> لـ <span class="m">C</span>، فالتركيب <span class="m">S ∘ R</span> فيه الزوج <span class="m">(a,c)</span> بشرط وجود <span class="m">b ∈ B</span> بحيث <span class="m">(a,b) ∈ R</span> و <span class="m">(b,c) ∈ S</span>.</span>
+    <span class="en"><span class="m">S ∘ R = {(a,c) | ∃b ∈ B: (a,b) ∈ R ∧ (b,c) ∈ S}</span>.</span></p>
+    <p><span class="ar"><b>خد بالك من الترتيب:</b> في <span class="m">S ∘ R</span> بتمشي الأول على <span class="m">R</span> بعدين <span class="m">S</span> — عكس اللي الناس متعودة عليه في <span class="m">f(g(x))</span>.</span>
+    <span class="en"><b>Mind the order:</b> in <span class="m">S ∘ R</span> you travel R first, then S — the opposite of the usual function notation.</span></p>
+  </div>
 
-8&nbsp;pairs</div>
-<p class="why">الخانة اللي في الصف التاني والعمود التاني صفر، فزوج العنصر التاني مع نفسه مش موجود، وده اللي خلّى العدد ٨ مش ٩.</p>
-</div>
-<div class="aham"><b style="color:#fbbf24">أهم حاجة</b><p>المصفوفة والأزواج والرسم كله نفس المعلومات بثلاث صور. أي سؤال بيطلب التحويل، فحوّل للأزواج الأول وريّح دماغك.</p></div>
-</div>
+  <div class="def">
+    <div class="t"><span class="ar">قوى العلاقة</span><span class="en">Powers of a relation</span></div>
+    <p><span class="ar"><span class="m">R¹ = R</span> و <span class="m">R^(n+1) = R^n ∘ R</span>. يعني <span class="m">R² = R ∘ R</span>: زوج <span class="m">(a,c)</span> موجود لو فيه طريق من خطوتين من <span class="m">a</span> لـ <span class="m">c</span>.</span>
+    <span class="en"><span class="m">R¹ = R</span>, <span class="m">R^(n+1) = R^n ∘ R</span>; so <span class="m">R²</span> holds the pairs reachable in exactly two steps.</span></p>
+  </div>
 
-<div class="topic">
-<h3>Boolean operations and the Boolean product<span>العمليات المنطقية وحاصل الضرب المنطقي</span></h3>
-<p class="en" dir="ltr" lang="en">Union and intersection of relations are the join (OR) and meet (AND) of their matrices. Composition is the Boolean product: the entry (i, j) of M_{S∘R} is 1 exactly when there is some k with r_ik = 1 and s_kj = 1.</p>
-<div class="law">M_(R ∪ S) = M_R ∨ M_S        M_(R ∩ S) = M_R ∧ M_S
-t_ij = 1  exactly when
-r_ik = 1 and s_kj = 1  for some k
-M_(R^n+1) = M_(R^n) ⊙ M_R</div>
-<div class="ar" dir="rtl" lang="ar"><p>الاتحاد بيبقى «أو» على الخانات، والتقاطع «و». يعني الخانة بتتعلّم لو موجودة في أي واحد منهم في حالة الاتحاد، ولو موجودة في الاتنين في حالة التقاطع.</p><p>حاصل الضرب المنطقي هو نفس فكرة التركيب لكن على المصفوفة: بتقارن صف من الأولى بعمود من التانية، وتشوف لو فيه مكان فيهم الاتنين فيهم واحد. لو فيه، الخانة واحد.</p><p>اختصار مفيد في الحساب: الواحدات في صف المصفوفة الأولى بتقولك أنهي صفوف من التانية تتجمع بـ«أو».</p></div>
-<div class="ex">
-<p class="q">مسألة ١٧ من ورقة المراجعة: مربع المصفوفة</p>
-<div class="a">M_R = 0 1 0
-      0 0 1
-      1 1 0
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال (شريحة 44)</span><span class="en">Example (slide 44)</span></span>
+      <span class="ar"><span class="m">R = {(1,1),(2,1),(3,2),(4,3)}</span> على <span class="m">{1,2,3,4}</span>. احسب <span class="m">R², R³, R⁴</span>.</span>
+      <span class="en">For <span class="m">R = {(1,1),(2,1),(3,2),(4,3)}</span> on <span class="m">{1,2,3,4}</span>, compute <span class="m">R², R³, R⁴</span>.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar"><span class="m">R² = {(1,1),(2,1),(3,1),(4,2)}</span><br>
+      <span class="m">R³ = {(1,1),(2,1),(3,1),(4,1)}</span><br>
+      <span class="m">R⁴ = {(1,1),(2,1),(3,1),(4,1)} = R³</span>، وبالتالي <span class="m">R^n = R³</span> لكل <span class="m">n ≥ 3</span>. القوى بتستقر لما مفيش طرق جديدة.</span>
+      <span class="en"><span class="m">R²</span> adds the two-step pairs; <span class="m">R³</span> sends everything to 1; <span class="m">R⁴ = R³</span> and the sequence is stable from there.</span></div>
+  </div>
 
-rows of M_R:  r1 = 0 1 0    r2 = 0 0 1    r3 = 1 1 0
+  <div class="note">
+    <div class="t"><span class="ar">نظرية 1 (شريحة 45)</span><span class="en">Theorem 1 (slide 45)</span></div>
+    <p><span class="ar"><span class="m">R</span> متعدية <b>لو وفقط لو</b> <span class="m">R^n ⊆ R</span> لكل <span class="m">n = 1,2,3,…</span> — يعني مفيش طريق بيطلعك بره العلاقة.</span>
+    <span class="en"><span class="m">R</span> is transitive <b>iff</b> <span class="m">R^n ⊆ R</span> for every <span class="m">n ≥ 1</span>: no path ever leaves the relation.</span></p>
+  </div>
+</section>
 
-row 1 of M_R²: 0·r1 + 1·r2 + 0·r3 = 0 0 1
-row 2 of M_R²: 0·r1 + 0·r2 + 1·r3 = 1 1 0
-row 3 of M_R²: 1·r1 + 1·r2 + 0·r3 = 0 1 1
+<section class="sec" id="s2">
+  <div class="sech"><span class="n">2</span><h2><span class="ar">تمثيل العلاقات</span><span class="en">Representing relations</span><span>MATRICES &amp; DIGRAPHS</span></h2></div>
+  <p><span class="ar">العلاقة على مجموعتين منتهيتين بتتحول لجدول أصفار وآحاد. الجدول ده أسرع في الفحص من قراءة الأزواج واحد واحد، وامتحان المصفوفات بييجي منه كتير.</span>
+  <span class="en">A relation between finite sets becomes a zero-one table, which makes the property tests mechanical.</span></p>
 
-M_R² = 0 0 1
-       1 1 0
-       0 1 1</div>
-<p class="why">بدل ما تحسب كل خانة لوحدها، شوف الصف فيه واحد فين، وجيب الصف المقابل من المصفوفة التانية، واعمل «أو» بينهم. ده بيوفر وقت كبير في الامتحان.</p>
-</div>
-<div class="aham"><b style="color:#fbbf24">أهم حاجة</b><p>الضرب المنطقي مش ضرب أرقام: الضرب هنا «و» والجمع «أو». عشان كده الناتج دايمًا أصفار وواحدات.</p></div>
-</div>
+  <div class="def">
+    <div class="t"><span class="ar">مصفوفة العلاقة</span><span class="en">The zero-one matrix</span></div>
+    <p><span class="ar">لو <span class="m">A = {a1,…,am}</span> و <span class="m">B = {b1,…,bn}</span>، المصفوفة <span class="m">M_R = [m_ij]</span> فيها <span class="m">m</span> صفوف و <span class="m">n</span> أعمدة، و<span class="m">m_ij = 1</span> لو <span class="m">(a_i, b_j) ∈ R</span> وغير كده <span class="m">0</span>.</span>
+    <span class="en">Rows follow A, columns follow B: <span class="m">m_ij = 1</span> exactly when <span class="m">(a_i, b_j) ∈ R</span>.</span></p>
+  </div>
 
-<div class="topic">
-<h3>Digraphs<span>الرسم الموجه</span></h3>
-<p class="en" dir="ltr" lang="en">A directed graph, or digraph, has a set V of vertices and a set E of ordered pairs of vertices called edges. In the edge (a, b), a is the initial vertex and b is the terminal vertex. A loop is an edge from a vertex to itself, and it records the pair (a, a).</p>
-<div class="law">edge (a, b):   a = initial vertex,  b = terminal vertex
-loop (a, a):   a is related to itself</div>
-<div class="ar" dir="rtl" lang="ar"><p>الرسم الموجه هو نفس الأزواج لكن بالشكل: كل عنصر دايرة، وكل زوج سهم من الأول للتاني. السهم اللي بيرجع لنفس الدايرة معناه إن العنصر مرتبط بنفسه.</p><p>من الرسم تقدر تقرا الخواص بسرعة: لو كل دايرة فيها سهم لنفسها يبقى انعكاسية، ولو كل سهم له سهم عكسي يبقى تماثلية.</p></div>
-<div class="ex">
-<p class="q">مسألة ١٨ من ورقة المراجعة: أزواج من رسم موجه</p>
-<div class="a">R = {(a,a), (a,b), (a,c),
-     (b,a), (b,b), (b,c),
-     (c,a), (c,b),
-     (d,d)}</div>
-<p class="why">كل سهم زوج، وكل حلقة زوج العنصر مع نفسه. مفيش سهم خارج من d غير الحلقة، فمفيش أزواج ليها غير الزوج اللي مع نفسها.</p>
-</div>
-<div class="aham"><b style="color:#fbbf24">أهم حاجة</b><p>الحلقة في الرسم هي الزوج اللي العنصر فيه مع نفسه، ومن غيرها العلاقة مش انعكاسية.</p></div>
-</div>
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال (شريحة 48)</span><span class="en">Example (slide 48)</span></span>
+      <span class="ar"><span class="m">A = {1,2,3}</span>، <span class="m">B = {1,2}</span>، والعلاقة <span class="m">a &gt; b</span>. اكتب <span class="m">M_R</span>.</span>
+      <span class="en">For <span class="m">A = {1,2,3}</span>, <span class="m">B = {1,2}</span> and <span class="m">a &gt; b</span>, write <span class="m">M_R</span>.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar">الأزواج: <span class="m">R = {(2,1),(3,1),(3,2)}</span>، يبقى المصفوفة (3×2):<br>
+      <span class="m">[0 0]<br>[1 0]<br>[1 1]</span><br>الصف الأول (للعنصر 1) كله أصفار لأن 1 مش أكبر من أي حاجة في B.</span>
+      <span class="en">The pairs are <span class="m">{(2,1),(3,1),(3,2)}</span>, so <span class="m">M_R = [[0,0],[1,0],[1,1]]</span>; row 1 is all zeros because 1 &gt; b is false for both b.</span></div>
+  </div>
 
-<h2>٣ · الإغلاق<span class="h-en">closures of relations</span></h2>
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال (شريحة 49) — بالعكس</span><span class="en">Example (slide 49) — reading back</span></span>
+      <span class="ar">مصفوفة من 3 صفوف و5 أعمدة على <span class="m">B = {a,b,c,d,e}</span>. اقرأ منها الأزواج.</span>
+      <span class="en">Read the ordered pairs back out of the matrix.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar">كل <span class="m">1</span> في الصف <span class="m">i</span> والعمود <span class="m">j</span> معناها الزوج <span class="m">(i, b_j)</span>:<br>
+      <span class="m">R = {(1,b),(2,a),(2,c),(2,d),(3,a),(3,c),(3,e)}</span>. اقرأ صف صف مش عمود عمود.</span>
+      <span class="en">Every 1 at row i, column j gives <span class="m">(i, b_j)</span>: <span class="m">{(1,b),(2,a),(2,c),(2,d),(3,a),(3,c),(3,e)}</span>.</span></div>
+  </div>
 
-<div class="topic">
-<h3>Reflexive and symmetric closure<span>الإغلاق الانعكاسي والتماثلي</span></h3>
-<p class="en" dir="ltr" lang="en">If a relation R does not have a property P, the closure of R with respect to P is the smallest relation on the same set that contains R and has P. The reflexive closure adds the missing pairs (a, a), that is R ∪ I_A. The symmetric closure adds the reverse of every pair, that is R ∪ R⁻¹.</p>
-<div class="law">reflexive closure   =  R ∪ I_A
-symmetric closure   =  R ∪ R⁻¹</div>
-<div class="ar" dir="rtl" lang="ar"><p>الإغلاق معناه أصغر إضافة تخلي العلاقة عندها الخاصية اللي ناقصة، من غير ما نزوّد أي زوج مش لازم. عشان كده بنضيف أقل حاجة ممكنة.</p><p>الإغلاق الانعكاسي بيضيف الأزواج الناقصة بتاعة العنصر مع نفسه بس. والإغلاق التماثلي بيضيف عكس كل زوج موجود.</p></div>
-<div class="ex">
-<p class="q">مثال الفصل: العلاقة على المجموعة {1, 2, 3}</p>
-<div class="a">R = {(1,1), (1,2), (2,1), (3,2)}
+  <h3><span class="ar">الخصائص على المصفوفة — الجدول اللي بيتحفظ</span><span class="en">Properties seen in the matrix</span></h3>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th><span class="ar">الخاصية</span><span class="en">Property</span></th><th><span class="ar">شكل المصفوفة</span><span class="en">Shape of M_R</span></th></tr></thead>
+    <tbody>
+      <tr><td>Reflexive</td><td><span class="ar">كل عناصر القطر الرئيسي = 1 (والباقي حر)</span><span class="en">every diagonal entry is 1 (the rest is free)</span></td></tr>
+      <tr><td>Irreflexive</td><td><span class="ar">كل عناصر القطر = 0</span><span class="en">every diagonal entry is 0</span></td></tr>
+      <tr><td>Symmetric</td><td><span class="ar"><span class="m">M_R = M_Rᵀ</span> — المصفوفة زي منعكسها حوالين القطر</span><span class="en"><span class="m">M_R = M_Rᵀ</span></span></td></tr>
+      <tr><td>Antisymmetric</td><td><span class="ar">مفيش <span class="m">1</span>ين متقابلين بره القطر: <span class="m">m_ij = 1 → m_ji = 0</span> لكل <span class="m">i ≠ j</span></span><span class="en">no mirrored pair of 1s off the diagonal</span></td></tr>
+      <tr><td>Transitive</td><td><span class="ar"><span class="m">M_R ⊙ M_R ⊆ M_R</span> (كل 1 في <span class="m">R²</span> موجود في <span class="m">R</span>)</span><span class="en"><span class="m">M_R ⊙ M_R ⊆ M_R</span></span></td></tr>
+    </tbody>
+  </table></div>
 
-reflexive closure  = {(1,1), (2,2), (3,3), (1,2), (2,1), (3,2)}
-symmetric closure  = {(1,1), (1,2), (2,1), (3,2), (2,3)}</div>
-<p class="why">في الانعكاسي ضفنا الزوجين الناقصين للعنصر مع نفسه، وفي التماثلي ضفنا عكس الزوج اللي ملهوش عكس وخلّينا الباقي زي ما هو.</p>
-</div>
-<div class="aham"><b style="color:#fbbf24">أهم حاجة</b><p>الإغلاق بيضيف على العلاقة الأصلية ومش بيشيل منها حاجة، ودايمًا أصغر إضافة ممكنة.</p></div>
-</div>
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال (شريحة 52)</span><span class="en">Example (slide 52)</span></span>
+      <span class="ar">مصفوفة علاقة على مجموعة، كل عناصر قطرها 1 وهي متماثلة حوالين القطر. هل هي reflexive / symmetric / antisymmetric؟</span>
+      <span class="en">A matrix has 1s all along the diagonal and is symmetric about it. Which properties hold?</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar">reflexive: أيوه (القطر كله 1). symmetric: أيوه (<span class="m">M = Mᵀ</span>). antisymmetric: لأ — لأن فيه <span class="m">1</span>ين متقابلين بره القطر، وده معناه عنصرين مختلفين مرتبطين بالاتجاهين.</span>
+    <span class="en">Reflexive (diagonal all 1) and symmetric (M = Mᵀ), but <b>not</b> antisymmetric: the mirrored 1s off the diagonal are two distinct elements related both ways.</span></div>
+  </div>
 
-<div class="topic">
-<h3>Transitive closure<span>الإغلاق المتعدي</span></h3>
-<p class="en" dir="ltr" lang="en">A path from a to b in a digraph is a sequence of edges where each edge ends where the next one starts; its length is the number of edges, and a path of length zero goes from a to a. A path of length at least one that starts and ends at the same vertex is a circuit. The connectivity relation R* contains the pairs (a, b) for which a path of length at least one goes from a to b, and the transitive closure of R is exactly R*. For a set with n elements, M_{R*} = M_R ∨ M_R² ∨ … ∨ M_R^n.</p>
-<div class="law">transitive closure of R = R*
-M_(R*) = M_R ∨ M_R^[2] ∨ M_R^[3] ∨ … ∨ M_R^[n]</div>
-<div class="ar" dir="rtl" lang="ar"><p>الإغلاق المتعدي بيضيف كل زوج تقدر توصله بمشي، مش بس بخطوة واحدة. عشان كده بنجمع كل القوى لحد عدد عناصر المجموعة.</p><p>عدد العناصر هو الحد الأعلى اللي محتاجه، لأن أي مسار أطول من كده لازم يكون فيه تكرار، والتكرار مش بيضيف زوج جديد.</p></div>
-<div class="ex">
-<p class="q">مسألة ١٩ من ورقة المراجعة: أصغر علاقة فيها الخاصية</p>
-<div class="a">R = {(1,2), (1,4), (3,3), (4,1)}   on {1, 2, 3, 4}
+  <h3><span class="ar">عمليات Boolean على المصفوفات</span><span class="en">Boolean operations on the matrices</span></h3>
+  <p><span class="ar">الاتحاد والتقاطع بيتحسبوا عنصر عنصر بـ <b>join</b> (أو) و <b>meet</b> (و). والتركيب <span class="m">S ∘ R</span> بيتحسب بـ <b>الضرب المنطقي</b>: <span class="m">t_ij = 1</span> لو فيه <span class="m">k</span> بحيث <span class="m">r_ik = 1</span> و <span class="m">s_kj = 1</span> — يعني نفس ضرب المصفوفات بس بالـ OR والـ AND بدل الجمع والضرب.</span>
+  <span class="en">Union and intersection are elementwise join/meet. The composite uses the Boolean product: <span class="m">t_ij = ∨_k (r_ik ∧ s_kj)</span>, i.e. matrix multiplication with OR and AND.</span></p>
+  <div class="law">(M_S ⊙ M_R)_ij = (r_i1 ∧ s_1j) ∨ (r_i2 ∧ s_2j) ∨ … ∨ (r_ik ∧ s_kj)
+M_R² = M_R ⊙ M_R ,  M_R³ = M_R² ⊙ M_R , …</div>
 
-reflexive + transitive:
-  add (1,1), (2,2), (4,4)
-  (4,1) and (1,2)  ⇒  add (4,2)
-  = {(1,1), (1,2), (1,4), (2,2), (3,3), (4,1), (4,2), (4,4)}
+  <h3><span class="ar">الرسم الموجّه (Digraph)</span><span class="en">Directed graphs</span></h3>
+  <p><span class="ar">الرسم الموجّه فيه مجموعة رؤوس <span class="m">V</span> ومجموعة أضلاع <span class="m">E</span> (أزواج مرتبة). الضلع <span class="m">(a,b)</span> بيبدأ من <span class="m">a</span> (initial vertex) وينتهي عند <span class="m">b</span> (terminal vertex). والضلع اللي بيبدأ وينتهي عند نفس الرأس اسمه <b>loop</b>.</span>
+  <span class="en">A digraph has vertices V and edges E; edge <span class="m">(a,b)</span> runs from the initial vertex a to the terminal vertex b, and a self-edge is a loop.</span></p>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th><span class="ar">الخاصية</span><span class="en">Property</span></th><th><span class="ar">شكلها في الرسم</span><span class="en">In the digraph</span></th></tr></thead>
+    <tbody>
+      <tr><td>Reflexive</td><td><span class="ar">loop عند كل رأس</span><span class="en">a loop at every vertex</span></td></tr>
+      <tr><td>Symmetric</td><td><span class="ar">كل سهم بين رأسين ليه سهم معاكس</span><span class="en">every arrow between two vertices has its reverse</span></td></tr>
+      <tr><td>Antisymmetric</td><td><span class="ar">مفيش سهمين متعاكسين بين رأسين مختلفين (الـ loops مسموحة)</span><span class="en">no opposite arrows between distinct vertices (loops are fine)</span></td></tr>
+      <tr><td>Transitive</td><td><span class="ar">لو فيه طريق من a لـ b ومن b لـ c، لازم سهم مباشر من a لـ c</span><span class="en">every two-edge path has a direct arrow</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال (شريحة 62)</span><span class="en">Example (slide 62)</span></span>
+      <span class="ar">ارسم <span class="m">R = {(a,b),(a,d),(b,b),(b,d),(c,a),(c,b),(d,b)}</span>.</span>
+      <span class="en">Draw <span class="m">R = {(a,b),(a,d),(b,b),(b,d),(c,a),(c,b),(d,b)}</span>.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar">أربع رؤوس. من <span class="m">a</span> سهمين لـ <span class="m">b</span> و <span class="m">d</span>. عند <span class="m">b</span> loop (لأن <span class="m">(b,b)</span> موجود) وسهم لـ <span class="m">d</span>. من <span class="m">c</span> سهمين لـ <span class="m">a</span> و <span class="m">b</span>. من <span class="m">d</span> سهم لـ <span class="m">b</span>. مفيش loops عند a أو c أو d، يبقى العلاقة مش reflexive.</span>
+    <span class="en">Four vertices: a→b, a→d, b→d, c→a, c→b, d→b, plus a loop at b only. Not reflexive, since only b has a loop.</span></div>
+  </div>
+</section>
 
-symmetric + transitive:
-  add (2,1)
-  (1,2) and (2,1)  ⇒  (1,1)
-  (2,1) and (1,2)  ⇒  (2,2)
-  (4,1) and (1,4)  ⇒  (4,4)
-  (2,1) and (1,4)  ⇒  (2,4)
-  (4,1) and (1,2)  ⇒  (4,2)
-  = {(1,1), (1,2), (1,4), (2,1), (2,2), (2,4), (3,3), (4,1), (4,2), (4,4)}</div>
-<p class="why">في الحالة التانية الإغلاق التماثلي والمتعدي وصلوا لعلاقة انعكاسية كمان، فمحتاجناش نضيف أي زوج للعنصر مع نفسه، وده اللي بيخلي إجابة الحالة التالتة هي نفسها.</p>
-</div>
-<div class="aham"><b style="color:#fbbf24">أهم حاجة</b><p>الإغلاق المتعدي معناه: أي زوج ممكن توصله بمشي. ولو عايز الثلاثة مع بعض، ابدأ بالتماثلي بعدين المتعدي، وممكن تلاقي الانعكاسي جه مجانًا.</p></div>
-</div>
+<section class="sec" id="s3">
+  <div class="sech"><span class="n">3</span><h2><span class="ar">إغلاقات العلاقات</span><span class="en">Closures of relations</span><span>CLOSURES</span></h2></div>
+  <p><span class="ar">لو العلاقة مش عندها خاصية معينة، الإغلاق هو <b>أصغر علاقة</b> فيها الخاصية دي وبتحتوي العلاقة الأصلية. يعني بنضيف أقل عدد ممكن من الأزواج.</span>
+  <span class="en">A closure is the <b>smallest</b> relation that has property P and still contains R: add the fewest pairs possible.</span></p>
 
-<h2>٤ · علاقات التكافؤ<span class="h-en">equivalence relations</span></h2>
+  <div class="def">
+    <div class="t"><span class="ar">الإغلاق الانعكاسي</span><span class="en">Reflexive closure</span></div>
+    <p><span class="ar">بنضيف كل أزواج القطر الناقصة: <span class="m">R ∪ I_A</span> (وبنسميها <span class="m">R ∪ Δ</span>).</span>
+    <span class="en"><span class="m">R ∪ I_A</span> — add exactly the missing diagonal pairs.</span></p>
+  </div>
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال (شريحة 67)</span><span class="en">Example (slide 67)</span></span>
+      <span class="ar"><span class="m">R = {(1,1),(1,2),(2,1),(3,2)}</span> على <span class="m">{1,2,3}</span>. اعمل الإغلاق الانعكاسي.</span>
+      <span class="en">Reflexive closure of <span class="m">R = {(1,1),(1,2),(2,1),(3,2)}</span> on <span class="m">{1,2,3}</span>.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar">الناقص <span class="m">(2,2)</span> و <span class="m">(3,3)</span> (الـ <span class="m">(1,1)</span> موجود)، يبقى:<br>
+      <span class="m">{(1,1),(2,2),(3,3),(1,2),(2,1),(3,2)}</span></span>
+      <span class="en">Only <span class="m">(2,2)</span> and <span class="m">(3,3)</span> were missing; add them to R.</span></div>
+  </div>
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال (شريحة 68)</span><span class="en">Example (slide 68)</span></span>
+      <span class="ar">الإغلاق الانعكاسي لـ <span class="m">R = {(a,b) | a &lt; b}</span> على الأعداد الصحيحة.</span>
+      <span class="en">Reflexive closure of <span class="m">a &lt; b</span> on the integers.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar"><span class="m">{(a,b) | a &lt; b} ∪ {(a,a)} = {(a,b) | a ≤ b}</span> — ضفنا حالة التساوي.</span>
+    <span class="en">Adding the diagonal turns <span class="m">a &lt; b</span> into <span class="m">a ≤ b</span>.</span></div>
+  </div>
 
-<div class="topic">
-<h3>Definition<span>التعريف</span></h3>
-<p class="en" dir="ltr" lang="en">A relation on a set A is called an equivalence relation if it is reflexive, symmetric and transitive. The three properties together split the set into groups whose members are all related to each other.</p>
-<div class="law">equivalence relation  =
-reflexive and symmetric and transitive</div>
-<div class="ar" dir="rtl" lang="ar"><p>علاقة التكافؤ هي العلاقة اللي فيها التلات خواص مع بعض. كل خاصية لوحدها مش كفاية، والتلاتة مع بعض معناهم إن العناصر بتتقسم لمجموعات كل واحد جوه مجموعته مرتبط بكل اللي معاه.</p></div>
-<div class="ex">
-<p class="q">مثال ٢ من الفصل: العلاقة على الأعداد الحقيقية اللي فرقها عدد صحيح</p>
-<div class="a">R = {(a, b) | (a − b) is an integer}
+  <div class="def">
+    <div class="t"><span class="ar">الإغلاق التماثلي</span><span class="en">Symmetric closure</span></div>
+    <p><span class="ar">بنضيف عكس كل زوج: <span class="m">R ∪ R⁻¹</span>، حيث <span class="m">R⁻¹ = {(b,a) | (a,b) ∈ R}</span>.</span>
+    <span class="en"><span class="m">R ∪ R⁻¹</span>, where <span class="m">R⁻¹ = {(b,a) | (a,b) ∈ R}</span>.</span></p>
+  </div>
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال (شريحة 69)</span><span class="en">Example (slide 69)</span></span>
+      <span class="ar">نفس العلاقة اللي فوق: <span class="m">{(1,1),(1,2),(2,1),(3,2)}</span> — اعمل الإغلاق التماثلي.</span>
+      <span class="en">Symmetric closure of the same relation.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar">الناقص عكس <span class="m">(3,2)</span> وهو <span class="m">(2,3)</span>:<br>
+      <span class="m">{(1,1),(1,2),(2,1),(3,2),(2,3)}</span>. ولو العلاقة كانت <span class="m">a &gt; b</span> على الموجبة يبقى إغلاقها التماثلي <span class="m">a ≠ b</span>.</span>
+      <span class="en">Add <span class="m">(2,3)</span>; and the symmetric closure of <span class="m">a &gt; b</span> on positives is <span class="m">a ≠ b</span>.</span></div>
+  </div>
 
-reflexive:     a − a = 0 is an integer            ✔
-symmetric:     a − b integer ⇒ b − a integer       ✔
-transitive:    (a − b) + (b − c) = a − c integer   ✔
-∴ R is an equivalence relation</div>
-<p class="why">لاحظ إن كل خاصية اتأكدت من نفس الفكرة: الفرق بين العنصرين. الانعكاسي لأن الصفر عدد صحيح، والتماثلي لأن عكس العدد الصحيح عدد صحيح، والمتعدي لأن مجموع عددين صحيحين عدد صحيح.</p>
-</div>
-<div class="aham"><b style="color:#fbbf24">أهم حاجة</b><p>علاقة التكافؤ مش خاصية رابعة، هي تلات خواص مع بعض. أي واحدة ناقصة، العلاقة مش تكافؤ.</p></div>
-</div>
+  <h3><span class="ar">المسارات والدوائر</span><span class="en">Paths and circuits</span></h3>
+  <p><span class="ar">المسار من <span class="m">a</span> لـ <span class="m">b</span> هو سلسلة أضلاع نهاية كل ضلع هي بداية اللي بعده. <b>طول المسار = عدد الأضلاع</b>. وفيه مسار طوله صفر من أي رأس لنفسه (بدون أضلاع). ولو المسار طوله <span class="m">≥ 1</span> وبدأ وانتهى عند نفس الرأس اسمه <b>circuit</b> أو <b>cycle</b>.</span>
+  <span class="en">A path is a chain of edges where each edge's terminal vertex starts the next. Its <b>length is the number of edges</b>; the empty path has length 0. A path of length ≥ 1 that starts and ends at the same vertex is a circuit/cycle.</span></p>
 
-<div class="topic">
-<h3>Notes the slides add<span>ملاحظات في الشرائح</span></h3>
-<div class="note">
-<ul>
-<li>لو المجموعة فاضية، العلاقة الفاضية عليها انعكاسية وتماثلية ومتعدية، بس بشكل شكلي لأن مفيش عناصر تتأكد عليها.</li>
-<li>على أي مجموعة، العلاقة الفاضية لا انعكاسية ومتعدية وتماثلية وضد التماثل، لكنها مش انعكاسية.</li>
-<li>العلاقة الشاملة اللي فيها كل الأزواج انعكاسية وتماثلية ومتعدية، لكنها مش ضد التماثل.</li>
-</ul>
-</div>
-<div class="aham"><b style="color:#fbbf24">أهم حاجة</b><p>الحالتين الطرفيتين، الفاضية والكاملة، بييجوا في الامتحان كتير، والفرق بينهم إن الفاضية مش انعكاسية والكاملة مش ضد التماثل.</p></div>
-</div>
+  <div class="def">
+    <div class="t"><span class="ar">الإغلاق المتعدي</span><span class="en">Transitive closure</span></div>
+    <p><span class="ar">علاقة الاتصال <span class="m">R*</span> فيها كل زوج <span class="m">(a,b)</span> فيه مسار طوله على الأقل 1 من <span class="m">a</span> لـ <span class="m">b</span>. والإغلاق المتعدي <b>هو</b> <span class="m">R*</span>.</span>
+    <span class="en">The connectivity relation <span class="m">R*</span> holds every pair joined by a path of length ≥ 1; the transitive closure equals <span class="m">R*</span>.</span></p>
+    <p><span class="ar">وبالمصفوفات: <span class="m">M_R* = M_R ∨ M_R^[2] ∨ … ∨ M_R^[n]</span> لمجموعة فيها <span class="m">n</span> عنصر. بنقف عند <span class="m">n</span> لأن أي مسار أطول من <span class="m">n</span> لازم يكون فيه رأس متكرر، وبالتالي فيه جزء ممكن يتحذف.</span>
+    <span class="en">Matrix form: <span class="m">M_R* = M_R ∨ M_R^[2] ∨ … ∨ M_R^[n]</span>. We stop at n because any longer path repeats a vertex and can be shortened.</span></p>
+  </div>
+
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال محسوب بالكامل</span><span class="en">A fully worked example</span></span>
+      <span class="ar"><span class="m">R = {(1,2),(2,3),(3,4)}</span> على <span class="m">{1,2,3,4}</span>. احسب الإغلاق المتعدي.</span>
+      <span class="en">Transitive closure of <span class="m">R = {(1,2),(2,3),(3,4)}</span> on <span class="m">{1,2,3,4}</span>.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar"><span class="m">R² = {(1,3),(2,4)}</span>، <span class="m">R³ = {(1,4)}</span>، <span class="m">R⁴ = ∅</span>. يبقى:<br>
+      <span class="m">R* = {(1,2),(2,3),(3,4),(1,3),(2,4),(1,4)}</span><br>
+      أي: كل زوج فيه طريق من الأصغر للأكبر. ولاحظ إن <span class="m">R*</span> متعدية فعلًا.</span>
+      <span class="en"><span class="m">R² = {(1,3),(2,4)}</span>, <span class="m">R³ = {(1,4)}</span>, <span class="m">R⁴ = ∅</span>, so <span class="m">R*</span> is R plus those three pairs — every pair joined by a downward-to-upward chain.</span></div>
+  </div>
+</section>
+
+<section class="sec" id="s4">
+  <div class="sech"><span class="n">4</span><h2><span class="ar">علاقات التكافؤ</span><span class="en">Equivalence relations</span><span>EQUIVALENCE</span></h2></div>
+  <div class="def">
+    <div class="t"><span class="ar">التعريف</span><span class="en">Definition</span></div>
+    <p><span class="ar">العلاقة على <span class="m">A</span> اسمها علاقة تكافؤ لو كانت <b>انعكاسية + متماثلة + متعدية</b>. التلاتة مع بعض، مش اتنين.</span>
+    <span class="en">A relation is an equivalence relation when it is <b>reflexive, symmetric and transitive</b> — all three.</span></p>
+  </div>
+
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال (شريحة 83)</span><span class="en">Example (slide 83)</span></span>
+      <span class="ar">اثبت إن <span class="m">R = {(a,b) | a − b عدد صحيح}</span> على الأعداد الحقيقية علاقة تكافؤ.</span>
+      <span class="en">Show that <span class="m">R = {(a,b) | a − b is an integer}</span> on the reals is an equivalence relation.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar"><b>انعكاسية:</b> <span class="m">a − a = 0</span> و0 عدد صحيح، يبقى <span class="m">(a,a) ∈ R</span>.<br>
+      <b>تماثلية:</b> لو <span class="m">(a,b) ∈ R</span> يبقى <span class="m">a − b</span> صحيح، و<span class="m">b − a = −(a − b)</span> صحيح كمان، يبقى <span class="m">(b,a) ∈ R</span>.<br>
+      <b>تعدية:</b> لو <span class="m">a − b</span> و <span class="m">b − c</span> صحيحين، يبقى مجموعهما <span class="m">a − c</span> صحيح، يبقى <span class="m">(a,c) ∈ R</span>.</span>
+      <span class="en">Reflexive: <span class="m">a − a = 0</span> is an integer. Symmetric: <span class="m">b − a = −(a − b)</span>. Transitive: <span class="m">(a − b) + (b − c) = a − c</span> is an integer.</span></div>
+  </div>
+
+  <div class="note">
+    <div class="t"><span class="ar">أمثلة سريعة: مين علاقة تكافؤ ومين لأ</span><span class="en">Quick check: which are equivalence relations</span></div>
+    <p><span class="ar"><b>أيوه:</b> التساوي <span class="m">a = b</span>؛ «نفس الباقي» (congruence mod m)؛ «<span class="m">a − b</span> عدد صحيح»؛ أي علاقة «نفس الشيء» (same birth year, same city).</span>
+    <span class="en"><b>Yes:</b> equality, congruence mod m, "a − b is an integer", any "same …" relation.</span></p>
+    <p><span class="ar"><b>لأ:</b> «يقسم» على الموجبة (مش متماثلة)؛ <span class="m">a ≤ b</span> (مش متماثلة)؛ <span class="m">a &lt; b</span> (مش انعكاسية ولا متماثلة)؛ «صديق لـ» (مش متعدية بالضرورة).</span>
+    <span class="en"><b>No:</b> divides (not symmetric), <span class="m">a ≤ b</span> (not symmetric), <span class="m">a &lt; b</span> (neither reflexive nor symmetric), "is a friend of" (not transitive).</span></p>
+  </div>
+
+  <div class="tip"><img src="../../faces/determined.png" alt="" width="44" height="44">
+    <p><span class="ar"><b>حكم سريع في الامتحان</b>لو السؤال «هل دي علاقة تكافؤ؟» جرّب التلاتة بالترتيب: (1) هل كل عنصر مرتبط بنفسه؟ (2) هل فيه زوج من غير عكسه؟ (3) هل فيه سلسلة من غير اختصارها؟ أول «لأ» بتوقف الإجابة وتكتب السبب.</span>
+    <span class="en"><b>Exam shortcut</b>Test in order: reflexivity, symmetry, transitivity. The first failure ends it — name the failing pair.</span></p></div>
+</section>
+
+<section class="sec" id="before">
+  <div class="sech"><span class="n">✓</span><h2><span class="ar">قبل الامتحان</span><span class="en">Before the exam</span><span>CHECKLIST</span></h2></div>
+  <ul class="chk">
+    <li><span class="ar">أكتب تعريف العلاقة كمجموعة أزواج، وعدد العلاقات <span class="m">2^(n²)</span> من غير تفكير</span><span class="en">Define a relation as a set of pairs, and state <span class="m">2^(n²)</span> instantly</span></li>
+    <li><span class="ar">أفرّق بين symmetric و antisymmetric وأعرف إن الاتنين مش عكس بعض</span><span class="en">Tell symmetric from antisymmetric, knowing they are not opposites</span></li>
+    <li><span class="ar">أفحص الخمس خصائص من الأزواج ومن المصفوفة ومن الرسم</span><span class="en">Test all five properties from pairs, matrix and digraph</span></li>
+    <li><span class="ar">أحسب <span class="m">S ∘ R</span> وأنا واخد بالي إن <span class="m">R</span> الأول</span><span class="en">Compute <span class="m">S ∘ R</span> remembering R goes first</span></li>
+    <li><span class="ar">أجيب الإغلاق الانعكاسي والتماثلي والمتعدي وأعرف أصغر إضافة مطلوبة</span><span class="en">Produce the three closures and the smallest addition each needs</span></li>
+    <li><span class="ar">أثبت إن علاقة تكافؤ بالخطوات التلاتة بالترتيب</span><span class="en">Prove an equivalence relation in the three steps</span></li>
+  </ul>
+</section>
+
+<section class="quiz" id="quiz">
+  <div class="qhead">
+    <div class="row">
+      <img src="../../faces/proud.png" alt="" width="52" height="52">
+      <div>
+        <b><span class="ar">أسئلة الفصل — 20 سؤال</span><span class="en">Chapter questions — 20</span></b>
+        <p><span class="ar">دوس على الإجابة، هتعرف على طول صح ولا غلط وليه. الإجابات بتتحفظ، فتقدر تقفل الصفحة وترجع.</span>
+        <span class="en">Tap an answer: you get right/wrong plus the reason immediately. Your answers are saved if you close the page.</span></p>
+      </div>
+    </div>
+    <div class="scorebar">
+      <span class="score" id="score"></span>
+      <button class="reset" id="resetQuiz" type="button"><span class="ar">ابدأ من الأول</span><span class="en">Start over</span></button>
+    </div>
+  </div>
+  <div id="quizlist"></div>
+</section>
+
+<section class="sec" id="written">
+  <div class="sech"><span class="n">✎</span><h2><span class="ar">أسئلة مقالية — حل وجاوب بنفسك</span><span class="en">Written questions — solve then reveal</span><span>WRITTEN</span></h2></div>
+  <div class="ex">
+    <div class="q"><span class="ar">1) على <span class="m">A = {1,2,3,4}</span>، العلاقة <span class="m">R = {(1,1),(2,2),(3,3),(4,4),(1,2),(2,1)}</span>: اختبر الخمس خصائص.</span>
+    <span class="en">1) Test all five properties of that relation on <span class="m">{1,2,3,4}</span>.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar">reflexive: أيوه (القطر كامل). irreflexive: لأ. symmetric: أيوه (<span class="m">(1,2)</span> و<span class="m">(2,1)</span> الاتنين موجودين، والباقي أزواج قطر). antisymmetric: لأ، لأن <span class="m">(1,2)</span> و<span class="m">(2,1)</span> موجودين و<span class="m">1 ≠ 2</span>. transitive: أيوه — كل السلسلات بتقفل على نفسها (مثلًا <span class="m">(1,2),(2,1) → (1,1)</span> موجود).</span>
+    <span class="en">Reflexive ✓, irreflexive ✗, symmetric ✓, antisymmetric ✗ (1≠2 related both ways), transitive ✓.</span></div>
+  </div>
+  <div class="ex">
+    <div class="q"><span class="ar">2) علاقة <span class="m">R</span> على <span class="m">{1,2,3}</span> مصفوفتها كلها أصفار. اذكر كل خاصية عندها ومع السبب.</span>
+    <span class="en">2) A relation on <span class="m">{1,2,3}</span> has an all-zero matrix. Which properties does it have, and why?</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar">المصفوفة الصفرية = العلاقة الفاضية <span class="m">R = ∅</span>: irreflexive (مفيش قطر)، symmetric (مفيش زوج ينقض)، antisymmetric (مفيش زوجين متعاكسين)، transitive (مفيش سلسلة تحتاج اختصار). لكنها <b>مش reflexive</b> لأن المجموعة مش فاضية.</span>
+    <span class="en">The empty relation: irreflexive, symmetric, antisymmetric, transitive — but not reflexive, because A is not empty.</span></div>
+  </div>
+  <div class="ex">
+    <div class="q"><span class="ar">3) <span class="m">R = {(1,2),(2,3),(3,1)}</span> على <span class="m">{1,2,3}</span>. احسب <span class="m">R²</span> و <span class="m">R*</span>.</span>
+    <span class="en">3) For <span class="m">R = {(1,2),(2,3),(3,1)}</span> on <span class="m">{1,2,3}</span>, compute <span class="m">R²</span> and <span class="m">R*</span>.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar"><span class="m">R² = {(1,3),(2,1),(3,2)}</span> (خطوتين)، <span class="m">R³ = {(1,1),(2,2),(3,3)}</span> (تلات خطوات وترجع لنفسك). يبقى <span class="m">R* = A × A</span> — كل رأس بيوصل لكل رأس، لأن الدورة بتلف على التلاتة.</span>
+    <span class="en"><span class="m">R²</span> holds the two-step pairs, <span class="m">R³</span> the diagonal, so <span class="m">R* = A × A</span>: the 3-cycle reaches everywhere.</span></div>
+  </div>
+</section>
 
 <footer>
-<a class="pdf" href="DS--Ch%233.pdf">الفصل PDF</a>
-<a class="pdf" href="Revision.pdf">ورقة المراجعة</a>
-<a class="hub" href="../../index.html">كل المواد</a>
+  <a class="main" href="DS--Ch%233.pdf"><span class="ar">محاضرة PDF</span><span class="en">Lecture PDF</span></a>
+  <a href="Revision.pdf"><span class="ar">ورقة المراجعة</span><span class="en">Revision sheet</span></a>
+  <a href="../../index.html#subject/discrete"><span class="ar">كل مواد الديسكريت</span><span class="en">All Discrete files</span></a>
 </footer>
+<div class="credit"><span class="ar">مبني على شرائح د. رحاب عماد (85 شريحة) — كل تعريف ومثال في الشرائح موجود هنا أو في الأسئلة.</span><span class="en">Built from Dr. Rehab Emad's 85 slides; every definition and example appears here or in the questions.</span></div>
 </div>
+
+<script>
+window.DS_CH = "ch3";
+window.DS_QUIZ = [
+{id:"q1",q:"A binary relation from A to B is:",o:["Any subset of A × B","A function from A to B","A subset of B × A","An element of A × B"],a:0,
+ whyAr:"العلاقة مجموعة أزواج مرتّبة، أول عنصر من A وتاني عنصر من B، يبقى هي جزئية من A × B. مش لازم تكون دالة ولا لازم تستخدم كل الأزواج.",
+ whyEn:"A relation is any subset of A × B; it need not be a function or use every pair."},
+{id:"q2",q:"How many relations are there on a set with 4 elements?",o:["4² = 16","2⁴ = 16","2¹⁶ = 65536","4⁴ = 256"],a:2,
+ whyAr:"عدد الأزواج الممكنة = n² = 16، وكل علاقة اختيار حر لكل زوج (موجود أو لأ)، يبقى 2 مرفوعة لـ 16.",
+ whyEn:"There are n² = 16 possible pairs and each may be in or out: 2¹⁶."},
+{id:"q3",q:"Which property says: (a,b) ∈ R implies (b,a) ∈ R?",o:["Symmetric","Antisymmetric","Transitive","Reflexive"],a:0,
+ whyAr:"دي التماثلية بالحرف. ضد التماثل شرطها مختلف: لو الاتنين موجودين يبقى a = b.",
+ whyEn:"That is symmetry verbatim; antisymmetry forces a = b when both directions hold."},
+{id:"q4",q:"Antisymmetric means:",o:["(a,b) ∈ R and (b,a) ∈ R together imply a = b","(a,b) ∈ R implies (b,a) ∉ R","R contains no (a,a)","(a,b) ∈ R implies (b,a) ∈ R"],a:0,
+ whyAr:"ضد التماثل مش منع العكس تمامًا، لكن لو الاتجاهين موجودين بين عنصرين يبقى هما نفس العنصر.",
+ whyEn:"Antisymmetry does not ban the reverse edge outright; it forces the two elements to be equal."},
+{id:"q5",q:"On {1,2,3,4}, R = {(a,b) | a divides b}. Which is true?",o:["Reflexive and transitive, not symmetric","Symmetric but not transitive","Reflexive and symmetric","Irreflexive"],a:0,
+ whyAr:"كل عدد بيقسم نفسه (انعكاسية)، وa|b وb|c يبقى a|c (متعدية)، لكن 1|2 و2∤1 (مش متماثلة).",
+ whyEn:"Reflexive (a|a) and transitive (a|b, b|c ⇒ a|c) but not symmetric (1|2, 2∤1)."},
+{id:"q6",q:"The divides relation on the positive integers is:",o:["Symmetric","Antisymmetric and transitive","An equivalence relation","Irreflexive"],a:1,
+ whyAr:"a|b و b|a مع أعداد موجبة يبقى a = b (ضد التماثل)، والانتقالية متحققة. لكنها مش متماثلة، فمش علاقة تكافؤ.",
+ whyEn:"Antisymmetric (a|b and b|a ⇒ a=b) and transitive; not symmetric, so not an equivalence relation."},
+{id:"q7",q:"Which relation is both symmetric and antisymmetric?",o:["The identity relation I_A","a < b","A × A when |A| > 1","The divides relation"],a:0,
+ whyAr:"I_A فيها أزواج قطر بس: أي زوجين متعاكسين هما نفس الزوج، فشرط ضد التماثل متحقق، والتماثل كذلك. والعلاقة الفاضية كمان.",
+ whyEn:"I_A has only diagonal pairs, so both conditions hold; the empty relation is another example."},
+{id:"q8",q:"The empty relation on a non-empty set A is:",o:["Reflexive only","Irreflexive, symmetric, antisymmetric and transitive","Reflexive, symmetric and transitive","Not a relation"],a:1,
+ whyAr:"مفيش أي زوج، فمفيش عنصر مرتبط بنفسه (irreflexive)، ومفيش زوج ينقض التماثل أو ضد التماثل أو التعدية. الـ reflexive بس هي اللي بتفشل لأن A مش فاضية.",
+ whyEn:"No pairs at all, so it is irreflexive, symmetric, antisymmetric and transitive; only reflexivity fails."},
+{id:"q9",q:"In S ∘ R, the pair (a,c) exists when:",o:["(a,b) ∈ S and (b,c) ∈ R for some b","(a,b) ∈ R and (b,c) ∈ S for some b","(a,c) ∈ R and (c,a) ∈ S","a = c"],a:1,
+ whyAr:"بتمشي على R الأول بعدين S. الاختيار الأول هو عكس الترتيب وده أشهر غلط في الامتحان.",
+ whyEn:"You travel R first, then S — the reverse order is the classic exam mistake."},
+{id:"q10",q:"R is transitive if and only if:",o:["R² = R","Rⁿ ⊆ R for every n ≥ 1","R ⊆ R²","R ∪ R² = R³"],a:1,
+ whyAr:"دي نظرية 1: التعدية معناها إن أي طريق مهما طال لسه جوه R. مش لازم R² تساوي R بالظبط، يكفي تكون جزئية منها.",
+ whyEn:"Theorem 1: every power of R sits inside R. Equality is not required, only containment."},
+{id:"q11",q:"A relation is reflexive if and only if its matrix has:",o:["All diagonal entries equal 1","All entries equal 1","A symmetric shape","No 1s on the diagonal"],a:0,
+ whyAr:"(a_i,a_i) ∈ R معناها m_ii = 1، فالقطر كله لازم يكون 1. باقي المصفوفة حر.",
+ whyEn:"(a_i,a_i) ∈ R means m_ii = 1, so the whole diagonal must be 1; the rest is free."},
+{id:"q12",q:"A relation is symmetric if and only if:",o:["M_R = M_Rᵀ","The diagonal is all 1s","M_R ⊙ M_R = M_R","M_R has one 1 per row"],a:0,
+ whyAr:"التماثل معناه إن الصف i والعمود i متطابقين، يعني المصفوفة تساوي منقولها.",
+ whyEn:"Symmetry is exactly M_R = M_Rᵀ."},
+{id:"q13",q:"In the matrix, antisymmetric means:",o:["No two mirrored 1s off the diagonal","The diagonal is all zeros","Every row has exactly one 1","M_R = M_Rᵀ"],a:0,
+ whyAr:"لو m_ij = 1 و m_ji = 1 مع i ≠ j يبقى عنصرين مختلفين مرتبطين بالاتجاهين، وده بينقض ضد التماثل.",
+ whyEn:"A mirrored pair of 1s off the diagonal breaks antisymmetry."},
+{id:"q14",q:"The matrix of S ∘ R is found by:",o:["Elementwise OR","Elementwise AND","The Boolean product M_S ⊙ M_R","Adding the two matrices"],a:2,
+ whyAr:"التركيب بيستخدم الضرب المنطقي: t_ij = 1 لو فيه k بحيث r_ik = 1 و s_kj = 1. الـ OR والـ AND للاتحاد والتقاطع.",
+ whyEn:"Composition uses the Boolean product; OR and AND give union and intersection."},
+{id:"q15",q:"The reflexive closure of R is:",o:["R ∪ I_A","R ∪ R⁻¹","R ∪ R²","R − I_A"],a:0,
+ whyAr:"بنضيف أزواج القطر الناقصة بس: أصغر إضافة ممكنة. R ∪ R⁻¹ هي التماثلي، وR ∪ R² بداية المتعدي.",
+ whyEn:"Add only the missing diagonal pairs: R ∪ I_A. R ∪ R⁻¹ is the symmetric closure."},
+{id:"q16",q:"The symmetric closure of R is:",o:["R ∪ R⁻¹","R ∪ I_A","R*","R ∩ R⁻¹"],a:0,
+ whyAr:"بنضيف عكس كل زوج. مثلًا a > b على الموجبة يصبح a ≠ b.",
+ whyEn:"Add the reverse of every pair: R ∪ R⁻¹."},
+{id:"q17",q:"For R on an n-element set, the matrix of the transitive closure is:",o:["M_R ∨ M_R^[2] ∨ … ∨ M_R^[n]","M_R only","M_R ⊙ M_R","M_R + M_Rᵀ"],a:0,
+ whyAr:"بناخد اتحاد كل القوى لحد n، لأن أي مسار أطول من n فيه رأس متكرر وممكن يتقصّر.",
+ whyEn:"Union of all Boolean powers up to n; longer paths repeat a vertex and can be shortened."},
+{id:"q18",q:"An equivalence relation must be:",o:["Reflexive and symmetric only","Reflexive, symmetric and transitive","Symmetric and transitive only","Reflexive and antisymmetric"],a:1,
+ whyAr:"التلاتة مع بعض. أي واحدة ناقصة والفصل بينتهي عندها.",
+ whyEn:"All three together; the first missing one ends the check."},
+{id:"q19",q:"R = {(a,b) | a − b is an integer} on the real numbers is:",o:["An equivalence relation","Not reflexive","Not symmetric","Not transitive"],a:0,
+ whyAr:"a − a = 0 صحيح، و b − a = −(a − b) صحيح، و (a − b) + (b − c) = a − c صحيح. التلاتة متحققين.",
+ whyEn:"0 is an integer, b − a = −(a − b), and the two integers add to a − c."},
+{id:"q20",q:"Which one is NOT an equivalence relation?",o:["a = b on the integers","Congruence mod 5","The divides relation on the positive integers","a − b is an integer"],a:2,
+ whyAr:"«يقسم» مش متماثلة (1|2 و2∤1)، فأول شرط ناقص هو التماثل.",
+ whyEn:"Divides is not symmetric, so it fails the definition."}
+];
+</script>
+<script src="../ds-sum.js?v=1" defer></script>
 <script src="../../notice.js?v=3" defer></script>
 <script src="../next-lecture.js?v=1" defer></script>
 <script src="../summary-tools.js?v=1" defer></script>
