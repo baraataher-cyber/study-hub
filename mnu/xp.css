@@ -168,5 +168,7 @@ html[dir="rtl"] .lb-row.lb-me{box-shadow:inset -3px 0 0 var(--green)}
 /* a bordered square reads as a button; a filled pill read as a status glyph */
 .xp-row-link{margin-inline-start:auto;display:grid;place-items:center;width:38px;height:38px;font-size:15px;line-height:1;color:var(--green);background:var(--card);border:1px solid var(--gline);border-radius:11px;font-weight:600;cursor:pointer;transition:border-color .12s,background .12s,color .12s}
 .xp-row-link:hover{border-color:var(--green);background:var(--gsoft);color:var(--green);text-decoration:none}
+/* the arrow is drawn, not typed: a glyph sits on its baseline, not in the middle of the box */
+.xp-row-link svg{display:block;overflow:visible}
 .xp-row-signin{font-size:11.5px;color:var(--green);background:none;border:0;padding:4px 0;min-height:32px;cursor:pointer;text-decoration:underline;white-space:nowrap}
 @media (max-width:767px){.xp-row{margin-top:var(--s3);padding:8px var(--s3)}}
