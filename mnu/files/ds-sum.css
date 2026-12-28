@@ -173,3 +173,11 @@ html[data-lang="en"] h1,html[data-lang="en"] h2,html[data-lang="en"] h3{font-fam
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
   .rev:active{transform:none}
 }
+
+/* ---------- the theme toggle ----------
+   one icon pair, the same one the hub header draws: moon in light, sun in dark. */
+.icon-tg{display:grid;place-items:center;width:44px;min-width:44px;padding:0}
+.icon-tg svg{display:block;width:15px;height:15px}
+.icon-tg .ic-sun{display:none}
+html[data-theme="dark"] .icon-tg .ic-moon{display:none}
+html[data-theme="dark"] .icon-tg .ic-sun{display:block}

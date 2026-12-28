@@ -14,8 +14,10 @@
     document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
     var lb = document.getElementById("langBtn");
     if (lb) lb.textContent = lang === "ar" ? "English" : "عربي";
+    /* the icon pair is in the markup: the stylesheet shows the one that matches
+       the theme, so nothing here writes a character into the button */
     var tb = document.getElementById("themeBtn");
-    if (tb) tb.textContent = theme === "dark" ? "☀︎" : "☾";
+    if (tb) tb.setAttribute("aria-label", theme === "dark" ? "الوضع النهاري" : "الوضع الليلي");
   }
   apply();
 
