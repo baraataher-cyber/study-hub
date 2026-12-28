@@ -309,10 +309,10 @@
   }
 
   /* ---------- the readout ---------- */
-  function levelName() { return t("Level ", "\u0627\u0644\u0645\u0633\u062a\u0648\u0649 ") + num(levelOf(Math.max(S.xp, total()))); }
+  function levelName() { return t("Level ", "\u0627\u0644\u0645\u0633\u062a\u0648\u0649 ") + num(levelOf(Math.max(S.xp, total(), floorGet(S.uid)))); }
 
   function cardHTML(opts) {
-    var xp = Math.max(S.xp, total());
+    var xp = Math.max(S.xp, total(), floorGet(S.uid));
     var lv = levelOf(xp), pct = levelPct(xp), next = levelNext(xp), base = levelBase(xp);
     var left = Math.max(0, next - xp);
     var signed = !!S.uid;
@@ -337,7 +337,7 @@
      a dead "level one, 0 XP" next to a sign-in button reads as unfinished. */
   window.MNU_XP_HEADER = function () {
     if (!S.uid) return "";
-    var xp = Math.max(S.xp, total()), lv = levelOf(xp), pct = levelPct(xp);
+    var xp = Math.max(S.xp, total(), floorGet(S.uid)), lv = levelOf(xp), pct = levelPct(xp);
     var left = Math.max(0, levelNext(xp) - xp);
     /* the chip carries the one number only the board had, and taps through to the
        board where the rest of it lives */
@@ -350,7 +350,7 @@
   };
 
   window.MNU_XP_HOME = function () {
-    var xp = Math.max(S.xp, total());
+    var xp = Math.max(S.xp, total(), floorGet(S.uid));
     var lv = levelOf(xp), pct = levelPct(xp), left = Math.max(0, levelNext(xp) - xp);
     var signed = !!S.uid;
     return '<div class="xp-row" data-xp data-xp-row>' +
@@ -381,7 +381,7 @@
        shows a level the list says does not exist, so his own row is drawn from
        the same numbers the card uses, and the list can never disagree with it. */
     if (me) {
-      var mine = Math.max(S.xp, total()), seen = false;
+      var mine = Math.max(S.xp, total(), floorGet(S.uid)), seen = false;
       list = list.map(function (r) {
         if (r.uid !== me) return r;
         seen = true;
@@ -494,7 +494,7 @@
   /* ---------- painting what is on screen ---------- */
   function paintLive() {
     var card = document.querySelector("[data-xp]");
-    var xp = Math.max(S.xp, total());
+    var xp = Math.max(S.xp, total(), floorGet(S.uid));
     var lv = levelOf(xp), pct = levelPct(xp);
     /* the header chip is the only place the level shows on the home page, so it
        repaints whether or not there is a card on this page */
@@ -586,7 +586,7 @@
   function hydrate() {
     var card = document.querySelector("[data-xp]");
     if (!card) return;
-    var xp = Math.max(S.xp, total());
+    var xp = Math.max(S.xp, total(), floorGet(S.uid));
     var lv = levelOf(xp);
     if (S.shown != null && S.shown !== xp) {
       /* start the digits at the old value, then roll to the new one */
