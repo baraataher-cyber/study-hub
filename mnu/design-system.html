@@ -85,8 +85,10 @@
 .ds-note b{font-weight:600}
 .ds-note p{margin:0}
 .ds-facts{display:grid;gap:var(--s2);margin:0;padding:0;list-style:none}
-.ds-facts li{display:flex;gap:var(--s2);align-items:baseline;font-size:13.5px;line-height:1.65;color:var(--ink2)}
-.ds-facts li::before{content:"—";color:var(--faint);flex:0 0 auto}
+/* a plain block, not a flex row: inside a flex row every <code> becomes its own
+   item and a long selector can never wrap, which pushed the page sideways */
+.ds-facts li{display:block;position:relative;padding-inline-start:20px;font-size:13.5px;line-height:1.65;color:var(--ink2)}
+.ds-facts li::before{content:"—";position:absolute;inset-inline-start:0;top:0;color:var(--faint)}
 .ds-facts code{font-family:var(--mono);font-size:11.5px;color:var(--green);direction:ltr;unicode-bidi:isolate}
 /* long class names and selectors must never push the page sideways */
 .ds-body code{overflow-wrap:anywhere}
