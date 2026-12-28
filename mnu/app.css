@@ -851,8 +851,7 @@ html[data-theme=dark] .wel-go{color:#10201A}
   .pm-subj.on{border-color:var(--gline);background:var(--gsoft)}
   .pm-subj b{font-weight:500;font-size:11px;color:var(--faint);flex:0 0 auto}
   .pm-foot{margin-top:var(--s1);border-top:1px solid var(--line2);padding-top:var(--s3);font-size:11px;color:var(--faint);line-height:16px}
-  .pm-fig{display:flex;justify-content:center;padding:0 0 var(--s2)}
-  .pm-fig img{height:64px;width:auto;display:block}
+  .pm-fig{display:flex;justify-content:center;padding:0 0 var(--s2);--lock-fig:72px}
   .pm-foot b{color:var(--ink2);font-weight:500}
   .content{padding-top:var(--s3)}
 }
@@ -996,9 +995,18 @@ html[dir="rtl"] .arw{transform:scaleX(-1)}
 }
 
 /* ---------- brand presence: the standing figure and the heading faces ---------- */
-.side-fig{padding:var(--s3) 0 0;display:flex;justify-content:center}
-.side-fig img{height:96px;width:auto;display:block}
+.side-fig{padding:var(--s3) 0 0;display:flex;justify-content:center;--lock-fig:72px}
 .sh-i{width:18px;height:18px;object-fit:contain;vertical-align:-4px;margin-inline-end:4px}
+/* the brand lockup: the standing figure and the word «دافور» together, the same
+   pairing the splash uses (character first, word at 41% of its height, the gap
+   at 9% of it), sized per place with --lock-fig. direction:ltr keeps the
+   character on the left in Arabic too, and the colour follows the theme */
+.brand-lock{--lock-fig:72px;display:flex;align-items:center;justify-content:center;
+  gap:calc(var(--lock-fig) * .18);direction:ltr}
+.brand-lock img{height:var(--lock-fig);width:auto;display:block}
+.brand-word{display:block;height:calc(var(--lock-fig) * .41);color:var(--green)}
+.brand-word svg{display:block;height:100%;width:auto}
+
 /* on a laptop the column is taller than the screen, so the figure sticks to the
    bottom edge of the sidebar instead of sitting below the fold */
 @media (min-width:701px){
@@ -1482,7 +1490,7 @@ html[data-theme="dark"] .mark.quiet.on .box{color:#141812}
 .home-xp{margin-top:var(--s2);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;display:flex;flex-direction:column;gap:6px}
 .home-xp .xp-k{font-size:11px;line-height:16px;color:var(--muted)}
 /* the sidebar keeps its room for subjects: a smaller figure, gone on short screens */
-.side-fig img{height:72px}
+.side-fig{--lock-fig:72px}
 @media (max-height:860px){.side-fig{display:none}}
 
 /* subject rows: a marker that means something, and the count next to the name */
