@@ -729,6 +729,13 @@ ol.meth li::marker{font-weight:800;color:var(--accent)}
 </style>
 </head>
 <link rel="stylesheet" href="../hub-study.css?v=28">
+<style>
+/* the hub sheet loads after this page's own tokens and repaints the page cream in
+   dark mode, which left cream behind dark cards. These win by coming last. */
+:root[data-theme="dark"]{--paper:#141812;--bg:#141812;--card:#1D2219;--surface:#1D2219;
+  --inset:#232920;--sunk:#232920;--line:#333B2F;--ink:#EDEADE;--ink2:#C3C7B8;--muted:#BCC1B2;--faint:#AAB0A0}
+:root[data-theme="dark"] body{background:#141812;color:#EDEADE}
+</style>
 <body>
 <header class="top">
   <div class="top-in">
