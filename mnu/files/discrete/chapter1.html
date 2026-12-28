@@ -1,107 +1,702 @@
-<!DOCTYPE html>
-
-<html lang="en">
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar" data-theme="light">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
-<meta content="noindex,nofollow" name="robots"/>
-<meta content="#0a0f1e" name="theme-color"/>
-<title>Chapter 1: Logic and Proofs · دافور</title>
-<style>
-:root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-.wrap{max-width:720px;margin:0 auto;padding:18px 16px 64px}
-a{color:var(--accent)}
-.back{display:inline-block;text-decoration:none;color:var(--dim);font-size:.9rem;padding:6px 0}
-.sub{color:var(--dim);font-size:.85rem;margin:10px 0 0}
-h1{font-size:1.45rem;margin:4px 0 0;line-height:1.3}
-h1 small{display:block;font-size:.95rem;color:var(--dim);font-weight:400;margin-top:4px}
-.star{background:var(--goldbg);border:1px solid var(--gold);border-radius:16px;padding:16px;margin:20px 0 8px;box-shadow:0 0 0 4px rgba(251,191,36,.06)}
-.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:#0a0f1e;background:var(--gold);border-radius:999px;padding:3px 10px}
-.star .en{font-size:1.08rem;font-weight:600;margin:12px 0 0;color:#fff8e6}
-.ar{direction:rtl;text-align:right;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--dim);margin:6px 0 0}
-.star .ar{color:#f3e2b6;font-size:1rem}
-h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:28px 0 8px}
-ol.pts{list-style:none;counter-reset:p;padding:0;margin:0}
-ol.pts li{counter-increment:p;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 46px;margin:10px 0;position:relative}
-ol.pts li::before{content:counter(p);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
-ol.pts b{display:block;font-size:1rem;margin-bottom:2px}
-ol.pts .en{margin:0;font-size:.95rem}
-ol.pts .ar{font-size:.92rem;margin-top:4px}
-.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
-.ex p{margin:6px 0 0;font-size:.95rem}
-.ex .q{color:var(--dim);font-size:.85rem;margin:0}
-.ex .a{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:#0e1730;border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;font-size:.92rem}
-ul.chk{padding:0;margin:0;list-style:none}
-ul.chk li{padding:8px 0 8px 26px;position:relative;border-bottom:1px solid #1b2850;font-size:.95rem}
-ul.chk li:last-child{border-bottom:0}
-ul.chk li::before{content:"☐";position:absolute;left:2px;top:7px;color:var(--accent)}
-footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
-footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
-footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
-footer a.hub{background:#1d2b57;color:var(--txt)}
-</style>
-<style id="bil-style">
-/* ---- bilingual separation layer (EN / AR) ---- */
-[data-bil]{unicode-bidi:isolate}
-[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,#fbbf24);
-  background:color-mix(in srgb, var(--bil-ar,#fbbf24) 7%, transparent);
-  padding:9px 12px 9px 10px;border-radius:12px;margin:10px 0}
-[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
-  background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
-  padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
-[data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
-  letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
-  font-family:"Segoe UI",Tahoma,Arial,sans-serif}
-[data-bil="en"][data-bil-lab]::before{content:"EN";display:block;font-size:.62rem;font-weight:700;
-  letter-spacing:.12em;color:var(--bil-en,#4f8cff);opacity:.85;margin:0 0 4px;line-height:1;
-  font-family:"Segoe UI",system-ui,Arial,sans-serif}
-bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8cff) 16%, transparent);
-  border-radius:4px;padding:0 3px;font-style:normal}
-bdi.bil-nw{white-space:nowrap}
-h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
-  font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
-td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
-@media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
-</style></head>
-<link rel="stylesheet" href="../hub-study.css?v=28">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>الفصل الأول · المنطق والإثبات · دافور</title>
+<meta name="theme-color" content="#141812">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../ds-sum.css?v=1">
+</head>
 <body>
 <div class="wrap">
-<a class="back" href="../../index.html#subject/discrete">← دافور</a>
-<p class="sub" data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">Discrete Structure · </bdi>الرياضيات المنفصلة</p>
-<h1>Chapter 1<span class="bil-h-ar" dir="rtl" lang="ar">Logic and Proofs الفصل الأول · المنطق والإثبات</span></h1>
-<section class="star">
-<span class="tag">أهم حاجة في المحاضرة · the one thing</span>
-<p class="en" data-bil="en" data-bil-lab="1">Two tools carry the whole chapter: p → q ≡ ¬p ∨ q, and negating quantifiers by flipping them (¬∀x P(x) ≡ ∃x ¬P(x)). Everything else is built on those.</p>
-<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الفصل كله واقف على حاجتين<bdi class="bil-en" dir="ltr">: p → q ≡ ¬p ∨ q</bdi>، ونفي المقادير بقلبها<bdi class="bil-en" dir="ltr"> (¬∀x P(x) ≡ ∃x ¬P(x)). </bdi>لو مسكت الاتنين دول، الباقي تفاصيل.</p>
-</section>
-<h2>key points<span class="bil-h-ar" dir="rtl" lang="ar">أهم النقاط</span></h2>
-<ol class="pts">
-<li><b>Proposition</b><p class="en" data-bil="en" data-bil-lab="1">A declarative sentence that is either true or false, never both. Questions, commands and open statements like x + 3 = 7 are not propositions.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">جملة ليها قيمة واحدة<bdi class="bil-en bil-nw" dir="ltr"> T </bdi>أو<bdi class="bil-en bil-nw" dir="ltr"> F. </bdi>السؤال و«اقرأ دي» و<bdi class="bil-en bil-nw" dir="ltr">x+3=7 </bdi>من غير قيمة لـ<bdi class="bil-en bil-nw" dir="ltr"> x </bdi>مش<bdi class="bil-en bil-nw" dir="ltr"> propositions.</bdi></p></li>
-<li><b>The six connectives</b><p class="en" data-bil="en" data-bil-lab="1">¬, ∧, ∨, ⊕, →, ↔. The implication p → q is false in exactly one case: p true and q false.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الشرط<bdi class="bil-en bil-nw" dir="ltr"> p→q </bdi>غلط في حالة واحدة بس<bdi class="bil-en" dir="ltr">: p </bdi>صح و<bdi class="bil-en bil-nw" dir="ltr"> q </bdi>غلط. غير كده صح، حتى لو<bdi class="bil-en bil-nw" dir="ltr"> p </bdi>نفسها غلط.</p></li>
-<li><b>Converse, inverse, contrapositive</b><p class="en" data-bil="en" data-bil-lab="1">Only the contrapositive ¬q → ¬p is equivalent to p → q. The converse q → p and the inverse ¬p → ¬q are not.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">عكس النقيض<bdi class="bil-en bil-nw" dir="ltr"> ¬q→¬p </bdi>هو الوحيد اللي بيساوي الأصل. الـ<bdi class="bil-en bil-nw" dir="ltr"> converse </bdi>والـ<bdi class="bil-en bil-nw" dir="ltr"> inverse </bdi>مش لازم يساوه.</p></li>
-<li><b>Logical equivalences</b><p class="en" data-bil="en" data-bil-lab="1">Prove equivalences by rewriting with the laws: p → q ≡ ¬p ∨ q, De Morgan, distributive, double negation, identity. Write the law's name on every step.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الإثبات بالخطوات وقوانين الـ<bdi class="bil-en bil-nw" dir="ltr"> equivalence</bdi>، وكل خطوة تكتب اسم القانون جنبها. الـ<bdi class="bil-en" dir="ltr"> truth table </bdi>للحل السريع بس.</p></li>
-<li><b>Quantifiers</b><p class="en" data-bil="en" data-bil-lab="1">∀x P(x) is true for every element of the domain, and one counterexample kills it. ∃x P(x) is true if one element works. ∃! means exactly one. Truth value changes with the domain.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الـ ∀ يتكسر بمثال مضاد واحد، والـ ∃ يثبت بمثال واحد. القيمة بتتغير لو الـ<bdi class="bil-en bil-nw" dir="ltr"> domain </bdi>اتغير، فحدد الـ<bdi class="bil-en bil-nw" dir="ltr"> domain </bdi>الأول.</p></li>
-<li><b>Translating English</b><p class="en" data-bil="en" data-bil-lab="1">Restricted domain: ∀x J(x). Domain of all people: ∀x (S(x) → J(x)) for 'all students', and ∃x (S(x) ∧ J(x)) for 'some student'.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">مع ∀ استخدم → ، ومع ∃ استخدم ∧ . لو حطيت ∧ مع ∀ بتقول إن كل الناس طلبة، وده الغلط الأشهر.</p></li>
-<li><b>Nested quantifiers</b><p class="en" data-bil="en" data-bil-lab="1">Order matters: ∀x ∃y (x + y = 0) is not ∃y ∀x (x + y = 0). Negation flips each quantifier and swaps ∧ with ∨.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الترتيب بيفرق. والنفي بيمشي جوّه: كل ∀ يتحول ∃ والعكس، وكل ∧ يتحول ∨.</p></li>
-<li><b>Rules of inference and proofs</b><p class="en" data-bil="en" data-bil-lab="1">Modus ponens (p → q, p ⊢ q) and modus tollens (p → q, ¬q ⊢ ¬p). Proofs: direct (assume p, reach q), contraposition (assume ¬q, reach ¬p), contradiction (assume ¬p, reach F).</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">أشهر قاعدتين<bdi class="bil-en" dir="ltr">: modus ponens </bdi>و<bdi class="bil-en" dir="ltr"> modus tollens. </bdi>والإثبات: مباشر، أو<bdi class="bil-en bil-nw" dir="ltr"> contraposition</bdi>، أو تناقض — والاختيار حسب شكل السؤال.</p></li>
-</ol>
-<h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
-<div class="ex"><p class="q">Show that ¬(p → q) ≡ p ∧ ¬q</p><p class="a">¬(p → q) ≡ ¬(¬p ∨ q)        (p → q ≡ ¬p ∨ q)
-        ≡ ¬(¬p) ∧ ¬q         (De Morgan)
-        ≡ p ∧ ¬q             (double negation)</p></div>
-<h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
-<ul class="chk">
-<li data-bil="ar" dir="rtl" lang="ar">أعرف أكتب<bdi class="bil-en" dir="ltr"> p→q, q→p, ¬q→¬p, ¬p→¬q </bdi>لأي جملة من غير تفكير</li>
-<li data-bil="ar" dir="rtl" lang="ar">أنفي جملة فيها ∀ و ∃ بالترتيب الصح</li>
-<li data-bil="ar" dir="rtl" lang="ar">أترجم «كل…» و«بعض…» لصيغة منطقية بالـ<bdi class="bil-en bil-nw" dir="ltr"> domain </bdi>الصح</li>
-</ul>
-<footer>
-<a class="pdf" href="../../files/discrete/chapter1.pdf">محاضرة PDF</a>
-<a class="hub" href="../../index.html">كل المواد</a>
-</footer>
+<div class="top">
+  <a class="back" href="../../index.html#subject/discrete">← <span class="ar">دافور</span><span class="en">Hub</span></a>
+  <span class="sp"></span>
+  <button class="tg" id="langBtn" type="button">English</button>
+  <button class="tg" id="themeBtn" type="button">☾</button>
 </div>
+
+<header class="hero">
+  <div class="fig"><img src="../../faces/wave.png" alt="" width="76" height="76" loading="eager" decoding="async"></div>
+  <div>
+    <div class="kick">DISCRETE · CS201 · CHAPTER 1</div>
+    <h1>المنطق والإثبات <small>Logic and Proofs — المحاضرة 1 · د. رحاب عماد</small></h1>
+  </div>
+</header>
+<div class="meta">
+  <span class="chip ar">179 شريحة</span><span class="chip en">179 slides</span>
+  <span class="chip ar">7 أقسام</span><span class="chip en">7 sections</span>
+  <span class="chip ar">24 سؤال في الآخر</span><span class="chip en">24 questions at the end</span>
+  <span class="chip ar">من شرائح الدكتور نفسها</span><span class="chip en">Built from the doctor's own slides</span>
+</div>
+
+<div class="map">
+  <h2><span class="ar">خريطة الفصل — كل حاجة فيه</span><span class="en">Chapter map — everything in it</span></h2>
+  <ol>
+    <li><a href="#s1"><span class="ar">المنطق والقضايا</span><span class="en">Introduction to propositional logic</span></a><span class="n">1</span></li>
+    <li><a href="#s2"><span class="ar">القضايا المركبة والروابط</span><span class="en">Compound propositions and connectives</span></a><span class="n">2</span></li>
+    <li><a href="#s3"><span class="ar">جداول الحقيقة وعمليات البت</span><span class="en">Truth tables and bit operations</span></a><span class="n">2</span></li>
+    <li><a href="#s4"><span class="ar">تطبيقات المنطق والدوائر</span><span class="en">Applications and logic circuits</span></a><span class="n">3</span></li>
+    <li><a href="#s5"><span class="ar">التكافؤات المنطقية</span><span class="en">Propositional equivalences</span></a><span class="n">4</span></li>
+    <li><a href="#s6"><span class="ar">المحمولات والمكممات</span><span class="en">Predicates and quantifiers</span></a><span class="n">5</span></li>
+    <li><a href="#s7"><span class="ar">الحجج وقواعد الاستنتاج</span><span class="en">Arguments and rules of inference</span></a><span class="n">6</span></li>
+    <li><a href="#s8"><span class="ar">طرق الإثبات</span><span class="en">Proof techniques</span></a><span class="n">7</span></li>
+    <li><a href="#quiz"><span class="ar">أسئلة الفصل + التصحيح</span><span class="en">Questions with checking</span></a><span class="n">24</span></li>
+  </ol>
+</div>
+
+<section class="sec" id="s1">
+  <div class="sech"><span class="n">1</span><h2><span class="ar">المنطق والقضايا</span><span class="en">Introduction to propositional logic</span><span>PROPOSITIONS</span></h2></div>
+  <p><span class="ar">الفصل كله بيبدأ من أصغر وحدة: <b>القضية</b>. كل حاجة بعد كده — الروابط، جداول الحقيقة، المكممات، الإثبات — مبنيّة على إننا بنعرف نقول عن جملة إنها صح أو غلط.</span>
+  <span class="en">Everything in this chapter is built on one small unit: the proposition — a sentence that is either true or false.</span></p>
+
+  <div class="def">
+    <div class="t"><span class="ar">تعريف</span><span class="en">Definition</span></div>
+    <p><span class="ar"><b>القضية</b> (proposition أو statement) هي جملة خبريّة إمّا صح أو غلط، ومش الاتنين مع بعض. الفرع اللي بيتعامل معاها اسمه <b>المنطق القضوي</b> (propositional logic).</span>
+    <span class="en">A proposition is a declarative sentence that is either true or false, never both. The area that studies them is propositional logic.</span></p>
+    <p><span class="ar">بنرمز للقضايا بحروف <span class="m">p, q, r, s</span>، وقيمة الصدق <span class="m">T</span> لو صح و <span class="m">F</span> لو غلط.</span>
+    <span class="en">Propositions are named <span class="m">p, q, r, s</span>; their truth value is <span class="m">T</span> or <span class="m">F</span>.</span></p>
+  </div>
+
+  <div class="scroll"><table class="tbl">
+    <thead><tr>
+      <th><span class="ar">الجملة</span><span class="en">Sentence</span></th>
+      <th><span class="ar">قضية؟</span><span class="en">Proposition?</span></th>
+      <th><span class="ar">ليه</span><span class="en">Why</span></th>
+    </tr></thead>
+    <tbody>
+      <tr><td><span class="m">2 + 3 = 5</span></td><td><span class="ar">أيوه — T</span><span class="en">Yes — T</span></td><td><span class="ar">جملة خبريّة وقيمتها واضحة</span><span class="en">declarative with a definite value</span></td></tr>
+      <tr><td><span class="m">5 − 2 = 1</span></td><td><span class="ar">أيوه — F</span><span class="en">Yes — F</span></td><td><span class="ar">غلط، لكنها برضه قضية</span><span class="en">false, but still a proposition</span></td></tr>
+      <tr><td><span class="m">x + 3 = 7</span></td><td><span class="ar">لأ</span><span class="en">No</span></td><td><span class="ar">فيها متغير من غير قيمة، فمفيش قيمة صدق</span><span class="en">the variable has no value yet</span></td></tr>
+      <tr><td><span class="m">x + 3 = 7</span> <span class="ar">لو</span> <span class="m">x = 4</span></td><td><span class="ar">أيوه — T</span><span class="en">Yes — T</span></td><td><span class="ar">بمجرد ما المتغير اتحدد بقت قضية</span><span class="en">once x is fixed it becomes a proposition</span></td></tr>
+      <tr><td><span class="ar">القاهرة عاصمة مصر</span><span class="en">Cairo is the capital of Egypt</span></td><td><span class="ar">أيوه — T</span><span class="en">Yes — T</span></td><td><span class="ar">خبر له قيمة صدق</span><span class="en">a factual claim</span></td></tr>
+      <tr><td><span class="ar">الساعة كام؟</span><span class="en">What time is it?</span></td><td><span class="ar">لأ</span><span class="en">No</span></td><td><span class="ar">سؤال مش خبر</span><span class="en">a question, not a statement</span></td></tr>
+      <tr><td><span class="ar">اقرأ ده بعناية</span><span class="en">Read this carefully</span></td><td><span class="ar">لأ</span><span class="en">No</span></td><td><span class="ar">أمر، ومفيش أمر صح أو غلط</span><span class="en">a command; commands are neither</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="note">
+    <div class="t"><span class="ar">ليه المنطق القضوي مش كفاية؟</span><span class="en">Why propositional logic is not enough</span></div>
+    <p><span class="ar">جملة زي «كل جهاز متوصل بشبكة الجامعة شغال تمام» مفيش قاعدة في المنطق القضوي تقدر توصلك معناها أو تستنتج منها. الجمل اللي فيها متغيرات زي <span class="m">x &gt; 3</span> محتاجة <b>منطق المحمولات</b> (predicate logic) — وده القسم الخامس في الفصل.</span>
+    <span class="en">“Every computer on the university network is working” cannot be expressed with connectives alone; statements with variables need predicate logic (section 5).</span></p>
+  </div>
+</section>
+
+<section class="sec" id="s2">
+  <div class="sech"><span class="n">2</span><h2><span class="ar">القضايا المركبة والروابط المنطقية</span><span class="en">Compound propositions and connectives</span><span>CONNECTIVES</span></h2></div>
+  <p><span class="ar">القضية المركبة بتتكوّن من قضايا بسيطة مربوطة بروابط منطقية (logical connectives). فيه روابط أساسية، وكل واحدة ليها جدول حقيقة واحد لازم يتحفظ.</span>
+  <span class="en">Compound propositions join simple ones with logical connectives; each connective has one truth table to memorise.</span></p>
+
+  <div class="scroll"><table class="tbl">
+    <thead><tr>
+      <th><span class="ar">الرابط</span><span class="en">Connective</span></th>
+      <th><span class="ar">الرمز</span><span class="en">Symbol</span></th>
+      <th><span class="ar">إمتى يبقى صح</span><span class="en">True when</span></th>
+      <th><span class="ar">مثال من الشرائح</span><span class="en">Slide example</span></th>
+    </tr></thead>
+    <tbody>
+      <tr><td><span class="ar">النفي</span><span class="en">Negation</span></td><td><span class="m">¬p</span></td><td><span class="ar">لما p غلط</span><span class="en">p is false</span></td><td><span class="ar">«مش صح إن…»</span><span class="en">“it is not the case that…”</span></td></tr>
+      <tr><td><span class="ar">العطف</span><span class="en">Conjunction</span></td><td><span class="m">p ∧ q</span></td><td><span class="ar">الاتنين صح</span><span class="en">both true</span></td><td><span class="ar">«الجهاز فيه أكتر من 16GB فاضيين و المعالج أسرع من 1GHz»</span><span class="en">“…free disk space and the processor runs faster than 1 GHz”</span></td></tr>
+      <tr><td><span class="ar">الفصل الشامل</span><span class="en">Inclusive or</span></td><td><span class="m">p ∨ q</span></td><td><span class="ar">واحدة على الأقل صح</span><span class="en">at least one true</span></td><td><span class="ar">«اللي خد calculus أو computer science يقدر ياخد الكورس»</span><span class="en">“taken calculus or computer science”</span></td></tr>
+      <tr><td><span class="ar">الفصل الحصري</span><span class="en">Exclusive or</span></td><td><span class="m">p ⊕ q</span></td><td><span class="ar">واحدة بالظبط صح</span><span class="en">exactly one true</span></td><td><span class="ar">«… بس مش الاتنين»</span><span class="en">“…but not both”</span></td></tr>
+      <tr><td><span class="ar">الشرط</span><span class="en">Implication</span></td><td><span class="m">p → q</span></td><td><span class="ar">غلط في حالة واحدة: p صح و q غلط</span><span class="en">false only when p true and q false</span></td><td><span class="ar">«لو انتخبوني هخفّض الضرايب»</span><span class="en">“If I am elected, then I will lower taxes”</span></td></tr>
+      <tr><td><span class="ar">الثنائي الشرطي</span><span class="en">Biconditional</span></td><td><span class="m">p ↔ q</span></td><td><span class="ar">لما الاتنين ليهم نفس القيمة</span><span class="en">same truth value</span></td><td><span class="ar">«p لو وفقط لو q»</span><span class="en">“p if and only if q”</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3><span class="ar">جدول الحقيقة الكامل — لو حفظت واحد يبقى حفظت الخمسة</span><span class="en">The full truth table</span></h3>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>p</th><th>q</th><th>¬p</th><th>p ∧ q</th><th>p ∨ q</th><th>p ⊕ q</th><th>p → q</th><th>p ↔ q</th></tr></thead>
+    <tbody>
+      <tr><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td></tr>
+      <tr><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td><td>F</td><td>F</td></tr>
+      <tr><td>F</td><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td><td>T</td><td>F</td></tr>
+      <tr><td>F</td><td>F</td><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td></tr>
+    </tbody>
+  </table></div>
+  <div class="mis">
+    <div class="t"><span class="ar">غلطة شائعة</span><span class="en">Common mistake</span></div>
+    <p><span class="ar">الشرط <span class="m">p → q</span> مش معناه إن p سبب لـ q. لو p غلط، الشرط كله صح مهما كانت q — وده اللي بنسميه <b>vacuously true</b>.</span>
+    <span class="en"><span class="m">p → q</span> does not claim p causes q; when p is false the implication is true regardless of q.</span></p>
+  </div>
+
+  <h3><span class="ar">العكس والنقيض والمعكوس</span><span class="en">Converse, contrapositive, inverse</span></h3>
+  <p><span class="ar">من <span class="m">p → q</span> بتطلع تلات جمل جديدة. الوحيدة المساوية للأصل هي <b>عكس النقيض</b>.</span>
+  <span class="en">Three derived statements; only the contrapositive is equivalent to the original.</span></p>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th><span class="ar">الاسم</span><span class="en">Name</span></th><th><span class="ar">الصيغة</span><span class="en">Form</span></th><th><span class="ar">مساوية للأصل؟</span><span class="en">Equivalent?</span></th></tr></thead>
+    <tbody>
+      <tr><td><span class="ar">العكس</span><span class="en">Converse</span></td><td><span class="m">q → p</span></td><td><span class="ar">لأ</span><span class="en">No</span></td></tr>
+      <tr><td><span class="ar">المعكوس</span><span class="en">Inverse</span></td><td><span class="m">¬p → ¬q</span></td><td><span class="ar">لأ</span><span class="en">No</span></td></tr>
+      <tr><td><span class="ar">عكس النقيض</span><span class="en">Contrapositive</span></td><td><span class="m">¬q → ¬p</span></td><td><span class="ar">أيوه</span><span class="en">Yes</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال (شريحة 22)</span><span class="en">Example (slide 22)</span></span>
+      <span class="ar">«لو Jack بيعزف جيتار يبقى Sara هتغني». اكتب العكس والمعكوس وعكس النقيض.</span>
+      <span class="en">Give the converse, inverse and contrapositive.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar"><span class="m">p</span>: Jack بيعزف، <span class="m">q</span>: Sara هتغني.<br>
+      العكس <span class="m">q → p</span>: لو Sara هتغني يبقى Jack بيعزف.<br>
+      المعكوس <span class="m">¬p → ¬q</span>: لو Jack مش بيعزف يبقى Sara مش هتغني.<br>
+      عكس النقيض <span class="m">¬q → ¬p</span>: لو Sara مش هتغني يبقى Jack مش بيعزف.</span>
+      <span class="en">Converse <span class="m">q→p</span>; inverse <span class="m">¬p→¬q</span>; contrapositive <span class="m">¬q→¬p</span>.</span></div>
+  </div>
+
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">كويز الشرائح (1)</span><span class="en">Slide quiz (1)</span></span>
+      <span class="ar">«الفريق صاحب الأرض بيكسب كل ما الدنيا بتمطر». اكتب الصيغة والتلات صيغ المشتقة.</span>
+      <span class="en">“The home team wins whenever it is raining.” Write it and its three derived forms.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar">«كل ما» بتخلي المطر شرط: <span class="m">p</span>: بتمطر، <span class="m">q</span>: الفريق بيكسب، والصيغة <span class="m">p → q</span>.<br>
+      العكس <span class="m">q → p</span>: لو كسب يبقى كانت بتمطر.<br>
+      المعكوس <span class="m">¬p → ¬q</span>: لو مش بتمطر مش هيكسب.<br>
+      عكس النقيض <span class="m">¬q → ¬p</span>: لو مخسبش يبقى ماكانتش بتمطر.</span>
+      <span class="en">“Whenever” makes rain the hypothesis: <span class="m">p → q</span>, then <span class="m">q→p</span>, <span class="m">¬p→¬q</span>, <span class="m">¬q→¬p</span>.</span></div>
+  </div>
+
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال (شريحة 24)</span><span class="en">Example (slide 24)</span></span>
+      <span class="ar"><span class="m">p</span>: الرياضيين كرماء، <span class="m">q</span>: العناكب بتكره الجبر. اكتب بالكلام: <span class="m">p ∨ ¬q</span>، <span class="m">¬(q ∧ p)</span>، <span class="m">¬p → q</span>، <span class="m">¬p ↔ ¬q</span>.</span>
+      <span class="en">Translate each compound proposition back into English.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar"><span class="m">p ∨ ¬q</span>: الرياضيين كرماء أو العناكب مش بتكره الجبر (أو الاتنين).<br>
+      <span class="m">¬(q ∧ p)</span>: مش صح إن العناكب بتكره الجبر والرياضيين كرماء.<br>
+      <span class="m">¬p → q</span>: لو الرياضيين مش كرماء يبقى العناكب بتكره الجبر.<br>
+      <span class="m">¬p ↔ ¬q</span>: الرياضيين مش كرماء لو وفقط لو العناكب مش بتكره الجبر.</span>
+      <span class="en">Or / not-both / if-then / if-and-only-if, in that order.</span></div>
+  </div>
+</section>
+<section class="sec" id="s3">
+  <div class="sech"><span class="n">3</span><h2><span class="ar">جداول الحقيقة وعمليات البت</span><span class="en">Truth tables and bit operations</span><span>TRUTH TABLES</span></h2></div>
+  <p><span class="ar">جدول الحقيقة بيحسب قيمة القضية المركبة في كل الحالات الممكنة. عدد الصفوف <span class="m">2^n</span> حيث n عدد المتغيرات، وبيترتب من <span class="m">TT</span> لـ <span class="m">FF</span>.</span>
+  <span class="en">A truth table covers every case: <span class="m">2^n</span> rows for n variables, ordered from all-true down to all-false.</span></p>
+
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال محسوب</span><span class="en">Worked example</span></span>
+      <span class="ar">اعمل جدول حقيقة للقضية <span class="m">(p ∧ q) → (p ∨ q)</span>.</span>
+      <span class="en">Build the truth table of <span class="m">(p ∧ q) → (p ∨ q)</span>.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar">أربع صفوف. <span class="m">p ∧ q</span> صح في صف واحد بس، و<span class="m">p ∨ q</span> صح في تلاتة. والشرط بيبقى غلط بس لو الجزء الأول صح والتاني غلط — وده مش بيحصل هنا، فالنتيجة <span class="m">T</span> في الأربع صفوف (tautology).</span>
+      <span class="en">Four rows; <span class="m">p∧q</span> is true in one row, <span class="m">p∨q</span> in three, and the implication is never false — a tautology.</span></div>
+  </div>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>p</th><th>q</th><th>p ∧ q</th><th>p ∨ q</th><th>(p ∧ q) → (p ∨ q)</th></tr></thead>
+    <tbody>
+      <tr><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+      <tr><td>T</td><td>F</td><td>F</td><td>T</td><td>T</td></tr>
+      <tr><td>F</td><td>T</td><td>F</td><td>T</td><td>T</td></tr>
+      <tr><td>F</td><td>F</td><td>F</td><td>F</td><td>T</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="note">
+    <div class="t"><span class="ar">أولوية الروابط (شريحة 30)</span><span class="en">Precedence of operators (slide 30)</span></div>
+    <p><span class="ar">الترتيب من الأعلى للأقل: <span class="m">¬</span> ثم <span class="m">∧</span> ثم <span class="m">∨</span> ثم <span class="m">→</span> ثم <span class="m">↔</span>. يعني <span class="m">¬p ∧ q</span> معناها <span class="m">(¬p) ∧ q</span>، و<span class="m">p → q ∨ r</span> معناها <span class="m">p → (q ∨ r)</span>. ولو مش متأكد حط أقواس.</span>
+    <span class="en">From tightest to loosest: ¬, ∧, ∨, →, ↔. When in doubt, parenthesise.</span></p>
+  </div>
+
+  <h3><span class="ar">البتات والسلاسل الثنائية</span><span class="en">Bits and bit strings</span></h3>
+  <p><span class="ar">الكمبيوتر بيمثل المعلومة بالبتات: <span class="m">0</span> و <span class="m">1</span>. والعمليات المنطقية بتبقى عمليات على البتات: <span class="m">OR</span> و <span class="m">AND</span> و <span class="m">XOR</span> هي نفسها <span class="m">∨</span> و <span class="m">∧</span> و <span class="m">⊕</span>. والسلسلة الثنائية بتتعامل معاها بتوازي البتات.</span>
+  <span class="en">Bits are 0/1; OR, AND and XOR are ∨, ∧ and ⊕ applied position by position along a bit string.</span></p>
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال (شريحة 38)</span><span class="en">Example (slide 38)</span></span>
+      <span class="ar">اطلع OR و AND و XOR للسلسلتين <span class="m">01 1011 0110</span> و <span class="m">11 0001 1101</span>.</span>
+      <span class="en">Bitwise OR, AND and XOR of <span class="m">0110110110</span> and <span class="m">1100011101</span>.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar">حاذي السلسلتين (10 بتات) وامشي بت بت:<br>
+      <span class="m">OR = 11 1011 1111</span><br>
+      <span class="m">AND = 01 0001 0100</span><br>
+      <span class="m">XOR = 10 1010 1011</span><br>
+      الـ XOR بيطلع 1 لما البتتين مختلفين، وده اللي بيفرقها عن الـ OR.</span>
+      <span class="en"><span class="m">OR = 1110111111</span>, <span class="m">AND = 0100010100</span>, <span class="m">XOR = 1010101011</span>. XOR is 1 only where the bits differ.</span></div>
+  </div>
+</section>
+
+<section class="sec" id="s4">
+  <div class="sech"><span class="n">4</span><h2><span class="ar">تطبيقات المنطق والدوائر</span><span class="en">Applications and logic circuits</span><span>APPLICATIONS</span></h2></div>
+  <p><span class="ar">القسم ده بيحوّل المنطق لأدوات: ترجمة الجمل، فحص اتساق المواصفات، البحث المنطقي، ألغاز المنطق، والدوائر الرقمية.</span>
+  <span class="en">Translating sentences, checking consistency of specifications, Boolean search, logic puzzles and digital circuits.</span></p>
+
+  <h3><span class="ar">1) ترجمة الجمل الإنجليزية</span><span class="en">Translating English sentences</span></h3>
+  <p><span class="ar">اللغة الطبيعية غامضة، والترجمة لصيغة منطقية بتشيل الغموض. المفتاح: حدّد القضايا البسيطة الأول، وبعدين شوف الروابط.</span>
+  <span class="en">Natural language is ambiguous; a logical formula is not. Fix the simple propositions first, then the connectives.</span></p>
+
+  <h3><span class="ar">2) مواصفات الأنظمة والاتساق</span><span class="en">System specifications and consistency</span></h3>
+  <p><span class="ar">مواصفات النظام لازم تكون <b>متسقة</b>: مينفعش تحتوي متطلبات متناقضة، لأن كده مفيش نظام يحققها كلها.</span>
+  <span class="en">Specifications must be consistent: contradictory requirements mean no system can satisfy them all.</span></p>
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال (شريحة 47)</span><span class="en">Example (slide 47)</span></span>
+      <span class="ar">المواصفات: «الرسالة التشخيصية محفوظة في الـ buffer أو بيعاد إرسالها»، «الرسالة مش محفوظة في الـ buffer»، «لو محفوظة في الـ buffer يبقى بيعاد إرسالها». هل المواصفات متسقة؟</span>
+      <span class="en">Are these three specifications consistent?</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar">نرمز: <span class="m">p</span> = محفوظة، <span class="m">q</span> = بيعاد إرسالها. المواصفات <span class="m">p ∨ q</span> و <span class="m">¬p</span> و <span class="m">p → q</span>.<br>
+      من <span class="m">¬p</span> يبقى p غلط. وعشان <span class="m">p ∨ q</span> تبقى صح لازم q صح. و<span class="m">p → q</span> بتبقى صح لما p غلط و q صح. يبقى التلاتة صح مع بعض عند <span class="m">p = F, q = T</span> — المواصفات <b>متسقة</b>.</span>
+      <span class="en">With <span class="m">p</span> false and <span class="m">q</span> true all three hold, so the specifications are consistent.</span></div>
+  </div>
+
+  <h3><span class="ar">3) البحث المنطقي وألغاز المنطق</span><span class="en">Boolean search and logic puzzles</span></h3>
+  <p><span class="ar">محركات البحث بتستخدم <span class="m">AND</span> و <span class="m">OR</span> و <span class="m">NOT</span>، وهي بالظبط <span class="m">∧</span> و <span class="m">∨</span> و <span class="m">¬</span>. والألغاز بتتحل بترجمة كل جملة لقضية وبعدين استنتاج قيمة كل واحد من غير تناقض.</span>
+  <span class="en">Search engines use AND/OR/NOT — the same ∧, ∨, ¬. Puzzles are solved by writing each clue as a proposition and finding the assignment with no contradiction.</span></p>
+
+  <h3><span class="ar">4) الدوائر المنطقية</span><span class="en">Logic circuits</span></h3>
+  <p><span class="ar">الدائرة الرقمية بتاخد مدخلات بتات وبتطلع مخرجات بتات، وبتتبني من تلات بوابات أساسية: <b>NOT</b> و <b>OR</b> و <b>AND</b>. والدائرة اللي مخرجها معتمد على المدخلات بس اسمها <b>combinational</b>.</span>
+  <span class="en">A digital circuit takes bits in and gives bits out, built from three gates: NOT, OR, AND. Outputs that depend only on inputs make it combinational.</span></p>
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال (شريحة 56)</span><span class="en">Example (slide 56)</span></span>
+      <span class="ar">دائرة بمدخلين p و q: q بتمر على بوابة NOT، وبعدين p و ناتج الـ NOT على بوابة AND، وبعدين الناتج على NOT. اكتب التعبير.</span>
+      <span class="en">p and q feed an AND, q first passes through a NOT, and the result is negated: write the expression.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar">خطوة بخطوة: <span class="m">¬q</span> ثم <span class="m">p ∧ ¬q</span> ثم <span class="m">¬(p ∧ ¬q)</span>. ولو بسّطتها بـ De Morgan: <span class="m">¬p ∨ q</span>، وهي نفسها <span class="m">p → q</span>.</span>
+      <span class="en"><span class="m">¬(p ∧ ¬q)</span>, which by De Morgan is <span class="m">¬p ∨ q</span> — the same as <span class="m">p → q</span>.</span></div>
+  </div>
+</section>
+<section class="sec" id="s5">
+  <div class="sech"><span class="n">5</span><h2><span class="ar">التكافؤات المنطقية</span><span class="en">Propositional equivalences</span><span>EQUIVALENCES</span></h2></div>
+  <p><span class="ar">قضيتين متكافئتين (<span class="m">p ≡ q</span>) لما ليهم نفس قيمة الصدق في كل الحالات، يعني <span class="m">p ↔ q</span> تكون <b>tautology</b>. والقسم ده هو اللي بيخليك تثبت من غير جدول حقيقة كامل.</span>
+  <span class="en">Two propositions are equivalent (<span class="m">p ≡ q</span>) when they always share a truth value — that is, <span class="m">p ↔ q</span> is a tautology.</span></p>
+
+  <div class="def">
+    <div class="t"><span class="ar">تلات تصنيفات</span><span class="en">Three classifications</span></div>
+    <p><span class="ar"><b>Tautology:</b> صح دايمًا. <b>Contradiction:</b> غلط دايمًا. <b>Contingency:</b> ساعات صح وساعات غلط حسب القيم.</span>
+    <span class="en">A tautology is always true, a contradiction always false, a contingency depends on the assignment.</span></p>
+  </div>
+
+  <h3><span class="ar">قوانين التكافؤ اللي بيتحل بيها الامتحان</span><span class="en">The laws you solve with</span></h3>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th><span class="ar">القانون</span><span class="en">Law</span></th><th><span class="ar">الصيغة</span><span class="en">Form</span></th></tr></thead>
+    <tbody>
+      <tr><td><span class="ar">التطابق</span><span class="en">Identity</span></td><td><span class="m">p ∧ T ≡ p , p ∨ F ≡ p</span></td></tr>
+      <tr><td><span class="ar">السيطرة</span><span class="en">Domination</span></td><td><span class="m">p ∨ T ≡ T , p ∧ F ≡ F</span></td></tr>
+      <tr><td><span class="ar">التكرار</span><span class="en">Idempotent</span></td><td><span class="m">p ∨ p ≡ p , p ∧ p ≡ p</span></td></tr>
+      <tr><td><span class="ar">النفي المزدوج</span><span class="en">Double negation</span></td><td><span class="m">¬(¬p) ≡ p</span></td></tr>
+      <tr><td><span class="ar">التبديل</span><span class="en">Commutative</span></td><td><span class="m">p ∨ q ≡ q ∨ p , p ∧ q ≡ q ∧ p</span></td></tr>
+      <tr><td><span class="ar">التجميع</span><span class="en">Associative</span></td><td><span class="m">(p ∨ q) ∨ r ≡ p ∨ (q ∨ r)</span></td></tr>
+      <tr><td><span class="ar">التوزيع</span><span class="en">Distributive</span></td><td><span class="m">p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r)</span></td></tr>
+      <tr><td><span class="ar">دي مورجان</span><span class="en">De Morgan</span></td><td><span class="m">¬(p ∧ q) ≡ ¬p ∨ ¬q , ¬(p ∨ q) ≡ ¬p ∧ ¬q</span></td></tr>
+      <tr><td><span class="ar">الامتصاص</span><span class="en">Absorption</span></td><td><span class="m">p ∨ (p ∧ q) ≡ p , p ∧ (p ∨ q) ≡ p</span></td></tr>
+      <tr><td><span class="ar">النقيض</span><span class="en">Negation</span></td><td><span class="m">p ∨ ¬p ≡ T , p ∧ ¬p ≡ F</span></td></tr>
+      <tr><td><span class="ar">الشرط</span><span class="en">Implication</span></td><td><span class="m">p → q ≡ ¬p ∨ q</span></td></tr>
+      <tr><td><span class="ar">عكس النقيض</span><span class="en">Contrapositive</span></td><td><span class="m">p → q ≡ ¬q → ¬p</span></td></tr>
+      <tr><td><span class="ar">الثنائي</span><span class="en">Biconditional</span></td><td><span class="m">p ↔ q ≡ (p → q) ∧ (q → p)</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال 2 (شريحة 69)</span><span class="en">Example 2 (slide 69)</span></span>
+      <span class="ar">اثبت إن <span class="m">¬(p → q) ≡ p ∧ ¬q</span>.</span>
+      <span class="en">Show that <span class="m">¬(p → q) ≡ p ∧ ¬q</span>.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar"><span class="m">¬(p → q) ≡ ¬(¬p ∨ q)</span> (قانون الشرط)<br>
+      <span class="m">≡ ¬(¬p) ∧ ¬q</span> (دي مورجان)<br>
+      <span class="m">≡ p ∧ ¬q</span> (النفي المزدوج)</span>
+      <span class="en">Rewrite the implication, apply De Morgan, then double negation.</span></div>
+  </div>
+
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال 3 (شريحة 69)</span><span class="en">Example 3 (slide 69)</span></span>
+      <span class="ar">اثبت إن <span class="m">(¬p ∧ q) ∨ ¬(p ∨ q) ≡ ¬p</span>.</span>
+      <span class="en">Show that <span class="m">(¬p ∧ q) ∨ ¬(p ∨ q) ≡ ¬p</span>.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar"><span class="m">≡ (¬p ∧ q) ∨ (¬p ∧ ¬q)</span> (دي مورجان)<br>
+      <span class="m">≡ ¬p ∧ (q ∨ ¬q)</span> (التوزيع)<br>
+      <span class="m">≡ ¬p ∧ T</span> (قانون النقيض)<br>
+      <span class="m">≡ ¬p</span> (التطابق)</span>
+      <span class="en">De Morgan, factor ¬p, q ∨ ¬q is T, then identity.</span></div>
+  </div>
+
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال 4 (شريحة 69)</span><span class="en">Example 4 (slide 69)</span></span>
+      <span class="ar">اثبت إن <span class="m">(p ∧ q) → (p ∨ q)</span> tautology.</span>
+      <span class="en">Show that <span class="m">(p ∧ q) → (p ∨ q)</span> is a tautology.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar"><span class="m">≡ ¬(p ∧ q) ∨ (p ∨ q)</span> (قانون الشرط)<br>
+      <span class="m">≡ (¬p ∨ ¬q) ∨ (p ∨ q)</span> (دي مورجان)<br>
+      <span class="m">≡ (¬p ∨ p) ∨ (¬q ∨ q)</span> (تبديل وتجميع)<br>
+      <span class="m">≡ T ∨ T ≡ T</span></span>
+      <span class="en">Implication law, De Morgan, regroup, then two negation laws give T.</span></div>
+  </div>
+
+  <div class="note">
+    <div class="t"><span class="ar">Satisfiability (شريحة 70)</span><span class="en">Satisfiability (slide 70)</span></div>
+    <p><span class="ar">القضية <b>satisfiable</b> لو فيه تعيين قيم يخليها صح (والتعيين ده اسمه solution). و<b>unsatisfiable</b> لو غلط في كل التعيينات. ودي أساس فحص الاتساق في الأنظمة والدوائر.</span>
+    <span class="en">Satisfiable: some assignment makes it true (a solution). Unsatisfiable: false under every assignment.</span></p>
+    <p><span class="ar">مثال الشرائح: <span class="m">(p ∨ ¬q) ∧ (q ∨ ¬r) ∧ (r ∨ ¬p)</span> قابلة للإشباع (لما التلاتة نفس القيمة)، و<span class="m">(p ∨ q ∨ r) ∧ (¬p ∨ ¬q ∨ ¬r)</span> كذلك، لكن <b>اجتماعهم</b> unsatisfiable لأن الشرطين متناقضين.</span>
+    <span class="en">Each of the two is satisfiable, but their conjunction is unsatisfiable: the conditions contradict.</span></p>
+  </div>
+</section>
+
+<section class="sec" id="s6">
+  <div class="sech"><span class="n">6</span><h2><span class="ar">المحمولات والمكممات</span><span class="en">Predicates and quantifiers</span><span>PREDICATES</span></h2></div>
+  <p><span class="ar">المنطق القضوي مش قادر يعبّر عن «كل جهاز…» أو <span class="m">x &gt; 3</span>. الحل: <b>دالة قضوية</b> <span class="m">P(x)</span> — محمول فيه متغير، وأول ما تحط قيمة للمتغير بقت قضية ليها قيمة صدق.</span>
+  <span class="en">A propositional function <span class="m">P(x)</span> becomes a proposition once x takes a value from the domain.</span></p>
+
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال (شرائح 74–78)</span><span class="en">Example (slides 74–78)</span></span>
+      <span class="ar"><span class="m">P(x)</span>: <span class="m">x &gt; 3</span>، و<span class="m">Q(x,y)</span>: <span class="m">x = y + 3</span>. اوجد <span class="m">P(4), P(2), Q(1,2), Q(3,0)</span>.</span>
+      <span class="en">Evaluate <span class="m">P(4), P(2), Q(1,2), Q(3,0)</span>.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar"><span class="m">P(4)</span>: 4 &gt; 3 → T. <span class="m">P(2)</span>: 2 &gt; 3 → F.<br>
+      <span class="m">Q(1,2)</span>: 1 = 2 + 3 → F. <span class="m">Q(3,0)</span>: 3 = 0 + 3 → T.<br>
+      والروابط بتشتغل عادي: <span class="m">P(3) ∨ P(−1) = T</span>، <span class="m">P(3) ∧ P(−1) = F</span>، <span class="m">P(3) → P(−1) = F</span>، <span class="m">P(3) → ¬P(−1) = T</span>.</span>
+      <span class="en">T, F, F, T; and the connectives carry over to propositions built from predicates.</span></div>
+  </div>
+
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th><span class="ar">المكمم</span><span class="en">Quantifier</span></th><th><span class="ar">المعنى</span><span class="en">Meaning</span></th><th><span class="ar">إمتى يبقى صح</span><span class="en">True when</span></th></tr></thead>
+    <tbody>
+      <tr><td><span class="m">∀x P(x)</span></td><td><span class="ar">لكل عنصر في الـ domain</span><span class="en">for all x in the domain</span></td><td><span class="ar">لكل عنصر، ومثال مضاد واحد بيكسره</span><span class="en">every element works; one counterexample kills it</span></td></tr>
+      <tr><td><span class="m">∃x P(x)</span></td><td><span class="ar">فيه عنصر واحد على الأقل</span><span class="en">there exists at least one</span></td><td><span class="ar">عنصر واحد يكفي</span><span class="en">one witness is enough</span></td></tr>
+      <tr><td><span class="m">∃!x P(x)</span></td><td><span class="ar">فيه عنصر واحد بالظبط</span><span class="en">there exists exactly one</span></td><td><span class="ar">موجود ومش أكتر من واحد</span><span class="en">exists and is unique</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="mis">
+    <div class="t"><span class="ar">الـ domain بيغيّر الإجابة</span><span class="en">The domain changes the answer</span></div>
+    <p><span class="ar"><span class="m">∀x (x &gt; 0)</span> غلط على الأعداد الصحيحة وصح على الموجبة. و<span class="m">∃x (0 &lt; x &lt; 1)</span> صح على الأعداد الحقيقية وغلط على الصحيحة (لأن مفيش عدد صحيح بين 0 و1). فحدد الـ domain قبل ما تجاوب.</span>
+    <span class="en"><span class="m">∀x(x&gt;0)</span> is false over the integers and true over the positives; <span class="m">∃x(0&lt;x&lt;1)</span> is true over the reals and false over the integers.</span></p>
+  </div>
+
+  <h3><span class="ar">نفي المكممات (De Morgan للمكممات)</span><span class="en">Negating quantifiers</span></h3>
+  <div class="law">¬∀x P(x) ≡ ∃x ¬P(x)
+¬∃x P(x) ≡ ∀x ¬P(x)</div>
+  <p><span class="ar">القاعدة: النفي بيدخل جوّه وبيقلب المكمم. ولو فيه أكتر من مكمم، كل واحد بيتقلب بالترتيب.</span>
+  <span class="en">Push the negation in and flip every quantifier in turn.</span></p>
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال (شريحة 127)</span><span class="en">Example (slide 127)</span></span>
+      <span class="ar">انفي <span class="m">∀x ∃y (xy = 1)</span>.</span>
+      <span class="en">Negate <span class="m">∀x ∃y (xy = 1)</span>.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar"><span class="m">¬∀x ∃y (xy = 1) ≡ ∃x ¬∃y (xy = 1) ≡ ∃x ∀y ¬(xy = 1) ≡ ∃x ∀y (xy ≠ 1)</span><br>
+      يعني: فيه عدد حقيقي x بحيث لكل y، حاصل الضرب مش 1 — وده صحيح فعلًا عند <span class="m">x = 0</span>.</span>
+      <span class="en"><span class="m">∃x ∀y (xy ≠ 1)</span> — true, for example at <span class="m">x = 0</span>.</span></div>
+  </div>
+
+  <h3><span class="ar">الترجمة من الإنجليزي للمنطق</span><span class="en">Translating English into logic</span></h3>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th><span class="ar">الجملة</span><span class="en">Sentence</span></th><th><span class="ar">لو الـ domain كل الطلبة</span><span class="en">Domain: this class</span></th><th><span class="ar">لو الـ domain كل الناس</span><span class="en">Domain: all people</span></th></tr></thead>
+    <tbody>
+      <tr><td><span class="ar">كل طالب خد Java</span><span class="en">Every student took Java</span></td><td><span class="m">∀x J(x)</span></td><td><span class="m">∀x (S(x) → J(x))</span></td></tr>
+      <tr><td><span class="ar">فيه طالب خد Java</span><span class="en">Some student took Java</span></td><td><span class="m">∃x J(x)</span></td><td><span class="m">∃x (S(x) ∧ J(x))</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="mis">
+    <div class="t"><span class="ar">الغلط الأشهر في الامتحان</span><span class="en">The classic exam mistake</span></div>
+    <p><span class="ar"><span class="m">∀x (S(x) ∧ J(x))</span> معناها «كل الناس طلبة في الفصل وخدوا Java» — أقوى من المطلوب. القاعدة: <b>مع ∀ استخدم →، ومع ∃ استخدم ∧</b>.</span>
+    <span class="en"><span class="m">∀x(S(x) ∧ J(x))</span> says everyone is a student who took Java. Rule: → with ∀, ∧ with ∃.</span></p>
+  </div>
+
+  <h3><span class="ar">المكممات المتداخلة</span><span class="en">Nested quantifiers</span></h3>
+  <p><span class="ar"><span class="m">∀x ∃y (x + y = 0)</span> معناها لكل عدد حقيقي فيه معكوس جمعي — والترتيب بيفرق: <span class="m">∃y ∀x (x + y = 0)</span> معناها فيه عدد واحد يصلح لكل x، ودي غلط.</span>
+  <span class="en">Order matters: <span class="m">∀x∃y(x+y=0)</span> is true, <span class="m">∃y∀x(x+y=0)</span> is false. Order is free only when all quantifiers are the same type.</span></p>
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال 6 (شريحة 122)</span><span class="en">Example 6 (slide 122)</span></span>
+      <span class="ar">ترجم: «مجموع أي عددين صحيحين موجبين دايمًا موجب».</span>
+      <span class="en">Translate: “the sum of two positive integers is always positive”.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar">لو الـ domain كل الأعداد الصحيحة: <span class="m">∀x ∀y ((x &gt; 0) ∧ (y &gt; 0) → (x + y &gt; 0))</span>.<br>
+      ولو الـ domain الأعداد الموجبة بس، تكفي: <span class="m">∀x ∀y (x + y &gt; 0)</span>.</span>
+      <span class="en">Over all integers: <span class="m">∀x∀y((x&gt;0)∧(y&gt;0) → (x+y&gt;0))</span>; over the positives: <span class="m">∀x∀y(x+y&gt;0)</span>.</span></div>
+  </div>
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال 7 (شريحة 122)</span><span class="en">Example 7 (slide 122)</span></span>
+      <span class="ar">ترجم: «كل عدد حقيقي غير الصفر ليه معكوس ضربي».</span>
+      <span class="en">Translate: “every real number except zero has a multiplicative inverse”.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar"><span class="m">∀x ((x ≠ 0) → ∃y (xy = 1))</span> — الشرط بيحمي حالة الصفر بدل ما نستثنيها من الـ domain.</span>
+      <span class="en"><span class="m">∀x((x ≠ 0) → ∃y(xy = 1))</span>.</span></div>
+  </div>
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال (شريحة 123)</span><span class="en">Example (slide 123)</span></span>
+      <span class="ar">ترجم للإنجليزي: <span class="m">∀x (C(x) ∨ ∃y (C(y) ∧ F(x,y)))</span>، حيث <span class="m">C</span> = عنده كمبيوتر و <span class="m">F</span> = صديق لـ.</span>
+      <span class="en">Translate that expression into English.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar">«كل طالب عنده كمبيوتر، أو عنده صديق عنده كمبيوتر».<br>
+      الغلط الشائع: تقراها «لكل طالب فيه صديق عنده كمبيوتر» — دي بتغيّر مكان الـ ∃ وتقلب المعنى.</span>
+      <span class="en">“Every student either has a computer or has a friend who has one.” Moving the ∃ out changes the meaning.</span></div>
+  </div>
+  <div class="note">
+    <div class="t"><span class="ar">إمتى تبادل بين المكممين؟ (شريحة 128)</span><span class="en">When may you swap them? (slide 128)</span></div>
+    <p><span class="ar">مكممين من نفس النوع: التبديل صحيح. مختلفين: مش صحيح دايمًا (<span class="m">∀x∃y</span> ≠ <span class="m">∃y∀x</span>).<br>
+      والتوزيع: <span class="m">∀x (P(x) ∧ Q(x)) ≡ ∀xP(x) ∧ ∀xQ(x)</span> صحيح، لكن <span class="m">∀x (P(x) ∨ Q(x))</span> ≠ <span class="m">∀xP(x) ∨ ∀xQ(x)</span>.</span>
+    <span class="en">Same-type quantifiers may be swapped; different types may not. ∀ distributes over ∧ but not over ∨.</span></p>
+  </div>
+</section>
+<section class="sec" id="s7">
+  <div class="sech"><span class="n">7</span><h2><span class="ar">الحجج وقواعد الاستنتاج</span><span class="en">Arguments and rules of inference</span><span>INFERENCE</span></h2></div>
+  <p><span class="ar">الحجة في المنطق القضوي هي سلسلة قضايا: كلها <b>premises</b> ما عدا الأخيرة اللي اسمها <b>conclusion</b>. والحجة <b>صحيحة (valid)</b> لو صدق المقدمات بيلزم منه صدق النتيجة — مش شرط تكون المقدمات نفسها صح في الواقع.</span>
+  <span class="en">An argument is a sequence of propositions: premises plus a conclusion. It is valid when the truth of the premises guarantees the conclusion — not when the premises happen to be true.</span></p>
+
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال (شريحة 131)</span><span class="en">Example (slide 131)</span></span>
+      <span class="ar">«لو معاك باسورد حالي تقدر تدخل الشبكة» + «معاك باسورد حالي» ⇒ «تقدر تدخل الشبكة».</span>
+      <span class="en">“If you have a current password, you can log on.” + “You have a current password.” ⇒ “You can log on.”</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar">دي <b>modus ponens</b>: من <span class="m">p → q</span> و <span class="m">p</span> نستنتج <span class="m">q</span>. الحجة صحيحة بالشكل ده مهما كانت الجملة نفسها.</span>
+      <span class="en">That is modus ponens: from <span class="m">p→q</span> and <span class="m">p</span>, conclude <span class="m">q</span>.</span></div>
+  </div>
+
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th><span class="ar">القاعدة</span><span class="en">Rule</span></th><th><span class="ar">من</span><span class="en">From</span></th><th><span class="ar">نستنتج</span><span class="en">Conclude</span></th></tr></thead>
+    <tbody>
+      <tr><td>Modus ponens</td><td><span class="m">p → q , p</span></td><td><span class="m">q</span></td></tr>
+      <tr><td>Modus tollens</td><td><span class="m">p → q , ¬q</span></td><td><span class="m">¬p</span></td></tr>
+      <tr><td><span class="ar">القياس الشرطي</span><span class="en">Hypothetical syllogism</span></td><td><span class="m">p → q , q → r</span></td><td><span class="m">p → r</span></td></tr>
+      <tr><td><span class="ar">القياس الانفصالي</span><span class="en">Disjunctive syllogism</span></td><td><span class="m">p ∨ q , ¬p</span></td><td><span class="m">q</span></td></tr>
+      <tr><td><span class="ar">الإضافة</span><span class="en">Addition</span></td><td><span class="m">p</span></td><td><span class="m">p ∨ q</span></td></tr>
+      <tr><td><span class="ar">التبسيط</span><span class="en">Simplification</span></td><td><span class="m">p ∧ q</span></td><td><span class="m">p</span></td></tr>
+      <tr><td><span class="ar">العطف</span><span class="en">Conjunction</span></td><td><span class="m">p , q</span></td><td><span class="m">p ∧ q</span></td></tr>
+      <tr><td>Resolution</td><td><span class="m">p ∨ q , ¬p ∨ r</span></td><td><span class="m">q ∨ r</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="mis">
+    <div class="t"><span class="ar">حجج شكلها صح وهي غلط</span><span class="en">Look-alike fallacies</span></div>
+    <p><span class="ar">من <span class="m">p → q</span> و <span class="m">q</span> متستنتجش <span class="m">p</span> (تأكيد التالي). ومن <span class="m">p → q</span> و <span class="m">¬p</span> متستنتجش <span class="m">¬q</span> (نفي المقدم). القاعدتين الصح: modus ponens و modus tollens بس.</span>
+    <span class="en">Affirming the consequent (<span class="m">p→q, q ∴ p</span>) and denying the antecedent (<span class="m">p→q, ¬p ∴ ¬q</span>) are invalid.</span></p>
+  </div>
+
+  <h3><span class="ar">قواعد مع المكممات</span><span class="en">Rules with quantifiers</span></h3>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th><span class="ar">القاعدة</span><span class="en">Rule</span></th><th><span class="ar">من</span><span class="en">From</span></th><th><span class="ar">إلى</span><span class="en">To</span></th></tr></thead>
+    <tbody>
+      <tr><td><span class="ar">التخصيص الكلي</span><span class="en">Universal instantiation</span></td><td><span class="m">∀x P(x)</span></td><td><span class="m">P(c)</span></td></tr>
+      <tr><td><span class="ar">التعميم الكلي</span><span class="en">Universal generalization</span></td><td><span class="m">P(c)</span> <span class="ar">لعضو عشوائي</span></td><td><span class="m">∀x P(x)</span></td></tr>
+      <tr><td><span class="ar">التخصيص الجزئي</span><span class="en">Existential instantiation</span></td><td><span class="m">∃x P(x)</span></td><td><span class="m">P(c)</span> <span class="ar">لعنصر معيّن</span></td></tr>
+      <tr><td><span class="ar">التعميم الجزئي</span><span class="en">Existential generalization</span></td><td><span class="m">P(c)</span></td><td><span class="m">∃x P(x)</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">مثال (شريحة 162)</span><span class="en">Example (slide 162)</span></span>
+      <span class="ar">«كل واحد في الفصل قرا الكتاب»، «اللي قرا الكتاب نجح في الامتحان الأول» ⇒ «كل واحد في الفصل نجح». اكتب البرهان بالخطوات.</span>
+      <span class="en">“Everyone in this class read the book”, “whoever read the book passed the first exam” ⇒ “everyone in this class passed”. Build the argument.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar"><span class="m">C(x)</span>: في الفصل، <span class="m">B(x)</span>: قرا الكتاب، <span class="m">P(x)</span>: نجح.<br>
+      1) <span class="m">∀x (C(x) → B(x))</span> مقدمة.<br>
+      2) <span class="m">∀x (B(x) → P(x))</span> مقدمة.<br>
+      3) خد عنصر عشوائي c عنده <span class="m">C(c)</span>، بالتخصيص الكلي: <span class="m">C(c) → B(c)</span> و <span class="m">B(c) → P(c)</span>.<br>
+      4) بالقياس الشرطي: <span class="m">C(c) → P(c)</span>.<br>
+      5) بالتعميم الكلي: <span class="m">∀x (C(x) → P(x))</span> — وده المطلوب.</span>
+      <span class="en">Instantiate to an arbitrary c, chain the two implications with hypothetical syllogism, then generalise.</span></div>
+  </div>
+</section>
+
+<section class="sec" id="s8">
+  <div class="sech"><span class="n">8</span><h2><span class="ar">طرق الإثبات</span><span class="en">Proof techniques</span><span>PROOFS</span></h2></div>
+  <p><span class="ar">تلات طرق أساسية لإثبات جملة على الشكل <span class="m">p → q</span>. اختيار الطريقة هو نص الحل، والباقي خطوات.</span>
+  <span class="en">Three standard ways to prove <span class="m">p → q</span>; choosing the right one is most of the work.</span></p>
+
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th><span class="ar">الطريقة</span><span class="en">Method</span></th><th><span class="ar">بتفترض إيه</span><span class="en">Assume</span></th><th><span class="ar">بتوصل لإيه</span><span class="en">Reach</span></th></tr></thead>
+    <tbody>
+      <tr><td><span class="ar">مباشر</span><span class="en">Direct</span></td><td><span class="m">p</span></td><td><span class="m">q</span></td></tr>
+      <tr><td><span class="ar">عكس النقيض</span><span class="en">Contraposition</span></td><td><span class="m">¬q</span></td><td><span class="m">¬p</span></td></tr>
+      <tr><td><span class="ar">التناقض</span><span class="en">Contradiction</span></td><td><span class="m">¬p</span></td><td><span class="ar">تناقض مثل</span> <span class="m">p ∧ ¬p</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">إثبات مباشر (شريحة 171)</span><span class="en">Direct proof (slide 171)</span></span>
+      <span class="ar">اثبت إنه لو m و n مربعين كاملين يبقى <span class="m">mn</span> مربع كامل.</span>
+      <span class="en">If m and n are perfect squares, so is mn.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar">من التعريف فيه أعداد صحيحة s و t بحيث <span class="m">m = s²</span> و <span class="m">n = t²</span>.<br>
+      بالتعويض: <span class="m">mn = s²t² = (st)(st) = (st)²</span>، و<span class="m">st</span> عدد صحيح، يبقى <span class="m">mn</span> مربع كامل.</span>
+      <span class="en">Write <span class="m">m = s², n = t²</span>; then <span class="m">mn = (st)²</span>.</span></div>
+  </div>
+
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">إثبات مباشر تاني</span><span class="en">Another direct proof</span></span>
+      <span class="ar">اثبت إن مجموع عددين نسبيين عدد نسبي.</span>
+      <span class="en">The sum of two rational numbers is rational.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar">لو <span class="m">r = p/q</span> و <span class="m">s = t/u</span> بحيث q و u مش صفر، يبقى<br>
+      <span class="m">r + s = (pu + tq) / (qu)</span>، والبسط والمقام أعداد صحيحة والمقام مش صفر، يبقى المجموع نسبي.</span>
+      <span class="en">Write both as fractions and put them over a common denominator; the result is a fraction of integers.</span></div>
+  </div>
+
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">عكس النقيض (شريحة 172)</span><span class="en">Contraposition (slide 172)</span></span>
+      <span class="ar">اثبت: لو <span class="m">n²</span> عدد فردي يبقى n فردي.</span>
+      <span class="en">If <span class="m">n²</span> is odd then n is odd.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar">بنثبت عكس النقيض: لو n زوجي يبقى <span class="m">n²</span> زوجي.<br>
+      n زوجي يعني <span class="m">n = 2k</span>، يبقى <span class="m">n² = 4k² = 2(2k²)</span> — زوجي. وبما إن عكس النقيض صحيح، الأصل صحيح.</span>
+      <span class="en">Prove the contrapositive: n even ⇒ <span class="m">n = 2k</span> ⇒ <span class="m">n² = 2(2k²)</span> even.</span></div>
+  </div>
+
+  <div class="ex">
+    <div class="q"><span class="lbl"><span class="ar">التناقض (شريحة 174)</span><span class="en">Contradiction (slide 174)</span></span>
+      <span class="ar">اثبت إن <span class="m">√2</span> عدد غير نسبي.</span>
+      <span class="en">Prove that <span class="m">√2</span> is irrational.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar">افترض العكس: <span class="m">√2 = p/q</span> في أبسط صورة (مفيش قاسم مشترك).<br>
+      يبقى <span class="m">p² = 2q²</span>، فـ <span class="m">p²</span> زوجي وبالتالي p زوجي: <span class="m">p = 2k</span>.<br>
+      بالتعويض: <span class="m">4k² = 2q²</span> يبقى <span class="m">q² = 2k²</span>، فـ q كمان زوجي.<br>
+      يبقى p و q الاتنين زوجيين — عكس افتراض إن الكسر في أبسط صورة. تناقض، إذن <span class="m">√2</span> غير نسبي.</span>
+      <span class="en">Assume <span class="m">√2 = p/q</span> in lowest terms; the algebra forces both p and q even — a contradiction.</span></div>
+  </div>
+
+  <div class="tip"><img src="../../faces/determined.png" alt="" width="44" height="44">
+    <p><span class="ar"><b>اختيار الطريقة في ثانية</b>لو السؤال فيه «مش» أو «غير» في النتيجة، جرّب عكس النقيض. ولو المطلوب إثبات إن حاجة <b>مش موجودة</b> أو إن رقم غير نسبي، التناقض. وغير كده ابدأ مباشر.</span>
+    <span class="en"><b>Picking the method</b>Negations in the conclusion suggest contraposition; proving something cannot exist suggests contradiction; otherwise start direct.</span></p></div>
+</section>
+
+<section class="sec" id="before">
+  <div class="sech"><span class="n">✓</span><h2><span class="ar">قبل الامتحان</span><span class="en">Before the exam</span><span>CHECKLIST</span></h2></div>
+  <ul class="chk">
+    <li><span class="ar">أفرّق بين القضية والجملة اللي مش قضية في ثانية</span><span class="en">Tell a proposition from a non-proposition instantly</span></li>
+    <li><span class="ar">أرسم جدول الحقيقة لأي قضية بأي عدد متغيرات (<span class="m">2^n</span> صف)</span><span class="en">Draw any truth table with <span class="m">2^n</span> rows</span></li>
+    <li><span class="ar">أكتب العكس والمعكوس وعكس النقيض وأعرف إن الأخير بس هو المساوي</span><span class="en">Write converse, inverse and contrapositive, knowing only the last is equivalent</span></li>
+    <li><span class="ar">أثبت تكافؤ بالخطوات وأكتب اسم القانون جنب كل خطوة</span><span class="en">Prove an equivalence step by step, naming each law</span></li>
+    <li><span class="ar">أنفي جملة فيها ∀ و ∃ وأقلب المكممات بالترتيب</span><span class="en">Negate a quantified statement, flipping quantifiers in order</span></li>
+    <li><span class="ar">أترجم «كل» بـ → و«بعض» بـ ∧</span><span class="en">Translate “all” with → and “some” with ∧</span></li>
+    <li><span class="ar">أعرف الفرق بين modus ponens و modus tollens والحجج الغلط اللي شبههم</span><span class="en">Distinguish modus ponens and tollens from the look-alike fallacies</span></li>
+    <li><span class="ar">أختار طريقة الإثبات الصح وأكتب البرهان كامل</span><span class="en">Pick the right proof method and write it out</span></li>
+  </ul>
+</section>
+<section class="quiz" id="quiz">
+  <div class="qhead">
+    <div class="row">
+      <img src="../../faces/proud.png" alt="" width="52" height="52">
+      <div>
+        <b><span class="ar">أسئلة الفصل — 24 سؤال</span><span class="en">Chapter questions — 24</span></b>
+        <p><span class="ar">دوس على الإجابة، هتعرف على طول صح ولا غلط وليه. الإجابات بتتحفظ، فتقدر تقفل الصفحة وترجع.</span>
+        <span class="en">Tap an answer: right/wrong plus the reason immediately. Your answers are saved.</span></p>
+      </div>
+    </div>
+    <div class="scorebar">
+      <span class="score" id="score"></span>
+      <button class="reset" id="resetQuiz" type="button"><span class="ar">ابدأ من الأول</span><span class="en">Start over</span></button>
+    </div>
+  </div>
+  <div id="quizlist"></div>
+</section>
+
+<section class="sec" id="written">
+  <div class="sech"><span class="n">✎</span><h2><span class="ar">أسئلة مقالية — حل وجاوب بنفسك</span><span class="en">Written questions — solve then reveal</span><span>WRITTEN</span></h2></div>
+  <div class="ex">
+    <div class="q"><span class="ar">1) اثبت إن <span class="m">p → (p ∨ q)</span> tautology، وبيّن اسم كل قانون بتستخدمه.</span>
+    <span class="en">1) Prove that <span class="m">p → (p ∨ q)</span> is a tautology, naming each law.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar"><span class="m">p → (p ∨ q) ≡ ¬p ∨ (p ∨ q)</span> (قانون الشرط)<br>
+      <span class="m">≡ (¬p ∨ p) ∨ q</span> (تجميع)<br>
+      <span class="m">≡ T ∨ q</span> (النقيض)<br>
+      <span class="m">≡ T</span> (السيطرة) — tautology.</span>
+      <span class="en">Implication law, regroup, negation law, domination.</span></div>
+  </div>
+  <div class="ex">
+    <div class="q"><span class="ar">2) انفي: «كل طالب في الفصل حل كل الأسئلة».</span>
+    <span class="en">2) Negate: “every student in the class solved every question”.</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar">الصيغة <span class="m">∀x (S(x) → ∀y Q(x,y))</span>. النفي:<br>
+      <span class="m">∃x (S(x) ∧ ∃y ¬Q(x,y))</span> — «فيه طالب في الفصل فيه سؤال واحد على الأقل محلّهوش».<br>
+      لاحظ إن الـ → اتحولت ∧ عند النفي، وده اللي بيوقّع الناس.</span>
+      <span class="en">The negation flips ∀ to ∃, → to ∧, and the inner ∀ to ∃: “some student left at least one question unsolved”.</span></div>
+  </div>
+  <div class="ex">
+    <div class="q"><span class="ar">3) عندك <span class="m">p → q</span> و <span class="m">q → r</span> و <span class="m">¬r</span>. ايه اللي تقدر تستنتجه بالخطوات؟</span>
+    <span class="en">3) Given <span class="m">p → q</span>, <span class="m">q → r</span> and <span class="m">¬r</span>, what follows, and how?</span></div>
+    <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
+    <div class="sol"><span class="ar">1) <span class="m">p → q</span> و <span class="m">q → r</span> ← قياس شرطي: <span class="m">p → r</span>.<br>
+      2) <span class="m">p → r</span> و <span class="m">¬r</span> ← modus tollens: <span class="m">¬p</span>.<br>
+      يبقى النتيجة <span class="m">¬p</span>.</span>
+      <span class="en">Hypothetical syllogism gives <span class="m">p→r</span>, then modus tollens gives <span class="m">¬p</span>.</span></div>
+  </div>
+</section>
+
+<footer>
+  <a class="main" href="chapter1.pdf"><span class="ar">محاضرة PDF</span><span class="en">Lecture PDF</span></a>
+  <a href="Revision.pdf"><span class="ar">ورقة المراجعة</span><span class="en">Revision sheet</span></a>
+  <a href="../../index.html#subject/discrete"><span class="ar">كل مواد الديسكريت</span><span class="en">All Discrete files</span></a>
+</footer>
+<div class="credit"><span class="ar">مبني على شرائح د. رحاب عماد (179 شريحة) — كل قسم وكل مثال في الشرائح موجود هنا أو في الأسئلة.</span><span class="en">Built from Dr. Rehab Emad's 179 slides; every section and example appears here or in the questions.</span></div>
+</div>
+
+<script>
+window.DS_CH = "ch1";
+window.DS_QUIZ = [
+{id:"q1",q:"Which of these is a proposition?",o:["x + 3 = 7","What time is it?","2 + 3 = 5","Read this carefully"],a:2,
+ whyAr:"«2 + 3 = 5» جملة خبريّة ليها قيمة صدق واحدة (T). السؤال والأمر والمتغير من غير قيمة مش قضايا.",
+ whyEn:"A declarative sentence with a single truth value; questions, commands and open statements are not."},
+{id:"q2",q:"p → q is false in exactly one case. Which?",o:["p true, q false","p false, q true","both false","both true"],a:0,
+ whyAr:"الشرط بيكذب بس لما الافتراض يتحقق والنتيجة لأ. لو p غلط يبقى الشرط صح مهما كانت q.",
+ whyEn:"The only false row is p true with q false; a false hypothesis makes the implication true."},
+{id:"q3",q:"¬(p → q) is equivalent to:",o:["p ∧ ¬q","¬p ∧ q","¬p ∨ q","p → ¬q"],a:0,
+ whyAr:"¬(¬p ∨ q) ≡ ¬(¬p) ∧ ¬q ≡ p ∧ ¬q — قانون الشرط بعدين دي مورجان بعدين النفي المزدوج.",
+ whyEn:"Implication law, then De Morgan, then double negation."},
+{id:"q4",q:"The contrapositive of p → q is:",o:["q → p","¬p → ¬q","¬q → ¬p","p ∧ ¬q"],a:2,
+ whyAr:"عكس النقيض بيقلب الاتجاه وينفي الطرفين: ¬q → ¬p، وهو الوحيد المساوي للأصل.",
+ whyEn:"Swap and negate: ¬q → ¬p; the only form equivalent to the original."},
+{id:"q5",q:"p → q is equivalent to:",o:["¬p ∨ q","p ∨ ¬q","¬p ∧ q","q → p"],a:0,
+ whyAr:"قانون الشرط: p → q ≡ ¬p ∨ q. ودي أهم سطر في الفصل كله.",
+ whyEn:"The implication law: ¬p ∨ q."},
+{id:"q6",q:"How many rows does a truth table for three variables need?",o:["3","6","8","9"],a:2,
+ whyAr:"2 مرفوعة لعدد المتغيرات: 2³ = 8 صفوف.",
+ whyEn:"2³ = 8."},
+{id:"q7",q:"p ⊕ q is true when:",o:["Both are true","Exactly one is true","At least one is true","Both are false"],a:1,
+ whyAr:"الفصل الحصري صح لما واحدة بالظبط صح — «أو… بس مش الاتنين».",
+ whyEn:"Exclusive or is true for exactly one; the inclusive or allows both."},
+{id:"q8",q:"¬(p ∧ q) is equivalent to:",o:["¬p ∧ ¬q","¬p ∨ ¬q","p ∨ q","p → q"],a:1,
+ whyAr:"دي مورجان: نفي العطف = فصل النفيين. الخلط بينها وبين ¬p ∧ ¬q هو أشهر غلط.",
+ whyEn:"De Morgan: the negation of an and is the or of the negations."},
+{id:"q9",q:"¬∀x P(x) is equivalent to:",o:["∀x ¬P(x)","∃x ¬P(x)","∃x P(x)","¬∃x P(x)"],a:1,
+ whyAr:"نفي «لكل» = «فيه واحد على الأقل مش» — والمكمم بيتقلب مع دخول النفي.",
+ whyEn:"Negating “for all” gives “there exists one that fails”."},
+{id:"q10",q:"Domain is all people. “Every student in this class has taken Java” is:",o:["∀x (S(x) ∧ J(x))","∀x (S(x) → J(x))","∃x (S(x) → J(x))","∃x (S(x) ∧ J(x))"],a:1,
+ whyAr:"مع ∀ بنستخدم →، عشان منقولش إن كل الناس طلبة. الصيغة بالـ ∧ بتقوي الجملة غلط.",
+ whyEn:"Use → with ∀; the ∧ version wrongly says everyone is a student."},
+{id:"q11",q:"Domain is all people. “Some student has taken Java” is:",o:["∃x (S(x) ∧ J(x))","∃x (S(x) → J(x))","∀x (S(x) → J(x))","∀x (S(x) ∧ J(x))"],a:0,
+ whyAr:"مع ∃ بنستخدم ∧: فيه عنصر عنده الشرطين. الصيغة بالـ → بتبقى صح لأي شخص مش طالب أصلًا.",
+ whyEn:"Use ∧ with ∃; the → version is trivially true for anyone who is not a student."},
+{id:"q12",q:"Over the real numbers, which pair is correct?",o:["∀x∃y(x+y=0) is true and ∃y∀x(x+y=0) is false","Both are true","Both are false","The first is false and the second is true"],a:0,
+ whyAr:"كل عدد ليه معكوس جمعي (الأولى صح)، لكن مفيش عدد واحد يصلح لكل x (التانية غلط). الترتيب بيفرق.",
+ whyEn:"Every x has its own −x, but no single y works for all x: order matters."},
+{id:"q13",q:"The negation of ∀x ∃y (xy = 1) is:",o:["∃x ∀y (xy ≠ 1)","∀x ∃y (xy ≠ 1)","∃x ∃y (xy ≠ 1)","∀x ∀y (xy = 1)"],a:0,
+ whyAr:"النفي بيدخل ويقلب كل مكمم: ∀ تصبح ∃، و ∃ تصبح ∀، وبعدين ننفي العلاقة نفسها.",
+ whyEn:"Push the negation in, flipping both quantifiers and negating the inner relation."},
+{id:"q14",q:"From p → q and p, what follows?",o:["q (modus ponens)","¬p (modus tollens)","¬q","p ∧ ¬q"],a:0,
+ whyAr:"modus ponens: لو الشرط متحقق ومقدمه صح، النتيجة لازمة.",
+ whyEn:"Modus ponens."},
+{id:"q15",q:"From p → q and ¬q, what follows?",o:["q","p","¬p (modus tollens)","¬q ∧ p"],a:2,
+ whyAr:"modus tollens: بطلان النتيجة بيلزم منه بطلان المقدم.",
+ whyEn:"Modus tollens: a false conclusion forces a false hypothesis."},
+{id:"q16",q:"From p → q and q, may you conclude p?",o:["Yes, by modus ponens","No, that is affirming the consequent","Yes, by contraposition","Only if p is true"],a:1,
+ whyAr:"لأ. ده تأكيد التالي، وهو مغالطة: q ممكن تكون صح لسبب تاني. نفس الكلام في استنتاج ¬q من ¬p.",
+ whyEn:"No: affirming the consequent is a fallacy, as is denying the antecedent."},
+{id:"q17",q:"(p ∧ q) → p is:",o:["A tautology","A contradiction","A contingency","Not a proposition"],a:0,
+ whyAr:"مستحيل يكون p ∧ q صح و p غلط، فالشرط صح في كل الحالات.",
+ whyEn:"The hypothesis can never be true while the conclusion is false."},
+{id:"q18",q:"p ∧ ¬p is:",o:["A tautology","A contradiction","A contingency","Equivalent to p"],a:1,
+ whyAr:"مستحيل تكون الجملة وضدها صح مع بعض، فالقيمة F في كل الحالات.",
+ whyEn:"A statement and its negation cannot both hold: always false."},
+{id:"q19",q:"A direct proof of p → q starts by assuming:",o:["p and deriving q","¬q and deriving ¬p","¬p and deriving a contradiction","q and deriving p"],a:0,
+ whyAr:"المباشر: افترض المقدم واشتغل لحد ما توصل للنتيجة. التاني عكس النقيض، والتالت التناقض.",
+ whyEn:"Assume the hypothesis, derive the conclusion."},
+{id:"q20",q:"A proof by contradiction of p assumes:",o:["p","¬p and derives a contradiction","¬q","p ∧ q"],a:1,
+ whyAr:"بتفترض عكس المطلوب وتوصل لتناقض، فالافتراض يبقى باطل والمطلوب صح.",
+ whyEn:"Assume the negation and derive a contradiction."},
+{id:"q21",q:"A proof by contraposition of p → q assumes:",o:["p","¬p","¬q and derives ¬p","q"],a:2,
+ whyAr:"بما إن p → q ≡ ¬q → ¬p، بنفترض ¬q ونوصل لـ ¬p.",
+ whyEn:"Since p→q ≡ ¬q→¬p, assume ¬q and derive ¬p."},
+{id:"q22",q:"Bitwise AND of 0110110110 and 1100011101 is:",o:["0100010100","1110111111","1010101011","1100011101"],a:0,
+ whyAr:"AND بيطلع 1 لما البتتين 1. والـ OR هو 1110111111، والـ XOR هو 1010101011.",
+ whyEn:"AND keeps 1 only where both bits are 1; the other two options are the OR and XOR."},
+{id:"q23",q:"In ¬p ∧ q ∨ r, which operator binds tightest?",o:["¬","∧","∨","They are equal"],a:0,
+ whyAr:"الترتيب: ¬ ثم ∧ ثم ∨ ثم → ثم ↔. فالتعبير معناه ((¬p) ∧ q) ∨ r.",
+ whyEn:"Precedence runs ¬, ∧, ∨, →, ↔."},
+{id:"q24",q:"A set of system specifications is consistent when:",o:["Each one is true on its own","Some assignment makes all of them true together","None of them contradict common sense","They are all implications"],a:1,
+ whyAr:"الاتساق معناه وجود تعيين واحد يخلي كل المتطلبات صح مع بعض؛ لو مفيش، يبقى مفيش نظام يحققها.",
+ whyEn:"Consistency needs one assignment satisfying every requirement at once."}
+];
+</script>
+<script src="../ds-sum.js?v=1" defer></script>
 <script src="../../notice.js?v=3" defer></script>
+<script src="../next-lecture.js?v=1" defer></script>
+<script src="../summary-tools.js?v=1" defer></script>
 </body>
 </html>
