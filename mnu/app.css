@@ -1570,3 +1570,113 @@ html[data-theme="dark"] .brand-wm{color:#F6F2E7}
 @media (prefers-reduced-motion: reduce){
   ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none!important}
 }
+
+/* ---------- interaction: one feel for every control ----------
+   press, hover and focus are the same three moves everywhere: a small scale
+   under the finger, a colour and a soft lift under the pointer, and one green
+   ring for the keyboard. Nothing here changes a size, a padding or a border
+   width, so a control never nudges the page while it is being used. */
+:root{
+  --ix-press:110ms; --ix-colour:170ms; --ix-move:240ms;
+  --ix-ease:cubic-bezier(.22,.68,.28,1);
+  --ix-lift:0 6px 16px rgba(24,32,26,.16);
+}
+html[data-theme="dark"]{--ix-lift:0 6px 16px rgba(0,0,0,.48)}
+button,a,.lv-chip,.mnu-acct-btn,.mark{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+
+.btn,.btn-primary,.btn-sm,.wel-go,.wel-skip,.wel-x,.nc-go,.nc-done,.plan-more,.xs-go,.xs-done,.xs-all,
+.icon-btn,.ask-btn,.lang-btn,.pm-btn,.pm-x,.pm-subj,.chat-send,.chat-x,.chat-act,.lv-chip,.mnu-acct-btn,
+.lang-tab,.wk-tab,.ed-tab,.model-tab,.step,.xe-cta,.xe-link,.mark,.site-note-x,.brand-menu,.side-idea,
+.nav-item,.subj-row,.plan-item,.lec-done,.concept-item,.tab{
+  transition:transform var(--ix-press) var(--ix-ease),
+             background-color var(--ix-colour) var(--ix-ease),
+             border-color var(--ix-colour) var(--ix-ease),
+             color var(--ix-colour) var(--ix-ease),
+             box-shadow var(--ix-colour) var(--ix-ease);
+}
+
+/* the press: a short scale, never more than a couple of pixels at the edge */
+.btn:active,.btn-primary:active,.btn-sm:active,.xs-go:active,.xs-done:active,.xs-all:active,
+.icon-btn:active,.ask-btn:active,.lang-btn:active,.pm-btn:active,.pm-x:active,.pm-subj:active,
+.chat-send:active,.chat-x:active,.chat-act:active,.lv-chip:active,.mnu-acct-btn:active,
+.lang-tab:active,.wk-tab:active,.ed-tab:active,.model-tab:active,.step:active,.mark:active,
+.wel-skip:active,.wel-x:active,.site-note-x:active,.brand-menu:active,.side-idea:active{
+  transform:scale(.955);
+}
+.wel-go:active,.nc-go:active,.nc-done:active,.plan-more:active,.xe-cta:active,.xe-link:active,.chat-send:active{
+  transform:scale(.978);
+}
+/* rows are wide: they darken instead of shrinking, so nothing around them moves */
+.nav-item:active,.subj-row:active,.plan-item:active,.lec-done:active,.concept-item:active,.tab:active{
+  background-color:var(--card3);
+}
+
+@media (hover:hover){
+  .btn:not(.btn-primary):hover{background:var(--card3);border-color:var(--gline);color:var(--ink);box-shadow:0 2px 10px rgba(24,32,26,.10)}
+  .btn-primary:hover,.wel-go:hover,.nc-done:hover,.xs-go:hover,.xs-done:hover,.xs-all:hover{
+    background:var(--green2);border-color:var(--green2);color:#FFFFFF;box-shadow:var(--ix-lift);
+  }
+  html[data-theme="dark"] .btn-primary:hover,
+  html[data-theme="dark"] .wel-go:hover,
+  html[data-theme="dark"] .nc-done:hover,
+  html[data-theme="dark"] .xs-go:hover,
+  html[data-theme="dark"] .xs-done:hover,
+  html[data-theme="dark"] .xs-all:hover{color:#12201A}
+  .nc-go:hover{box-shadow:var(--ix-lift);filter:brightness(1.06)}
+  .icon-btn:hover,.lang-btn:hover{background:var(--card3);color:var(--ink)}
+  .ask-btn:hover,.pm-btn:hover,.lang-tab:hover,.wk-tab:hover,.ed-tab:hover{
+    border-color:var(--gline);color:var(--green);background:var(--gsoft);
+  }
+  .pm-x:hover,.chat-x:hover,.wel-x:hover,.site-note-x:hover,.brand-menu:hover{background:var(--card3);color:var(--ink)}
+  .chat-send:hover{background:var(--green2);box-shadow:var(--ix-lift)}
+  .lv-chip:hover{border-color:var(--gline);background:var(--gsoft);color:var(--green)}
+  .mnu-acct-btn:hover{border-color:var(--gline);box-shadow:0 2px 10px rgba(24,32,26,.10)}
+  .plan-more:hover{background:var(--gsoft);border-color:var(--gline)}
+  .xe-cta:hover,.xe-link:hover{background:var(--gsoft);color:var(--green)}
+  .mark:hover{border-color:var(--gline);color:var(--green)}
+  .nav-item:hover{background:var(--card3);color:var(--ink)}
+  .subj-row:hover,.plan-item:hover,.lec-done:hover,.concept-item:hover,.side-idea:hover{background:var(--card3)}
+  .tab:hover,.model-tab:hover,.step:hover{color:var(--ink)}
+}
+
+/* rows inside a list surface are forced transparent so the surface shows
+   through, so their tint has to be stated with the same weight */
+.list-surface > .card.subj-row:hover,.list-surface > .card.subj-row:active,
+.list-surface > .subj-row:hover,.list-surface > .subj-row:active,
+.list-surface > .plan-item:hover,.list-surface > .plan-item:active,
+.list-surface > .lec-done:hover,.list-surface > .lec-done:active{background:var(--card3)!important}
+
+/* the keyboard ring: one ring, drawn outside the control so nothing reflows */
+:where(button,a,[tabindex],.lv-chip,.mnu-acct-btn):focus-visible{
+  outline:2px solid var(--green);outline-offset:2px;
+}
+:where(button,a,[tabindex],.lv-chip,.mnu-acct-btn):focus:not(:focus-visible){outline:none}
+
+/* the tab underline slides in instead of appearing */
+.tab.on::after{animation:ixTabBar var(--ix-move) var(--ix-ease) both}
+@keyframes ixTabBar{from{transform:scaleX(.35);opacity:.35}to{transform:scaleX(1);opacity:1}}
+
+@media (prefers-reduced-motion: reduce){
+  .btn,.btn-primary,.btn-sm,.wel-go,.wel-skip,.wel-x,.nc-go,.nc-done,.plan-more,.xs-go,.xs-done,.xs-all,
+  .icon-btn,.ask-btn,.lang-btn,.pm-btn,.pm-x,.pm-subj,.chat-send,.chat-x,.chat-act,.lv-chip,.mnu-acct-btn,
+  .lang-tab,.wk-tab,.ed-tab,.model-tab,.step,.xe-cta,.xe-link,.mark,.site-note-x,.brand-menu,.side-idea,
+  .nav-item,.subj-row,.plan-item,.lec-done,.concept-item,.tab{transition:none!important}
+  .btn:active,.btn-primary:active,.btn-sm:active,.xs-go:active,.xs-done:active,.xs-all:active,
+  .icon-btn:active,.ask-btn:active,.lang-btn:active,.pm-btn:active,.pm-x:active,.pm-subj:active,
+  .chat-send:active,.chat-x:active,.chat-act:active,.lv-chip:active,.mnu-acct-btn:active,
+  .lang-tab:active,.wk-tab:active,.ed-tab:active,.model-tab:active,.step:active,.mark:active,
+  .wel-go:active,.nc-go:active,.nc-done:active,.plan-more:active,.xe-cta:active,.xe-link:active,
+  .wel-skip:active,.wel-x:active,.site-note-x:active,.brand-menu:active,.side-idea:active{transform:none!important}
+  .tab.on::after{animation:none!important}
+}
+
+/* ---------- opening a page ----------
+   a page he opens comes in as one short move: the blocks arrive together and
+   each one a beat after the one above it. Transform and opacity only, so the
+   page never re-lays-out on the way in, and nothing is hidden until the frame
+   the animation starts on. */
+.page-in > *{animation:pageIn .26s var(--ix-ease) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion: reduce){
+  .page-in > *{animation:none!important}
+}

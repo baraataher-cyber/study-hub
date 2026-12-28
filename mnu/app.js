@@ -442,12 +442,17 @@
          wordmark does not: on the home page it is the site name again, so it goes. */
       document.getElementById("topbar").innerHTML = (items.length > 1 ? '<div class="crumbs"><span class="cur">' + T(last.t) + '</span></div>' : "") +
         '<div class="topbar-right">' +
+        /* the mode switch sits beside the chat bubble so he never has to open the
+           drawer for it; the drawer keeps its own control, both flip the same way */
+        '<button class="icon-btn theme-m" id="themeBtnM" type="button" aria-label="' + (L() === "ar" ? "الوضع الليلي" : "Dark mode") + '">' + (st.theme === "dark" ? I.sun : I.moon) + "</button>" +
         '<button class="ask-btn" id="askBtn" type="button" aria-label="' + (L() === "ar" ? "اسألني" : "Ask me") + '">' + I.chat + "</button></div>";
       /* the level is not in this bar: the card under it carries it, whole */
       var lvSlot = document.getElementById("lvSlot");
       if (lvSlot) lvSlot.innerHTML = "";
       var mb = document.getElementById("mnuMenuBtn");
       if (mb) mb.onclick = openPhoneMenu;
+      var tm = document.getElementById("themeBtnM");
+      if (tm) tm.onclick = function () { switchTheme(tm); };
       var abp = document.getElementById("askBtn");
       if (abp) abp.onclick = openAsk;
       return;
@@ -2323,6 +2328,12 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
     document.body.classList.toggle("is-quiz", base === "quiz");
     renderSidebar(); layoutChrome(); renderTopbar(); renderPhoneMenu();
     var v = document.getElementById("view");
+    /* a page he just opened arrives with one short move, and only a real page
+       change gets it: ticking a lecture or opening the chat repaints the page he
+       is already on and must stay perfectly still. The class goes on before the
+       markup so the first frame is already the starting frame - nothing flashes. */
+    var entering = !!paintedRoute && !samePage && !reduceMotion();
+    if (entering) v.classList.add("page-in"); else v.classList.remove("page-in");
     if (base === "home") v.innerHTML = viewHome();
     else if (base === "web") v.innerHTML = viewWeb();
     else if (base === "concepts") v.innerHTML = viewConcepts();
@@ -2335,6 +2346,10 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
     else if (base === "subject") v.innerHTML = viewSubject(st.route.split("/")[1]);
     else v.innerHTML = viewHome();
     arabicPunct(v);
+    if (entering) {
+      var pk = v.children, pkn = Math.min(pk.length, 10);
+      for (var pi = 0; pi < pkn; pi++) { pk[pi].style.animationDelay = (Math.min(pi, 6) * 22) + "ms"; }
+    }
     renderChat();
     wire();
     paintNote();
