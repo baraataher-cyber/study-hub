@@ -1243,6 +1243,12 @@ html[dir="ltr"] .out .out-note{direction:ltr;text-align:left}
 .sidebar .side-xp .xp-row-xp{flex:0 0 auto;font-size:11.5px}
 .sidebar .side-xp .xp-hint{display:none}
 .sidebar .side-xp .xp-row-link{flex:0 0 auto;width:28px;height:28px;font-size:13px;margin:0}
+/* on a wide screen the card is only ~220px, so an inline bar gets 29px and reads
+   as a dot. The bar takes a line of its own, full width, the way the phone does it. */
+@media (min-width:640px){
+  .sidebar .side-xp .xp-row{flex-wrap:wrap}
+  .sidebar .side-xp .xp-row-bar{order:5;flex:1 0 100%;margin-top:2px}
+}
 .home-xp .xp-row{padding:0;margin:0;background:none;border:0;box-shadow:none}
 @media (min-width:900px){
   .home-top{grid-template-columns:minmax(0,1.5fr) minmax(230px,.5fr);gap:var(--s6);align-items:start}
