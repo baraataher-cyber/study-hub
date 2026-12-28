@@ -234,7 +234,7 @@
   /* The face beside the greeting is the page's one piece of branding, so it is
      there on every visit rather than only on the first one. */
   function waveOnce() {
-    return '<img class="h-face" src="faces/wave.png?v=2" alt="" width="34" height="34">';
+    return '<img class="h-mascot" src="brand/mascot.png?v=1" alt="" width="58" height="65" decoding="async">';
   }
   function modelsDone() { var d = st.done; return (d.m8.every(Boolean) ? 1 : 0) + (d.m9.every(Boolean) ? 1 : 0); }
 
@@ -286,7 +286,7 @@
       return '<button class="plan-item" data-go="models"><span class="plan-num">' + p.n + '</span><span><span class="plan-t">' + T(p.name) + '</span><br><span class="plan-s">' + T(p.topic) + "</span></span></button>";
     }).join("");
     document.getElementById("sidebar").innerHTML =
-      '<div class="brand">' + (isPhone() ? '<button class="icon-btn brand-menu" id="mnuMenuBtn" aria-label="' + (L2 === "ar" ? "القائمة" : "Menu") + '">' + I.menu + "</button>" + '<span class="lv-slot" id="lvSlot">' + (window.MNU_XP_HEADER ? window.MNU_XP_HEADER() : "") + "</span>" : "") + '<div class="brand-mark">' + markSVG(false) + '</div><div><div class="brand-title">' + (L2 === "ar" ? "دافور" : "DAFOUR") + "</div></div></div>" +
+      '<div class="brand">' + (isPhone() ? '<button class="icon-btn brand-menu" id="mnuMenuBtn" aria-label="' + (L2 === "ar" ? "القائمة" : "Menu") + '">' + I.menu + "</button>" + '<span class="lv-slot" id="lvSlot">' + (window.MNU_XP_HEADER ? window.MNU_XP_HEADER() : "") + "</span>" : "") + '<div class="brand-logo"><img class="bl-l" src="brand/wordmark.png?v=1" alt="دافور" width="142" height="64" decoding="async"><img class="bl-d" src="brand/wordmark-dark.png?v=1" alt="" width="142" height="64" decoding="async"></div></div>' +
       '<div class="uni"><b>' + T(D.uni) + "</b><span>" + T(D.faculty) + "</span></div>" +
       '<nav class="nav nav-main">' +
       navItem("home", "home", L2 === "ar" ? "الرئيسية" : "Home") +

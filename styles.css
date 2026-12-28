@@ -815,3 +815,7 @@ html:not([data-theme="light"]) .ed-hl .k{color:#8FB6E8}
 html:not([data-theme="light"]) .ed-hl .s{color:#C6A9E8}
 html:not([data-theme="light"]) .ed-hl .n{color:#E4B47C}
 html:not([data-theme="light"]) .ed-hl .p{color:#E8A08E}
+
+/* the shelf logo sits with the line it names */
+.hero-shelf{display:block;width:132px;height:auto;margin:0 0 10px}
+@media (max-width:639px){.hero-shelf{width:96px;margin-bottom:8px}}
