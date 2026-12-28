@@ -59,7 +59,10 @@
       if (view) view.hidden = !on;
     });
     if (name === 'ideas') loadIdeas();
-    if (name === 'live') { renderLive(); startLive(); } else { stopLive(); }
+    /* the poll belongs to the page, not to the live tab: switching to students or
+       ideas used to stop it, and then a new signup never appeared until a reload */
+    if (name === 'live') renderLive();
+    startLive();
   }
   function bindTab(id, name) {
     const btn = el(id);
@@ -121,6 +124,14 @@
     }));
   }
   function stopLive() { if (liveTimer) { clearInterval(liveTimer); liveTimer = null; } }
+  /* coming back to the page should not wait for the next tick of the poll */
+  function refreshIfStale() {
+    if (!uid || uid !== ownerUid() || loading) return;
+    if (fetchedAt && Date.now() - fetchedAt < 8000) return;
+    refresh();
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') refreshIfStale(); });
+  window.addEventListener('focus', refreshIfStale);
   function renderLive() {
     if (!uid || uid !== ownerUid()) return;
     const box = el('live'), empty = el('liveEmpty');
