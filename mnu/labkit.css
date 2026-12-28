@@ -42,7 +42,13 @@ html[data-theme="dark"] .lab-warn .w code{background:rgba(255,255,255,.07)}
 /* CodeMirror 5 inside the dark editor shell */
 .ed-body.cm-on .gutter,.ed-body.cm-on .code-area{display:none}
 .cm-host{flex:1;min-width:0;display:flex}
-.ed-body .CodeMirror{flex:1;height:auto;min-height:330px;background:transparent;color:#E6E8EB;font-family:var(--mono);font-size:11px;line-height:20px;direction:ltr;text-align:left}
+/* The editor lives in a flex row, and a flex child without min-width:0 refuses to
+   shrink: CodeMirror then kept its own width and its scroller ran wider than the
+   pane, so long lines were cut at the edge on a phone. The host is capped, the
+   editor fills it, and the only thing that scrolls is the editor's own box. */
+.ed-body .cm-host{flex:1 1 auto;min-width:0;max-width:100%;overflow:hidden}
+.ed-body .CodeMirror{flex:1;width:100%;max-width:100%;height:auto;min-height:330px;background:transparent;color:#E6E8EB;font-family:var(--mono);font-size:11px;line-height:20px;direction:ltr;text-align:left}
+.ed-body .CodeMirror-scroll{max-width:100%;overflow-x:auto!important}
 .ed-body .CodeMirror-scroll{min-height:330px}
 .CodeMirror-gutters{background:transparent!important;border:0!important}
 .CodeMirror-linenumber{color:#5F5A4E}

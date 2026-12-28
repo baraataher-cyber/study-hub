@@ -300,6 +300,7 @@
     return { list: items, from: window.CodeMirror.Pos(cur.line, start), to: window.CodeMirror.Pos(cur.line, end) };
   }
 
+  var refreshTimer = 0;
   function createEditor() {
     var body = OPTS.editorBody;
     if (!body || !window.CodeMirror) return;
@@ -322,6 +323,14 @@
         "Cmd-S": function () { if (OPTS.save) OPTS.save(); }
       }
     });
+    /* a pane that changes width (rotation, the drawer, the keyboard) leaves the
+       editor measuring the old box, so it is told to measure again */
+    window.addEventListener("resize", function () {
+      if (!CM) return;
+      clearTimeout(refreshTimer);
+      refreshTimer = setTimeout(function () { try { CM.refresh(); } catch (e) {} }, 80);
+    });
+    setTimeout(function () { try { CM.refresh(); } catch (e) {} }, 60);
     CM.on("change", function (cm, change) {
       if (OPTS.sync) OPTS.sync(cm.getValue());
       if (change.origin !== "+input") return;

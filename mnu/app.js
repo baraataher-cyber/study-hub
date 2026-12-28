@@ -480,6 +480,7 @@
         /* the mode switch sits beside the chat bubble so he never has to open the
            drawer for it; the drawer keeps its own control, both flip the same way */
         '<button class="icon-btn theme-m" id="themeBtnM" type="button" aria-label="' + (L() === "ar" ? "الوضع الليلي" : "Dark mode") + '">' + (st.theme === "dark" ? I.sun : I.moon) + "</button>" +
+        '<button class="icon-btn lang-m" id="langBtnM" type="button" aria-label="' + (L() === "ar" ? "English" : "العربية") + '" title="' + (L() === "ar" ? "English" : "العربية") + '">' + I.globe + "</button>" +
         '<button class="ask-btn" id="askBtn" type="button" aria-label="' + (L() === "ar" ? "اسألني" : "Ask me") + '">' + I.chat + "</button></div>";
       /* the level is not in this bar: the card under it carries it, whole */
       var lvSlot = document.getElementById("lvSlot");
@@ -488,6 +489,8 @@
       if (mb) mb.onclick = openPhoneMenu;
       var tm = document.getElementById("themeBtnM");
       if (tm) tm.onclick = function () { switchTheme(tm); };
+      var lm = document.getElementById("langBtnM");
+      if (lm) lm.onclick = function () { st.lang = st.lang === "ar" ? "en" : "ar"; save(); applyLang(); render(); };
       var am = document.getElementById("acctBtnM");
       if (am) am.onclick = function () { if (window.MNUAUTH) window.MNUAUTH.open(); };
       var abp = document.getElementById("askBtn");
@@ -848,7 +851,14 @@
       var out = {};
       list.forEach(function (s) {
         var w = String(T(s.name)).trim().replace(/^(ال|al-)/i, "").split(/\s+/).filter(Boolean);
-        out[s.id] = (w[0] || "?").charAt(0);
+        /* two subjects open with the same letter in both languages (البرمجة
+           الكائنية / برمجة 2، and OOP / Operating System), and the alef of
+           «إدارة» reads as an exclamation mark at 15px. One letter per subject,
+           always taken from its own name, so a badge points at one subject. */
+        var FIX = { oop: { ar: "ب", en: "O" }, prog2: { ar: "و", en: "W" }, discrete: { ar: "ر", en: "D" },
+                    os: { ar: "ن", en: "S" }, db: { ar: "ق", en: "M" }, net: { ar: "ش", en: "N" } };
+        var f = FIX[s.id];
+        out[s.id] = (f ? f[L() === "ar" ? "ar" : "en"] : (w[0] || "?").charAt(0));
       });
       return out;
     })(D.subjects);
@@ -858,7 +868,7 @@
         '<span class="sr-mk" aria-hidden="true">' + (MARKS[s.id] || "?") + "</span>" +
         '<span class="sr-main"><b>' + T(s.name) + "</b><i>" + count(n.l, "lec", ar) + " · " + (n.sec ? count(n.sec, "sec", ar) + " · " : "") +
           (fin ? (ar ? "خلصت كلها" : "all done") : (ar ? "خلصت " + digits(d) + " من " + digits(tot) : digits(d) + " of " + digits(tot) + " done")) +
-          (fin ? ' <span class="sr-tag sr-tag-rev" title="' + (ar ? "خلصت كل المحاضرات والسكاشن — المطلوب مراجعة" : "every lecture and section is done - what is left is revision") + '">' + (ar ? "مراجعة" : "review") + "</span>" : (soonIds[s.id] ? ' <span class="sr-tag' + (soonIds[s.id] === 1 ? " sr-tag-near" : "") + '">' + (ar ? "امتحان قريب" : "exam soon") + "</span>" : "")) + "</i></span>" +
+          (fin ? ' <span class="sr-tag sr-tag-rev" title="' + (ar ? "خلصت كل المحاضرات والسكاشن — المطلوب مراجعة" : "every lecture and section is done - what is left is revision") + '">' + (ar ? "مراجعة" : "review") + "</span>" : (soonIds[s.id] ? ' <span class="sr-tag sr-tag-near">' + (ar ? "امتحان قريب" : "exam soon") + "</span>" : "")) + "</i></span>" +
         '<span class="sr-pct' + (fin ? " done" : "") + '"><bdi dir="ltr">' + digits(pct) + "%</bdi></span>" +
         '<span class="chev">' + I.chev + "</span></button>";
     }).join("");
@@ -1483,8 +1493,8 @@
   var LABKIT_P = null;
   function mountLabKit(id, ta, isHtml) {
     if (!LABKIT_P) LABKIT_P = new Promise(function (res) {
-      var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "labkit.css?v=6"; document.head.appendChild(l);
-      var s2 = document.createElement("script"); s2.src = "labkit.js?v=2"; s2.onload = res; s2.onerror = res; document.head.appendChild(s2);
+      var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "labkit.css?v=7"; document.head.appendChild(l);
+      var s2 = document.createElement("script"); s2.src = "labkit.js?v=3"; s2.onload = res; s2.onerror = res; document.head.appendChild(s2);
     });
     LABKIT_P.then(function () {
       if (!window.MNU_LABKIT || !document.getElementById("codeArea")) return;
@@ -2470,7 +2480,7 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
     if (wantY > 0) requestAnimationFrame(function () { window.scrollTo(0, wantY); });
   }
 
-  function go(route) { closePhoneMenu(); st.route = route; if (route.indexOf("subject/") === 0) st.lastSubject = route.split("/")[1]; save(); if (location.hash !== "#/" + route) location.hash = "#/" + route; else render(); }
+  function go(route) { closePhoneMenu(); if (st.chatOpen) st.chatOpen = false; st.route = route; if (route.indexOf("subject/") === 0) st.lastSubject = route.split("/")[1]; save(); if (location.hash !== "#/" + route) location.hash = "#/" + route; else render(); }
 
   function reduceMotion() { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
   var undoTick = null, undoTimer = null, nxCounted = false;

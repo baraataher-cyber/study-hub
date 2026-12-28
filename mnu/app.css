@@ -1721,14 +1721,24 @@ html[lang="en"] .mnu-copyright-ar{display:none}
 /* dark surfaces are lifted off the page and given a border you can see, so a
    card never reads as part of the page behind it */
 html[data-theme="dark"]{
-  --paper:#12160F; --card:#232A22; --card2:#2A322A; --card3:#2A322A; --inset:#2A322A;
-  --line:#465243; --line2:#333C31;
+  /* the page sits lower and the card sits higher than before, and the border is
+     twice as far from the card as it was, so the two surfaces read apart */
+  --paper:#0C100A; --card:#2C352B; --card2:#343F32; --card3:#343F32; --inset:#343F32;
+  --line:#5F6E55; --line2:#414D3C;
   --ink:#F2EFE4; --ink2:#D2D6C7; --muted:#C4C9BA; --faint:#B4BAA9;
-  --shadow:0 1px 2px rgba(0,0,0,.45),0 6px 18px rgba(0,0,0,.28);
+  --shadow:0 1px 0 rgba(255,255,255,.04),0 10px 26px rgba(0,0,0,.5);
+  --xp-track:#3E4A3A;
 }
+html[data-theme="dark"] .card{box-shadow:var(--shadow)}
 /* the level bar: a real track with a visible edge, and a fill that clears 3:1
    against it in both themes */
 .xp-track{height:6px;background:var(--inset);border:1px solid var(--gline);border-radius:999px}
+/* the track is a groove you can see on the card, not a tone within 1.2:1 of it:
+   light track 1.5:1 against white, dark track 1.4:1 against the dark card, and
+   the fill clears 4.5:1 against its own track in both themes */
+:root{--xp-track:#CBD6BF}
+.xp-row-bar{background:var(--xp-track);box-shadow:inset 0 0 0 1px rgba(31,42,36,.10)}
+html[data-theme="dark"] .xp-row-bar{box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
 .xp-track > i{background:var(--green);min-width:4px}
 html[data-theme="dark"] .xp-track > i{background:var(--green)}
 
@@ -1845,3 +1855,33 @@ bdi{unicode-bidi:isolate}
    line up so «10:00 - 12:00» cannot read as two separate times */
 .hero-exam .xe-meta .xe-time,
 .xe-time{white-space:nowrap;font-variant-numeric:tabular-nums;unicode-bidi:isolate}
+
+/* a level that has just started still shows the bar as started, never as a bare
+   track: the fill keeps a few pixels whatever the percentage is */
+.xp-row-bar > i{min-width:6px}
+.lv-chip-bar{min-width:4px}
+/* the exam-soon badge is one component: terracotta on both ranks, with the
+   title and the card carrying the "which one is nearer" information instead */
+.sr-tag.sr-tag-near{background:var(--tan-fill);color:#2A1D0C;border:0;font-weight:700}
+
+/* ---------- review round two: targets, gaps, type ---------- */
+/* every control a thumb lands on is at least 44px, on both bars and in the lab */
+.brand-menu,.topbar .icon-btn,.theme-m,.lang-m{min-width:44px;min-height:44px}
+.signin-m{min-height:44px;padding-inline:14px}
+.xp-row-link{min-width:44px;min-height:44px}
+.hero-exam .xe-link{min-height:44px;display:inline-flex;align-items:center}
+.lab-head .actions .btn{min-height:44px}
+.ex-tabs button,.tabs button{min-height:44px}
+.wk-day{min-height:44px}
+/* the level card never touches the bar above it */
+.xp-row{margin-top:12px}
+@media (max-width:700px){ .xp-row{margin-top:10px} }
+/* the subject name and its kind chip are two things, so they get air */
+.hero-exam .xe-name{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hero-exam .xe-kind{margin:0}
+/* dark secondary text was under 4.5:1 on the lifted card */
+html[data-theme="dark"]{ --muted:#D2D7C9; --faint:#C2C8B8 }
+/* the greeting is a page title, not a card title */
+@media (max-width:700px){ .h,h1.h{font-size:26px;line-height:32px} }
+/* the level card's arrow: the visible button stays compact, the thumb target is 44 */
+.xp-row .xp-row-link,.sidebar .side-xp .xp-row-link{width:44px;height:44px;min-width:44px;min-height:44px}

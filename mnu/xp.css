@@ -160,7 +160,7 @@ html[dir="rtl"] .lb-row.lb-me{box-shadow:inset -3px 0 0 var(--green)}
 .xp-row-lvl{display:inline-flex;align-items:baseline;gap:4px}
 .xp-row-lvl .xp-lvl-n{font-size:13px;padding:4px 8px 4px;min-width:1.4em}
 .xp-row-lvl .xp-lvl-n.xp-lvl-w{font-size:12px;padding:4px 8px 4px}
-.xp-row-bar{flex:1 1 64px;min-width:24px;height:4px;border-radius:999px;background:var(--card3);overflow:hidden}
+.xp-row-bar{flex:1 1 64px;min-width:24px;height:5px;border-radius:999px;background:var(--xp-track,var(--card3));overflow:hidden}
 .xp-row-bar > i{display:block;height:100%;width:0;border-radius:999px;background:var(--green);transition:width .7s cubic-bezier(.2,.8,.2,1)}
 .xp-row-xp{display:inline-flex;align-items:baseline;gap:4px;font-variant-numeric:tabular-nums}
 .xp-row-xp b{font-size:13px;font-weight:600;color:var(--ink)}
