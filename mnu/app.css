@@ -72,7 +72,7 @@ ul,ol{padding:0;list-style:none}
    Arabic letters join each other. Letter-spacing and uppercase are Latin habits:
    applied to an Arabic label they pull the word apart and make it read wrong, which
    is why the sidebar looked like English furniture with Arabic poured in. */
-html[dir="rtl"] :where(.side-label,.brand-sub,.section-head .meta,.kicker,.continue .k,.week .dow,.exam .badge,.fact .lbl,.model-card .n,.night-card .tiny,.countdown,.ex-tag,.badge,.sr-tag){
+html[dir="rtl"] :where(.side-label,.brand-sub,.section-head .meta,.kicker,.continue .k,.week .dow,.exam .badge,.fact .lbl,.model-card .n,.night-card .tiny,.countdown,.ex-tag,.badge,.sr-tag,.lv-chip-t,.xp-lvl-t){
   letter-spacing:0 !important;
   text-transform:none !important;
 }
@@ -1228,8 +1228,8 @@ html[dir="ltr"] .out .out-note{direction:ltr;text-align:left}
    one line: the level, the bar, the number. The arrow goes to the board. */
 .sidebar .side-xp{margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .sidebar .side-xp .xp-row{display:flex;align-items:center;gap:8px;padding:0;margin:0;background:none;border:0;box-shadow:none;grid-template-columns:none}
-.sidebar .side-xp .xp-row-lvl{flex:0 0 auto}
-.sidebar .side-xp .xp-lvl-t{display:none}
+.sidebar .side-xp .xp-row-lvl{flex:0 0 auto;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.sidebar .side-xp .xp-lvl-t{font-size:10.5px;line-height:1}
 .sidebar .side-xp .xp-row-bar{flex:1 1 auto;height:6px;min-width:0;width:auto}
 .sidebar .side-xp .xp-row-xp{flex:0 0 auto;font-size:11.5px}
 .sidebar .side-xp .xp-hint{display:none}
