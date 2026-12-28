@@ -62,6 +62,9 @@ h1 small{display:block;font-size:13px;line-height:20px;color:var(--ink2);font-we
   color:var(--green);font-size:11px;font-weight:600;display:grid;place-items:center;margin-top:2px}
 .map a{font-size:13px;line-height:20px;color:var(--ink);position:relative}
 .map a::after{content:"";position:absolute;inset:-12px 0;border-radius:6px}
+/* the self-check rows are buttons too: same rule, hit area to 44 */
+.chk-live{position:relative}
+.chk-live::after{content:"";position:absolute;inset:-4px 0;border-radius:inherit}
 .map .n{font-size:11px;color:var(--muted);margin-inline-start:auto;white-space:nowrap}
 /* ---------- sections ---------- */
 .sec{margin-top:34px;scroll-margin-top:56px}
