@@ -247,7 +247,10 @@
       model = aiMod.getGenerativeModel(ai, { model: 'gemini-3.8-flash', systemInstruction: SYS });
     }
     var prompt = 'Answer in ' + lang + '.\n\nQUESTION:\n' + question + '\n\nEVIDENCE:\n' + buildEvidence(evidence);
-    var res = await model.generateContent(prompt);
+    var res = await Promise.race([
+      model.generateContent(prompt),
+      new Promise(function (_, reject) { setTimeout(function () { reject(new Error('timeout')); }, 25000); })
+    ]);
     var um = null;
     try { um = (res.response && res.response.usageMetadata) || (res.usageMetadata) || null; } catch (e) {}
     return { text: res.response.text(), usage: um };
@@ -482,7 +485,13 @@
     } catch (e) {
       try { console.warn('[assistant2]', e); } catch (x) {}
       var msg = String(e && e.message || e);
-      if (/429|quota|RESOURCE_EXHAUSTED/i.test(msg)) {
+      if (/timeout/i.test(msg)) {
+        SHL.set(out, 'The assistant took too long to answer. Try again in a moment.',
+          'المساعد اتأخر في الرد. جرّب تاني بعد لحظة.');
+      } else if (/overloaded|UNAVAILABLE|503/i.test(msg)) {
+        SHL.set(out, 'The model service is busy right now, not your fault. The library still works; try again in a minute.',
+          'خدمة الموديل مشغولة دلوقتي، مش مشكلة عندك. المكتبة شغالة، جرّب تاني بعد دقيقة.');
+      } else if (/429|quota|RESOURCE_EXHAUSTED/i.test(msg)) {
         SHL.set(out, 'The assistant has hit its free limit for now. The library still works; try again later.',
           'المساعد وصل مؤقتاً للحد المتاح من طلبات الذكاء الاصطناعي. المكتبة لسه شغالة، جرب تاني بعد شوية.');
       } else {
