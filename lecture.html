@@ -822,7 +822,7 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
   var webFrame=null, webAfter=null, webJudge=false;
   function webDoc(src){
     var doc=/<html[\s>]/i.test(src) ? src
-      : '<!doctype html><html lang="en"><head><meta charset="utf-8"><style>body{font-family:system-ui,-apple-system,sans-serif;margin:14px;color:#1b1b1b;background:#fff;line-height:1.5}</style></head><body>'+src+'<script src="invite.js?v=20261228b" defer></script>
+      : '<!doctype html><html lang="en"><head><meta charset="utf-8"><style>body{font-family:system-ui,-apple-system,sans-serif;margin:14px;color:#1b1b1b;background:#fff;line-height:1.5}</style></head><body>'+src+'
 </body></html>';
     var probe=JSON.stringify(ex.probe||null).replace(/</g,'\\u003c');
     /* the frame reports its own lines of text, taken from the elements themselves so
@@ -944,5 +944,6 @@ if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-the
 </script>
 <script src="mnu/mark.js?v=1"></script>
 <script src="anim.js?v=20261226a"></script>
+<script src="invite.js?v=20261228b" defer></script>
 </body>
 </html>
