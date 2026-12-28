@@ -434,9 +434,23 @@
     if (S.loading) return;
     S.loading = true;
     var q = S.fs.query(S.fs.collection(S.db, "mnuXp"), S.fs.orderBy("xp", "desc"), S.fs.limit(120));
-    S.fs.getDocs(q).then(function (snap) {
+    /* a score can outlive the student it belongs to: deleting a profile leaves its
+       mnuXp document behind, and the board would keep showing a name nobody can
+       find in the roster. The profiles are read alongside the scores so a score
+       with no profile behind it never reaches the board. If that read is not
+       allowed the board is drawn exactly as before. */
+    var profiles = S.fs.getDocs(S.fs.query(S.fs.collection(S.db, "mnuUsers"), S.fs.limit(400)))
+      .catch(function () { return null; });
+    Promise.all([S.fs.getDocs(q), profiles]).then(function (both) {
+      var snap = both[0], known = null;
+      if (both[1]) {
+        known = {};
+        both[1].forEach(function (d) { known[d.id] = 1; });
+        if (!Object.keys(known).length) known = null;
+      }
       var out = [];
       snap.forEach(function (d) {
+        if (known && !known[d.id]) return;
         var v = d.data() || {};
         out.push({
           uid: d.id,
