@@ -47,20 +47,31 @@
 <link rel="stylesheet" href="xp.css?v=25">
 <link rel="stylesheet" href="ideas.css?v=8">
 <link rel="stylesheet" href="quiz.css?v=8">
-<link rel="stylesheet" href="splash.css?v=5">
+<link rel="stylesheet" href="splash.css?v=6">
 </head>
 <body>
 <div class="splash" id="splash" aria-hidden="true"><div class="splash-in"><span class="splash-lock"><img class="splash-figure" src="faces/dafor-standing.png" alt="" decoding="async"><span class="splash-word" data-mnu-wordmark></span></span></div><p class="splash-credit">Made by Baraa Taher</p></div>
 <script>
 (function(){
   var el=document.getElementById("splash"); if(!el) return;
+  function drop(){ if(el.parentNode) el.parentNode.removeChild(el); }
   var reduce=false; try{ reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
   var seen=false; try{ seen=sessionStorage.getItem("mnu-splash")==="1"; }catch(e){}
-  if(reduce||seen){ el.parentNode.removeChild(el); return; }
+  if(seen){ drop(); return; }
   try{ sessionStorage.setItem("mnu-splash","1"); }catch(e){}
-  setTimeout(function(){ el.className="splash out"; },800);
-  setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); },1100);
-  window.addEventListener("pointerdown",function(){ if(el.parentNode) el.parentNode.removeChild(el); },{once:true,passive:true});
+  /* the character starts dead centre, so the row begins shifted by half of
+     whatever the wordmark actually measures */
+  var word=el.querySelector(".splash-word");
+  function shift(){
+    var w=word?word.getBoundingClientRect().width:0;
+    if(w>0){ el.style.setProperty("--splash-shift",((w+14)/2)+"px"); return true; }
+    return false;
+  }
+  if(!shift()){ requestAnimationFrame(shift); setTimeout(shift,120); }
+  if(reduce){ setTimeout(drop,900); return; }
+  setTimeout(function(){ el.className="splash out"; },3000);
+  setTimeout(drop,3400);
+  window.addEventListener("pointerdown",drop,{once:true,passive:true});
 })();
 </script>
 

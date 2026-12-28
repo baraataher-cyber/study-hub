@@ -1,15 +1,29 @@
 /* ---------- the splash: the site waking up, once per session ----------
-   his branding only: the character he drew, the wordmark from mark.js, and the maker line. */
+   a short sequence, not a static fade: his character comes in alone, the row
+   slides left, then the wordmark «دافور» arrives beside it. The maker line
+   stays pinned at the bottom throughout. */
 .splash{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:var(--paper);
-  pointer-events:none;opacity:1;transition:opacity .28s ease}
+  pointer-events:none;opacity:1;transition:opacity .35s ease}
 .splash.out{opacity:0}
 .splash-in{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
-  opacity:0;animation:splashIn .26s ease forwards}
-.splash-lock{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:14px}
-.splash-figure{display:block;flex:0 0 auto;height:156px;width:auto}
-.splash-word{display:block;height:64px;color:var(--green)}
+  --splash-shift:78px}                     /* half of (wordmark + gap): the character starts centred */
+.splash-lock{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:14px;
+  transform:translateX(var(--splash-shift));
+  animation:splashShift .62s cubic-bezier(.22,.75,.2,1) 1.05s both}
+.splash-figure{display:block;flex:0 0 auto;height:156px;width:auto;opacity:0;transform:scale(.92);
+  animation:splashFig .5s cubic-bezier(.22,.75,.2,1) .12s both}
+.splash-word{display:block;height:64px;color:var(--green);opacity:0;transform:translateX(30px);
+  animation:splashWord .58s cubic-bezier(.22,.75,.2,1) 1.55s both}
 .splash-word svg{display:block;height:100%;width:auto}
 .splash-credit{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom,0px));margin:0;
-  text-align:center;font-family:"DM Sans",var(--sans);font-size:13.5px;line-height:18px;letter-spacing:0;color:var(--muted)}
-@keyframes splashIn{to{opacity:1}}
-@media (prefers-reduced-motion: reduce){.splash{display:none}.splash-in{animation:none;opacity:1}}
+  text-align:center;font-family:"DM Sans",var(--sans);font-size:13.5px;line-height:18px;letter-spacing:0;
+  color:var(--muted);opacity:0;animation:splashCredit .45s ease 2.05s both}
+@keyframes splashFig{to{opacity:1;transform:scale(1)}}
+@keyframes splashShift{to{transform:translateX(0)}}
+@keyframes splashWord{to{opacity:1;transform:translateX(0)}}
+@keyframes splashCredit{to{opacity:1}}
+/* anyone who asked for less motion gets the finished lockup, standing still */
+@media (prefers-reduced-motion: reduce){
+  .splash{transition:none}
+  .splash-lock,.splash-figure,.splash-word,.splash-credit{animation:none!important;opacity:1!important;transform:none!important}
+}
