@@ -65,6 +65,9 @@ h1 small{display:block;font-size:13px;line-height:20px;color:var(--ink2);font-we
 /* the self-check rows are buttons too: same rule, hit area to 44 */
 .chk-live{position:relative}
 .chk-live::after{content:"";position:absolute;inset:-4px 0;border-radius:inherit}
+/* the footer file links: 40 drawn, 44 to the thumb */
+footer a{position:relative}
+footer a::after{content:"";position:absolute;inset:-2px 0;border-radius:inherit}
 .map .n{font-size:11px;color:var(--muted);margin-inline-start:auto;white-space:nowrap}
 /* ---------- sections ---------- */
 .sec{margin-top:34px;scroll-margin-top:56px}
