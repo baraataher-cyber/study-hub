@@ -1,0 +1,166 @@
+{
+ "v": 1,
+ "built": "2026-12-28",
+ "questions": [
+  {
+   "q": "how do I create an object from a class in C++",
+   "expect": [
+    {
+     "u": "/study-hub/mnu/files/oop/OOP%20Lecture%204.pdf",
+     "pages": [
+      2,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "q": "what is inheritance",
+   "expect": [
+    {
+     "u": "/study-hub/mnu/files/oop/OOP%20Lecture%2010.pdf",
+     "pages": [
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "q": "what is a destructor",
+   "expect": [
+    {
+     "u": "/study-hub/mnu/files/network/lec5.pdf",
+     "pages": [
+      27,
+      29,
+      30,
+      32
+     ]
+    }
+   ]
+  },
+  {
+   "q": "what is subnetting",
+   "expect": [
+    {
+     "u": "/study-hub/mnu/files/network/lec6.pdf",
+     "pages": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "q": "how does DHCP work",
+   "expect": [
+    {
+     "u": "/study-hub/mnu/files/network/lec8.pdf",
+     "pages": [
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "q": "what is a thread",
+   "expect": [
+    {
+     "u": "/study-hub/mnu/files/os/lec5-threads.pdf",
+     "pages": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "q": "FCFS scheduling",
+   "expect": [
+    {
+     "u": "/study-hub/mnu/files/os/Lab05_OS_FCFS_Scheduling.pdf",
+     "pages": [
+      1
+     ]
+    },
+    {
+     "u": "/study-hub/mnu/files/os/lec5-cpu-scheduling.pdf",
+     "pages": [
+      2,
+      9,
+      10,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "q": "inner join example",
+   "expect": [
+    {
+     "u": "/study-hub/mnu/files/db/inner-join-practical.pdf",
+     "pages": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "q": "ALTER statement",
+   "expect": [
+    {
+     "u": "/study-hub/mnu/files/db/alter-statement-sql-server.pdf",
+     "pages": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "q": "what is a proposition",
+   "expect": [
+    {
+     "u": "/study-hub/mnu/files/discrete/chapter1.pdf",
+     "pages": [
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "q": "mathematical induction",
+   "expect": [
+    {
+     "u": "/study-hub/mnu/files/discrete/chapter1.pdf",
+     "pages": [
+      3,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "q": "flexbox layout",
+   "expect": [
+    {
+     "u": "/study-hub/mnu/files/web/Web_Programming_Lecture7%20(1)%20(1).pdf",
+     "pages": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  }
+ ]
+}
