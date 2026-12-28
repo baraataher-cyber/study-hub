@@ -186,9 +186,9 @@
     var days = daysAway(at);
     if (!known) {
       if (days <= 0) return ar ? "النهاردة" : "Today";
-      return days === 1 ? (ar ? "بكرة" : "tomorrow") : (ar ? "فاضل " + count(days, "day", true) : digits(days) + "d left");
+      return days === 1 ? (ar ? "بكرة" : "tomorrow") : (ar ? "فاضل " + count(days, "day", true) : digits(days) + (days === 1 ? " day left" : " days left"));
     }
-    if (days >= 1) return days === 1 ? (ar ? "بكرة" : "tomorrow") : (ar ? "فاضل " + count(days, "day", true) : digits(days) + "d left");
+    if (days >= 1) return days === 1 ? (ar ? "بكرة" : "tomorrow") : (ar ? "فاضل " + count(days, "day", true) : digits(days) + (days === 1 ? " day left" : " days left"));
     var h = Math.floor(ms / 36e5), m = Math.floor((ms % 36e5) / 6e4);
     if (h < 1) {
       var mm = Math.max(1, m);
@@ -277,6 +277,34 @@
   function navItem(route, icon, label, badge) {
     var on = st.route === route || (route === "web" && /^(web|models|lab|concepts|quiz)$/.test(st.route));
     return '<button class="nav-item' + (on ? " active" : "") + '" data-go="' + route + '">' + I[icon] + "<span>" + label + "</span>" + (badge != null ? '<span class="count">' + badge + "</span>" : "") + "</button>";
+  }
+  /* the phone gets every section the sidebar has, along the bottom, so a third of
+     the hub is no longer desktop-only. Each target is a full 44px block. */
+  function renderTabbar() {
+    var el = document.getElementById("tabbar");
+    if (!el) return;
+    var ar = L() === "ar";
+    var on = function (r) { return st.route === r || (r === "lab" && /^(lab|web|models|concepts|quiz)$/.test(st.route)); };
+    var items = [
+      { r: "home", i: "home", t: ar ? "الرئيسية" : "Home" },
+      { r: "shelf", i: "book", t: ar ? "المواد" : "Subjects" },
+      { r: "exams", i: "cal", t: ar ? "الامتحانات" : "Exams" },
+      { r: "lab", i: "flask", t: ar ? "جرّب كود" : "Try code" },
+      { r: "board", i: "board", t: ar ? "التقدّم" : "Progress" }
+    ];
+    el.innerHTML = items.map(function (x) {
+      var active = x.r === "shelf" ? false : on(x.r);
+      return '<button class="tb' + (active ? " on" : "") + '" type="button" data-tb="' + x.r + '"' + (active ? ' aria-current="page"' : "") + ">" +
+        '<span class="tb-i">' + (I[x.i] || I.home) + '</span><span class="tb-t">' + x.t + "</span></button>";
+    }).join("");
+    var bs = el.querySelectorAll("[data-tb]");
+    for (var i = 0; i < bs.length; i++) {
+      bs[i].onclick = function () {
+        var r = this.getAttribute("data-tb");
+        if (r === "shelf") { location.href = "../index.html"; return; }
+        go(r);
+      };
+    }
   }
   function renderSidebar() {
     var L2 = L();
@@ -423,10 +451,13 @@
   function renderTopbar() {
     var base = st.route.split("/")[0] === "subject" ? "home" : st.route;
     var items = (CRUMBS[base] || CRUMBS.home).slice();
+    /* the sidebar carries the wordmark right beside this bar, so the trail
+       starts at the page itself and never repeats the site name */
+    items.shift();
     /* the lab belongs to the subject he opened it from, so the trail says which */
     if (base === "lab" && st.lastSubject) {
       var lsub = D.subjects.filter(function (x) { return x.id === st.lastSubject; })[0];
-      if (lsub) items.splice(1, 0, { t: lsub.name });
+      if (lsub) items.splice(0, 0, { t: lsub.name });
     }
     if (st.route.split("/")[0] === "subject") {
       var s = D.subjects.filter(function (x) { return "subject/" + x.id === st.route; })[0];
@@ -440,8 +471,11 @@
       /* the phone bar carries the wordmark on one side and the chat button on the other.
          The trail's last step is only worth the width when it says something the
          wordmark does not: on the home page it is the site name again, so it goes. */
-      document.getElementById("topbar").innerHTML = (items.length > 1 ? '<div class="crumbs"><span class="cur">' + T(last.t) + '</span></div>' : "") +
+      document.getElementById("topbar").innerHTML = (items.length ? '<div class="crumbs"><span class="cur">' + T(last.t) + '</span></div>' : "") +
         '<div class="topbar-right">' +
+        /* a signed-out visitor always has a way in, right in the bar, so nobody has
+           to scroll to the level card or open the drawer to find the account */
+        (!signedIn() ? '<button class="signin-m" id="acctBtnM" type="button">' + (L() === "ar" ? "دخول" : "Sign in") + "</button>" : "") +
         /* the mode switch sits beside the chat bubble so he never has to open the
            drawer for it; the drawer keeps its own control, both flip the same way */
         '<button class="icon-btn theme-m" id="themeBtnM" type="button" aria-label="' + (L() === "ar" ? "الوضع الليلي" : "Dark mode") + '">' + (st.theme === "dark" ? I.sun : I.moon) + "</button>" +
@@ -453,6 +487,8 @@
       if (mb) mb.onclick = openPhoneMenu;
       var tm = document.getElementById("themeBtnM");
       if (tm) tm.onclick = function () { switchTheme(tm); };
+      var am = document.getElementById("acctBtnM");
+      if (am) am.onclick = function () { if (window.MNUAUTH) window.MNUAUTH.open(); };
       var abp = document.getElementById("askBtn");
       if (abp) abp.onclick = openAsk;
       return;
@@ -464,8 +500,9 @@
       '<div class="topbar-right">' +
       '<button class="ask-btn" id="askBtn" type="button">' + I.chat + "<span>" + (L() === "ar" ? "اسألني" : "Ask me") + "</span></button>" +
       '<span class="saved" title="' + (signedIn() ? (L() === "ar" ? "بيتحفظ على حسابك" : "Saved to your account") : (L() === "ar" ? "بيتحفظ في المتصفح ده بس" : "Stored in this browser only")) + '"><i class="dot"></i>' + (signedIn() ? (L() === "ar" ? "التقدّم محفوظ على حسابك" : "Progress saved to your account") : (L() === "ar" ? "التقدّم محفوظ على الجهاز ده" : "Progress saved on this device")) + "</span>" +
-      '<a class="shelf-link" href="../index.html" title="' + (L() === "ar" ? "المواد — الرف" : "The shelf") + '">' + I.book + '<span>' + (L() === "ar" ? "المواد" : "Subjects") + "</span></a>" +
-      (isOwnerNow() ? '<a class="owner-link" href="owner.html" title="' + (L() === "ar" ? "صفحة المالك" : "Owner area") + '"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6l7-3z"/></svg><span>' + (L() === "ar" ? "المالك" : "Owner") + "</span></a>" : "") +
+      /* the shelf and the owner area already sit in the sidebar: the bar keeps the
+         identity, the language, the mode and the account, and nothing else */
+
       '<button class="icon-btn" id="themeBtn" aria-label="theme">' + (st.theme === "dark" ? I.sun : I.moon) + "</button>" +
       '<button class="lang-btn" id="langBtn">' + I.globe + "<span>" + (L() === "ar" ? "English" : "العربية") + "</span></button>" +
       (window.MNU_XP_HEADER ? window.MNU_XP_HEADER() : "") +
@@ -516,7 +553,7 @@
   function applyLang() {
     document.documentElement.setAttribute("lang", st.lang);
     document.documentElement.setAttribute("dir", st.lang === "ar" ? "rtl" : "ltr");
-    document.getElementById("footL").textContent = "Made by Baraa Taher \u{1F5A4}";
+    document.getElementById("footL").textContent = st.lang === "ar" ? "صنعه براء طاهر \u{1F5A4}" : "Made by Baraa Taher \u{1F5A4}";
     document.getElementById("footR").textContent = "";
   }
 
@@ -749,7 +786,7 @@
       return '<section class="card hero-exam" id="nextExamCard">' +
         '<div class="xe-head"><span class="xe-k">' + (ar ? "امتحانك الجاي" : "YOUR NEXT EXAM") + "</span></div>" +
         '<p class="xe-empty">' + (ar ? "مفيش امتحان جاي على الجدول دلوقتي." : "No upcoming exam on the schedule right now.") + "</p>" +
-        '<button class="xe-link" data-go="exams">' + (ar ? "الجدول كله" : "The full schedule") + "</button>" +
+        '<button class="xe-link" data-go="exams">' + (ar ? "الجدول كله" : "Full schedule") + "</button>" +
         "</section>";
     }
     var cm = e.committee;
@@ -766,7 +803,7 @@
     var kindChip = '<span class="xe-kind">' + (isPrac ? (ar ? "عملي" : "Practical") : (ar ? "نهائي" : "Final")) + "</span>";
     var startsAt = cm ? rangeText(cm.start, cm.end) : T(e.time);
     var startsKnown = !!(cm || timeKnown(e));
-    var when = T(e.day) + " · <bdi>" + (startsKnown ? startsAt : (roomKnown ? (ar ? "الوقت لسه متعلنش" : "time not announced") : (ar ? "الوقت والقاعة لسه متعلنش" : "time and room not announced"))) + "</bdi>";
+    var when = T(e.day) + " · <bdi class=\"xe-time\">" + (startsKnown ? startsAt : (roomKnown ? (ar ? "الوقت لسه متعلنش" : "time not announced") : (ar ? "الوقت والقاعة لسه متعلنش" : "time and room not announced"))) + "</bdi>";
     var where = cm ? (ar ? "معمل " : "Lab ") + cm.lab + " · " + (ar ? "رقم " : "No. ") + cm.n
       : (roomKnown ? T(e.room) : (startsKnown ? (ar ? "القاعة لسه متعلنش" : "room not announced") : ""));
     var sid = subjForExam(e), sObj = sid ? D.subjects.filter(function (x) { return x.id === sid; })[0] : null;
@@ -778,7 +815,7 @@
         '<div class="xe-meta"><span>' + when + '</span>' + (where ? '<span class="xe-sep">·</span>&nbsp;<span class="xe-where" style="white-space:nowrap">' + where + "</span>" : "") + "</div>" +
         '<div class="xe-foot">' +
           (sid ? '<button class="xe-cta" data-go="subject/' + sid + '">' + (ar ? "ذاكر دلوقتي" : "Study now") + "</button>" : "") +
-          '<button class="xe-link" data-go="exams">' + (ar ? "الجدول كله" : "The full schedule") + "</button></div>" +
+          '<button class="xe-link" data-go="exams">' + (ar ? "الجدول كله" : "Full schedule") + "</button></div>" +
       "</div>" +
       "</section>";
   }
@@ -804,19 +841,13 @@
     /* two subjects open with the same letter («البرمجة الكائنية» and «برمجة 2»):
        the first keeps it, the next takes the letter of its own last word, so a
        badge still points at one subject only */
+    /* one rule for every subject: the first letter of its name in the language on
+       screen, never a digit and never a letter borrowed from another word */
     var MARKS = (function (list) {
-      function words(n) { return String(T(n)).trim().replace(/^(ال|al-)/i, "").split(/\s+/).filter(Boolean); }
-      var used = {}, out = {};
+      var out = {};
       list.forEach(function (s) {
-        var w = words(s.name), mk = (w[0] || "?").charAt(0);
-        if (used[mk]) {
-          var dig = String(T(s.name)).match(/[0-9]/);
-          var alt = w.length > 1 ? w[w.length - 1].charAt(0) : "";
-          if (dig && !used[dig[0]]) mk = dig[0];
-          else if (alt && !used[alt]) mk = alt;
-          else if (w[0].charAt(1) && !used[w[0].charAt(1)]) mk = w[0].charAt(1);
-        }
-        used[mk] = 1; out[s.id] = mk;
+        var w = String(T(s.name)).trim().replace(/^(ال|al-)/i, "").split(/\s+/).filter(Boolean);
+        out[s.id] = (w[0] || "?").charAt(0);
       });
       return out;
     })(D.subjects);
@@ -826,7 +857,7 @@
         '<span class="sr-mk" aria-hidden="true">' + (MARKS[s.id] || "?") + "</span>" +
         '<span class="sr-main"><b>' + T(s.name) + "</b><i>" + count(n.l, "lec", ar) + " · " + (n.sec ? count(n.sec, "sec", ar) + " · " : "") +
           (fin ? (ar ? "خلصت كلها" : "all done") : (ar ? "خلصت " + digits(d) + " من " + digits(tot) : digits(d) + " of " + digits(tot) + " done")) +
-          (soonIds[s.id] ? ' <span class="sr-tag' + (soonIds[s.id] === 1 ? " sr-tag-near" : "") + '">' + (ar ? "امتحان قريب" : "exam soon") + "</span>" : "") + "</i></span>" +
+          (fin ? ' <span class="sr-tag sr-tag-rev" title="' + (ar ? "خلصت كل المحاضرات والسكاشن — المطلوب مراجعة" : "every lecture and section is done - what is left is revision") + '">' + (ar ? "مراجعة" : "review") + "</span>" : (soonIds[s.id] ? ' <span class="sr-tag' + (soonIds[s.id] === 1 ? " sr-tag-near" : "") + '">' + (ar ? "امتحان قريب" : "exam soon") + "</span>" : "")) + "</i></span>" +
         '<span class="sr-pct' + (fin ? " done" : "") + '"><bdi dir="ltr">' + digits(pct) + "%</bdi></span>" +
         '<span class="chev">' + I.chev + "</span></button>";
     }).join("");
@@ -862,7 +893,7 @@
         '<div class="card continue"><div class="cont-main"><h3>' + (ar ? "تعذر استرجاع آخر نشاط" : "Could not read your last activity") + "</h3>" +
         '<div class="s">' + (ar ? "جرّب تاني، أو افتح أي مادة وكمّل عادي." : "Try again, or open any subject and carry on.") + "</div></div>" +
         '<div class="right">' + retryBtn + "</div></div>") +
-      '<div class="section-head"><h2>' + (ar ? "الأسبوع" : "THE WEEK") + '</h2><span class="meta">' + (ar ? "امتحانات الأسبوعين من الجدول" : "Exam days this week and next, from the schedule") + "</span></div>" +
+      '<div class="section-head"><h2>' + (ar ? "الأسبوع" : "THE WEEK") + '</h2><span class="meta">' + (ar ? "امتحانات الأسبوع من الجدول" : "This week’s exam days, from the schedule") + "</span></div>" +
       weekBlock(ar);
   }
 
@@ -1039,7 +1070,7 @@
       var c = cdExam(e, cm), past = endOf(e) <= nowMs, next = !!gWhen && e.date === gWhen;
       var badge = past ? (ar ? "مكتمل" : "Done") : next ? (ar ? "الجاي" : "Next up") : (ar ? "قادم" : "Upcoming");
       var label = next ? (ar ? "الوقت للامتحان" : "Time to exam") : (ar ? "لحد تاريخ الامتحان" : "Until exam date");
-      var showTime = cm ? ("<bdi>" + rangeText(cm.start, cm.end) + "</bdi>") : "<bdi>" + T(e.time) + "</bdi>";
+      var showTime = cm ? ("<bdi class=\"xe-time\">" + rangeText(cm.start, cm.end) + "</bdi>") : "<bdi class=\"xe-time\">" + T(e.time) + "</bdi>";
       var showRoom = cm ? ((ar ? "معمل " : "Lab ") + cm.lab) : T(e.room);
       var showSeat = cm ? String(cm.n) : (signedIn() ? e.seat : null);
       /* an exam whose time and room are not out yet: the card says the day once and
@@ -2296,6 +2327,63 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
     })();
   }
 
+  /* ---------- the sign-in nudge ----------
+     a student who has actually ticked something on this device gets one quiet
+     reminder that his progress only lives here. It waits for real use, it is
+     small, it can be dismissed, and after a dismissal it stays away for a week.
+     A signed-in student never sees it. */
+  var NUDGE_KEY = "mnu-nudge-off", NUDGE_DAYS = 7, nudgeTimer = null, nudgeShown = false;
+  function nudgeAllowed() {
+    if (nudgeShown || signedIn()) return false;
+    var off = 0;
+    try { off = +localStorage.getItem(NUDGE_KEY) || 0; } catch (e) { off = 0; }
+    if (off && Date.now() - off < NUDGE_DAYS * 864e5) return false;
+    var m = st.marks || {}, n = 0, k;
+    for (k in m) if (m[k]) n++;
+    return n >= 1;
+  }
+  function dismissNudge(remember) {
+    var el = document.getElementById("signNudge");
+    if (el && el.parentNode) el.parentNode.removeChild(el);
+    if (remember) { try { localStorage.setItem(NUDGE_KEY, String(Date.now())); } catch (e) {} }
+  }
+  function showNudge() {
+    if (!nudgeAllowed() || document.getElementById("signNudge")) return;
+    nudgeShown = true;
+    var ar = L() === "ar";
+    var el = document.createElement("div");
+    el.id = "signNudge";
+    el.className = "nudge";
+    el.innerHTML = '<div class="ndg-t"><b>' + (ar ? "تقدّمك محفوظ على الجهاز ده بس" : "Your progress lives on this device only") + "</b>" +
+      "<span>" + (ar ? "سجّل دخولك ويفضل معاك على أي جهاز، وتظهر في لوحة التقدم." : "Sign in and it follows you to any device, and shows on the progress board.") + "</span></div>" +
+      '<button class="btn btn-primary btn-sm ndg-go" type="button">' + (ar ? "تسجيل الدخول" : "Sign in") + "</button>" +
+      '<button class="ndg-x" type="button" aria-label="' + (ar ? "إغلاق" : "Close") + '"><span aria-hidden="true">×</span></button>';
+    document.body.appendChild(el);
+    el.querySelector(".ndg-go").onclick = function () { dismissNudge(true); if (window.MNUAUTH) window.MNUAUTH.open(); };
+    el.querySelector(".ndg-x").onclick = function () { dismissNudge(true); };
+  }
+  /* exposed so a preview can show the nudge without waiting for it */
+  window.MNU_SIGN_NUDGE = function () { showNudge(); };
+  /* the bar keeps the wordmark and one action once the page starts moving, so it
+     stops eating the top of a phone screen */
+  var slimBound = false;
+  function bindSlimBar() {
+    if (slimBound) return;
+    slimBound = true;
+    var last = false;
+    window.addEventListener("scroll", function () {
+      var on = (window.scrollY || 0) > 40;
+      if (on === last) return;
+      last = on;
+      var tb = document.getElementById("topbar");
+      if (tb) tb.classList.toggle("slim", on);
+    }, { passive: true });
+  }
+  function nudgeTick() {
+    if (nudgeTimer) return;
+    nudgeTimer = setTimeout(function () { try { showNudge(); } catch (e) {} }, 20000);
+  }
+
   function paintNote() {
     scheduleGreet();
     var n = document.getElementById("siteNote");
@@ -2326,7 +2414,7 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
     var base = st.route.split("/")[0];
     /* the quiz is read in one sitting; the standing notice stays on the ordinary pages */
     document.body.classList.toggle("is-quiz", base === "quiz");
-    renderSidebar(); layoutChrome(); renderTopbar(); renderPhoneMenu();
+    renderSidebar(); layoutChrome(); renderTopbar(); renderPhoneMenu(); renderTabbar(); bindSlimBar();
     var v = document.getElementById("view");
     /* a page he just opened arrives with one short move, and only a real page
        change gets it: ticking a lecture or opening the chat repaints the page he
@@ -2362,6 +2450,7 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
        to gets the place he left; a page he has not seen opens at the top */
     var wantY = samePage ? hereY : (SCROLL[st.route] || 0);
     paintedRoute = st.route;
+    nudgeTick();
     window.scrollTo(0, wantY);
     if (wantY > 0) requestAnimationFrame(function () { window.scrollTo(0, wantY); });
   }

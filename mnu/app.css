@@ -1680,3 +1680,168 @@ button,a,.lv-chip,.mnu-acct-btn,.mark{-webkit-tap-highlight-color:transparent;to
 @media (prefers-reduced-motion: reduce){
   .page-in > *{animation:none!important}
 }
+
+/* ---------- the way in, on a phone ----------
+   a compact sign-in pill in the bar, so a signed-out visitor always sees one */
+.signin-m{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--gline);background:var(--gsoft);color:var(--green);font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
+
+/* ---------- the sign-in nudge ----------
+   one quiet line at the bottom, after he has actually used the site. It can be
+   dismissed, and a dismissal keeps it away for a week. */
+.nudge{position:fixed;inset-inline:12px;bottom:12px;z-index:60;display:flex;align-items:center;gap:12px;max-width:520px;margin:0 auto;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 12px 30px rgba(24,32,26,.18);
+  animation:nudgeIn .28s var(--ix-ease) both}
+.nudge .ndg-t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.nudge .ndg-t b{font-size:12.5px;color:var(--ink);font-weight:600}
+.nudge .ndg-t span{font-size:11.5px;line-height:17px;color:var(--muted)}
+.nudge .ndg-go{flex:0 0 auto}
+.nudge .ndg-x{width:28px;height:28px;flex:0 0 28px;border-radius:50%;display:grid;place-items:center;color:var(--faint);font-size:17px;line-height:1;cursor:pointer}
+.nudge .ndg-x:hover{background:var(--card3);color:var(--ink)}
+@keyframes nudgeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media (max-width:520px){.nudge{padding:10px 12px;gap:10px}.nudge .ndg-t span{display:none}}
+@media (prefers-reduced-motion: reduce){.nudge{animation:none}}
+
+/* ---------- review pass: contrast, colour scheme, badges ---------- */
+/* native scrollbars follow the theme instead of staying white in the dark */
+html[data-theme="light"]{color-scheme:light}
+html[data-theme="dark"]{color-scheme:dark}
+
+/* the credit and the copyright read as one line of the same weight */
+.foot{align-items:center;gap:6px}
+.foot .mnu-copyright{display:block;color:var(--muted);font-size:11px;line-height:16px}
+.foot #footL{font-size:11px;line-height:16px;color:var(--muted)}
+html[lang="ar"] .mnu-copyright-en{display:none}
+html[lang="en"] .mnu-copyright-ar{display:none}
+.mnu-copyright-ar,.mnu-copyright-en{display:block}
+
+/* a subject that is fully done is not "exam soon": it is revision */
+.sr-tag.sr-tag-rev{background:var(--gsoft);color:var(--green);border:1px solid var(--gline)}
+
+/* ---------- review pass 2: surfaces, the XP bar, the one accent ---------- */
+/* dark surfaces are lifted off the page and given a border you can see, so a
+   card never reads as part of the page behind it */
+html[data-theme="dark"]{
+  --paper:#12160F; --card:#232A22; --card2:#2A322A; --card3:#2A322A; --inset:#2A322A;
+  --line:#465243; --line2:#333C31;
+  --ink:#F2EFE4; --ink2:#D2D6C7; --muted:#C4C9BA; --faint:#B4BAA9;
+  --shadow:0 1px 2px rgba(0,0,0,.45),0 6px 18px rgba(0,0,0,.28);
+}
+/* the level bar: a real track with a visible edge, and a fill that clears 3:1
+   against it in both themes */
+.xp-track{height:6px;background:var(--inset);border:1px solid var(--gline);border-radius:999px}
+.xp-track > i{background:var(--green);min-width:4px}
+html[data-theme="dark"] .xp-track > i{background:var(--green)}
+
+/* secondary text and icons that were under AA */
+.chev,.sr-row .chev,.subj-row .chev{color:var(--ink2)}
+.xp-lvl-t,.lv-chip-t{color:var(--ink2)}
+
+/* the accent has exactly one job: the exam-soon state */
+.sr-tag.sr-tag-near,.sr-tag-near{background:var(--tan-fill);color:#2A1D0C;border:0;font-weight:700}
+html[data-theme="dark"] .sr-tag-near{background:var(--tan-fill);color:#241708}
+/* and the same badge shape everywhere, one size, one radius */
+.sr-tag{display:inline-flex;align-items:center;height:18px;padding:0 8px;border-radius:999px;font-size:10.5px;line-height:1;font-weight:600;white-space:nowrap}
+
+/* touch targets: keep the drawing, grow the hit area */
+.icon-btn,.ask-btn,.signin-m{position:relative}
+.icon-btn::after,.ask-btn::after{content:"";position:absolute;inset:-6px;border-radius:999px}
+.xe-link{min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
+.side-xp .xp-go,.xp-go{min-width:44px;min-height:44px}
+
+/* the two header controls share one shape and one gap to the card below */
+.topbar .icon-btn,.topbar .ask-btn,.topbar .signin-m{border-radius:999px}
+@media (max-width:700px){.topbar{gap:8px}.topbar .topbar-right{gap:8px}}
+
+/* ---------- the phone's own navigation ----------
+   every section the sidebar carries, along the bottom, one 44px target each.
+   It only exists under 769px; the sidebar still owns the wide screen. */
+.tabbar{display:none}
+@media (max-width:768px){
+  .tabbar{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:2px;
+    position:fixed;inset-inline:0;bottom:0;z-index:45;
+    background:var(--card);border-top:1px solid var(--line);
+    padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));
+  }
+  .tabbar .tb{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    min-height:48px;border-radius:10px;color:var(--muted);font-family:inherit;
+  }
+  .tabbar .tb .tb-i{display:grid;place-items:center;width:22px;height:22px}
+  .tabbar .tb .tb-i svg{width:19px;height:19px}
+  .tabbar .tb .tb-t{font-size:10.5px;line-height:14px}
+  .tabbar .tb.on{color:var(--green);background:var(--gsoft)}
+  .tabbar .tb.on .tb-i svg{stroke-width:2.1}
+  .main{padding-bottom:64px}
+}
+
+/* ---------- review pass 3: the sidebar and the week strip ---------- */
+/* the level card belongs to the bottom of the column: it stays put while the
+   subject list scrolls behind it, so it is never clipped */
+.sidebar .side-xp{position:sticky;bottom:0;z-index:2;background:var(--paper);
+  padding-top:8px;border-top:1px solid var(--line2);
+  box-shadow:0 -10px 14px -10px rgba(24,32,26,.22)}
+
+/* only the route you are on looks selected; the section labels stay labels */
+.side-label{background:none;border:0;box-shadow:none;color:var(--faint);font-weight:600}
+.side-label.active,.side-label.on{background:none;color:var(--faint)}
+.sidebar .owner-link.active,.sidebar .owner-link.on{background:none;border-color:transparent;box-shadow:none;color:var(--muted)}
+
+/* the subject rows in the column: the name and the number are two blocks, 8px apart */
+.nav-item{gap:8px}
+.nav-item .sn{min-width:0}
+.nav-item .sn>span:first-child{margin-inline-end:8px}
+.nav-item .count,.nav-item .pill{margin-inline-start:8px;padding-inline-start:8px}
+.sidebar .divider,.sidebar hr{margin:8px 0}
+
+/* the week strip: seven equal days on one row, and the exam name never clipped */
+.wk-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.wk-day{min-height:72px;padding:6px;display:flex;flex-direction:column;gap:4px;align-items:stretch;text-align:center}
+.wk-day .wk-d{font-size:10px;line-height:12px;color:var(--muted)}
+.wk-day .wk-n{font-size:13px;line-height:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.wk-day .wk-ex{font-size:9.5px;line-height:12px;color:var(--tan);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:520px){
+  .wk-grid{gap:4px}
+  .wk-day{min-height:76px;padding:4px}
+  .wk-day .wk-ex{font-size:9px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+}
+
+/* the week strip is one row of seven, never 4+3, and the exam name wraps
+   inside its own cell instead of being cut */
+.wk-strip{grid-template-columns:repeat(7,minmax(0,1fr))}
+.wk-day{min-height:72px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;text-align:center}
+.wk-day .wd-dow{font-size:10px;line-height:13px;color:var(--muted);white-space:nowrap}
+.wk-day .wd-num{font-size:13px;line-height:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.wk-day .wd-lbl{font-size:9.5px;line-height:12px;color:var(--tan);white-space:normal;overflow-wrap:anywhere;display:block;max-width:100%}
+@media (max-width:520px){
+  .wk-strip{gap:4px}
+  .wk-day{min-height:78px;padding:4px 2px}
+  .wk-day .wd-dow{font-size:9px;line-height:11px}
+  .wk-day .wd-lbl{font-size:9px;line-height:11px}
+}
+
+/* the bar gets out of the way once he starts reading */
+.topbar.slim{min-height:52px;padding-block:4px}
+.topbar.slim .lv-slot,.topbar.slim #lvSlot{display:none}
+
+/* ---------- review pass 4: hierarchy and the wide card ---------- */
+/* one primary action per card: the schedule link steps back to a quiet secondary */
+.xe-link{color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;font-weight:500}
+.xe-link:hover{color:var(--green);border-bottom-color:var(--gline)}
+/* what he was doing last is a separate block, under its own divider */
+.hero-exam + .resume-card,.resume-card{margin-top:16px;border-top:1px solid var(--line2);padding-top:16px;border-radius:0;box-shadow:none;background:none}
+
+/* the study card stops stretching: copy and actions on one measure, equal buttons */
+.hero-exam,.plan-card.nc{max-width:720px}
+.hero-exam .xe-actions{display:flex;align-items:center;gap:16px}
+.hero-exam .xe-actions .btn,.hero-exam .xe-actions .xe-cta{min-height:48px;height:48px;display:inline-flex;align-items:center;justify-content:center}
+@media (max-width:700px){.hero-exam,.plan-card.nc{max-width:100%}}
+
+/* Latin runs and numbers inside an Arabic sentence keep their own direction */
+bdi{unicode-bidi:isolate}
+.sr-main i,.subj-row b,.plan-t,.nc-name,.ld-t{unicode-bidi:isolate}
+
+/* the exam time range is one token: it never splits across lines, and its digits
+   line up so «10:00 - 12:00» cannot read as two separate times */
+.hero-exam .xe-meta .xe-time,
+.xe-time{white-space:nowrap;font-variant-numeric:tabular-nums;unicode-bidi:isolate}
