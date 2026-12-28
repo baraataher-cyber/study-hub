@@ -60,7 +60,8 @@ h1 small{display:block;font-size:13px;line-height:20px;color:var(--ink2);font-we
 .map li:first-child{border-top:0}
 .map li::before{content:counter(m);flex:0 0 20px;height:20px;border-radius:6px;background:var(--gsoft);
   color:var(--green);font-size:11px;font-weight:600;display:grid;place-items:center;margin-top:2px}
-.map a{font-size:13px;line-height:20px;color:var(--ink)}
+.map a{font-size:13px;line-height:20px;color:var(--ink);position:relative}
+.map a::after{content:"";position:absolute;inset:-12px 0;border-radius:6px}
 .map .n{font-size:11px;color:var(--muted);margin-inline-start:auto;white-space:nowrap}
 /* ---------- sections ---------- */
 .sec{margin-top:34px;scroll-margin-top:56px}
