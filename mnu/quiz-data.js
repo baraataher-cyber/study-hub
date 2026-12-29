@@ -42,10 +42,10 @@ window.MNU_QUIZ_MCQ = [
 "id": "m4",
 "q": "Which element holds the page's metadata (title, character set) and is not shown inside the page?",
 "o": [
-"",
-"",
-"",
-""
+"<head>",
+"<body>",
+"<main>",
+"<footer>"
 ],
 "a": 0,
 "en": "<head> carries the invisible info (title, meta charset, linked files). <body> is what the user sees.",
@@ -120,10 +120,10 @@ window.MNU_QUIZ_MCQ = [
 "id": "m10",
 "q": "Which list should you use for the steps of a recipe?",
 "o": [
-"",
-"",
-"",
-""
+"<ul>",
+"<li>",
+"<dl>",
+"<ol>"
 ],
 "a": 3,
 "en": "Steps have an order, so ordered list <ol>. <li> is the item tag, not the list.",
@@ -133,10 +133,10 @@ window.MNU_QUIZ_MCQ = [
 "id": "m11",
 "q": "Which tag creates a new row in a table?",
 "o": [
-"",
-"",
-"",
-""
+"<tr>",
+"<td>",
+"<th>",
+"<table>"
 ],
 "a": 0,
 "en": "<tr> = table row. <td> is a data cell and <th> a heading cell inside the row.",
@@ -289,10 +289,10 @@ window.MNU_QUIZ_MCQ = [
 "id": "m23",
 "q": "A blog post that would still make sense if shared on its own belongs in which tag?",
 "o": [
-"",
-"",
-"",
-""
+"<section>",
+"<div>",
+"<article>",
+"<span>"
 ],
 "a": 2,
 "en": "<article> is a self-contained piece. <section> groups related content inside the page, <div> has no meaning, <span> is inline.",
