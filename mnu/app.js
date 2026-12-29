@@ -105,7 +105,9 @@
     day: { one: "يوم واحد", bare: "يوم", two: "يومين", few: "أيام", many: "يوم", en: ["day", "days"] },
     file: { one: "ملف واحد", bare: "ملف", two: "ملفين", few: "ملفات", many: "ملف", en: ["file", "files"] },
     page: { one: "صفحة واحدة", bare: "صفحة", two: "صفحتين", few: "صفحات", many: "صفحة", en: ["page", "pages"] },
-    min: { one: "دقيقة واحدة", bare: "دقيقة", two: "دقيقتين", few: "دقائق", many: "دقيقة", en: ["minute", "minutes"] }
+    min: { one: "دقيقة واحدة", bare: "دقيقة", two: "دقيقتين", few: "دقائق", many: "دقيقة", en: ["minute", "minutes"] },
+    /* a handout can cover two lectures: the counter counts handouts, the label says how many lectures they hold */
+    lecbook: { one: "مِلزمة واحدة", bare: "مِلزمة", two: "مِلزمتين", few: "ملازم", many: "مِلزمة", en: ["handout", "handouts"] }
   };
   /* the word on its own, for counters that already print the number */
   function countWord(n, kind, isAr) {
@@ -1717,7 +1719,16 @@
     L2.forEach(function (l) { filesTotal += (l.pdf ? 1 : 0) + (l.sum ? 1 : 0); });
     S.forEach(function (x) { filesTotal += (x.pdf ? 1 : 0) + (x.sum ? 1 : 0); });
     ["exams", "sections", "solutions", "other", "extra"].forEach(function (k) { filesTotal += (A[k] || []).length; });
-    var lectLabel = count(L2.length, "lec", ar) + " · " + count(filesTotal, "file", ar);
+    /* rows are handouts; a row numbered "3-4" carries two lectures, so the
+       header says how many handouts there are and how many lectures they hold */
+    var lectRows = L2.length, lectReal = 0;
+    L2.forEach(function (l) {
+      var mm = String(l.n == null ? "" : l.n).match(/^(\d+)\s*-\s*(\d+)$/);
+      lectReal += mm ? (Number(mm[2]) - Number(mm[1]) + 1) : 1;
+    });
+    var lectLabel = lectReal > lectRows
+      ? count(lectRows, "lecbook", ar) + '<span class="ll-2"> · ' + count(lectReal, "lec", ar) + "</span>"
+      : count(lectRows, "lec", ar) + " · " + count(filesTotal, "file", ar);
     function assetGroup(key, title) {
       var list = A[key] || [];
       if (!list.length) return "";

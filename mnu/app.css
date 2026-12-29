@@ -2126,3 +2126,7 @@ html[data-theme="dark"] .nc-left:hover{background:var(--gsoft);color:var(--green
    («المتقط» / «ة»), which reads as a typo, not as layout. break-word keeps the
    word whole and lets the box overflow or ellipsis instead. */
 [lang="ar"], [lang="ar"] *, :lang(ar){overflow-wrap:break-word!important;word-break:normal!important}
+
+/* a handout row can hold two lectures: on a phone the header keeps the handout
+   count and drops the lecture count, the same way the mock title drops its tail */
+@media (max-width:560px){.ll-2{display:none}}
