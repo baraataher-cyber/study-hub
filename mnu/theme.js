@@ -110,25 +110,28 @@
   }
   var BACK_SEL = "a.back, a.hubback, a.hub, a.hubbar-back, a.brand[href*='index.html'], " +
     ".top a[href*='index.html'], .hubtop a[href*='index.html'], header a[href*='index.html']";
+  /* a page with no header of its own gets the same back control every other study
+     page has: an arrow and the subject's name, in the flow of the page, not floating
+     over the content. */
+  var SUBJ_NAME = { discrete: "\u0627\u0644\u0631\u064a\u0627\u0636\u064a\u0627\u062a \u0627\u0644\u0645\u062a\u0642\u0637\u0639\u0629",
+    os: "\u0646\u0638\u0645 \u0627\u0644\u062a\u0634\u063a\u064a\u0644", oop: "\u0627\u0644\u0628\u0631\u0645\u062c\u0629 \u0627\u0644\u0643\u0627\u0626\u0646\u064a\u0629",
+    net: "\u0627\u0644\u0634\u0628\u0643\u0627\u062a", prog2: "\u0628\u0631\u0645\u062c\u0629 2\u060c \u0648\u064a\u0628",
+    db: "\u0642\u0648\u0627\u0639\u062f \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a" };
   function chip(href) {
     if (document.getElementById("mnuBackChip")) return;
-    var st = document.createElement("style");
-    st.textContent = "#mnuBackChip{position:fixed;bottom:16px;inset-inline-start:16px;z-index:2147483000;" +
-      "display:grid;place-items:center;width:44px;height:44px;border-radius:50%;" +
-      "background:#3B5B4B;color:#fff;font:600 19px/1 \"Alexandria\",\"Segoe UI\",Tahoma,sans-serif;" +
-      "text-decoration:none;box-shadow:0 3px 12px rgba(0,0,0,.22)}" +
-      "#mnuBackChip:hover{background:#2F4A3D}" +
-      "[data-theme=dark] #mnuBackChip{background:#8FC0A0;color:#10201A}" +
-      "[data-theme=dark] #mnuBackChip:hover{background:#A6D2B4}";
-    document.head.appendChild(st);
+    var sid = subjectOf();
     var a = document.createElement("a");
     a.id = "mnuBackChip";
     a.href = href;
     a.setAttribute("data-mnu-back", "1");
-    a.textContent = "\u2192";
-    a.setAttribute("aria-label", "\u0631\u062c\u0648\u0639");
-    a.setAttribute("title", "\u0631\u062c\u0648\u0639");
-    document.body.appendChild(a);
+    a.textContent = "\u2192 " + (SUBJ_NAME[sid] || "\u0631\u062c\u0648\u0639");
+    a.style.cssText = "display:inline-flex;align-items:center;gap:6px;margin:12px;padding:7px 12px;" +
+      "border:1px solid rgba(128,128,128,.45);border-radius:10px;background:rgba(128,128,128,.12);" +
+      "color:inherit;font:600 13px/1 \"Alexandria\",\"Segoe UI\",Tahoma,sans-serif;text-decoration:none;" +
+      "width:max-content;max-width:calc(100% - 24px)";
+    var host = document.querySelector("header, .top, .hero, .hdr, .band, main, .wrap, .container");
+    if (host) host.insertBefore(a, host.firstChild);
+    else document.body.insertBefore(a, document.body.firstChild);
   }
   function backToFrom() {
     var href = backTarget(), links = document.querySelectorAll(BACK_SEL);
