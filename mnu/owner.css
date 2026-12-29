@@ -335,5 +335,7 @@ html[data-theme="dark"] .owner-page .ow-row-name{font-weight:600}
 /* The theme button is the same icon button the student pages carry: the same 44px
    square, the same card fill, the same hairline border and the same 12px radius,
    so the band does not read heavier than the hub's own header at 390. */
-.owner-page .ow-theme{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink2);font-size:16px;line-height:1}
-.owner-page .ow-theme:hover{background:var(--card3);color:var(--ink)}
+.owner-page .ow-theme{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:1px solid rgba(255,255,255,.24);border-radius:12px;background:rgba(255,255,255,.13);color:inherit;font-size:16px;line-height:1}
+.owner-page .ow-theme:hover{background:rgba(255,255,255,.22)}
+html[data-theme="dark"] .owner-page .ow-theme{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.08)}
+html[data-theme="dark"] .owner-page .ow-theme:hover{background:rgba(255,255,255,.15)}
