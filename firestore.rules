@@ -11,19 +11,12 @@ service cloud.firestore {
           && (!('nameAr' in d) || txt(d.nameAr, 60))
           && (!('nameEn' in d) || txt(d.nameEn, 60));
     }
-    // An account the owner has let in. A new signup creates its profile without the
-    // flag, so it can sign in and keep its own progress on its own device, but the
-    // shared board and the XP record stay shut until the owner approves it. The flag
-    // is only writable by the owner (see mnuUsers below), so no account can approve
-    // itself, and the owner's own account never needs it.
-    function profile() {
-      return get(/databases/$(database)/documents/mnuUsers/$(request.auth.uid));
-    }
-    function approved() {
-      return request.auth != null && profile() != null && profile().data.ok == true;
-    }
+    // No approval step (Baraa's call, 2026-12-29): an account is in the moment it is
+    // created. Every shared surface below gates on a signed-in account, and the trade
+    // accepted with it is that any signed-in account can see the class names on the
+    // board. The owner's own paths stay owner-only.
     function inApp() {
-      return isOwner() || approved();
+      return request.auth != null;
     }
     // Every field a student writes is typed and capped, so a document cannot be
     // filled with something the page never sends.
@@ -102,8 +95,9 @@ service cloud.firestore {
       allow delete: if isOwner();
     }
     match /mnuXp/{uid} {
-    // Shared by design, but only between accounts the owner has let in: a stranger
-    // with a throwaway account can no longer list the class.
+    // Shared by design, between every signed-in account: the board is the class
+    // ranking, so a signed-in student can list it. Only the owner may write another
+    // student's record.
     allow read: if inApp();
     // The number is counted in the browser, so the cap is what keeps a console edit
     // worth nothing more than a plausible top score.
@@ -128,7 +122,7 @@ service cloud.firestore {
 
 
     // ---- visit counter (2026-12-28) ----
-    // A signed-in, approved student records a visit; only the owner may read them.
+    // A signed-in student records a visit; only the owner may read them.
     // Requiring the account is what stops an anonymous loop from burning the free
     // write quota that progress saving also needs.
     match /mnuVisits/{visitId} {
