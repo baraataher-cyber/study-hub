@@ -38,26 +38,41 @@
 <script src="icons.js?v=20261220n"></script>
 <script src="lang.js?v=20261226c"></script>
 <style>
-textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;border-bottom:1px solid var(--line-soft);padding:11px 13px;
+textarea.editor{width:100%;min-height:130px;background:#1B2118;color:#EDE8DE;border:0;border-bottom:1px solid var(--line-soft);padding:11px 13px;
   font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:18px;color:var(--ink);direction:ltr;text-align:left;resize:vertical}
 .runbtn-live{height:32px;padding:0 13px;border-radius:9px;background:var(--olive);color:var(--green2);border:0;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer}
-.out2{padding:9px 13px;font-size:11.5px;line-height:18px;background:var(--inset);direction:ltr;text-align:left;
+.out2{padding:9px 13px;font-size:11.5px;line-height:18px;background:#1B2118;direction:ltr;text-align:left;
   font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--ink);white-space:pre-wrap;min-height:38px}
-.ed-wrap{display:flex;background:var(--inset);border-bottom:1px solid var(--line-soft);direction:ltr}
-.ed-gut{flex:0 0 auto;white-space:pre;padding:11px 6px 11px 10px;text-align:right;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:18px;color:var(--ink-2);opacity:.6;user-select:none;overflow:hidden;min-width:26px}
+.ed-wrap{display:flex;background:#1B2118;border-bottom:1px solid var(--line-soft);direction:ltr}
+.ed-gut{flex:0 0 auto;white-space:pre;padding:11px 6px 11px 10px;text-align:right;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:18px;color:#9DB4A5;opacity:.6;user-select:none;overflow:hidden;min-width:26px}
 .ed-body{position:relative;flex:1 1 auto;min-width:0}
-.ed-hl{position:absolute;inset:0;margin:0;padding:11px 13px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:18px;white-space:pre;overflow:hidden;pointer-events:none;color:var(--ink);direction:ltr;text-align:left;tab-size:2}
+.ed-hl{position:absolute;inset:0;margin:0;padding:11px 13px;color:#EDE8DE;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:18px;white-space:pre;overflow:hidden;pointer-events:none;color:var(--ink);direction:ltr;text-align:left;tab-size:2}
 textarea.ed-ta{position:relative;display:block;width:100%;min-height:130px;background:transparent;color:transparent;caret-color:var(--ink);border:0;padding:11px 13px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:18px;white-space:pre;overflow:auto;resize:vertical;tab-size:2}
 textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
 .ed-body.typing .ed-hl{visibility:hidden}
 .ed-body.typing textarea.ed-ta{color:var(--ink)}
-.ed-hl .k{color:var(--ink2)}
-.ed-hl .s{color:var(--bad)}
-.ed-hl .c{color:var(--ink-2);font-style:italic}
-.ed-hl .n{color:#8A5E22}
-.ed-hl .p{color:var(--bad)}
-.out2 .ok{color:var(--green2)}
-.out2 .err{color:var(--bad)}
+.ed-hl .k{color:#8FB6E8}
+.ed-hl .s{color:#E8A0A4}
+.ed-hl .c{color:#A9B5AA;font-style:italic}
+.ed-hl .n{color:#D9BE93}
+.ed-hl .p{color:#E8A0A4}
+.out2 .ok{color:#8FC0A0}
+.out2 .err{color:#E8A0A4}
+
+/* the code playground is a dark panel in both themes: its syntax colours are
+   light by design, so the panel must not follow the page theme. */
+.ed-wrap,textarea.editor,.out2{background:#1B2118!important}
+textarea.editor{color:#EDE8DE!important}
+.ed-hl{color:#EDE8DE!important}
+.ed-hl .k{color:#8FB6E8!important}
+.ed-hl .s,.ed-hl .p{color:#E8A0A4!important}
+.ed-hl .c{color:#A9B5AA!important;font-style:italic}
+.ed-hl .n{color:#D9BE93!important}
+.ed-gut{color:#9DB4A5!important}
+.out2 .ok{color:#8FC0A0!important}
+.out2 .err{color:#E8A0A4!important}
+.meta .sep{color:#5A6A5F!important}
+.out2 .ar,.out2 .en{color:#C9D6C6!important}
 </style>
 </head>
 <body class="subj-page">
