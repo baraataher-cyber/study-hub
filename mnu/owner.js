@@ -325,6 +325,25 @@
     const v = snap.data() || {};
     const marks = v.marks && typeof v.marks === 'object' ? Object.keys(v.marks).filter(k => v.marks[k] === true) : [];
     const parts = ['علامات: ' + number.format(marks.length)];
+    /* which subjects the ticks sit in: the key is <subject>|L|3, so the prefix is the
+       subject. A subject he has not opened simply is not in the list. */
+    /* older pages saved the same subject under another name (web for prog2, network
+       for net), so the breakdown reads them as the one subject the hub counts */
+    const SID_ALIAS = { web:'prog2', programming2:'prog2', network:'net', database:'db', disc:'discrete' };
+    const bySubj = {};
+    marks.forEach(k => {
+      let sid = String(k).split('|')[0];
+      sid = SID_ALIAS[sid] || sid;
+      if (SUBJ_AR[sid]) bySubj[sid] = (bySubj[sid] || 0) + 1;
+    });
+    Object.keys(bySubj).sort((a, b) => bySubj[b] - bySubj[a]).forEach(sid => {
+      parts.push(SUBJ_AR[sid] + ' ' + number.format(bySubj[sid]));
+    });
+    const steps = v.done && typeof v.done === 'object'
+      ? ['m8','m9'].reduce((n, k) => n + (Array.isArray(v.done[k]) ? v.done[k].filter(Boolean).length : 0), 0) : 0;
+    if (steps) parts.push('خطوات الموديل: ' + number.format(steps) + ' من 6');
+    const codes = v.labCodes && typeof v.labCodes === 'object' ? Object.keys(v.labCodes).filter(k => v.labCodes[k]).length : 0;
+    if (codes) parts.push('ملفات معمل: ' + number.format(codes));
     if (v.lastSubject && SUBJ_AR[v.lastSubject]) parts.push('آخر مادة: ' + SUBJ_AR[v.lastSubject]);
     if (v.labLang && LAB_AR[v.labLang]) parts.push('المعمل: ' + LAB_AR[v.labLang]);
     if (v.updatedAt) {
