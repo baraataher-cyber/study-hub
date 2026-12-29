@@ -877,24 +877,6 @@
       if (fo0 && fo0.s.id === s2.id && fo0.open.length) one = fo0.open[0];
       pSid = s2.id;
     }
-    var study = "";
-    if (one) {
-      var combined = String(one.n).indexOf("-") > -1;
-      var kindWord = one.kind === "L" ? (ar ? (combined ? "محاضرات " : "محاضرة ") : (combined ? "Lectures " : "Lecture "))
-        : (ar ? "سكشن " : "Section ");
-      var title = combined ? "" : (one.title || "");
-      var oneNo = lecNo(one);
-      var href = one.pdf || one.sum || "";
-      study = '<div class="xe-study">' +
-        '<span class="xs-k">' + (ar ? "ذاكر دلوقتي" : "STUDY NOW") + "</span>" +
-        '<span class="xs-t">' + (oneNo ? kindWord + "<bdi>" + esc(numText(oneNo, ar)) + "</bdi>" : "") + (title ? (oneNo ? " · " : "") + esc(title) : "") + "</span>" +
-        '<div class="xs-acts">' +
-          '<button class="xs-go"' + (href ? ' data-open-file="' + href + '"' : ' data-go="subject/' + pSid + '"') + ">" + (ar ? "افتح ملف المحاضرة" : "Open the lecture file") + "</button>" +
-          '<button class="xs-done" data-next-done="' + one.kind + ":" + one.n + '" data-next-subj="' + pSid + '">' + (ar ? "خلصتها" : "I finished it") + "</button>" +
-        "</div>" +
-        '<button class="xs-all" data-go="subject/' + pSid + '">' + (ar ? "كل ملفات المادة" : "All files in the subject") + "</button>" +
-        "</div>";
-    }
     if (!e) {
       return '<section class="card hero-exam" id="nextExamCard">' +
         '<div class="xe-head"><span class="xe-k">' + (ar ? "امتحانك الجاي" : "YOUR NEXT EXAM") + "</span></div>" +
