@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
+<script>(function(){try{var h=JSON.parse(localStorage.getItem("mnu-hub-v1")||"{}"),t=h.theme;if(t!=="dark"&&t!=="light"){t=localStorage.getItem("ds-sec-theme")||localStorage.getItem("dsq-theme");}if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
@@ -19,6 +20,12 @@ try {
   if (saved && saved.theme === "dark") document.documentElement.setAttribute("data-theme", "dark");
 } catch (e) {}
 </script>
+
+<style>
+/* sign-in button was white on white in light mode */
+#signIn{background:#3B5B4B!important;color:#FFFFFF!important;border:1px solid #3B5B4B!important}
+[data-theme="dark"] #signIn{background:#8FC0A0!important;color:#12201A!important;border-color:#8FC0A0!important}
+</style>
 </head>
 <body class="owner-page">
 
