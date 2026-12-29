@@ -335,7 +335,7 @@ window.MNU_QUIZ_MCQ = [
 ],
 "a": 3,
 "en": "fixed is positioned against the viewport, so it does not move with the scroll.",
-"ar": "⁦fixed ⁩بيتثبت بالنسبة للشاشة، فمش بيتحرك مع السكرول."
+"ar": "⁦fixed ⁩بيتثبت على الشاشة، فمش بيتحرك مع السكرول."
 },
 {
 "id": "m27",

@@ -410,9 +410,9 @@ FROM Students
 ORDER BY Name;</code></pre>
   <p class="lbl">الناتج</p>
   <div class="scroll"><table class="res"><thead><tr><th>Name</th><th>Age</th></tr></thead><tbody><tr><td>Ahmed</td><td>20</td></tr><tr><td>Ali</td><td>19</td></tr><tr><td>Mona</td><td>22</td></tr><tr><td>Nour</td><td>20</td></tr><tr><td>Omar</td><td>23</td></tr><tr><td>Sara</td><td>21</td></tr></tbody></table></div></div>
-  <p class="expl">بيعمل إيه؟ بيسمح لك ترتب باستخدام الاسم البديل اللي عرّفته في SELECT.
-إمتى تستخدمه؟ لما تعمل عملية حسابية أو دالة وتدي نتيجتها اسمًا بديلًا.
-غلطة شائعة: استخدام اسم alias غير مطابق للاسم اللي كتبته في SELECT.</p>
+  <p class="expl">بيعمل إيه؟ بتقدر ترتب بالاسم البديل اللي عرّفته في SELECT.
+إمتى تستخدمه؟ لما تعمل عملية حسابية أو دالة وتدّي نتيجتها اسم بديل.
+غلطة شائعة: اسم alias مش مطابق للاسم اللي كتبته في SELECT.</p>
 </article>
 </section><section class="pane" id="p-agg">
 <article class="card cmd" id="agg-1">
@@ -608,7 +608,7 @@ JOIN Courses AS c     ON e.CourseID  = c.CourseID;</code></pre>
   <div class="scroll"><table class="res"><thead><tr><th>StudentName</th><th>CourseName</th><th>Grade</th></tr></thead><tbody><tr><td>Ahmed</td><td>Database</td><td>90</td></tr><tr><td>Ahmed</td><td>Python</td><td>85</td></tr><tr><td>Ahmed</td><td>Networking</td><td>78</td></tr><tr><td>Mona</td><td>Database</td><td>95</td></tr><tr><td>Mona</td><td>Networking</td><td>92</td></tr><tr><td>… و 7 صفوف كمان</td></tr></tbody></table></div></div>
   <p class="expl">بيعمل إيه؟ بيربط أكتر من جدول باستخدام علاقات الـForeign Keys.
 إمتى تستخدمه؟ لما السؤال يطلب اسم الطالب واسم المادة والدرجة.
-غلطة شائعة: ربط Students بـCourses مباشرة؛ العلاقة في تصميمنا بتمر من خلال Enrollments.</p>
+غلطة شائعة: ربط Students بـCourses مباشرة؛ العلاقة في تصميمنا بتمر بـ Enrollments.</p>
 </article>
 <article class="card cmd" id="join-3">
   <h3><span class="num">3</span> ربط مع شرط <span class="en">JOIN + WHERE</span></h3>
@@ -869,7 +869,7 @@ USE UniversityDB;</code></pre>
 ADD Email VARCHAR(60);</code></pre>
   <p class="lbl">الناتج</p>
   <p class="msg">Commands completed successfully.|العمود اتضاف وقيمته NULL للصفوف القديمة</p>
-  <p class="expl">بيعمل إيه؟ بيضيف عمودًا جديدًا لجدول موجود بالفعل.
+  <p class="expl">بيعمل إيه؟ بيضيف عمود جديد لجدول موجود أصلاً.
 إمتى تستخدمه؟ لما السؤال يطلب إضافة عمود جديد للطلاب.
 غلطة شائعة: استخدام CREATE TABLE بدل ALTER TABLE؛ الأول ينشئ جدولًا جديدًا والتاني يعدّل جدولًا موجودًا.</p>
 </article>
@@ -910,7 +910,7 @@ DROP TABLE Students;</code></pre>
   <p class="msg">Commands completed successfully.|الجدول نفسه اتشال من القاعدة</p>
   <p class="expl">بيعمل إيه؟ بيحذف الجدول نفسه، بما فيه البيانات والبنية.
 إمتى تستخدمه؟ لما السؤال يطلب حذف جدول بالكامل.
-غلطة شائعة: محاولة حذف Students أو Courses قبل حذف العلاقات التي تعتمد عليهما؛ الـForeign Keys ممكن تمنع العملية.</p>
+غلطة شائعة: تحذف Students أو Courses قبل ما تحذف العلاقات اللي متعتمدة عليهم؛ الـForeign Keys ممكن تمنع العملية.</p>
 </article>
 <article class="card cmd" id="ddl-12">
   <h3><span class="num">12</span> نسخة من جدول <span class="en">SELECT INTO</span></h3>

@@ -35,7 +35,7 @@ const D = {
       id: "doc", tag: "HTML", name: { en: "HTML document", ar: "مستند HTML" },
       desc: { en: "Every page starts with a document type and a root element. The head holds page info; the body holds what people see.", ar: "كل صفحة بتبدأ بنوع المستند والعنصر الجذري. الـ head فيه معلومات الصفحة، والـ body فيه اللي المستخدم بيشوفه." },
       code: [
-        { t: "<!doctype html>", ex: { en: "Tells the browser to use modern HTML.", ar: "بيقول للمتصفح يستخدم HTML الحديث." }, why: { en: "Without this line: the element may lose its meaning or behave unexpectedly.", ar: "من غير السطر ده: العنصر ممكن يفقد معناه أو يتصرف بشكل غلط." } },
+        { t: "<!doctype html>", ex: { en: "Tells the browser to use modern HTML.", ar: "بيقول للمتصفح يستخدم HTML الحديث." }, why: { en: "Without this line: the element may lose its meaning or behave unexpectedly.", ar: "من غير السطر ده: العنصر ممكن يفقد معناه أو يتصرف غلط." } },
         { t: '<html lang="en">', ex: { en: "The root element. lang tells screen readers and search engines the language.", ar: "العنصر الجذري. lang بيقول للقارئ الصوتي ومحركات البحث لغة الصفحة." }, why: { en: "Without this line: pronunciation and translation hints are lost.", ar: "من غير السطر ده: تلميحات النطق والترجمة بتضيع." } },
         { t: "<head><title>Page</title></head>", ex: { en: "The head carries the tab title and other page info.", ar: "الـ head فيه عنوان التاب وباقي معلومات الصفحة." }, why: { en: "Without this line: the browser tab shows the file name instead.", ar: "من غير السطر ده: التاب بيعرض اسم الملف." } },
         { t: "<body>Hello, web.</body>", ex: { en: "The body holds everything visible on the page.", ar: "الـ body فيه كل حاجة ظاهرة في الصفحة." }, why: { en: "Without this line: the page renders empty.", ar: "من غير السطر ده: الصفحة بتظهر فاضية." } },
@@ -102,7 +102,7 @@ const D = {
       desc: { en: "position takes a box out of the normal flow, or pins it to the page.", ar: "position بيخرج الصندوق من التدفق العادي أو بيثبته في الصفحة." },
       code: [
         { t: "position: relative;", ex: { en: "Stays in flow but becomes the anchor for absolute children.", ar: "بيفضل في مكانه لكن بيبقى مرجع للأبناء absolute." }, why: { en: "Without it: an absolute child escapes to the page corner.", ar: "من غيرها: الابن absolute بيهرب لركن الصفحة." } },
-        { t: "position: absolute;", ex: { en: "Placed against the nearest positioned ancestor.", ar: "بيتحدد بالنسبة لأقرب أب متحدد الموضع." }, why: { en: "Without an anchor: it lands on the viewport.", ar: "من غير مرجع: بيلزق في الشاشة." } },
+        { t: "position: absolute;", ex: { en: "Placed against the nearest positioned ancestor.", ar: "بيتحدد على أقرب أب متحدد الموضع." }, why: { en: "Without an anchor: it lands on the viewport.", ar: "من غير مرجع: بيلزق في الشاشة." } },
         { t: "position: sticky; top: 0;", ex: { en: "Scrolls normally, then sticks at the offset.", ar: "بيتحرك عادي وبعدين يثبت عند الحد." }, why: { en: "Without top: sticky has nothing to stick to.", ar: "من غير top: مفيش حد يثبت عنده." } },
         { t: "z-index: 10;", ex: { en: "Which layer wins when boxes overlap.", ar: "مين يبقى فوق لما الصناديق تتراكب." }, why: { en: "Without it: the later box covers the menu.", ar: "من غيرها: الصندوق الأخير بيغطي القائمة." } }
       ],
