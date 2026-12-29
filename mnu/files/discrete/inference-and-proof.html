@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<script>(function(){try{var K="mnu-hub-v1",h=JSON.parse(localStorage.getItem(K)||"{}"),t=h.theme;if(t!=="dark"&&t!=="light"){var l=localStorage.getItem("ds-sec-theme")||localStorage.getItem("dsq-theme")||localStorage.getItem("studyhub.theme.v1");if(l==="dark"||l==="light"){t=l;h.theme=l;localStorage.setItem(K,JSON.stringify(h));}try{localStorage.removeItem("ds-sec-theme");localStorage.removeItem("dsq-theme");localStorage.removeItem("studyhub.theme.v1");}catch(e){}}if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>تدريبات قواعد الاستنتاج والبرهان · دافور</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --paper:#FFFFFF;--card:#FFFFFF;--inset:#F6F8F4;--line:#D5DCCC;--line2:#E4E9DF;
+  --ink:#1F2A24;--ink2:#41544A;--muted:#5C6B61;--accent:#3B5B4B;--accent-soft:#E2EAD9;--tan:#B98A5A;
+  --f-ar:"Alexandria","Segoe UI",Tahoma,sans-serif;--f-en:"DM Sans","Segoe UI",system-ui,sans-serif;
+  --f-m:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r:12px;--rs:10px
+}
+[data-theme="dark"]{
+  --paper:#141812;--card:#1D2219;--inset:#232920;--line:#333B2F;--line2:#2A3126;
+  --ink:#EDEADE;--ink2:#C3C7B8;--muted:#93998A;--accent:#8FC0A0;--accent-soft:#22302A;--tan:#D9A96B;
+  color-scheme:dark
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 var(--f-ar);-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+.hubtop{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line)}
+.hubwrap{max-width:896px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:8px;height:56px}
+.hubback{display:inline-flex;align-items:center;height:36px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:12px;font-weight:500;color:var(--muted);text-decoration:none;white-space:nowrap}
+.hubbrand{display:flex;align-items:center;flex:0 0 auto}
+.hublogo{display:block;overflow:hidden;color:var(--ink)}
+.hublogo svg{height:22px;width:auto;display:block;overflow:hidden;fill:currentColor}
+.hubtools{display:flex;align-items:center;gap:6px;margin-inline-start:auto}
+.hubicon{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:14px}
+main{max-width:896px;margin:0 auto;padding:0 16px 60px}
+.qhero{padding:16px 0 6px}
+.qhero-face{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.qhero-face img{width:36px;height:36px;border-radius:50%}
+.eyebrow{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+h1{margin:0 0 8px;font-size:clamp(21px,4.4vw,29px);line-height:1.3}
+h1 .en{display:block;font-family:var(--f-en);font-size:.8em}
+.lede{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.75;max-width:62ch}
+.metaline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.metaline b{color:var(--ink)}
+.metaline .sep{width:3px;height:3px;border-radius:50%;background:var(--line)}
+.note{margin:14px 0;padding:10px 12px;border:1px solid var(--tan);border-radius:var(--r);background:var(--inset);font-size:13px;color:var(--ink2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 12px;margin:14px 0}
+.qhead{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font:700 12px/1 var(--f-en)}
+.marks{margin-inline-start:auto;font-size:12px;color:var(--muted)}
+.qen{direction:ltr;text-align:left;font-family:var(--f-en);font-size:15px;line-height:1.65;margin:0 0 8px}
+.qar{margin:0 0 10px;font-size:15px;line-height:1.8;color:var(--ink)}
+.qen bdi,.qar bdi{direction:ltr;unicode-bidi:isolate}
+.list{margin:8px 0;padding-inline-start:20px;font-size:15px}
+.list li{margin:4px 0}
+.m{font-family:var(--f-m);direction:ltr;unicode-bidi:isolate;white-space:nowrap;background:var(--inset);border-radius:5px;padding:0 4px}
+details{border-top:1px solid var(--line2);margin-top:10px;padding-top:10px}
+summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--inset);font-weight:600;font-size:14px;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+.sol{margin-top:10px;font-size:15px;line-height:1.85}
+.sol ol{padding-inline-start:22px}
+.sol li{margin:6px 0}
+.foot{margin:32px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+.foot span{display:block}
+@media (max-width:599px){
+  .hubwrap{height:52px;padding:0 12px}
+  .hubback{height:32px;padding:0 8px;font-size:11.5px}
+  .hublogo svg{height:20px}
+  .hubicon{width:32px;height:32px}
+}
+</style>
+</head>
+<body>
+<header class="hubtop">
+  <div class="hubwrap">
+    <a class="hubback" href="https://baraataher-cyber.github.io/study-hub/mnu/index.html#/subject/discrete">&#8592; المتقطعة</a>
+    <div class="hubbrand"><span class="hublogo"><svg class="brand-wm" viewBox="-29.81 -534.37 1550.35 700" role="img" aria-label="دافور" fill="currentColor" focusable="false"><g><path d="M0.0 45.92Q29.680000000000003 44.24 45.64000000000001 38.64Q61.60000000000001 33.040000000000006 67.76 23.520000000000003Q73.92 14.000000000000002 73.92 0.56V-300.72H182.00000000000003V0.56Q182.00000000000003 48.160000000000004 162.12 84.00000000000001Q142.24 119.84000000000002 106.12 140.84Q70.0 161.84 20.160000000000004 165.20000000000002Z M507.9200000000001 0.0V-126.00000000000001H594.1600000000001V0.0ZM594.1600000000001 0.0V-126.00000000000001Q598.6400000000001 -126.00000000000001 602.0 -108.92000000000002Q605.36 -91.84 605.36 -63.84Q605.36 -34.720000000000006 602.0 -17.360000000000003Q598.6400000000001 0.0 594.1600000000001 0.0ZM258.16 166.32000000000002V40.32000000000001H350.56000000000006Q392.00000000000006 40.32000000000001 406.84000000000003 29.680000000000007Q421.68000000000006 19.040000000000003 421.68000000000006 1.12V-280.56H529.7600000000001V1.12Q529.7600000000001 51.52 507.6400000000001 88.76Q485.5200000000001 126.00000000000001 445.20000000000005 146.16000000000003Q404.88000000000005 166.32000000000002 350.56000000000006 166.32000000000002ZM403.20000000000005 0.0Q351.12 0.0 312.76 -21.000000000000004Q274.40000000000003 -42.00000000000001 253.40000000000003 -77.28000000000002Q232.40000000000003 -112.56000000000002 232.40000000000003 -154.56Q232.40000000000003 -188.72000000000003 245.56000000000003 -217.28000000000003Q258.72 -245.84000000000003 282.24 -267.12Q305.76000000000005 -288.40000000000003 336.84000000000003 -300.16Q367.9200000000001 -311.92 403.20000000000005 -311.92Q437.9200000000001 -311.92 470.96000000000004 -301.84000000000003Q504.0 -291.76000000000005 529.7600000000001 -280.56L486.6400000000001 -169.12Q439.0400000000001 -198.8 403.20000000000005 -198.8Q383.6 -198.8 369.6 -191.8Q355.6 -184.8 348.04 -174.44Q340.48 -164.08 340.48 -154.00000000000003Q340.48 -145.04000000000002 347.20000000000005 -135.52Q353.9200000000001 -126.00000000000001 367.9200000000001 -119.56Q381.9200000000001 -113.12 403.20000000000005 -113.12H498.4000000000001V0.0Z M594.1600000000001 0.0V-126.00000000000001H837.2V-280.56H945.2800000000002V0.0ZM724.0800000000002 -6.720000000000001Q703.3600000000001 -15.680000000000001 686.0000000000001 -36.68000000000001Q668.6400000000001 -57.68000000000001 658.2800000000001 -86.80000000000001Q647.9200000000001 -115.92000000000002 647.9200000000001 -148.96Q647.9200000000001 -198.8 670.8800000000001 -235.20000000000002Q693.8400000000001 -271.6 732.7600000000001 -291.76Q771.6800000000001 -311.92 818.1600000000001 -311.92Q853.44 -311.92 886.48 -301.84000000000003Q919.5200000000001 -291.76000000000005 945.2800000000002 -280.56L902.1600000000001 -171.92000000000002Q875.2800000000001 -183.12 852.3200000000002 -188.72000000000003Q829.3600000000001 -194.32000000000002 809.2 -194.32000000000002Q786.8000000000001 -194.32000000000002 771.6800000000001 -188.16000000000003Q756.5600000000001 -182.00000000000003 748.72 -171.64000000000004Q740.8800000000001 -161.28000000000003 740.8800000000001 -148.4Q740.8800000000001 -136.08 747.8800000000001 -120.96000000000001Q754.8800000000001 -105.84 763.8400000000001 -100.24000000000001ZM594.1600000000001 0.0Q589.6800000000001 0.0 586.32 -17.360000000000003Q582.96 -34.720000000000006 582.96 -63.84Q582.96 -91.84 586.32 -108.92000000000002Q589.6800000000001 -126.00000000000001 594.1600000000001 -126.00000000000001ZM818.7200000000001 -369.6Q792.9600000000002 -369.6 776.7200000000001 -385.56Q760.4800000000001 -401.52 760.4800000000001 -427.28000000000003Q760.4800000000001 -453.04 776.7200000000001 -469.28Q792.9600000000002 -485.52 818.7200000000001 -485.52Q844.4800000000001 -485.52 860.7200000000001 -469.28Q876.9600000000002 -453.04 876.9600000000002 -427.28000000000003Q876.9600000000002 -401.52 860.7200000000001 -385.56Q844.4800000000001 -369.6 818.7200000000001 -369.6Z M1012.4800000000002 0.0V-504.56000000000006H1120.5600000000002V0.0Z M1382.6400000000003 0.0Q1382.0800000000002 -59.36000000000001 1362.7600000000002 -105.00000000000001Q1343.4400000000003 -150.64000000000001 1305.9200000000003 -181.44Q1268.4000000000003 -212.24 1214.0800000000002 -225.68000000000004L1237.0400000000002 -342.16Q1314.88 -324.24 1371.44 -276.64Q1428.0000000000002 -229.04000000000002 1459.0800000000004 -158.48000000000002Q1490.1600000000003 -87.92 1490.7200000000003 0.0ZM1176.5600000000002 0.0V-126.00000000000001H1448.7200000000003V0.0Z"/><path d="M534.7066796875001 298.67058593750005V342.88835937500005H543.9996484375001Q555.7682031250001 342.88835937500005 561.2335351562501 337.55632812500005Q566.6988671875001 332.22429687500005 566.6988671875001 320.72234375000005Q566.6988671875001 309.29656250000005 561.2335351562501 303.98357421875005Q555.7682031250001 298.67058593750005 543.9996484375001 298.67058593750005ZM527.0133203125001 292.34832031250005H542.8189843750001Q559.3482812500001 292.34832031250005 567.0797265625001 299.22283203125005Q574.8111718750001 306.09734375000005 574.8111718750001 320.72234375000005Q574.8111718750001 335.42351562500005 567.0416406250001 342.31707031250005Q559.2721093750001 349.21062500000005 542.8189843750001 349.21062500000005H527.0133203125001Z M628.1086328125001 299.92742187500005 617.6730859375001 328.22527343750005H638.5822656250001ZM623.7668359375001 292.34832031250005H632.4885156250001L654.1594140625001 349.21062500000005H646.1613671875001L640.9816796875001 334.62371093750005H615.3498437500001L610.1701562500001 349.21062500000005H602.0578515625001Z M685.8621484375001 292.34832031250005H718.5398828125001V298.82292968750005H693.5555078125001V315.58074218750005H716.1023828125001V322.05535156250005H693.5555078125001V349.21062500000005H685.8621484375001Z M777.2074609375002 297.56609375000005Q768.8285546875002 297.56609375000005 763.8964257812502 303.81218750000005Q758.9642968750002 310.05828125000005 758.9642968750002 320.83660156250005Q758.9642968750002 331.57683593750005 763.8964257812502 337.82292968750005Q768.8285546875002 344.06902343750005 777.2074609375002 344.06902343750005Q785.5863671875002 344.06902343750005 790.4804101562502 337.82292968750005Q795.3744531250002 331.57683593750005 795.3744531250002 320.83660156250005Q795.3744531250002 310.05828125000005 790.4804101562502 303.81218750000005Q785.5863671875002 297.56609375000005 777.2074609375002 297.56609375000005ZM777.2074609375002 291.32000000000005Q789.1664453125002 291.32000000000005 796.3266015625002 299.33708984375005Q803.4867578125002 307.35417968750005 803.4867578125002 320.83660156250005Q803.4867578125002 334.28093750000005 796.3266015625002 342.29802734375005Q789.1664453125002 350.31511718750005 777.2074609375002 350.31511718750005Q765.2103906250002 350.31511718750005 758.0311914062502 342.31707031250005Q750.8519921875002 334.31902343750005 750.8519921875002 320.83660156250005Q750.8519921875002 307.35417968750005 758.0311914062502 299.33708984375005Q765.2103906250002 291.32000000000005 777.2074609375002 291.32000000000005Z M838.0459375000002 292.34832031250005H845.7773828125002V326.89226562500005Q845.7773828125002 336.03289062500005 849.0908593750002 340.05095703125005Q852.4043359375002 344.06902343750005 859.8310937500002 344.06902343750005Q867.2197656250002 344.06902343750005 870.5332421875002 340.05095703125005Q873.8467187500002 336.03289062500005 873.8467187500002 326.89226562500005V292.34832031250005H881.5781640625002V327.84441406250005Q881.5781640625002 338.96550781250005 876.0747460937502 344.64031250000005Q870.5713281250002 350.31511718750005 859.8310937500002 350.31511718750005Q849.0527734375002 350.31511718750005 843.5493554687502 344.64031250000005Q838.0459375000002 338.96550781250005 838.0459375000002 327.84441406250005Z M946.3775781250001 322.55046875000005Q948.8531640625001 323.38835937500005 951.1954492187501 326.13054687500005Q953.5377343750001 328.87273437500005 955.8990625000001 333.67156250000005L963.7066796875001 349.21062500000005H955.4420312500001L948.1676171875001 334.62371093750005Q945.3492578125001 328.91082031250005 942.7022851562501 327.04460937500005Q940.0553125000001 325.17839843750005 935.4850000000001 325.17839843750005H927.1060937500001V349.21062500000005H919.4127343750001V292.34832031250005H936.7799218750001Q946.5299218750001 292.34832031250005 951.3287500000001 296.42351562500005Q956.1275781250001 300.49871093750005 956.1275781250001 308.72527343750005Q956.1275781250001 314.09539062500005 953.6329492187501 317.63738281250005Q951.1383203125001 321.17937500000005 946.3775781250001 322.55046875000005ZM927.1060937500001 298.67058593750005V318.85613281250005H936.7799218750001Q942.3404687500001 318.85613281250005 945.1778710937501 316.28533203125005Q948.0152734375001 313.71453125000005 948.0152734375001 308.72527343750005Q948.0152734375001 303.73601562500005 945.1778710937501 301.20330078125005Q942.3404687500001 298.67058593750005 936.7799218750001 298.67058593750005Z"/></g></svg></span></div>
+    <div class="hubtools">
+      <button class="hubicon" id="themeBtn" type="button" aria-label="فاتح / غامق" title="فاتح / غامق">&#9790;</button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="qhero">
+    <div class="qhero-face"><img src="https://baraataher-cyber.github.io/study-hub/mnu/faces/wave.png?v=2" alt="" width="36" height="36" decoding="async"><div class="eyebrow"><span class="dot"></span><span>تدريبات · قواعد الاستنتاج والبرهان</span></div></div>
+    <h1><span class="en">Rules of inference and proof methods.</span><span class="ar">قواعد الاستنتاج وطرق البرهان.</span></h1>
+    <p class="lede">الأسئلة دي من ورقة التمارين، بنصها زي ما هي، واللي كان منها موجود خلاص في «ورقة الأسئلة» مش مكرر هنا. تحت كل سؤال زرار بيفتح الحل.</p>
+    <div class="metaline"><span><b>4</b> أقسام</span><span class="sep"></span><span><b>15</b> سؤال</span><span class="sep"></span><span>قواعد الاستنتاج · البرهان</span></div>
+  </section>
+
+  <p class="note">الترقيم هنا هو ترقيم الورقة نفسها، عشان لو رجعت للورقة تلاقي السؤال على طول.</p>
+
+  <article class="card">
+    <div class="qhead"><span class="badge">قواعد الاستنتاج 1</span><span class="marks">10 بنود</span></div>
+    <p class="qen"><b>1.</b> What rule of inference is used in each of these arguments?</p>
+    <ol class="list" dir="ltr">
+      <li>Alice is a mathematics major. Therefore, Alice is either a mathematics major or a computer science major.</li>
+      <li>Jerry is a mathematics major and a computer science major. Therefore, Jerry is a mathematics major.</li>
+      <li>If it is rainy, then the pool will be closed. It is rainy. Therefore, the pool is closed.</li>
+      <li>If it snows today, the university will close. The university is not closed today. Therefore, it did not snow today.</li>
+      <li>If I go swimming, then I will stay in the sun too long. If I stay in the sun too long, then I will sunburn. Therefore, if I go swimming, then I will sunburn.</li>
+      <li>Kangaroos live in Australia and are marsupials. Therefore, kangaroos are marsupials.</li>
+      <li>It is either hotter than 100 degrees today or the pollution is dangerous. It is less than 100 degrees outside today. Therefore, the pollution is dangerous.</li>
+      <li>Linda is an excellent swimmer. If Linda is an excellent swimmer, then she can work as a lifeguard. Therefore, Linda can work as a lifeguard.</li>
+      <li>Steve will work at a computer company this summer. Therefore, this summer Steve will work at a computer company or he will be a beach bum.</li>
+      <li>If I work all night on this homework, then I can answer all the exercises. If I answer all the exercises, I will understand the material. Therefore, if I work all night on this homework, then I will understand the material.</li>
+    </ol>
+    <p class="qar">إيه قاعدة الاستنتاج المستخدمة في كل حجة من دول؟</p>
+    <details>
+      <summary>شوف الحل</summary>
+      <div class="sol">
+        <ol>
+          <li><b>Addition</b> — <span class="m">p ⇒ p ∨ q</span>.</li>
+          <li><b>Simplification</b> — <span class="m">p ∧ q ⇒ p</span>.</li>
+          <li><b>Modus ponens</b> — <span class="m">p, p → q ⇒ q</span>.</li>
+          <li><b>Modus tollens</b> — <span class="m">¬q, p → q ⇒ ¬p</span>.</li>
+          <li><b>Hypothetical syllogism</b> — <span class="m">p → q, q → r ⇒ p → r</span>.</li>
+          <li><b>Simplification</b> — <span class="m">p ∧ q ⇒ q</span>.</li>
+          <li><b>Disjunctive syllogism</b> — <span class="m">p ∨ q, ¬p ⇒ q</span>.</li>
+          <li><b>Modus ponens</b>.</li>
+          <li><b>Addition</b>.</li>
+          <li><b>Hypothetical syllogism</b>.</li>
+        </ol>
+      </div>
+    </details>
+  </article>
+
+  <article class="card">
+    <div class="qhead"><span class="badge">قواعد الاستنتاج 2</span><span class="marks">سؤالان</span></div>
+    <p class="qen"><b>2.</b> Use rules of inference to show that the hypotheses &quot;Randy works hard,&quot; &quot;If Randy works hard, then he is a dull boy,&quot; and &quot;If Randy is a dull boy, then he will not get the job&quot; imply the conclusion &quot;Randy will not get the job.&quot;</p>
+    <p class="qar">استخدم قواعد الاستنتاج عشان توصل من المقدمات دي لنتيجة إن راندي مش هياخد الشغل.</p>
+    <details>
+      <summary>شوف الحل</summary>
+      <div class="sol">
+        <p>نرمز: <span class="m">W</span> راندي بيشتغل بجد، <span class="m">D</span> ولد ثقيل، <span class="m">J</span> هياخد الشغل.</p>
+        <ol>
+          <li><span class="m">W</span> (معطى)</li>
+          <li><span class="m">W → D</span> (معطى)</li>
+          <li><span class="m">D → ¬J</span> (معطى)</li>
+          <li><span class="m">D</span> من 1 و2 بـ <b>Modus ponens</b>.</li>
+          <li><span class="m">¬J</span> من 4 و3 بـ <b>Modus ponens</b>.</li>
+        </ol>
+      </div>
+    </details>
+    <p class="qen" style="margin-top:14px"><b>3.</b> Use rules of inference to show that the hypotheses &quot;If it does not rain or if it is not foggy, then the sailing race will be held and the lifesaving demonstration will go on,&quot; &quot;If the sailing race is held, then the trophy will be awarded,&quot; and &quot;The trophy was not awarded&quot; imply the conclusion &quot;It rained.&quot;</p>
+    <p class="qar">نفس المطلوب: اثبت إن الجو مطرت من المقدمات دي.</p>
+    <details>
+      <summary>شوف الحل</summary>
+      <div class="sol">
+        <p>نرمز: <span class="m">r</span> بتمطر، <span class="m">f</span> فيه شبورة، <span class="m">s</span> سباق المراكب هيقام، <span class="m">l</span> عرض الإنقاذ هيكمل، <span class="m">t</span> الكأس هيتاخد.</p>
+        <ol>
+          <li><span class="m">(¬r ∨ ¬f) → (s ∧ l)</span></li>
+          <li><span class="m">s → t</span></li>
+          <li><span class="m">¬t</span></li>
+          <li>من 2 و3 بـ <b>Modus tollens</b>: <span class="m">¬s</span>.</li>
+          <li>من 4: <span class="m">¬(s ∧ l)</span> (لو الاتنين صح يبقى s صح).</li>
+          <li>من 1 و5 بـ <b>Modus tollens</b>: <span class="m">¬(¬r ∨ ¬f)</span>.</li>
+          <li>بـ <b>De Morgan</b>: <span class="m">r ∧ f</span>، ومنها <span class="m">r</span> بالـ <b>Simplification</b>.</li>
+        </ol>
+        <p>يعني مطرت.</p>
+      </div>
+    </details>
+  </article>
+
+  <article class="card">
+    <div class="qhead"><span class="badge">طرق البرهان</span><span class="marks">11 سؤال</span></div>
+    <p class="qen"><b>4.</b> Use a direct proof to show that the sum of two odd integers is even.</p>
+    <p class="qar">برهان مباشر: مجموع عددين فرديين زوجي.</p>
+    <details><summary>شوف الحل</summary><div class="sol"><p><span class="m">a = 2k + 1</span> و <span class="m">b = 2m + 1</span>، يبقى <span class="m">a + b = 2(k + m + 1)</span>، وهو زوجي.</p></div></details>
+
+    <p class="qen" style="margin-top:14px"><b>5.</b> Use a direct proof to show that the sum of two even integers is even.</p>
+    <p class="qar">برهان مباشر: مجموع عددين زوجيين زوجي.</p>
+    <details><summary>شوف الحل</summary><div class="sol"><p><span class="m">a = 2k</span> و <span class="m">b = 2m</span>، يبقى <span class="m">a + b = 2(k + m)</span>.</p></div></details>
+
+    <p class="qen" style="margin-top:14px"><b>6.</b> Show that the square of an even number is an even number using a direct proof.</p>
+    <p class="qar">برهان مباشر: مربع العدد الزوجي زوجي.</p>
+    <details><summary>شوف الحل</summary><div class="sol"><p><span class="m">n = 2k</span> يبقى <span class="m">n² = 4k² = 2(2k²)</span>، زوجي.</p></div></details>
+
+    <p class="qen" style="margin-top:14px"><b>7.</b> Show that the additive inverse, or negative, of an even number is an even number using a direct proof.</p>
+    <p class="qar">برهان مباشر: معكوس العدد الزوجي بالجمع زوجي.</p>
+    <details><summary>شوف الحل</summary><div class="sol"><p><span class="m">n = 2k</span> يبقى <span class="m">−n = −2k = 2(−k)</span>، زوجي.</p></div></details>
+
+    <p class="qen" style="margin-top:14px"><b>8.</b> Prove that if m + n and n + p are even integers, where m, n, and p are integers, then m + p is even. What kind of proof did you use?</p>
+    <p class="qar">اثبت إن m + p زوجي، وقول إنت استخدمت أي نوع برهان.</p>
+    <details><summary>شوف الحل</summary><div class="sol"><p><span class="m">m + n = 2a</span> و <span class="m">n + p = 2b</span>. يبقى <span class="m">m + p = (m + n) + (n + p) − 2n = 2(a + b − n)</span>، وهو زوجي. ده <b>برهان مباشر</b>.</p></div></details>
+
+    <p class="qen" style="margin-top:14px"><b>9.</b> Show that if n is an integer and n³ + 5 is odd, then n is even using a) a proof by contraposition. b) a proof by contradiction.</p>
+    <p class="qar">اثبت إن n زوجي، مرة بالبرهان بعكس النقيض ومرة بالتناقض.</p>
+    <details><summary>شوف الحل</summary><div class="sol"><p><b>أ) عكس النقيض:</b> نثبت إن «لو n فردي يبقى n³ + 5 زوجي». <span class="m">n = 2k + 1</span> يبقى <span class="m">n³</span> فردي (حاصل ضرب أعداد فردية)، وفردي + 5 = زوجي. وده نفي المطلوب، فالبرهان تم.</p><p><b>ب) التناقض:</b> نفرض إن <span class="m">n³ + 5</span> فردي و<span class="m">n</span> فردي. من فردية n يبقى <span class="m">n³</span> فردي، ويبقى <span class="m">n³ + 5</span> زوجي — تناقض مع الفرض. يبقى n زوجي.</p></div></details>
+
+    <p class="qen" style="margin-top:14px"><b>10.</b> Prove that if n is an integer and 3n + 2 is even, then n is even using a) a proof by contraposition. b) a proof by contradiction.</p>
+    <p class="qar">نفس الطريقة على 3n + 2.</p>
+    <details><summary>شوف الحل</summary><div class="sol"><p><b>أ) عكس النقيض:</b> لو n فردي، <span class="m">n = 2k + 1</span>، يبقى <span class="m">3n + 2 = 6k + 5 = 2(3k + 2) + 1</span> فردي.</p><p><b>ب) التناقض:</b> نفرض <span class="m">3n + 2</span> زوجي و n فردي، فيطلع <span class="m">3n + 2</span> فردي — تناقض.</p></div></details>
+
+    <p class="qen" style="margin-top:14px"><b>11.</b> Prove the proposition P(1), where P(n) is the proposition &quot;If n is a positive integer, then n² ≥ n.&quot; What kind of proof did you use?</p>
+    <p class="qar">اثبت P(1)، وقول نوع البرهان.</p>
+    <details><summary>شوف الحل</summary><div class="sol"><p><span class="m">1² = 1 ≥ 1</span>، فـ P(1) صح. النوع: <b>برهان مباشر</b> (الحالة دي بسيطة جدًا لأن الطرفين بيساوي 1).</p></div></details>
+
+    <p class="qen" style="margin-top:14px"><b>12.</b> Prove that if n is a positive integer, then n is even if and only if 7n + 4 is even.</p>
+    <p class="qar">n زوجي لو وفقط لو 7n + 4 زوجي.</p>
+    <details><summary>شوف الحل</summary><div class="sol"><p><b>⇒</b> <span class="m">n = 2k</span> يبقى <span class="m">7n + 4 = 14k + 4 = 2(7k + 2)</span>.</p><p><b>⇐</b> بعكس النقيض: لو n فردي، <span class="m">n = 2k + 1</span>، يبقى <span class="m">7n + 4 = 14k + 11 = 2(7k + 5) + 1</span> فردي.</p></div></details>
+
+    <p class="qen" style="margin-top:14px"><b>13.</b> Prove that if n is a positive integer, then n is odd if and only if 5n + 6 is odd.</p>
+    <p class="qar">n فردي لو وفقط لو 5n + 6 فردي.</p>
+    <details><summary>شوف الحل</summary><div class="sol"><p><b>⇒</b> <span class="m">n = 2k + 1</span> يبقى <span class="m">5n + 6 = 10k + 11 = 2(5k + 5) + 1</span>.</p><p><b>⇐</b> بعكس النقيض: لو n زوجي، <span class="m">n = 2k</span>، يبقى <span class="m">5n + 6 = 10k + 6 = 2(5k + 3)</span> زوجي.</p></div></details>
+
+    <p class="qen" style="margin-top:14px"><b>14.</b> Prove that m² = n² if and only if m = n or m = −n.</p>
+    <p class="qar">m² = n² لو وفقط لو m = n أو m = −n.</p>
+    <details><summary>شوف الحل</summary><div class="sol"><p><b>⇐</b> لو <span class="m">m = n</span> أو <span class="m">m = −n</span> يبقى التربيع واحد.</p><p><b>⇒</b> <span class="m">m² − n² = 0</span> يبقى <span class="m">(m − n)(m + n) = 0</span>. وبما إن الأعداد صحيحة ومفيش قواسم صفرية، يبقى <span class="m">m − n = 0</span> أو <span class="m">m + n = 0</span>، يعني <span class="m">m = n</span> أو <span class="m">m = −n</span>.</p></div></details>
+  </article>
+
+  <article class="card">
+    <div class="qhead"><span class="badge">ترجمة إلى منطق</span><span class="marks">7 بنود</span></div>
+    <p class="qen"><b>2.</b> Let p and q be the propositions <bdi>p</bdi> : You drive over 65 miles per hour. <bdi>q</bdi> : You get a speeding ticket. Write these propositions using p and q and logical connectives (including negations).</p>
+    <ol class="list" dir="ltr">
+      <li>You do not drive over 65 miles per hour.</li>
+      <li>You drive over 65 miles per hour, but you do not get a speeding ticket.</li>
+      <li>You will get a speeding ticket if you drive over 65 miles per hour.</li>
+      <li>If you do not drive over 65 miles per hour, then you will not get a speeding ticket.</li>
+      <li>Driving over 65 miles per hour is sufficient for getting a speeding ticket.</li>
+      <li>You get a speeding ticket, but you do not drive over 65 miles per hour.</li>
+      <li>Whenever you get a speeding ticket, you are driving over 65 miles per hour.</li>
+    </ol>
+    <p class="qar">اكتب كل جملة بـ p و q والروابط المنطقية.</p>
+    <details>
+      <summary>شوف الحل</summary>
+      <div class="sol">
+        <ol>
+          <li><span class="m">¬p</span></li>
+          <li><span class="m">p ∧ ¬q</span></li>
+          <li><span class="m">p → q</span></li>
+          <li><span class="m">¬p → ¬q</span></li>
+          <li><span class="m">p → q</span> (الشرط الكافي هو p)</li>
+          <li><span class="m">q ∧ ¬p</span></li>
+          <li><span class="m">q → p</span></li>
+        </ol>
+      </div>
+    </details>
+  </article>
+  
+<script src="../../theme.js?v=8"></script>
+<script>(function(){var b=document.getElementById("themeBtn");if(!b)return;b.onclick=function(){var r=document.documentElement,t=r.getAttribute("data-theme")==="dark"?"light":"dark";var c=function(){r.setAttribute("data-theme",t);try{var K="mnu-hub-v1",h=JSON.parse(localStorage.getItem(K)||"{}");h.theme=t;localStorage.setItem(K,JSON.stringify(h));}catch(e){}};if(window.MNU_THEME&&window.MNU_THEME.flip){window.MNU_THEME.flip(b,c);}else{c();}};})();</script>
+</body>
+</html>
