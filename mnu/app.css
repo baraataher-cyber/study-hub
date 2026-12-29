@@ -1063,10 +1063,10 @@ html[data-theme="dark"] .plan-card.nc{--nc-bg:#22302A;--nc-fg:var(--ink);box-sha
 .nc-file{display:flex;align-items:baseline;gap:var(--s2);margin:0 0 var(--s3);min-width:0}
 .nc-kind{font-size:11px;font-weight:600;color:var(--nc-fg);opacity:.72;flex:0 0 auto}
 .nc-name{font-size:14px;color:var(--nc-fg);flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.nc-go{display:flex;align-items:center;justify-content:center;gap:var(--s2);width:100%;min-height:48px;border:0;border-radius:16px;background:var(--nc-fg);color:var(--nc-bg);font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:background .12s ease}
+.nc-go{display:flex;align-items:center;justify-content:center;gap:8px;width:max-content;max-width:100%;min-height:40px;padding:0 16px;margin-top:16px;margin-inline-start:0;margin-inline-end:auto;border:0;border-radius:16px;background:var(--nc-fg);color:var(--nc-bg);font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:background .12s ease}
 .nc-go svg{width:16px;height:16px;flex:0 0 16px}
 .nc-go:active{filter:brightness(.97)}
-.nc-done{display:flex;align-items:center;justify-content:center;gap:var(--s2);width:100%;min-height:48px;margin-top:var(--s1);border:1px solid currentColor;border-radius:14px;background:transparent;color:var(--nc-fg);opacity:.9;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:opacity .12s}
+.nc-done{display:flex;align-items:center;justify-content:center;gap:8px;width:max-content;max-width:100%;min-height:48px;padding:0 24px;margin-top:8px;margin-inline-start:0;margin-inline-end:auto;border:1px solid currentColor;border-radius:14px;background:transparent;color:var(--nc-fg);opacity:.9;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:opacity .12s}
 .nc-done:hover,.nc-done:active{opacity:1}
 .nc-more{display:block;width:100%;margin-top:var(--s1);padding:var(--s2) 0 0;border:0;border-top:1px solid rgba(243,245,238,.18);border-radius:0;background:none;color:var(--nc-fg);opacity:.72;font-family:inherit;font-size:12px;text-align:center;cursor:pointer}
 html[data-theme="dark"] .nc-more{border-top-color:rgba(237,234,222,.14)}
@@ -1112,14 +1112,14 @@ html[data-theme="dark"] .lec-done:hover{background:rgba(255,255,255,.05)}
 .lec-done .mark.on{color:var(--green)}
 .lec-done .mark .box{border-color:var(--gline)}
 @media (min-width:900px){
-  .plan-card.nc{padding:var(--s5) var(--s5) var(--s3)}
+  .plan-card.nc{padding:24px}
   .nc-subj{font-size:23px;line-height:30px}
   /* the card's own width is the button's width: a half-empty card reads as a bug */
   .nc-go{max-width:none}
   .nc-done{max-width:none;text-align:center}
 }
 @media (max-width:700px){
-  .plan-card.nc{padding:var(--s4) var(--s3) var(--s2);border-radius:20px}
+  .plan-card.nc{padding:24px;border-radius:24px}
   .nc-subj{font-size:19px;line-height:26px}
   .lec-done .mark{min-height:32px}
   .ld-main{padding:var(--s2) var(--s1)}
