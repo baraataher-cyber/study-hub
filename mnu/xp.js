@@ -53,6 +53,7 @@
     if (card && card.hasAttribute && card.hasAttribute("data-xp-row")) return t(num(left) + " XP to level " + (lv + 1), "\u0628\u0627\u0642\u064a " + num(left) + " XP \u0644\u0644\u0645\u0633\u062a\u0648\u0649 " + num(lv + 1));
     return t(left + " XP to level " + (lv + 1), "\u0628\u0627\u0642\u064a " + num(left) + " XP \u0644\u0644\u0645\u0633\u062a\u0648\u0649 " + num(lv + 1));
   }
+  var BOOT_AT = Date.now();
   function levelOf(xp) { var l = 1; while (l < 99 && xp >= need(l)) l++; return l; }
   function levelBase(xp) { var l = levelOf(xp); return l > 1 ? need(l - 1) : 0; }
   function levelNext(xp) { return need(levelOf(xp)); }
@@ -231,7 +232,19 @@
       S.t = Math.max(0, +v.t || 0);
       S.lab = Math.max(0, +v.lab || 0);
       S.b = Math.max(bonus(), +v.b || 0);
+      var wasLvl = S.lvl || 0;
       S.lvl = levelOf(S.xp);
+      /* the level-up card fires on a level that goes up while the student is here.
+         wasLvl is 0 on the first hydrate, so opening the site never fires it, and the
+         four-second floor keeps a stale local copy that catches up on load from firing
+         either: only XP earned in this session can raise the level. */
+      if (wasLvl && S.lvl > wasLvl && Date.now() - BOOT_AT > 4000 && window.MNU_LEVELUP) {
+        try {
+          var nx = levelNext(S.xp), lf = Math.max(0, nx - S.xp);
+          window.MNU_LEVELUP(S.lvl, { sub: t(S.xp + " / " + nx + " XP \u00b7 " + lf + " to level " + (S.lvl + 1),
+                                         S.xp + " \u0645\u0646 " + nx + " XP \u00b7 \u0628\u0627\u0642\u064a " + lf + " \u0644\u0644\u0645\u0633\u062a\u0648\u0649 " + (S.lvl + 1)) });
+        } catch (e) {}
+      }
       hydrate();
       repaint();
       /* a first document, so the student is on the board straight away */
