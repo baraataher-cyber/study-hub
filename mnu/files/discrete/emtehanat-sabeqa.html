@@ -14984,15 +14984,26 @@ function viewMock(){
 }
 function startPaper(qs, title){
   clearInterval(timerId);
-  main.innerHTML = `<div class="col" id="papercol"><div class="count"><h1 class="h" style="font-size:1.15rem">${esc(title)} · ${qs.length} سؤال</h1><div class="timer" id="timer">00:00</div></div><div id="result"></div><div id="paper" class="col" style="max-width:none;gap:18px"></div>
+  main.innerHTML = `<div class="col" id="papercol"><div class="count"><h1 class="h" style="font-size:1.15rem">${esc(title)} · ${qs.length} سؤال</h1><div class="timer" id="timer">00:00</div></div><p class="mnu-say" id="paperSay" aria-live="polite"></p><div id="result"></div><div id="paper" class="col" style="max-width:none;gap:18px"></div>
     <div class="row" id="subrow"><button type="button" class="btn pri" id="submit">سلّم الورقة</button><button type="button" class="btn" id="quit" style="flex:0 0 auto">إلغاء</button></div></div>`;
   const paper = $("#paper"); live.clear();
   qs.forEach((q,k)=>{ paper.insertAdjacentHTML("beforeend", `<p class="qno">سؤال ${k+1} من ${qs.length}</p>`); paper.appendChild(card(q,{exam:true})); });
+  const sayEl = $("#paperSay");
+  const say = txt => { if (sayEl) { sayEl.textContent = txt || ""; sayEl.hidden = !txt; } };
+  /* عدد بالمصري الصح: واحد، اتنين، ٣–١٠، وبعد كده المفرد */
+  const countWord = n => n === 1 ? "سؤال واحد" : n === 2 ? "سؤالين" : n <= 10 ? `${n} أسئلة` : `${n} سؤال`;
+  say(`قدامك ${countWord(qs.length)}. اقرأ المطلوب في كل سؤال قبل ما تختار.`);
+  paper.addEventListener("click", function () {
+    if (!sayEl) return;
+    const left = qs.length - paper.querySelectorAll(".qcard .opt.picked").length;
+    say(left > 0 ? `فاضل ${countWord(left)}. راجعهم قبل ما تسلّم.` : "");
+  });
   const t0 = Date.now();
   timerId = setInterval(()=>{ const t = $("#timer"); if(!t){ clearInterval(timerId); return; } const s = Math.floor((Date.now()-t0)/1000);
     t.textContent = `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`; }, 1000);
   $("#submit").onclick = ()=>{
-    clearInterval(timerId); let ok = 0, blank = 0; const wrongCh = [];
+    clearInterval(timerId); if (sayEl) { sayEl.textContent = ""; sayEl.hidden = true; }
+    let ok = 0, blank = 0; const wrongCh = [];
     qs.forEach(q=>{ const c = live.get(q.id), was = c.el.querySelector(".opt.picked"); const r = was ? c.grade() : null;
       if(r===null) blank++; else { if(r) ok++; else wrongCh.push(q.ch||1); if(q.options) mark(q.id, r); } c.reveal(); });
     $("#subrow").innerHTML = `<button type="button" class="btn pri" id="again">امتحان جديد</button><button type="button" class="btn" id="quit2">رجوع</button>`;
