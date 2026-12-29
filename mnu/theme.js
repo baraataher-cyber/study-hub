@@ -174,5 +174,53 @@
     history.back();
   }, false);
 
+  /* Wide tables and code blocks slide sideways on a phone. A student who sees a
+     table cut at the edge does not know it slides, so a soft inner shadow marks
+     the side where more content waits, and goes away once that side is reached.
+     No wrapper, no extra row, nothing that moves the content. */
+  var XS = [], xTimer = null;
+  function paintX(el) {
+    var max = el.scrollWidth - el.clientWidth;
+    if (max <= 2) { el.style.maskImage = el.style.webkitMaskImage = ""; return; }
+    var pos = Math.min(max, Math.abs(el.scrollLeft));
+    var rtl = getComputedStyle(el).direction === "rtl";
+    /* fade only the side where more content waits: left while there is more to
+       the left, right once the reader has reached the end */
+    var more = max - pos;
+    var g = "";
+    if (more > 2) {
+      var side = rtl ? "left" : "right";
+      g = "linear-gradient(to " + side + ", #000 calc(100% - 24px), rgba(0,0,0,0) 100%)";
+    }
+    el.style.maskImage = g;
+    el.style.webkitMaskImage = g;
+  }
+  function scanX() {
+    if (!document.body) return;
+    var all = document.body.getElementsByTagName("*");
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      if (el.__xh) continue;
+      var cs = getComputedStyle(el);
+      if ((cs.overflowX === "auto" || cs.overflowX === "scroll") && el.scrollWidth > el.clientWidth + 2) {
+        el.__xh = 1; XS.push(el);
+      }
+    }
+    for (var j = 0; j < XS.length; j++) paintX(XS[j]);
+  }
+  function queueX() { if (xTimer) return; xTimer = setTimeout(function () { xTimer = null; scanX(); }, 120); }
+  document.addEventListener("scroll", function (e) {
+    var t = e.target;
+    if (t && t.nodeType === 1 && t.__xh) paintX(t);
+  }, true);
+  window.addEventListener("resize", queueX, false);
+  window.addEventListener("hashchange", queueX, false);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", queueX);
+  else queueX();
+  window.addEventListener("load", queueX, false);
+  try {
+    new MutationObserver(queueX).observe(document.documentElement, { childList: true, subtree: true });
+  } catch (x) {}
+
   window.MNU_THEME = { flip: flip, flipLayer: flipLayer, watch: watch, origin: origin };
 })();
