@@ -1843,7 +1843,7 @@ html[data-theme="dark"] .sr-tag-near{background:var(--tan-fill);color:#241708}
 .wk-day{min-height:72px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;text-align:center}
 .wk-day .wd-dow{font-size:10px;line-height:13px;color:var(--muted);white-space:nowrap}
 .wk-day .wd-num{font-size:13px;line-height:16px;font-weight:600;font-variant-numeric:tabular-nums}
-.wk-day .wd-lbl{font-size:9.5px;line-height:12px;color:var(--tan);white-space:normal;overflow-wrap:anywhere;display:block;max-width:100%}
+.wk-day .wd-lbl{font-size:9.5px;line-height:12px;color:var(--tan);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal;display:block;max-width:100%}
 @media (max-width:520px){
   .wk-strip{gap:4px}
   .wk-day{min-height:78px;padding:4px 2px}
@@ -2121,3 +2121,8 @@ html[data-theme="dark"] .nc-left:hover{background:var(--gsoft);color:var(--green
 
 /* a sentence, not a file name: it wraps instead of ending in an ellipsis */
 .nc-note{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.55}
+
+/* Arabic never breaks inside a word. overflow-wrap:anywhere tears a word in half
+   («المتقط» / «ة»), which reads as a typo, not as layout. break-word keeps the
+   word whole and lets the box overflow or ellipsis instead. */
+[lang="ar"], [lang="ar"] *, :lang(ar){overflow-wrap:break-word!important;word-break:normal!important}

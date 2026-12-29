@@ -386,3 +386,6 @@ html[data-theme="dark"] .card.good{background:#22302A!important;border-color:#8F
 html[data-theme="dark"] .card.bad{background:#2B2418!important;border-color:#E8A0A4!important}
 html[data-theme="dark"] .opt.good,html[data-theme="dark"] .opt.right{background:#22302A!important;border-color:#8FC0A0!important}
 html[data-theme="dark"] .opt.bad,html[data-theme="dark"] .opt.wrong{background:#2B2418!important;border-color:#E8A0A4!important}
+
+/* Arabic never breaks inside a word (see app.css). */
+[lang="ar"], [lang="ar"] *, :lang(ar){overflow-wrap:break-word!important;word-break:normal!important}
