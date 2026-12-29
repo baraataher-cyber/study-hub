@@ -2091,6 +2091,10 @@ html[data-theme="dark"] .ann-cta:hover{background:#FFFFFF}
 .sh-s{font-size:11.5px;color:var(--muted,var(--ink-3))}
 .sh-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .sh-list li{display:flex;align-items:flex-start;gap:10px}
+.sh-a{display:flex;align-items:flex-start;gap:10px;flex:1 1 auto;min-width:0;color:inherit;text-decoration:none;border-radius:8px}
+.sh-a:hover .sh-t b,.sh-a:focus-visible .sh-t b{color:var(--accent,var(--green));text-decoration:underline;text-underline-offset:3px}
+.sh-a:focus-visible{outline:2px solid var(--accent,var(--green));outline-offset:2px}
+.sh-go{font-size:11px;font-weight:600;color:var(--muted,var(--ink-3));text-decoration:none;display:inline-block}
 .sh-n{flex:0 0 22px;height:22px;display:grid;place-items:center;border-radius:50%;
   background:var(--accent-soft,var(--gsoft));color:var(--accent,var(--green));font-size:11.5px;font-weight:700}
 .sh-t{display:block;font-size:13px;line-height:20px}

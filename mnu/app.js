@@ -768,17 +768,54 @@
      exam card keeps the top of the page. Signed in it draws nothing. */
   /* A first-time visitor lands on a page with sixteen files and no order. This is
      the order: read, practise, then try the paper. Three lines, no new concepts. */
-  function startHere(s, ar) {
+  function startHere(s, ar, L2, S, A) {
+    A = A || (typeof SUBJ_ASSETS !== "undefined" && SUBJ_ASSETS[s.id]) || {};
+    L2 = L2 || [];
+    S = S || [];
+    function firstFile(list) {
+      for (var i = 0; i < list.length; i++) { if (list[i] && list[i].pdf) return list[i].pdf; }
+      return "";
+    }
+    /* a page opens in its own tab, so it carries the screen that sent it and its
+       back link returns there; a PDF has no back link of its own */
+    function pageHref(u) {
+      if (!u) return "";
+      if (!/\.html?$/i.test(String(u))) return u;
+      return u + (String(u).indexOf("?") > -1 ? "&" : "?") + "from=" + encodeURIComponent(st.route);
+    }
+    /* the paper the doctor actually gives for this subject; the bank comes first
+       for the two subjects that have one, because it is what the questions come from.
+       when the subject has no paper at all, the step stays plain rather than
+       sending the reader to a file that is not an exam. */
+    function examHref() {
+      var list = A.exams || [], prefs = s.id === "discrete" ? [/emtehanat-sabeqa/i, /100q-bank/i] : [];
+      for (var p = 0; p < prefs.length; p++) {
+        for (var i = 0; i < list.length; i++) { if (prefs[p].test(list[i].n || list[i].u)) return list[i].u; }
+      }
+      if (list.length) return list[0].u;
+      var bank = /(bank|quiz|question|practice|exam|امتحان|أسئلة|اسئلة|سؤال)/i;
+      var notExam = /(واجب|assignment|homework|lab|checklist)/i;
+      var pool = [].concat(A.sections || [], A.other || [], A.extra || []);
+      for (var j = 0; j < pool.length; j++) {
+        var nm = pool[j].n || pool[j].u || "";
+        if (bank.test(nm) && !notExam.test(nm)) return pool[j].u;
+      }
+      return "";
+    }
+    var exHref = pageHref(examHref());
     var steps = [
-      { n: "1", t: ar ? "المحاضرة" : "The lecture", d: ar ? "اقرأ محاضرة المادة الأول، وحدة واحدة كفاية." : "Read the subject's lecture first — one is enough." },
-      { n: "2", t: ar ? "تدريبات السكاشن" : "Section practice", d: ar ? "بعدها حل تدريبات السكاشن عشان تتأكد إنك فهمت." : "Then do the section practice to check you followed." },
-      { n: "3", t: ar ? "امتحانات وأسئلة" : "Exams and questions", d: ar ? "وفي الآخر جرّب ورقة امتحان أو بنك الأسئلة." : "Finally try a real paper or the question bank." }
+      { n: "1", t: ar ? "المحاضرة" : "The lecture", d: ar ? "اقرأ محاضرة المادة الأول، وحدة واحدة كفاية." : "Read the subject's lecture first — one is enough.", h: pageHref(firstFile(L2)) },
+      { n: "2", t: ar ? "تدريبات السكاشن" : "Section practice", d: ar ? "بعدها حل تدريبات السكاشن عشان تتأكد إنك فهمت." : "Then do the section practice to check you followed.", h: pageHref(firstFile(S) || ((A.sections || [])[0] || {}).u) },
+      { n: "3", t: ar ? "امتحانات وأسئلة" : "Exams and questions", d: ar ? "وفي الآخر جرّب ورقة امتحان أو بنك الأسئلة." : "Finally try a real paper or the question bank.", h: exHref }
     ];
     return '<div class="start-here card">' +
       '<div class="sh-head"><span class="sh-k">' + (ar ? "ابدأ من هنا" : "START HERE") + '</span>' +
       '<span class="sh-s">' + (ar ? "الترتيب اللي تمشي بيه أول مرة" : "The order for a first pass") + "</span></div>" +
       '<ol class="sh-list">' + steps.map(function (x) {
-        return '<li><span class="sh-n">' + x.n + '</span><span class="sh-t"><b>' + x.t + "</b><i>" + x.d + "</i></span></li>";
+        var inner = '<span class="sh-n">' + x.n + '</span><span class="sh-t"><b>' + x.t + ' <span class="sh-go">↗</span></b><i>' + x.d + "</i></span>";
+        return x.h
+          ? '<li><a class="sh-a" href="' + x.h + '" target="_blank" rel="noopener">' + inner + "</a></li>"
+          : "<li>" + inner + "</li>";
       }).join("") + "</ol></div>";
   }
 
@@ -1677,7 +1714,7 @@
         : digits(L2.filter(function (l) { return isMarked(s.id, "L", l.n); }).length) + " of " + digits(L2.length) + (L2.length === 1 ? " lecture" : " lectures")) + '</b></div><div class="bar"><i style="width:' + pctOf(s) + '%"></i></div></div>' +
       (s.id === "discrete" ? mockCard(s, ar) : "") +
       subjTip(s, ar) +
-      startHere(s, ar) +
+      startHere(s, ar, L2, S, A) +
       '<div class="section-head"><h2>' + (ar ? "المحاضرات" : "LECTURES") + "</h2></div>" + lecBlock +
       (s.id === "os" ? '<a class="card bank-link" href="/study-hub/mnu/files/os/os-question-bank-6-8.html">' +
         '<span class="bl-k">' + (ar ? "بنك أسئلة الدكتور" : "THE DOCTOR'S QUESTION BANK") + "</span>" +
