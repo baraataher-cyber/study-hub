@@ -125,10 +125,11 @@
     a.href = href;
     a.setAttribute("data-mnu-back", "1");
     a.textContent = "\u2192 " + (SUBJ_NAME[sid] || "\u0631\u062c\u0648\u0639");
-    a.style.cssText = "display:inline-flex;align-items:center;gap:6px;margin:12px;padding:7px 12px;" +
-      "border:1px solid rgba(128,128,128,.45);border-radius:10px;background:rgba(128,128,128,.12);" +
-      "color:inherit;font:600 13px/1 \"Alexandria\",\"Segoe UI\",Tahoma,sans-serif;text-decoration:none;" +
-      "width:max-content;max-width:calc(100% - 24px)";
+    /* on the 8-point grid, like every other control on the hub */
+    a.style.cssText = "display:inline-flex;align-items:center;gap:8px;margin:16px;padding:8px 16px;" +
+      "border:1px solid rgba(128,128,128,.45);border-radius:8px;background:rgba(128,128,128,.12);" +
+      "color:inherit;font:600 13px/1.4 \"Alexandria\",\"Segoe UI\",Tahoma,sans-serif;text-decoration:none;" +
+      "min-height:40px;width:max-content;max-width:calc(100% - 32px)";
     var host = document.querySelector("header, .top, .hero, .hdr, .band, main, .wrap, .container");
     if (host) host.insertBefore(a, host.firstChild);
     else document.body.insertBefore(a, document.body.firstChild);
