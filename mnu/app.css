@@ -1233,6 +1233,7 @@ html[dir="ltr"] .out .out-note{direction:ltr;text-align:left}
    Level 1 = the exam card (one dominant surface). The study step and the level
    are lines on the page ground, not cards, so nothing competes with the exam. */
 .home-lede{margin:var(--s1) 0 0;font-size:13px;color:var(--muted);line-height:20px}
+.mnu-say-hub{margin:var(--s1) 0 0;font-size:14px;line-height:22px;color:var(--ink);max-width:56ch}
 .home-top{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3);margin-top:var(--s4)}
 .ht-main{display:flex;flex-direction:column;gap:var(--s2);min-width:0}
 .card.hero-exam{margin:0;padding:var(--s4);display:flex;flex-direction:column;gap:var(--s2);background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:none}

@@ -1099,6 +1099,50 @@
       "</div></section>";
   }
 
+  /* ---------- the character speaks, twice, on the hub ----------
+     Both lines are text only: the greeting already carries the face, and one face
+     per screen is the rule. Each moment fires once, then the state moves on. */
+  function sayHub(text) {
+    if (!text) return;
+    var host = document.querySelector("#view");
+    if (!host) return;
+    var old = host.querySelector(".mnu-say-hub");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var p = document.createElement("p");
+    p.className = "mnu-say mnu-say-hub";
+    p.textContent = text;
+    host.insertBefore(p, host.firstChild);
+    var tries = 0;
+    var keep = setInterval(function () {
+      tries++;
+      var v = document.querySelector("#view");
+      if (v && !document.querySelector(".mnu-say-hub") && v.querySelector("h1")) v.insertBefore(p, v.firstChild);
+      if (tries > 6) clearInterval(keep);
+    }, 400);
+  }
+  window.MNU_LEVELUP = function (lvl) {
+    sayHub(L() === "ar"
+      ? "\u0648\u0635\u0644\u062a \u0644\u0644\u0645\u0633\u062a\u0648\u0649 " + lvl + ". \u0627\u0644\u0645\u0633\u062a\u0648\u0649 \u0627\u0644\u062c\u0627\u064a \u0645\u062d\u062a\u0627\u062c \u0646\u0642\u0627\u0637 \u0623\u0643\u062a\u0631."
+      : "You reached level " + lvl + ". The next one takes more points.");
+  };
+  var VISIT_KEY = "mnu-visit-v1", visitChecked = false, visitText = "";
+  function visitMoment() {
+    /* the home view is painted more than once (profile, XP, auth): the moment is
+       worked out once and then reused, so a repaint cannot swallow the line */
+    if (visitChecked) return visitText;
+    visitChecked = true;
+    var now = Date.now(), prev = 0;
+    try { prev = +((JSON.parse(localStorage.getItem(VISIT_KEY) || "{}") || {}).last) || 0; } catch (e) {}
+    try { localStorage.setItem(VISIT_KEY, JSON.stringify({ last: now })); } catch (e) {}
+    if (!prev) return "";
+    var days = Math.floor((now - prev) / 86400000);
+    if (days < 3) return "";
+    visitText = L() === "ar"
+      ? "\u0628\u0642\u0627\u0644\u0643 " + days + " \u0623\u064a\u0627\u0645. \u0622\u062e\u0631 \u0633\u0624\u0627\u0644 \u0648\u0642\u0641\u062a \u0639\u0646\u062f\u0647 \u0644\u0633\u0647 \u0645\u0648\u062c\u0648\u062f\u060c \u0627\u0628\u062f\u0623 \u0645\u0646\u0647."
+      : "It's been " + days + " days. Your last question is still here. Start there.";
+    return visitText;
+  }
+
   function viewHome() {
     var g = greeting(), ar = L() === "ar";
 
@@ -1114,6 +1158,7 @@
        into a subject. Everything else waits below it. */
     return '<h1 class="h">' + waveOnce() + esc(T(g)) + "</h1>" +
       '<p class="home-lede">' + (ar ? "جاهز تكمّل مذاكرتك؟" : "Ready to keep going?") + "</p>" +
+      (function () { var m = visitMoment(); return m ? '<p class="mnu-say mnu-say-hub">' + esc(m) + "</p>" : ""; })() +
       '<div class="home-top"><div class="ht-main">' +
         safe(function () { return nextExamCard(ar); },
           '<div class="card hero-exam"><div class="wk-msg">' + (ar ? "تعذر تحميل الامتحان الجاي" : "Could not load the next exam") + "</div>" + retryBtn + "</div>") +
