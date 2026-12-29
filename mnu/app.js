@@ -1573,12 +1573,13 @@
     }
     /* the Database page is read the night before the practical: the one file that
        gathers everything goes first, above the lectures, not at the bottom */
-    var pinnedBlock = s.id === "db" ? assetGroup("other", ar ? "ملخصات وصفحات وأدوات" : "SUMMARIES & PAGES") : "";
-    var extrasBlock = assetGroup("exams", ar ? "امتحانات سابقة" : "PAST EXAMS") +
-      assetGroup("sections", ar ? "أسئلة السكاشن وملفاتها" : "SECTION QUESTIONS & FILES") +
-      assetGroup("solutions", ar ? "الحلول والموديلات" : "SOLUTIONS & MODELS") +
-      assetGroup("extra", ar ? "قراءة إضافية" : "EXTRA READING") +
-      (s.id === "db" ? "" : assetGroup("other", ar ? "ملخصات وصفحات وأدوات" : "SUMMARIES & PAGES"));
+    /* Four named sections, in the order a student studies in: what he reads,
+       then what he practises, then what he is examined on, then everything else.
+       One name per kind of thing, so a page never mixes two of them. */
+    var extrasBlock = assetGroup("other", ar ? "الملخصات والمراجعة" : "SUMMARIES & REVIEW") +
+      assetGroup("sections", ar ? "تدريبات السكاشن" : "SECTION PRACTICE") +
+      assetGroup("exams", ar ? "امتحانات وأسئلة" : "EXAMS & QUESTIONS") +
+      assetGroup("extra", ar ? "ملفات إضافية" : "EXTRA FILES");
     /* section questions can live as loose files with no section rows behind them;
        the empty-state line is only true when neither exists */
     var secFiles = (A.sections || []).length;
@@ -1611,7 +1612,6 @@
         : digits(L2.filter(function (l) { return isMarked(s.id, "L", l.n); }).length) + " of " + digits(L2.length) + (L2.length === 1 ? " lecture" : " lectures")) + '</b></div><div class="bar"><i style="width:' + pctOf(s) + '%"></i></div></div>' +
       (s.id === "discrete" ? mockCard(s, ar) : "") +
       subjTip(s, ar) +
-      pinnedBlock +
       '<div class="section-head"><h2>' + (ar ? "المحاضرات" : "LECTURES") + "</h2></div>" + lecBlock +
       (s.id === "os" ? '<a class="card bank-link" href="/study-hub/mnu/files/os/os-question-bank-6-8.html">' +
         '<span class="bl-k">' + (ar ? "بنك أسئلة الدكتور" : "THE DOCTOR'S QUESTION BANK") + "</span>" +
