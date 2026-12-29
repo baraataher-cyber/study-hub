@@ -351,3 +351,13 @@ ul.chk li.chk-live:active{background:var(--card2)}
 ul.chk li.chk-live.on::before{content:"☑";color:var(--green)}
 ul.chk li.chk-live.on{color:var(--ink2);text-decoration:line-through;text-decoration-color:var(--line)}
 ul.chk li.chk-live:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:6px}
+
+/* ---------- dark mode: solid chips need dark ink on the tan, not white ---------- */
+[data-theme="dark"] .tag,
+[data-theme="dark"] .pill,
+[data-theme="dark"] .chip,
+[data-theme="dark"] .badge{ color:#241A10!important }
+[data-theme="dark"] .tag{ color:var(--ink)!important }
+/* the back link must stay readable on the dark paper */
+[data-theme="dark"] a.hubback,
+[data-theme="dark"] .hubback{ color:var(--ink)!important; background:var(--card)!important; border-color:var(--line)!important }

@@ -113,7 +113,13 @@ cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15
 .cb .cp.ok{color:#A9DFB2;border-color:rgba(169,223,178,.5);background:rgba(169,223,178,.14)}
 .cb .cp.err{color:#F2B0B0;border-color:rgba(242,176,176,.5);background:rgba(242,176,176,.12)}
 @media (max-width:420px){.cb .cp{font-size:11px;min-width:54px;padding:4px 8px}}
-</style></head>
+</style>
+<style>
+/* the copy button was pale on pale in both themes */
+button.cp{color:#1F2A24!important;background:#E7EDE1!important;border:1px solid #C9D2BE!important}
+[data-theme="dark"] button.cp{color:#EDEADE!important;background:#2A3126!important;border-color:#3A4234!important}
+</style>
+</head>
 <body>
 <div class="wrap">
   <header class="hubbar">
