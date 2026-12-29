@@ -14666,8 +14666,6 @@ function viewPrac(){
   const ses = store.ses;
   main.innerHTML = `<div class="col">
     <div><h1 class="h">تدرّب</h1><p class="sub">اختار الأسئلة اللي عايزها من القوايم، وحلّها. الحل بيظهر تحت السؤال على طول.</p></div>
-    ${pickTile()}
-    ${ses && ses.ids && ses.i < ses.ids.length ? `<button type="button" class="tile" id="resume"><span class="ic" style="background:var(--accent-soft);color:var(--accent)">▶</span><span><b>كمّل من حيث وقفت</b><small>آخر مرة دوست «ابدأ» طلعلك ${ses.ids.length} سؤال (دول اللي كانوا مطابقين للفلاتر وقتها)، وخرجت عند السؤال ${ses.i+1}. حليت منهم ${ses.ids.filter(id=>(store.q[id]||{}).st).length}. دوس هنا ترجع لنفس السؤال.<br>${ses.desc?`الفلاتر وقتها: ${ses.desc.split("|").map(x=>`<bdi dir="rtl">${esc(x)}</bdi>`).join("، ")}`:"الفلاتر وقتها مش متسجّلة لأنك بدأتها قبل التحديث ده."}<br>عايز مجموعة تانية؟ غيّر الفلاتر تحت ودوس «ابدأ».</small></span></button>`:""}
     <p class="lbl pksec">أو كل الأسئلة: اختار بالفلاتر</p>
     <div class="card ftaps">
       ${tapRow("ch","الفصل",[["all","الكل"],["1","Ch1"],["2","Ch2"]])}
@@ -14685,6 +14683,8 @@ function viewPrac(){
       ${selBox("order","الترتيب",[["seq","بالترتيب"],["rnd","عشوائي"]])}
       ${selBox("mode","العرض",[["one","سؤال واحد في الصفحة"],["all","كل الأسئلة تحت بعض"]])}
     </div>
+    ${pickTile()}
+    ${ses && ses.ids && ses.i < ses.ids.length ? `<button type="button" class="tile" id="resume"><span class="ic" style="background:var(--accent-soft);color:var(--accent)">▶</span><span><b>كمّل من حيث وقفت</b><small>آخر مرة دوست «ابدأ» طلعلك ${ses.ids.length} سؤال (دول اللي كانوا مطابقين للفلاتر وقتها)، وخرجت عند السؤال ${ses.i+1}. حليت منهم ${ses.ids.filter(id=>(store.q[id]||{}).st).length}. دوس هنا ترجع لنفس السؤال.<br>${ses.desc?`الفلاتر وقتها: ${ses.desc.split("|").map(x=>`<bdi dir="rtl">${esc(x)}</bdi>`).join("، ")}`:"الفلاتر وقتها مش متسجّلة لأنك بدأتها قبل التحديث ده."}<br>عايز مجموعة تانية؟ غيّر الفلاتر تحت ودوس «ابدأ».</small></span></button>`:""}
     <div class="card count"><div><div class="big">${list.length}</div><span class="muted">سؤال مطابق · حليت منهم ${done}</span></div>
       ${Object.keys(F0).some(k=>FS[k]!==F0[k]&&k!=="mode"&&k!=="order")?`<button type="button" class="btn" id="reset" style="min-height:44px">رجّع الكل</button>`:""}</div>
     ${FS.topic!=="all" ? (()=>{ const tq = QS.filter(q=>inCh(q) && q.topic===FS.topic), c = freq(tq);
