@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600&family=Alexandria:wght@400..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css?v=267">
 <link rel="stylesheet" href="ideas.css?v=6">
-<link rel="stylesheet" href="owner.css?v=14">
+<link rel="stylesheet" href="owner.css?v=15">
 <link rel="stylesheet" href="copyright.css?v=2">
 <script>
 /* the same theme as the hub, before first paint */
@@ -66,12 +66,15 @@ try {
           <input id="search" type="search" dir="auto" autocomplete="off" aria-label="ابحث بالاسم أو الإيميل" placeholder="ابحث بالاسم أو الإيميل">
         </div>
         <button class="ow-btn" id="refresh" type="button">تحديث</button>
+        <button class="ow-btn" id="export" type="button">نسخ القائمة</button>
         <button class="ow-btn ow-approve-all" id="approveAll" type="button" hidden>موافقة على الكل</button>
       </div>
       <div class="ow-controls">
-        <div class="ow-filters" role="group" aria-label="تصفية الطلاب">
-          <button class="ow-chip" type="button" id="all" aria-pressed="true">الكل</button>
-          <button class="ow-chip" type="button" id="latest" aria-pressed="false">الأحدث</button>
+        <div class="ow-filters ow-health" role="group" aria-label="تصفية الطلاب">
+          <button class="ow-chip" type="button" id="all" aria-pressed="true">الكل <span class="ow-chip-n" id="allN">0</span></button>
+          <button class="ow-chip" type="button" id="latest" aria-pressed="false">جديد <span class="ow-chip-n" id="latestN">0</span></button>
+          <button class="ow-chip" type="button" id="fActive" aria-pressed="false">نشط <span class="ow-chip-n" id="fActiveN">0</span></button>
+          <button class="ow-chip" type="button" id="fAway" aria-pressed="false">غايب <span class="ow-chip-n" id="fAwayN">0</span></button>
         </div>
         <select id="sort" aria-label="ترتيب الطلاب">
           <option value="joined">حسب الانضمام</option>
@@ -145,7 +148,7 @@ try {
 <script src="firebase-config.js?v=26"></script>
 <script src="auth.js?v=57"></script>
 <script src="mark.js?v=1"></script>
-<script src="owner.js?v=21"></script>
+<script src="owner.js?v=23"></script>
 <script src="notice.js?v=4" defer></script>
 <script src="/study-hub/mnu/popupkeys.js?v=1"></script>
 </body>

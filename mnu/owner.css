@@ -284,3 +284,13 @@ html[data-theme="dark"] .owner-page .ow-badge{background:rgba(255,255,255,.08)}
   html[data-theme="dark"] .owner-page{--ow-blur:blur(14px) saturate(1.18)}
   .owner-page .ow-row,.owner-page .ow-dialog,.owner-page .ow-gate{backdrop-filter:var(--ow-blur);-webkit-backdrop-filter:var(--ow-blur)}
 }
+
+/* ---------- the health strip ----------
+   Counts that filter the list: the number is the control, so a glance and a tap are
+   the same gesture. */
+.owner-page .ow-health{flex-wrap:wrap;gap:6px}
+.owner-page .ow-health .ow-chip{display:inline-flex;align-items:center;gap:6px;padding-inline:12px 10px}
+.owner-page .ow-chip-n{font-size:11px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;background:rgba(255,255,255,.55);border-radius:999px;padding:1px 6px}
+html[data-theme="dark"] .owner-page .ow-chip-n{background:rgba(255,255,255,.09)}
+.owner-page .ow-chip[aria-pressed="true"] .ow-chip-n{color:var(--green);background:rgba(255,255,255,.75)}
+html[data-theme="dark"] .owner-page .ow-chip[aria-pressed="true"] .ow-chip-n{color:var(--green);background:rgba(255,255,255,.12)}

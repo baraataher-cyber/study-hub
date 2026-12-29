@@ -148,8 +148,18 @@
     const now = fetchedAt || Date.now();
     const q = normalize(el('search').value).split(' ').filter(Boolean);
     const key = el('sort').value;
+    /* the strip is the health of the class: the same numbers, and each one filters
+       the list, so a count is never just a count */
+    const health = {
+      all: rows.length,
+      latest: rows.filter(r => isRecent(r, now)).length,
+      active: rows.filter(r => r.seen !== null && r.seen >= now - week).length,
+      away: rows.filter(r => r.seen === null || r.seen < now - week).length
+    };
     let matches = rows.filter(r => {
       if (filter === 'latest' && !isRecent(r, now)) return false;
+      if (filter === 'active' && !(r.seen !== null && r.seen >= now - week)) return false;
+      if (filter === 'away' && !(r.seen === null || r.seen < now - week)) return false;
       const searchText = normalize([r.ar,r.en,r.name,r.email].join(' '));
       return q.every(part => searchText.includes(part));
     });
@@ -159,8 +169,12 @@
       const k = key === 'seen' ? 'seen' : 'joined';
       return (b[k] ?? -Infinity) - (a[k] ?? -Infinity) || (b.joined ?? -Infinity) - (a.joined ?? -Infinity) || label(a).localeCompare(label(b),'ar-EG');
     });
-    el('all').setAttribute('aria-pressed', String(filter === 'all'));
-    el('latest').setAttribute('aria-pressed', String(filter === 'latest'));
+    [['all','all'],['latest','latest'],['fActive','active'],['fAway','away']].forEach(([id, key]) => {
+      const chip = el(id);
+      if (chip) chip.setAttribute('aria-pressed', String(filter === key));
+      const n = el(id + 'N');
+      if (n) n.textContent = fetchedAt ? number.format(health[key]) : '0';
+    });
     const fresh = fetchedAt ? rows.filter(r => isRecent(r, now)).length : null;
     /* a profile read that failed leaves no rows to show: say it here too, because
        this is the line he reads first */
@@ -412,8 +426,49 @@
     } finally { deleting = false; setDeleteState(); }
   };
   el('search').oninput = render; el('sort').onchange = render;
+  /* ---------- the cohort, out of the page ----------
+     The same rows he is looking at, with the filter and the search applied, as one
+     table he can paste into a sheet. Arabic first so Excel reads it right. */
+  function cohortText() {
+    const now = Date.now();
+    const q = normalize(el('search').value || '').split(/\s+/).filter(Boolean);
+    let list = rows.filter(r => {
+      if (filter === 'latest' && !isRecent(r, now)) return false;
+      if (filter === 'active' && !(r.seen !== null && r.seen >= now - week)) return false;
+      if (filter === 'away' && !(r.seen === null || r.seen < now - week)) return false;
+      const t = normalize([r.ar,r.en,r.name,r.email].join(' '));
+      return q.every(part => t.includes(part));
+    });
+    list = list.slice().sort((a,b) => (b.xp ?? 0) - (a.xp ?? 0));
+    const head = ['الاسم بالعربي','الاسم بالإنجليزي','البريد','المستوى','النقاط','تاريخ الانضمام','آخر ظهور'];
+    const cell = v => '"' + String(v == null ? '' : v).replace(/"/g,'""') + '"';
+    const day = ms => ms ? clock.format(new Date(ms)) : '';
+    const lines = [head.map(cell).join(',')];
+    list.forEach(r => {
+      const xp = xpOf(r);
+      lines.push([r.ar || '', r.en || '', r.email || '', xp.level, xp.xp, day(r.joined), day(r.seen)].map(cell).join(','));
+    });
+    return '\ufeff' + lines.join('\r\n');
+  }
+  el('export').onclick = async function () {
+    const csv = cohortText();
+    let ok = false;
+    try { await navigator.clipboard.writeText(csv); ok = true; } catch (e) {}
+    if (!ok) {
+      try {
+        const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+        const a = document.createElement('a'); a.href = url; a.download = 'students.csv';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        ok = true;
+      } catch (e2) {}
+    }
+    notice(ok ? 'اتنسخت قائمة الطلاب الظاهرة دلوقتي.' : 'ما قدرناش ننسخ القائمة. جرّب تاني.', !ok);
+  };
   el('all').onclick = () => { filter = 'all'; render(); };
   el('latest').onclick = () => { filter = 'latest'; render(); };
+  el('fActive').onclick = () => { filter = filter === 'active' ? 'all' : 'active'; render(); };
+  el('fAway').onclick = () => { filter = filter === 'away' ? 'all' : 'away'; render(); };
   el('refresh').onclick = () => { notice(''); refresh(); };
   el('signIn').onclick = () => { if (auth()) auth().open(); };
   const gateAgain = el('gateReload');
