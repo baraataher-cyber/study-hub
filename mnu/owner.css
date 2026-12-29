@@ -332,13 +332,8 @@ html[data-theme="dark"] .owner-page .ow-row-name{font-weight:600}
    cheaper. contain-intrinsic-size keeps the scrollbar and the page height right. */
 #students li{content-visibility:auto;contain-intrinsic-size:auto 96px}
 
-/* The theme circle snapshots the whole page twice. The mesh gradient and the
-   glass blurs are the expensive part of that snapshot, so they step out for the
-   450ms the circle runs and come straight back when it ends. */
-html.mnu-flip .owner-page{background-image:none!important}
-html.mnu-flip .owner-page .ow-band,
-html.mnu-flip .owner-page .ow-row,
-html.mnu-flip .owner-page .ow-card,
-html.mnu-flip .owner-page .ow-idea,
-html.mnu-flip .owner-page .ow-gate,
-html.mnu-flip .owner-page .ow-dialog{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* The theme button is the same icon button the student pages carry: the same 44px
+   square, the same card fill, the same hairline border and the same 12px radius,
+   so the band does not read heavier than the hub's own header at 390. */
+.owner-page .ow-theme{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink2);font-size:16px;line-height:1}
+.owner-page .ow-theme:hover{background:var(--card3);color:var(--ink)}

@@ -5,6 +5,8 @@
   const ownerUid = () => { const a = auth(); return a && a.isOwner() && a.user() ? a.user().uid : null; };
   const number = { format: n => String(n) };
   const clock = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { dateStyle:'medium', timeStyle:'short', timeZone:'Africa/Cairo' });
+  /* the header line has to stay on one line at 390, so it carries the time only */
+  const clockTime = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { timeStyle:'short', timeZone:'Africa/Cairo' });
   const week = 7 * 24 * 60 * 60 * 1000;
   const LEVELS = [0, 80, 200, 380, 620, 920, 1280, 1700, 2180, 2720];
   let uid = null, rows = [], xpById = {}, fetchedAt = null, serial = 0, loading = false, filter = 'all';
@@ -180,7 +182,7 @@
     if (window.MNU_PROFILE_ERR && !fetchedAt) notice("مش قادرين نقرا بيانات حسابك دلوقتي. حدّث الصفحة، ولو المشكلة فضلت محتاجة نظرة.", true);
     text('meta', fetchedAt
       ? number.format(rows.length) + ' حساب · ' + number.format(fresh) + ' جداد في آخر 7 أيام'
-        + ' · آخر تحديث ' + clock.format(fetchedAt)
+        + ' · آخر تحديث ' + clockTime.format(fetchedAt)
       : (loading ? 'بنحمّل البيانات…' : 'لسه البيانات ما اتحمّلتش'));
     text('tabStudentsN', fetchedAt ? number.format(rows.length) : '');
     const list = el('students');
