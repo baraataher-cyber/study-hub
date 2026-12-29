@@ -53,9 +53,8 @@
     return { xp: v ? v.xp : 0, level: levelOf(v ? v.xp : 0), known: !!v };
   }
   function stateOf(row, asOf) {
-    /* an account that has not been let in yet reads as waiting, not as new:
-       that is the thing he has to act on */
-    if (!row.ok) return { t:'مستني موافقة', cls:'is-warn' };
+    /* there is no approval step: an account works the moment it is created, so
+       the row reads by what the student is doing, not by a pending flag */
     if (!(row.ar || row.en || row.name)) return { t:'من غير اسم', cls:'is-warn' };
     if (isRecent(row, asOf)) return { t:'جديد', cls:'is-new' };
     if (row.seen !== null && row.seen >= asOf - week) return { t:'نشط', cls:'' };
@@ -179,18 +178,10 @@
     /* a profile read that failed leaves no rows to show: say it here too, because
        this is the line he reads first */
     if (window.MNU_PROFILE_ERR && !fetchedAt) notice("مش قادرين نقرا بيانات حسابك دلوقتي. حدّث الصفحة، ولو المشكلة فضلت محتاجة نظرة.", true);
-    const waiting = fetchedAt ? rows.filter(r => !r.ok).length : 0;
     text('meta', fetchedAt
       ? number.format(rows.length) + ' حساب · ' + number.format(fresh) + ' جداد في آخر 7 أيام'
-        + (waiting ? ' · ' + number.format(waiting) + ' مستنيين موافقة' : '')
         + ' · آخر تحديث ' + clock.format(fetchedAt)
       : (loading ? 'بنحمّل البيانات…' : 'لسه البيانات ما اتحمّلتش'));
-    const bulk = el('approveAll');
-    if (bulk) {
-      bulk.hidden = !waiting;
-      bulk.textContent = 'موافقة على الكل (' + number.format(waiting) + ')';
-      bulk.disabled = !!approving;
-    }
     text('tabStudentsN', fetchedAt ? number.format(rows.length) : '');
     const list = el('students');
     list.replaceChildren(...matches.map(r => {
@@ -370,70 +361,6 @@
     el('confirmWord').readOnly = deleting; el('cancelDelete').disabled = deleting;
     el('confirmForm').setAttribute('aria-busy', String(deleting));
   }
-  /* ---------- letting an account in ----------
-     A new signup lands with no ok flag. The rules refuse the board and the XP
-     record to an account without it, so nothing on the site is exposed to an
-     account the owner has not looked at. One tap here sets the flag; the bulk
-     button clears the backlog of accounts that signed up before this existed. */
-  function paintApprove(row) {
-    const st = el('approveState'), btn = el('approve');
-    if (!st || !btn) return;
-    if (row.ok) {
-      st.textContent = 'الحساب مفعّل: بيشوف اللوحة وبيجمع نقاط.';
-      btn.textContent = 'إيقاف الحساب';
-      btn.classList.add('ow-approve-off');
-    } else {
-      st.textContent = 'الحساب مستني موافقتك: مش بيشوف اللوحة ولا بيجمع نقاط، وتقدّمه على جهازه لسه محفوظ.';
-      btn.textContent = 'موافقة على الحساب';
-      btn.classList.remove('ow-approve-off');
-    }
-    btn.disabled = approving;
-  }
-  async function setApproved(row, ok) {
-    if (!row || !uid || uid !== ownerUid() || approving) return;
-    approving = true; paintApprove(row); render();
-    try {
-      const {api,db} = await useStore();
-      if (uid !== ownerUid()) return;
-      await api.updateDoc(api.doc(db,'mnuUsers',row.id), { ok: !!ok });
-      row.ok = !!ok;
-      if (picked === row) paintApprove(row);
-      notice(ok ? 'الحساب اتفعّل.' : 'الحساب اتوقف: مش هيشوف اللوحة ولا هيجمع نقاط.');
-    } catch (_) {
-      notice('ما قدرناش نحدّث الحساب. جرّب تاني.', true);
-    } finally {
-      approving = false;
-      if (picked === row) paintApprove(row);
-      render();
-    }
-  }
-  async function approveAll() {
-    const waiting = rows.filter(r => !r.ok);
-    if (!waiting.length || approving || !uid || uid !== ownerUid()) return;
-    approving = true; render();
-    try {
-      const {api,db} = await useStore();
-      if (uid !== ownerUid()) return;
-      for (let i = 0; i < waiting.length; i += 400) {
-        const batch = api.writeBatch(db);
-        waiting.slice(i, i + 400).forEach(r => batch.update(api.doc(db,'mnuUsers',r.id), { ok:true }));
-        await batch.commit();
-      }
-      waiting.forEach(r => { r.ok = true; });
-      notice('اتفعّل ' + number.format(waiting.length) + ' حساب.');
-    } catch (_) {
-      notice('ما قدرناش نفعّل كل الحسابات. جرّب تاني.', true);
-      refresh();
-    } finally {
-      approving = false;
-      if (picked) paintApprove(picked);
-      render();
-    }
-  }
-  /* the bulk control is the only one left, and it asks first */
-  el('approveAll').onclick = function () { if (!el('approveAll').disabled) el('confirmApprove').showModal(); };
-  el('cancelApprove').onclick = function () { el('confirmApprove').close(); };
-  el('confirmApproveBtn').onclick = function () { el('confirmApprove').close(); approveAll(); };
 
   el('delete').onclick = function () {
     if (!picked || !uid || uid !== ownerUid() || deleting) return;

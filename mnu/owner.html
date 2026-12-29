@@ -67,7 +67,6 @@ try {
         </div>
         <button class="ow-btn" id="refresh" type="button">تحديث</button>
         <button class="ow-btn" id="export" type="button">نسخ القائمة</button>
-        <button class="ow-btn ow-approve-all" id="approveAll" type="button" hidden>موافقة على الكل</button>
       </div>
       <div class="ow-controls">
         <div class="ow-filters ow-health" role="group" aria-label="تصفية الطلاب">
@@ -120,15 +119,6 @@ try {
   <div class="ow-delete-area"><button type="button" id="delete" class="ow-btn ow-danger-outline">حذف بيانات الطالب</button></div>
 </dialog>
 
-<dialog id="confirmApprove" class="ow-dialog ow-confirm" aria-labelledby="approveTitle" aria-describedby="approveHelp">
-  <div class="ow-confirm-icon ow-confirm-ok" aria-hidden="true">✓</div>
-  <h2 id="approveTitle">تفعيل الحسابات القديمة</h2>
-  <p id="approveHelp">ده بيمسح علامة الانتظار من الحسابات اللي اتسجلت قبل ما الموافقة تتشال. الحسابات كلها شغالة أصلاً، والزرار ده تنضيف مش شرط.</p>
-  <div class="ow-confirm-actions">
-    <button type="button" id="cancelApprove" class="ow-btn" autofocus>إلغاء</button>
-    <button type="button" id="confirmApproveBtn" class="ow-btn ow-solid">فعّل الكل</button>
-  </div>
-</dialog>
 
 <dialog id="confirm" class="ow-dialog ow-confirm" aria-labelledby="confirmTitle" aria-describedby="confirmHelp">
   <div class="ow-confirm-icon" aria-hidden="true">!</div>
@@ -150,7 +140,7 @@ try {
 <script src="theme.js?v=1"></script>
 <script src="auth.js?v=57"></script>
 <script src="mark.js?v=1"></script>
-<script src="owner.js?v=29"></script>
+<script src="owner.js?v=30"></script>
 <script src="notice.js?v=4" defer></script>
 <script src="/study-hub/mnu/popupkeys.js?v=1"></script>
 </body>
