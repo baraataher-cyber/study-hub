@@ -298,6 +298,17 @@
       '#mnuChrome .mnu-chrome-back{max-width:1100px;margin:0 auto;padding:0 16px 8px}',
       '#mnuChrome .mnu-chrome-back a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:inherit;opacity:.85;text-decoration:none;font:600 13px/1.4 inherit}',
       '#mnuChrome .mnu-chrome-back a:hover{opacity:1}',
+      '#mnuChrome [data-mnu-face]{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;flex:0 0 auto}',
+      '#mnuChrome .mnu-face{display:block;width:36px;height:36px;object-fit:contain}',
+      '#mnuChrome .mnu-chrome-inline-back{display:none;align-items:center;gap:8px;min-height:44px;color:inherit;opacity:.85;text-decoration:none;font:600 13px/1.4 inherit;flex:1 1 auto;justify-content:flex-start}',
+      '@media (max-width:520px){',
+      '#mnuChrome .mnu-chrome-in{padding:8px 16px;gap:8px}',
+      '#mnuChrome .mnu-chrome-name{font-size:16px}',
+      '#mnuChrome [data-mnu-face],#mnuChrome .mnu-face{width:24px;height:24px}',
+      '#mnuChrome .mnu-chrome-brand{min-height:44px;gap:8px}',
+      '#mnuChrome .mnu-chrome-back{display:none}',
+      '#mnuChrome .mnu-chrome-inline-back{display:inline-flex}',
+      '}',
       'html[data-mnu-chrome] a.back,html[data-mnu-chrome] a.hubback,html[data-mnu-chrome] .hubbar,',
       'html[data-mnu-chrome] .hubtop,html[data-mnu-chrome] .topbar,html[data-mnu-chrome] #mnuBackChip{display:none!important}',
       'html[data-mnu-chrome="replace"] header:not(#mnuChrome){display:none!important}',
@@ -311,6 +322,7 @@
       '<a class="mnu-chrome-brand" href="' + chromeHub() + '">' +
         '<span class="mnu-face-slot" data-mnu-face="presence" aria-hidden="true"></span>' +
         '<span class="mnu-chrome-name">دافور</span></a>' +
+      '<a class="mnu-chrome-inline-back" data-mnu-back href="' + chromeBack() + '">→ ' + subject + '</a>' +
       '<div class="mnu-chrome-tools">' +
         '<button type="button" class="mnu-chrome-btn" data-mnu-chrome-theme aria-label="' +
           (en ? "Dark mode" : "الوضع الليلي") + '">☾</button>' +
@@ -332,4 +344,5 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountChrome); else mountChrome();
   window.MNU_FACE = { set: setFace, mount: mountFaces, states: Object.keys(FACES), say: function (st, txt) { setFace(st, txt); } };
   window.MNU_THEME = { flip: flip, flipLayer: flipLayer, watch: watch, origin: origin };
+  window.MNU_CHROME = { mount: mountChrome };
 })();
