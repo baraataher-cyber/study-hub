@@ -1346,13 +1346,16 @@
   /* The schedule is built once per language. It used to be built once for good, so a
      page painted in Arabic stayed Arabic after the toggle - it now keeps one node per
      language and hands back the one the current language asks for. */
-  var examsNode = null, examsNodeLang = "";
+  var examsNode = null, examsNodeLang = "", examsNodeTab = "";
   function examsFor() {
-    if (!examsNode || examsNodeLang !== st.lang) {
+    /* the cache key is language AND tab: keyed by language alone, switching to
+       «النهائي» re-used the prebuilt practical list and the finals never showed. */
+    if (!examsNode || examsNodeLang !== st.lang || examsNodeTab !== st.tab) {
       examsNode = document.createElement("div");
       examsNode.className = "exams-page";
       examsNode.innerHTML = viewExams();
       examsNodeLang = st.lang;
+      examsNodeTab = st.tab;
     }
     return examsNode;
   }
@@ -1362,8 +1365,8 @@
   function prebuildExams() {
     if (examsNode) return;
     var run = function () {
-      if (examsNode && examsNodeLang === st.lang) return;
-      try { examsNode = document.createElement("div"); examsNode.className = "exams-page"; examsNode.innerHTML = viewExams(); examsNodeLang = st.lang; } catch (e) { examsNode = null; }
+      if (examsNode && examsNodeLang === st.lang && examsNodeTab === st.tab) return;
+      try { examsNode = document.createElement("div"); examsNode.className = "exams-page"; examsNode.innerHTML = viewExams(); examsNodeLang = st.lang; examsNodeTab = st.tab; } catch (e) { examsNode = null; }
     };
     if (window.requestIdleCallback) window.requestIdleCallback(run, { timeout: 2500 });
     else setTimeout(run, 1200);
