@@ -9,33 +9,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../hub-palette.css?v=1">
 <style>
 /* Discrete Questions v2. Same identity as the Ch2 study file (navy + gold, STIX math). One column, everything stacked,
    colour = meaning: framed = from the question, yellow = key part, green underline = result, violet = rule, red = trap/wrong. */
-:root{
-  /* the hub's own palette: cream paper, deep green, tan. Nothing outside these. */
-  --bg:#FFFFFF;--surface:#FFFFFF;--sunk:#E9EDE3;--ink:#1F2A24;--muted:#4A5A50;--faint:#54655B;--line:#C9D2BE;
-  --accent:#3B5B4B;--accent-ink:#2E4A3C;--accent-soft:#E2EAD9;--gold:#8A5C27;--gold-soft:#E7D6BC;
-  --teal:var(--green2);--teal-soft:var(--gsoft);--vio:var(--warn);--vio-soft:var(--tan-soft);--org:#8A5C27;--org-soft:var(--tan-soft);
-  --ar:#41544A;--mem-bg:#E7D6BC;--mem-ink:var(--warn);
-  --saw:#E2EAD9;--saw-ink:#2E4A3C;--did:var(--tan-soft);--did-ink:var(--warn);
-  --ok:var(--green2);--ok-soft:var(--gsoft);--bad:#A6382F;--bad-soft:var(--inset);--warn:#8A5E22;--warn-soft:var(--tan-soft);
-  --paper:#FFFFFF;--paper-ink:#1F2A24;--paper-line:var(--tan-fill);--reason:#3B5B4B;
-  --c1:#3B5B4B;--c1s:#E2EAD9;--c2:var(--green2);--c2s:var(--gsoft);--c3:#8A5C27;--c3s:#E7D6BC;--c4:var(--warn);--c4s:var(--tan-soft);--c5:#54655B;--c5s:#E9EDE3;
-  --f-ar:"Alexandria","Segoe UI",Tahoma,sans-serif;--f-en:"DM Sans","Segoe UI",system-ui,sans-serif;
-  --f-m:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --r:16px;--r-s:10px;--col:760px;
-}
-:root[data-theme="dark"]{
-  --bg:var(--green2);--surface:var(--green2);--sunk:var(--green2);--ink:var(--tan-soft);--muted:var(--gline);--faint:var(--gline);--line:var(--ink);
-  --accent:var(--green);--accent-ink:var(--green);--accent-soft:var(--green2);--gold:var(--tan);--gold-soft:var(--warn);
-  --teal:var(--green);--teal-soft:var(--green2);--vio:var(--tan);--vio-soft:var(--warn);--org:var(--tan);--org-soft:var(--warn);
-  --ar:var(--line);--mem-bg:var(--warn);--mem-ink:var(--tan-fill);
-  --saw:var(--green2);--saw-ink:var(--green);--did:var(--warn);--did-ink:var(--tan-fill);
-  --ok:var(--green);--ok-soft:var(--green2);--bad:var(--tan-soft);--bad-soft:var(--bad);--warn:var(--tan-fill);--warn-soft:var(--warn);
-  --paper:var(--green2);--paper-ink:var(--tan-soft);--paper-line:var(--ink);--reason:var(--green);
-  --c1:var(--green);--c1s:var(--green2);--c2:var(--green);--c2s:var(--green2);--c3:var(--tan);--c3s:var(--warn);--c4:var(--tan);--c4s:var(--warn);--c5:var(--gline);--c5s:var(--green2);
-  color-scheme:dark}
+:root{/* the hub's own palette: cream paper, deep green, tan. Nothing outside these. */
+  --bg:#FFFFFF;--vio:var(--warn);--vio-soft:var(--tan-soft);--org:#8A5C27;--org-soft:var(--tan-soft);--ar:#41544A;--mem-bg:#E7D6BC;--mem-ink:var(--warn);--saw:#E2EAD9;--saw-ink:#2E4A3C;--did:var(--tan-soft);--did-ink:var(--warn);--ok:var(--green2);--ok-soft:var(--gsoft);--warn-soft:var(--tan-soft);--paper-ink:#1F2A24;--paper-line:var(--tan-fill);--reason:#3B5B4B;--c1:#3B5B4B;--c1s:#E2EAD9;--c2:var(--green2);--c2s:var(--gsoft);--c3:#8A5C27;--c3s:#E7D6BC;--c4:var(--warn);--c4s:var(--tan-soft);--c5:#54655B;--c5s:#E9EDE3;--f-ar:"Alexandria","Segoe UI",Tahoma,sans-serif;--f-en:"DM Sans","Segoe UI",system-ui,sans-serif;--f-m:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--r:16px;--r-s:10px;--col:760px}
+:root[data-theme="dark"]{--vio:var(--tan);--vio-soft:var(--warn);--org:var(--tan);--org-soft:var(--warn);--ar:var(--line);--mem-bg:var(--warn);--mem-ink:var(--tan-fill);--saw:var(--green2);--saw-ink:var(--green);--did:var(--warn);--did-ink:var(--tan-fill);--ok:var(--green);--ok-soft:var(--green2);--warn-soft:var(--warn);--paper-ink:var(--tan-soft);--paper-line:var(--ink);--reason:var(--green);--c1:var(--green);--c1s:var(--green2);--c2:var(--green);--c2s:var(--green2);--c3:var(--tan);--c3s:var(--warn);--c4:var(--tan);--c4s:var(--warn);--c5:var(--gline);--c5s:var(--green2);color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
@@ -853,8 +833,7 @@ main.wrap,.wrap{max-width:896px!important;margin:0 auto!important;padding-left:1
 <style>
 /* the hub sheet loads after this page's own tokens and repaints the page cream in
    dark mode, which left cream behind dark cards. These win by coming last. */
-:root[data-theme="dark"]{--paper:var(--green2);--bg:var(--green2);--card:var(--green2);--surface:var(--green2);
-  --inset:var(--green2);--sunk:var(--green2);--line:var(--ink);--ink:var(--tan-soft);--ink2:var(--line);--muted:var(--gline);--faint:var(--gline)}
+:root
 :root[data-theme="dark"] body{background:var(--green2);color:var(--tan-soft)}
 </style>
 <body>

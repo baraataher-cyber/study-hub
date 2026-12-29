@@ -1,0 +1,34 @@
+/* hub-palette.css — the one place the hub's colours are defined.
+   Every page that draws surfaces or text loads this and nothing of its own:
+   light is white paper + deep green ink, dark is #141812 + warm off-white.
+   Values match mnu/app.css so a page, a sheet and the hub all agree. */
+
+:root{
+  --paper:#FFFFFF; --card:#FFFFFF; --card2:#F4F6F1; --inset:#E2EAD9;
+  --line:#C3D0BA; --line2:#C3D0BA;
+  --ink:#1F2A24; --ink2:#41544A; --muted:#41544A; --faint:#54655B;
+  --accent:#3B5B4B; --accent-ink:#2E4A3C; --accent-soft:#E2EAD9;
+  --green:#3B5B4B; --green2:#2E4A3C; --gsoft:#E2EAD9; --gline:#C3D0BA;
+  --tan:#8A5C27; --tan-soft:#E7D6BC; --tan-fill:#C8A878; --gold:#6F4A1C; --gold-soft:#E7D6BC;
+  --teal:#2E6B5E; --teal-soft:#E2EAD9;
+  --warn:#8A5E22; --bad:#A6382F; --bad-soft:#E2EAD9;
+  --bg:#FFFFFF; --surface:#FFFFFF; --sunk:#E9EDE3;
+  color-scheme:light;
+  background:var(--paper);
+}
+
+html[data-theme="dark"]{
+  --paper:#141812; --card:#1B211C; --card2:#1B211C; --inset:#22302A;
+  --line:#33443B; --line2:#33443B;
+  --ink:#EDE8DE; --ink2:#C6CFC6; --muted:#A9B5AA; --faint:#A9B5AA;
+  --accent:#8FC0A0; --accent-ink:#8FC0A0; --accent-soft:#22302A;
+  --green:#8FC0A0; --green2:#22302A; --gsoft:#22302A; --gline:#33443B;
+  --tan:#D9A96B; --tan-soft:#2B2418; --tan-fill:#D9A96B; --gold:#D9A96B; --gold-soft:#2B2418;
+  --teal:#8FC0A0; --teal-soft:#22302A;
+  --warn:#D9BE93; --bad:#E8A0A4; --bad-soft:#22302A;
+  --bg:#141812; --surface:#1B211C; --sunk:#22302A;
+  color-scheme:dark;
+  background:var(--paper);
+}
+
+html{background:var(--paper);color:var(--ink)}
