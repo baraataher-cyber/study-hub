@@ -794,6 +794,14 @@
     notifySeats();
     try { if (typeof window.MNU_RESET_LOCAL_KEEP_UI === "function") window.MNU_RESET_LOCAL_KEEP_UI(); } catch (e) {}
     paint();
+    /* The next person at this device starts from an empty form: the previous account's
+       email, password and the two name fields used to stay in the boxes after a
+       sign-out, and the form reopened on whichever tab it was left on. */
+    try {
+      ["mnuEmail", "mnuPass", "mnuPass2", "mnuName", "mnuNameAr", "mnuNameEn"].forEach(function (k) { var el2 = $(k); if (el2) el2.value = ""; });
+      if ($("mnuNames")) $("mnuNames").className = "mnu-names mnu-hide";
+      setMode("in");
+    } catch (e) {}
     close();
   }
 

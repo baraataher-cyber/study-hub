@@ -251,6 +251,15 @@
     var c = contentOf(s);
     return { l: c.lectures.length, sec: c.sections.length };
   }
+  /* The files a subject page really lists. The tick list counts curriculum rows, but the
+     page also lists the subject's asset files, and for Discrete the section questions
+     live only there - counting rows alone answered "0 section files" while the page
+     showed three. The tick denominator stays the curriculum; this is the file count. */
+  function fileCount(s) {
+    var k = counts(s);
+    var A = (typeof SUBJ_ASSETS !== "undefined" && SUBJ_ASSETS[s.id]) || {};
+    return { l: k.l, sec: Math.max(k.sec, (A.sections || []).length), tick: k.l + k.sec };
+  }
   /* progress = only what he ticked himself, over the real number of files */
   function markKey(sid, kind, n) { return sid + "|" + kind + "|" + n; }
   /* one subject id for progress: the app counts with its own ids, and older pages wrote
@@ -1157,15 +1166,27 @@
       }).join("") + "</ul></div>";
   }
 
-  var examsNode = null;
+  /* The schedule is built once per language. It used to be built once for good, so a
+     page painted in Arabic stayed Arabic after the toggle - it now keeps one node per
+     language and hands back the one the current language asks for. */
+  var examsNode = null, examsNodeLang = "";
+  function examsFor() {
+    if (!examsNode || examsNodeLang !== st.lang) {
+      examsNode = document.createElement("div");
+      examsNode.className = "exams-page";
+      examsNode.innerHTML = viewExams();
+      examsNodeLang = st.lang;
+    }
+    return examsNode;
+  }
   /* the schedule is the heaviest list on the site, and building it is what made the
      first entry into it stutter. It is built once, in an idle slice after the home
      page has painted, so the first visit to it finds the node already there. */
   function prebuildExams() {
     if (examsNode) return;
     var run = function () {
-      if (examsNode) return;
-      try { examsNode = document.createElement("div"); examsNode.className = "exams-page"; examsNode.innerHTML = viewExams(); } catch (e) { examsNode = null; }
+      if (examsNode && examsNodeLang === st.lang) return;
+      try { examsNode = document.createElement("div"); examsNode.className = "exams-page"; examsNode.innerHTML = viewExams(); examsNodeLang = st.lang; } catch (e) { examsNode = null; }
     };
     if (window.requestIdleCallback) window.requestIdleCallback(run, { timeout: 2500 });
     else setTimeout(run, 1200);
@@ -2288,7 +2309,7 @@
       return { t: (ar ? "الجدول كله من بيانات الموقع:\n" : "The full schedule from your hub data:\n") + lines2, acts: [openExams] };
     }
     if (subj && has("lecture", "محاضر", "section", "سكشن", "سكاشن", "ملف", "files", "كام", "how many", "count")) {
-      var c = contentOf(subj), n2 = counts(subj);
+      var c = contentOf(subj), n2 = fileCount(subj);
       var t2 = T(subj.name) + ": " + n2.l + T2({ en: n2.l === 1 ? " lecture" : " lectures", ar: " " + countWord(n2.l, "lec", true) }) + " · " + n2.sec + T2({ en: n2.sec === 1 ? " section" : " sections", ar: " " + countWord(n2.sec, "sec", true) });
       if (!n2.sec) t2 += "\n" + T2({ en: "No section files for this subject on the hub yet.", ar: "مفيش ملفات سكشن للمادة دي على الموقع لحد دلوقتي." });
       return { t: t2, acts: [{ label: T2({ en: "Open " + T(subj.name), ar: "افتح " + T(subj.name) }), route: "subject/" + subj.id }] };
@@ -2318,7 +2339,7 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
     });
     lines.push("Subjects, real file counts from his own hub:");
     D.subjects.forEach(function (s2) {
-      var k = counts(s2), tot = k.l + k.sec;
+      var k = fileCount(s2), tot = k.tick;
       lines.push("- " + T(s2.name) + ": " + k.l + " lecture files, " + k.sec + " section files, ticked " + doneOf(s2) + "/" + tot);
     });
     lines.push("Pages on the site: Home, Exam schedule (with seating-list search), Coding lab (real compiler runs), six subject pages with PDFs and summaries.");
@@ -2456,8 +2477,8 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
       if (err && err.code === "need_signin") {
         var arn = L() === "ar";
         chatSay("a", {
-          en: "The assistant needs you signed in. Sign in with Google from the account button, then ask again. The rest of the hub works without an account.",
-          ar: "المساعد عايزك تكون مسجل دخول. سجّل دخول بجوجل من زرار الحساب فوق وارجع اسأل. باقي الموقع شغال من غير حساب."
+          en: "The assistant needs you signed in. Open the account button and sign in with your email and password, or with Google; on a phone the account button is inside the menu. Then ask again. The rest of the hub works without an account.",
+          ar: "المساعد عايزك تكون مسجل دخول. افتح زرار الحساب وسجّل دخول بإيميلك وكلمة السر، أو بجوجل، وعلى الموبايل زرار الحساب جوه القائمة. وارجع اسأل. باقي الموقع شغال من غير حساب."
         });
         var lf = localFallback(q, false);
         var isDefaultAns = lf && lf.t && (lf.t.en || "").indexOf("I don't have that") === 0;
@@ -2614,8 +2635,7 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
     else if (base === "exams") {
       /* the schedule is the same list every time: build it once, then hand the same
          node back instead of parsing a few hundred rows on every entry */
-      if (!examsNode) { examsNode = document.createElement("div"); examsNode.className = "exams-page"; examsNode.innerHTML = viewExams(); }
-      v.replaceChildren(examsNode);
+      v.replaceChildren(examsFor());
     }
     else if (base === "models") v.innerHTML = viewModels();
     else if (base === "lab") v.innerHTML = viewLab();

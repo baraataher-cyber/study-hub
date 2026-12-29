@@ -506,6 +506,10 @@
     const a = auth(), user = a && a.user(), owner = ownerUid();
     el('panel').hidden = !owner; el('gate').hidden = !!owner; el('out').hidden = !user;
     if (!owner) {
+      /* the denial is the only line: the "not loaded yet" note under the title belongs
+         to the owner's list, and on a fresh load as anyone else it sat next to the
+         denial as if the page had failed */
+      text('meta',''); text('visits','');
       if (confirmDialog.open) confirmDialog.close();
       if (studentDialog.open) studentDialog.close();
       if (uid) {
