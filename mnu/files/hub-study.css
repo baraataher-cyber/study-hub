@@ -362,3 +362,7 @@ ul.chk li.chk-live:focus-visible{outline:2px solid var(--green);outline-offset:2
 /* the back link must stay readable on the dark paper */
 [data-theme="dark"] a.hubback,
 [data-theme="dark"] .hubback{ color:var(--ink)!important; background:var(--card)!important; border-color:var(--line)!important }
+
+[data-mnu-face]{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:36px;height:36px}
+[data-mnu-face] picture{display:block}
+.mnu-face{display:block;width:36px;height:36px;object-fit:contain}

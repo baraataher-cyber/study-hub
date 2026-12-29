@@ -222,5 +222,30 @@
     new MutationObserver(queueX).observe(document.documentElement, { childList: true, subtree: true });
   } catch (x) {}
 
+  /* دافور's face: one character, five states, one per screen */
+  var FACES = { neutral: "wave", pleased: "proud", corrective: "stuck", encouraging: "calm", celebrating: "laugh" };
+  var faceState = "neutral", faceEls = [];
+  function faceBase() {
+    var p = location.pathname, i = p.indexOf("/mnu/");
+    return i > -1 ? p.slice(0, i + 5) + "faces/" : "/study-hub/mnu/faces/";
+  }
+  function faceHTML(state) {
+    var name = FACES[state] || FACES.neutral, b = faceBase();
+    return '<picture><source srcset="' + b + name + '.webp" type="image/webp">' +
+      '<img class="mnu-face" src="' + b + name + '.png" alt="" width="36" height="36" loading="lazy" decoding="async" data-face-state="' + state + '"></picture>';
+  }
+  function paintFaces() { faceEls.forEach(function (el) { el.innerHTML = faceHTML(faceState); }); }
+  function mountFaces() {
+    var slots = document.querySelectorAll("[data-mnu-face]");
+    faceEls = [];
+    for (var i = 0; i < slots.length; i++) {
+      if (i === 0) faceEls.push(slots[i]); else slots[i].hidden = true;
+    }
+    paintFaces();
+  }
+  function setFace(state) { if (FACES[state]) { faceState = state; paintFaces(); } }
+  document.addEventListener("mnu:face", function (e) { if (e && e.detail && e.detail.state) setFace(e.detail.state); }, false);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountFaces); else mountFaces();
+  window.MNU_FACE = { set: setFace, mount: mountFaces, states: Object.keys(FACES) };
   window.MNU_THEME = { flip: flip, flipLayer: flipLayer, watch: watch, origin: origin };
 })();

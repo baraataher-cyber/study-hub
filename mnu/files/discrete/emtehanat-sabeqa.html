@@ -848,7 +848,7 @@ main.wrap,.wrap{max-width:896px!important;margin:0 auto!important;padding-left:1
 .qhero h1 .ar::after,.qhero h1 .ar::before{content:none!important}
 
 </head>
-<link rel="stylesheet" href="../hub-study.css?v=33">
+<link rel="stylesheet" href="../hub-study.css?v=34">
 <style>
 /* the hub sheet loads after this page's own tokens and repaints the page cream in
    dark mode, which left cream behind dark cards. These win by coming last. */
@@ -871,7 +871,7 @@ main.wrap,.wrap{max-width:896px!important;margin:0 auto!important;padding-left:1
 
 <main class="wrap">
   <section class="qhero">
-    <div class="qhero-face"><img src="https://baraataher-cyber.github.io/study-hub/mnu/faces/wave.png?v=2" alt="" width="36" height="36" decoding="async"><div class="eyebrow"><span class="dot"></span><span>بنك الأسئلة · الفصل الأول والثاني</span></div></div>
+    <div class="qhero-face"><span class="mnu-face-slot" data-mnu-face aria-hidden="true"></span><div class="eyebrow"><span class="dot"></span><span>بنك الأسئلة · الفصل الأول والثاني</span></div></div>
     <h1><span class="en">Question bank, chapters 1 and 2.</span><span class="ar">بنك أسئلة الفصلين الأول والثاني.</span></h1>
     <p class="lede">كل أسئلة الشيتات والامتحانات القديمة في صفحة واحدة: تختار الورقة أو الموضوع، تفتح السؤال، وتشوف الحل.</p>
     <div class="metaline"><span><b id="mPapers">4</b> أوراق</span><span class="sep"></span><span><b id="mQs">448</b> سؤال في الشيتات</span><span class="sep"></span><span><b id="mTopics">12</b> موضوع</span></div>
@@ -14441,6 +14441,7 @@ function card(q, opt={}){
         if(z.ok){ x.classList.add("ok"); showWhy(x, true); } else if(x!==picked) x.classList.add("dim"); });
       if(!o.ok){ picked.classList.add("no"); showWhy(picked, true); }
       showFb(o.ok?"ok":"no", o.ok?"صح ✓":"غلط ✗ · الصح باللون الأخضر، والحل تحت");
+      document.dispatchEvent(new CustomEvent("mnu:face",{detail:{state:o.ok?"pleased":"corrective"}}));
       if(q.options.some(z=>!z.ok && z!==o && z.why)) $(".others", el).hidden = false;
       if(!exam) mark(q.id, o.ok);
       reveal(); return o.ok;
@@ -14925,6 +14926,7 @@ function startExam(ex){
           const r = c.grade(); if(r===null) self++; else if(r) ok++; else bad++; });
       });
       const tm = $("#timer"), auto = ok+bad+blank;
+      document.dispatchEvent(new CustomEvent("mnu:face",{detail:{state: auto && ok>=auto*0.8 ? "celebrating" : auto && ok>=auto*0.4 ? "pleased" : "corrective"}}));
       $("#subrow").innerHTML = `<button type="button" class="btn pri" id="quit2">رجوع للامتحانات</button>`;
       $("#result").innerHTML = `<div class="card" style="text-align:center"><p class="lbl">النتيجة</p>${auto?`<div class="score" dir="ltr" style="color:${ok>=auto*.8?"var(--ok)":ok>=auto*.5?"var(--gold)":"var(--bad)"}">${ok} / ${auto}</div><p class="muted">اللي بيتصحح لوحده: ✓ ${ok} صح · ✗ ${bad} غلط${blank?` · ${blank} سبتهم فاضيين`:""}</p>`:""}
         <p class="muted" style="margin:0">${self?`فيه ${self} سؤال بيتكتب: افتح حل كل واحد تحت، قارن بورقتك، ودوس ✓ أو ✗. `:""}الوقت ${tm.textContent}${ex.time?` من ${esc(ex.time)}`:""}. اللي غلطت فيه بيروح «أخطائي».</p></div>`;
@@ -15510,7 +15512,7 @@ window.__dsq = {QS, RULESDB, verify, store:()=>store};
 </script>
 <script src="../../notice.js?v=4" defer></script>
 <script src="/study-hub/visit.js?v=1" defer></script>
-<script src="../../theme.js?v=17"></script>
+<script src="../../theme.js?v=18"></script>
 
 
 

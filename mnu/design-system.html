@@ -1174,7 +1174,28 @@
     </ul>
   </section>
 
-  </main>
+  <section id="faces">
+  <h2>شخصية دافور</h2>
+  <p class="ds-lede">وش واحد لكل شاشة، وخمس حالات، وكل حالة مربوطة بحدث واحد. الملفات في mnu/faces/ (WebP مع PNG احتياطي)، والمكوّن في theme.js بيتحط في أي مكان بـ span data-mnu-face.</p>
+  <table class="ds-table">
+    <thead><tr><th>الحالة</th><th>الملف</th><th>بتظهر امتى</th></tr></thead>
+    <tbody>
+      <tr><td>neutral</td><td>wave</td><td>الهيدر والترحيب — الحالة الافتراضية</td></tr>
+      <tr><td>pleased</td><td>proud</td><td>الإجابة طلعت صح</td></tr>
+      <tr><td>corrective</td><td>stuck</td><td>الإجابة طلعت غلط</td></tr>
+      <tr><td>encouraging</td><td>calm</td><td>الحالات الفاضية وأول زيارة</td></tr>
+      <tr><td>celebrating</td><td>laugh</td><td>خلص ورقة أو مستوى</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>المقاس: ٣٦×٣٦ في الهيدر، ٤٨×٤٨ كحد أقصى في البطاقات.</li>
+    <li>وش واحد بس في الشاشة: لو فيه أكتر من data-mnu-face الباقي بيتخفي تلقائيًا.</li>
+    <li>ممنوع جوه سؤال أو جوه الاختيارات.</li>
+    <li>التبديل: window.MNU_FACE.set("pleased") أو حدث mnu:face بـ state.</li>
+    <li>الوزن: ٧ حالات PNG ٣٩١ كيلو إلى WebP ٨٥ كيلو (٧٨٪ أصغر)؛ dafor-standing.png بيفضل PNG لأنه رسمة كبيرة.</li>
+  </ul>
+</section>
+</main>
 </div>
 
 <footer class="ds-foot">
@@ -1263,6 +1284,6 @@
   })();
 })();
 </script>
-<script src="theme.js?v=17"></script><script>(function(){try{if(window.MNU_THEME&&window.MNU_THEME.watch)window.MNU_THEME.watch();}catch(e){}})();</script>
+<script src="theme.js?v=18"></script><script>(function(){try{if(window.MNU_THEME&&window.MNU_THEME.watch)window.MNU_THEME.watch();}catch(e){}})();</script>
 </body>
 </html>
