@@ -229,20 +229,28 @@
     var p = location.pathname, i = p.indexOf("/mnu/");
     return i > -1 ? p.slice(0, i + 5) + "faces/" : "/study-hub/mnu/faces/";
   }
-  function faceHTML(state) {
-    var name = FACES[state] || FACES.neutral, b = faceBase();
+  function faceHTML(state, big) {
+    var name = FACES[state] || FACES.neutral, b = faceBase(), px = big ? 72 : 36;
     return '<picture><source srcset="' + b + name + '.webp" type="image/webp">' +
-      '<img class="mnu-face" src="' + b + name + '.png" alt="" width="36" height="36" loading="lazy" decoding="async" data-face-state="' + state + '"></picture>';
+      '<img class="mnu-face' + (big ? ' mnu-face-lg' : '') + '" src="' + b + name + '.png" alt="" width="' + px + '" height="' + px + '" loading="lazy" decoding="async" data-face-state="' + state + '"></picture>';
   }
-  function paintFaces() { faceEls.forEach(function (el) { el.innerHTML = faceHTML(faceState); }); }
-  function mountFaces() {
-    var slots = document.querySelectorAll("[data-mnu-face]");
+  function paintFaces() {
+    /* re-collect every time: slots are added by views that render after load */
     faceEls = [];
-    for (var i = 0; i < slots.length; i++) {
-      if (i === 0) faceEls.push(slots[i]); else slots[i].hidden = true;
-    }
-    paintFaces();
+    var slots = document.querySelectorAll("[data-mnu-face]");
+    for (var i = 0; i < slots.length; i++) faceEls.push(slots[i]);
+    var hasReaction = !!document.querySelector('[data-mnu-face="reaction"]');
+    faceEls.forEach(function (el) {
+      var role = el.getAttribute("data-mnu-face") || "presence";
+      var big = role === "reaction";
+      /* the header face is a presence marker: it stays, and it stays neutral whenever
+         a big reaction face is on the page carrying the meaning */
+      var state = (role === "presence" && hasReaction) ? "neutral" : faceState;
+      el.innerHTML = faceHTML(state, big);
+      el.hidden = false;
+    });
   }
+  function mountFaces() { paintFaces(); }
   function setFace(state) { if (FACES[state]) { faceState = state; paintFaces(); } }
   document.addEventListener("mnu:face", function (e) { if (e && e.detail && e.detail.state) setFace(e.detail.state); }, false);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountFaces); else mountFaces();

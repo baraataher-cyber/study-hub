@@ -848,7 +848,7 @@ main.wrap,.wrap{max-width:896px!important;margin:0 auto!important;padding-left:1
 .qhero h1 .ar::after,.qhero h1 .ar::before{content:none!important}
 
 </head>
-<link rel="stylesheet" href="../hub-study.css?v=34">
+<link rel="stylesheet" href="../hub-study.css?v=35">
 <style>
 /* the hub sheet loads after this page's own tokens and repaints the page cream in
    dark mode, which left cream behind dark cards. These win by coming last. */
@@ -14926,11 +14926,12 @@ function startExam(ex){
           const r = c.grade(); if(r===null) self++; else if(r) ok++; else bad++; });
       });
       const tm = $("#timer"), auto = ok+bad+blank;
-      document.dispatchEvent(new CustomEvent("mnu:face",{detail:{state: auto && ok>=auto*0.8 ? "celebrating" : auto && ok>=auto*0.4 ? "pleased" : "corrective"}}));
       $("#subrow").innerHTML = `<button type="button" class="btn pri" id="quit2">رجوع للامتحانات</button>`;
-      $("#result").innerHTML = `<div class="card" style="text-align:center"><p class="lbl">النتيجة</p>${auto?`<div class="score" dir="ltr" style="color:${ok>=auto*.8?"var(--ok)":ok>=auto*.5?"var(--gold)":"var(--bad)"}">${ok} / ${auto}</div><p class="muted">اللي بيتصحح لوحده: ✓ ${ok} صح · ✗ ${bad} غلط${blank?` · ${blank} سبتهم فاضيين`:""}</p>`:""}
+      $("#result").innerHTML = `<div class="card" style="text-align:center"><p class="lbl">النتيجة</p><div style="display:inline-flex;align-items:center;justify-content:center;gap:16px;margin:0 0 8px"><span class="mnu-face-slot" data-mnu-face="reaction" aria-hidden="true"></span>${auto?`<div class="score" dir="ltr" style="width:auto;color:${ok>=auto*.8?"var(--ok)":ok>=auto*.5?"var(--gold)":"var(--bad)"}">${ok} / ${auto}</div>`:""}</div>${auto?`<p class="muted">اللي بيتصحح لوحده: ✓ ${ok} صح · ✗ ${bad} غلط${blank?` · ${blank} سبتهم فاضيين`:""}</p>`:""}
         <p class="muted" style="margin:0">${self?`فيه ${self} سؤال بيتكتب: افتح حل كل واحد تحت، قارن بورقتك، ودوس ✓ أو ✗. `:""}الوقت ${tm.textContent}${ex.time?` من ${esc(ex.time)}`:""}. اللي غلطت فيه بيروح «أخطائي».</p></div>`;
       isolateLatin($("#result")); tm.hidden = true; scrollTo({top:0, behavior:"smooth"});
+      requestAnimationFrame(()=>{ const rr = $("#result [data-mnu-face]"); if(rr) rr.removeAttribute("hidden");
+        document.dispatchEvent(new CustomEvent("mnu:face",{detail:{state: auto && ok>=auto*0.8 ? "celebrating" : auto && ok>=auto*0.4 ? "pleased" : "corrective"}})); });
     }
   };
 }
@@ -14981,8 +14982,10 @@ function startPaper(qs, title){
     $("#subrow").innerHTML = `<button type="button" class="btn pri" id="again">امتحان جديد</button><button type="button" class="btn" id="quit2">رجوع</button>`;
     $("#again").onclick = ()=>{ VIEW==="mist" ? viewMist() : viewMock(); }; $("#quit2").onclick = $("#again").onclick;
     const tm = $("#timer"), wrongN = qs.length - ok - blank;
-    $("#result").innerHTML = `<div class="card" style="text-align:center"><p class="lbl">النتيجة</p><div class="score" dir="ltr" style="color:${ok>=8?"var(--ok)":ok>=5?"var(--gold)":"var(--bad)"}">${ok} / ${qs.length}</div><p class="muted">✓ ${ok} صح · ✗ ${wrongN} غلط${blank?` · ${blank} سبتهم فاضيين`:""} · الوقت ${tm.textContent}</p><p class="muted" style="margin:0">تحت: كل سؤال بإجابتك والإجابة الصح والحل. اللي غلطت فيه اتضاف لـ «أخطائي».</p></div>`;
+    $("#result").innerHTML = `<div class="card" style="text-align:center"><p class="lbl">النتيجة</p><div style="display:inline-flex;align-items:center;justify-content:center;gap:16px;margin:0 0 8px"><span class="mnu-face-slot" data-mnu-face="reaction" aria-hidden="true"></span><div class="score" dir="ltr" style="width:auto;color:${ok>=8?"var(--ok)":ok>=5?"var(--gold)":"var(--bad)"}">${ok} / ${qs.length}</div></div><p class="muted">✓ ${ok} صح · ✗ ${wrongN} غلط${blank?` · ${blank} سبتهم فاضيين`:""} · الوقت ${tm.textContent}</p><p class="muted" style="margin:0">تحت: كل سؤال بإجابتك والإجابة الصح والحل. اللي غلطت فيه اتضاف لـ «أخطائي».</p></div>`;
     tm.hidden = true; scrollTo({top:0, behavior:"smooth"});
+    requestAnimationFrame(()=>{ const rr = $("#result [data-mnu-face]"); if(rr) rr.removeAttribute("hidden");
+      document.dispatchEvent(new CustomEvent("mnu:face",{detail:{state: ok>=qs.length*0.8 ? "celebrating" : ok>=qs.length*0.5 ? "pleased" : "corrective"}})); });
   };
   $("#quit").onclick = ()=>{ clearInterval(timerId); VIEW==="mist" ? viewMist() : viewMock(); };
 }
@@ -15512,7 +15515,7 @@ window.__dsq = {QS, RULESDB, verify, store:()=>store};
 </script>
 <script src="../../notice.js?v=4" defer></script>
 <script src="/study-hub/visit.js?v=1" defer></script>
-<script src="../../theme.js?v=18"></script>
+<script src="../../theme.js?v=19"></script>
 
 
 
