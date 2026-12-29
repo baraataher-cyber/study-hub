@@ -392,3 +392,11 @@ html[data-theme="dark"] .opt.bad,html[data-theme="dark"] .opt.wrong{background:#
 
 /* Arabic never breaks inside a word (see app.css). */
 [lang="ar"], [lang="ar"] *, :lang(ar){overflow-wrap:break-word!important;word-break:normal!important}
+
+/* code never follows the Arabic direction: <!doctype html> rendered as
+   <doctype html!> and C++ as ++C when the page was RTL. Code keeps its own
+   left-to-right order; inline identifiers are isolated so the surrounding
+   Arabic cannot reorder them. */
+.code,pre,code,kbd,samp{unicode-bidi:isolate}
+.code{direction:ltr;text-align:left}
+pre code,pre{unicode-bidi:isolate}

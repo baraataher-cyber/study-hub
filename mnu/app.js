@@ -1248,7 +1248,7 @@
       '<div class="code-wrap"><div class="pane"><div class="pane-head"><span class="fname">' + I.file + " index.html</span><span class=\"right\">" + (ar ? "اضغط على سطر" : "Click a line") + '</span></div><div class="code">' + lines + '</div></div>' +
       '<div class="pane"><div class="pane-head"><span class="fname"><i class="dot"></i> ' + (ar ? "معاينة" : "Preview") + '</span><span class="right">LIVE</span></div><div class="browser" style="border:0;border-radius:0"><div class="screen">' + c.demo + "</div></div></div></div>" +
       '<div class="explain" id="explain"><span class="ico">' + I.info + '</span><div><h4>' + (ar ? "السطر " : "Line ") + pad(1) + "</h4><p>" + T(first.ex) + '</p><div class="why">' + T(first.why) + "</div></div></div>" +
-      '<div class="pager"><button class="btn btn-sm" data-concept="' + (st.concept - 1) + '" ' + (st.concept === 0 ? "disabled" : "") + ">" + I.chevL + " " + (ar ? "السابق" : "Previous") + '</button><span class="mid">' + (st.concept + 1) + " / " + D.concepts.length + '</span><button class="btn btn-sm" data-concept="' + (st.concept + 1) + '" ' + (st.concept === D.concepts.length - 1 ? "disabled" : "") + ">" + (ar ? "التالي" : "Next") + " " + I.chev + "</button></div>" +
+      '<div class="pager"><button class="btn btn-sm" data-concept="' + (st.concept - 1) + '" ' + (st.concept === 0 ? "disabled" : "") + ">" + I.chevL + " " + (ar ? "السابق" : "Previous") + '</button><span class="mid" dir="ltr">' + (st.concept + 1) + " / " + D.concepts.length + '</span><button class="btn btn-sm" data-concept="' + (st.concept + 1) + '" ' + (st.concept === D.concepts.length - 1 ? "disabled" : "") + ">" + (ar ? "التالي" : "Next") + " " + I.chev + "</button></div>" +
       "</div></div></div>";
   }
 
@@ -1815,7 +1815,7 @@
     }).join("");
     var passed = result ? D.checks.filter(function (c) { return c.test(st.lab); }).length : 0;
     if (result && passed === D.checks.length && window.MNU_XP_LAB_PASS) { try { window.MNU_XP_LAB_PASS(String(st.lab.html || "") + "\u0000" + String(st.lab.css || "")); } catch (e) {} }
-    box.innerHTML = '<div class="head">' + I.check + " " + (ar ? "المتطلبات" : "Requirements") + "<b>" + (result ? passed + " / " + D.checks.length : (ar ? "لسه مااتفحصتش" : "not checked yet")) + "</b></div>" + rows;
+    box.innerHTML = '<div class="head">' + I.check + " " + (ar ? "المتطلبات" : "Requirements") + "<b dir=\"ltr\">" + (result ? passed + " / " + D.checks.length : (ar ? "لسه مااتفحصتش" : "not checked yet")) + "</b></div>" + rows;
   }
   function updatePreview() {
     var f = document.getElementById("pvFrame");
