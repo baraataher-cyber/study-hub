@@ -282,6 +282,7 @@ details.labdemo>summary,details.answer>summary{color:var(--ink)!important}
 /* CLASS FIX: the practical pages' preview header was a green pill with hub ink
    on it, and their question cards and table heads were literal dark navy. */
 details.pv>summary{background:var(--green)!important;color:#fff!important;border-color:var(--green)!important}
+html[data-theme="dark"] details.pv>summary{color:#141812!important}
 .q{background:var(--card)!important;border-color:var(--line)!important}
 .q,.q *{color:var(--ink)!important;-webkit-text-fill-color:currentColor!important}
 .q pre,.q pre *{color:#E6EDF3!important}
