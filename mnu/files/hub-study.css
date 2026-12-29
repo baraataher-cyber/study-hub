@@ -291,7 +291,7 @@ th{background:var(--card2)!important;color:var(--ink)!important;border-color:var
 /* a terminal pane is dark on purpose: its reply lines need light ink, not the
    hub green, or they vanish into the black */
 .pane pre span.g,.term span.g{color:#7FD6A6!important}
-.pane pre span.r,.term span.r{color:#F0A6A1!important}
+.pane pre span.r,.term span.r{color:#FFC2BD!important}
 .pane pre span.y,.term span.y{color:#F2CF7A!important}
 
 /* CLASS FIX: a muted progress line ("Done: 0/6") kept the page's pale slate on
