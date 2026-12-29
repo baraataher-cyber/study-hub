@@ -34,15 +34,15 @@ ol.pts .ar{font-size:.92rem;margin-top:4px}
 .ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
 .ex p{margin:6px 0 0;font-size:.95rem}
 .ex .q{color:var(--dim);font-size:.85rem;margin:0}
-.ex .a{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:#41544A;color:#EDE8DE;border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;font-size:.92rem}
+.ex .a{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:var(--ink2);border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;font-size:.92rem}
 ul.chk{padding:0;margin:0;list-style:none}
 ul.chk li{padding:8px 0 8px 26px;position:relative;border-bottom:1px solid var(--ink2);font-size:.95rem}
 ul.chk li:last-child{border-bottom:0}
 ul.chk li::before{content:"☐";position:absolute;left:2px;top:7px;color:var(--accent)}
 footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
 footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
-footer a.pdf{background:#3B5B4B;border-color:#3B5B4B;color:#FFFFFF}
-footer a.hub{background:#41544A;color:#EDE8DE}
+footer a.pdf{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+footer a.hub{background:var(--ink2);color:var(--txt)}
 
 .cheat{margin:4px 0 0}
 .cheat-intro{margin:0 0 4px;font-size:.9rem;color:var(--dim)}
@@ -50,25 +50,25 @@ footer a.hub{background:#41544A;color:#EDE8DE}
 .cheat .cgt{margin:0 0 4px;font-size:.76rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gold)}
 .cheat .crow{display:grid;align-items:start;grid-template-columns:minmax(0,208px) minmax(0,1fr);gap:4px 12px;padding:9px 0;border-bottom:1px solid var(--ink2)}
 .cheat .crow:last-child{border-bottom:0}
-.cheat .crow code{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:.79rem;line-height:1.35;background:#41544A;color:#EDE8DE;border:1px solid var(--ink2);border-radius:7px;padding:3px 7px;color:var(--inset);overflow-wrap:anywhere;justify-self:start}
+.cheat .crow code{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:.79rem;line-height:1.35;background:var(--ink2);border:1px solid var(--ink2);border-radius:7px;padding:3px 7px;color:var(--inset);overflow-wrap:anywhere;justify-self:start}
 .cheat .cw{margin:0;font-size:.92rem}
 .cheat .ca{margin:3px 0 0;font-size:.9rem}
 .cheat .pick{margin:14px 0 0;padding:12px 14px;border:1px solid var(--gold);border-radius:14px;background:var(--goldbg)}
 .cheat .pick .cgt{color:var(--gold);margin-bottom:2px}
 .cheat .pick p{margin:8px 0 0;font-size:.92rem}
 .cheat .pick .pl{color:var(--txt);font-weight:700}
-.cheat .pick code{font-family:ui-monospace,Consolas,monospace;font-size:.82rem;background:#41544A;color:#EDE8DE;border:1px solid var(--ink2);border-radius:6px;padding:1px 5px;color:var(--tan-fill)}
+.cheat .pick code{font-family:ui-monospace,Consolas,monospace;font-size:.82rem;background:var(--ink2);border:1px solid var(--ink2);border-radius:6px;padding:1px 5px;color:var(--tan-fill)}
 @media(max-width:560px){.cheat .crow{grid-template-columns:1fr;gap:5px}.cheat .crow code{justify-self:start}}
 
 /* preview buttons for the cheat sheet */
 .pv{grid-column:1/-1;margin:3px 0 0}
-.pv-btn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--green);background:#41544A;color:#EDE8DE;color:var(--inset);font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.pv-btn:hover{background:#41544A;color:#EDE8DE}
+.pv-btn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--green);background:var(--ink2);color:var(--inset);font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pv-btn:hover{background:var(--ink2)}
 .pv-btn[aria-expanded="true"]{background:var(--green);color:var(--paper);border-color:var(--green)}
 .pv-slot{margin:9px 0 2px}
-.pv-in{border:1px solid var(--line);border-radius:14px;padding:11px;background:#41544A;color:#EDE8DE}
+.pv-in{border:1px solid var(--line);border-radius:14px;padding:11px;background:var(--ink2)}
 .pv-hint{margin:0 0 8px;font-size:.92rem;color:var(--card2);font-weight:600;line-height:1.5}
-.pv-code{margin:0 0 9px;font-family:ui-monospace,Consolas,monospace;font-size:.78rem;line-height:1.5;background:#41544A;color:#EDE8DE;border:1px solid var(--ink2);border-radius:8px;padding:8px 10px;color:var(--inset);white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left}
+.pv-code{margin:0 0 9px;font-family:ui-monospace,Consolas,monospace;font-size:.78rem;line-height:1.5;background:var(--ink2);border:1px solid var(--ink2);border-radius:8px;padding:8px 10px;color:var(--inset);white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left}
 .pv-fw{border-radius:10px;overflow:hidden;background:var(--paper)}
 .pv-frame{display:block;width:100%;border:0;height:210px;background:var(--paper);overflow:auto}
 @media(max-width:560px){.pv-btn{min-height:38px}.pv-hint{font-size:.9rem}}
@@ -295,7 +295,11 @@ border-box:            exactly 300px
 </div>
 <script>
 (function(){
-  var BASE = "\n*{box-sizing:border-box}\nbody{margin:0;padding:12px;background:var(--paper);color:var(--ink2);font:14px/1.5 -apple-system,\"Segoe UI\",Roboto,Arial,sans-serif}\n.ba{display:grid;gap:8px}\n.pane{border:1px solid var(--inset);border-radius:10px;padding:10px;background:var(--card2)}\n.lbl{font:700 10px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--green);margin:0 0 6px}\n.tbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}\n.tbar button{font:600 12px/1 inherit;padding:7px 9px;border-radius:8px;border:1px solid var(--inset);background:var(--card2);color:var(--ink2);cursor:pointer}\n.tbar button.on{background:#41544A;color:#EDE8DE;color:var(--paper);border-color:var(--ink2)}\n.box{background:var(--card2);border:1px solid var(--inset);border-radius:8px;padding:8px 10px}\n.it{background:var(--card2);border:1px solid var(--inset);border-radius:8px;padding:8px 10px;font-size:13px}\n.note{font-size:12px;color:var(--green);margin:8px 0 0}\n.mono{font-family:ui-monospace,Consolas,monospace}\n.demo-lnk{color:var(--green);text-decoration:underline;cursor:pointer}\n.src{font:12px/1.6 ui-monospace,Consolas,monospace;background:#41544A;color:#EDE8DE;border-radius:10px;padding:10px 12px;white-space:pre-wrap;margin:0}\n.src .cm{color:var(--green)}\n.win{border:1px solid var(--inset);border-radius:10px;overflow:hidden;background:var(--paper)}\n.win-bar{display:flex;align-items:center;gap:6px;padding:6px 8px;background:var(--card2);border-bottom:1px solid var(--inset);font-size:11px;color:var(--green)}\n.dot{width:8px;height:8px;border-radius:50%;background:var(--inset)}\n.tab{background:var(--paper);border:1px solid var(--inset);border-bottom:none;border-radius:7px 7px 0 0;padding:4px 9px;font-size:11px;color:var(--ink2);max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.tag{display:inline-block;font:600 11px/1 ui-monospace,monospace;background:var(--card2);border:1px solid var(--inset);color:var(--ink2);border-radius:6px;padding:3px 6px}\n.vis{outline:2px dashed var(--bad);outline-offset:2px}\n";
+  /* The palette the preview document's own CSS asks for. The page gets these
+     from hub-study.css and a srcdoc frame loads none of it, so the values travel
+     with the frame: the same tokens the page itself is painted with, light and dark. */
+  var TOK = ':root{--paper:#FFFFFF;--card2:#E9EDE3;--inset:#E4E9DD;--ink2:#41544A;--green:#3B5B4B;--green2:#2E4A3C;--gsoft:#E2EAD9;--gline:#C3D0BA;--tan:#8A5C27;--tan-fill:#C8A878;--tan-soft:#E7D6BC;--warn:#8A5E22;--bad:#A6382F}\nhtml[data-theme="dark"]{--paper:#141812;--card2:#232920;--inset:#232920;--ink2:#C3C7B8;--green:#8FC0A0;--green2:#A5CFB4;--gsoft:#22302A;--gline:#33443B;--tan:#D9A96B;--tan-fill:#D9A96B;--tan-soft:#2B2418;--bad:#E8A0A4}\n';
+  var BASE = "\n*{box-sizing:border-box}\nbody{margin:0;padding:12px;background:var(--paper);color:var(--ink2);font:14px/1.5 -apple-system,\"Segoe UI\",Roboto,Arial,sans-serif}\n.ba{display:grid;gap:8px}\n.pane{border:1px solid var(--inset);border-radius:10px;padding:10px;background:var(--card2)}\n.lbl{font:700 10px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--green);margin:0 0 6px}\n.tbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}\n.tbar button{font:600 12px/1 inherit;padding:7px 9px;border-radius:8px;border:1px solid var(--inset);background:var(--card2);color:var(--ink2);cursor:pointer}\n.tbar button.on{background:var(--ink2);color:var(--paper);border-color:var(--ink2)}\n.box{background:var(--card2);border:1px solid var(--inset);border-radius:8px;padding:8px 10px}\n.it{background:var(--card2);border:1px solid var(--inset);border-radius:8px;padding:8px 10px;font-size:13px}\n.note{font-size:12px;color:var(--green);margin:8px 0 0}\n.mono{font-family:ui-monospace,Consolas,monospace}\n.demo-lnk{color:var(--green);text-decoration:underline;cursor:pointer}\n.src{font:12px/1.6 ui-monospace,Consolas,monospace;background:var(--ink2);color:var(--card2);border-radius:10px;padding:10px 12px;white-space:pre-wrap;margin:0}\n.src .cm{color:var(--green)}\n.win{border:1px solid var(--inset);border-radius:10px;overflow:hidden;background:var(--paper)}\n.win-bar{display:flex;align-items:center;gap:6px;padding:6px 8px;background:var(--card2);border-bottom:1px solid var(--inset);font-size:11px;color:var(--green)}\n.dot{width:8px;height:8px;border-radius:50%;background:var(--inset)}\n.tab{background:var(--paper);border:1px solid var(--inset);border-bottom:none;border-radius:7px 7px 0 0;padding:4px 9px;font-size:11px;color:var(--ink2);max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.tag{display:inline-block;font:600 11px/1 ui-monospace,monospace;background:var(--card2);border:1px solid var(--inset);color:var(--ink2);border-radius:6px;padding:3px 6px}\n.vis{outline:2px dashed var(--bad);outline-offset:2px}\n";
   var D = [
     {h:"header = الشريط اللي فوق: اللوجو واسم الموقع. شكله زي div، بس معناه واضح.",c:"<header>",p:200,b:"<style>.sk{border:1px solid var(--inset);border-radius:10px;overflow:hidden;font-size:12px}.sk div{padding:7px 9px}.sk .hd{background:var(--card2);border-bottom:1px solid var(--inset)}.sk .hi{background:var(--tan-fill);outline:2px solid var(--tan);outline-offset:-2px;font-weight:700;color:var(--warn)}.sk .mt{padding:14px 9px;color:var(--green)}.sk .ft{background:var(--card2);border-top:1px solid var(--inset)}<\/style><div class=\"sk\"><div class=\"hd\"><div class=\"hi\">header · logo + site name<\/div><div class=\"\">nav · Home · Lectures · About<\/div><\/div><div class=\"\" style=\"padding:14px 9px\">main · the content of this page<\/div><div class=\"ft\"><div class=\"\">footer · copyright, contact<\/div><\/div><\/div><p class=\"note\">مفيش شكل افتراضي، لكن الـ screen reader بيعرف دي منطقة الهيدر ويقفز لها.<\/p>"},
     {h:"nav = بلوك لينكات التنقّل. القارئ بيعرف يقفز له على طول.",c:"<nav>",p:200,b:"<style>.sk{border:1px solid var(--inset);border-radius:10px;overflow:hidden;font-size:12px}.sk div{padding:7px 9px}.sk .hd{background:var(--card2);border-bottom:1px solid var(--inset)}.sk .hi{background:var(--tan-fill);outline:2px solid var(--tan);outline-offset:-2px;font-weight:700;color:var(--warn)}.sk .mt{padding:14px 9px;color:var(--green)}.sk .ft{background:var(--card2);border-top:1px solid var(--inset)}<\/style><div class=\"sk\"><div class=\"hd\"><div class=\"\">header · logo + site name<\/div><div class=\"hi\">nav · Home · Lectures · About<\/div><\/div><div class=\"\" style=\"padding:14px 9px\">main · the content of this page<\/div><div class=\"ft\"><div class=\"\">footer · copyright, contact<\/div><\/div><\/div><p class=\"note\">لو عندك أكتر من مجموعة لينكات (رئيسية + فوتر)، حط كل واحدة في nav.<\/p>"},
@@ -329,15 +333,14 @@ border-box:            exactly 300px
     f.style.height=minh+'px';
     function fit(){try{var h=Math.ceil(f.contentDocument.body.getBoundingClientRect().height);if(h){f.style.height=Math.max(90,Math.min(1200,h+12))+'px';}}catch(e){}}
     f.addEventListener('load',function(){fit();setTimeout(fit,250);setTimeout(fit,900);});
-    f.srcdoc='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>'+BASE+'</style></head><body>'+D[i].b+
-      '<scr'+'ipt>function pvh(){try{parent.postMessage({pv:'+i+',h:Math.ceil(document.body.getBoundingClientRect().height)},'*')}catch(e){}}'+
+    var th=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
+    f.srcdoc='<!DOCTYPE html><html lang="en" data-theme="'+th+'"><head><meta charset="utf-8"><style>'+TOK+BASE+'</style></head><body>'+D[i].b+
+      '<scr'+'ipt>'+
+      'function pvh(){try{parent.postMessage({pv:'+i+',h:Math.ceil(document.body.getBoundingClientRect().height)},"*")}catch(e){}}'+
       'window.addEventListener("load",pvh);document.addEventListener("click",function(){setTimeout(pvh,60)});'+
-      'document.addEventListener("input",function(){setTimeout(pvh,60)});setInterval(pvh,700);</scr'+'ipt><script src="../../notice.js?v=4" defer></script>
-<script src="../next-lecture.js?v=1" defer></script>
-<script src="../summary-tools.js?v=1" defer></script>
-<script src="/study-hub/visit.js?v=1" defer></script>
-<script src="../../theme.js?v=25"></script><script>(function(){try{if(window.MNU_THEME&&window.MNU_THEME.watch)window.MNU_THEME.watch();}catch(e){}})();</script>
-</body></html>';
+      'document.addEventListener("input",function(){setTimeout(pvh,60)});setInterval(pvh,700);'+
+      '</scr'+'ipt>'+
+      '</body></html>';
     return f;
   }
   window.addEventListener('message',function(e){
@@ -364,5 +367,9 @@ border-box:            exactly 300px
   }
 })();
 </script>
+<script src="../next-lecture.js?v=1" defer></script>
+<script src="../summary-tools.js?v=1" defer></script>
+<script src="/study-hub/visit.js?v=1" defer></script>
+<script src="../../theme.js?v=25"></script><script>(function(){try{if(window.MNU_THEME&&window.MNU_THEME.watch)window.MNU_THEME.watch();}catch(e){}})();</script>
 </body>
 </html>

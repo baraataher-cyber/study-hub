@@ -28,25 +28,25 @@ h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--di
 ol.pts{list-style:none;counter-reset:p;padding:0;margin:0}
 ol.pts li{counter-increment:p;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 46px;margin:10px 0;position:relative}
 ol.pts li::before{content:counter(p);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--paper);font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
-code{direction:ltr;unicode-bidi:isolate;font-size:.9em;background:#41544A;color:#EDE8DE;border-radius:5px;padding:1px 4px;overflow-wrap:break-word}
+code{direction:ltr;unicode-bidi:isolate;font-size:.9em;background:var(--ink2);border-radius:5px;padding:1px 4px;overflow-wrap:break-word}
 ol.pts b{display:block;font-size:1rem;margin-bottom:2px}
 ol.pts .en{margin:0;font-size:.95rem}
 ol.pts .ar{font-size:.92rem;margin-top:4px}
 .ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
 .ex p{margin:6px 0 0;font-size:.95rem}
 .ex .q{color:var(--dim);font-size:.85rem;margin:0}
-.ex .a{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:#41544A;color:#EDE8DE;border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;font-size:.88rem;line-height:1.5;overflow-wrap:break-word}
-.demo{background:#41544A;color:#EDE8DE;border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0 4px}
+.ex .a{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:var(--ink2);border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;font-size:.88rem;line-height:1.5;overflow-wrap:break-word}
+.demo{background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0 4px}
 .demo .lbl{font-size:.78rem;color:var(--dim);margin:0 0 8px}
 .gallery-demo{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
 .gallery-demo div{background:linear-gradient(180deg,var(--ink2),var(--ink2));border:1px solid var(--green);border-radius:8px;height:48px;display:flex;align-items:center;justify-content:center;color:var(--inset);font-size:.78rem}
 .skel-demo{display:grid;grid-template-columns:64px 1fr;grid-template-areas:"head head" "nav nav" "side main" "foot foot";gap:6px;font-size:.72rem;text-align:center}
-.skel-demo>div{padding:7px 3px;border-radius:6px;background:#41544A;color:#EDE8DE;border:1px solid var(--green);color:var(--inset)}
+.skel-demo>div{padding:7px 3px;border-radius:6px;background:var(--ink2);border:1px solid var(--green);color:var(--inset)}
 .skel-demo .hd{grid-area:head}.skel-demo .nv{grid-area:nav}.skel-demo .sd{grid-area:side}.skel-demo .mn{grid-area:main}.skel-demo .ft{grid-area:foot}
 table.rules{width:100%;border-collapse:collapse;font-size:.9rem;margin:6px 0 0}
 table.rules th,table.rules td{border-bottom:1px solid var(--ink2);padding:9px 6px;text-align:left;vertical-align:top}
 table.rules th{color:var(--dim);font-size:.76rem;text-transform:uppercase;letter-spacing:.05em}
-table.rules td code{font-size:.85rem;background:#41544A;color:#EDE8DE;border-radius:6px;padding:1px 5px}
+table.rules td code{font-size:.85rem;background:var(--ink2);border-radius:6px;padding:1px 5px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
 .box h3{font-size:.95rem;margin:0 0 8px;color:var(--paper)}
 ol.steps{padding:0 22px 0 0;margin:0;direction:rtl;text-align:right}
@@ -66,7 +66,7 @@ ul.chk li::before{content:"\2610";position:absolute;left:2px;top:7px;color:var(-
 footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
 footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
 footer a.go{background:var(--accent);border-color:var(--accent);color:var(--paper)}
-footer a.hub{background:#41544A;color:#EDE8DE}
+footer a.hub{background:var(--ink2);color:var(--txt)}
 
 .cheat{margin:4px 0 0}
 .cheat-intro{margin:0 0 4px;font-size:.9rem;color:var(--dim)}
@@ -74,25 +74,25 @@ footer a.hub{background:#41544A;color:#EDE8DE}
 .cheat .cgt{margin:0 0 4px;font-size:.76rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gold)}
 .cheat .crow{display:grid;align-items:start;grid-template-columns:minmax(0,208px) minmax(0,1fr);gap:4px 12px;padding:9px 0;border-bottom:1px solid var(--ink2)}
 .cheat .crow:last-child{border-bottom:0}
-.cheat .crow code{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:.79rem;line-height:1.35;background:#41544A;color:#EDE8DE;border:1px solid var(--ink2);border-radius:7px;padding:3px 7px;color:var(--inset);overflow-wrap:anywhere;justify-self:start}
+.cheat .crow code{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:.79rem;line-height:1.35;background:var(--ink2);border:1px solid var(--ink2);border-radius:7px;padding:3px 7px;color:var(--inset);overflow-wrap:anywhere;justify-self:start}
 .cheat .cw{margin:0;font-size:.92rem}
 .cheat .ca{margin:3px 0 0;font-size:.9rem}
 .cheat .pick{margin:14px 0 0;padding:12px 14px;border:1px solid var(--gold);border-radius:14px;background:var(--goldbg)}
 .cheat .pick .cgt{color:var(--gold);margin-bottom:2px}
 .cheat .pick p{margin:8px 0 0;font-size:.92rem}
 .cheat .pick .pl{color:var(--txt);font-weight:700}
-.cheat .pick code{font-family:ui-monospace,Consolas,monospace;font-size:.82rem;background:#41544A;color:#EDE8DE;border:1px solid var(--ink2);border-radius:6px;padding:1px 5px;color:var(--tan-fill)}
+.cheat .pick code{font-family:ui-monospace,Consolas,monospace;font-size:.82rem;background:var(--ink2);border:1px solid var(--ink2);border-radius:6px;padding:1px 5px;color:var(--tan-fill)}
 @media(max-width:560px){.cheat .crow{grid-template-columns:1fr;gap:5px}.cheat .crow code{justify-self:start}}
 
 /* preview buttons for the cheat sheet */
 .pv{grid-column:1/-1;margin:3px 0 0}
-.pv-btn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--green);background:#41544A;color:#EDE8DE;color:var(--inset);font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.pv-btn:hover{background:#41544A;color:#EDE8DE}
+.pv-btn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--green);background:var(--ink2);color:var(--inset);font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pv-btn:hover{background:var(--ink2)}
 .pv-btn[aria-expanded="true"]{background:var(--green);color:var(--paper);border-color:var(--green)}
 .pv-slot{margin:9px 0 2px}
-.pv-in{border:1px solid var(--line);border-radius:14px;padding:11px;background:#41544A;color:#EDE8DE}
+.pv-in{border:1px solid var(--line);border-radius:14px;padding:11px;background:var(--ink2)}
 .pv-hint{margin:0 0 8px;font-size:.92rem;color:var(--card2);font-weight:600;line-height:1.5}
-.pv-code{margin:0 0 9px;font-family:ui-monospace,Consolas,monospace;font-size:.78rem;line-height:1.5;background:#41544A;color:#EDE8DE;border:1px solid var(--ink2);border-radius:8px;padding:8px 10px;color:var(--inset);white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left}
+.pv-code{margin:0 0 9px;font-family:ui-monospace,Consolas,monospace;font-size:.78rem;line-height:1.5;background:var(--ink2);border:1px solid var(--ink2);border-radius:8px;padding:8px 10px;color:var(--inset);white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left}
 .pv-fw{border-radius:10px;overflow:hidden;background:var(--paper)}
 .pv-frame{display:block;width:100%;border:0;height:210px;background:var(--paper);overflow:auto}
 @media(max-width:560px){.pv-btn{min-height:38px}.pv-hint{font-size:.9rem}}
@@ -358,7 +358,11 @@ footer { grid-area: footer; }
 </div>
 <script>
 (function(){
-  var BASE = "\n*{box-sizing:border-box}\nbody{margin:0;padding:12px;background:var(--paper);color:var(--ink2);font:14px/1.5 -apple-system,\"Segoe UI\",Roboto,Arial,sans-serif}\n.ba{display:grid;gap:8px}\n.pane{border:1px solid var(--inset);border-radius:10px;padding:10px;background:var(--card2)}\n.lbl{font:700 10px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--green);margin:0 0 6px}\n.tbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}\n.tbar button{font:600 12px/1 inherit;padding:7px 9px;border-radius:8px;border:1px solid var(--inset);background:var(--card2);color:var(--ink2);cursor:pointer}\n.tbar button.on{background:#41544A;color:#EDE8DE;color:var(--paper);border-color:var(--ink2)}\n.box{background:var(--card2);border:1px solid var(--inset);border-radius:8px;padding:8px 10px}\n.it{background:var(--card2);border:1px solid var(--inset);border-radius:8px;padding:8px 10px;font-size:13px}\n.note{font-size:12px;color:var(--green);margin:8px 0 0}\n.mono{font-family:ui-monospace,Consolas,monospace}\n.demo-lnk{color:var(--green);text-decoration:underline;cursor:pointer}\n.src{font:12px/1.6 ui-monospace,Consolas,monospace;background:#41544A;color:#EDE8DE;border-radius:10px;padding:10px 12px;white-space:pre-wrap;margin:0}\n.src .cm{color:var(--green)}\n.win{border:1px solid var(--inset);border-radius:10px;overflow:hidden;background:var(--paper)}\n.win-bar{display:flex;align-items:center;gap:6px;padding:6px 8px;background:var(--card2);border-bottom:1px solid var(--inset);font-size:11px;color:var(--green)}\n.dot{width:8px;height:8px;border-radius:50%;background:var(--inset)}\n.tab{background:var(--paper);border:1px solid var(--inset);border-bottom:none;border-radius:7px 7px 0 0;padding:4px 9px;font-size:11px;color:var(--ink2);max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.tag{display:inline-block;font:600 11px/1 ui-monospace,monospace;background:var(--card2);border:1px solid var(--inset);color:var(--ink2);border-radius:6px;padding:3px 6px}\n.vis{outline:2px dashed var(--bad);outline-offset:2px}\n";
+  /* The palette the preview document's own CSS asks for. The page gets these
+     from hub-study.css and a srcdoc frame loads none of it, so the values travel
+     with the frame: the same tokens the page itself is painted with, light and dark. */
+  var TOK = ':root{--paper:#FFFFFF;--card2:#E9EDE3;--inset:#E4E9DD;--ink2:#41544A;--green:#3B5B4B;--green2:#2E4A3C;--gsoft:#E2EAD9;--gline:#C3D0BA;--tan:#8A5C27;--tan-fill:#C8A878;--tan-soft:#E7D6BC;--warn:#8A5E22;--bad:#A6382F}\nhtml[data-theme="dark"]{--paper:#141812;--card2:#232920;--inset:#232920;--ink2:#C3C7B8;--green:#8FC0A0;--green2:#A5CFB4;--gsoft:#22302A;--gline:#33443B;--tan:#D9A96B;--tan-fill:#D9A96B;--tan-soft:#2B2418;--bad:#E8A0A4}\n';
+  var BASE = "\n*{box-sizing:border-box}\nbody{margin:0;padding:12px;background:var(--paper);color:var(--ink2);font:14px/1.5 -apple-system,\"Segoe UI\",Roboto,Arial,sans-serif}\n.ba{display:grid;gap:8px}\n.pane{border:1px solid var(--inset);border-radius:10px;padding:10px;background:var(--card2)}\n.lbl{font:700 10px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--green);margin:0 0 6px}\n.tbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}\n.tbar button{font:600 12px/1 inherit;padding:7px 9px;border-radius:8px;border:1px solid var(--inset);background:var(--card2);color:var(--ink2);cursor:pointer}\n.tbar button.on{background:var(--ink2);color:var(--paper);border-color:var(--ink2)}\n.box{background:var(--card2);border:1px solid var(--inset);border-radius:8px;padding:8px 10px}\n.it{background:var(--card2);border:1px solid var(--inset);border-radius:8px;padding:8px 10px;font-size:13px}\n.note{font-size:12px;color:var(--green);margin:8px 0 0}\n.mono{font-family:ui-monospace,Consolas,monospace}\n.demo-lnk{color:var(--green);text-decoration:underline;cursor:pointer}\n.src{font:12px/1.6 ui-monospace,Consolas,monospace;background:var(--ink2);color:var(--card2);border-radius:10px;padding:10px 12px;white-space:pre-wrap;margin:0}\n.src .cm{color:var(--green)}\n.win{border:1px solid var(--inset);border-radius:10px;overflow:hidden;background:var(--paper)}\n.win-bar{display:flex;align-items:center;gap:6px;padding:6px 8px;background:var(--card2);border-bottom:1px solid var(--inset);font-size:11px;color:var(--green)}\n.dot{width:8px;height:8px;border-radius:50%;background:var(--inset)}\n.tab{background:var(--paper);border:1px solid var(--inset);border-bottom:none;border-radius:7px 7px 0 0;padding:4px 9px;font-size:11px;color:var(--ink2);max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.tag{display:inline-block;font:600 11px/1 ui-monospace,monospace;background:var(--card2);border:1px solid var(--inset);color:var(--ink2);border-radius:6px;padding:3px 6px}\n.vis{outline:2px dashed var(--bad);outline-offset:2px}\n";
   var D = [
     {h:"قبل: العناصر تحت بعض. بعد: display:grid على الأب، وبعدها تحدّد الأعمدة.",c:"display: grid",p:250,b:"<style>.g{display:grid;gap:6px;border:1px dashed var(--inset);border-radius:8px;padding:8px}.g div{background:var(--card2);border:1px solid var(--gline);border-radius:8px;padding:8px;font-size:12.5px;text-align:center}.g .hi{background:var(--tan-fill);border-color:var(--tan);color:var(--warn);font-weight:700}<\/style><div class=\"ba\"><div class=\"pane\"><p class=\"lbl\">before · block<\/p><div style=\"border:1px dashed var(--inset);border-radius:8px;padding:8px\"><div style=\"background:var(--card2);border:1px solid var(--gline);border-radius:8px;padding:8px;font-size:12px;margin-bottom:6px\">1<\/div><div style=\"background:var(--card2);border:1px solid var(--gline);border-radius:8px;padding:8px;font-size:12px;margin-bottom:6px\">2<\/div><div style=\"background:var(--card2);border:1px solid var(--gline);border-radius:8px;padding:8px;font-size:12px\">3<\/div><\/div><\/div><div class=\"pane\"><p class=\"lbl\">after · display:grid<\/p><div class=\"g\"><div>1<\/div><div>2<\/div><div>3<\/div><\/div><p class=\"note\" style=\"margin:6px 0 0\">display:grid لوحده بيعمل عمود واحد. الأعمدة بتيجي من grid-template-columns.<\/p><\/div><\/div>"},
     {h:"جرب: 1fr 1fr 1fr بترسم تلات أعمدة متساوية.",c:"grid-template-columns: 1fr 1fr 1fr",p:300,b:"<style>.g{display:grid;gap:6px;border:1px dashed var(--inset);border-radius:8px;padding:8px}.g div{background:var(--card2);border:1px solid var(--gline);border-radius:8px;padding:8px;font-size:12.5px;text-align:center}.g .hi{background:var(--tan-fill);border-color:var(--tan);color:var(--warn);font-weight:700}<\/style><div class=\"tbar\"><button type=\"button\" class=\"on\" onclick=\"gc('1fr')\">عمود واحد<\/button><button type=\"button\" class=\"\" onclick=\"gc('1fr 1fr 1fr')\">1fr 1fr 1fr<\/button><button type=\"button\" class=\"\" onclick=\"gc('200px 1fr')\">200px 1fr<\/button><\/div><div id=\"gc\" class=\"g\" style=\"grid-template-columns:1fr\"><div>1<\/div><div>2<\/div><div>3<\/div><div>4<\/div><div>5<\/div><div>6<\/div><\/div><p class=\"note\" id=\"gcn\">1fr: عمود واحد، كل عنصر بياخد سطر.<\/p><\u0073cript>function gc(v){document.getElementById(\"gc\").style.gridTemplateColumns=v;var b=document.querySelectorAll(\".tbar button\");for(var i=0;i<b.length;i++)b[i].className=(b[i].textContent==v)?\"on\":\"\";document.getElementById(\"gcn\").textContent=\"grid-template-columns: \"+v;}<\/script>"},
@@ -369,8 +373,8 @@ footer { grid-area: footer; }
     {h:"جرب: grid-column: 1 / 3 من الخط 1 للخط 3 = عمودين.",c:"grid-column: 1 / 3",p:240,b:"<style>.g{display:grid;gap:6px;border:1px dashed var(--inset);border-radius:8px;padding:8px}.g div{background:var(--card2);border:1px solid var(--gline);border-radius:8px;padding:8px;font-size:12.5px;text-align:center}.g .hi{background:var(--tan-fill);border-color:var(--tan);color:var(--warn);font-weight:700}<\/style><div class=\"g\" style=\"grid-template-columns:repeat(3,1fr)\"><div>1<\/div><div class=\"hi\" style=\"grid-column:1/3\">grid-column: 1 / 3<\/div><div>3<\/div><div>4<\/div><div>5<\/div><div>6<\/div><\/div><p class=\"note\">٣ أعمدة = ٤ خطوط. من 1 لـ 3 بيغطي العمود الأول والتاني. العنصر اللي بعده بيتزحزح.<\/p>"},
     {h:"1 / -1 = من أول خط لآخر خط، مهما كان عدد الأعمدة.",c:"grid-column: 1 / -1",p:260,b:"<style>.g{display:grid;gap:6px;border:1px dashed var(--inset);border-radius:8px;padding:8px}.g div{background:var(--card2);border:1px solid var(--gline);border-radius:8px;padding:8px;font-size:12.5px;text-align:center}.g .hi{background:var(--tan-fill);border-color:var(--tan);color:var(--warn);font-weight:700}<\/style><div class=\"g\" style=\"grid-template-columns:repeat(4,1fr)\"><div>1<\/div><div>2<\/div><div>3<\/div><div>4<\/div><div class=\"hi\" style=\"grid-column:1/-1\">grid-column: 1 / -1 · بعرض الصف كله<\/div><div>5<\/div><div>6<\/div><\/div><p class=\"note\">أأمن من رقم ثابت: لو عدد الأعمدة اتغيّر، السطر لسه بعرض الصف.<\/p>"},
     {h:"جرب: grid-row: span 2 بياخد صفين من غير أرقام.",c:"grid-row: span 2",p:250,b:"<style>.g{display:grid;gap:6px;border:1px dashed var(--inset);border-radius:8px;padding:8px}.g div{background:var(--card2);border:1px solid var(--gline);border-radius:8px;padding:8px;font-size:12.5px;text-align:center}.g .hi{background:var(--tan-fill);border-color:var(--tan);color:var(--warn);font-weight:700}<\/style><div class=\"g\" style=\"grid-template-columns:repeat(3,1fr)\"><div class=\"hi\" style=\"grid-row:span 2\">span 2<\/div><div>2<\/div><div>3<\/div><div>4<\/div><div>5<\/div><\/div><p class=\"note\">العنصر الأول خد صفين، والباقي اترصّ جنبه. span شغال على الاتنين: grid-column: span 2 كمان.<\/p>"},
-    {h:"أشهر استخدام: ترسم الصفحة كلها بأسماء.",c:"grid-template-areas",p:380,b:"<style>.ar{display:grid;gap:6px;grid-template-columns:160px 1fr;grid-template-areas:\"hd hd\" \"sb mn\" \"ft ft\";border:1px dashed var(--inset);border-radius:8px;padding:8px;font-size:12px}.ar>div{background:var(--card2);border:1px solid var(--gline);border-radius:8px;padding:10px;text-align:center}.ar .a1{grid-area:hd;background:#41544A;color:#EDE8DE;color:var(--paper)}.ar .a2{grid-area:sb;background:var(--card2)}.ar .a3{grid-area:mn;min-height:90px}.ar .a4{grid-area:ft;background:var(--card2)}<\/style><pre class=\"src\" style=\"margin:0 0 10px\">grid-template-areas:\n  \"hd hd\"\n  \"sb mn\"\n  \"ft ft\";<\/pre><div class=\"ar\"><div class=\"a1\">header<\/div><div class=\"a2\">sidebar<\/div><div class=\"a3\">main<\/div><div class=\"a4\">footer<\/div><\/div><p class=\"note\">كل سطر string، وكل سطر لازم نفس عدد الأسماء. الصفحة بقت خريطة تقراها.<\/p>"},
-    {h:"بعد ما رسمت الخريطة، كل عنصر بياخد اسمه بـ grid-area.",c:"grid-area: header",p:250,b:"<style>.ar2{display:grid;gap:6px;grid-template-columns:1fr 1fr;grid-template-areas:\"top top\" \"l r\";border:1px dashed var(--inset);border-radius:8px;padding:8px;font-size:12px}.ar2>div{border-radius:8px;padding:10px;text-align:center;background:var(--card2);border:1px solid var(--inset)}.ar2 .t{grid-area:top;background:#41544A;color:#EDE8DE;color:var(--paper)}<\/style><div class=\"ar2\"><div class=\"t\">grid-area: top<\/div><div>grid-area: l<\/div><div>grid-area: r<\/div><\/div><p class=\"note\">الاسم لازم يطابق الخريطة حرف بحرف. غلطة حرف = العنصر مش هيتحط في مكانه.<\/p>"},
+    {h:"أشهر استخدام: ترسم الصفحة كلها بأسماء.",c:"grid-template-areas",p:380,b:"<style>.ar{display:grid;gap:6px;grid-template-columns:160px 1fr;grid-template-areas:\"hd hd\" \"sb mn\" \"ft ft\";border:1px dashed var(--inset);border-radius:8px;padding:8px;font-size:12px}.ar>div{background:var(--card2);border:1px solid var(--gline);border-radius:8px;padding:10px;text-align:center}.ar .a1{grid-area:hd;background:var(--ink2);color:var(--paper)}.ar .a2{grid-area:sb;background:var(--card2)}.ar .a3{grid-area:mn;min-height:90px}.ar .a4{grid-area:ft;background:var(--card2)}<\/style><pre class=\"src\" style=\"margin:0 0 10px\">grid-template-areas:\n  \"hd hd\"\n  \"sb mn\"\n  \"ft ft\";<\/pre><div class=\"ar\"><div class=\"a1\">header<\/div><div class=\"a2\">sidebar<\/div><div class=\"a3\">main<\/div><div class=\"a4\">footer<\/div><\/div><p class=\"note\">كل سطر string، وكل سطر لازم نفس عدد الأسماء. الصفحة بقت خريطة تقراها.<\/p>"},
+    {h:"بعد ما رسمت الخريطة، كل عنصر بياخد اسمه بـ grid-area.",c:"grid-area: header",p:250,b:"<style>.ar2{display:grid;gap:6px;grid-template-columns:1fr 1fr;grid-template-areas:\"top top\" \"l r\";border:1px dashed var(--inset);border-radius:8px;padding:8px;font-size:12px}.ar2>div{border-radius:8px;padding:10px;text-align:center;background:var(--card2);border:1px solid var(--inset)}.ar2 .t{grid-area:top;background:var(--ink2);color:var(--paper)}<\/style><div class=\"ar2\"><div class=\"t\">grid-area: top<\/div><div>grid-area: l<\/div><div>grid-area: r<\/div><\/div><p class=\"note\">الاسم لازم يطابق الخريطة حرف بحرف. غلطة حرف = العنصر مش هيتحط في مكانه.<\/p>"},
     {h:"جرب: justify-items بيحرّك العنصر جوه خليته أفقيًا، و align-items رأسيًا.",c:"justify-items · align-items",p:280,b:"<style>.g{display:grid;gap:6px;border:1px dashed var(--inset);border-radius:8px;padding:8px}.g div{background:var(--card2);border:1px solid var(--gline);border-radius:8px;padding:8px;font-size:12.5px;text-align:center}.g .hi{background:var(--tan-fill);border-color:var(--tan);color:var(--warn);font-weight:700}<\/style><div class=\"tbar\"><button type=\"button\" class=\"on\" onclick=\"ji('start','start')\">start/start<\/button><button type=\"button\" class=\"\" onclick=\"ji('center','center')\">center/center<\/button><button type=\"button\" class=\"\" onclick=\"ji('end','end')\">end/end<\/button><\/div><div id=\"ji\" class=\"g\" style=\"grid-template-columns:repeat(3,1fr);justify-items:start;align-items:start\"><div style=\"width:70%\">1<\/div><div style=\"width:70%;padding:18px\">2<\/div><div style=\"width:70%\">3<\/div><\/div><p class=\"note\" id=\"jin\">start: العنصر على أول خليته. لاحظ إن حجم الخلية نفسه ما اتغيّرش.<\/p><\u0073cript>function ji(a,b){var e=document.getElementById(\"ji\");e.style.justifyItems=a;e.style.alignItems=b;document.getElementById(\"jin\").textContent=\"justify-items:\"+a+\" · align-items:\"+b+\" — الحركة جوه الخلية.\";}<\/script>"},
     {h:"جرب: justify-content بيحرّك كل الأعمدة مع بعض، بس لما يكون فيه مساحة فاضية.",c:"justify-content · align-content",p:300,b:"<style>.g{display:grid;gap:6px;border:1px dashed var(--inset);border-radius:8px;padding:8px}.g div{background:var(--card2);border:1px solid var(--gline);border-radius:8px;padding:8px;font-size:12.5px;text-align:center}.g .hi{background:var(--tan-fill);border-color:var(--tan);color:var(--warn);font-weight:700}<\/style><div class=\"tbar\"><button type=\"button\" class=\"on\" onclick=\"jc2('start')\">start<\/button><button type=\"button\" class=\"\" onclick=\"jc2('center')\">center<\/button><button type=\"button\" class=\"\" onclick=\"jc2('space-between')\">space-between<\/button><\/div><div id=\"jc2\" class=\"g\" style=\"grid-template-columns:repeat(3,90px);justify-content:start;height:120px\"><div>1<\/div><div>2<\/div><div>3<\/div><\/div><p class=\"note\" id=\"jc2n\">start: الأعمدة على أول الصندوق، والفراغ كله على اليمين.<\/p><\u0073cript>function jc2(v){document.getElementById(\"jc2\").style.justifyContent=v;var b=document.querySelectorAll(\".tbar button\");for(var i=0;i<b.length;i++)b[i].className=(b[i].textContent==v)?\"on\":\"\";document.getElementById(\"jc2n\").textContent=v+\": بيحرّك مجموعة الأعمدة كلها جوه الصندوق.\";}<\/script>"}
   ];
@@ -384,15 +388,14 @@ footer { grid-area: footer; }
     f.style.height=minh+'px';
     function fit(){try{var h=Math.ceil(f.contentDocument.body.getBoundingClientRect().height);if(h){f.style.height=Math.max(90,Math.min(1200,h+12))+'px';}}catch(e){}}
     f.addEventListener('load',function(){fit();setTimeout(fit,250);setTimeout(fit,900);});
-    f.srcdoc='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>'+BASE+'</style></head><body>'+D[i].b+
-      '<scr'+'ipt>function pvh(){try{parent.postMessage({pv:'+i+',h:Math.ceil(document.body.getBoundingClientRect().height)},'*')}catch(e){}}'+
+    var th=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
+    f.srcdoc='<!DOCTYPE html><html lang="en" data-theme="'+th+'"><head><meta charset="utf-8"><style>'+TOK+BASE+'</style></head><body>'+D[i].b+
+      '<scr'+'ipt>'+
+      'function pvh(){try{parent.postMessage({pv:'+i+',h:Math.ceil(document.body.getBoundingClientRect().height)},"*")}catch(e){}}'+
       'window.addEventListener("load",pvh);document.addEventListener("click",function(){setTimeout(pvh,60)});'+
-      'document.addEventListener("input",function(){setTimeout(pvh,60)});setInterval(pvh,700);</scr'+'ipt><script src="../../notice.js?v=4" defer></script>
-<script src="../next-lecture.js?v=1" defer></script>
-<script src="../summary-tools.js?v=1" defer></script>
-<script src="/study-hub/visit.js?v=1" defer></script>
-<script src="../../theme.js?v=25"></script><script>(function(){try{if(window.MNU_THEME&&window.MNU_THEME.watch)window.MNU_THEME.watch();}catch(e){}})();</script>
-</body></html>';
+      'document.addEventListener("input",function(){setTimeout(pvh,60)});setInterval(pvh,700);'+
+      '</scr'+'ipt>'+
+      '</body></html>';
     return f;
   }
   window.addEventListener('message',function(e){
@@ -419,5 +422,9 @@ footer { grid-area: footer; }
   }
 })();
 </script>
+<script src="../next-lecture.js?v=1" defer></script>
+<script src="../summary-tools.js?v=1" defer></script>
+<script src="/study-hub/visit.js?v=1" defer></script>
+<script src="../../theme.js?v=25"></script><script>(function(){try{if(window.MNU_THEME&&window.MNU_THEME.watch)window.MNU_THEME.watch();}catch(e){}})();</script>
 </body>
 </html>
