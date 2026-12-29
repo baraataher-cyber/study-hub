@@ -629,9 +629,13 @@
   if (themeBtn) themeBtn.onclick = function () {
     const dark = document.documentElement.getAttribute('data-theme') === 'dark';
     const next = dark ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    try { const saved = JSON.parse(localStorage.getItem('mnu-hub-v1') || '{}'); saved.theme = next; localStorage.setItem('mnu-hub-v1', JSON.stringify(saved)); } catch (e) {}
-    paintTheme();
+    const commit = function () {
+      document.documentElement.setAttribute('data-theme', next);
+      try { const saved = JSON.parse(localStorage.getItem('mnu-hub-v1') || '{}'); saved.theme = next; localStorage.setItem('mnu-hub-v1', JSON.stringify(saved)); } catch (e) {}
+      paintTheme();
+    };
+    /* the same circle the student pages use, from this button */
+    if (window.MNU_THEME) window.MNU_THEME.flip(themeBtn, commit); else commit();
   };
   paintTheme();
 

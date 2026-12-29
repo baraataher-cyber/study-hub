@@ -629,29 +629,10 @@
      snapshot layer itself so the page never re-lays-out mid-wipe and the wipe
      runs at the display's own refresh rate. Anything that cannot snapshot the
      page, or a reader who asked for less motion, gets an instant flip. */
-  function themeOrigin(el) {
-    var x = window.innerWidth / 2, y = 0;
-    try {
-      var b = el && el.getBoundingClientRect ? el.getBoundingClientRect() : null;
-      if (b && (b.width || b.height)) { x = b.left + b.width / 2; y = b.top + b.height / 2; }
-    } catch (e) {}
-    var dx = Math.max(x, window.innerWidth - x), dy = Math.max(y, window.innerHeight - y);
-    return { x: Math.round(x), y: Math.round(y), r: Math.ceil(Math.sqrt(dx * dx + dy * dy)) };
-  }
+  /* the theme circle lives in theme.js so the owner page runs the same code */
   function flipTheme(el, commit) {
-    var reduce = false;
-    try { reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) {}
-    if (reduce || !document.startViewTransition || !document.documentElement.animate) { commit(); return; }
-    var o = themeOrigin(el), t;
-    try { t = document.startViewTransition(commit); } catch (e2) { commit(); return; }
-    try {
-      t.ready.then(function () {
-        document.documentElement.animate(
-          { clipPath: ["circle(0px at " + o.x + "px " + o.y + "px)", "circle(" + o.r + "px at " + o.x + "px " + o.y + "px)"] },
-          { duration: 450, easing: "cubic-bezier(.24,.66,.3,1)", fill: "both", pseudoElement: "::view-transition-new(root)" }
-        );
-      })["catch"](function () {});
-    } catch (e3) {}
+    if (window.MNU_THEME) { window.MNU_THEME.flip(el, commit); return; }
+    commit();
   }
   function switchTheme(el, after) {
     var next = st.theme === "dark" ? "light" : "dark";

@@ -1682,15 +1682,15 @@ button,a,.lv-chip,.mnu-acct-btn,.mark{-webkit-tap-highlight-color:transparent;to
    eight, each one transform and opacity only, and the ninth onward shares the last
    delay so a long page never turns into thirty animations. */
 
-#view.page-in > *{animation:mnuRise .5s cubic-bezier(.16,1.02,.3,1) both}
-#view.page-in > *:nth-child(1){animation-delay:0ms}
-#view.page-in > *:nth-child(2){animation-delay:45ms}
-#view.page-in > *:nth-child(3){animation-delay:90ms}
-#view.page-in > *:nth-child(4){animation-delay:135ms}
-#view.page-in > *:nth-child(5){animation-delay:180ms}
-#view.page-in > *:nth-child(6){animation-delay:225ms}
-#view.page-in > *:nth-child(7){animation-delay:270ms}
-#view.page-in > *:nth-child(n+8){animation-delay:315ms}
+#view.page-in > *, .ow-enter > *{animation:mnuRise .5s cubic-bezier(.16,1.02,.3,1) both}
+#view.page-in > *:nth-child(1), .ow-enter > *:nth-child(1){animation-delay:0ms}
+#view.page-in > *:nth-child(2), .ow-enter > *:nth-child(2){animation-delay:45ms}
+#view.page-in > *:nth-child(3), .ow-enter > *:nth-child(3){animation-delay:90ms}
+#view.page-in > *:nth-child(4), .ow-enter > *:nth-child(4){animation-delay:135ms}
+#view.page-in > *:nth-child(5), .ow-enter > *:nth-child(5){animation-delay:180ms}
+#view.page-in > *:nth-child(6), .ow-enter > *:nth-child(6){animation-delay:225ms}
+#view.page-in > *:nth-child(7), .ow-enter > *:nth-child(7){animation-delay:270ms}
+#view.page-in > *:nth-child(n+8), .ow-enter > *:nth-child(n+8){animation-delay:315ms}
 @keyframes mnuRise{
   0%{opacity:.001;transform:translateY(14px) scale(.985)}
   70%{opacity:1;transform:translateY(-2px) scale(1.002)}
@@ -1698,7 +1698,7 @@ button,a,.lv-chip,.mnu-acct-btn,.mark{-webkit-tap-highlight-color:transparent;to
 }
 @keyframes pageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 @media (prefers-reduced-motion: reduce){
-  #view.page-in > *{animation:none!important}
+  #view.page-in > *, .ow-enter > *{animation:none!important}
 }
 
 /* ---------- the way in, on a phone ----------

@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600&family=Alexandria:wght@400..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css?v=267">
 <link rel="stylesheet" href="ideas.css?v=6">
-<link rel="stylesheet" href="owner.css?v=18">
+<link rel="stylesheet" href="owner.css?v=19">
 <link rel="stylesheet" href="copyright.css?v=2">
 <script>
 /* the same theme as the hub, before first paint */
@@ -33,7 +33,7 @@ try {
   </div>
 </header>
 
-<main class="ow">
+<main class="ow ow-enter">
   <div class="ow-head">
     <h1>إدارة الطلاب</h1>
     <p class="ow-meta" id="meta">لسه البيانات ما اتحمّلتش</p>
@@ -53,7 +53,7 @@ try {
     </div>
   </section>
 
-  <div id="panel" hidden>
+  <div id="panel" class="ow-enter" hidden>
     <div class="ow-tabs" role="tablist" aria-label="أقسام الإدارة">
       <button type="button" role="tab" id="tabStudents" class="ow-tab" aria-controls="viewStudents" aria-selected="true">الطلاب <span class="ow-tab-n" id="tabStudentsN"></span></button>
       <button type="button" role="tab" id="tabIdeas" class="ow-tab" aria-controls="viewIdeas" aria-selected="false">الاقتراحات <span class="ow-tab-n" id="tabIdeasN"></span></button>
@@ -147,9 +147,10 @@ try {
 </dialog>
 
 <script src="firebase-config.js?v=26"></script>
+<script src="theme.js?v=1"></script>
 <script src="auth.js?v=57"></script>
 <script src="mark.js?v=1"></script>
-<script src="owner.js?v=28"></script>
+<script src="owner.js?v=29"></script>
 <script src="notice.js?v=4" defer></script>
 <script src="/study-hub/mnu/popupkeys.js?v=1"></script>
 </body>
