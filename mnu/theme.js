@@ -87,5 +87,28 @@
       try { flip(lastEl, done); } catch (e) { done(); }
     }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
   }
+  /* ---- the way back into the screen you came from ----
+     A study page opens in a new tab, so the browser's back arrow has nothing to go
+     back to: the tab was born on that page. The hub adds ?from=<route> when it opens
+     one, and every standalone page carries a back link - this points that link at
+     the exact screen instead of the hub's front page. */
+  function backToFrom() {
+    try {
+      var from = new URLSearchParams(location.search || "").get("from");
+      if (!from) return;
+      if (!/^[a-z0-9\/_-]+$/i.test(from)) return;
+      var href = "../../index.html#/" + from;
+      var links = document.querySelectorAll("a.back, a.hubback, a.hub, .top a[href*='index.html'], a[href*='index.html#']");
+      for (var i = 0; i < links.length; i++) {
+        var a = links[i];
+        if (a.getAttribute("data-mnu-back")) continue;
+        a.setAttribute("href", href);
+        a.setAttribute("data-mnu-back", "1");
+      }
+    } catch (e) {}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", backToFrom);
+  else backToFrom();
+
   window.MNU_THEME = { flip: flip, flipLayer: flipLayer, watch: watch, origin: origin };
 })();

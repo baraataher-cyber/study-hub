@@ -1578,6 +1578,9 @@
         '<div class="grid-3">' + list.map(function (x) {
           var isPdf = /\.pdf$/i.test(x.n), k = kindOf(x.n), isTxt = /\.txt$/i.test(x.n);
           var href = isTxt ? "text.html?f=" + encodeURIComponent(String(x.u).replace("/study-hub/mnu/", "")) : x.u;
+          /* the page opens in its own tab, so it needs to know which screen sent it:
+             its back link goes there instead of to the hub's front page */
+          if (!isTxt && /\.html$/i.test(String(x.u))) href = x.u + "?from=" + encodeURIComponent(st.route);
           var bits = [ar ? k[0] : k[1]];
           if (x.s) bits.push(bytes(x.s, ar));
           if (x.p) bits.push(count(x.p, "page", ar));
@@ -2812,6 +2815,7 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
         e.preventDefault();
         var h = b.getAttribute("data-open-file");
         if (!h) return;
+        if (/\.html$/i.test(h) && h.indexOf("from=") < 0) h = h + "?from=" + encodeURIComponent(st.route);
         var a = document.createElement("a");
         a.href = h; a.target = "_blank"; a.rel = "noopener noreferrer";
         document.body.appendChild(a); a.click();
@@ -3040,6 +3044,9 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
      to the home page: it lands on the screen it was always meant to open. */
   var ROUTE_ALIAS = { code: "lab", try: "lab", playground: "lab", progress: "board", xp: "board", shelf: "subjects", materials: "subjects" };
   function routeFromHash() {
+    /* a tab opened with no hash (the icon, a bookmark, the back arrow out of a file)
+       lands on the screen the student was last on, not on the front page */
+    if (!location.hash && st && st.route && st.route !== "home") return st.route;
     var h = (location.hash || "#/home").replace(/^#\/?/, "") || "home";
     var base = h.split("/")[0];
     if (ROUTE_ALIAS[base]) h = ROUTE_ALIAS[base] + h.slice(base.length);
