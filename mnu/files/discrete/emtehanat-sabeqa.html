@@ -431,6 +431,7 @@ table.mat td.hr{background:var(--saw)}table.mat td.hc{background:var(--did)}
 .pat .btn{min-height:44px;padding:6px 12px}
 
 /* ---------- mock ---------- */
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .timer{position:sticky;top:76px;z-index:6;background:var(--gold);color:var(--paper);font:800 1rem var(--f-en);border-radius:99px;padding:5px 16px;width:max-content;margin-inline-start:auto}
 .qno{font-weight:800;color:var(--accent-ink);margin:6px 0 -4px}
 .score{font:800 2.4rem var(--f-en)}
@@ -14899,7 +14900,7 @@ function startExam(ex){
   }).join("");
   const hidden = ex.items.filter(it=>it.h===undefined && !exVisible(it)).length;
   main.innerHTML = `<div class="col" id="papercol">
-    <div class="count"><h1 class="h" style="font-size:1.15rem">${esc(ex.title)}</h1><div class="timer" id="timer">00:00</div></div>
+    <div class="count"><h1 class="h" style="font-size:1.15rem">${esc(ex.title)}</h1><time class="timer" id="timer" datetime="PT0S" role="timer" aria-label="وقت الورقة">00:00</time><span id="timerAnn" class="sr" aria-live="polite" aria-atomic="true"></span></div>
     <div class="explain"><p class="lbl" style="margin:0">اعرض: <small>الشفوي = Ch1 + Ch2 من غير nested quantifiers · الفاينل = Ch1 + Ch2 + Ch3</small></p><div class="seg" data-g="exf">${[["all","الورقة كلها"],["oral","الشفوي"],["final","الفاينل"]].map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${EXF===v}">${t}</button>`).join("")}</div>
       <p class="muted" style="margin:0">${ex.time?`المدة الأصلية: ${esc(ex.time)} · `:""}التايمر شغّال عشان تعرف سرعتك. الاختيارات بتتصحح لوحدها لما تسلّم، والأسئلة اللي بتتكتب حلها في ورقة وبعدين قارن بالحل وصحّح لنفسك.${hidden?` · مخبّي ${hidden} سؤال مش في النطاق اللي اخترته.`:""}</p>
       ${ex.pages&&ex.pages.length?`<button type="button" class="btn" data-pages="${ex.id}">📄 شوف الورقة الأصلية</button>`:""}</div>
@@ -14912,7 +14913,7 @@ function startExam(ex){
   isolateLatin(main);
   const t0 = Date.now();
   timerId = setInterval(()=>{ const t = $("#timer"); if(!t){ clearInterval(timerId); return; } const sec = Math.floor((Date.now()-t0)/1000);
-    t.textContent = `${String(Math.floor(sec/60)).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`; }, 1000);
+    mnuPaintTimer(t, sec); }, 1000);
   main.onclick = e=>{ const b = e.target.closest("button"); if(!b) return;
     if(b.dataset.pages){ openPages(ex); return; }
     const g = b.closest("[data-g]");
@@ -14982,9 +14983,19 @@ function viewMock(){
       startPaper(shuffle(qs), "امتحان تجريبي"); }
   };
 }
+function mnuPaintTimer(t, sec){
+  const m = Math.floor(sec/60), ss = sec%60;
+  t.textContent = `${String(m).padStart(2,"0")}:${String(ss).padStart(2,"0")}`;
+  t.setAttribute("datetime", "PT" + sec + "S");
+  const ann = document.getElementById("timerAnn");
+  if (ann && m >= 1 && m !== +ann.dataset.m) {
+    ann.dataset.m = m;
+    ann.textContent = m === 1 ? "مرت دقيقة" : m === 2 ? "مرت دقيقتين" : m <= 10 ? `مرت ${m} دقائق` : `مرت ${m} دقيقة`;
+  }
+}
 function startPaper(qs, title){
   clearInterval(timerId);
-  main.innerHTML = `<div class="col" id="papercol"><div class="count"><h1 class="h" style="font-size:1.15rem">${esc(title)} · ${qs.length} سؤال</h1><div class="timer" id="timer">00:00</div></div><p class="mnu-say" id="paperSay" aria-live="polite"></p><div id="result"></div><div id="paper" class="col" style="max-width:none;gap:18px"></div>
+  main.innerHTML = `<div class="col" id="papercol"><div class="count"><h1 class="h" style="font-size:1.15rem">${esc(title)} · ${qs.length} سؤال</h1><time class="timer" id="timer" datetime="PT0S" role="timer" aria-label="وقت الورقة">00:00</time><span id="timerAnn" class="sr" aria-live="polite" aria-atomic="true"></span></div><p class="mnu-say" id="paperSay" aria-live="polite"></p><div id="result"></div><div id="paper" class="col" style="max-width:none;gap:18px"></div>
     <div class="row" id="subrow"><button type="button" class="btn pri" id="submit">سلّم الورقة</button><button type="button" class="btn" id="quit" style="flex:0 0 auto">إلغاء</button></div></div>`;
   const paper = $("#paper"); live.clear();
   qs.forEach((q,k)=>{ paper.insertAdjacentHTML("beforeend", `<p class="qno">سؤال ${k+1} من ${qs.length}</p>`); paper.appendChild(card(q,{exam:true})); });
@@ -15000,7 +15011,7 @@ function startPaper(qs, title){
   });
   const t0 = Date.now();
   timerId = setInterval(()=>{ const t = $("#timer"); if(!t){ clearInterval(timerId); return; } const s = Math.floor((Date.now()-t0)/1000);
-    t.textContent = `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`; }, 1000);
+    mnuPaintTimer(t, s); }, 1000);
   $("#submit").onclick = ()=>{
     clearInterval(timerId); if (sayEl) { sayEl.textContent = ""; sayEl.hidden = true; }
     let ok = 0, blank = 0; const wrongCh = [];
