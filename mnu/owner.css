@@ -180,3 +180,107 @@ html[data-theme="dark"] .ow-ghost{border-color:rgba(0,0,0,.22)}
 @media (prefers-color-scheme:dark){
   .ow-badge.is-warn{background:#3a2f18;color:#f0d8a6;border-color:#5a4726}
 }
+
+/* ---------- glass, on this page only ----------
+   True refraction over live content cannot hold 60fps on a mid-range Android, so this
+   is the achievable layer: blur plus saturation, a specular line along the top and the
+   edges, a baked noise tile, and a curved edge light. The mesh gradient behind it is
+   not decoration: a flat cream page turns glass milky and costs contrast, and the
+   gradient is what the blur has to work with. */
+html[data-theme="light"] .owner-page{
+  --ow-glass:linear-gradient(180deg,rgba(255,255,255,.64),rgba(255,255,255,.36));
+  --ow-glass-line:rgba(255,255,255,.72);
+  --ow-glass-edge:rgba(31,42,36,.07);
+  --ow-glass-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 -1px 0 rgba(31,42,36,.06) inset,0 10px 30px rgba(31,42,36,.08);
+  --ow-spec:rgba(255,255,255,.55);
+  --ow-blur:blur(18px) saturate(1.45);
+}
+html[data-theme="dark"] .owner-page{
+  --ow-glass:linear-gradient(180deg,rgba(54,64,54,.56),rgba(26,32,25,.44));
+  --ow-glass-line:rgba(190,210,190,.16);
+  --ow-glass-edge:rgba(0,0,0,.45);
+  --ow-glass-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 -1px 0 rgba(0,0,0,.45) inset,0 10px 30px rgba(0,0,0,.45);
+  --ow-spec:rgba(255,255,255,.10);
+  --ow-blur:blur(18px) saturate(1.2);
+}
+.owner-page{position:relative;transition:background-color .28s ease,color .28s ease}
+.owner-page::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(48% 34% at 10% 2%,color-mix(in srgb,var(--green) 52%,transparent),transparent 70%),
+    radial-gradient(36% 26% at 99% 26%,color-mix(in srgb,var(--tan-fill) 30%,transparent),transparent 76%),
+    radial-gradient(58% 40% at 38% 58%,color-mix(in srgb,var(--green) 26%,transparent),transparent 74%),
+    radial-gradient(70% 46% at 52% 104%,color-mix(in srgb,var(--green) 44%,transparent),transparent 76%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.14'/%3E%3C/svg%3E"),
+    var(--paper);
+}
+html[data-theme="dark"] .owner-page::before{
+  background:
+    radial-gradient(52% 38% at 12% 4%,color-mix(in srgb,var(--green) 30%,transparent),transparent 72%),
+    radial-gradient(46% 34% at 88% 12%,color-mix(in srgb,var(--tan-fill) 18%,transparent),transparent 74%),
+    radial-gradient(64% 44% at 44% 98%,color-mix(in srgb,var(--green) 22%,transparent),transparent 76%),
+    var(--paper);
+}
+/* the baked noise rides in the same painted layer as the mesh: a separate full-screen
+   layer with a blend mode costs a blend of the whole viewport on every scroll frame */
+.owner-page>*{position:relative;z-index:1}
+.owner-page .ow-band{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(59,91,75,.94),rgba(46,74,60,.88));border-bottom:1px solid var(--ow-glass-line);backdrop-filter:var(--ow-blur);-webkit-backdrop-filter:var(--ow-blur)}
+html[data-theme="dark"] .owner-page .ow-band{background:linear-gradient(180deg,rgba(32,42,35,.94),rgba(22,28,23,.90))}
+.owner-page .ow-band::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% -35%,rgba(255,255,255,.26),transparent 62%)}
+.owner-page .ow-band-in{position:relative;z-index:1}
+.owner-page .ow-theme{min-width:48px;font-size:16px;line-height:1}
+.owner-page .ow-gate,.owner-page .ow-dialog{
+  background:var(--ow-glass);border:1px solid var(--ow-glass-line);
+  box-shadow:var(--ow-glass-shadow);backdrop-filter:var(--ow-blur);-webkit-backdrop-filter:var(--ow-blur);
+}
+.owner-page .ow-search input,.owner-page .ow-btn,.owner-page .ow-chip,.owner-page .ow-controls select,
+.owner-page .ow-live,.owner-page .ow-live-name,.owner-page .ow-notice{
+  background:var(--ow-glass);border:1px solid var(--ow-glass-line);
+  box-shadow:0 1px 0 var(--ow-spec) inset;
+  backdrop-filter:blur(12px) saturate(1.35);-webkit-backdrop-filter:blur(12px) saturate(1.35);
+  transition:background-color .28s ease,border-color .28s ease,color .28s ease;
+}
+.owner-page .ow-btn:hover,.owner-page .ow-chip:hover,.owner-page .ow-controls select:hover,.owner-page .ow-live-name:hover{background:var(--ow-glass);border-color:var(--gline)}
+.owner-page .ow-solid,.owner-page .ow-solid:hover{background:linear-gradient(180deg,var(--green),var(--green2));border-color:transparent;box-shadow:0 1px 0 rgba(255,255,255,.28) inset,0 6px 18px rgba(31,42,36,.18);color:var(--paper)}
+/* the list becomes a stack of glass rows: the hairline ledger reads flat once the
+   page behind it is alive */
+.owner-page .ow-rows{display:flex;flex-direction:column;gap:8px}
+.owner-page .ow-row{
+  border:1px solid var(--ow-glass-line);border-radius:14px;background:var(--ow-glass);
+  box-shadow:var(--ow-glass-shadow);backdrop-filter:var(--ow-blur);-webkit-backdrop-filter:var(--ow-blur);
+  padding-inline:var(--s3);transition:background-color .2s ease,border-color .2s ease,transform .2s ease;
+}
+.owner-page .ow-rows>li:first-child>.ow-row{border-top:1px solid var(--ow-glass-line)}
+.owner-page .ow-row:hover{background:var(--ow-glass);border-color:var(--gline)}
+.owner-page .ow-row:active{transform:scale(.995)}
+.owner-page .ow-ideas .ow-idea{border:1px solid var(--ow-glass-line);border-radius:14px;background:var(--ow-glass);backdrop-filter:var(--ow-blur);-webkit-backdrop-filter:var(--ow-blur);box-shadow:var(--ow-glass-shadow);padding:var(--s3)}
+.owner-page .ow-badge{background:rgba(255,255,255,.5);border-color:var(--ow-glass-line)}
+html[data-theme="dark"] .owner-page .ow-badge{background:rgba(255,255,255,.08)}
+.owner-page .ow-tabs{border-bottom:1px solid var(--ow-glass-line)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .owner-page .ow-row,.owner-page .ow-dialog,.owner-page .ow-gate,.owner-page .ow-btn,.owner-page .ow-search input{background:var(--card);border-color:var(--line)}
+}
+@media (prefers-reduced-motion:reduce){
+  .owner-page,.owner-page *{transition:none!important;animation:none!important}
+}
+
+/* ---------- the mobile list ----------
+   A long address used to wrap to one lonely letter on a phone. The row keeps one line
+   per field: the address ellipsises, the numbers keep their width. */
+.owner-page .ow-row-email{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;display:block}
+.owner-page .ow-row-line{flex-wrap:nowrap;min-width:0}
+.owner-page .ow-row-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.owner-page .ow-badge{flex:none}
+@media (max-width:639px){
+  .owner-page .ow-row{grid-template-columns:minmax(0,1fr) auto auto 12px;gap:var(--s1);padding-inline:var(--s2)}
+  .owner-page .ow-num{min-width:40px}
+  .owner-page .ow-num b{font-size:13px}
+}
+
+/* the blur is the expensive part, and its cost grows with the area it covers: on a
+   wide screen a smaller radius keeps the same look and the frame budget */
+@media (min-width:1024px){
+  html[data-theme="light"] .owner-page{--ow-blur:blur(14px) saturate(1.4)}
+  html[data-theme="dark"] .owner-page{--ow-blur:blur(14px) saturate(1.18)}
+  .owner-page .ow-row,.owner-page .ow-dialog,.owner-page .ow-gate{backdrop-filter:var(--ow-blur);-webkit-backdrop-filter:var(--ow-blur)}
+}

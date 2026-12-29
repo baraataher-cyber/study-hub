@@ -64,16 +64,15 @@
 
   /* ---------- tabs ---------- */
   function setTab(name) {
-    tab = name; [['Students','students'], ['Ideas','ideas'], ['Live','live']].forEach(([id, key]) => {
+    tab = name; [['Students','students'], ['Ideas','ideas']].forEach(([id, key]) => {
       const btn = el('tab' + id), view = el('view' + id);
       const on = key === name;
       if (btn) btn.setAttribute('aria-selected', String(on));
       if (view) view.hidden = !on;
     });
     if (name === 'ideas') loadIdeas();
-    /* the poll belongs to the page, not to the live tab: switching to students or
-       ideas used to stop it, and then a new signup never appeared until a reload */
-    if (name === 'live') renderLive();
+    /* the poll belongs to the page, not to a tab: a new signup shows up in the
+       header line without a reload */
     startLive();
   }
   function bindTab(id, name) {
@@ -83,7 +82,7 @@
     btn.addEventListener('keydown', e => {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
       e.preventDefault();
-      const order = ['students','ideas','live'];
+      const order = ['students','ideas'];
       const i = order.indexOf(tab), step = (e.key === 'ArrowRight' ? 1 : -1) * (document.documentElement.dir === 'rtl' ? -1 : 1);
       const next = order[(i + step + order.length) % order.length];
       setTab(next);
@@ -110,7 +109,7 @@
     const box = el('liveCount'), n = el('liveCountN'), who = el('liveWho');
     if (!box || !n) return;
     const now = Date.now();
-    const live = rows.filter(r => r.seen && now - r.seen < LIVE_MS).sort((a, b) => b.seen - a.seen);
+    const live = rows.filter(r => r.seen && now - r.seen < LIVE_MS && r.id !== ownerUid()).sort((a, b) => b.seen - a.seen);
     n.textContent = number.format(live.length);
     box.hidden = false;
     box.classList.toggle('is-empty', !live.length);
@@ -144,35 +143,6 @@
   }
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') refreshIfStale(); });
   window.addEventListener('focus', refreshIfStale);
-  function renderLive() {
-    if (!uid || uid !== ownerUid()) return;
-    const box = el('live'), empty = el('liveEmpty');
-    if (!box) return;
-    const now = Date.now();
-    const live = rows.filter(r => r.seen && now - r.seen < LIVE_MS).sort((a, b) => b.seen - a.seen);
-    box.replaceChildren(...live.map(r => {
-      const li = make('li'), btn = make('button', 'ow-row'); btn.type = 'button';
-      btn.setAttribute('aria-haspopup', 'dialog');
-      const main = make('span', 'ow-row-main');
-      const line = make('span', 'ow-row-line');
-      line.append(make('bdi', 'ow-row-name', label(r)), make('span', 'ow-badge is-new', 'لايف'));
-      main.append(line, make('bdi', 'ow-row-email', r.email || 'البريد مش مسجّل', r.email ? 'ltr' : 'rtl'));
-      const chev = make('span', 'ow-chevron', '‹'); chev.setAttribute('aria-hidden', 'true');
-      btn.append(main, chev);
-      btn.addEventListener('click', () => showStudent(r));
-      li.append(btn);
-      return li;
-    }));
-    box.hidden = !live.length;
-    if (empty) {
-      empty.hidden = !!live.length;
-      if (!live.length) empty.textContent = 'مفيش حد لايف دلوقتي · اتأكدنا ' + clock.format(now);
-    }
-    text('tabLiveN', live.length ? number.format(live.length) : '');
-    paintLiveCount();
-  }
-
-  /* ---------- students ---------- */
   function render() {
     if (uid !== ownerUid() || !uid) return;
     const now = fetchedAt || Date.now();
@@ -304,7 +274,7 @@
       if (currentUid === ownerUid() && request === serial) notice('ما قدرناش نحدّث البيانات. جرّب تاني.', true);
     } finally {
       clearTimeout(watchdog);
-      if (currentUid === ownerUid() && request === serial) { loading = false; el('refresh').disabled = false; render(); paintLiveCount(); if (tab === 'live') renderLive(); }
+      if (currentUid === ownerUid() && request === serial) { loading = false; el('refresh').disabled = false; render(); paintLiveCount(); }
     }
   }
   function showStudent(row) {
@@ -397,9 +367,10 @@
       render();
     }
   }
-  el('approve').onclick = function () { if (picked) setApproved(picked, !picked.ok); };
-  const approveAllBtn = el('approveAll');
-  if (approveAllBtn) approveAllBtn.onclick = approveAll;
+  /* the bulk control is the only one left, and it asks first */
+  el('approveAll').onclick = function () { if (!el('approveAll').disabled) el('confirmApprove').showModal(); };
+  el('cancelApprove').onclick = function () { el('confirmApprove').close(); };
+  el('confirmApproveBtn').onclick = function () { el('confirmApprove').close(); approveAll(); };
 
   el('delete').onclick = function () {
     if (!picked || !uid || uid !== ownerUid() || deleting) return;
@@ -533,7 +504,23 @@
   bindTab('tabStudents', 'students');
   bindTab('tabIdeas', 'ideas');
   bindTab('tabSeats', 'seats');
-  bindTab('tabLive', 'live');
+
+  /* ---------- the same theme switch the student pages carry ---------- */
+  const themeBtn = el('theme');
+  function paintTheme() {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (!themeBtn) return;
+    themeBtn.textContent = dark ? '\u2600' : '\u263E';
+    themeBtn.setAttribute('aria-label', dark ? 'الوضع النهاري' : 'الوضع الليلي');
+  }
+  if (themeBtn) themeBtn.onclick = function () {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const next = dark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { const saved = JSON.parse(localStorage.getItem('mnu-hub-v1') || '{}'); saved.theme = next; localStorage.setItem('mnu-hub-v1', JSON.stringify(saved)); } catch (e) {}
+    paintTheme();
+  };
+  paintTheme();
 
   window.MNU_OWNER_PAINT = syncAccount;
   syncAccount();
