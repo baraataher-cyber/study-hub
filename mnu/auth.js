@@ -661,7 +661,13 @@
       if (!snap.exists()) patch.email = u.email || "";
       if (!snap.exists()) patch.createdAt = db.serverTimestamp();
       return db.setDoc(ref, patch, { merge: true });
-    }).catch(function () {});
+    }).catch(function () {
+      /* a read that fails is not an empty account. The page is told, so it can say
+         it in words instead of showing a panel with nothing in it. */
+      S.profileErr = true;
+      window.MNU_PROFILE_ERR = { uid: u.uid, at: Date.now() };
+      try { document.dispatchEvent(new CustomEvent("mnu:profile-error", { detail: { uid: u.uid } })); } catch (e) {}
+    });
   }
 
   function loadProgress(uid) {

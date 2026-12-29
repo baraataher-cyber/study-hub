@@ -375,7 +375,8 @@
     var subj = D.subjects.map(function (s) {
       var on = st.route === "subject/" + s.id;
       var fin = contentDone(s);
-      return '<button class="nav-item' + (on ? " active" : "") + '" data-go="subject/' + s.id + '"><span class="sn"><span>' + (s.id === "prog2" ? T({ en: "Programming 2", ar: "\u0628\u0631\u0645\u062c\u0629 2" }) : T(s.name)) + "</span>" + exTag(s, L2 === "ar") + '</span><span class="count' + (fin ? " done-c" : "") + '">' + (fin ? (L2 === "ar" ? "\u0645\u0643\u062a\u0645\u0644" : "done") : pctHTML(s)) + "</span></button>";
+      return '<button class="nav-item' + (on ? " active" : "") + '" data-go="subject/' + s.id + '"><span class="sn"><span>' + (s.id === "prog2" ? T({ en: "Programming 2", ar: "\u0628\u0631\u0645\u062c\u0629 2" }) : T(s.name)) + "</span>" + exTag(s, L2 === "ar") + '</span>'
+        '<span class="count' + (fin ? " done-c" : "") + '">' + (fin ? (L2 === "ar" ? "\u0645\u0643\u062a\u0645\u0644" : "done") : pctHTML(s)) + "</span></button>";
     }).join("");
     var plan = D.plan.map(function (p) {
       return '<button class="plan-item" data-go="models"><span class="plan-num">' + p.n + '</span><span><span class="plan-t">' + T(p.name) + '</span><br><span class="plan-s">' + T(p.topic) + "</span></span></button>";
@@ -1714,15 +1715,14 @@
   }
 
   /* ---------- coding lab: real execution ---------- */
-  var LAB_LANGS = [
-    { id: "cpp", label: "C++", wb: "C++", file: "main.cpp", subj: "oop",
+  var LAB_LANGS = [    { id: "cpp", label: "C++", wb: "C++", file: "main.cpp", subj: "oop",
       sample: '#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << "Hello from C++" << endl;\n    for (int i = 1; i <= 3; i++) cout << i * i << " ";\n    cout << endl;\n    return 0;\n}\n' },
-    { id: "csharp", label: "C#", wb: "C#", file: "Program.cs", subj: "os",
-      sample: 'using System;\n\nclass Program {\n    static void Main() {\n        Console.WriteLine("Hello from C#");\n        int sum = 0;\n        for (int i = 1; i <= 5; i++) sum += i;\n        Console.WriteLine("sum 1..5 = " + sum);\n    }\n}\n' },
-    { id: "js", label: "JavaScript", wb: "JavaScript", file: "main.js", subj: "discrete",
-      sample: 'console.log("Hello from JavaScript");\nconst xs = [1, 2, 3, 4];\nconsole.log("sum", xs.reduce((a, b) => a + b, 0));\n' },
     { id: "sql", label: "SQL (SQLite)", wb: null, file: "query.sql", subj: "db",
       sample: 'SELECT s.name, c.title, e.grade\nFROM enrollments e\nJOIN students s ON s.id = e.student_id\nJOIN courses c ON c.id = e.course_id\nORDER BY s.name;\n' },
+    { id: "js", label: "JavaScript", wb: "JavaScript", file: "main.js", subj: "discrete",
+      sample: 'console.log("Hello from JavaScript");\nconst xs = [1, 2, 3, 4];\nconsole.log("sum", xs.reduce((a, b) => a + b, 0));\n' },
+    { id: "csharp", label: "C#", wb: "C#", file: "Program.cs", subj: "os",
+      sample: 'using System;\n\nclass Program {\n    static void Main() {\n        Console.WriteLine("Hello from C#");\n        int sum = 0;\n        for (int i = 1; i <= 5; i++) sum += i;\n        Console.WriteLine("sum 1..5 = " + sum);\n    }\n}\n' },
     { id: "html", label: "HTML & CSS", wb: null, file: "index.html", subj: "prog2", sample: null }
   ];
   function langSpec(id) { return LAB_LANGS.filter(function (l) { return l.id === id; })[0] || LAB_LANGS[0]; }
@@ -2110,6 +2110,11 @@
       cta = '<button class="btn btn-sm" data-go="subject/' + s.id + '">' + (ar ? "افتح المادة" : "Open subject") + " " + I.arrow + "</button>";
     } else if (target) {
       title = labelOf(target, targetKind);
+      /* a title that carries a Latin half inside an Arabic sentence is isolated, so
+         the words keep their own direction and the punctuation stays put */
+      if (ar && String(title).indexOf("<") < 0) {
+        title = String(title).replace(/([A-Za-z][A-Za-z0-9 &+\-.,'\u2019]*[A-Za-z0-9]|[A-Za-z])/g, '<bdi dir="ltr">$1</bdi>');
+      }
       sub = (note ? note + " · " : "") + done + " / " + tot + " " + (ar ? "مكتمل في " + T(s.short) : "done in " + T(s.short));
       cta = href
         ? '<a class="btn btn-primary btn-sm" href="' + href + '" target="_blank" rel="noopener">' + (ar ? "افتح الملف" : "Open the file") + " " + I.arrow + "</a>"

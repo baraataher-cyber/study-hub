@@ -32,6 +32,15 @@
     const n = el('notice'); if (!n) return;
     n.hidden = !message; n.classList.toggle('ow-error', !!error); n.textContent = message || '';
   }
+  /* The owner's own profile read can fail on its own, separately from the student
+     list. When it does the page says so, instead of leaving him looking at a panel
+     that quietly never fills. */
+  document.addEventListener("mnu:profile-error", function () {
+    notice("مش قادرين نقرا بيانات حسابك دلوقتي. حدّث الصفحة، ولو المشكلة فضلت محتاجة نظرة.", true);
+    var m = document.getElementById("meta");
+    if (m && !m.textContent.trim()) m.textContent = "مفيش بيانات من الحساب";
+  });
+
   function make(tag, cls, value, dir) {
     const node = document.createElement(tag);
     if (cls) node.className = cls;
@@ -180,6 +189,9 @@
     el('all').setAttribute('aria-pressed', String(filter === 'all'));
     el('latest').setAttribute('aria-pressed', String(filter === 'latest'));
     const fresh = fetchedAt ? rows.filter(r => isRecent(r, now)).length : null;
+    /* a profile read that failed leaves no rows to show: say it here too, because
+       this is the line he reads first */
+    if (window.MNU_PROFILE_ERR && !fetchedAt) notice("مش قادرين نقرا بيانات حسابك دلوقتي. حدّث الصفحة، ولو المشكلة فضلت محتاجة نظرة.", true);
     text('meta', fetchedAt
       ? number.format(rows.length) + ' حساب · ' + number.format(fresh) + ' جداد في آخر 7 أيام · آخر تحديث ' + clock.format(fetchedAt)
       : (loading ? 'بنحمّل البيانات…' : 'لسه البيانات ما اتحمّلتش'));
