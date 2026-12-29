@@ -1054,7 +1054,7 @@ html[dir="rtl"] .concept-item .chev svg{transform:scaleX(-1)}
 .plan-done i{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:4px}
 
 /* ---------- the one next-up card: bold, one unmistakable action, real motion ---------- */
-.plan-card.nc{--nc-bg:var(--green);--nc-fg:#F3F5EE;position:relative;background:var(--nc-bg);color:var(--nc-fg);border:0;border-radius:22px;padding:var(--s4) var(--s4) var(--s2);box-shadow:0 12px 26px rgba(28,44,36,.20)}
+.plan-card.nc{margin:32px 0;--nc-bg:var(--green);--nc-fg:#F3F5EE;position:relative;background:var(--nc-bg);color:var(--nc-fg);border:0;border-radius:22px;padding:var(--s4) var(--s4) var(--s2);box-shadow:0 12px 26px rgba(28,44,36,.20)}
 html[data-theme="dark"] .plan-card.nc{--nc-bg:#22302A;--nc-fg:var(--ink);box-shadow:0 12px 26px rgba(0,0,0,.34)}
 .nc-top{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin:0 0 var(--s2)}
 .nc-k{font-size:10px;letter-spacing:.1em;font-weight:700;color:var(--nc-fg);opacity:.72}
@@ -1114,9 +1114,9 @@ html[data-theme="dark"] .lec-done:hover{background:rgba(255,255,255,.05)}
 @media (min-width:900px){
   .plan-card.nc{padding:var(--s5) var(--s5) var(--s3)}
   .nc-subj{font-size:23px;line-height:30px}
-  /* a full-width bar across a thousand pixels reads as a form, not a button */
-  .nc-go{max-width:424px}
-  .nc-done{max-width:424px;text-align:center}
+  /* the card's own width is the button's width: a half-empty card reads as a bug */
+  .nc-go{max-width:none}
+  .nc-done{max-width:none;text-align:center}
 }
 @media (max-width:700px){
   .plan-card.nc{padding:var(--s4) var(--s3) var(--s2);border-radius:20px}
@@ -1950,7 +1950,7 @@ html[data-theme="dark"]{ --muted:#D2D7C9; --faint:#C2C8B8 }
 }
 
 /* the compact home line and the exams-page entry for the same mock */
-.mock-mini{display:block;margin:var(--s3) 0;padding:var(--s3);text-decoration:none}
+.mock-mini{display:block;margin:32px 0;padding:var(--s3);text-decoration:none}
 .mock-mini .mm-k{display:block;font-size:11px;letter-spacing:.04em;color:var(--muted)}
 .mock-mini b{display:block;margin:2px 0;font-size:14px;color:var(--ink)}
 .mock-mini .mm-go{display:block;font-size:12px;color:var(--ink2)}
@@ -2099,8 +2099,12 @@ html[data-theme="dark"] .ann-cta:hover{background:#FFFFFF}
 @media (max-width:599px){.sh-t{font-size:12.5px}.sh-t i{font-size:11px}}
 
 /* the nearest exam's subject with everything ticked: what is left there, in the flow */
-.nc-lefts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.nc-left{display:inline-flex;align-items:center;min-height:34px;padding:0 11px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font-family:inherit;font-size:13px;font-weight:600;text-decoration:none;line-height:1.35}
+/* the chips share the card's inner width instead of hugging one side */
+.nc-lefts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.nc-left{display:inline-flex;align-items:center;justify-content:center;flex:1 1 0;min-width:max-content;min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:13px;font-weight:600;text-decoration:none;line-height:1.35;text-align:center}
 .nc-left:hover{border-color:var(--green);background:var(--gsoft);color:var(--green)}
 html[data-theme="dark"] .nc-left{background:var(--card);color:var(--ink)}
 html[data-theme="dark"] .nc-left:hover{background:var(--gsoft);color:var(--green)}
+
+/* a sentence, not a file name: it wraps instead of ending in an ellipsis */
+.nc-note{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.55}

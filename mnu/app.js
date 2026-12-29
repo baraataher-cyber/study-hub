@@ -852,7 +852,7 @@
             (nextTitle ? '<span class="nc-name">' + esc(nextTitle) + "</span>" : "") + "</div>" +
           '<button class="nc-go"' + (fileHref ? ' data-open-file="' + fileHref + '"' : ' data-go="subject/' + s1.id + '"') + '>' + (ar ? "افتح الملف" : "Open the file") + " " + I.arrow + "</button>" +
           '<button class="nc-done" data-next-done="' + nextOne.kind + ":" + nextOne.n + '" data-next-subj="' + s1.id + '">' + (ar ? "خلصتها" : "I finished it") + "</button>"
-        : '<div class="nc-file"><span class="nc-name">' + (ar ? "كل محاضرات وسكاشن المادة دي متعلمة — دي اللي فاضل فيها" : "Every lecture and section here is ticked — this is what is left") + "</span></div>" +
+        : '<div class="nc-file"><span class="nc-name nc-note">' + (ar ? "كل محاضرات وسكاشن المادة دي متعلمة — دي اللي فاضل فيها" : "Every lecture and section here is ticked — this is what is left") + "</span></div>" +
           '<div class="nc-lefts">' + leftLinks(s1) + "</div>" +
           '<button class="nc-go" data-go="subject/' + s1.id + '">' + (ar ? "افتح المادة" : "Open the subject") + " " + I.arrow + "</button>") +
       '<span class="nc-check" aria-hidden="true">' + I.check + "</span>";
