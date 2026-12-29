@@ -6,6 +6,22 @@
   var LS = "mnu-hub-v1";
   var st = { theme: "light", lang: "ar", labPick: "", route: "home", concept: 0, model: "m8", step: 0, tab: "practical", wk: 0, wkDay: "", labTab: "html", done: { m8: [false, false, false], m9: [false, false, false] }, lab: null, marks: {}, marksDirty: {}, lastMark: null, chatOpen: false, chat: [], whoQuery: "", labLang: "", labCodes: {}, lastSubject: "", runOut: null, chatTyping: false, chatSeen: false };
   try { var saved = JSON.parse(localStorage.getItem(LS) || "{}"); Object.keys(saved).forEach(function (k) { st[k] = saved[k]; }); } catch (e) {}
+  /* the exams page used to open on العملي always, which on 30 December was five
+     finished practicals while the next final was three days away. Until the
+     student picks a tab themselves, the tab holding the next exam that has not
+     happened yet opens first; if both tabs are in the past, Finals opens. */
+  function tabFromCalendar() {
+    try {
+      var now = Date.now(), nx = null;
+      (D.exams.practical || []).concat(D.exams.final || []).forEach(function (e) {
+        var cm = committeeFor(e), t = examDateTime(e, cm).getTime();
+        if (examEndMs(e, cm) <= now) return;
+        if (!nx || t < nx.t) nx = { t: t, kind: (D.exams.practical || []).indexOf(e) > -1 ? "practical" : "final" };
+      });
+      return nx ? nx.kind : "final";
+    } catch (e) { return "practical"; }
+  }
+  if (!st.tabChosen) { try { st.tab = tabFromCalendar(); } catch (e) {} }
   /* the document was themed before paint (stored choice, else the device setting);
      whatever it carries is the truth, so a first visit on a dark phone stays dark */
   try { var _dt = document.documentElement.getAttribute("data-theme"); if (_dt === "dark" || _dt === "light") st.theme = _dt; } catch (e) {}
@@ -16,7 +32,7 @@
   /* keys whose value changed here since the account last took them: only these go up */
   if (!st.marksDirty || typeof st.marksDirty !== "object") st.marksDirty = {};
   if (!Array.isArray(st.chat)) st.chat = [];
-  function save() { try { localStorage.setItem(LS, JSON.stringify({ theme: st.theme, lang: st.lang, concept: st.concept, model: st.model, step: st.step, tab: st.tab, done: st.done, lab: st.lab, marks: st.marks, marksDirty: st.marksDirty, lastMark: st.lastMark, chatOpen: st.chatOpen, chat: st.chat, labLang: st.labLang, labPick: st.labPick, labCodes: st.labCodes, lastSubject: st.lastSubject, chatSeen: st.chatSeen, planOpen: st.planOpen, route: st.route, wk: st.wk, wkDay: st.wkDay, welcomeSeen: st.welcomeSeen })); } catch (e) {}  if (window.MNUAUTH && window.MNUAUTH.queueSave) { try { window.MNUAUTH.queueSave(progressSnapshot()); } catch (e2) {} }  if (window.MNU_XP_TOUCH) { try { window.MNU_XP_TOUCH(); } catch (e3) {} } }
+  function save() { try { localStorage.setItem(LS, JSON.stringify({ theme: st.theme, lang: st.lang, concept: st.concept, model: st.model, step: st.step, tab: st.tab, tabChosen: st.tabChosen, done: st.done, lab: st.lab, marks: st.marks, marksDirty: st.marksDirty, lastMark: st.lastMark, chatOpen: st.chatOpen, chat: st.chat, labLang: st.labLang, labPick: st.labPick, labCodes: st.labCodes, lastSubject: st.lastSubject, chatSeen: st.chatSeen, planOpen: st.planOpen, route: st.route, wk: st.wk, wkDay: st.wkDay, welcomeSeen: st.welcomeSeen })); } catch (e) {}  if (window.MNUAUTH && window.MNUAUTH.queueSave) { try { window.MNUAUTH.queueSave(progressSnapshot()); } catch (e2) {} }  if (window.MNU_XP_TOUCH) { try { window.MNU_XP_TOUCH(); } catch (e3) {} } }
   function progressSnapshot() { return { marks: st.marks || {}, marksDirty: st.marksDirty || {}, done: st.done || {}, labCodes: st.labCodes || {}, labLang: st.labLang || "", lastSubject: st.lastSubject || "" }; }
 
   var L = function () { return st.lang; };
@@ -1372,6 +1388,7 @@
     else setTimeout(run, 1200);
   }
   function viewExams() {
+    if (!st.tabChosen) { try { st.tab = tabFromCalendar(); } catch (e) {} }
     var ar = L() === "ar", list = D.exams[st.tab] || D.exams.practical;
     var nowMs = Date.now();
     /* the next exam sits above the tabs, whichever tab is open: a visitor should
@@ -2971,7 +2988,7 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
       b.onclick = function () { st.step = Number(b.getAttribute("data-step")); save(); render(); };
     });
     document.querySelectorAll("[data-tab]").forEach(function (b) {
-      b.onclick = function () { st.tab = b.getAttribute("data-tab"); save(); render(); };
+      b.onclick = function () { st.tab = b.getAttribute("data-tab"); st.tabChosen = true; save(); render(); };
     });
     document.querySelectorAll("[data-wk]").forEach(function (b) {
       b.onclick = function () { st.wk = Number(b.getAttribute("data-wk")) || 0; st.wkDay = ""; save(); render(); };
@@ -3124,7 +3141,7 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
     Object.keys(sent).forEach(function (k) {
       if (st.marksDirty[k] && st.marks[k] === sent[k]) delete st.marksDirty[k];
     });
-    try { localStorage.setItem(LS, JSON.stringify({ theme: st.theme, lang: st.lang, concept: st.concept, model: st.model, step: st.step, tab: st.tab, done: st.done, lab: st.lab, marks: st.marks, marksDirty: st.marksDirty, lastMark: st.lastMark, chatOpen: st.chatOpen, chat: st.chat, labLang: st.labLang, labPick: st.labPick, labCodes: st.labCodes, lastSubject: st.lastSubject, chatSeen: st.chatSeen, planOpen: st.planOpen, wk: st.wk, wkDay: st.wkDay, welcomeSeen: st.welcomeSeen })); } catch (e) {}
+    try { localStorage.setItem(LS, JSON.stringify({ theme: st.theme, lang: st.lang, concept: st.concept, model: st.model, step: st.step, tab: st.tab, tabChosen: st.tabChosen, done: st.done, lab: st.lab, marks: st.marks, marksDirty: st.marksDirty, lastMark: st.lastMark, chatOpen: st.chatOpen, chat: st.chat, labLang: st.labLang, labPick: st.labPick, labCodes: st.labCodes, lastSubject: st.lastSubject, chatSeen: st.chatSeen, planOpen: st.planOpen, wk: st.wk, wkDay: st.wkDay, welcomeSeen: st.welcomeSeen })); } catch (e) {}
   };
   window.MNU_APPLY_PROGRESS = function (p, replace) {
     if (!p) return;
@@ -3216,7 +3233,7 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
     st.labCodes = {}; st.lab = null; st.labLang = ""; st.labPick = ""; st.runOut = null; st.labTab = "html";
     st.marks = {}; st.marksDirty = {}; st.lastMark = null; st.whoQuery = "";
     st.done = { m8: [false, false, false], m9: [false, false, false] };
-    st.lastSubject = ""; st.step = 0; st.concept = 0; st.tab = "practical";
+    st.lastSubject = ""; st.step = 0; st.concept = 0; st.tab = "practical"; st.tabChosen = false;
     st.theme = keepTheme; st.lang = keepLang;
     save();
     try { render(); } catch (e) {}
