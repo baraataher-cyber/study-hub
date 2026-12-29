@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<title>امتحانات سابقة · دافور</title>
+<link rel="icon" type="image/png" href="/study-hub/mnu/icon-32.png">
+<title>بنك أسئلة الفصلين الأول والثاني · دافور</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -846,7 +847,6 @@ main.wrap,.wrap{max-width:896px!important;margin:0 auto!important;padding-left:1
 .qhero h1 .ar,.qhero h1 .en{background:none!important;box-shadow:none!important;padding:0!important}
 .qhero h1 .ar::after,.qhero h1 .ar::before{content:none!important}
 
-<link rel="icon" type="image/png" href="/study-hub/mnu/icon-32.png">
 </head>
 <link rel="stylesheet" href="../hub-study.css?v=29">
 <style>
@@ -871,10 +871,10 @@ main.wrap,.wrap{max-width:896px!important;margin:0 auto!important;padding-left:1
 
 <main class="wrap">
   <section class="qhero">
-    <div class="qhero-face"><img src="https://baraataher-cyber.github.io/study-hub/mnu/faces/wave.png?v=2" alt="" width="36" height="36" decoding="async"><div class="eyebrow"><span class="dot"></span><span>امتحانات سابقة · الفصل الأول</span></div></div>
-    <h1><span class="en">Past exams, Chapter 1.</span><span class="ar">امتحانات سابقة — الفصل الأول.</span></h1>
+    <div class="qhero-face"><img src="https://baraataher-cyber.github.io/study-hub/mnu/faces/wave.png?v=2" alt="" width="36" height="36" decoding="async"><div class="eyebrow"><span class="dot"></span><span>بنك الأسئلة · الفصل الأول والثاني</span></div></div>
+    <h1><span class="en">Question bank, chapters 1 and 2.</span><span class="ar">بنك أسئلة الفصلين الأول والثاني.</span></h1>
     <p class="lede">كل أسئلة الشيتات والامتحانات القديمة في صفحة واحدة: تختار الورقة أو الموضوع، تفتح السؤال، وتشوف الحل.</p>
-    <div class="metaline"><span><b id="mPapers">4</b> أوراق</span><span class="sep"></span><span><b id="mQs">448</b> سؤال في الشيتات في الشيتات</span><span class="sep"></span><span><b id="mTopics">12</b> موضوع</span></div>
+    <div class="metaline"><span><b id="mPapers">4</b> أوراق</span><span class="sep"></span><span><b id="mQs">448</b> سؤال في الشيتات</span><span class="sep"></span><span><b id="mTopics">12</b> موضوع</span></div>
   </section>
 
 
@@ -14611,7 +14611,7 @@ document.addEventListener("click", e=>{ const b = e.target.closest("[data-tab]")
 const NAV = [];
 function navLabel(){ return RUN ? "للسؤال" : VIEW==="learn" ? "للشرح" : VIEW==="rules" ? "للـ rules" : VIEW==="prac" ? "لصفحة تدرّب" : VIEW==="mist" ? "لأخطائي" : VIEW==="mock" ? "للامتحان" : "للصفحة اللي كنت فيها"; }
 function pushNav(){ NAV.push({VIEW, LO:JSON.parse(JSON.stringify(LO)), RUN:RUN ? Object.assign({}, RUN, {ids:RUN.ids.slice()}) : null, y:scrollY, label:navLabel()}); if(NAV.length>20) NAV.shift(); paintBack(); }
-function paintBack(){ let b = $("#navback"); if(!b){ b = document.createElement("button"); b.id = "navback"; b.type = "button"; b.className = "navback"; $("header.top").appendChild(b); b.onclick = popNav; }
+function paintBack(){ let b = $("#navback"); if(!b){ b = document.createElement("button"); b.id = "navback"; b.type = "button"; b.className = "navback"; const host = $("header.top") || document.querySelector("header.hubtop"); if (host && host.parentNode) host.parentNode.insertBefore(b, host.nextSibling); else document.body.appendChild(b); b.onclick = popNav; }
   const top = NAV[NAV.length-1]; b.hidden = !top; if(top) b.textContent = "→ رجوع " + top.label;  if(typeof paintFback==="function") paintFback(); }
 function popNav(){ const st = NAV.pop(); paintBack(); if(!st) return; closeDrawer(); VIEW = st.VIEW; LS.set("dsq-view", VIEW); LO = st.LO; LS.set("dsq-lo", LO); RUN = st.RUN; render(); requestAnimationFrame(()=>scrollTo({top:st.y})); }
 /* floating back: always on screen, goes up one level from wherever the student is (no scrolling to the top) */
