@@ -72,6 +72,16 @@ ul.rules{padding:0;margin:8px 0 0;list-style:none}
 ul.rules li{padding:9px 0 9px 26px;position:relative;border-bottom:1px solid var(--ink2);font-size:.95rem}
 ul.rules li:last-child{border-bottom:0}
 ul.rules li::before{content:"✓";position:absolute;left:2px;top:8px;color:var(--green);font-weight:700}
+
+/* dark theme: the hero keeps a deep green, and the code panels are dark in both
+   themes so their syntax colours are fixed rather than theme tokens */
+html[data-theme="dark"] header.top{background:#2E4A3C!important}
+pre,code,.code{background:#1B2118!important;color:#EDE8DE!important}
+pre .k,.k{color:#8FB6E8!important}
+pre .c,.c{color:#A9B5AA!important;font-style:italic}
+pre .s,.s{color:#E8A0A4!important}
+pre .n,.n{color:#D9BE93!important}
+.inl{color:#EDE8DE!important}
 </style>
 <style id="bil-style">
 /* ---- bilingual separation layer (EN / AR) ---- */

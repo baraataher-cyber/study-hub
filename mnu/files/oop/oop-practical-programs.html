@@ -99,6 +99,16 @@ footer a{color:var(--green2)}
 .hubbar-back{font-size:.85rem;color:var(--mut);text-decoration:none}
 .hubbar-back:hover{color:var(--green2)}
 footer .credit{display:block;margin-top:10px;font-size:.78rem;color:var(--mut)}
+
+/* dark theme: the hero keeps a deep green, and the code panels are dark in both
+   themes so their syntax colours are fixed rather than theme tokens */
+html[data-theme="dark"] header.top{background:#2E4A3C!important}
+pre,code,.code{background:#1B2118!important;color:#EDE8DE!important}
+pre .k,.k{color:#8FB6E8!important}
+pre .c,.c{color:#A9B5AA!important;font-style:italic}
+pre .s,.s{color:#E8A0A4!important}
+pre .n,.n{color:#D9BE93!important}
+.inl{color:#EDE8DE!important}
 </style>
 <style>
 .cb{position:relative}
