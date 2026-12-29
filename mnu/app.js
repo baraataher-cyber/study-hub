@@ -336,6 +336,35 @@
     return '<button class="mark' + (quiet ? " quiet" : "") + (on ? " on" : "") + '" data-mark="' + kind + ":" + n + '" aria-pressed="' + (on ? "true" : "false") + '">' +
       '<span class="box">' + (on ? I.check : "") + "</span><span>" + (on ? (ar ? "خلصت" : "Done") : (ar ? "علّم خلصت" : "Mark done")) + "</span></button>";
   }
+  /* One tick changes one row and two numbers. Redrawing the whole subject page for it
+     was the single most expensive interaction on the site, so it is done here instead:
+     the button is swapped for its own new markup, the counter and the bar are written,
+     and anything unexpected hands back to the full render. */
+  function tickInPlace(sid, kind, n, btn) {
+    try {
+      if (!btn || !btn.parentNode) return false;
+      var ar = L() === "ar";
+      var fresh = markBtn(sid, kind, n, ar, btn.classList.contains("quiet"));
+      btn.outerHTML = fresh;
+      var s = subjById(sid);
+      if (!s) return true;
+      var c = contentOf(s);
+      var line = document.querySelector(".prog .prog-line b");
+      var bar = document.querySelector(".prog .bar i");
+      if (line) {
+        var doneL = c.lectures.filter(function (l) { return isMarked(sid, "L", l.n); }).length;
+        line.innerHTML = ar
+          ? "خلصت " + digits(doneL) + " من " + digits(c.lectures.length) + " " + (c.lectures.length === 1 ? "محاضرة" : "محاضرات")
+          : digits(doneL) + " of " + digits(c.lectures.length) + (c.lectures.length === 1 ? " lecture" : " lectures");
+      }
+      if (bar) {
+        var tot = c.lectures.length + c.sections.length;
+        var done = doneOf(s);
+        bar.style.width = (tot ? Math.round(done / tot * 100) : 0) + "%";
+      }
+      return true;
+    } catch (e) { return false; }
+  }
   function navItem(route, icon, label, badge) {
     var on = st.route === route || (route === "web" && /^(web|models|lab|concepts|quiz)$/.test(st.route));
     return '<button class="nav-item' + (on ? " active" : "") + '" data-go="' + route + '">' + I[icon] + "<span>" + label + "</span>" + (badge != null ? '<span class="count">' + badge + "</span>" : "") + "</button>";
@@ -1128,6 +1157,19 @@
       }).join("") + "</ul></div>";
   }
 
+  var examsNode = null;
+  /* the schedule is the heaviest list on the site, and building it is what made the
+     first entry into it stutter. It is built once, in an idle slice after the home
+     page has painted, so the first visit to it finds the node already there. */
+  function prebuildExams() {
+    if (examsNode) return;
+    var run = function () {
+      if (examsNode) return;
+      try { examsNode = document.createElement("div"); examsNode.className = "exams-page"; examsNode.innerHTML = viewExams(); } catch (e) { examsNode = null; }
+    };
+    if (window.requestIdleCallback) window.requestIdleCallback(run, { timeout: 2500 });
+    else setTimeout(run, 1200);
+  }
   function viewExams() {
     var ar = L() === "ar", list = D.exams[st.tab] || D.exams.practical;
     var nowMs = Date.now();
@@ -2569,7 +2611,12 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
     else if (base === "web") v.innerHTML = viewWeb();
     else if (base === "concepts") v.innerHTML = viewConcepts();
     else if (base === "subjects") v.innerHTML = viewSubjects();
-    else if (base === "exams") v.innerHTML = viewExams();
+    else if (base === "exams") {
+      /* the schedule is the same list every time: build it once, then hand the same
+         node back instead of parsing a few hundred rows on every entry */
+      if (!examsNode) { examsNode = document.createElement("div"); examsNode.className = "exams-page"; examsNode.innerHTML = viewExams(); }
+      v.replaceChildren(examsNode);
+    }
     else if (base === "models") v.innerHTML = viewModels();
     else if (base === "lab") v.innerHTML = viewLab();
     else if (base === "board") v.innerHTML = (window.MNU_XP_VIEW ? window.MNU_XP_VIEW() : viewHome());
@@ -2737,7 +2784,11 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
         undoTick = { sid: sid, kind: parts[0], n: parts[1] };
         /* keep the reader where they were and confirm the tick they just pressed */
         var keepY = window.scrollY;
-        save(); render();
+        /* the row, the counter and the bar are the only things a tick changes, so they
+           are the only things redrawn. The full render stays as the fallback for any
+           screen where one of those three cannot be found. */
+        save();
+        if (!tickInPlace(sid, parts[0], parts[1], b)) render();
         window.scrollTo(0, keepY);
         showUndo(!wasOn);
         if (!signedIn() && !st.welcomeSeen && window.MNU_SHOW_WELCOME) { try { window.MNU_SHOW_WELCOME(); } catch (e) {} }
@@ -2941,6 +2992,9 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
   applyTheme(); applyLang();
   st.route = routeFromHash();
   render();
+  /* the schedule is built while the student is reading the home page, not when he
+     taps into it */
+  setTimeout(function () { try { prebuildExams(); } catch (e) {} }, 900);
   function greetStale() {
     if (st.route !== "home") return false;
     var h1 = document.querySelector(".content .h");

@@ -116,8 +116,6 @@
     var card = wrap.querySelector("#luCard");
     var stage = wrap.querySelector(".lu-stage");
     var canvas = wrap.querySelector(".lu-cv");
-    var prevOverflow = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = "hidden";
 
     /* one fade in, on the compositor */
     requestAnimationFrame(function () { wrap.classList.add("on"); });
@@ -166,7 +164,6 @@
       if (loopOn) cancelAnimationFrame(raf);
       loopOn = false;
       window.removeEventListener("resize", measure);
-      document.documentElement.style.overflow = prevOverflow;
       wrap.classList.remove("on");
       var kill = function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); };
       if (calm) kill(); else setTimeout(kill, 220);

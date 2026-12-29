@@ -1677,10 +1677,28 @@ button,a,.lv-chip,.mnu-acct-btn,.mark{-webkit-tap-highlight-color:transparent;to
    each one a beat after the one above it. Transform and opacity only, so the
    page never re-lays-out on the way in, and nothing is hidden until the frame
    the animation starts on. */
-.page-in > *{animation:pageIn .26s var(--ix-ease) both}
+/* the page arrives in two beats: the view reveals through a mask, and its blocks rise
+   in sequence behind it. The mask is one layer; the blocks are a bounded stagger of
+   eight, each one transform and opacity only, and the ninth onward shares the last
+   delay so a long page never turns into thirty animations. */
+
+#view.page-in > *{animation:mnuRise .5s cubic-bezier(.16,1.02,.3,1) both}
+#view.page-in > *:nth-child(1){animation-delay:0ms}
+#view.page-in > *:nth-child(2){animation-delay:45ms}
+#view.page-in > *:nth-child(3){animation-delay:90ms}
+#view.page-in > *:nth-child(4){animation-delay:135ms}
+#view.page-in > *:nth-child(5){animation-delay:180ms}
+#view.page-in > *:nth-child(6){animation-delay:225ms}
+#view.page-in > *:nth-child(7){animation-delay:270ms}
+#view.page-in > *:nth-child(n+8){animation-delay:315ms}
+@keyframes mnuRise{
+  0%{opacity:.001;transform:translateY(14px) scale(.985)}
+  70%{opacity:1;transform:translateY(-2px) scale(1.002)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
 @keyframes pageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 @media (prefers-reduced-motion: reduce){
-  .page-in > *{animation:none!important}
+  #view.page-in > *{animation:none!important}
 }
 
 /* ---------- the way in, on a phone ----------
@@ -2014,4 +2032,22 @@ html[data-theme="dark"] .lu-card{box-shadow:0 22px 50px rgba(0,0,0,.46)}
 @media (prefers-reduced-motion: reduce){
   .lu-wrap{transition:none}
   .lu-card{transform:none!important}
+}
+
+/* the page behind a popup stops scrolling while it is up; popupkeys.js sets and clears this */
+html[data-mnu-lock]{overflow:hidden}
+
+/* ---------- press and hover: the small motions ----------
+   Transform only, short, and off entirely under reduced motion. Nothing here moves a
+   layout box, so a press costs one composited layer for a tenth of a second. */
+.btn,[data-mark],.subj-row,.card{transition:transform .16s cubic-bezier(.34,1.56,.64,1)}
+.btn:active{transform:scale(.955)}
+[data-mark]:active{transform:scale(.88)}
+.subj-row:active{transform:scale(.995)}
+@media (hover:hover) and (pointer:fine){
+  .card:hover{transform:translateY(-1px)}
+}
+@media (prefers-reduced-motion: reduce){
+  .btn,[data-mark],.subj-row,.card{transition:none!important}
+  .btn:active,[data-mark]:active,.subj-row:active,.card:hover{transform:none!important}
 }
