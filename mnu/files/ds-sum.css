@@ -70,7 +70,9 @@ footer a{position:relative}
 footer a::after{content:"";position:absolute;inset:-2px 0;border-radius:inherit}
 .sum-mark{position:relative}
 .sum-mark::after{content:"";position:absolute;inset:-3px 0;border-radius:inherit}
-.map .n{font-size:11px;color:var(--muted);margin-inline-start:auto;white-space:nowrap}
+/* the badge (li::before counter) already carries the row number, so the bare count
+   sitting at the far end of the row read as a second, disagreeing marker: it is gone */
+.map .n{display:none}
 /* ---------- sections ---------- */
 .sec{margin-top:34px;scroll-margin-top:56px}
 .sech{display:flex;gap:10px;align-items:flex-start;border-bottom:2px solid var(--line);padding-bottom:8px}
