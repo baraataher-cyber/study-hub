@@ -8,14 +8,14 @@
 :root{
   /* hub tokens */
   --paper:#FFFFFF; --card:#FFFFFF; --card2:#E9EDE3; --inset:#E4E9DD;
-  --line:#D5DCCC; --line2:#E3E8DA; --ink:#1F2A24; --ink2:#41544A; --muted:#5A6C61;
+  --line:#C9D2BE; --line2:#E3E8DA; --ink:#1F2A24; --ink2:#41544A; --muted:#4A5A50;
   --green:#3B5B4B; --gsoft:#E2EAD9; --gline:#C3D0BA;
   --tan:#8A5C27; --tan-fill:#C8A878; --tan-soft:#E7D6BC;
   /* the names the study pages use */
   --bg:var(--paper); --bg2:var(--card2); --surface:var(--card);
   --txt:var(--ink); --tx:var(--ink); --ink-txt:var(--ink);
   --dim:var(--muted); --mut:var(--muted);
-  --accent:var(--green); --accent2:var(--green); --ac:var(--green); --green2:#4C6B59;
+  --accent:var(--green); --accent2:var(--green); --ac:var(--green); --green2:#2E4A3C;
   --ok:#3B5B4B; --teal:#3B5B4B; --blue:#3B5B4B; --vio:#5A4A6B;
   --gold:var(--tan); --goldbg:var(--tan-soft); --warn:#8A5E22; --bad:#A6382F; --red:#A6382F;
   --panel:var(--inset); --sunk:var(--inset); --soft:var(--inset); --chip:var(--tan-soft);
@@ -23,8 +23,8 @@
 }
 html[data-theme="dark"]{
   --paper:#141812; --card:#1D2219; --card2:#232920; --inset:#232920;
-  --line:#333B2F; --line2:#2A3126; --ink:#EDEADE; --ink2:#C3C7B8; --muted:#93998A;
-  --green:#8FC0A0; --gsoft:#22302A; --gline:#33443B;
+  --line:#333B2F; --line2:#2A3126; --ink:#EDEADE; --ink2:#C3C7B8; --muted:#BCC1B2;
+  --green:#8FC0A0; --green2:#A5CFB4; --faint:#AAB0A0; --gsoft:#22302A; --gline:#33443B;
   --tan:#D9A96B; --tan-fill:#D9A96B; --tan-soft:#2B2418; --bad:#E8A0A4; --red:#E8A0A4;
 }
 html,body{background:var(--paper)!important}
