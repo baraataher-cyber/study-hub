@@ -1960,8 +1960,11 @@
   }
   function renderRunOut(out, id, r, ms, spec) {
     var ar = L() === "ar", ok = r.code === 0;
-    var head = '<div class="out-head"><span class="out-badge ' + (ok ? "ok" : "bad") + '">' + (ar ? "خروج " : "exit ") + (r.code == null ? "?" : r.code) + "</span>" +
-      '<span class="out-meta">' + ms + " ms · " + (r.compiler || (ar ? "SQLite في المتصفح" : "SQLite in the browser")) + "</span></div>";
+    /* everything here comes back from the compile service, so it is escaped like
+       any other outside string: a rogue or compromised response must not be able
+       to put markup on the page. */
+    var head = '<div class="out-head"><span class="out-badge ' + (ok ? "ok" : "bad") + '">' + (ar ? "خروج " : "exit ") + esc(r.code == null ? "?" : String(r.code)) + "</span>" +
+      '<span class="out-meta">' + esc(String(ms)) + " ms · " + esc(r.compiler || (ar ? "SQLite في المتصفح" : "SQLite in the browser")) + "</span></div>";
     var so = r.stdout ? '<pre class="out-stdout">' + esc(r.stdout) + "</pre>" : '<div class="out-none">' + (ar ? "(مفيش stdout)" : "(no stdout)") + "</div>";
     var se = r.stderr ? '<div class="out-label">' + (ar ? "الأخطاء / المترجم" : "stderr / compiler") + '</div><pre class="out-stderr">' + esc(r.stderr) + "</pre>" : "";
     out.innerHTML = head + so + se;
