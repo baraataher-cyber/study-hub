@@ -502,7 +502,16 @@
   el('export').onclick = async function () {
     const csv = cohortText();
     let ok = false;
-    try { await navigator.clipboard.writeText(csv); ok = true; } catch (e) {}
+    /* the clipboard call can sit unresolved when the click was not a real gesture,
+       and a button that goes quiet is worse than a download: it gets one second,
+       then the file is handed over instead */
+    try {
+      const write = navigator.clipboard && navigator.clipboard.writeText
+        ? navigator.clipboard.writeText(csv)
+        : Promise.reject(new Error('no clipboard'));
+      await Promise.race([write, new Promise((_, rej) => setTimeout(() => rej(new Error('clipboard timeout')), 1200))]);
+      ok = true;
+    } catch (e) {}
     if (!ok) {
       try {
         const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
