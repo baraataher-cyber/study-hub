@@ -2260,13 +2260,9 @@
     var cells = days.map(function (dd) {
       var has = dd.ex.length > 0, lbl = "";
       if (has) {
-        var seen = [];
-        dd.ex.forEach(function (x) {
-          var sb = subs[x.e.subjId];
-          var nm = sb ? T(sb.short) : T(x.e.name);
-          if (seen.indexOf(nm) < 0) seen.push(nm);
-        });
-        lbl = seen.slice(0, 2).join(" · ") + (seen.length > 2 ? " +" + (seen.length - 2) : "");
+        /* the cell is a few dozen pixels wide: it says what happens that day,
+           not which subject. The subject name is in the exam card above. */
+        lbl = ar ? "امتحان" : "Exam";
       }
       var cls = "wk-day" + (dd.iso === today ? " today" : "") + (has ? " has" : "") + (st.wkDay === dd.iso && has ? " on" : "");
       var inner = '<span class="wd-dow">' + names[dd.i][ar ? "ar" : "en"] + '</span><span class="wd-num">' + dd.dt.getUTCDate() + "</span>" +
