@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" data-theme="__THEME__" data-lang="both">
 <head>
-<script>(function(){try{var h=JSON.parse(localStorage.getItem("mnu-hub-v1")||"{}"),t=h.theme;if(t!=="dark"&&t!=="light"){t=localStorage.getItem("ds-sec-theme")||localStorage.getItem("dsq-theme");}if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
+<script>(function(){try{var K="mnu-hub-v1",h=JSON.parse(localStorage.getItem(K)||"{}"),t=h.theme;if(t!=="dark"&&t!=="light"){var l=localStorage.getItem("ds-sec-theme")||localStorage.getItem("dsq-theme")||localStorage.getItem("studyhub.theme.v1");if(l==="dark"||l==="light"){t=l;h.theme=l;localStorage.setItem(K,JSON.stringify(h));}try{localStorage.removeItem("ds-sec-theme");localStorage.removeItem("dsq-theme");localStorage.removeItem("studyhub.theme.v1");}catch(e){}}if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -219,8 +219,8 @@ const DATA = {"topics":[{"id":"prop","shortAr":"القضايا","shortEn":"Propo
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function applyTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem('ds-sec-theme',t);}
-applyTheme(localStorage.getItem('ds-sec-theme')||((function(){try{var h=JSON.parse(localStorage.getItem('mnu-hub-v1')||'{}');return h.theme==='dark'||h.theme==='light'?h.theme:'';}catch(e){return '';}})())||'light');
+function applyTheme(t){document.documentElement.dataset.theme=t;try{var K='mnu-hub-v1',h=JSON.parse(localStorage.getItem(K)||'{}');h.theme=t;localStorage.setItem(K,JSON.stringify(h));}catch(e){}}
+applyTheme(((function(){try{var h=JSON.parse(localStorage.getItem('mnu-hub-v1')||'{}');return h.theme||'';}catch(e){return '';}})())||((function(){try{var h=JSON.parse(localStorage.getItem('mnu-hub-v1')||'{}');return h.theme==='dark'||h.theme==='light'?h.theme:'';}catch(e){return '';}})())||'light');
 $('#themeBtn').addEventListener('click',function(){var b=this,n=document.documentElement.dataset.theme==='dark'?'light':'dark';if(window.MNU_THEME&&window.MNU_THEME.flip){window.MNU_THEME.flip(b,function(){applyTheme(n);});}else{applyTheme(n);}});
 function applyLang(l){document.documentElement.dataset.lang=l;
   $$('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));

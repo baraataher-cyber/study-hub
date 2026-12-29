@@ -2,7 +2,7 @@
 
 <html lang="en">
 <head>
-<script>(function(){try{var h=JSON.parse(localStorage.getItem("mnu-hub-v1")||"{}"),t=h.theme;if(t!=="dark"&&t!=="light"){t=localStorage.getItem("ds-sec-theme")||localStorage.getItem("dsq-theme");}if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
+<script>(function(){try{var K="mnu-hub-v1",h=JSON.parse(localStorage.getItem(K)||"{}"),t=h.theme;if(t!=="dark"&&t!=="light"){var l=localStorage.getItem("ds-sec-theme")||localStorage.getItem("dsq-theme")||localStorage.getItem("studyhub.theme.v1");if(l==="dark"||l==="light"){t=l;h.theme=l;localStorage.setItem(K,JSON.stringify(h));}try{localStorage.removeItem("ds-sec-theme");localStorage.removeItem("dsq-theme");localStorage.removeItem("studyhub.theme.v1");}catch(e){}}if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Operating Systems - Full Review (Lectures 1-6)</title>
