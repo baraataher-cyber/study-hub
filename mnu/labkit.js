@@ -258,8 +258,14 @@
         if (CM) CM.setValue(ex);
         else if (OPTS.textarea) { OPTS.textarea.value = ex; if (OPTS.textarea.oninput) OPTS.textarea.oninput(); }
       } else insertAtCursor(ex);
-      closeSheet();
-      if (CM) CM.focus();
+      /* say it landed before the sheet goes away, or the insert looks like nothing */
+      var back = OPTS.isAr ? "\u062d\u0637 \u0627\u0644\u0645\u062b\u0627\u0644" : "Insert example";
+      ins.textContent = OPTS.isAr ? "\u0627\u062a\u062d\u0637 \u0641\u064a \u0627\u0644\u0645\u062d\u0631\u0631" : "Inserted";
+      setTimeout(function () {
+        ins.textContent = back;
+        closeSheet();
+        if (CM) CM.focus();
+      }, 700);
     };
     var cp = document.getElementById("lrCopy");
     if (cp) cp.onclick = function () {

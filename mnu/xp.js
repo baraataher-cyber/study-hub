@@ -311,7 +311,58 @@
   /* ---------- the readout ---------- */
   function levelName() { return t("Level ", "\u0627\u0644\u0645\u0633\u062a\u0648\u0649 ") + num(levelOf(Math.max(S.xp, total(), floorGet(S.uid)))); }
 
+  /* The account is the only place a real number comes from. Until auth says who
+     is on the page, a device number (0 on a fresh phone, an old local count on
+     this one) is not his number, so the card holds a quiet placeholder instead
+     and never swaps a wrong figure for the right one a second later. */
+  function authKnown() {
+    try {
+      if (!window.MNUAUTH) return true;
+      if (typeof window.MNUAUTH.resolved !== "function") return true;
+      return window.MNUAUTH.resolved() === true || !!S.uid;
+    } catch (e) { return true; }
+  }
+
+  function waitCardHTML(opts) {
+    var board = !!(opts && opts.board);
+    return '<div class="xp-card xp-wait' + (board ? " xp-card-board" : "") + '" data-xp-wait>' +
+      '<div class="xp-head">' +
+        '<span class="xp-lvl"><span class="xp-lvl-t">' + t("LEVEL", "\u0627\u0644\u0645\u0633\u062a\u0648\u0649") + '</span><span class="xp-lvl-n xp-lvl-w xp-pend">\u00b7\u00b7\u00b7</span></span>' +
+        '<span class="xp-xpn"><span class="xp-pend">\u00b7\u00b7\u00b7</span><span class="xp-xpu">XP</span></span>' +
+      "</div>" +
+      '<div class="xp-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i data-xp-bar style="width:0%"></i></div>' +
+      '<div class="xp-foot"><span class="xp-hint">' + esc(t("Reading your XP\u2026", "\u0628\u0646\u0642\u0631\u0627 \u0646\u0642\u0627\u0637\u0643\u2026")) + "</span>" +
+      (board ? "" : '<button type="button" class="xp-link xp-link-wait" aria-hidden="true" tabindex="-1"></button>') +
+      "</div></div>";
+  }
+  function waitRowHTML() {
+    return '<div class="xp-row xp-wait" data-xp-wait>' +
+      '<span class="xp-row-lvl"><span class="xp-lvl-t">' + t("LEVEL", "\u0627\u0644\u0645\u0633\u062a\u0648\u0649") + '</span><span class="xp-lvl-n xp-lvl-w xp-pend">\u00b7\u00b7\u00b7</span></span>' +
+      '<span class="xp-row-bar"><i data-xp-bar style="width:0%"></i></span>' +
+      '<span class="xp-row-xp"><b class="xp-pend">\u00b7\u00b7\u00b7</b><span class="xp-xpu">XP</span></span>' +
+      '<span class="xp-hint xp-row-left">' + esc(t("Reading your XP\u2026", "\u0628\u0646\u0642\u0631\u0627 \u0646\u0642\u0627\u0637\u0643\u2026")) + "</span>" +
+      '<span class="xp-row-link xp-link-wait" aria-hidden="true"></span>' +
+      "</div>";
+  }
+  /* the moment the account is known, the placeholder is swapped for the real
+     card in place, so the page keeps its height and nothing re-flows */
+  function fillWait() {
+    if (!authKnown()) return;
+    var w = document.querySelector("[data-xp-wait]");
+    if (!w || !w.parentNode) return;
+    var html = w.classList.contains("xp-row") ? window.MNU_XP_HOME() : cardHTML({ board: w.classList.contains("xp-card-board") });
+    var tmp = document.createElement("div");
+    tmp.innerHTML = html;
+    var fresh = tmp.firstChild;
+    if (!fresh) return;
+    w.parentNode.replaceChild(fresh, w);
+    if (typeof window.MNU_RENDER_TOPBAR === "function") { try { window.MNU_RENDER_TOPBAR(); } catch (e) {} }
+    try { hydrate(); } catch (e2) {}
+    try { paintLive(); } catch (e3) {}
+  }
+
   function cardHTML(opts) {
+    if (!authKnown()) return waitCardHTML(opts);
     var xp = Math.max(S.xp, total(), floorGet(S.uid));
     var lv = levelOf(xp), pct = levelPct(xp), next = levelNext(xp), base = levelBase(xp);
     var left = Math.max(0, next - xp);
@@ -336,7 +387,7 @@
   /* The level, in the header, beside the profile. Signed out it draws nothing:
      a dead "level one, 0 XP" next to a sign-in button reads as unfinished. */
   window.MNU_XP_HEADER = function () {
-    if (!S.uid) return "";
+    if (!authKnown() || !S.uid) return "";
     var xp = Math.max(S.xp, total(), floorGet(S.uid)), lv = levelOf(xp), pct = levelPct(xp);
     var left = Math.max(0, levelNext(xp) - xp);
     /* the chip carries the one number only the board had, and taps through to the
@@ -349,12 +400,17 @@
       '<i class="lv-chip-bar" style="width:' + pct + '%"></i></button>';
   };
 
+  /* the card may only show a number once the XP state has actually been computed;
+     until then the same quiet placeholder stands in, at the same height */
+  window.MNU_XP_WAITROW = function () { return waitRowHTML(); };
+  window.MNU_XP_READY = false;
   window.MNU_XP_HOME = function () {
+    if (!authKnown()) return waitRowHTML();
     var xp = Math.max(S.xp, total(), floorGet(S.uid));
     var lv = levelOf(xp), pct = levelPct(xp), left = Math.max(0, levelNext(xp) - xp);
     var signed = !!S.uid;
     return '<div class="xp-row" data-xp data-xp-row>' +
-      '<span class="xp-row-lvl"><span class="xp-lvl-t">' + t("LEVEL", "\u0627\u0644\u0645\u0633\u062a\u0648\u0649") + "</span>" + lvlHTML(lv) + "</span>" +
+      '<span class="xp-row-lvl"><span class="xp-lvl-t">' + t("LEVEL", "\u0627\u0644\u0645\u0633\u062a\u0648\u0649") + "</span> " + lvlHTML(lv) + "</span>" +
       '<span class="xp-row-bar"><i data-xp-bar style="width:' + pct + '%"></i></span>' +
       '<span class="xp-row-xp"><b data-xp-xp>' + numHTML(xp) + '</b><span class="xp-xpu">XP</span></span>' +
       '<span class="xp-hint xp-row-left" data-xp-hint>' + esc(signed ? t(num(xp) + " / " + num(levelNext(xp)) + " XP \u00b7 " + num(left) + " to level " + (lv + 1), num(xp) + " \u0645\u0646 " + num(levelNext(xp)) + " XP \u00b7 \u0628\u0627\u0642\u064a " + num(left) + " \u0644\u0644\u0645\u0633\u062a\u0648\u0649 " + num(lv + 1)) : t("Saved on this device", "\u0645\u062d\u0641\u0648\u0638 \u0639\u0644\u0649 \u0627\u0644\u062c\u0647\u0627\u0632 \u062f\u0647")) + "</span>" +
@@ -493,13 +549,17 @@
 
   /* ---------- painting what is on screen ---------- */
   function paintLive() {
+    fillWait();
+    if (!authKnown()) return;
+    window.MNU_XP_READY = true;
     var card = document.querySelector("[data-xp]");
     var xp = Math.max(S.xp, total(), floorGet(S.uid));
     var lv = levelOf(xp), pct = levelPct(xp);
     /* the header chip is the only place the level shows on the home page, so it
        repaints whether or not there is a card on this page */
     var chipN = document.querySelector("[data-lv-chip] b");
-    if (chipN && chipN.textContent !== num(lv)) chipN.textContent = num(lv);
+    var chipTxt = lvlWord(lv) || num(lv);
+    if (chipN && chipN.textContent !== chipTxt) chipN.textContent = chipTxt;
     if (!card) return;
     var lvlEl = card.querySelector(".xp-lvl-n .xpn");
     if (lvlEl && lvlEl.getAttribute("data-v") !== String(lv)) { numRoll(card.querySelector(".xp-lvl-n"), lv); levelMoment(card, lv); noteLevel(lv); }
@@ -584,6 +644,7 @@
 
   /* called after every render of the app shell */
   function hydrate() {
+    if (!authKnown()) return;
     var card = document.querySelector("[data-xp]");
     if (!card) return;
     var xp = Math.max(S.xp, total(), floorGet(S.uid));
@@ -630,6 +691,18 @@
   };
 
   /* app.js calls this from save(), i.e. on every change of the student's ticks */
+  /* The sidebar is drawn after this module has painted once, so its card can sit on
+     the placeholder with nobody to fill it. Look for it for a few seconds and fill it;
+     the moment a real card exists the loop stops touching anything. */
+  (function watchSidebarCard() {
+    var n = 0;
+    var t = setInterval(function () {
+      n++;
+      if (document.querySelector("[data-xp-wait]")) { try { paintLive(); } catch (e) {} }
+      if (n > 40) clearInterval(t);
+    }, 400);
+  })();
+
   window.MNU_XP_TOUCH = function () {
     var b = bonus();
     if (b !== S.b) { S.b = Math.max(S.b, b); S.dirty = true; flush(false); }

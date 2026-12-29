@@ -665,13 +665,13 @@ const SUBJ_CONTENT = [
    {
     "n": 1,
     "title": "Section: FCFS",
-    "pdf": "/study-hub/mnu/files/os/secFCFS_102606.pdf",
+    "pdf": "/study-hub/mnu/files/os/secFCFS_\u0661\u0660\u0662\u0666\u0660\u0666.pdf",
     "sum": null
    },
    {
     "n": 2,
     "title": "Section: Semaphore",
-    "pdf": "/study-hub/mnu/files/os/sec_semaphore_101033.pdf",
+    "pdf": "/study-hub/mnu/files/os/sec_semaphore_\u0661\u0660\u0661\u0660\u0663\u0663.pdf",
     "sum": null
    }
   ]

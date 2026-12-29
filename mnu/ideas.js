@@ -18,7 +18,9 @@
   function signed() { try { return !!(window.MNUAUTH && window.MNUAUTH.user && window.MNUAUTH.user()); } catch (e) { return false; } }
 
   window.MNU_IDEAS_VIEW = function () {
-    var head = '<div class="eyebrow">' + esc(t("SUGGESTIONS", "\u0627\u0642\u062a\u0631\u0627\u062d\u0627\u062a")) + "</div>" +
+    /* the page title already says it at the top of the bar: the eyebrow would
+       print the same word twice on one screen */
+    var head = "" +
       '<h1 class="h">' + esc(t("What would make the hub better?", "\u0625\u064a\u0647 \u0627\u0644\u0644\u064a \u064a\u062e\u0644\u064a \u0627\u0644\u0645\u0631\u0643\u0632 \u0623\u062d\u0633\u0646\u061f")) + "</h1>" +
       '<p class="sub">' + esc(t("A file that is missing, something broken, something you wish was there. It comes straight to me.",
         "\u0645\u0644\u0641 \u0646\u0627\u0642\u0635\u060c \u062d\u0627\u062c\u0629 \u0628\u0627\u064a\u0638\u0629\u060c \u062d\u0627\u062c\u0629 \u0646\u0641\u0633\u0643 \u062a\u0644\u0627\u0642\u064a\u0647\u0627. \u0628\u064a\u0648\u0635\u0644\u0646\u064a \u0639\u0644\u0649 \u0637\u0648\u0644.")) + "</p>";

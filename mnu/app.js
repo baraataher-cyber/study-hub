@@ -4,7 +4,7 @@
 
   /* ---------- state ---------- */
   var LS = "mnu-hub-v1";
-  var st = { theme: "light", lang: "ar", route: "home", concept: 0, model: "m8", step: 0, tab: "practical", wk: 0, wkDay: "", labTab: "html", done: { m8: [false, false, false], m9: [false, false, false] }, lab: null, marks: {}, marksDirty: {}, lastMark: null, chatOpen: false, chat: [], whoQuery: "", labLang: "", labCodes: {}, lastSubject: "", runOut: null, chatTyping: false, chatSeen: false };
+  var st = { theme: "light", lang: "ar", labPick: "", route: "home", concept: 0, model: "m8", step: 0, tab: "practical", wk: 0, wkDay: "", labTab: "html", done: { m8: [false, false, false], m9: [false, false, false] }, lab: null, marks: {}, marksDirty: {}, lastMark: null, chatOpen: false, chat: [], whoQuery: "", labLang: "", labCodes: {}, lastSubject: "", runOut: null, chatTyping: false, chatSeen: false };
   try { var saved = JSON.parse(localStorage.getItem(LS) || "{}"); Object.keys(saved).forEach(function (k) { st[k] = saved[k]; }); } catch (e) {}
   /* the document was themed before paint (stored choice, else the device setting);
      whatever it carries is the truth, so a first visit on a dark phone stays dark */
@@ -16,7 +16,7 @@
   /* keys whose value changed here since the account last took them: only these go up */
   if (!st.marksDirty || typeof st.marksDirty !== "object") st.marksDirty = {};
   if (!Array.isArray(st.chat)) st.chat = [];
-  function save() { try { localStorage.setItem(LS, JSON.stringify({ theme: st.theme, lang: st.lang, concept: st.concept, model: st.model, step: st.step, tab: st.tab, done: st.done, lab: st.lab, marks: st.marks, marksDirty: st.marksDirty, lastMark: st.lastMark, chatOpen: st.chatOpen, chat: st.chat, labLang: st.labLang, labCodes: st.labCodes, lastSubject: st.lastSubject, chatSeen: st.chatSeen, planOpen: st.planOpen, wk: st.wk, wkDay: st.wkDay, welcomeSeen: st.welcomeSeen })); } catch (e) {}  if (window.MNUAUTH && window.MNUAUTH.queueSave) { try { window.MNUAUTH.queueSave(progressSnapshot()); } catch (e2) {} }  if (window.MNU_XP_TOUCH) { try { window.MNU_XP_TOUCH(); } catch (e3) {} } }
+  function save() { try { localStorage.setItem(LS, JSON.stringify({ theme: st.theme, lang: st.lang, concept: st.concept, model: st.model, step: st.step, tab: st.tab, done: st.done, lab: st.lab, marks: st.marks, marksDirty: st.marksDirty, lastMark: st.lastMark, chatOpen: st.chatOpen, chat: st.chat, labLang: st.labLang, labPick: st.labPick, labCodes: st.labCodes, lastSubject: st.lastSubject, chatSeen: st.chatSeen, planOpen: st.planOpen, wk: st.wk, wkDay: st.wkDay, welcomeSeen: st.welcomeSeen })); } catch (e) {}  if (window.MNUAUTH && window.MNUAUTH.queueSave) { try { window.MNUAUTH.queueSave(progressSnapshot()); } catch (e2) {} }  if (window.MNU_XP_TOUCH) { try { window.MNU_XP_TOUCH(); } catch (e3) {} } }
   function progressSnapshot() { return { marks: st.marks || {}, marksDirty: st.marksDirty || {}, done: st.done || {}, labCodes: st.labCodes || {}, labLang: st.labLang || "", lastSubject: st.lastSubject || "" }; }
 
   var L = function () { return st.lang; };
@@ -257,6 +257,30 @@
      the same lecture under web / programming2 / network */
   var SID_ALIAS = { oop:'oop', prog2:'prog2', web:'prog2', programming2:'prog2', db:'db', database:'db', net:'net', network:'net', os:'os', discrete:'discrete', disc:'discrete' };
 
+  /* One lecture is one key: <subject>|L|<n>. Older pages wrote a range, `os|L|3-4`,
+     which used to fall through the parser and read as two missing lectures. A range
+     now names the lectures it covers. The range key itself is never removed. */
+  function expandMark(k) {
+    var out = [];
+    var m = /^([^|]+)\|([LS])\|(\d+)(?:\s*-\s*(\d+))?$/.exec(String(k || ""));
+    if (!m) return out;
+    var sid = SID_ALIAS[String(m[1]).toLowerCase()] || m[1];
+    var a = +m[3], b = m[4] ? +m[4] : a;
+    if (b < a) { var t = a; a = b; b = t; }
+    if (b - a > 60) b = a + 60;
+    for (var n = a; n <= b; n++) out.push(sid + "|" + m[2] + "|" + n);
+    return out;
+  }
+  /* a range already sitting in this device's store is read the same way */
+  (function expandLocalMarks() {
+    var add = {};
+    Object.keys(st.marks || {}).forEach(function (k) {
+      if (st.marks[k] !== true) return;
+      expandMark(k).forEach(function (kk) { if (kk !== k && st.marks[kk] !== true) add[kk] = true; });
+    });
+    Object.keys(add).forEach(function (k) { st.marks[k] = true; });
+  })();
+
   function isMarked(sid, kind, n) { return st.marks[markKey(sid, kind, n)] === true; }
   /* a removed mark is stored as false, never as a missing key, so a merge write can
      only ever set one key and can never empty the map */
@@ -269,6 +293,44 @@
     return d;
   }
   function pctOf(s) { var t = totalOf(s); return t ? Math.round(doneOf(s) / t * 100) : 0; }
+  /* A percentage is a claim about his progress, so it waits for the account the
+     same way the XP card does: nothing is painted from a half-loaded store, and
+     the slot keeps its width so the row cannot jump when the number lands. */
+  function pctReady() {
+    try {
+      if (!window.MNUAUTH || typeof window.MNUAUTH.resolved !== "function") return true;
+      return window.MNUAUTH.resolved() === true;
+    } catch (e) { return true; }
+  }
+  function pctHTML(s) {
+    return pctReady()
+      ? '<bdi dir="ltr">' + digits(pctOf(s)) + "%</bdi>"
+      : '<span class="pct-wait" aria-hidden="true">\u00b7\u00b7\u00b7</span>';
+  }
+  /* when the account lands, whatever the rows are showing right now is replaced
+     in one repaint: no poll left running, no number painted from a guess */
+  /* one deferred repaint when the account lands; deferred because render() itself
+     re-renders the topbar, which calls back here. Runs once: after it, no placeholders remain. */
+  var pctRepaintQueued = false;
+  window.MNU_PROGRESS_RERENDER = function () {
+    if (pctRepaintQueued) return;
+    pctRepaintQueued = true;
+    setTimeout(function () {
+      pctRepaintQueued = false;
+      try { if (document.querySelector(".pct-wait") && pctReady()) render(); } catch (e) {}
+    }, 0);
+  };
+  var pctTimer = null;
+  function watchPct() {
+    if (pctReady() || pctTimer) return;
+    var n = 0;
+    pctTimer = setInterval(function () {
+      n++;
+      if (pctReady()) { clearInterval(pctTimer); pctTimer = null; render(); return; }
+      if (n > 60) { clearInterval(pctTimer); pctTimer = null; }
+    }, 400);
+  }
+
   function markBtn(sid, kind, n, ar, quiet) {
     var on = isMarked(sid, kind, n);
     return '<button class="mark' + (quiet ? " quiet" : "") + (on ? " on" : "") + '" data-mark="' + kind + ":" + n + '" aria-pressed="' + (on ? "true" : "false") + '">' +
@@ -293,7 +355,9 @@
       { r: "board", i: "board", t: ar ? "التقدّم" : "Progress" }
     ];
     el.innerHTML = items.map(function (x) {
-      var active = x.r === "shelf" ? st.route === "subjects" : on(x.r);
+      /* a subject page belongs to the subjects tab: without this no bottom tab is
+         marked while he is reading a subject */
+      var active = x.r === "shelf" ? (st.route === "subjects" || st.route.indexOf("subject/") === 0) : on(x.r);
       return '<button class="tb' + (active ? " on" : "") + '" type="button" data-tb="' + x.r + '"' + (active ? ' aria-current="page"' : "") + ">" +
         '<span class="tb-i">' + (I[x.i] || I.home) + '</span><span class="tb-t">' + x.t + "</span></button>";
     }).join("");
@@ -311,7 +375,7 @@
     var subj = D.subjects.map(function (s) {
       var on = st.route === "subject/" + s.id;
       var fin = contentDone(s);
-      return '<button class="nav-item' + (on ? " active" : "") + '" data-go="subject/' + s.id + '"><span class="sn"><span>' + (s.id === "prog2" ? T({ en: "Programming 2", ar: "\u0628\u0631\u0645\u062c\u0629 2" }) : T(s.name)) + "</span>" + exTag(s, L2 === "ar") + '</span><span class="count' + (fin ? " done-c" : "") + '">' + (fin ? (L2 === "ar" ? "\u0645\u0643\u062a\u0645\u0644" : "done") : '<bdi dir="ltr">' + pctOf(s) + "%</bdi>") + "</span></button>";
+      return '<button class="nav-item' + (on ? " active" : "") + '" data-go="subject/' + s.id + '"><span class="sn"><span>' + (s.id === "prog2" ? T({ en: "Programming 2", ar: "\u0628\u0631\u0645\u062c\u0629 2" }) : T(s.name)) + "</span>" + exTag(s, L2 === "ar") + '</span><span class="count' + (fin ? " done-c" : "") + '">' + (fin ? (L2 === "ar" ? "\u0645\u0643\u062a\u0645\u0644" : "done") : pctHTML(s)) + "</span></button>";
     }).join("");
     var plan = D.plan.map(function (p) {
       return '<button class="plan-item" data-go="models"><span class="plan-num">' + p.n + '</span><span><span class="plan-t">' + T(p.name) + '</span><br><span class="plan-s">' + T(p.topic) + "</span></span></button>";
@@ -327,7 +391,7 @@
       "</nav>" +
       '<div class="side-label">' + (L2 === "ar" ? "المواد" : "Subjects") + "</div>" +
       '<nav class="nav nav-subj">' + subj + "</nav>" +
-      '<div class="home-xp side-xp">' + (window.MNU_XP_HOME ? window.MNU_XP_HOME() : "") + "</div>" +
+      '<div class="home-xp side-xp">' + ((window.MNU_XP_READY && window.MNU_XP_HOME) ? window.MNU_XP_HOME() : (window.MNU_XP_WAITROW ? window.MNU_XP_WAITROW() : "")) + "</div>" +
       '<div class="side-label plan-label">' + (L2 === "ar" ? "خطة دراستك" : "Your study plan") + "</div>" +
       '<div class="plan"><button class="plan-item" data-go="home"><span class="plan-num">' + I.check + '</span><span><span class="plan-t">' + (L2 === "ar" ? "خطة المذاكرة" : "Study plan") + '</span><br><span class="plan-s">' + (L2 === "ar" ? "اللي فاضل قبل الامتحان الجاي" : "What is left before your next exam") + "</span></span></button></div>" +
       '<button class="side-idea' + (st.route === "ideas" ? " active" : "") + '" data-go="ideas">' + I.idea + "<span>" + (L2 === "ar" ? "اقتراحات" : "Suggestions") + "</span></button>" +
@@ -388,7 +452,7 @@
       var fin = contentDone(s);
       return '<button class="pm-subj' + (st.route === "subject/" + s.id ? " on" : "") + '" data-go="subject/' + s.id + '"><span class="pm-name"><span>' +
         (s.id === "prog2" ? T({ en: "Programming 2", ar: "\u0628\u0631\u0645\u062c\u0629 2" }) : T(s.name)) + "</span>" + exTag(s, ar) + "</span><b>" +
-        (fin ? (ar ? "\u0645\u0643\u062a\u0645\u0644" : "done") : '<bdi dir="ltr">' + pctOf(s) + "%</bdi>") + "</b></button>";
+        (fin ? (ar ? "\u0645\u0643\u062a\u0645\u0644" : "done") : pctHTML(s)) + "</b></button>";
     }).join("");
     var nav = [
       ["home", "home", ar ? "\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629" : "Home"],
@@ -404,7 +468,7 @@
       '<div class="pm-head"><span>' + (ar ? "\u0627\u0644\u0642\u0627\u0626\u0645\u0629" : "MENU") + '</span><button class="pm-x" id="pmClose" aria-label="' + (ar ? "\u0642\u0641\u0644" : "Close") + '">' + I.close + "</button></div>" +
       '<div class="pm-body">' +
       '<div><div class="pm-lbl">' + (ar ? "\u0631\u0648\u062d \u0644\u064a\u0646" : "GO TO") + '</div><div class="pm-grid">' + nav +
-        '<a class="pm-btn" href="../index.html">' + I.book + "<span>" + (ar ? "\u0627\u0644\u0645\u0648\u0627\u062f" : "Subjects") + "</span></a>" +
+        '<button class="pm-btn" data-go="subjects">' + I.book + "<span>" + (ar ? "\u0627\u0644\u0645\u0648\u0627\u062f" : "Subjects") + "</span></button>" +
         "</div></div>" +
       '<div><div class="pm-lbl">' + (ar ? "\u0627\u0644\u0645\u0648\u0627\u062f" : "SUBJECTS") + '</div><div class="pm-subjlist">' + subj + "</div></div>" +
       '<div><div class="pm-lbl">' + (ar ? "\u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a" : "SETTINGS") + '</div><div class="pm-grid">' +
@@ -869,7 +933,7 @@
         '<span class="sr-main"><b>' + T(s.name) + "</b><i>" + count(n.l, "lec", ar) + " · " + (n.sec ? count(n.sec, "sec", ar) + " · " : "") +
           (fin ? (ar ? "خلصت كلها" : "all done") : (ar ? "خلصت " + digits(d) + " من " + digits(tot) : digits(d) + " of " + digits(tot) + " done")) +
           (fin ? ' <span class="sr-tag sr-tag-rev" title="' + (ar ? "خلصت كل المحاضرات والسكاشن — المطلوب مراجعة" : "every lecture and section is done - what is left is revision") + '">' + (ar ? "مراجعة" : "review") + "</span>" : (soonIds[s.id] ? ' <span class="sr-tag sr-tag-near">' + (ar ? "امتحان قريب" : "exam soon") + "</span>" : "")) + "</i></span>" +
-        '<span class="sr-pct' + (fin ? " done" : "") + '"><bdi dir="ltr">' + digits(pct) + "%</bdi></span>" +
+        '<span class="sr-pct' + (fin ? " done" : "") + '">' + (fin ? '<bdi dir="ltr">' + digits(pct) + "%</bdi>" : pctHTML(s)) + "</span>" +
         '<span class="chev">' + I.chev + "</span></button>";
     }).join("");
     var exams = '<button class="card subj-row exam-row" data-go="exams"><span class="sr-ico">' + I.cal + '</span><span class="sr-main"><b>' + (ar ? "جدول الامتحانات" : "Exam schedule") + "</b><i>" + (ar ? "العملي والنهائي" : "Practicals and finals") + '</i></span><span class="chev">' + I.chev + "</span></button>";
@@ -1362,7 +1426,7 @@
       return '<div class="lec-done-box">' +
         '<button type="button" class="lec-done-head" data-done-toggle="' + kind + '" aria-expanded="' + (openD ? "true" : "false") + '">' +
           (all ? '<span class="ldh-i">' + I.check + "</span>" : "") +
-          '<span class="ldh-t">' + ticked + "</span>" +
+
           '<span class="ldh-x">' + (openD ? (ar ? "اخفي" : "Hide") : (ar ? "اعرض" : "Show")) + "</span>" +
           '<span class="chev' + (openD ? " up" : "") + '">' + I.chev + "</span></button>" +
         (openD ? '<div class="lec-done-list">' + rows.join("") + "</div>" : "") +
@@ -1429,8 +1493,8 @@
         "<b>" + (ar ? "مراجعة نظم التشغيل — شرح تفاعلي وبنك أسئلة لكل محاضرة" : "Operating Systems review — interactive explainers and a question bank per lecture") + "</b>" +
         '<span class="ds-go">' + (ar ? "افتح الموقع ↗" : "Open the site ↗") + "</span></a>" : "") +
       '<div class="card prog"><div class="prog-line"><b>' + (ar
-        ? "خلصت " + digits(doneOf(s)) + " من " + digits(L2.length + S.length) + " — " + digits(L2.length) + " ملفات محاضرات و" + digits(S.length) + " سكاشن"
-        : digits(doneOf(s)) + " of " + digits(L2.length + S.length) + " done — " + digits(L2.length) + " lecture files and " + digits(S.length) + (S.length === 1 ? " section" : " sections")) + '</b></div><div class="bar"><i style="width:' + pctOf(s) + '%"></i></div></div>' +
+        ? "خلصت " + digits(L2.filter(function (l) { return isMarked(s.id, "L", l.n); }).length) + " من " + digits(L2.length) + " " + (L2.length === 1 ? "محاضرة" : "محاضرات")
+        : digits(L2.filter(function (l) { return isMarked(s.id, "L", l.n); }).length) + " of " + digits(L2.length) + (L2.length === 1 ? " lecture" : " lectures")) + '</b></div><div class="bar"><i style="width:' + pctOf(s) + '%"></i></div></div>' +
       subjTip(s, ar) +
       pinnedBlock +
       '<div class="section-head"><h2>' + (ar ? "المحاضرات" : "LECTURES") + "</h2></div>" + lecBlock +
@@ -1663,8 +1727,9 @@
   ];
   function langSpec(id) { return LAB_LANGS.filter(function (l) { return l.id === id; })[0] || LAB_LANGS[0]; }
   function defaultLabLang() {
-    /* where he came from decides the language; his last choice only stands in when
-       the subject he came from has no language of its own */
+    /* the chip is the choice; the subject only supplies the starting default when
+       he has not picked a language himself */
+    if (st.labPick) return langSpec(st.labPick).id;
     var s = D.subjects.filter(function (x) { return x.id === st.lastSubject; })[0];
     if (s) {
       var hit = LAB_LANGS.filter(function (l) { return l.subj === s.id; })[0];
@@ -2203,7 +2268,13 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
     }).then(function (d) { if (!d || !d.reply) throw new Error("empty reply"); return d.reply; });
   }
   function aiAsk(q) {
-    var body = JSON.stringify({ message: String(q).slice(0, 600), context: chatContext(q), history: chatHistory() });
+    /* the answer follows the interface language, unless the student wrote in the
+       other one. The reply is written by the worker, so the rule travels with the
+       request instead of being decided after the fact. */
+    var uiLang = L() === "ar" ? "Arabic" : "English";
+    var langRule = "\n\nReply language: " + uiLang + ", the language of the interface. " +
+      "Use the other language only if the student's own message is written in it.";
+    var body = JSON.stringify({ message: String(q).slice(0, 600), context: chatContext(q) + langRule, history: chatHistory(), lang: L() });
     function log(e) {
       try {
         console.error("[chat] fetch failed name=" + (e && e.name) + " message=" + (e && e.message) + " bodyLen=" + body.length);
@@ -2467,6 +2538,7 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
     wire();
     paintNote();
     wireChatActs();
+    watchPct();
     if (base === "exams") countUpNext();
     if (window.MNU_XP_AFTER_RENDER) { try { window.MNU_XP_AFTER_RENDER(); } catch (e) {} }
     if (window.MNU_IDEAS_AFTER_RENDER) { try { window.MNU_IDEAS_AFTER_RENDER(); } catch (e) {} }
@@ -2663,13 +2735,13 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
     var rlb = document.getElementById("runLab");
     if (rlb) rlb.onclick = function () { runLab(); };
     document.querySelectorAll("[data-lang]").forEach(function (b) {
-      b.onclick = function () { st.labLang = b.getAttribute("data-lang"); save(); render(); };
+      b.onclick = function () { st.labPick = b.getAttribute("data-lang"); st.labLang = st.labPick; save(); render(); };
     });
     document.querySelectorAll("[data-labfor]").forEach(function (b) {
       b.onclick = function () {
         var sid = b.getAttribute("data-labfor");
         var hit = LAB_LANGS.filter(function (l) { return l.subj === sid; })[0];
-        st.labLang = hit ? hit.id : "cpp"; save(); go("lab");
+        st.labPick = hit ? hit.id : "cpp"; st.labLang = st.labPick; save(); go("lab");
       };
     });
     var cw = document.getElementById("checkWork");
@@ -2693,7 +2765,7 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
     Object.keys(sent).forEach(function (k) {
       if (st.marksDirty[k] && st.marks[k] === sent[k]) delete st.marksDirty[k];
     });
-    try { localStorage.setItem(LS, JSON.stringify({ theme: st.theme, lang: st.lang, concept: st.concept, model: st.model, step: st.step, tab: st.tab, done: st.done, lab: st.lab, marks: st.marks, marksDirty: st.marksDirty, lastMark: st.lastMark, chatOpen: st.chatOpen, chat: st.chat, labLang: st.labLang, labCodes: st.labCodes, lastSubject: st.lastSubject, chatSeen: st.chatSeen, planOpen: st.planOpen, wk: st.wk, wkDay: st.wkDay, welcomeSeen: st.welcomeSeen })); } catch (e) {}
+    try { localStorage.setItem(LS, JSON.stringify({ theme: st.theme, lang: st.lang, concept: st.concept, model: st.model, step: st.step, tab: st.tab, done: st.done, lab: st.lab, marks: st.marks, marksDirty: st.marksDirty, lastMark: st.lastMark, chatOpen: st.chatOpen, chat: st.chat, labLang: st.labLang, labPick: st.labPick, labCodes: st.labCodes, lastSubject: st.lastSubject, chatSeen: st.chatSeen, planOpen: st.planOpen, wk: st.wk, wkDay: st.wkDay, welcomeSeen: st.welcomeSeen })); } catch (e) {}
   };
   window.MNU_APPLY_PROGRESS = function (p, replace) {
     if (!p) return;
@@ -2703,12 +2775,19 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
       Object.keys(st.done).forEach(function (m) { st.done[m] = [false, false, false]; });
     }
     if (p.marks && typeof p.marks === "object") { Object.keys(p.marks).forEach(function (k) {
-      /* a lecture ticked on an older page was saved under another subject name; the same
-         lecture has to read as done here, or the app counts zero for a subject he studied */
-      var m = /^([^|]+)\|L\|(\d+)$/.exec(k);
-      var kk = m ? (SID_ALIAS[String(m[1]).toLowerCase()] || m[1]) + "|L|" + m[2] : k;
-      if (st.marksDirty[kk]) return;
-      st.marks[kk] = !!p.marks[k];
+      /* a lecture ticked on an older page was saved under another subject name, or as a
+         range; both name the same lectures here. The merge is a union: a tick is never
+         taken away, and a local un-tick still wins because it is the dirty one. */
+      var keys = expandMark(k);
+      if (!keys.length) keys = [k];
+      keys.forEach(function (kk) {
+        /* a tick the account holds always wins: an un-tick made while signed out
+           cannot take a classmate's lecture away. Otherwise a local un-tick wins,
+           and beyond that the merge only ever adds. */
+        if (p.marks[k] === true) { st.marks[kk] = true; delete st.marksDirty[kk]; return; }
+        if (st.marksDirty[kk]) return;
+        st.marks[kk] = !!st.marks[kk];
+      });
     }); }
     if (p.done && typeof p.done === "object") {
       Object.keys(p.done).forEach(function (m) {
@@ -2775,7 +2854,7 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
   window.MNU_RESET_LOCAL_KEEP_UI = function () {
     var keepTheme = st.theme, keepLang = st.lang;
     st.chat = []; st.chatOpen = false; st.chatSeen = false; st.chatTyping = false;
-    st.labCodes = {}; st.lab = null; st.labLang = ""; st.runOut = null; st.labTab = "html";
+    st.labCodes = {}; st.lab = null; st.labLang = ""; st.labPick = ""; st.runOut = null; st.labTab = "html";
     st.marks = {}; st.marksDirty = {}; st.lastMark = null; st.whoQuery = "";
     st.done = { m8: [false, false, false], m9: [false, false, false] };
     st.lastSubject = ""; st.step = 0; st.concept = 0; st.tab = "practical";

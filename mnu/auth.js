@@ -516,9 +516,14 @@
     var u = S.user;
     if (u) {
       var nm = nameFor(isAr() ? "ar" : "en") || u.email || "?";
-      b.innerHTML = '<span class="av"></span><span class="nm"></span>';
+      b.innerHTML = '<span class="av"></span><span class="nm" dir="auto"></span>';
       b.firstChild.textContent = (nm || "?").trim().charAt(0);
-      b.lastChild.textContent = nm.split(" ")[0];
+      /* the name keeps its own direction inside the Arabic row, so a Latin name
+         cannot swap sides with the avatar letter */
+      var nmEl = document.createElement("bdi");
+      nmEl.setAttribute("dir", "auto");
+      nmEl.textContent = nm.split(" ")[0];
+      b.lastChild.appendChild(nmEl);
       b.setAttribute("aria-label", tr("Your account", "حسابك") + ": " + nm);
     } else {
       b.innerHTML = '<span class="nm"></span>';
@@ -528,6 +533,7 @@
   }
   function paint() {
     if (typeof window.MNU_RENDER_TOPBAR === "function") { try { window.MNU_RENDER_TOPBAR(); } catch (e) {} }
+    if (typeof window.MNU_PROGRESS_RERENDER === "function") { try { window.MNU_PROGRESS_RERENDER(); } catch (e) {} }
     paintChip();
     if (typeof window.MNU_OWNER_PAINT === "function") { try { window.MNU_OWNER_PAINT(); } catch (e) {} }
     if ($("mnuAcctWrap") && $("mnuAcctWrap").className.indexOf("on") >= 0) open();

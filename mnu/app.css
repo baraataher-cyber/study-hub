@@ -1653,8 +1653,9 @@ button,a,.lv-chip,.mnu-acct-btn,.mark{-webkit-tap-highlight-color:transparent;to
 :where(button,a,[tabindex],.lv-chip,.mnu-acct-btn):focus:not(:focus-visible){outline:none}
 
 /* the tab underline slides in instead of appearing */
-.tab.on::after{animation:ixTabBar var(--ix-move) var(--ix-ease) both}
-@keyframes ixTabBar{from{transform:scaleX(.35);opacity:.35}to{transform:scaleX(1);opacity:1}}
+.tab.on::after{animation:ixTabBar var(--ix-move) var(--ix-ease) both;transform-origin:100% 50%}
+[dir="ltr"] .tab.on::after{transform-origin:0 50%}
+@keyframes ixTabBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
 @media (prefers-reduced-motion: reduce){
   .btn,.btn-primary,.btn-sm,.wel-go,.wel-skip,.wel-x,.nc-go,.nc-done,.plan-more,.xs-go,.xs-done,.xs-all,
@@ -1885,3 +1886,18 @@ html[data-theme="dark"]{ --muted:#D2D7C9; --faint:#C2C8B8 }
 @media (max-width:700px){ .h,h1.h{font-size:26px;line-height:32px} }
 /* the level card's arrow: the visible button stays compact, the thumb target is 44 */
 .xp-row .xp-row-link,.sidebar .side-xp .xp-row-link{width:44px;height:44px;min-width:44px;min-height:44px}
+/* a percentage waits for the account too, and keeps its slot so the row is still */
+.pct-wait{display:inline-block;min-width:3.4em;text-align:center;letter-spacing:.12em;color:var(--faint)}
+
+/* the phone header grid could not shrink: the wordmark column had a min-content
+   floor, so a long subject title pushed the whole shell 79px past the viewport.
+   Column one may now collapse, and the card inside it can never widen the page. */
+@media (max-width:700px){
+  .sidebar{grid-template-columns:auto minmax(0,1fr);overflow:hidden}
+  .sidebar .topbar{min-width:0;max-width:100%;flex:1 1 auto;justify-content:flex-end}
+  /* the subject page prints its own title right below; the crumb only repeated it
+     and, being wider than its column, it ran into the wordmark */
+  .sidebar .topbar .crumbs{display:none}
+  .sidebar .side-xp{max-width:100%}
+  .sidebar .side-xp .xp-row{min-width:0}
+}
