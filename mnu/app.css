@@ -1,6 +1,7 @@
 /* دافور Study Hub — white study system (light) + night (dark) */
 *{box-sizing:border-box}
 :root{
+  --green-ink:#FFFFFF;
   --paper:#EFF2EB; --card:#FFFFFF; --card2:#E9EDE3; --card3:#E9EDE3; --inset:#E4E9DD;
   --line:#C9D2BE; --line2:#E3E8DA;
   --ink:#1F2A24; --ink2:#41544A; --muted:#4A5A50; --faint:#54655B;
@@ -21,7 +22,7 @@ html[data-theme="dark"]{
   --paper:#141812; --card:#1D2219; --card2:#232920; --card3:#232920; --inset:#232920;
   --line:#333B2F; --line2:#2A3126;
   --ink:#EDEADE; --ink2:#C3C7B8; --muted:#BCC1B2; --faint:#AAB0A0;
-  --green:#8FC0A0; --green2:#A5CFB4; --gsoft:#22302A; --gline:#33443B;
+  --green:#8FC0A0; --green2:#A5CFB4; --green-ink:#141812; --gsoft:#22302A; --gline:#33443B;
   --tan:#D9A96B; --tan-fill:#D9A96B; --tan-soft:#2B2418; --warn:#D9BE93; --bad:#E8A0A4;
   --shadow:0 1px 2px rgba(0,0,0,.3);
 }
@@ -172,8 +173,8 @@ h1.h{font-size:clamp(24px,2.5vw,32px);line-height:1.28;font-weight:500;letter-sp
   white-space:nowrap;transition:background .12s,color .12s,border-color .12s;
 }
 .btn:hover{background:var(--card3);color:var(--ink)}
-.btn-primary{background:var(--green);border-color:var(--green);color:#FFFFFF;font-weight:500}
-.btn-primary:hover{background:var(--green2);border-color:var(--green2);color:#fff}
+.btn-primary{background:var(--green);border-color:var(--green);color:var(--green-ink);font-weight:500}
+.btn-primary:hover{background:var(--green2);border-color:var(--green2);color:var(--green-ink)}
 html[data-theme="dark"] .btn-primary{color:#12201A}
 .btn:disabled{opacity:.4;cursor:default}
 .btn-sm{height:32px;font-size:11px;padding:0 var(--s2);border-radius:var(--rs)}
@@ -332,7 +333,7 @@ html[data-theme="dark"] .tk-p{color:#9DB4C2}
 .step.on{color:var(--ink)}
 .step.on .n{border-color:var(--green);color:var(--green)}
 .step.on::after{content:"";position:absolute;inset-inline-start:0;inset-inline-end:0;bottom:-1px;height:1.5px;background:var(--green)}
-.step.done .n{background:var(--green);border-color:var(--green);color:#FFFFFF}
+.step.done .n{background:var(--green);border-color:var(--green);color:var(--green-ink)}
 .side-card{padding:var(--s4)}
 .side-card .lbl{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);display:flex;align-items:center;gap:var(--s1);margin-bottom:var(--s2)}
 .side-card .live{margin-inline-start:auto;display:flex;align-items:center;gap:var(--s1);font-size:8px;letter-spacing:.14em;color:var(--green)}
@@ -596,7 +597,7 @@ html[data-theme="light"] .ed-status{background:#1E2024}
 .out-detail{margin-top:var(--s1);color:var(--muted);font-size:10px;font-family:"JetBrains Mono",ui-monospace,monospace}
 .note.warn{border-color:var(--gline);background:var(--gsoft);color:var(--green2)}
 .who-hint.warn{color:var(--tan,#B98A5A);border-color:var(--tan,#B98A5A)}
-.who-mine{flex:0 0 auto;font-size:11.5px;font-weight:600;color:#fff;background:var(--green2,#2F4A3D);border-radius:999px;padding:2px 9px;align-self:flex-start}
+.who-mine{flex:0 0 auto;font-size:11.5px;font-weight:600;color:var(--green-ink);background:var(--green2,#2F4A3D);border-radius:999px;padding:2px 9px;align-self:flex-start}
 .who-other{flex:0 0 auto;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 8px;align-self:flex-start}
 .who-row.mine{border-color:var(--green2,#2F4A3D)}
 html[data-theme="dark"] .who-mine{color:#10201A;background:var(--green2,#A5CFB4)}
@@ -788,7 +789,7 @@ html[dir="ltr"] .wel-mark [lang="en"]{display:inline}
 .wel-card h2{font-size:20px;line-height:24px;font-weight:600;margin:0 0 var(--s2)}
 .wel-sub{font-size:13px;color:var(--ink2);line-height:20px;margin:0 0 var(--s2)}
 .wel-name{font-size:12px;color:var(--green2);background:var(--gsoft);border:1px solid var(--gline);border-radius:var(--rs);padding:var(--s2) var(--s3);line-height:20px;margin:0 0 var(--s3)}
-.wel-go{display:block;width:100%;min-height:48px;border-radius:11px;background:var(--green);color:#fff;font-size:14px;font-weight:500}
+.wel-go{display:block;width:100%;min-height:48px;border-radius:11px;background:var(--green);color:var(--green-ink);font-size:14px;font-weight:500}
 html[data-theme=dark] .wel-go{color:#10201A}
 .wel-skip{display:block;width:100%;min-height:48px;margin-top:var(--s1);border-radius:11px;color:var(--muted);font-size:13px}
 .wel-skip:hover{background:var(--card3);color:var(--ink)}
@@ -1614,7 +1615,7 @@ button,a,.lv-chip,.mnu-acct-btn,.mark{-webkit-tap-highlight-color:transparent;to
 @media (hover:hover){
   .btn:not(.btn-primary):hover{background:var(--card3);border-color:var(--gline);color:var(--ink);box-shadow:0 2px 10px rgba(24,32,26,.10)}
   .btn-primary:hover,.wel-go:hover,.nc-done:hover,.xs-go:hover,.xs-done:hover,.xs-all:hover{
-    background:var(--green2);border-color:var(--green2);color:#FFFFFF;box-shadow:var(--ix-lift);
+    background:var(--green2);border-color:var(--green2);color:var(--green-ink);box-shadow:var(--ix-lift);
   }
   html[data-theme="dark"] .btn-primary:hover,
   html[data-theme="dark"] .wel-go:hover,
