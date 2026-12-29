@@ -311,7 +311,7 @@
       '}',
       'html[data-mnu-chrome] a.back,html[data-mnu-chrome] a.hubback,html[data-mnu-chrome] .hubbar,',
       'html[data-mnu-chrome] .hubtop,html[data-mnu-chrome] .topbar,html[data-mnu-chrome] #mnuBackChip{display:none!important}',
-      'html[data-mnu-chrome="replace"] header:not(#mnuChrome){display:none!important}',
+      '[data-mnu-hide="1"]{display:none!important}',
       'html[data-mnu-chrome] #themeBtn,html[data-mnu-chrome] .icon-tg,html[data-mnu-chrome] #langBtn,',
       'html[data-mnu-chrome] [data-theme-toggle],html[data-mnu-chrome] [data-mnu-lang-toggle],',
       'html[data-mnu-chrome] button[aria-label="\u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0644\u064a\u0644\u064a"]:not(.mnu-chrome-btn){display:none!important}',
@@ -331,6 +331,15 @@
           (en ? "Dark mode" : "الوضع الليلي") + '">☾</button>' +
       '</div></div>' +
       '<div class="mnu-chrome-back"><a data-mnu-back="1" href="' + chromeBack() + '">→ ' + subject + '</a></div>';
+    if (mode === "replace") {
+      /* a page's top bar steps aside, but a header that carries the page's own title or
+         artwork is content, not chrome, and stays */
+      document.querySelectorAll("header:not(#mnuChrome)").forEach(function (old) {
+        var text = (old.innerText || "").trim();
+        if (old.querySelector("h1,h2,h3,h4,img,picture,svg") || text.length > 120) return;
+        old.setAttribute("data-mnu-hide", "1");
+      });
+    }
     var oldChip = document.getElementById("mnuBackChip");
     if (oldChip && oldChip.parentNode) oldChip.parentNode.removeChild(oldChip);
     document.body.insertBefore(h, document.body.firstChild);
