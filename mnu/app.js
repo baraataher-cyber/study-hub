@@ -1102,28 +1102,45 @@
   /* ---------- the character speaks, twice, on the hub ----------
      Both lines are text only: the greeting already carries the face, and one face
      per screen is the rule. Each moment fires once, then the state moves on. */
-  function sayHub(text) {
+  /* one slot for both moments: under the greeting and its lede, above the exam card,
+     in the order the student reads them. If both are true on the same visit the level
+     line wins: a level just reached is newer news than the fact they were away. */
+  var hubLine = { text: "", kind: "" };
+  function hubSlot() {
+    var view = document.querySelector("#view");
+    if (!view) return null;
+    var el = view.querySelector(".mnu-say-hub");
+    if (el) return el;
+    var lede = view.querySelector(".home-lede");
+    el = document.createElement("p");
+    el.className = "mnu-say mnu-say-hub";
+    if (lede && lede.parentNode) lede.parentNode.insertBefore(el, lede.nextSibling);
+    else view.insertBefore(el, view.firstChild);
+    return el;
+  }
+  function paintHubLine() {
+    var el = hubSlot();
+    if (!el) return;
+    el.textContent = hubLine.text;
+    el.hidden = !hubLine.text;
+  }
+  function setHubLine(text, kind) {
     if (!text) return;
-    var host = document.querySelector("#view");
-    if (!host) return;
-    var old = host.querySelector(".mnu-say-hub");
-    if (old && old.parentNode) old.parentNode.removeChild(old);
-    var p = document.createElement("p");
-    p.className = "mnu-say mnu-say-hub";
-    p.textContent = text;
-    host.insertBefore(p, host.firstChild);
+    if (kind === "days" && hubLine.kind === "level") return;
+    hubLine.text = text;
+    hubLine.kind = kind;
+    paintHubLine();
     var tries = 0;
     var keep = setInterval(function () {
       tries++;
-      var v = document.querySelector("#view");
-      if (v && !document.querySelector(".mnu-say-hub") && v.querySelector("h1")) v.insertBefore(p, v.firstChild);
+      paintHubLine();
       if (tries > 6) clearInterval(keep);
     }, 400);
   }
   window.MNU_LEVELUP = function (lvl) {
-    sayHub(L() === "ar"
+    setHubLine(L() === "ar"
       ? "\u0648\u0635\u0644\u062a \u0644\u0644\u0645\u0633\u062a\u0648\u0649 " + lvl + ". \u0627\u0644\u0645\u0633\u062a\u0648\u0649 \u0627\u0644\u062c\u0627\u064a \u0645\u062d\u062a\u0627\u062c \u0646\u0642\u0627\u0637 \u0623\u0643\u062a\u0631."
-      : "You reached level " + lvl + ". The next one takes more points.");
+      : "You reached level " + lvl + ". The next one takes more points.", "level");
   };
   var VISIT_KEY = "mnu-visit-v1", visitChecked = false, visitText = "";
   function visitMoment() {
@@ -1158,7 +1175,11 @@
        into a subject. Everything else waits below it. */
     return '<h1 class="h">' + waveOnce() + esc(T(g)) + "</h1>" +
       '<p class="home-lede">' + (ar ? "جاهز تكمّل مذاكرتك؟" : "Ready to keep going?") + "</p>" +
-      (function () { var m = visitMoment(); return m ? '<p class="mnu-say mnu-say-hub">' + esc(m) + "</p>" : ""; })() +
+      (function () {
+        var m = visitMoment();
+        if (m) setHubLine(m, "days");
+        return hubLine.text ? '<p class="mnu-say mnu-say-hub">' + esc(hubLine.text) + "</p>" : "";
+      })() +
       '<div class="home-top"><div class="ht-main">' +
         safe(function () { return nextExamCard(ar); },
           '<div class="card hero-exam"><div class="wk-msg">' + (ar ? "تعذر تحميل الامتحان الجاي" : "Could not load the next exam") + "</div>" + retryBtn + "</div>") +
