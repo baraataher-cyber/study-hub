@@ -14945,9 +14945,11 @@ function viewMock(){
     <div style="margin-top:14px"><h1 class="h">ورق الامتحانات كصفحات</h1><p class="sub">كل ورقة في صفحة لوحدها، بالنص زي ما هو وتحت كل سؤال حله.</p></div>
     <div class="exl"><a class="card" href="midterm-questions.html" style="text-decoration:none">أسئلة الميدتيرم 2025-2026</a><a class="card" href="mid-2023.html" style="text-decoration:none">ميدتيرم 2023 — الأسئلة والحل</a><a class="card" href="mid-2024.html" style="text-decoration:none">ميدتيرم 2024 — الأسئلة والحل</a></div>
     ${EXAMS.length?`<div style="margin-top:14px"><h1 class="h">امتحانات حقيقية</h1><p class="sub">كل امتحان زي ما هو في الورقة بالظبط، بنفس الترتيب والترقيم والدرجات. ادخل امتحنه كامل، وتقدر تشوف صور الورقة الأصلية.</p></div>
-    <div class="exl">${exSorted().map(exCard).join("")}</div>`:""}</div>`;
+    <div class="exl">${exSorted().map(exCard).join("")}</div>`:""}<div style="margin-top:18px"><h1 class="h">تحليل الامتحانات</h1><p class="sub">الدكتور بيسأل إيه فعلًا، والأفكار اللي اتكررت في الورق — مش أسئلة شيتات.</p></div><div class="exl"><button type="button" class="card" id="ideas" style="text-align:start">أفكار الامتحانات اللي جت</button><button type="button" class="card" id="pats" style="text-align:start">Dr Rehab بتسأل إيه؟</button></div></div>`;
   isolateLatin(main);
   main.onclick = e=>{ const b = e.target.closest("button"); if(!b) return;
+    if(b.id==="ideas"){ viewExamIdeas(); scrollTo({top:0}); return; }
+    if(b.id==="pats"){ viewPatterns(); scrollTo({top:0}); return; }
     if(b.dataset.ex){ startExam(EXAMS.find(x=>x.id===b.dataset.ex)); scrollTo({top:0}); return; }
     if(b.dataset.pages){ openPages(EXAMS.find(x=>x.id===b.dataset.pages)); return; }
     const g = b.closest("[data-g]");

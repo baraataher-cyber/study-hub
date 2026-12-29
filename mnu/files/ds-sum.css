@@ -191,3 +191,6 @@ html[data-lang="en"] h1,html[data-lang="en"] h2,html[data-lang="en"] h3{font-fam
 .icon-tg .ic-sun{display:none}
 html[data-theme="dark"] .icon-tg .ic-moon{display:none}
 html[data-theme="dark"] .icon-tg .ic-sun{display:block}
+
+/* the page itself never slides sideways: a wide table scrolls inside its own .scroll box */
+html,body{overflow-x:clip}
