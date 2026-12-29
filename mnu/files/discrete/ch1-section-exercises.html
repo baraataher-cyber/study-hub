@@ -203,7 +203,7 @@ const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function applyTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem('ds-sec-theme',t);}
 applyTheme(localStorage.getItem('ds-sec-theme')||((function(){try{var h=JSON.parse(localStorage.getItem('mnu-hub-v1')||'{}');return h.theme==='dark'||h.theme==='light'?h.theme:'';}catch(e){return '';}})())||'light');
-$('#themeBtn').addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+$('#themeBtn').addEventListener('click',function(){var b=this,n=document.documentElement.dataset.theme==='dark'?'light':'dark';if(window.MNU_THEME&&window.MNU_THEME.flip){window.MNU_THEME.flip(b,function(){applyTheme(n);});}else{applyTheme(n);}});
 function applyLang(l){document.documentElement.dataset.lang=l;
   $$('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
   localStorage.setItem('ds-sec-lang',l);}
@@ -280,6 +280,5 @@ $$('.fbtn').forEach(b=>b.addEventListener('click',()=>{
 render('all');
 </script>
 <script src="../../theme.js?v=7"></script>
-<script>(function(){try{if(window.MNU_THEME&&window.MNU_THEME.watch)window.MNU_THEME.watch();}catch(e){}})();</script>
 </body>
 </html>
