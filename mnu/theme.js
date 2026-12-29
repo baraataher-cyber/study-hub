@@ -95,7 +95,10 @@
      subject the page belongs to, and only then to the hub's front page. */
   function subjectOf() {
     var m = /\/files\/([a-z0-9_-]+)\//i.exec(location.pathname || "");
-    return m ? m[1] : "";
+    if (!m) return "";
+    /* the folder a page sits in is not always the id the hub routes by */
+    var ALIAS = { network: "net", web: "prog2", database: "db" };
+    return ALIAS[m[1].toLowerCase()] || m[1];
   }
   function backTarget() {
     var from = "";
