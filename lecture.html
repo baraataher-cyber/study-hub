@@ -101,7 +101,6 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
 <div class="wrap">
   <header class="top">
     <div class="brand">
-      <span class="brand-mark" data-mnu-mark data-mnu-mark-bg="var(--surface)" data-mnu-mark-tan="#C8A878" aria-hidden="true"></span>
       <span class="brand-t"><span class="brand-n"><span class="en">DAFOOR</span><span class="ar" lang="ar" dir="rtl">دافور</span></span><span class="brand-s"><span class="en">Study hub</span><span class="ar" lang="ar" dir="rtl">مركز الدراسة</span></span></span>
     </div>
     <div class="tools">
@@ -290,6 +289,13 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
       head = 'Unknown subject';
       en = 'This page does not know the subject in its link. Open the subject from the list instead.';
       ar = 'الصفحة مش عارفة المادة اللي في اللينك. افتح المادة من قايمة المواد.';
+      /* opened with no subject in the link: an empty trail and a dash where the
+         lecture name should be read as a broken page. The title and the card that
+         says what to do are the whole honest state. */
+      ['.crumb', '#mark', '#lec-meta', '.head'].forEach(function (sel) {
+        var el = document.querySelector(sel);
+        if (el) el.style.display = 'none';
+      });
     } else {
       head = 'Could not load';
       en = 'This page could not load its files. Check your connection, then open it again.';
@@ -823,9 +829,10 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
   var webFrame=null, webAfter=null, webJudge=false;
   function webDoc(src){
     var doc=/<html[\s>]/i.test(src) ? src
-      : '<!doctype html><html lang="en"><head><meta charset="utf-8"><style>body{font-family:system-ui,-apple-system,sans-serif;margin:14px;color:#1b1b1b;background:#fff;line-height:1.5}</style></head><body>'+src+'
-<script src="/study-hub/visit.js?v=2" defer></script>
-</body></html>';
+      : '<!doctype html><html lang="en"><head><meta charset="utf-8"><style>body{font-family:system-ui,-apple-system,sans-serif;margin:14px;color:#1b1b1b;background:#fff;line-height:1.5}</style></head><body>'+src+
+        /* the closing tag is escaped: a literal one would end this page's own script
+           block and print the rest of the file as text on the page */
+        '<script src="/study-hub/visit.js?v=2" defer><\/script></body></html>';
     var probe=JSON.stringify(ex.probe||null).replace(/</g,'\\u003c');
     /* the frame reports its own lines of text, taken from the elements themselves so
        the answer does not depend on how a browser lays the page out */
