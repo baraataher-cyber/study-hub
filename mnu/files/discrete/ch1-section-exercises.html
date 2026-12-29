@@ -197,7 +197,7 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function applyTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem('ds-sec-theme',t);}
-applyTheme(localStorage.getItem('ds-sec-theme')||'light');
+applyTheme(localStorage.getItem('ds-sec-theme')||((function(){try{var h=JSON.parse(localStorage.getItem('mnu-hub-v1')||'{}');return h.theme==='dark'||h.theme==='light'?h.theme:'';}catch(e){return '';}})())||'light');
 $('#themeBtn').addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
 function applyLang(l){document.documentElement.dataset.lang=l;
   $$('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
