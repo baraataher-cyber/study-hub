@@ -1063,7 +1063,7 @@ html[data-theme="dark"] .plan-card.nc{--nc-bg:#22302A;--nc-fg:var(--ink);box-sha
 .nc-file{display:flex;align-items:baseline;gap:var(--s2);margin:0 0 var(--s3);min-width:0}
 .nc-kind{font-size:11px;font-weight:600;color:var(--nc-fg);opacity:.72;flex:0 0 auto}
 .nc-name{font-size:14px;color:var(--nc-fg);flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.nc-go{display:flex;align-items:center;justify-content:center;gap:var(--s2);width:100%;min-height:56px;border:0;border-radius:16px;background:var(--nc-fg);color:var(--nc-bg);font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:background .12s ease}
+.nc-go{display:flex;align-items:center;justify-content:center;gap:var(--s2);width:100%;min-height:48px;border:0;border-radius:16px;background:var(--nc-fg);color:var(--nc-bg);font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:background .12s ease}
 .nc-go svg{width:16px;height:16px;flex:0 0 16px}
 .nc-go:active{filter:brightness(.97)}
 .nc-done{display:flex;align-items:center;justify-content:center;gap:var(--s2);width:100%;min-height:48px;margin-top:var(--s1);border:1px solid currentColor;border-radius:14px;background:transparent;color:var(--nc-fg);opacity:.9;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:opacity .12s}
@@ -2099,9 +2099,10 @@ html[data-theme="dark"] .ann-cta:hover{background:#FFFFFF}
 @media (max-width:599px){.sh-t{font-size:12.5px}.sh-t i{font-size:11px}}
 
 /* the nearest exam's subject with everything ticked: what is left there, in the flow */
-/* the chips share the card's inner width instead of hugging one side */
-.nc-lefts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.nc-left{display:inline-flex;align-items:center;justify-content:center;flex:1 1 0;min-width:max-content;min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:13px;font-weight:600;text-decoration:none;line-height:1.35;text-align:center}
+/* the chips sit on the 8-point grid: they size to their label, wrap inside it when
+   the label is long, and fall to a second line when the row runs out of room */
+.nc-lefts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.nc-left{display:inline-flex;align-items:center;justify-content:center;flex:0 1 auto;min-width:0;min-height:40px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-family:inherit;font-size:13px;font-weight:600;line-height:1.4;text-align:center;white-space:normal;overflow-wrap:anywhere;text-decoration:none}
 .nc-left:hover{border-color:var(--green);background:var(--gsoft);color:var(--green)}
 html[data-theme="dark"] .nc-left{background:var(--card);color:var(--ink)}
 html[data-theme="dark"] .nc-left:hover{background:var(--gsoft);color:var(--green)}
