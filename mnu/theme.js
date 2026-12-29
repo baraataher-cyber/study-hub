@@ -312,6 +312,9 @@
       'html[data-mnu-chrome] a.back,html[data-mnu-chrome] a.hubback,html[data-mnu-chrome] .hubbar,',
       'html[data-mnu-chrome] .hubtop,html[data-mnu-chrome] .topbar,html[data-mnu-chrome] #mnuBackChip{display:none!important}',
       'html[data-mnu-chrome="replace"] header:not(#mnuChrome){display:none!important}',
+      'html[data-mnu-chrome] #themeBtn,html[data-mnu-chrome] .icon-tg,html[data-mnu-chrome] #langBtn,',
+      'html[data-mnu-chrome] [data-theme-toggle],html[data-mnu-chrome] [data-mnu-lang-toggle],',
+      'html[data-mnu-chrome] button[aria-label="\u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0644\u064a\u0644\u064a"]:not(.mnu-chrome-btn){display:none!important}',
       '.mnu-chrome-ft{display:block;padding:16px;text-align:center;font:500 12px/1.6 "Alexandria","Segoe UI",Tahoma,sans-serif;',
       'color:inherit;opacity:.7;border-top:1px solid rgba(128,128,128,.25);margin-top:32px}'
     ].join("");
@@ -335,9 +338,43 @@
     f.className = "mnu-chrome-ft";
     f.textContent = en ? "Made by Baraa Taher" : "صنعه براء طاهر";
     document.body.appendChild(f);
+    var pageLang = document.querySelector("#langBtn, [data-mnu-lang-toggle], button[data-lang]");
+    if (pageLang) {
+      var lb = document.createElement("button");
+      lb.type = "button";
+      lb.className = "mnu-chrome-btn mnu-chrome-lang";
+      lb.setAttribute("aria-label", en ? "Switch language" : "\u062a\u063a\u064a\u064a\u0631 \u0627\u0644\u0644\u063a\u0629");
+      var lbl = function () { var t = (pageLang.textContent || "").trim(); lb.textContent = t || (en ? "AR" : "EN"); };
+      lbl();
+      lb.addEventListener("click", function () { try { pageLang.click(); } catch (e) {} setTimeout(lbl, 60); }, false);
+      try { new MutationObserver(lbl).observe(pageLang, { childList: true, characterData: true, subtree: true, attributes: true }); } catch (e) {}
+      var tools = h.querySelector(".mnu-chrome-tools");
+      if (tools) tools.insertBefore(lb, tools.firstChild);
+    }
+    [".top", ".hubbar", ".hubtop", ".topbar"].forEach(function (sel) {
+      document.querySelectorAll(sel).forEach(function (row) {
+        if (row.closest("#mnuChrome")) return;
+        var kids = [].slice.call(row.children).filter(function (k) {
+          return getComputedStyle(k).display !== "none" && (k.innerText || "").trim().length > 0;
+        });
+        if (!kids.length) row.style.display = "none";
+      });
+    });
     var btn = h.querySelector("[data-mnu-chrome-theme]");
     if (btn) btn.addEventListener("click", function () {
-      try { if (window.MNU_THEME && window.MNU_THEME.flip) window.MNU_THEME.flip(btn, true); } catch (e) {}
+      var pt = document.querySelector("#themeBtn, .icon-tg, [data-theme-toggle]");
+      if (pt && pt !== btn) { try { pt.click(); return; } catch (e) {} }
+      var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      var commit = function () {
+        document.documentElement.setAttribute("data-theme", cur);
+        try {
+          var k = "mnu-hub-v1", st = JSON.parse(localStorage.getItem(k) || "{}");
+          st.theme = cur; localStorage.setItem(k, JSON.stringify(st));
+        } catch (e2) {}
+      };
+      try {
+        if (window.MNU_THEME && window.MNU_THEME.flip) window.MNU_THEME.flip(btn, commit); else commit();
+      } catch (e3) { commit(); }
     }, false);
     if (typeof mountFaces === "function") mountFaces();
   }
