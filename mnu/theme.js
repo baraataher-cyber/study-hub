@@ -269,6 +269,67 @@
     if (d.state || typeof d.text === "string") setFace(d.state || faceState, d.text);
   }, false);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountFaces); else mountFaces();
+  /* ---------- shared page chrome: one header and one footer for every study page ----------
+     The header is in the flow, not fixed: these are study pages and on a phone every row
+     of vertical space counts. It carries the face, the wordmark, the mode switch and the
+     subject back line, so the character is on every page without the page declaring it. */
+  function chromeHub() { return hubRoot() || "../../index.html"; }
+  function chromeBack() { return backTarget() || chromeHub(); }
+  function chromeLang() { return (document.documentElement.getAttribute("lang") || "ar").toLowerCase().indexOf("en") === 0 ? "en" : "ar"; }
+  function mountChrome() {
+    var root = document.documentElement;
+    var mode = root.getAttribute("data-mnu-chrome");
+    if (mode !== "1" && mode !== "replace") return;
+    if (document.getElementById("mnuChrome")) return;
+    var en = chromeLang() === "en";
+    var subject = SUBJ_NAME[subjectOf()] || (en ? "Back to the hub" : "رجوع");
+    var css = document.createElement("style");
+    css.id = "mnuChromeCss";
+    css.textContent = [
+      '#mnuChrome{display:block;background:var(--card,#fff);border-bottom:1px solid var(--line,rgba(0,0,0,.12));',
+      'font-family:"Alexandria","Segoe UI",Tahoma,sans-serif;color:var(--ink,#1b1b1b)}',
+      '[data-theme="dark"] #mnuChrome{background:#141812;border-bottom-color:rgba(255,255,255,.14);color:#EDE8DE}',
+      '#mnuChrome .mnu-chrome-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 16px;max-width:1100px;margin:0 auto}',
+      '#mnuChrome .mnu-chrome-brand{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:inherit;text-decoration:none}',
+      '#mnuChrome .mnu-chrome-name{font-weight:700;font-size:18px;line-height:1}',
+      '#mnuChrome .mnu-chrome-tools{display:flex;align-items:center;gap:8px}',
+      '#mnuChrome .mnu-chrome-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;',
+      'border:1px solid rgba(128,128,128,.4);border-radius:8px;background:transparent;color:inherit;font:600 14px/1 inherit;cursor:pointer}',
+      '#mnuChrome .mnu-chrome-back{max-width:1100px;margin:0 auto;padding:0 16px 8px}',
+      '#mnuChrome .mnu-chrome-back a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:inherit;opacity:.85;text-decoration:none;font:600 13px/1.4 inherit}',
+      '#mnuChrome .mnu-chrome-back a:hover{opacity:1}',
+      'html[data-mnu-chrome] a.back,html[data-mnu-chrome] a.hubback,html[data-mnu-chrome] .hubbar,',
+      'html[data-mnu-chrome] .hubtop,html[data-mnu-chrome] .topbar,html[data-mnu-chrome] #mnuBackChip{display:none!important}',
+      'html[data-mnu-chrome="replace"] header:not(#mnuChrome){display:none!important}',
+      '.mnu-chrome-ft{display:block;padding:16px;text-align:center;font:500 12px/1.6 "Alexandria","Segoe UI",Tahoma,sans-serif;',
+      'color:inherit;opacity:.7;border-top:1px solid rgba(128,128,128,.25);margin-top:32px}'
+    ].join("");
+    try { document.head.appendChild(css); } catch (e) {}
+    var h = document.createElement("header");
+    h.id = "mnuChrome";
+    h.innerHTML = '<div class="mnu-chrome-in">' +
+      '<a class="mnu-chrome-brand" href="' + chromeHub() + '">' +
+        '<span class="mnu-face-slot" data-mnu-face="presence" aria-hidden="true"></span>' +
+        '<span class="mnu-chrome-name">دافور</span></a>' +
+      '<div class="mnu-chrome-tools">' +
+        '<button type="button" class="mnu-chrome-btn" data-mnu-chrome-theme aria-label="' +
+          (en ? "Dark mode" : "الوضع الليلي") + '">☾</button>' +
+      '</div></div>' +
+      '<div class="mnu-chrome-back"><a data-mnu-back="1" href="' + chromeBack() + '">→ ' + subject + '</a></div>';
+    var oldChip = document.getElementById("mnuBackChip");
+    if (oldChip && oldChip.parentNode) oldChip.parentNode.removeChild(oldChip);
+    document.body.insertBefore(h, document.body.firstChild);
+    var f = document.createElement("footer");
+    f.className = "mnu-chrome-ft";
+    f.textContent = en ? "Made by Baraa Taher" : "صنعه براء طاهر";
+    document.body.appendChild(f);
+    var btn = h.querySelector("[data-mnu-chrome-theme]");
+    if (btn) btn.addEventListener("click", function () {
+      try { if (window.MNU_THEME && window.MNU_THEME.flip) window.MNU_THEME.flip(btn, true); } catch (e) {}
+    }, false);
+    if (typeof mountFaces === "function") mountFaces();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountChrome); else mountChrome();
   window.MNU_FACE = { set: setFace, mount: mountFaces, states: Object.keys(FACES), say: function (st, txt) { setFace(st, txt); } };
   window.MNU_THEME = { flip: flip, flipLayer: flipLayer, watch: watch, origin: origin };
 })();
