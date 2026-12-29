@@ -73,6 +73,7 @@ textarea.editor{color:#EDE8DE!important}
 .out2 .err{color:#E8A0A4!important}
 .meta .sep{color:#5A6A5F!important}
 .out2 .ar,.out2 .en{color:#C9D6C6!important}
+html[data-theme="dark"] .meta .sep{color:#A9B5AA!important}
 </style>
 </head>
 <body class="subj-page">
@@ -241,8 +242,10 @@ console.log(next());</textarea>
 <script>
 (function(){
   var KEY='studyhub.theme.v1', root=document.documentElement, btn=document.getElementById('theme-toggle');
-  function stored(){ try { return localStorage.getItem(KEY); } catch(e){ return null; } }
-  function apply(t){ if(t){ root.setAttribute('data-theme',t); } else { root.removeAttribute('data-theme'); }
+  function stored(){ try { var sh=JSON.parse(localStorage.getItem('mnu-hub-v1')||'{}');
+      if(sh.theme==='dark'||sh.theme==='light') return sh.theme; } catch(e){}
+    try { return localStorage.getItem(KEY); } catch(e){ return null; } }
+  function apply(t){ root.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light'); }
     if(btn) btn.innerHTML = (window.SHI?window.SHI.svg((t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) ? 'sun' : 'moon'):''); }
   apply(stored());
   if(btn) btn.addEventListener('click', function(){

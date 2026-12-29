@@ -198,15 +198,18 @@
 <script>
 (function(){
   var KEY='studyhub.theme.v1', root=document.documentElement, btn=document.getElementById('theme-toggle');
-  function stored(){ try { return localStorage.getItem(KEY); } catch(e){ return null; } }
-  function apply(t){ if(t){ root.setAttribute('data-theme',t); } else { root.removeAttribute('data-theme'); }
+  function stored(){ try { var sh=JSON.parse(localStorage.getItem('mnu-hub-v1')||'{}');
+      if(sh.theme==='dark'||sh.theme==='light') return sh.theme; } catch(e){}
+    try { return localStorage.getItem(KEY); } catch(e){ return null; } }
+  function apply(t){ root.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light'); }
     if(btn) btn.innerHTML = (window.SHI?window.SHI.svg((t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) ? 'sun' : 'moon'):''); }
   apply(stored());
   if(btn) btn.addEventListener('click', function(){
     var now = root.getAttribute('data-theme');
     var isDark = now ? now === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
     var next = isDark ? 'light' : 'dark';
-    try { localStorage.setItem(KEY, next); } catch(e){}
+    try { localStorage.setItem(KEY, next);
+    try { var _k=JSON.parse(localStorage.getItem('mnu-hub-v1')||'{}'); _k.theme=next; localStorage.setItem('mnu-hub-v1',JSON.stringify(_k)); } catch(e) {} } catch(e){}
     apply(next);
   });
 })();

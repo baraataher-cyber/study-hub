@@ -358,11 +358,17 @@ Create a heading Our Services (h1) with class page-title, a div with class servi
   }
   function applyTheme(t) {
     THEME = t;
-    if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-    else document.documentElement.removeAttribute('data-theme');
+    /* the hub's shared bootstrap sets data-theme before paint; removing it here for
+       light mode is what made this page drop back to white while the chrome stayed
+       dark. Keep the attribute and set its value instead. */
+    document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
   }
   try { applyLang(localStorage.getItem(LS_LANG) || 'ar'); } catch (e) { applyLang('ar'); }
-  try { applyTheme(localStorage.getItem(LS_THEME) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')); } catch (e) {}
+  try {
+    var _sh = {}; try { _sh = JSON.parse(localStorage.getItem('mnu-hub-v1') || '{}'); } catch (e) {}
+    applyTheme((_sh.theme === 'dark' || _sh.theme === 'light') ? _sh.theme
+      : (localStorage.getItem(LS_THEME) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')));
+  } catch (e) {}
   document.addEventListener('DOMContentLoaded', function () {
     $$('.langbtn').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -375,6 +381,7 @@ Create a heading Our Services (h1) with class page-title, a div with class servi
     if (th) th.addEventListener('click', function () {
       var n = THEME === 'dark' ? 'light' : 'dark';
       try { localStorage.setItem(LS_THEME, n); } catch (e) {}
+      try { var _k = JSON.parse(localStorage.getItem('mnu-hub-v1') || '{}'); _k.theme = n; localStorage.setItem('mnu-hub-v1', JSON.stringify(_k)); } catch (e) {}
       applyTheme(n);
     });
   });
