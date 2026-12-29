@@ -301,8 +301,38 @@
     text('detailsXp', 'المستوى ' + number.format(xp.level) + ' · ' + number.format(xp.xp) + ' نقطة');
     text('joined',time(row.joined)); text('seen',time(row.seen));
     paintApprove(row);
+    paintProgress(row);
     el('copy').disabled = !row.email; el('copyStatus').hidden = true;
     studentDialog.showModal();
+  }
+  /* The sheet says what the account has actually done: the ticks saved on the server,
+     the subject he was last in, the lab language, and when it last saved. A student
+     with nothing saved says so instead of showing empty numbers. */
+  const SUBJ_AR = { oop:'البرمجة الكائنية', prog2:'برمجة 2', discrete:'الرياضيات المتقطعة', os:'نظم التشغيل', db:'قواعد البيانات', net:'الشبكات' };
+  const LAB_AR = { cpp:'C++', sql:'SQL', js:'JavaScript', csharp:'C#', html:'HTML و CSS' };
+  async function paintProgress(row) {
+    const box = el('progress');
+    if (!box) return;
+    box.hidden = true; box.replaceChildren();
+    if (!row || !uid || uid !== ownerUid()) return;
+    let snap = null;
+    try {
+      const {api,db} = await useStore();
+      snap = await api.getDoc(api.doc(db,'mnuProgress',row.id));
+    } catch (_) { snap = null; }
+    if (picked !== row || !uid || uid !== ownerUid() || !el('progress')) return;
+    if (!snap || !snap.exists()) { box.hidden = false; box.textContent = 'مفيش تقدّم محفوظ على الخادم للحساب ده.'; return; }
+    const v = snap.data() || {};
+    const marks = v.marks && typeof v.marks === 'object' ? Object.keys(v.marks).filter(k => v.marks[k] === true) : [];
+    const parts = ['علامات: ' + number.format(marks.length)];
+    if (v.lastSubject && SUBJ_AR[v.lastSubject]) parts.push('آخر مادة: ' + SUBJ_AR[v.lastSubject]);
+    if (v.labLang && LAB_AR[v.labLang]) parts.push('المعمل: ' + LAB_AR[v.labLang]);
+    if (v.updatedAt) {
+      const ms = typeof v.updatedAt.toMillis === 'function' ? v.updatedAt.toMillis() : v.updatedAt;
+      if (ms) parts.push('آخر حفظ: ' + clock.format(new Date(ms)));
+    }
+    box.hidden = false;
+    box.replaceChildren(...parts.map(t => { const s2 = make('span','ow-pill'); s2.textContent = t; return s2; }));
   }
   function copyStatus(message) { text('copyStatus',message); el('copyStatus').hidden = false; }
   el('copy').onclick = async function () {
