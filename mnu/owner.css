@@ -325,3 +325,20 @@ html[data-theme="dark"] .owner-page .ow-row-name{font-weight:600}
   .owner-page .ow-search{flex:1 0 100%;order:-1}
   .owner-page .ow-controls select{width:auto;max-width:none;align-self:flex-start;min-height:44px;padding-inline:12px}
 }
+
+/* The rows are the heaviest thing on the page and most of them are offscreen.
+   content-visibility lets the browser skip the ones outside the viewport when it
+   paints, which costs nothing on screen and makes the theme circle's snapshot
+   cheaper. contain-intrinsic-size keeps the scrollbar and the page height right. */
+#students li{content-visibility:auto;contain-intrinsic-size:auto 96px}
+
+/* The theme circle snapshots the whole page twice. The mesh gradient and the
+   glass blurs are the expensive part of that snapshot, so they step out for the
+   450ms the circle runs and come straight back when it ends. */
+html.mnu-flip .owner-page{background-image:none!important}
+html.mnu-flip .owner-page .ow-band,
+html.mnu-flip .owner-page .ow-row,
+html.mnu-flip .owner-page .ow-card,
+html.mnu-flip .owner-page .ow-idea,
+html.mnu-flip .owner-page .ow-gate,
+html.mnu-flip .owner-page .ow-dialog{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}

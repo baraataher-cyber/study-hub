@@ -18,8 +18,14 @@
   }
   function flip(el, commit) {
     if (reduce() || !document.startViewTransition || !document.documentElement.animate) { commit(); return; }
-    var o = origin(el), t;
-    try { t = document.startViewTransition(commit); } catch (e2) { commit(); return; }
+    var o = origin(el), t, root = document.documentElement;
+    /* the page paints cheaper while the circle runs: the class goes on after the
+       old page has been snapshotted, so nothing jumps when the tap lands */
+    function light(on) { try { root.classList.toggle("mnu-flip", on); } catch (e4) {} }
+    try { t = document.startViewTransition(function () { light(true); commit(); }); } catch (e2) { commit(); return; }
+    var back = function () { light(false); };
+    try { t.finished.then(back)["catch"](back); } catch (e5) {}
+    setTimeout(back, 900);
     try {
       t.ready.then(function () {
         document.documentElement.animate(
