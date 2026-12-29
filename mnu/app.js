@@ -2456,7 +2456,7 @@
       ["discrete", "discrete"], ["متقطع", "discrete"],
       ["operating", "os"], ["نظم", "os"],
       ["database", "db"], ["db", "db"], ["داتا", "db"], ["قواعد", "db"],
-      ["network", "network"], ["شبك", "network"]
+      ["network", "net"], ["شبك", "net"], ["الشبكات", "net"]
     ];
     for (var i = 0; i < map.length; i++) if (q.indexOf(map[i][0]) > -1) return D.subjects.filter(function (s) { return s.id === map[i][1]; })[0] || null;
     return null;
@@ -2478,6 +2478,22 @@
     var subj = subjFromText(s);
     if (subj && has("link", "لينك", "افتح", "open", "صفحة", "page")) {
       return { t: T2({ en: "Opening " + T(subj.name) + ".", ar: "بفتحلك " + T(subj.name) + "." }), acts: [{ label: T2({ en: "Open " + T(subj.name), ar: "افتح " + T(subj.name) }), route: "subject/" + subj.id }] };
+    }
+    /* an exam question that names a subject we do not hold gets a plain "I do not
+       know" instead of the next exam on the schedule, which belongs to another subject */
+    if (!subj && has("امتحان", "امتحانات", "exam") && !has("الجاي", "القادم", "النهائي", "العملي", "الامتحانات", "جدول", "schedule", "امتحانات", "next")) {
+      return { t: T2({ en: "I don't know which subject you mean, and I won't guess: the hub only holds OOP, Programming 2, Discrete, Operating Systems, Database and Networks.", ar: "مش عارف تقصد أنهي مادة، ومش هخمّن: الموقع فيه برمجة كائنية وبرمجة 2 ومتقطعة ونظم تشغيل وقواعد بيانات وشبكات بس." }) };
+    }
+    /* a subject named in the question wins over "the next exam": asked about the
+       networks exam, the chat used to answer with the discrete date because it
+       matched on "exam" alone and returned whatever exam came next. */
+    if (subj && has("exam", "امتحان", "امتحانات", "امتى", "إمتى", "متى", "when", "موعد", "date")) {
+      var mine = allExams().filter(function (x) { return subjForExam(x.e) === subj.id; });
+      if (!mine.length) return { t: T2({ en: "I don't have an exam date for " + T(subj.name) + " on the hub schedule. I only answer from what the hub holds.", ar: "مفيش امتحان مسجّل لمادة " + T(subj.name) + " في جدول الموقع. أنا بجاوب من اللي على الموقع بس." }), acts: [openExams] };
+      var mineLines = mine.map(function (x) {
+        return (x.kind === "final" ? T2({ en: "FINAL", ar: "نهائي" }) : T2({ en: "PRACTICAL", ar: "عملي" })) + " · " + T(x.e.day) + " · " + T(x.e.time) + (x.e.room ? " · " + T(x.e.room) : "");
+      }).join("\n");
+      return { t: T(subj.name) + ":\n" + mineLines, acts: [openExams] };
     }
     if (has("room", "hall", "قاعة", "معمل", "لجنة", "مكان", "فين", "seat", "رقم")) {
       if (!next) return { t: T2({ en: "No upcoming exam on the schedule, so no room to show.", ar: "مفيش امتحان جاي في الجدول، فمفيش قاعة أقولها." }) };
