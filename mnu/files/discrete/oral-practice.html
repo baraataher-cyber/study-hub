@@ -4,7 +4,7 @@
 <script>(function(){try{var K="mnu-hub-v1",h=JSON.parse(localStorage.getItem(K)||"{}"),t=h.theme;if(t!=="dark"&&t!=="light"){var l=localStorage.getItem("ds-sec-theme")||localStorage.getItem("dsq-theme")||localStorage.getItem("studyhub.theme.v1");if(l==="dark"||l==="light"){t=l;h.theme=l;localStorage.setItem(K,JSON.stringify(h));}try{localStorage.removeItem("ds-sec-theme");localStorage.removeItem("dsq-theme");localStorage.removeItem("studyhub.theme.v1");}catch(e){}}if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Discrete Oral Practice - CS201</title>
+<title>تدريب الشفوي · دافور</title>
 <style>
 body{font-family:"Noto Sans","Segoe UI",Arial,sans-serif;background:#f2f4f8;color:#111;margin:0;padding:0 0 60px}
 header{position:sticky;top:0;background:#1f3a5f;color:#fff;padding:10px 14px;z-index:10;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 6px rgba(0,0,0,.2)}
@@ -33,13 +33,26 @@ body>header button{background:rgba(255,255,255,.16)!important;border:1px solid r
 .callout[style],.callout[style] *{color:var(--ink)!important}
 .callout{background:#E9F4EE!important;border-color:#3B5B4B!important}
 .callout,.callout *{color:var(--ink)!important;-webkit-text-fill-color:currentColor!important}
+
+/* ---------- dark mode: the page's own palette, darkened ---------- */
+[data-theme="dark"] body{background:#141812;color:#EDEADE}
+[data-theme="dark"] h1,[data-theme="dark"] h2{color:#EDEADE}
+[data-theme="dark"] .card{background:#1D2219;border-color:#333B2F}
+[data-theme="dark"] .q{color:#EDEADE}
+[data-theme="dark"] .opt{background:#232920;border-color:#3A4234;color:#EDEADE}
+[data-theme="dark"] .opt:hover{background:#2A3126}
+[data-theme="dark"] .opt.correct{background:#1E3A2A;border-color:#3E7A56;color:#BFE6CC}
+[data-theme="dark"] .opt.wrong{background:#3A1F1E;border-color:#7A3A36;color:#F2C9C7}
+[data-theme="dark"] .exp{background:#232920;border-color:#333B2F;color:#D6DACB}
+[data-theme="dark"] #score{color:#EDEADE}
+[data-theme="dark"] #reset{background:#232920;border-color:#3A4234;color:#EDEADE}
 </style>
 </head>
 <link rel="stylesheet" href="../hub-study.css?v=30">
 <body>
 <header>
 <h1>Discrete Oral Practice (Ch1 + Ch2)</h1>
-<div><span id="score">0 / 52</span><button id="reset" onclick="location.reload()">من الأول</button></div>
+<div><span id="score">0 / 52</span><button id="reset">من الأول</button></div>
 </header>
 <main id="main"></main>
 <script>
@@ -79,5 +92,39 @@ DATA.forEach(function(sec){
 <script src="../../notice.js?v=4" defer></script>
 <script src="/study-hub/visit.js?v=1" defer></script>
 <script src="../../theme.js?v=8"></script><script>(function(){try{if(window.MNU_THEME&&window.MNU_THEME.watch)window.MNU_THEME.watch();}catch(e){}})();</script>
+
+<script>
+/* The page kept nothing: a reload lost every answer and the score. Answers are
+   now saved by card position and replayed on load through the page's own click
+   handler, so the colours, the disabled options and the score all come back. */
+(function(){
+  "use strict";
+  var K = "mnu-oral-v1";
+  function cards(){ return [].slice.call(document.querySelectorAll("#main .card")); }
+  function load(){ try { return JSON.parse(localStorage.getItem(K) || "{}"); } catch(e){ return {}; } }
+  function save(o){ try { localStorage.setItem(K, JSON.stringify(o)); } catch(e){} }
+  function restore(){
+    var saved = load(), cs = cards();
+    Object.keys(saved).forEach(function(k){
+      var card = cs[+k]; if(!card) return;
+      var btns = card.querySelectorAll(".opt");
+      var b = btns[saved[k]];
+      if(b && !card.classList.contains("answered")) b.click();
+    });
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target && e.target.closest ? e.target.closest(".opt") : null;
+    if(!b) return;
+    var card = b.closest(".card"), i = cards().indexOf(card);
+    if(i < 0) return;
+    var idx = [].slice.call(card.querySelectorAll(".opt")).indexOf(b);
+    setTimeout(function(){ var o = load(); o[i] = idx; save(o); }, 0);
+  }, true);
+  var reset = document.getElementById("reset");
+  if(reset) reset.addEventListener("click", function(){ try { localStorage.removeItem(K); } catch(e){} location.reload(); });
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", restore);
+  else restore();
+})();
+</script>
 </body>
 </html>
