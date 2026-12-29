@@ -564,7 +564,8 @@
       paintTheme();
     };
     /* the same circle the student pages use, from this button */
-    if (window.MNU_THEME) window.MNU_THEME.flip(themeBtn, commit); else commit();
+    if (window.MNU_THEME && window.MNU_THEME.flipLayer) window.MNU_THEME.flipLayer(themeBtn, commit);
+    else if (window.MNU_THEME) window.MNU_THEME.flip(themeBtn, commit); else commit();
   };
   paintTheme();
 
