@@ -13,7 +13,7 @@ body.noar .ar{display:none}.ex{background:var(--ex);border-radius:8px;padding:8p
 .opt{display:block;width:100%;text-align:left;margin:5px 0}.opt.good{background:var(--ok);color:#fff;border-color:var(--ok)}.opt.bad{background:var(--no);color:#fff;border-color:var(--no)}
 .why{display:none;margin-top:6px;color:var(--m)}.q.done .why{display:block}.pg{display:none}.pg.on{display:block}
 .row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.big{font-size:20px;font-weight:700}
-</style></head><link rel="stylesheet" href="../hub-study.css?v=28">
+</style></head><link rel="stylesheet" href="../hub-study.css?v=29">
 <body><div class="w"><h1>Discrete Structures: Full Review (Chapter 1 + Chapter 2)</h1>
 <div class="m">Oral exam: 10 MCQ, equation style like the midterm. Wednesday 9 December.</div>
 <div class="nav" id="nav"></div>
@@ -53,7 +53,7 @@ c.innerHTML='<div><b>Q'+(qi+1)+'.</b> <span class="qq"></span> <span class="m">(
 opts.forEach(([o,g])=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>{if(c.classList.contains('done'))return;c.classList.add('done');ans++;if(g)sc++;b.classList.add(g?'good':'bad');c.querySelectorAll('.opt').forEach((x,k)=>{if(opts[k][1])x.classList.add('good')});document.getElementById('sc').textContent=sc+'/'+ans;if(ans==cur.length){document.getElementById('sc').textContent='Final: '+sc+'/'+cur.length}};c.appendChild(b)});
 const w=document.createElement('div');w.className='why';w.textContent='Why: '+q.w;c.appendChild(w);pr.appendChild(c)})}
 menu();go('home');
-</script><script src="../../notice.js?v=3" defer></script>
+</script><script src="../../notice.js?v=4" defer></script>
 <script src="/study-hub/visit.js?v=1" defer></script>
 <script src="../../theme.js?v=8"></script><script>(function(){try{if(window.MNU_THEME&&window.MNU_THEME.watch)window.MNU_THEME.watch();}catch(e){}})();</script>
 </body></html>

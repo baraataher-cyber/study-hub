@@ -61,7 +61,7 @@ h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;
 td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 @media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
 </style></head>
-<link rel="stylesheet" href="../hub-study.css?v=28">
+<link rel="stylesheet" href="../hub-study.css?v=29">
 <body data-mode="bilingual" dir="ltr"><div class="wrap" id="top">
 <div class="top"><h1>Discrete structures</h1><div data-bil="ar" dir="rtl" lang="ar"><button id="mode-ar" onclick="setLang('ar')"><bdi class="bil-en" dir="ltr">English + </bdi>عربي</button> <button id="mode-en" onclick="setLang('en')"><bdi class="bil-en" dir="ltr">English only</bdi></button></div></div>
 <p class="meta">Chapter 2 · Sets, functions, sequences, summations &amp; matrices · Offline study edition</p>
@@ -800,7 +800,7 @@ function answer(card,picked,restore){var correct=+card.dataset.correct;card.quer
 function save(){try{localStorage.setItem('discrete-v7-answers',JSON.stringify([...document.querySelectorAll('.ex')].map(c=>({first:c.dataset.first,picked:c.dataset.picked}))))}catch(e){}}
 document.addEventListener('click',function(ev){var b=ev.target.closest('button.opt');if(b)answer(b.closest('.ex'),+b.dataset.i,false)});
 try{setLang(localStorage.getItem('discrete-v7-mode')||'ar');var data=JSON.parse(localStorage.getItem('discrete-v7-answers')||'[]');document.querySelectorAll('.ex').forEach(function(c,i){var d=data[i];if(d&&d.first!==undefined){c.dataset.first=d.first;answer(c,+d.picked,true)}})}catch(e){setLang('ar')}
-</script><script src="../../notice.js?v=3" defer></script>
+</script><script src="../../notice.js?v=4" defer></script>
 <script src="/study-hub/visit.js?v=1" defer></script>
 <script src="../../theme.js?v=8"></script><script>(function(){try{if(window.MNU_THEME&&window.MNU_THEME.watch)window.MNU_THEME.watch();}catch(e){}})();</script>
 </body></html>

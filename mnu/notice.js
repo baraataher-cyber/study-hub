@@ -18,7 +18,7 @@
   if (/summary\.html$/i.test(location.pathname) || /\/quiz(\.html)?$/i.test(location.pathname)) return;
 
   var st = document.createElement("style");
-  st.textContent = ".site-note{display:flex;flex-direction:column;gap:2px;padding:10px 16px;background:#EFF2EB;border-bottom:1px solid #d9dfd2;text-align:center;line-height:1.5;font-family:Alexandria,system-ui,-apple-system,'Segoe UI',sans-serif}.site-note b{font-size:13px;font-weight:700;color:#26302a}.site-note span{font-size:12px;color:#4a554d}.site-note.is-dark{background:#131c38;border-bottom-color:#24335f}.site-note.is-dark b{color:#e8eefc}.site-note.is-dark span{color:#9fb0d8}@media(max-width:767px){.site-note{padding:8px 12px}.site-note b{font-size:12px}.site-note span{font-size:11.5px}}";
+  st.textContent = ".site-note{display:flex;flex-direction:column;gap:2px;padding:10px 16px;background:#FFFFFF;border-bottom:1px solid #d9dfd2;text-align:center;line-height:1.5;font-family:Alexandria,system-ui,-apple-system,'Segoe UI',sans-serif}.site-note b{font-size:13px;font-weight:700;color:#26302a}.site-note span{font-size:12px;color:#4a554d}.site-note.is-dark{background:#131c38;border-bottom-color:#24335f}.site-note.is-dark b{color:#e8eefc}.site-note.is-dark span{color:#9fb0d8}@media(max-width:767px){.site-note{padding:8px 12px}.site-note b{font-size:12px}.site-note span{font-size:11.5px}}";
   document.head.appendChild(st);
 
   var n = document.createElement("div");

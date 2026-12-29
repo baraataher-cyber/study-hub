@@ -37,7 +37,7 @@ h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;
   font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
 td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 @media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
-</style><link rel="stylesheet" href="../hub-study.css?v=28">
+</style><link rel="stylesheet" href="../hub-study.css?v=29">
 </head><body><div class="w"><h1>OOP in C++ — one question per lecture</h1><div class="sub">Try the question yourself first, then press Show solution. <span class="pr" id="pr"></span></div>
 <div class="tabs" id="tabs"></div><div id="v"></div></div>
 <script>
@@ -51,7 +51,7 @@ function draw(){tabs();const d=D[cur];document.getElementById('v').innerHTML=`<d
 function cp(b){navigator.clipboard&&navigator.clipboard.writeText(D[cur].code);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)}
 function mark(){done=done.includes(cur)?done.filter(x=>x!=cur):[...done,cur];localStorage.setItem(K,JSON.stringify(done));draw()}
 draw();
-</script><script src="../../notice.js?v=3" defer></script>
+</script><script src="../../notice.js?v=4" defer></script>
 <script src="/study-hub/visit.js?v=1" defer></script>
 <script src="../../theme.js?v=8"></script><script>(function(){try{if(window.MNU_THEME&&window.MNU_THEME.watch)window.MNU_THEME.watch();}catch(e){}})();</script>
 </body></html>
