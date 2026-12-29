@@ -108,7 +108,7 @@ function label(n, k){ var q = byN[n]; for (var i=0;i<q.o.length;i++) if (q.o[i].
 function card(q){
   var opts = q.o.map(function(o){
     return '<button type="button" class="opt" data-n="'+q.n+'" data-k="'+o.k+'">'
-      + '<span class="ol">'+o.k+'</span><span class="ot">'+fmt(o.t)+'</span></button>';
+      + '<span class="ol" style="color:#eef2fb">'+o.k+'</span><span class="ot">'+fmt(o.t)+'</span></button>';
   }).join('');
   return '<article class="q" data-n="'+q.n+'" data-ch="'+q.ch+'" id="q'+q.n+'">'
     + '<div class="qh"><span class="qn">'+q.n+'</span><p class="stem">'+fmt(q.q)+'</p></div>'
