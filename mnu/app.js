@@ -756,6 +756,30 @@
       "</div>";
   }
 
+  /* When the nearest exam's subject has nothing unticked, the card still names
+     that subject and offers what is really left there: the pages and papers the
+     subject's own manifest holds, never an invented entry. */
+  function leftLinks(s) {
+    var A = (typeof SUBJ_ASSETS !== "undefined" && SUBJ_ASSETS[s.id]) || {};
+    var pool = [].concat(A.exams || [], A.sections || [], A.other || [], A.solutions || []);
+    var prefs = s.id === "discrete"
+      ? [/emtehanat-sabeqa/i, /100q-bank/i, /ch1-questions-sheet/i]
+      : [/final-mock|question-bank|quiz-explained|practice-92|checklist/i];
+    var chosen = [];
+    prefs.forEach(function (re) {
+      var hit = pool.filter(function (p) { return re.test(String(p.n)) && chosen.indexOf(p) < 0; })[0];
+      if (hit) chosen.push(hit);
+    });
+    if (!chosen.length) {
+      chosen = pool.filter(function (p) { return /\.html$/i.test(String(p.u)) && !/lec\d+-summary|chapter\d/i.test(String(p.n)); }).slice(0, 3);
+    }
+    var lang = L();
+    return chosen.slice(0, 3).map(function (p) {
+      var label = (p.t && (p.t[lang] || p.t.ar || p.t.en)) || String(p.n).replace(/\.(html|pdf)$/i, "");
+      return '<a class="nc-left" href="' + p.u + '" target="_blank" rel="noopener">' + esc(label) + "</a>";
+    }).join("");
+  }
+
   function planCard(ar) {
     var ex = upcomingExams();
     if (!ex.length) return "";
@@ -769,9 +793,11 @@
       if (!firstAny) firstAny = { x: x, s: s, items: items };
       if (!first && items.length) first = { x: x, s: s, items: items };
     });
-    /* the nearest exam's subject only holds the card while it still has work
-       left; once it is finished the card moves to the next subject that has any */
-    var pick = first;
+    /* the card stays on the nearest exam's subject even when every lecture and
+       section there is ticked: the exam that comes first is what he is preparing
+       for, and a card that quietly names another subject tells him the wrong exam.
+       What is left in that subject is shown instead of jumping away. */
+    var pick = firstAny || first;
     if (!pick) {
       /* nothing left anywhere: say so instead of dropping the card */
       return '<section class="card plan-card" id="planCard"><div class="plan-done">' +
@@ -826,7 +852,9 @@
             (nextTitle ? '<span class="nc-name">' + esc(nextTitle) + "</span>" : "") + "</div>" +
           '<button class="nc-go"' + (fileHref ? ' data-open-file="' + fileHref + '"' : ' data-go="subject/' + s1.id + '"') + '>' + (ar ? "افتح الملف" : "Open the file") + " " + I.arrow + "</button>" +
           '<button class="nc-done" data-next-done="' + nextOne.kind + ":" + nextOne.n + '" data-next-subj="' + s1.id + '">' + (ar ? "خلصتها" : "I finished it") + "</button>"
-        : '<div class="nc-file"><span class="nc-name">' + (ar ? "مفيش ملف فاضل في المادة دي" : "Nothing left in this subject") + "</span></div>") +
+        : '<div class="nc-file"><span class="nc-name">' + (ar ? "كل محاضرات وسكاشن المادة دي متعلمة — دي اللي فاضل فيها" : "Every lecture and section here is ticked — this is what is left") + "</span></div>" +
+          '<div class="nc-lefts">' + leftLinks(s1) + "</div>" +
+          '<button class="nc-go" data-go="subject/' + s1.id + '">' + (ar ? "افتح المادة" : "Open the subject") + " " + I.arrow + "</button>") +
       '<span class="nc-check" aria-hidden="true">' + I.check + "</span>";
     var body = "";
     if (open) {
