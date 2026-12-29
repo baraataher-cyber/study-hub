@@ -974,6 +974,25 @@
       homeSections(ar, "subjects");
   }
 
+
+  /* ---------- the announcement ----------
+     His friend's training announcement, hosted on the home page and nowhere else.
+     It says whose it is in plain words, links straight to the form in a new tab,
+     and claims nothing the form itself does not say: no price, no date, no place. */
+  function announceCard(ar) {
+    var url = "https://docs.google.com/forms/d/e/1FAIpQLSfI_hXh44JFpPWdUFz75MOe11_b_FEzo-LDRKTyd7beKDftyQ/viewform";
+    return '<section class="card ann-card" id="announce" aria-label="' + (ar ? "إعلان الدورة التدريبية" : "Training announcement") + '">' +
+      '<div class="ann-band"><span class="ann-brand">دافور</span></div>' +
+      '<div class="ann-body">' +
+        '<p class="ann-kicker">' + (ar ? "التسجيل مفتوح" : "Registration is open") + "</p>" +
+        '<h3 class="ann-title">' + (ar ? "الدورة التدريبية" : "The training course") + "</h3>" +
+        '<p class="ann-from">' + (ar ? 'إعلان من <bdi dir="ltr">zeroerrors Agency</bdi>' : 'Announced by <bdi dir="ltr">zeroerrors Agency</bdi>') + "</p>" +
+        '<p class="ann-line">' + (ar ? "سجل اهتمامك" : "Register your interest") + "</p>" +
+        '<a class="ann-cta" href="' + url + '" target="_blank" rel="noopener">' + (ar ? "افتح النموذج" : "Open the form") + "</a>" +
+        '<p class="ann-foot">' + (ar ? "بياخد رقمك وواتساب ومجالك وجامعتك وكليتك" : "It asks for your phone, WhatsApp, field, university and faculty") + "</p>" +
+      "</div></section>";
+  }
+
   function viewHome() {
     var g = greeting(), ar = L() === "ar";
 
@@ -993,6 +1012,7 @@
         safe(function () { return nextExamCard(ar); },
           '<div class="card hero-exam"><div class="wk-msg">' + (ar ? "تعذر تحميل الامتحان الجاي" : "Could not load the next exam") + "</div>" + retryBtn + "</div>") +
       '</div></div>' +
+      safe(function () { return announceCard(ar); }, "") +
       safe(function () { return homeSections(ar); }, "") +
       safe(function () { return signInRow(ar); }, "") +
       safe(function () { return planCard(ar); }, "") +

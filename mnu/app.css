@@ -2051,3 +2051,21 @@ html[data-mnu-lock]{overflow:hidden}
   .btn,[data-mark],.subj-row,.card{transition:none!important}
   .btn:active,[data-mark]:active,.subj-row:active,.card:hover{transform:none!important}
 }
+
+/* ---------- the announcement on the home ----------
+   His friend's training announcement. The band is the hub's own deep green in both
+   themes, because the band is dark in both; the rest takes the page's tokens. */
+.ann-card{margin-top:var(--s3);padding:0;overflow:hidden}
+.ann-band{background:#3B5B4B;color:#EFF2EB;padding:12px var(--s3);display:flex;align-items:center;justify-content:space-between}
+html[data-theme="dark"] .ann-band{background:#22302A}
+.ann-brand{font-weight:600;font-size:16px;line-height:1.2;letter-spacing:.2px}
+.ann-body{padding:var(--s3)}
+.ann-kicker{margin:0 0 var(--s2);font-size:12px;color:var(--tan)}
+.ann-title{margin:0 0 4px;font-size:18px;font-weight:600;color:var(--ink)}
+.ann-from{margin:0 0 var(--s3);font-size:12px;color:var(--ink2)}
+.ann-line{margin:0 0 var(--s3);font-size:14px;color:var(--ink2)}
+.ann-cta{display:flex;align-items:center;justify-content:center;height:44px;border-radius:12px;background:#2E4A3C;color:#EFF2EB;text-decoration:none;font-size:15px;font-weight:500}
+.ann-cta:hover{background:#26402F}
+html[data-theme="dark"] .ann-cta{background:#EFF2EB;color:#141812}
+html[data-theme="dark"] .ann-cta:hover{background:#FFFFFF}
+.ann-foot{margin:var(--s2) 0 0;font-size:12px;color:var(--muted)}
