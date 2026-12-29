@@ -942,9 +942,9 @@
     user: function () { return S.user; },
     name: nameFor,
     profile: function () { return S.profile; },
-    /* unknown counts as allowed: the page only blocks when it has read the account
-       and found it not approved yet */
-    approved: function () { return isOwner() || S.approved !== false; },
+    /* No approval step (2026-12-29): any signed-in account is in, so the XP board
+       never holds a new account back. xp.js still asks, so the shape stays. */
+    approved: function () { return !!(S.user && S.user.uid); },
     approvedKnown: function () { return S.approved; },
     saveNames: saveNames,
     isOwner: isOwner,
