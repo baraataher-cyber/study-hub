@@ -760,20 +760,6 @@ header.top .iconbtn{width:36px;height:36px;display:grid;place-items:center;borde
   #main{padding-top:16px}
 }
 
-/* ---------- filter behind a button: closed by default, opens over the page ---------- */
-#fbtn{display:inline-flex;align-items:center;gap:6px;margin:4px 0 10px;height:36px;padding:0 12px;
-  border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px;font-weight:600}
-#fbtn #fcount{min-width:18px;height:18px;border-radius:99px;background:var(--accent);color:#fff;
-  font:700 11px/18px var(--f-en);text-align:center;padding:0 5px}
-#fpanel{display:none}
-body.fopen #fpanel{display:block;position:fixed;inset:0;z-index:60;background:rgba(20,24,18,.42);
-  padding:12px;overflow:auto;-webkit-overflow-scrolling:touch}
-body.fopen #fpanel > *{max-width:896px;margin-left:auto;margin-right:auto}
-body.fopen #fpanel .card{margin-top:0}
-#fclose{position:sticky;top:0;float:left;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);
-  background:var(--surface);color:var(--ink);font-size:16px;line-height:1;display:grid;place-items:center;z-index:2}
-@media (max-width:599px){ body.fopen #fpanel{padding:10px 10px calc(150px + env(safe-area-inset-bottom,0px))} }
-
 /* the five-column bottom row was sizing itself from its widest label and pushing the
    page wider than the phone; columns now shrink instead */
 @media (max-width:599px){
@@ -820,9 +806,48 @@ header.top .brand-logo svg{overflow:hidden;width:auto;max-width:100%;display:blo
   .hublogo svg{height:18px}
   .hubicon{width:32px;height:32px;border-radius:9px}
   }
-</style>
+
+
+
+/* ---------- page header: same shape as the section exercises page, own names ---------- */
+.qhero{display:block;padding:14px 0 6px;background:none;border:0}
+.qhero-face{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.qhero-face img{width:36px;height:36px;border-radius:50%;flex:none}
+.qhero .eyebrow{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin:0}
+.qhero .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.qhero h1{margin:0 0 8px;padding:0;font-size:clamp(21px,4.4vw,29px);line-height:1.3;color:var(--ink);background:none}
+.qhero h1 .en{display:block;font-family:var(--f-en);font-size:.82em;line-height:1.3;color:var(--ink)}
+.qhero h1 .ar{display:block;font-size:.94em;line-height:1.35;color:var(--ink);background:none!important;box-shadow:none!important}
+.qhero .lede{margin:0 0 10px;padding:0;color:var(--muted);font-size:14px;line-height:1.75;max-width:62ch;background:none}
+.qhero .metaline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:0}
+.qhero .metaline b{color:var(--ink);font-weight:700}
+.qhero .metaline .sep{width:3px;height:3px;border-radius:50%;background:var(--line)}
+
+/* ---------- one page width, like the section exercises page ---------- */
+main.wrap,.wrap{max-width:896px!important;margin:0 auto!important;padding-left:16px!important;padding-right:16px!important}
+#main{max-width:896px;margin:0 auto}
+/* ---------- fewer colours: chips are neutral, gold only for a warning ---------- */
+.fchip.rev,.fchip.rev[aria-pressed="true"]{background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}
+.fchip[aria-pressed="true"]{background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important}
+.fchip small{color:inherit;opacity:.72}
+/* ---------- extra filters fold away; the chapter row stays in sight ---------- */
+.moref{margin:10px 0 4px;border-top:1px solid var(--line);padding-top:8px}
+.moref>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+  height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);
+  font:600 13px/1 inherit;color:var(--ink)}
+.moref>summary::-webkit-details-marker{display:none}
+.moref[open]>summary{margin-bottom:8px}
+.fcount{margin:8px 0 0;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fcount b{color:var(--ink)}
+.fclear{height:36px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);
+  color:var(--ink);font:600 12px/1 inherit}
+
+/* the page marks headings with a wash; the page header title keeps a clean paper */
+.qhero h1 .ar,.qhero h1 .en{background:none!important;box-shadow:none!important;padding:0!important}
+.qhero h1 .ar::after,.qhero h1 .ar::before{content:none!important}
+
 </head>
-<link rel="stylesheet" href="../hub-study.css?v=30">
+<link rel="stylesheet" href="../hub-study.css?v=29">
 <style>
 /* the hub sheet loads after this page's own tokens and repaints the page cream in
    dark mode, which left cream behind dark cards. These win by coming last. */
@@ -843,7 +868,18 @@ header.top .brand-logo svg{overflow:hidden;width:auto;max-width:100%;display:blo
   </div>
 </header>
 <nav class="nav" id="tnav" aria-label="الأقسام"></nav>
+<main class="wrap">
+  <section class="qhero">
+    <div class="qhero-face"><img src="https://baraataher-cyber.github.io/study-hub/mnu/faces/wave.png?v=2" alt="" width="36" height="36" decoding="async"><div class="eyebrow"><span class="dot"></span><span>امتحانات سابقة · الفصل الأول</span></div></div>
+    <h1><span class="en">Past exams, Chapter 1.</span><span class="ar">امتحانات سابقة — الفصل الأول.</span></h1>
+    <p class="lede">كل أسئلة الشيتات والامتحانات القديمة في صفحة واحدة: تختار الورقة أو الموضوع، تفتح السؤال، وتشوف الحل.</p>
+    <div class="metaline"><span><b id="mPapers">4</b> أوراق</span><span class="sep"></span><span><b id="mQs">448</b> سؤال</span><span class="sep"></span><span><b id="mTopics">12</b> موضوع</span></div>
+  </section>
 
+
+
+<div id="main"></div></main>
+<nav class="nav bnav" id="bnav" aria-label="الأقسام"></nav>
 
 <section class="card" id="paperLink" style="margin:10px 0 14px">
   <a href="relations-quiz2-q14-19.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit">
@@ -855,8 +891,6 @@ header.top .brand-logo svg{overflow:hidden;width:auto;max-width:100%;display:blo
     <span aria-hidden="true" style="color:var(--accent);font-weight:700">↗</span>
   </a>
 </section>
-<main id="main"></main>
-<nav class="nav bnav" id="bnav" aria-label="الأقسام"></nav>
 
 <div class="foot">
   <div><span class="made-ar">صنعه براء طاهر &#128420;</span><span class="made-en">Made by Baraa Taher &#128420;</span>
@@ -14595,6 +14629,9 @@ let FS = Object.assign({}, F0, LS.get("dsq-f", {}));
 if(Array.isArray(FS.src) || !["all","dr","lk","mn","rev","lec","sec"].includes(FS.src)) FS.src = FS.src==="oth" ? "mn" : "all";   // v2 kept other values
 if(FS.type==="wr") FS.type = "es";
 const saveF = () => LS.set("dsq-f", FS);
+
+  function fActive(){ return (FS.ch!=="all") || (FS.src!=="all") || (FS.type!=="all") || (FS.topic!=="all") || (FS.st && FS.st!=="all"); }
+  function clearFilters(){ try{ Object.keys(F0).forEach(function(k){ FS[k]=F0[k]; }); saveF(); }catch(e){} }
 const inCh = q => FS.ch==="all" || String(q.ch||1)===FS.ch;
 const passSt = q => { const r = store.q[q.id]||{}; return FS.st==="all" || (FS.st==="new" ? !r.st : FS.st==="wrong" ? r.st==="wrong" : FS.st==="flag" ? !!r.flag : true); };
 const passF = (q, skip) => inCh(q) && (skip==="src" || FS.src==="all" || inSrc(q, FS.src)) && (skip==="topic" || FS.topic==="all" || q.topic===FS.topic)
@@ -14634,8 +14671,11 @@ function viewPrac(){
     <p class="lbl pksec">أو كل الأسئلة: اختار بالفلاتر</p>
     <div class="card ftaps">
       ${tapRow("ch","الفصل",[["all","الكل"],["1","Ch1"],["2","Ch2"]])}
+      <p class="fcount"><b>${filtered().length}</b> سؤال بعد الفلاتر${fActive()?` <button type="button" class="fclear" data-clearf>مسح الفلاتر</button>`:""}</p>
+      <details class="moref"><summary>فلاتر إضافية</summary>
       ${tapRow("src","المصدر",[["all","الكل"],...SRC5])}
       ${tapRow("type","شكل السؤال",[["all","الكل"],["mcq","MCQ"],["es","مقالي"]])}
+      </details>
       ${FS.topic!=="all"?`<p class="fnote">الأرقام دي جوه موضوع «<bdi dir="ltr">${esc(TOPICS[FS.topic]||FS.topic)}</bdi>» بس. <button type="button" data-topic="all">شيل الموضوع</button></p>`:""}
       <p class="fnote" style="color:var(--muted)">الرقم جنب كل اختيار = عدد أسئلته مع باقي الفلاتر اللي مختارها. لو 0 يبقى مفيش أسئلة منه بالفلاتر دي.<br>شيت المراجعة بتاع Dr Rehab (${QS.filter(q=>q.src.some(s=>(PAPERS[s[0]]||{}).rev)).length} سؤال) كله Ch2 وكله مقالي، فمع Ch1 أو MCQ رقمه بيبقى 0. وهو مش امتحان، فما بيدخلش في عدّ المرات.</p>
     </div>
@@ -14961,12 +15001,12 @@ const pickOk = id => (store.q[id]||{}).st==="right";
 function pickTile(){
   const ex = examIdeas(), exOk = ex.filter(x=>pickOk(x.id)).length, n = PICKS.filter(p=>BYID.has(p.id)).length, ok = PICKS.filter(p=>BYID.has(p.id)&&pickOk(p.id)).length;
   const bar = (k,t) => `<span class="pkduo-p"><span class="pkbar" aria-hidden="true"><i style="width:${t?Math.round(100*k/t):0}%"></i></span><bdi dir="ltr">${k} / ${t}</bdi></span>`;
-  return `<p class="lbl pksec">ابدأ من هنا: الأسئلة المختارة</p>
+  return `
   <div class="pkduo">
-    <button type="button" class="pkcard exc" data-pm="exam"><span class="pkc-ic">🎯</span><b>أفكار الامتحانات اللي جت</b>
+    <button type="button" class="pkcard exc" data-pm="exam"><span class="pkc-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span><b>أفكار الامتحانات اللي جت</b>
       <small>كل فكرة جت في امتحان حقيقي عندنا، ولكل فكرة سؤال واحد يمثّلها. لو فهمتها، أي سؤال شبهها في الامتحان هتحله.</small>
       <span class="pkc-n">${ex.length} فكرة</span>${bar(exOk, ex.length)}</button>
-    <button type="button" class="pkcard syc" data-pm="syl"><span class="pkc-ic">⭐</span><b>المنهج كله: فكرة ← سؤال</b>
+    <button type="button" class="pkcard syc" data-pm="syl"><span class="pkc-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5h16M4 12h16M4 19h10"/></svg></span><b>المنهج كله: فكرة ← سؤال</b>
       <small>كل أفكار Ch1 و Ch2 من السلايدز والسكاشن والامتحانات، ولكل فكرة أقوى سؤال بيدرّبك عليها.</small>
       <span class="pkc-n">${n} سؤال</span>${bar(ok, n)}</button>
   </div>`; }
@@ -15465,68 +15505,37 @@ window.__dsq = {QS, RULESDB, verify, store:()=>store};
 <script src="/study-hub/visit.js?v=1" defer></script>
 <script src="../../theme.js?v=8"></script>
 
+
+
+
+
 <script>
-/* The filter used to sit on top of the question list. It is now behind a «فلتر» button:
-   closed by default, opening over the page, closing on a tap outside, and showing a count
-   when a filter is on. The filter state itself is untouched - it still lives in FS. */
 (function(){
   "use strict";
-  function activeCount(){
+  function fill(){
     try{
-      var d = (typeof F0 === "object" && F0) ? F0 : {}, f = (typeof FS === "object" && FS) ? FS : {}, n = 0;
-      Object.keys(f).forEach(function(k){ if(k==="topic" && (!f[k] || f[k]==="all")) return;
-        if(String(f[k]) !== String(d[k]===undefined?"all":d[k])) n++; });
-      return n;
-    }catch(e){ return 0; }
+      var qs = (typeof QS !== "undefined" && QS) ? QS : [];
+      var papers = {};
+      qs.forEach(function(q){ (q.src||[]).forEach(function(x){ papers[x[0]] = 1; }); });
+      var topics = {};
+      qs.forEach(function(q){ if(q.topic) topics[q.topic] = 1; });
+      var a = document.getElementById("mQs"), b = document.getElementById("mPapers"), c = document.getElementById("mTopics");
+      if(a && qs.length) a.textContent = qs.length;
+      if(b && Object.keys(papers).length) b.textContent = Object.keys(papers).length;
+      if(c && Object.keys(topics).length) c.textContent = Object.keys(topics).length;
+    }catch(e){}
   }
-  function updateCount(){
-    var c = document.getElementById("fcount"); if(!c) return;
-    var n = activeCount(); c.hidden = n === 0; c.textContent = n;
-    var b = document.getElementById("fbtn"); if(b) b.setAttribute("aria-label", n ? "فلتر، " + n + " فلتر شغّال" : "فلتر");
-  }
-  function close(){ document.body.classList.remove("fopen"); }
-  function open(){ document.body.classList.add("fopen"); updateCount(); }
-  function wrap(){
-    var main = document.getElementById("main"); if(!main) return;
-    if(main.querySelector("#fpanel")) { updateCount(); return; }
-    var card = main.querySelector(".card.ftaps"); if(!card) return;
-    var label = card.previousElementSibling;
-    var start = (label && label.classList.contains("pksec")) ? label : card;
-    var nodes = [], el = start;
-    while(el && el.classList && (el.classList.contains("pksec") || el.classList.contains("ftaps") || el.classList.contains("fnote"))){
-      nodes.push(el); el = el.nextElementSibling;
-    }
-    if(!nodes.length) return;
-    var panel = document.createElement("div");
-    panel.id = "fpanel";
-    panel.setAttribute("role", "dialog");
-    panel.setAttribute("aria-label", "فلتر الأسئلة");
-    var parent = start.parentNode;
-    parent.insertBefore(panel, start);
-    nodes.forEach(function(n){ panel.appendChild(n); });
-    var close_btn = document.createElement("button");
-    close_btn.id = "fclose"; close_btn.type = "button"; close_btn.setAttribute("aria-label", "اقفل الفلتر");
-    close_btn.innerHTML = "&#10005;";
-    panel.insertBefore(close_btn, panel.firstChild);
-    var btn = document.createElement("button");
-    btn.id = "fbtn"; btn.type = "button";
-    btn.innerHTML = "فلتر <span id=\"fcount\" hidden></span>";
-    parent.insertBefore(btn, panel);
-    btn.addEventListener("click", open);
-    close_btn.addEventListener("click", close);
-    panel.addEventListener("click", function(e){ if(e.target === panel) close(); });
-    document.addEventListener("keydown", function(e){ if(e.key === "Escape") close(); });
-    updateCount();
-  }
-  var pending = 0;
-  function schedule(){ if(pending) return; pending = 1; requestAnimationFrame(function(){ pending = 0; wrap(); }); }
-  document.addEventListener("DOMContentLoaded", schedule);
-  var main = document.getElementById("main");
-  if(main) new MutationObserver(schedule).observe(main, { childList: true, subtree: false });
-  setTimeout(schedule, 300);
+  document.addEventListener("DOMContentLoaded", fill);
+  setTimeout(fill, 500);
 })();
 </script>
 
-
+<script>
+document.addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest("[data-clearf]") : null;
+  if(!b) return;
+  try{ clearFilters(); render(VIEW); }catch(err){}
+}, true);
+</script>
 </body>
 </html>
