@@ -2092,3 +2092,17 @@ html[data-theme="dark"] .ann-cta:hover{background:#FFFFFF}
 }
 .sidebar .side-xp{margin-top:var(--s3)}                   /* 0 -> 16: the level row stops touching the top bar on phones */
 .sidebar .side-xp{margin-bottom:var(--s2)}                /* and keeps its own 8 below */
+
+/* ---------- «ابدأ من هنا»: the order for a first visit ---------- */
+.start-here{margin:14px 0 6px;padding:14px 16px}
+.sh-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.sh-k{font-size:13px;font-weight:700;color:var(--accent,var(--green))}
+.sh-s{font-size:11.5px;color:var(--muted,var(--ink-3))}
+.sh-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sh-list li{display:flex;align-items:flex-start;gap:10px}
+.sh-n{flex:0 0 22px;height:22px;display:grid;place-items:center;border-radius:50%;
+  background:var(--accent-soft,var(--gsoft));color:var(--accent,var(--green));font-size:11.5px;font-weight:700}
+.sh-t{display:block;font-size:13px;line-height:20px}
+.sh-t b{display:block;font-weight:600}
+.sh-t i{display:block;font-style:normal;font-size:11.5px;line-height:18px;color:var(--muted,var(--ink-3))}
+@media (max-width:599px){.sh-t{font-size:12.5px}.sh-t i{font-size:11px}}

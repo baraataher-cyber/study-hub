@@ -732,6 +732,22 @@
   }
   /* signed out: one quiet line in the slot the level row used to hold, so the
      exam card keeps the top of the page. Signed in it draws nothing. */
+  /* A first-time visitor lands on a page with sixteen files and no order. This is
+     the order: read, practise, then try the paper. Three lines, no new concepts. */
+  function startHere(s, ar) {
+    var steps = [
+      { n: "1", t: ar ? "المحاضرة" : "The lecture", d: ar ? "اقرأ محاضرة المادة الأول، وحدة واحدة كفاية." : "Read the subject's lecture first — one is enough." },
+      { n: "2", t: ar ? "تدريبات السكاشن" : "Section practice", d: ar ? "بعدها حل تدريبات السكاشن عشان تتأكد إنك فهمت." : "Then do the section practice to check you followed." },
+      { n: "3", t: ar ? "امتحانات وأسئلة" : "Exams and questions", d: ar ? "وفي الآخر جرّب ورقة امتحان أو بنك الأسئلة." : "Finally try a real paper or the question bank." }
+    ];
+    return '<div class="start-here card">' +
+      '<div class="sh-head"><span class="sh-k">' + (ar ? "ابدأ من هنا" : "START HERE") + '</span>' +
+      '<span class="sh-s">' + (ar ? "الترتيب اللي تمشي بيه أول مرة" : "The order for a first pass") + "</span></div>" +
+      '<ol class="sh-list">' + steps.map(function (x) {
+        return '<li><span class="sh-n">' + x.n + '</span><span class="sh-t"><b>' + x.t + "</b><i>" + x.d + "</i></span></li>";
+      }).join("") + "</ol></div>";
+  }
+
   function signInRow(ar) {
     if (signedIn()) return "";
     return '<div class="card signin-row">' +
@@ -1021,7 +1037,6 @@
         safe(function () { return nextExamCard(ar); },
           '<div class="card hero-exam"><div class="wk-msg">' + (ar ? "تعذر تحميل الامتحان الجاي" : "Could not load the next exam") + "</div>" + retryBtn + "</div>") +
       '</div></div>' +
-      safe(function () { return announceCard(ar); }, "") +
       safe(function () { return homeSections(ar); }, "") +
       safe(function () { return signInRow(ar); }, "") +
       safe(function () { return planCard(ar); }, "") +
@@ -1032,7 +1047,10 @@
         '<div class="s">' + (ar ? "جرّب تاني، أو افتح أي مادة وكمّل عادي." : "Try again, or open any subject and carry on.") + "</div></div>" +
         '<div class="right">' + retryBtn + "</div></div>") +
       '<div class="section-head"><h2>' + (ar ? "الأسبوع" : "THE WEEK") + '</h2><span class="meta">' + (ar ? "امتحانات الأسبوع من الجدول" : "This week’s exam days, from the schedule") + "</span></div>" +
-      weekBlock(ar);
+      weekBlock(ar) +
+      /* the announcement sits at the very bottom: a student should reach the
+         studying before anything that asks for a phone number */
+      safe(function () { return announceCard(ar); }, "");
   }
 
   function viewWeb() {
@@ -1612,6 +1630,7 @@
         : digits(L2.filter(function (l) { return isMarked(s.id, "L", l.n); }).length) + " of " + digits(L2.length) + (L2.length === 1 ? " lecture" : " lectures")) + '</b></div><div class="bar"><i style="width:' + pctOf(s) + '%"></i></div></div>' +
       (s.id === "discrete" ? mockCard(s, ar) : "") +
       subjTip(s, ar) +
+      startHere(s, ar) +
       '<div class="section-head"><h2>' + (ar ? "المحاضرات" : "LECTURES") + "</h2></div>" + lecBlock +
       (s.id === "os" ? '<a class="card bank-link" href="/study-hub/mnu/files/os/os-question-bank-6-8.html">' +
         '<span class="bl-k">' + (ar ? "بنك أسئلة الدكتور" : "THE DOCTOR'S QUESTION BANK") + "</span>" +
