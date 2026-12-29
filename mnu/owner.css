@@ -25,7 +25,7 @@ html[data-theme="dark"] .owner-page{
 .ow-brand-t{font-size:13px;font-weight:600;letter-spacing:.01em}
 .ow-band-nav{margin-inline-start:auto;display:flex;align-items:center;gap:var(--s1)}
 .ow-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--s2);border-radius:var(--rs);font-size:13px;font-weight:500;color:inherit;text-decoration:none;border:1px solid rgba(255,255,255,.28);background:none;font-family:inherit;cursor:pointer}
-html[data-theme="dark"] .ow-ghost{border-color:rgba(0,0,0,.22)}
+html[data-theme="dark"] .ow-ghost{border-color:rgba(255,255,255,.24)}
 .ow-ghost:hover{background:rgba(255,255,255,.14)}
 
 /* ---------- page ---------- */
@@ -335,7 +335,13 @@ html[data-theme="dark"] .owner-page .ow-row-name{font-weight:600}
 /* The theme button is the same icon button the student pages carry: the same 44px
    square, the same card fill, the same hairline border and the same 12px radius,
    so the band does not read heavier than the hub's own header at 390. */
-.owner-page .ow-theme{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:1px solid rgba(255,255,255,.24);border-radius:12px;background:rgba(255,255,255,.13);color:inherit;font-size:16px;line-height:1}
+.owner-page .ow-theme{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:1px solid rgba(255,255,255,.24);border-radius:12px;background:rgba(255,255,255,.13);color:#fff;font-size:16px;line-height:1}
 .owner-page .ow-theme:hover{background:rgba(255,255,255,.22)}
 html[data-theme="dark"] .owner-page .ow-theme{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.08)}
 html[data-theme="dark"] .owner-page .ow-theme:hover{background:rgba(255,255,255,.15)}
+
+/* The band is dark in both themes, so everything on it reads light in both:
+   the brand, the way back, the theme glyph and the sign-out label. */
+.owner-page .ow-band{color:#EFF2EB}
+html[data-theme="dark"] .owner-page .ow-band{color:#EFF2EB}
+.owner-page .ow-band .ow-theme{color:#fff}
