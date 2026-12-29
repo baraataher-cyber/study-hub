@@ -290,7 +290,41 @@
     Object.keys(add).forEach(function (k) { st.marks[k] = true; });
   })();
 
-  function isMarked(sid, kind, n) { return st.marks[markKey(sid, kind, n)] === true; }
+  /* A row can be named by a range («3-4») or carry a letter («11b»). The tick lives on
+     single numbers, so the row has to read every number it covers: a range row counts
+     as done when every lecture in it is done, and a lettered row reads its base number.
+     Writing a row writes all of them, so the two directions always agree. */
+  function markKeysFor(sid, kind, n) {
+    var str = String(n), keys = [markKey(sid, kind, n)], range = false;
+    var m = /^(\d+)\s*-\s*(\d+)$/.exec(str);
+    if (m) {
+      range = true;
+      var a = +m[1], b = +m[2];
+      if (b < a) { var t = a; a = b; b = t; }
+      if (b - a > 60) b = a + 60;
+      for (var i = a; i <= b; i++) keys.push(markKey(sid, kind, i));
+    } else {
+      var q = /^(\d+)\s*[^\d\s]/i.exec(str);
+      if (q) keys.push(markKey(sid, kind, q[1]));
+    }
+    return { keys: keys, range: range };
+  }
+  function isMarked(sid, kind, n) {
+    var m = markKeysFor(sid, kind, n);
+    if (!m.range) {
+      for (var i = 0; i < m.keys.length; i++) if (st.marks[m.keys[i]] === true) return true;
+      return false;
+    }
+    /* a range row: the row's own key, or every number inside it, reads as done */
+    if (st.marks[m.keys[0]] === true) return true;
+    var nums = m.keys.slice(1);
+    if (!nums.length) return false;
+    for (var j = 0; j < nums.length; j++) if (st.marks[nums[j]] !== true) return false;
+    return true;
+  }
+  function setMarkRow(sid, kind, n, on) {
+    markKeysFor(sid, kind, n).keys.forEach(function (key) { setMark(key, !!on); });
+  }
   /* a removed mark is stored as false, never as a missing key, so a merge write can
      only ever set one key and can never empty the map */
   function setMark(key, on) { st.marks[key] = !!on; st.marksDirty[key] = true; }
@@ -2778,7 +2812,7 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
     el.innerHTML = "<b>" + head + "<bdi>" + lbl + "</bdi>" + esc(now) + "</b>" +
       '<button type="button">' + (ar ? "تراجع" : "Undo") + "</button>";
     el.querySelector("button").onclick = function () {
-      setMark(markKey(u.sid, u.kind, u.n), on === false);
+      setMarkRow(u.sid, u.kind, u.n, on === false);
       st.lastMark = null; undoTick = null; save();
       var y = window.scrollY; render(); window.scrollTo(0, y);
       if (el.parentNode) el.parentNode.removeChild(el);
@@ -2876,8 +2910,9 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
         var sid = b.getAttribute("data-mark-subj") || st.route.split("/")[1], key = markKey(sid, "", 0);
         var parts = b.getAttribute("data-mark").split(":");
         key = markKey(sid, parts[0], parts[1]);
-        var wasOn = st.marks[key] === true;
-        if (wasOn) { setMark(key, false); } else { setMark(key, true); st.lastMark = { sid: sid, kind: parts[0], n: parts[1], ts: Date.now() }; }
+        var wasOn = isMarked(sid, parts[0], parts[1]);
+        if (wasOn) { setMarkRow(sid, parts[0], parts[1], false); }
+        else { setMarkRow(sid, parts[0], parts[1], true); st.lastMark = { sid: sid, kind: parts[0], n: parts[1], ts: Date.now() }; }
         undoTick = { sid: sid, kind: parts[0], n: parts[1] };
         /* keep the reader where they were and confirm the tick they just pressed */
         var keepY = window.scrollY;
