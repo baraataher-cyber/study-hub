@@ -319,11 +319,14 @@
       'color:inherit;opacity:.7;border-top:1px solid rgba(128,128,128,.25);margin-top:32px}'
     ].join("");
     try { document.head.appendChild(css); } catch (e) {}
+    /* one face per screen: where the page carries its own دافور artwork, the header shows
+       the wordmark and the switches only, and the big illustration keeps the role */
+    var heroFace = document.querySelector('img[src*="faces/"], picture img[src*="faces/"]');
     var h = document.createElement("header");
     h.id = "mnuChrome";
     h.innerHTML = '<div class="mnu-chrome-in">' +
       '<a class="mnu-chrome-brand" href="' + chromeHub() + '">' +
-        '<span class="mnu-face-slot" data-mnu-face="presence" aria-hidden="true"></span>' +
+        (heroFace ? "" : '<span class="mnu-face-slot" data-mnu-face="presence" aria-hidden="true"></span>') +
         '<span class="mnu-chrome-name">دافور</span></a>' +
       '<a class="mnu-chrome-inline-back" data-mnu-back href="' + chromeBack() + '">→ ' + subject + '</a>' +
       '<div class="mnu-chrome-tools">' +
