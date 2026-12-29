@@ -7,7 +7,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <meta content="noindex,nofollow" name="robots"/>
-<meta content="41544a" name="theme-color"/>
+<meta content="#41544a" name="theme-color"/>
 <title>Lecture 9: JavaScript · دافور</title>
 <style>
 :root{--bg:var(--ink2);--card:var(--ink2);--line:var(--ink2);--txt:var(--card2);--dim:var(--gline);--accent:var(--gline);--gold:var(--tan);--goldbg:var(--warn);--ok:var(--green);--bad:var(--bad);--info:var(--green)}
@@ -165,7 +165,7 @@ td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 <h2>find it and change it (live)<span class="bil-h-ar" dir="rtl" lang="ar">مثال 1</span></h2>
 <div class="demo">
 <p class="lbl" data-bil="ar" dir="rtl" lang="ar">👁 المعاينة — دوس الزرار</p>
-<iframe height="96" sandbox="allow-scripts" srcdoc='&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;style&gt;body{font-family:system-ui,Arial;padding:12px;margin:0;color:1f2a24}button{font:inherit;padding:8px 14px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+<iframe height="96" sandbox="allow-scripts" srcdoc='&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;style&gt;body{font-family:system-ui,Arial;padding:12px;margin:0;color:#1f2a24}button{font:inherit;padding:8px 14px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
 &lt;button id="btn"&gt;Click me&lt;/button&gt;
 &lt;script&gt;
 const btn = document.querySelector("#btn");
@@ -182,7 +182,7 @@ btn.addEventListener("click", function () {
 <h2>live typing · .value in, textContent out (live)<span class="bil-h-ar" dir="rtl" lang="ar">مثال 2</span></h2>
 <div class="demo">
 <p class="lbl" data-bil="ar" dir="rtl" lang="ar">👁 المعاينة — اكتب اسمك</p>
-<iframe height="118" sandbox="allow-scripts" srcdoc='&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;style&gt;body{font-family:system-ui,Arial;padding:12px;margin:0;color:1f2a24}input{font:inherit;padding:6px 8px;width:70%}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+<iframe height="118" sandbox="allow-scripts" srcdoc='&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;style&gt;body{font-family:system-ui,Arial;padding:12px;margin:0;color:#1f2a24}input{font:inherit;padding:6px 8px;width:70%}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
 &lt;input id="nameInput" placeholder="Type your name"&gt;
 &lt;p id="output"&gt;&lt;/p&gt;
 &lt;script&gt;
@@ -203,7 +203,7 @@ input.addEventListener("input", function () {
 <h2>show and hide with one class (live)<span class="bil-h-ar" dir="rtl" lang="ar">مثال 3</span></h2>
 <div class="demo">
 <p class="lbl" data-bil="ar" dir="rtl" lang="ar">👁 المعاينة — دوس للتبديل</p>
-<iframe height="130" sandbox="allow-scripts" srcdoc='&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;style&gt;body{font-family:system-ui,Arial;padding:12px;margin:0;color:1f2a24}button{font:inherit;padding:8px 14px}.hidden{display:none}.panel{background:e9ede3;padding:10px;border-radius:6px;margin-top:10px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+<iframe height="130" sandbox="allow-scripts" srcdoc='&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;style&gt;body{font-family:system-ui,Arial;padding:12px;margin:0;color:#1f2a24}button{font:inherit;padding:8px 14px}.hidden{display:none}.panel{background:#e9ede3;padding:10px;border-radius:6px;margin-top:10px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
 &lt;button id="toggle"&gt;Show / hide&lt;/button&gt;
 &lt;div class="panel"&gt;This panel is hidden by one class.&lt;/div&gt;
 &lt;script&gt;
@@ -226,7 +226,7 @@ btn.addEventListener("click", function () {
 <section class="cheat" id="cheatsheet">
 <h2>cheat sheet<span class="bil-h-ar" dir="rtl" lang="ar">شيت سريع</span></h2>
 <p class="cheat-intro">The JavaScript you need for the practical: where the code goes, how to grab an element, and the three steps every interaction follows.</p>
-<p class="cheat-intro ca" data-bil="ar" dir="rtl" lang="ar">الجافاسكريبت اللي محتاجه للعملي: الكود بيتحط فين، إزاي تمسك عنصر، والتلات خطوات اللي كل تفاعل بيمشي عليها.</p><p class="cheat-intro" data-bil="ar" dir="rtl" lang="ar" style="margin-top:6px"><b style="color:8a5c27"><bdi class="bil-en bil-nw" dir="ltr">Preview</bdi></b> تحت أي سطر يفتح الشكل الحقيقي ليه: كود صغير + النتيجة مرسومة. وفي المحاضرات ٧ و ٨ و ٩ فيه أمثلة بتتغيّر قدامك.</p>
+<p class="cheat-intro ca" data-bil="ar" dir="rtl" lang="ar">الجافاسكريبت اللي محتاجه للعملي: الكود بيتحط فين، إزاي تمسك عنصر، والتلات خطوات اللي كل تفاعل بيمشي عليها.</p><p class="cheat-intro" data-bil="ar" dir="rtl" lang="ar" style="margin-top:6px"><b style="color:#8a5c27"><bdi class="bil-en bil-nw" dir="ltr">Preview</bdi></b> تحت أي سطر يفتح الشكل الحقيقي ليه: كود صغير + النتيجة مرسومة. وفي المحاضرات ٧ و ٨ و ٩ فيه أمثلة بتتغيّر قدامك.</p>
 <div class="cg">
 <p class="cgt">where the code goes<span class="bil-h-ar" dir="rtl" lang="ar">مكان الكود</span></p>
 <div class="crow">

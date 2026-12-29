@@ -894,7 +894,7 @@ main.wrap,.wrap{max-width:896px!important;margin:0 auto!important;padding-left:1
 </section>
 
 <div class="foot">
-  <div><span class="made-ar">صنعه براء طاهر &2e4a3c;</span><span class="made-en">Made by Baraa Taher &2e4a3c;</span>
+  <div><span class="made-ar">صنعه براء طاهر &#2e4a3c;</span><span class="made-en">Made by Baraa Taher &#2e4a3c;</span>
     <small class="cr"><span class="cr-ar">© 2026 براء طاهر. جميع الحقوق محفوظة.</span><span class="cr-en">© 2026 Baraa Taher. All rights reserved.</span></small></div>
 </div>
 
@@ -3718,9 +3718,9 @@ function VENN(shade=[], o={}){
   const i = "v"+Math.random().toString(36).slice(2,8), has = k => shade.includes(k);
   let s = `<svg class="venn" viewBox="0 0 320 190" role="img" aria-label="Venn diagram"><defs>
    <clipPath id="${i}A"><circle cx="125" cy="95" r="62"/></clipPath>
-   <mask id="${i}nB"><rect width="320" height="190" fill="ffffff"/><circle cx="195" cy="95" r="62" fill="1f2a24"/></mask>
-   <mask id="${i}nA"><rect width="320" height="190" fill="ffffff"/><circle cx="125" cy="95" r="62" fill="1f2a24"/></mask>
-   <mask id="${i}nAB"><rect width="320" height="190" fill="ffffff"/><circle cx="125" cy="95" r="62" fill="1f2a24"/><circle cx="195" cy="95" r="62" fill="1f2a24"/></mask></defs>
+   <mask id="${i}nB"><rect width="320" height="190" fill="#ffffff"/><circle cx="195" cy="95" r="62" fill="#1f2a24"/></mask>
+   <mask id="${i}nA"><rect width="320" height="190" fill="#ffffff"/><circle cx="125" cy="95" r="62" fill="#1f2a24"/></mask>
+   <mask id="${i}nAB"><rect width="320" height="190" fill="#ffffff"/><circle cx="125" cy="95" r="62" fill="#1f2a24"/><circle cx="195" cy="95" r="62" fill="#1f2a24"/></mask></defs>
    <rect x="6" y="6" width="308" height="178" rx="10" class="vu"/>`;
   if(has("out")) s += `<rect x="6" y="6" width="308" height="178" rx="10" class="vs" mask="url(#${i}nAB)"/>`;
   if(has("a")) s += `<circle cx="125" cy="95" r="62" class="vs" mask="url(#${i}nB)"/>`;
@@ -6218,7 +6218,7 @@ const SVG_GEO = {
 function SVN(n, fn, cap){
   const g = SVG_GEO[n], id = "sv" + (SVK++), nm = ["A","B","C"];
   let defs = "", body = "";
-  g.c.forEach(([x,y,r],i)=>{ defs += `<clipPath id="${id}c${i}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><mask id="${id}m${i}"><rect width="${g.w}" height="${g.h}" fill="ffffff"/><circle cx="${x}" cy="${y}" r="${r}" fill="1f2a24"/></mask>`; });
+  g.c.forEach(([x,y,r],i)=>{ defs += `<clipPath id="${id}c${i}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><mask id="${id}m${i}"><rect width="${g.w}" height="${g.h}" fill="#ffffff"/><circle cx="${x}" cy="${y}" r="${r}" fill="#1f2a24"/></mask>`; });
   for(let k=0; k<(1<<n); k++){ const bits = [...Array(n)].map((_,i)=>!!((k>>(n-1-i))&1)); if(!fn(...bits)) continue;
     let el = `<rect x="3" y="3" width="${g.w-6}" height="${g.h-6}" rx="8" class="vs"/>`;
     bits.forEach((b,i)=>{ if(!b) el = `<g mask="url(#${id}m${i})">${el}</g>`; });
