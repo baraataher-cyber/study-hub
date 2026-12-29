@@ -64,7 +64,7 @@ mark{background:var(--mem-bg);color:var(--mem-ink);border-radius:4px;padding:0 .
 .nav button{border:0;background:none;border-radius:12px;min-height:44px;padding:6px 14px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:6px;white-space:nowrap}
 .nav button i{font-style:normal;font-size:1.05em}
 .nav button[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
-.nav .badge{font:700 .7rem var(--f-en);background:var(--bad);color:#fff;border-radius:99px;padding:0 6px;min-width:18px;text-align:center}
+.nav .badge{font:700 .7rem var(--f-en);background:var(--inset);color:#fff;border-radius:99px;padding:0 6px;min-width:18px;text-align:center}
 @media (max-width:599px){
   .top .nav{display:none}
   .bnav{position:fixed;bottom:0;inset-inline:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -112,7 +112,7 @@ h1.h{font-size:clamp(1.3rem,1vw + 1rem,1.7rem);margin:4px 0 0;line-height:1.35}
 .btn:hover{border-color:var(--accent)}
 .btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn.gold{background:var(--gold);border-color:var(--gold);color:#1D1500}
-.btn.okb{background:var(--ok);border-color:var(--ok);color:#fff}.btn.badb{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.okb{background:var(--ok);border-color:var(--ok);color:#fff}.btn.badb{background:var(--inset);border-color:var(--bad);color:#fff}
 :root[data-theme="dark"] .btn.pri{color:#12201A}
 .btn:disabled{opacity:.45;cursor:default}
 .btn.wide{width:100%}
@@ -421,7 +421,7 @@ table.mat td.hr{background:var(--saw)}table.mat td.hc{background:var(--did)}
 .wt{display:grid;grid-template-columns:minmax(0,1fr) 40%;gap:10px;align-items:center;font-size:.9rem;padding:6px 0;border-top:1px solid var(--line)}
 .wt:first-of-type{border-top:0}
 .wt .n{font-family:var(--f-en)}
-.wt .tr{height:10px;border-radius:99px;background:var(--sunk);overflow:hidden}.wt .tr i{display:block;height:100%;background:var(--bad);border-radius:99px}
+.wt .tr{height:10px;border-radius:99px;background:var(--sunk);overflow:hidden}.wt .tr i{display:block;height:100%;background:var(--inset);border-radius:99px}
 .pat{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
 .pat:first-of-type{border-top:0}
 .pat .cnt{font:800 1.4rem var(--f-en);color:var(--gold);min-width:2ch;text-align:center}

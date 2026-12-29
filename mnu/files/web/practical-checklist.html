@@ -14,8 +14,8 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--bg);color:var(--ink);font-family:'Segoe UI',Tahoma,Arial,sans-serif;line-height:1.6;padding:20px;max-width:900px;margin:auto}
-  header{text-align:center;padding:28px 16px;background:linear-gradient(135deg,var(--bad),var(--bad));border-radius:16px;margin-bottom:20px;border:1px solid var(--line)}
-  header h1{font-size:1.7rem;color:var(--accent)}
+  header{text-align:center;padding:28px 16px;background:var(--tan-soft);border-radius:16px;margin-bottom:20px;border:1px solid var(--line)}
+  header h1{font-size:1.7rem;color:var(--ink)}
   header p{color:var(--muted);margin-top:6px}
   .overall{margin:16px auto;max-width:500px;text-align:center}
   .bar{height:14px;background:var(--card2);border-radius:8px;overflow:hidden;border:1px solid var(--line)}
@@ -26,15 +26,15 @@
   .lec-h .prog{font-size:.85rem;color:var(--muted)}
   .lec-b{padding:6px 18px 16px;display:none}
   .lec.open .lec-b{display:block}
-  .task{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;background:var(--bad)}
+  .task{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;background:var(--card)}
   .task label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
   .task input[type=checkbox]{margin-top:6px;transform:scale(1.3);accent-color:var(--accent)}
   .task .t-title{font-weight:600}
   .task .file{color:var(--accent2);font-family:Consolas,monospace;font-size:.9rem}
   .req{font-size:.9rem;color:var(--ink);margin:6px 0 0 26px}
   .req li{margin:2px 0}
-  .hint{margin:8px 0 0 26px;font-size:.92rem;color:var(--muted);direction:rtl;text-align:right;background:var(--bad);border-right:3px solid var(--accent);padding:8px 12px;border-radius:8px}
-  .note{background:var(--bad);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:18px 0;direction:rtl;text-align:right}
+  .hint{margin:8px 0 0 26px;font-size:.92rem;color:var(--muted);direction:rtl;text-align:right;background:var(--gsoft);border-right:3px solid var(--accent);padding:8px 12px;border-radius:8px}
+  .note{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:18px 0;direction:rtl;text-align:right}
   .note b{color:var(--accent)}
   footer{text-align:center;color:var(--muted);font-size:.85rem;margin:24px 0}
   button.reset{background:var(--card2);color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:6px 14px;cursor:pointer;font-size:.85rem}
