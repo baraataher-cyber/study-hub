@@ -977,6 +977,7 @@
       safe(function () { return homeSections(ar); }, "") +
       safe(function () { return signInRow(ar); }, "") +
       safe(function () { return planCard(ar); }, "") +
+      safe(function () { return mockMini(ar); }, "") +
       safe(function () { return pickUpCard(ar); },
         '<div class="section-head"><h2>' + (ar ? "كمّل من حيث وقفت" : "CONTINUE WHERE YOU LEFT OFF") + "</h2></div>" +
         '<div class="card continue"><div class="cont-main"><h3>' + (ar ? "تعذر استرجاع آخر نشاط" : "Could not read your last activity") + "</h3>" +
@@ -1221,6 +1222,7 @@
     return '<h1 class="h">' + (ar ? "جدول الامتحانات" : "Exam schedule") + "</h1>" +
       '<p class="sub">' + (ar ? "مواعيد العملي والنهائي، مع عدّاد مباشر بتوقيت القاهرة." : "Practical and final dates, with a live countdown in Cairo time.") + "</p>" +
       strip + '<div class="tabs"><button class="tab' + (st.tab === "practical" ? " on" : "") + '" data-tab="practical">' + (ar ? "العملي" : "Practicals") + '<span class="pill">' + D.exams.practical.length + '</span></button><button class="tab' + (st.tab === "final" ? " on" : "") + '" data-tab="final">' + (ar ? "النهائي" : "Finals") + '<span class="pill">' + D.exams.final.length + "</span></button></div>" +
+      mockExamRow(ar) +
       '<div class="list-surface exam-grid">' + cards + "</div>" + schedulePdfCard(ar) + formatsCard(ar);
   }
 
@@ -1362,6 +1364,43 @@
       '<div class="card oral-note"><span class="on-k">' + (ar ? "امتحان " + examDayWord(true) : examDayWord(false).toUpperCase() + " EXAM") + "</span><p>" + oralLine(ar) + "</p></div>";
   }
 
+  /* the mock exam card: one place on the subject page, above the lecture files.
+     Only its tone changes as the final gets close; no countdown, no invented date. */
+  function mockCard(s, ar) {
+    var e = examOf(s, "final") || examOf(s, "practical");
+    var when = e ? examWhen(e) : 0;
+    var now = Date.now();
+    var near = !!when && when > now && (when - now) < 7 * 864e5;
+    var facts = ar
+      ? ["40 \u0627\u062e\u062a\u064a\u0627\u0631 \u0645\u0646 \u0645\u062a\u0639\u062f\u062f", "\u0633\u0624\u0627\u0644\u064a\u0646 \u0645\u0642\u0627\u0644\u064a\u064a\u0646", "\u0628\u0645\u0624\u0642\u062a"]
+      : ["40 multiple choice", "two written answers", "timed"];
+    return '<section class="mock-card' + (near ? " near" : "") + '">' +
+      '<h2 class="mc-h">' + (ar ? "\u0627\u062e\u062a\u0628\u0631 \u0627\u0633\u062a\u0639\u062f\u0627\u062f\u0643" : "Test your readiness") + "</h2>" +
+      '<p class="mc-sub">' + (ar ? "\u0645\u062d\u0627\u0643\u0627\u0629 \u0646\u0647\u0627\u0626\u064a\u060c \u0627\u0645\u062a\u062d\u0627\u0646 \u0634\u0627\u0645\u0644 \u0644\u0644\u0645\u0627\u062f\u0629" : "A final simulation, a full exam on the subject") + "</p>" +
+      '<p class="mc-line">' + (ar ? "\u0627\u062e\u062a\u0628\u0631 \u0641\u0647\u0645\u0643 \u0644\u0644\u0645\u0627\u062f\u0629 \u0641\u064a \u0627\u0645\u062a\u062d\u0627\u0646 \u062a\u062c\u0631\u064a\u0628\u064a \u0628\u0648\u0642\u062a \u0645\u062d\u062f\u062f" : "Check your understanding in a timed mock exam") + "</p>" +
+      '<ul class="mc-facts">' + facts.map(function (f) { return "<li><bdi>" + esc(f) + "</bdi></li>"; }).join("") + "</ul>" +
+      '<a class="btn btn-primary mc-go" href="/study-hub/discrete-final-mock.html">' + (ar ? "\u0627\u0628\u062f\u0623 \u0627\u0644\u0627\u0645\u062a\u062d\u0627\u0646" : "Start the exam") + "</a>" +
+      '<p class="mc-note">' + (ar ? "\u0645\u062d\u0627\u0643\u0627\u0629 \u0643\u0627\u0645\u0644\u0629 \u0644\u0644\u0627\u0645\u062a\u062d\u0627\u0646 \u0627\u0644\u0646\u0647\u0627\u0626\u064a" : "A full simulation of the final exam") + "</p>" +
+      "</section>";
+  }
+
+
+  /* the same mock, reached from two other places: a compact line on the home page
+     and a full entry on the exam schedule. The subject page stays its home. */
+  function mockMini(ar) {
+    return '<a class="card mock-mini" href="/study-hub/discrete-final-mock.html">' +
+      '<span class="mm-k">' + (ar ? "\u0627\u0645\u062a\u062d\u0627\u0646 \u062a\u062c\u0631\u064a\u0628\u064a \u00b7 \u0627\u0644\u0631\u064a\u0627\u0636\u064a\u0627\u062a \u0627\u0644\u0645\u062a\u0642\u0637\u0639\u0629" : "MOCK EXAM \u00b7 DISCRETE") + "</span>" +
+      "<b>" + (ar ? "\u0627\u062e\u062a\u0628\u0631 \u0627\u0633\u062a\u0639\u062f\u0627\u062f\u0643 \u0642\u0628\u0644 \u0627\u0644\u0646\u0647\u0627\u0626\u064a" : "Test your readiness before the final") + "</b>" +
+      '<span class="mm-go">' + (ar ? "40 \u0627\u062e\u062a\u064a\u0627\u0631 + \u0633\u0624\u0627\u0644\u064a\u0646 \u00b7 \u0628\u0645\u0624\u0642\u062a" : "40 multiple choice + two written \u00b7 timed") + "</span></a>";
+  }
+  function mockExamRow(ar) {
+    return '<a class="card mock-exam" href="/study-hub/discrete-final-mock.html">' +
+      '<span class="me-k">' + (ar ? "\u0627\u0645\u062a\u062d\u0627\u0646 \u062a\u062c\u0631\u064a\u0628\u064a \u2014 \u0645\u062d\u0627\u0643\u0627\u0629 \u0646\u0647\u0627\u0626\u064a" : "MOCK EXAM \u2014 FINAL SIMULATION") + "</span>" +
+      "<b>" + (ar ? "\u0627\u0644\u0631\u064a\u0627\u0636\u064a\u0627\u062a \u0627\u0644\u0645\u062a\u0642\u0637\u0639\u0629 \u2014 \u0627\u062e\u062a\u0628\u0631 \u0627\u0633\u062a\u0639\u062f\u0627\u062f\u0643" : "Discrete \u2014 test your readiness") + "</b>" +
+      '<span class="me-s">' + (ar ? "40 \u0627\u062e\u062a\u064a\u0627\u0631 \u0645\u0646 \u0645\u062a\u0639\u062f\u062f + \u0633\u0624\u0627\u0644\u064a\u0646 \u0645\u0642\u0627\u0644\u064a\u064a\u0646 \u00b7 \u0628\u0645\u0624\u0642\u062a \u00b7 \u0645\u062d\u0627\u0643\u0627\u0629 \u0643\u0627\u0645\u0644\u0629" : "40 multiple choice + two written \u00b7 timed \u00b7 a full simulation") + "</span>" +
+      '<span class="me-go">' + (ar ? "\u0627\u0628\u062f\u0623 \u0627\u0644\u0627\u0645\u062a\u062d\u0627\u0646 \u2197" : "Start the exam \u2197") + "</span></a>";
+  }
+
   function viewSubject(id) {
     var ar = L() === "ar", s = D.subjects.filter(function (x) { return x.id === id; })[0];
     if (!s) return viewHome();
@@ -1496,6 +1535,7 @@
       '<div class="card prog"><div class="prog-line"><b>' + (ar
         ? "خلصت " + digits(L2.filter(function (l) { return isMarked(s.id, "L", l.n); }).length) + " من " + digits(L2.length) + " " + (L2.length === 1 ? "محاضرة" : "محاضرات")
         : digits(L2.filter(function (l) { return isMarked(s.id, "L", l.n); }).length) + " of " + digits(L2.length) + (L2.length === 1 ? " lecture" : " lectures")) + '</b></div><div class="bar"><i style="width:' + pctOf(s) + '%"></i></div></div>' +
+      (s.id === "discrete" ? mockCard(s, ar) : "") +
       subjTip(s, ar) +
       pinnedBlock +
       '<div class="section-head"><h2>' + (ar ? "المحاضرات" : "LECTURES") + "</h2></div>" + lecBlock +

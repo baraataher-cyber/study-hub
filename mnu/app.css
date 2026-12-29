@@ -1917,3 +1917,67 @@ html[data-theme="dark"]{ --muted:#D2D7C9; --faint:#C2C8B8 }
 @media (min-width:1100px){
   .plan-card.nc{max-width:100%}
 }
+
+/* ---------- the mock exam card ----------
+   One block on the subject page, above the lecture files. Same place and shape at
+   every date; only its tone shifts when the final is close. No countdown. */
+.mock-card{
+  margin:var(--s4) 0;padding:var(--s4);border:1px solid var(--line);
+  border-radius:var(--r);background:var(--card);
+}
+.mock-card.near{border-color:var(--tan);box-shadow:0 0 0 1px rgba(185,138,90,.28) inset}
+.mc-h{margin:0 0 4px;font-size:17px;font-weight:600;color:var(--ink)}
+.mc-sub{margin:0 0 2px;font-size:13px;color:var(--ink2)}
+.mc-line{margin:0 0 var(--s3);font-size:12.5px;color:var(--muted)}
+.mc-facts{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 var(--s3);padding:0}
+.mc-facts li{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--card3);border:1px solid var(--line);color:var(--ink2)}
+.mc-go{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;font-weight:600}
+.mc-note{margin:8px 0 0;font-size:12px;color:var(--muted)}
+@media (max-width:700px){
+  .mock-card{padding:var(--s3);min-height:200px;display:flex;flex-direction:column}
+  .mc-go{width:100%;min-height:48px;margin-top:auto}
+  .mc-note{text-align:center}
+}
+
+/* the compact home line and the exams-page entry for the same mock */
+.mock-mini{display:block;margin:var(--s3) 0;padding:var(--s3);text-decoration:none}
+.mock-mini .mm-k{display:block;font-size:11px;letter-spacing:.04em;color:var(--muted)}
+.mock-mini b{display:block;margin:2px 0;font-size:14px;color:var(--ink)}
+.mock-mini .mm-go{display:block;font-size:12px;color:var(--ink2)}
+.mock-exam{display:block;margin:0 0 var(--s3);padding:var(--s3);text-decoration:none;border-color:var(--tan)}
+.mock-exam .me-k{display:block;font-size:11px;letter-spacing:.04em;color:var(--tan)}
+.mock-exam b{display:block;margin:3px 0;font-size:15px;color:var(--ink)}
+.mock-exam .me-s{display:block;font-size:12.5px;color:var(--ink2)}
+.mock-exam .me-go{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;color:var(--green)}
+
+/* on a wide card the text and the button share the row instead of leaving half the
+   card empty */
+@media (min-width:1100px){
+  .mock-card{display:grid;grid-template-columns:1fr auto;
+    grid-template-areas:"h b" "s b" "l b" "f b" "n n";
+    column-gap:var(--s5);align-items:center}
+  .mock-card .mc-h{grid-area:h}
+  .mock-card .mc-sub{grid-area:s}
+  .mock-card .mc-line{grid-area:l}
+  .mock-card .mc-facts{grid-area:f;margin-bottom:0}
+  .mock-card .mc-go{grid-area:b;justify-self:end}
+  .mock-card .mc-note{grid-area:n;margin-top:var(--s3);text-align:start}
+}
+
+/* the text column is capped to a readable measure and the button sits right beside
+   it, so the card stops being a wide empty band */
+@media (min-width:1100px){
+  .mock-card{grid-template-columns:minmax(0,560px) auto;justify-content:start}
+  .mock-card .mc-go{justify-self:start;margin-inline-start:var(--s4)}
+  .mock-card .mc-note{grid-column:1/-1}
+}
+
+/* tighter rows on the wide card: same content, less air */
+@media (min-width:1100px){
+  .mock-card{padding:var(--s3) var(--s4);row-gap:2px;align-items:start}
+  .mock-card .mc-h{margin-bottom:2px}
+  .mock-card .mc-sub,.mock-card .mc-line{margin-bottom:2px}
+  .mock-card .mc-facts{margin:6px 0 0}
+  .mock-card .mc-go{margin-top:6px}
+  .mock-card .mc-note{margin-top:6px}
+}
