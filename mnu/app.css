@@ -719,8 +719,15 @@ html[data-theme="dark"] .who-mine{color:#10201A;background:var(--green2,#A5CFB4)
   .lab-head .actions .btn{flex:1}
 }
 @media (max-width:360px){
-  /* the fixed bar: brand mark only, so the row stays one line */
+  /* the fixed bar: brand mark only, and the login control moves into the menu,
+     so nothing in the row can wrap onto a second line or sit on the brand */
   .sidebar .brand-title{display:none}
+  .sidebar .brand{min-width:0}
+  .sidebar .topbar{flex-wrap:nowrap;min-width:0}
+  .topbar .mnu-acct-btn{display:none}
+  .topbar .signin-m{display:none}
+  .topbar .lang-btn span{display:none}
+  .topbar .lang-btn{padding:0 var(--s2)}
   .h,h1.h{font-size:22px}
   .week{grid-template-columns:repeat(2,1fr)}
   .crumbs{max-width:34vw}
