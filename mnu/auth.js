@@ -13,7 +13,7 @@
   var SDK = "https://www.gstatic.com/firebasejs/11.8.0/";
   var LS_UID = "mnu-last-uid";
 
-  var S = { user: null, auth: null, db: null, m: null, ready: false, error: null, timer: null, pending: null, appliedFor: null, mode: "in", busy: false, resolved: false, loaded: false, dirty: false, uid: null, profile: { nameAr: "", nameEn: "" } };
+  var S = { user: null, auth: null, db: null, m: null, ready: false, error: null, timer: null, pending: null, appliedFor: null, mode: "in", busy: false, resolved: false, loaded: false, dirty: false, uid: null, approved: null, saveFailed: false, profile: { nameAr: "", nameEn: "" } };
 
   /* Two name fields, one rule: show the one that matches the interface language,
      otherwise show whichever exists. Never transliterate. */
@@ -120,7 +120,9 @@
     ".mnu-g svg{width:15px;height:15px;flex:0 0 15px}",
     ".mnu-link{align-self:flex-start;font-size:11px;color:var(--muted);text-decoration:underline;background:none;border:0;padding:0;margin-top:2px}",
     ".mnu-link:hover{color:var(--ink)}",
-    ".mnu-verify{display:flex;flex-direction:column;gap:8px;align-items:flex-start;border:1px solid var(--line);background:var(--card2);border-radius:9px;padding:10px;margin:12px 0 0;font-size:11px;color:var(--ink2);line-height:1.5}"
+    ".mnu-verify{display:flex;flex-direction:column;gap:8px;align-items:flex-start;border:1px solid var(--line);background:var(--card2);border-radius:9px;padding:10px;margin:12px 0 0;font-size:11px;color:var(--ink2);line-height:1.5}",
+    ".mnu-save{position:fixed;left:12px;right:12px;bottom:12px;z-index:9000;margin:0 auto;max-width:520px;padding:11px 14px;border-radius:10px;background:#7a2f22;color:#fff;font-size:12px;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.28)}",
+    "@media(min-width:768px){.mnu-save{left:auto;right:20px;bottom:20px;max-width:420px}}"
   ].join("");
   function injectCss() {
     if ($("mnuAcctCss")) return;
@@ -397,6 +399,10 @@
       var a = S.m.auth;
       if (S.mode === "up") {
         var cred = await a.createUserWithEmailAndPassword(S.auth, email, pass);
+        /* A real mailbox behind the address, so a throwaway signup costs something.
+           Not enforced on the page: a student whose mail is slow still gets in, the
+           owner gate is what actually decides who is in. */
+        try { if (cred && cred.user && a.sendEmailVerification) await a.sendEmailVerification(cred.user); } catch (e2) {}
         if (name && cred && cred.user) {
           try { await a.updateProfile(cred.user, { displayName: name }); } catch (e1) {}
           S.user = cred.user;
@@ -578,7 +584,7 @@
     var was = S.user;
     S.user = u || null;
     paint();
-    if (!was || !u || was.uid !== u.uid) { S.loaded = false; S.uid = null; }
+    if (!was || !u || was.uid !== u.uid) { S.loaded = false; S.uid = null; S.approved = null; }
     if (!u) { S.appliedFor = null; notifySeats(); return; }
     if (was && was.uid !== u.uid) S.appliedFor = null;
     if (!was) {
@@ -649,6 +655,11 @@
     db.getDoc(ref).then(function (snap) {
       var cur = snap.exists() ? (snap.data() || {}) : {};
       S.profile = { nameAr: String(cur.nameAr || "").trim(), nameEn: String(cur.nameEn || "").trim() };
+      /* The owner lets a new account in by setting ok on this document; the rules
+         refuse the board and the XP record to anyone without it. Read here, from
+         the document this call already fetches, so no extra read is spent. */
+      S.approved = snap.exists() && cur.ok === true;
+      try { document.dispatchEvent(new CustomEvent("mnu:approval", { detail: { approved: S.approved } })); } catch (e) {}
       paint();
       if (!hasName()) setTimeout(maybeNameStep, 250);
       var rawName = String(u.displayName || cur.name || "").trim().slice(0, 60);
@@ -709,6 +720,7 @@
     if (!sent && !fields.length) return;   /* nothing changed: no write at all */
     db.setDoc(db.doc(S.db, "mnuProgress", uid), body, { merge: true }).then(function () {
       if (!S.user || S.user.uid !== uid) return;
+      saveOk();
       S.dirty = false;
       S.base = S.base || {};
       fields.forEach(function (f) { S.base[f] = snap[f]; });
@@ -718,7 +730,38 @@
       }
     }).catch(function () {
       if (S.user && S.user.uid === uid) S.dirty = true;
+      /* A failed write used to be invisible: the ticks looked saved and were not.
+         Now the student is told, once, and it goes away by itself when a later
+         write lands. */
+      saveFailed();
     });
+  }
+
+  /* ---------- the save-failure bar ----------
+     One line at the bottom, only while writes are actually failing. It says what
+     is true: the ticks are kept on this device and will go up when the write
+     works again. */
+  var saveBar = null;
+  function saveFailed() {
+    if (S.saveFailed) return;
+    S.saveFailed = true;
+    try { document.dispatchEvent(new CustomEvent("mnu:save-error", { detail: { uid: S.uid } })); } catch (e) {}
+    if (saveBar) return;
+    if (!document.body) return;
+    var d = document.createElement("div");
+    d.className = "mnu-save";
+    d.setAttribute("role", "status");
+    d.lang = "ar"; d.dir = "rtl";
+    d.textContent = tr("We cannot save your progress right now. Everything you ticked is kept on this device and goes up when saving works again.",
+      "مش قادرين نحفظ تقدّمك دلوقتي. كل اللي علّمته محفوظ على الجهاز، وهيترفع أول ما الحفظ يرجع يشتغل.");
+    document.body.appendChild(d);
+    saveBar = d;
+  }
+  function saveOk() {
+    S.saveFailed = false;
+    if (!saveBar) return;
+    try { saveBar.parentNode.removeChild(saveBar); } catch (e) {}
+    saveBar = null;
   }
 
   function flushNow(all) {
@@ -745,6 +788,8 @@
     try { if (S.m && S.auth) await S.m.auth.signOut(S.auth); } catch (e) {}
     S.user = null;
     S.appliedFor = null;
+    S.approved = null;
+    saveOk();
     S.profile = { nameAr: "", nameEn: "" };
     notifySeats();
     try { if (typeof window.MNU_RESET_LOCAL_KEEP_UI === "function") window.MNU_RESET_LOCAL_KEEP_UI(); } catch (e) {}
@@ -897,6 +942,10 @@
     user: function () { return S.user; },
     name: nameFor,
     profile: function () { return S.profile; },
+    /* unknown counts as allowed: the page only blocks when it has read the account
+       and found it not approved yet */
+    approved: function () { return isOwner() || S.approved !== false; },
+    approvedKnown: function () { return S.approved; },
     saveNames: saveNames,
     isOwner: isOwner,
     listStudents: listStudents,

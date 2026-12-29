@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600&family=Alexandria:wght@400..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css?v=262">
 <link rel="stylesheet" href="ideas.css?v=6">
-<link rel="stylesheet" href="owner.css?v=10">
+<link rel="stylesheet" href="owner.css?v=11">
 <link rel="stylesheet" href="copyright.css?v=2">
 <script>
 /* the same theme as the hub, before first paint */
@@ -66,6 +66,7 @@ try {
           <input id="search" type="search" dir="auto" autocomplete="off" aria-label="ابحث بالاسم أو الإيميل" placeholder="ابحث بالاسم أو الإيميل">
         </div>
         <button class="ow-btn" id="refresh" type="button">تحديث</button>
+        <button class="ow-btn ow-approve-all" id="approveAll" type="button" hidden>موافقة على الكل</button>
       </div>
       <div class="ow-controls">
         <div class="ow-filters" role="group" aria-label="تصفية الطلاب">
@@ -115,6 +116,10 @@ try {
     <div><dt>تاريخ الانضمام</dt><dd id="joined"></dd></div>
     <div><dt>آخر ظهور</dt><dd id="seen"></dd></div>
   </dl>
+  <div class="ow-approve-area">
+    <p id="approveState" class="ow-approve-state" role="status"></p>
+    <button type="button" id="approve" class="ow-btn ow-approve">موافقة على الحساب</button>
+  </div>
   <button type="button" id="copy" class="ow-btn ow-copy">نسخ البريد الإلكتروني</button>
   <p id="copyStatus" class="ow-copy-status" role="status" hidden></p>
   <div class="ow-delete-area"><button type="button" id="delete" class="ow-btn ow-danger-outline">حذف بيانات الطالب</button></div>
@@ -137,9 +142,9 @@ try {
 </dialog>
 
 <script src="firebase-config.js?v=26"></script>
-<script src="auth.js?v=54"></script>
+<script src="auth.js?v=55"></script>
 <script src="mark.js?v=1"></script>
-<script src="owner.js?v=18"></script>
+<script src="owner.js?v=19"></script>
 <script src="notice.js?v=4" defer></script>
 </body>
 </html>

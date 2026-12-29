@@ -167,3 +167,16 @@ html[data-theme="dark"] .ow-ghost{border-color:rgba(0,0,0,.22)}
 .ow-live-en{font-size:10.5px;color:var(--ink2);line-height:1.2}
 .ow-live b{font-weight:600;color:var(--ink)}
 .ow-live-dot{width:8px;height:8px;border-radius:50%;background:#3B5B4B;box-shadow:0 0 0 3px rgba(59,91,75,.14)}
+
+/* ---------- letting an account in ----------
+   The approval flag lives on the student's own record; these are the two controls
+   that set it. Same quiet row style as the rest of the page. */
+.ow-approve-area{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
+.ow-approve-state{margin:0;font-size:12px;line-height:1.6;color:var(--ink2)}
+.ow-approve{min-height:44px;font-weight:600}
+.ow-approve-all{font-weight:600}
+.ow-approve.ow-approve-off{color:var(--ink2)}
+.ow-badge.is-warn{background:#f6e6c8;color:#6b4a12;border-color:#e6cf9f}
+@media (prefers-color-scheme:dark){
+  .ow-badge.is-warn{background:#3a2f18;color:#f0d8a6;border-color:#5a4726}
+}

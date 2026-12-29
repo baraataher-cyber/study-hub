@@ -14,6 +14,11 @@
   var TICK_MS = 15000;
   var IDLE_MS = 60000;
   var FLUSH_MS = 120000;
+  /* The number lives in the browser, so the rules can never trust it: they cap it
+     at a plausible ceiling, and this is the same ceiling. A real student does not
+     reach it; a write above it is refused rather than saved, so the client clamps
+     here instead of firing a write that will be rejected. */
+  var XP_MAX = 30000;
   /* The highest XP this device has ever shown for a uid. It is the guarantee
      that a number he has already seen never goes down, even if the write to
      the account fails or the tab closes before it lands. */
@@ -37,7 +42,7 @@
     db: null, fs: null, ready: false,
     acc: 0, lastInput: 0, lastFlush: 0, dirty: false,
     shown: null, lvl: 0, seenLvl: null,
-    board: null, boardAt: 0, loading: false, error: null,
+    board: null, boardAt: 0, loading: false, error: null, waiting: false, appr: null,
     opens: null, bound: false, pending: false
   };
 
@@ -179,6 +184,12 @@
   }
 
   function user() { try { return (window.MNUAUTH && window.MNUAUTH.user()) ? window.MNUAUTH.user() : null; } catch (e) { return null; } }
+  /* A new account is held until the owner lets it in: the rules refuse the board
+     and the XP record to an unapproved account, so nothing is read or written for
+     one, and the page says why instead of showing an empty board. */
+  function approved() {
+    try { return !!(window.MNUAUTH && window.MNUAUTH.approved && window.MNUAUTH.approved()); } catch (e) { return false; }
+  }
   function displayName(lang) {
     var n = "";
     try { n = (window.MNUAUTH && window.MNUAUTH.name) ? String(window.MNUAUTH.name(lang) || "") : ""; } catch (e) { n = ""; }
@@ -209,8 +220,10 @@
     if (uid === S.uid && !S.pending) return;
     S.pending = false;
     S.uid = uid;
-    S.xp = 0; S.t = 0; S.b = 0; S.lab = 0; S.dirty = false; S.shown = null; S.board = null; S.boardAt = 0;
+    S.appr = approved();
+    S.xp = 0; S.t = 0; S.b = 0; S.lab = 0; S.dirty = false; S.shown = null; S.board = null; S.boardAt = 0; S.waiting = false;
     if (!uid) { hydrate(); repaint(); return; }
+    if (!approved()) { S.waiting = true; hydrate(); repaint(); return; }
     if (!S.db) { S.pending = true; connect(); return; }
     S.fs.getDoc(S.fs.doc(S.db, "mnuXp", uid)).then(function (d) {
       var v = d.exists() ? (d.data() || {}) : {};
@@ -233,9 +246,10 @@
 
   function flush(force) {
     if (!S.uid || !S.db || !S.fs) return;
+    if (S.waiting || !approved()) return;
     var now = Date.now();
     if (!force && now - S.lastFlush < FLUSH_MS) return;
-    var xp = Math.max(S.xp, total(), floorGet(S.uid));
+    var xp = Math.min(XP_MAX, Math.max(S.xp, total(), floorGet(S.uid)));
     floorSet(S.uid, xp);
     if (!force && xp === S.xp && !S.dirty) return;
     var nm = profileNames();
@@ -298,6 +312,16 @@
     S.bound = true;
     ["pointerdown", "keydown", "touchstart", "scroll", "mousemove"].forEach(function (ev) {
       document.addEventListener(ev, markInput, { passive: true, capture: true });
+    });
+    /* the approval flag arrives with the profile read, a moment after the session
+       does: when it lands, read again so a board that was refused on the first
+       attempt is drawn properly, and a waiting account says so */
+    document.addEventListener("mnu:approval", function () {
+      /* only when the answer actually changed: an approved account must not lose
+         its numbers for a moment just because the profile arrived */
+      if (approved() === S.appr) return;
+      S.appr = approved();
+      S.uid = null; onAuth();
     });
     document.addEventListener("visibilitychange", function () {
       if (document.visibilityState === "visible") { markInput(); }
@@ -413,7 +437,7 @@
       '<span class="xp-row-lvl"><span class="xp-lvl-t">' + t("LEVEL", "\u0627\u0644\u0645\u0633\u062a\u0648\u0649") + "</span> " + lvlHTML(lv) + "</span>" +
       '<span class="xp-row-bar"><i data-xp-bar style="width:' + pct + '%"></i></span>' +
       '<span class="xp-row-xp"><b data-xp-xp>' + numHTML(xp) + '</b><span class="xp-xpu">XP</span></span>' +
-      '<span class="xp-hint xp-row-left" data-xp-hint>' + esc(signed ? t(num(xp) + " / " + num(levelNext(xp)) + " XP \u00b7 " + num(left) + " to level " + (lv + 1), num(xp) + " \u0645\u0646 " + num(levelNext(xp)) + " XP \u00b7 \u0628\u0627\u0642\u064a " + num(left) + " \u0644\u0644\u0645\u0633\u062a\u0648\u0649 " + num(lv + 1)) : t("Saved on this device", "\u0645\u062d\u0641\u0648\u0638 \u0639\u0644\u0649 \u0627\u0644\u062c\u0647\u0627\u0632 \u062f\u0647")) + "</span>" +
+      '<span class="xp-hint xp-row-left" data-xp-hint>' + esc(S.waiting ? t("Waiting for approval", "\u0645\u0633\u062a\u0646\u064a \u0645\u0648\u0627\u0641\u0642\u0629") : signed ? t(num(xp) + " / " + num(levelNext(xp)) + " XP \u00b7 " + num(left) + " to level " + (lv + 1), num(xp) + " \u0645\u0646 " + num(levelNext(xp)) + " XP \u00b7 \u0628\u0627\u0642\u064a " + num(left) + " \u0644\u0644\u0645\u0633\u062a\u0648\u0649 " + num(lv + 1)) : t("Saved on this device", "\u0645\u062d\u0641\u0648\u0638 \u0639\u0644\u0649 \u0627\u0644\u062c\u0647\u0627\u0632 \u062f\u0647")) + "</span>" +
       '<button class="xp-row-link" data-go="board" aria-label="' + esc(t("Progress board", "\u0644\u0648\u062d\u0629 \u0627\u0644\u062a\u0642\u062f\u0645")) + '" title="' + esc(t("Progress board", "\u0644\u0648\u062d\u0629 \u0627\u0644\u062a\u0642\u062f\u0645")) + '"><svg class="arw" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><polyline points="12 5 19 12 12 19"/></svg></button>' +
       "</div>";
   };
@@ -456,25 +480,28 @@
 
   window.MNU_XP_VIEW = function () {
     var signed = !!S.uid;
-    var rows = signed && !(S.loading && !S.board) ? boardRows() : "";
+    var rows = signed && !S.waiting && !(S.loading && !S.board) ? boardRows() : "";
     var body = !signed
       ? '<div class="card xp-empty">' + esc(t("Sign in to see the board and start collecting XP.", "\u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644\u0643 \u0639\u0634\u0627\u0646 \u062a\u0634\u0648\u0641 \u0627\u0644\u0644\u0648\u062d\u0629 \u0648\u062a\u0628\u062f\u0623 \u062a\u062c\u0645\u0639 \u0646\u0642\u0627\u0637.")) +
           '<button type="button" class="btn btn-primary btn-sm xp-signin" onclick="if(window.MNUAUTH)window.MNUAUTH.open()">' + esc(t("Sign in", "\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644")) + "</button></div>"
-      : (S.loading && !S.board
+      : (S.waiting
+        ? '<div class="card xp-empty xp-pending">' + esc(t("Your account is waiting for approval. What you study on this device is kept, and it moves to your account as soon as it is approved.", "\u062d\u0633\u0627\u0628\u0643 \u0645\u0633\u062a\u0646\u064a \u0645\u0648\u0627\u0641\u0642\u0629. \u0627\u0644\u0644\u064a \u0628\u062a\u0630\u0627\u0643\u0631\u0647 \u0639\u0644\u0649 \u0627\u0644\u062c\u0647\u0627\u0632 \u062f\u0647 \u0645\u062d\u0641\u0648\u0638\u060c \u0648\u0647\u064a\u062a\u0631\u0641\u0639 \u0639\u0644\u0649 \u062d\u0633\u0627\u0628\u0643 \u0623\u0648\u0644 \u0645\u0627 \u064a\u062a\u0648\u0627\u0641\u0642 \u0639\u0644\u064a\u0647.")) + "</div>"
+        : S.loading && !S.board
         ? '<div class="lb-list" data-lb>' + skeleton() + "</div>"
         : (rows
           ? '<div class="lb-list" data-lb>' + rows + "</div>"
           : '<div class="card xp-empty">' + esc(t("No XP on the board yet.", "\u0644\u0633\u0651\u0647 \u0645\u062d\u062f\u0634 \u062c\u0645\u0639 \u0646\u0642\u0627\u0637.")) + "</div>"));
     return '<h1 class="h">' + esc(t("Your progress", "\u062a\u0642\u062f\u0645\u0643")) + "</h1>" +
       '<p class="sub">' + esc(t("Sorted by level, then XP. Only the name you saved shows.", "\u0627\u0644\u062a\u0631\u062a\u064a\u0628 \u0628\u0627\u0644\u0645\u0633\u062a\u0648\u0649 \u062b\u0645 \u0627\u0644\u0646\u0642\u0627\u0637. \u0628\u064a\u0638\u0647\u0631 \u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0644\u064a \u062d\u0641\u0638\u062a\u0647 \u0628\u0633.")) + "</p>" +
-      (signed ? cardHTML({ board: true }) : "") +
+      (signed && !S.waiting ? cardHTML({ board: true }) : "") +
       /* the labels belong to the page, not to the data: drawn with the view so a
          fresh visit never shows a list of numbers with nothing saying what they are */
-      (signed
+      (signed && !S.waiting
         ? '<div class="lb-head"><span class="lb-rank">' + esc(t("#", "\u0631\u0642\u0645")) + '</span><span class="lb-name">' + esc(t("Student", "\u0627\u0644\u0637\u0627\u0644\u0628")) + '</span><span class="lb-lvl">' + esc(t("LVL", "\u0627\u0644\u0645\u0633\u062a\u0648\u0649")) + '</span><span class="lb-xp">' + esc(t("XP", "\u0627\u0644\u0646\u0642\u0627\u0637")) + '</span></div>'
         : "") +
       body +
-      '<div class="xp-note">' + esc(t("XP comes from the time you actually study on the hub, every file you tick, and every model you finish.", "\u0627\u0644\u0646\u0642\u0627\u0637 \u0628\u062a\u0632\u064a\u062f \u0645\u0639 \u0627\u0644\u0648\u0642\u062a \u0627\u0644\u0644\u064a \u0628\u062a\u0630\u0627\u0643\u0631 \u0641\u064a\u0647 \u0639\u0644\u0649 \u0627\u0644\u0645\u0631\u0643\u0632\u060c \u0648\u0643\u0644 \u0645\u0644\u0641 \u0628\u062a\u0639\u0644\u0651\u0645\u0647\u060c \u0648\u0643\u0644 \u0645\u0648\u062f\u064a\u0644 \u0628\u062a\u062e\u0644\u0651\u0635\u0647.")) + "</div>";
+      '<div class="xp-note">' + esc(t("XP comes from the time you actually study on the hub, every file you tick, and every model you finish.", "\u0627\u0644\u0646\u0642\u0627\u0637 \u0628\u062a\u0632\u064a\u062f \u0645\u0639 \u0627\u0644\u0648\u0642\u062a \u0627\u0644\u0644\u064a \u0628\u062a\u0630\u0627\u0643\u0631 \u0641\u064a\u0647 \u0639\u0644\u0649 \u0627\u0644\u0645\u0631\u0643\u0632\u060c \u0648\u0643\u0644 \u0645\u0644\u0641 \u0628\u062a\u0639\u0644\u0651\u0645\u0647\u060c \u0648\u0643\u0644 \u0645\u0648\u062f\u064a\u0644 \u0628\u062a\u062e\u0644\u0651\u0635\u0647.")) +
+        " " + esc(t("The board is indicative: each number is counted in the student's own browser, so treat it as a rough ranking, not a score.", "\u0627\u0644\u0644\u0648\u062d\u0629 \u062a\u0642\u062f\u064a\u0631\u064a\u0629: \u0643\u0644 \u0631\u0642\u0645 \u0628\u064a\u062a\u062d\u0633\u0628 \u0641\u064a \u0645\u062a\u0635\u0641\u062d \u0627\u0644\u0637\u0627\u0644\u0628 \u0646\u0641\u0633\u0647\u060c \u0641\u062e\u062f\u0647\u0627 \u0643\u062a\u0631\u062a\u064a\u0628 \u062a\u0642\u0631\u064a\u0628\u064a \u0645\u0634 \u0643\u0646\u062a\u064a\u062c\u0629.")) + "</div>";
   };
 
   function skeleton() {
@@ -486,6 +513,7 @@
   /* ---------- board data ---------- */
   function loadBoard(force) {
     if (!S.uid || !S.db || !S.fs) return;
+    if (S.waiting || !approved()) return;
     if (!force && S.board && Date.now() - S.boardAt < 60000) return;
     if (S.loading) return;
     S.loading = true;
