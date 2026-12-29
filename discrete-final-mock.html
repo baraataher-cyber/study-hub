@@ -130,6 +130,7 @@ p:last-child{margin-bottom:0}
   background:var(--surface);border-radius:10px;padding:10px 12px;margin-top:8px;cursor:pointer;color:var(--ink);
   font-size:14px;line-height:22px;transition:border-color .15s,background .15s}
 .opt:hover{border-color:var(--accent)}
+.opt,.bub{touch-action:manipulation}
 .opt .k{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;
   place-items:center;font-size:11.5px;font-weight:700;color:var(--ink2);margin-top:1px}
 .opt[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
@@ -164,7 +165,8 @@ p:last-child{margin-bottom:0}
 .brow.ok .bub[aria-pressed="true"]{background:var(--good);border-color:var(--good);color:#fff}
 .brow.no .bub[aria-pressed="true"]{background:var(--bad);border-color:var(--bad);color:#fff}
 .sheet-f{padding:10px 14px;border-top:1px solid var(--line-soft);display:flex;align-items:center;justify-content:space-between;gap:8px}
-.pill{font-size:12px;font-weight:650;color:var(--ink2);background:var(--inset);border-radius:99px;padding:4px 10px}
+.pill{font-size:12px;font-weight:650;color:var(--ink2);background:var(--inset);border-radius:99px;padding:4px 10px;font-variant-numeric:tabular-nums}
+.sheetbtn{font-variant-numeric:tabular-nums}
 .sheetbtn{display:none}
 
 /* ---------- essay ---------- */
@@ -416,12 +418,20 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const LET = ['A', 'B', 'C', 'D'];
+const calm = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 const KEY = 'ds-final-mock-v1';
 const P1 = 30 * 60, P2 = 90 * 60, MARK = 0.9;
 
 /* ---------- state ---------- */
-let S = { stage: 'brief', answers: Array(40).fill(null), p1Left: P1, p2Left: P2, submitted: false, started: 0 };
+/* p1End and p2End are absolute times, not a countdown. A countdown saved as a number
+   is only as fresh as its last write, so a reload handed back the whole part; an end
+   time is true whenever it is read, even after the tab was closed or the phone slept. */
+let S = { stage: 'brief', answers: Array(40).fill(null), p1Left: P1, p2Left: P2, p1End: 0, p2End: 0, submitted: false, started: 0 };
 try { const raw = localStorage.getItem(KEY); if (raw) { const o = JSON.parse(raw); if (o && Array.isArray(o.answers) && o.answers.length === 40) S = Object.assign(S, o); } } catch (e) { }
+/* an attempt saved before the end times existed: the countdown it holds is the best
+   remaining figure there is, so it becomes an end time now and keeps counting */
+if (S.stage === 'p1' && !S.p1End && S.p1Left < P1) S.p1End = Date.now() + S.p1Left * 1000;
+if (S.stage === 'p2' && !S.p2End && S.p2Left < P2) S.p2End = Date.now() + S.p2Left * 1000;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
 
 /* ---------- theme + language ---------- */
@@ -505,15 +515,20 @@ function rowHtml(i) {
     ${LET.map((l, k) => `<button class="bub" type="button" data-q="${i}" data-k="${k}" aria-pressed="${a === k}" aria-label="Question ${i + 1} ${l}">${l}</button>`).join('')}
   </div>`;
 }
-function renderSheets() {
-  const html = DATA.mcqs.map((_, i) => rowHtml(i)).join('');
-  ['#sheetBody', '#sheetBody2'].forEach(sel => { const el = $(sel); if (el) el.innerHTML = html; });
-  bindSheet();
+/* the counters are their own small pass, so a tap can update them without rebuilding
+   the sheet under the finger */
+function paintCounts() {
   const done = S.answers.filter(a => a !== null).length;
   const marks = (S.answers.filter((a, i) => a !== null && a === DATA.mcqs[i].ans).length * MARK).toFixed(1);
   ['#sheetPill', '#sheetPill2'].forEach(sel => { const el = $(sel); if (el) el.textContent = done + ' / 40'; });
   const c = $('#sheetCount'); if (c) c.textContent = done + '/40';
   const m = $('#sheetMarks'); if (m) m.textContent = S.submitted ? marks + ' / 36' : '0.0 / 36';
+}
+function renderSheets() {
+  const html = DATA.mcqs.map((_, i) => rowHtml(i)).join('');
+  ['#sheetBody', '#sheetBody2'].forEach(sel => { const el = $(sel); if (el) el.innerHTML = html; });
+  bindSheet();
+  paintCounts();
 }
 function bindSheet() {
   $$('.bub').forEach(b => b.addEventListener('click', () => pick(+b.dataset.q, +b.dataset.k, true)));
@@ -521,28 +536,42 @@ function bindSheet() {
     const go = () => {
       if (S.stage !== 'p2') return;
       const q = document.getElementById('q-' + (+n.dataset.jump + 1));
-      if (q) q.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (q) q.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'center' });
       const dlg = $('#sheetDlg'); if (dlg.open) dlg.close();
     };
     n.addEventListener('click', go);
     n.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
 }
+/* An answer is marked in place: the option he touched, its four bubbles in the sheets,
+   and the counters. Rebuilding the sheets on every tap replaced nodes under the finger
+   and could move the page under it, so the page is held still across the update too:
+   the answer area stays exactly where he tapped it. */
 function pick(qi, k, fromSheet) {
   if (S.submitted || S.stage !== 'p2') return;
+  const y = window.scrollY, x = window.scrollX;
   S.answers[qi] = S.answers[qi] === k ? null : k;
   save();
+  const a = S.answers[qi];
   const card = document.getElementById('q-' + (qi + 1));
-  card.querySelectorAll('.opt').forEach(o => o.setAttribute('aria-pressed', String(+o.dataset.k === S.answers[qi])));
-  renderSheets();
+  if (card) card.querySelectorAll('.opt').forEach(o => o.setAttribute('aria-pressed', String(+o.dataset.k === a)));
+  ['#sheetBody', '#sheetBody2'].forEach(sel => {
+    const row = $(sel + ' .brow[data-row="' + qi + '"]');
+    if (row) row.querySelectorAll('.bub').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.k === a)));
+  });
+  paintCounts();
+  /* a layout shift, not a scroll he started: only a small move is corrected */
+  const hold = () => { const dy = window.scrollY - y; if (dy && Math.abs(dy) < 120) window.scrollTo(x, y); };
+  hold();
+  requestAnimationFrame(hold);
 }
 
 /* ---------- timers ---------- */
 let tick = null, deadline = 0;
 function fmt(s) { s = Math.max(0, Math.round(s)); const m = Math.floor(s / 60), r = s % 60; return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0'); }
-function startTimer(seconds) {
+function startTimer(endMs) {
   clearInterval(tick);
-  deadline = Date.now() + seconds * 1000;
+  deadline = endMs;
   const paint = () => {
     const left = (deadline - Date.now()) / 1000;
     const el = $('#timer'), v = $('#timerVal');
@@ -569,32 +598,34 @@ function showStage(st) {
   $('#part2').classList.toggle('hide', st !== 'p2');
   $('#results').classList.toggle('hide', st !== 'done');
   if (st === 'p1') {
+    if (!S.p1End) { S.p1End = Date.now() + P1 * 1000; save(); }
     $('#hudTitle').textContent = 'Part 1 · Essay';
     $('#hudSub').textContent = '2 questions · 24 marks · 30 minutes';
     $('#timerLbl').textContent = 'Left';
-    startTimer(S.p1Left);
+    startTimer(S.p1End);
   }
   if (st === 'p2') {
+    if (!S.p2End) { S.p2End = Date.now() + P2 * 1000; save(); }
     $('#hudTitle').textContent = 'Part 2 · MCQ';
     $('#hudSub').textContent = '40 questions · 0.9 each · 36 marks · 90 minutes';
     $('#timerLbl').textContent = 'Left';
-    startTimer(S.p2Left);
+    startTimer(S.p2End);
   }
   if (st === 'brief' || st === 'done') { clearInterval(tick); }
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' });
 }
-$('#startBtn').addEventListener('click', () => { S.p1Left = P1; save(); showStage('p1'); });
+$('#startBtn').addEventListener('click', () => { S.p1End = Date.now() + P1 * 1000; S.p2End = 0; S.p1Left = P1; S.p2Left = P2; save(); showStage('p1'); });
 $('#resumeBtn').addEventListener('click', () => showStage(S.stage === 'brief' ? 'p1' : S.stage));
 $('#toPart2').addEventListener('click', () => showStage('p2'));
 $('#backBrief').addEventListener('click', () => showStage('brief'));
 $('#againBtn').addEventListener('click', () => {
-  S = { stage: 'brief', answers: Array(40).fill(null), p1Left: P1, p2Left: P2, submitted: false, started: 0 };
+  S = { stage: 'brief', answers: Array(40).fill(null), p1Left: P1, p2Left: P2, p1End: 0, p2End: 0, submitted: false, started: 0 };
   save(); renderMcq(); showStage('brief');
 });
 $('#resetBtn').addEventListener('click', () => {
   if (!confirm('Clear the saved attempt on this device?')) return;
   localStorage.removeItem(KEY);
-  S = { stage: 'brief', answers: Array(40).fill(null), p1Left: P1, p2Left: P2, submitted: false, started: 0 };
+  S = { stage: 'brief', answers: Array(40).fill(null), p1Left: P1, p2Left: P2, p1End: 0, p2End: 0, submitted: false, started: 0 };
   renderMcq(); showStage('brief');
 });
 
