@@ -848,7 +848,7 @@ main.wrap,.wrap{max-width:896px!important;margin:0 auto!important;padding-left:1
 .qhero h1 .ar::after,.qhero h1 .ar::before{content:none!important}
 
 </head>
-<link rel="stylesheet" href="../hub-study.css?v=35">
+<link rel="stylesheet" href="../hub-study.css?v=36">
 <style>
 /* the hub sheet loads after this page's own tokens and repaints the page cream in
    dark mode, which left cream behind dark cards. These win by coming last. */
@@ -14441,6 +14441,11 @@ function card(q, opt={}){
         if(z.ok){ x.classList.add("ok"); showWhy(x, true); } else if(x!==picked) x.classList.add("dim"); });
       if(!o.ok){ picked.classList.add("no"); showWhy(picked, true); }
       showFb(o.ok?"ok":"no", o.ok?"صح ✓":"غلط ✗ · الصح باللون الأخضر، والحل تحت");
+      const rightK = (q.options.find(z=>z.ok)||{}).k || "";
+      const say = o.ok
+        ? "صح. بص على السبب كمان، هتحتاج نفس الفكرة في أسئلة تانية."
+        : `الإجابة ${rightK}، مش ${o.k}. ركّز في الفرق بينهم؛ ده أساس السؤال. الحل تحت.`;
+      fb.insertAdjacentHTML("beforeend", `<p class="mnu-say">${esc(say)}</p>`);
       document.dispatchEvent(new CustomEvent("mnu:face",{detail:{state:o.ok?"pleased":"corrective"}}));
       if(q.options.some(z=>!z.ok && z!==o && z.why)) $(".others", el).hidden = false;
       if(!exam) mark(q.id, o.ok);
@@ -14915,7 +14920,7 @@ function startExam(ex){
       main.querySelectorAll(".exit").forEach(d=>{ const vis = exVisible(ex.items[+d.dataset.it]); d.hidden = !vis; d.classList.toggle("off", !vis); }); return; }
     if(b.id==="quit" || b.id==="quit2"){ clearInterval(timerId); viewMock(); return; }
     if(b.id==="submit"){
-      clearInterval(timerId); let ok = 0, bad = 0, blank = 0, self = 0;
+      clearInterval(timerId); let ok = 0, bad = 0, blank = 0, self = 0; const wrongCh = [];
       main.querySelectorAll(".exit:not([hidden])").forEach(d=>{
         const box = $(".exq", d);
         if(!box){ const r = $(".exr", d); if(r) r.hidden = false; return; }
@@ -14923,17 +14928,28 @@ function startExam(ex){
           if(q.options){ if(!c.el.querySelector(".opt.picked")){ blank++; c.reveal(); return; } const r = c.grade(); if(r) ok++; else bad++; mark(id, r); return; }
           if(q.tt || q.items){ const touched = c.el.querySelector(".tfrow .opt.picked") || [...c.el.querySelectorAll("[data-cell]")].some(x=>x.textContent) || [...c.el.querySelectorAll("input,textarea")].some(x=>x.value.trim());
             if(!touched){ blank++; c.reveal(); return; } }
-          const r = c.grade(); if(r===null) self++; else if(r) ok++; else bad++; });
+          const r = c.grade(); if(r===null) self++; else if(r) ok++; else { bad++; wrongCh.push(q.ch||1); } });
       });
       const tm = $("#timer"), auto = ok+bad+blank;
       $("#subrow").innerHTML = `<button type="button" class="btn pri" id="quit2">رجوع للامتحانات</button>`;
-      $("#result").innerHTML = `<div class="card" style="text-align:center"><p class="lbl">النتيجة</p><div style="display:inline-flex;align-items:center;justify-content:center;gap:16px;margin:0 0 8px"><span class="mnu-face-slot" data-mnu-face="reaction" aria-hidden="true"></span>${auto?`<div class="score" dir="ltr" style="width:auto;color:${ok>=auto*.8?"var(--ok)":ok>=auto*.5?"var(--gold)":"var(--bad)"}">${ok} / ${auto}</div>`:""}</div>${auto?`<p class="muted">اللي بيتصحح لوحده: ✓ ${ok} صح · ✗ ${bad} غلط${blank?` · ${blank} سبتهم فاضيين`:""}</p>`:""}
+      $("#result").innerHTML = `<div class="card" style="text-align:center"><p class="lbl">النتيجة</p><div style="display:inline-flex;align-items:center;justify-content:center;gap:16px;margin:0 0 8px"><span class="mnu-face-slot" data-mnu-face="reaction" aria-hidden="true"></span>${auto?`<div class="score" dir="ltr" style="width:auto;color:${ok>=auto*.8?"var(--ok)":ok>=auto*.5?"var(--gold)":"var(--bad)"}">${ok} / ${auto}</div>`:""}</div><p class="mnu-say" data-mnu-face-line hidden></p>${auto?`<p class="muted">اللي بيتصحح لوحده: ✓ ${ok} صح · ✗ ${bad} غلط${blank?` · ${blank} سبتهم فاضيين`:""}</p>`:""}
         <p class="muted" style="margin:0">${self?`فيه ${self} سؤال بيتكتب: افتح حل كل واحد تحت، قارن بورقتك، ودوس ✓ أو ✗. `:""}الوقت ${tm.textContent}${ex.time?` من ${esc(ex.time)}`:""}. اللي غلطت فيه بيروح «أخطائي».</p></div>`;
       isolateLatin($("#result")); tm.hidden = true; scrollTo({top:0, behavior:"smooth"});
       requestAnimationFrame(()=>{ const rr = $("#result [data-mnu-face]"); if(rr) rr.removeAttribute("hidden");
-        document.dispatchEvent(new CustomEvent("mnu:face",{detail:{state: auto && ok>=auto*0.8 ? "celebrating" : auto && ok>=auto*0.4 ? "pleased" : "corrective"}})); });
+        const pct = auto ? Math.round(ok/auto*100) : 0;
+        const perfect = pct===100 && !self;
+        const st = perfect ? "celebrating" : pct>=80 ? "pleased" : pct>=50 ? "neutral" : "corrective";
+        const say = perfect ? "خلصتها كلها صح. مفيش حاجة محتاجة مراجعة في الورقة دي."
+          : pct>=80 ? "خلّصت الورقة. راجع السؤالين اللي غلطوا وكمّل."
+          : pct>=50 ? "الورقة خلصت. راجع الغلطات قبل ما تدخل على اللي بعدها."
+          : `النتيجة دي محتاجة مراجعة للفصل. ابدأ بـ ${chapWorst(wrongCh)} وبعدها ارجع للورقة.`;
+        document.dispatchEvent(new CustomEvent("mnu:face",{detail:{state:st, text:say}})); });
     }
   };
+}
+function chapWorst(list){
+  const c = {1:0, 2:0}; (list||[]).forEach(ch=>{ if(c[ch]!=null) c[ch]++; });
+  return c[2] > c[1] ? "الفصل التاني" : "الفصل الأول";
 }
 function viewMock(){
   $("#bSide").hidden = true;
@@ -14976,16 +14992,22 @@ function startPaper(qs, title){
   timerId = setInterval(()=>{ const t = $("#timer"); if(!t){ clearInterval(timerId); return; } const s = Math.floor((Date.now()-t0)/1000);
     t.textContent = `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`; }, 1000);
   $("#submit").onclick = ()=>{
-    clearInterval(timerId); let ok = 0, blank = 0;
+    clearInterval(timerId); let ok = 0, blank = 0; const wrongCh = [];
     qs.forEach(q=>{ const c = live.get(q.id), was = c.el.querySelector(".opt.picked"); const r = was ? c.grade() : null;
-      if(r===null) blank++; else { if(r) ok++; if(q.options) mark(q.id, r); } c.reveal(); });
+      if(r===null) blank++; else { if(r) ok++; else wrongCh.push(q.ch||1); if(q.options) mark(q.id, r); } c.reveal(); });
     $("#subrow").innerHTML = `<button type="button" class="btn pri" id="again">امتحان جديد</button><button type="button" class="btn" id="quit2">رجوع</button>`;
     $("#again").onclick = ()=>{ VIEW==="mist" ? viewMist() : viewMock(); }; $("#quit2").onclick = $("#again").onclick;
     const tm = $("#timer"), wrongN = qs.length - ok - blank;
-    $("#result").innerHTML = `<div class="card" style="text-align:center"><p class="lbl">النتيجة</p><div style="display:inline-flex;align-items:center;justify-content:center;gap:16px;margin:0 0 8px"><span class="mnu-face-slot" data-mnu-face="reaction" aria-hidden="true"></span><div class="score" dir="ltr" style="width:auto;color:${ok>=8?"var(--ok)":ok>=5?"var(--gold)":"var(--bad)"}">${ok} / ${qs.length}</div></div><p class="muted">✓ ${ok} صح · ✗ ${wrongN} غلط${blank?` · ${blank} سبتهم فاضيين`:""} · الوقت ${tm.textContent}</p><p class="muted" style="margin:0">تحت: كل سؤال بإجابتك والإجابة الصح والحل. اللي غلطت فيه اتضاف لـ «أخطائي».</p></div>`;
+    $("#result").innerHTML = `<div class="card" style="text-align:center"><p class="lbl">النتيجة</p><div style="display:inline-flex;align-items:center;justify-content:center;gap:16px;margin:0 0 8px"><span class="mnu-face-slot" data-mnu-face="reaction" aria-hidden="true"></span><div class="score" dir="ltr" style="width:auto;color:${ok>=8?"var(--ok)":ok>=5?"var(--gold)":"var(--bad)"}">${ok} / ${qs.length}</div></div><p class="mnu-say" data-mnu-face-line hidden></p><p class="muted">✓ ${ok} صح · ✗ ${wrongN} غلط${blank?` · ${blank} سبتهم فاضيين`:""} · الوقت ${tm.textContent}</p><p class="muted" style="margin:0">تحت: كل سؤال بإجابتك والإجابة الصح والحل. اللي غلطت فيه اتضاف لـ «أخطائي».</p></div>`;
     tm.hidden = true; scrollTo({top:0, behavior:"smooth"});
     requestAnimationFrame(()=>{ const rr = $("#result [data-mnu-face]"); if(rr) rr.removeAttribute("hidden");
-      document.dispatchEvent(new CustomEvent("mnu:face",{detail:{state: ok>=qs.length*0.8 ? "celebrating" : ok>=qs.length*0.5 ? "pleased" : "corrective"}})); });
+      const pct = Math.round(ok/qs.length*100);
+      const st = pct===100 ? "celebrating" : pct>=80 ? "pleased" : pct>=50 ? "neutral" : "corrective";
+      const say = pct===100 ? "خلصتها كلها صح. مفيش حاجة محتاجة مراجعة في الورقة دي."
+        : pct>=80 ? "خلّصت الورقة. راجع السؤالين اللي غلطوا وكمّل."
+        : pct>=50 ? "الورقة خلصت. راجع الغلطات قبل ما تدخل على اللي بعدها."
+        : `النتيجة دي محتاجة مراجعة للفصل. ابدأ بـ ${chapWorst(wrongCh)} وبعدها ارجع للورقة.`;
+      document.dispatchEvent(new CustomEvent("mnu:face",{detail:{state:st, text:say}})); });
   };
   $("#quit").onclick = ()=>{ clearInterval(timerId); VIEW==="mist" ? viewMist() : viewMock(); };
 }
@@ -15515,7 +15537,7 @@ window.__dsq = {QS, RULESDB, verify, store:()=>store};
 </script>
 <script src="../../notice.js?v=4" defer></script>
 <script src="/study-hub/visit.js?v=1" defer></script>
-<script src="../../theme.js?v=19"></script>
+<script src="../../theme.js?v=20"></script>
 
 
 

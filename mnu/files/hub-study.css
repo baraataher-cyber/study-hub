@@ -371,4 +371,6 @@ ul.chk li.chk-live:focus-visible{outline:2px solid var(--green);outline-offset:2
 .mnu-face-lg{width:72px;height:72px}
 .mnu-resrow{display:inline-flex;align-items:center;justify-content:center;gap:16px;margin:0 0 8px}
 .mnu-resrow .score{width:auto!important}
+.mnu-say{margin:0;font-size:15px;line-height:1.6;color:inherit;max-width:52ch}
+.mnu-say[hidden]{display:none}
 @media (max-width:520px){[data-mnu-face="reaction"],.mnu-face-lg{width:64px;height:64px}}

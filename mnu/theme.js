@@ -249,11 +249,26 @@
       el.innerHTML = faceHTML(state, big);
       el.hidden = false;
     });
+    paintLines();
   }
   function mountFaces() { paintFaces(); }
-  function setFace(state) { if (FACES[state]) { faceState = state; paintFaces(); } }
-  document.addEventListener("mnu:face", function (e) { if (e && e.detail && e.detail.state) setFace(e.detail.state); }, false);
+  var faceLine = "";
+  function setFace(state, text) {
+    if (FACES[state]) faceState = state;
+    if (typeof text === "string") faceLine = text;
+    paintFaces();
+  }
+  function paintLines() {
+    var slots = document.querySelectorAll("[data-mnu-face-line]");
+    for (var i = 0; i < slots.length; i++) slots[i].textContent = faceLine;
+    for (var j = 0; j < slots.length; j++) slots[j].hidden = !faceLine;
+  }
+  document.addEventListener("mnu:face", function (e) {
+    var d = e && e.detail;
+    if (!d) return;
+    if (d.state || typeof d.text === "string") setFace(d.state || faceState, d.text);
+  }, false);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountFaces); else mountFaces();
-  window.MNU_FACE = { set: setFace, mount: mountFaces, states: Object.keys(FACES) };
+  window.MNU_FACE = { set: setFace, mount: mountFaces, states: Object.keys(FACES), say: function (st, txt) { setFace(st, txt); } };
   window.MNU_THEME = { flip: flip, flipLayer: flipLayer, watch: watch, origin: origin };
 })();
