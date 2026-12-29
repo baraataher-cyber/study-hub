@@ -290,7 +290,7 @@
       'font-family:"Alexandria","Segoe UI",Tahoma,sans-serif;color:var(--ink,#1b1b1b)}',
       '[data-theme="dark"] #mnuChrome{background:#141812;border-bottom-color:rgba(255,255,255,.14);color:#EDE8DE}',
       '#mnuChrome .mnu-chrome-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 16px;max-width:1100px;margin:0 auto}',
-      '#mnuChrome .mnu-chrome-brand{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:inherit;text-decoration:none}',
+      '#mnuChrome .mnu-chrome-brand{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;color:inherit;text-decoration:none}',
       '#mnuChrome .mnu-chrome-name{font-weight:700;font-size:18px;line-height:1}',
       '#mnuChrome .mnu-chrome-tools{display:flex;align-items:center;gap:8px}',
       '#mnuChrome .mnu-chrome-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;',
