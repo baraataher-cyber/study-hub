@@ -512,16 +512,16 @@
       await Promise.race([write, new Promise((_, rej) => setTimeout(() => rej(new Error('clipboard timeout')), 1200))]);
       ok = true;
     } catch (e) {}
-    if (!ok) {
-      try {
-        const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-        const a = document.createElement('a'); a.href = url; a.download = 'students.csv';
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 4000);
-        ok = true;
-      } catch (e2) {}
-    }
-    notice(ok ? 'اتنسخت قائمة الطلاب الظاهرة دلوقتي.' : 'ما قدرناش ننسخ القائمة. جرّب تاني.', !ok);
+    /* the page answers before the file is handed over: a download can hold the page
+       while the browser writes it, and a button that says nothing looks broken */
+    if (ok) { notice('اتنسخت قائمة الطلاب الظاهرة دلوقتي.'); return; }
+    notice('بننزّل القائمة كملف.');
+    try {
+      const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+      const a = document.createElement('a'); a.href = url; a.download = 'students.csv';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    } catch (e2) { notice('ما قدرناش ننسخ القائمة. جرّب تاني.', true); }
   };
   el('all').onclick = () => { filter = 'all'; render(); };
   el('latest').onclick = () => { filter = 'latest'; render(); };
