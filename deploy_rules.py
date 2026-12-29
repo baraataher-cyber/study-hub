@@ -17,9 +17,11 @@ import urllib.request
 
 PROJECT = "study-hub-batch"
 RELEASE = "cloud.firestore"
+# raw.githubusercontent keeps serving the previous commit for a few minutes, so the
+# rules are read through the contents API, which has no such cache.
 SRC = os.environ.get(
     "RULES_URL",
-    "https://raw.githubusercontent.com/baraataher-cyber/study-hub/main/firestore.rules",
+    "https://api.github.com/repos/baraataher-cyber/study-hub/contents/firestore.rules",
 )
 
 
@@ -38,7 +40,8 @@ def call(url, body, method=None):
 
 
 def main():
-    content = urllib.request.urlopen(SRC + "?v=" + str(os.getpid())).read().decode("utf-8")
+    req = urllib.request.Request(SRC, headers={"Accept": "application/vnd.github.raw"})
+    content = urllib.request.urlopen(req).read().decode("utf-8")
     print("source", SRC, len(content), "chars")
     ruleset = call(
         "https://firebaserules.googleapis.com/v1/projects/%s/rulesets" % PROJECT,
