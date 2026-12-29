@@ -2702,6 +2702,26 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
 
   function go(route) { closePhoneMenu(); if (st.chatOpen) st.chatOpen = false; st.route = route; if (route.indexOf("subject/") === 0) st.lastSubject = route.split("/")[1]; save(); if (location.hash !== "#/" + route) location.hash = "#/" + route; else render(); }
 
+  /* ---- the way back out of a file ----
+     Every card that opens a study page in a new tab tells that page which screen
+     opened it, so the page's back control lands on that exact screen instead of the
+     hub's front page. One handler covers every card on every screen, including the
+     ones added later, and it leaves PDFs, external links and the hub's own pages
+     alone. */
+  var FROM_SKIP = /(?:^|\/)(index|owner|signin|404|text)\.html$/i;
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    var raw = a.getAttribute("href") || "";
+    if (!/\.html(?:[?#]|$)/i.test(raw)) return;
+    if (/^[a-z]+:/i.test(raw) || raw.slice(0, 2) === "//") {
+      try { if (new URL(raw, location.href).origin !== location.origin) return; } catch (x) { return; }
+    }
+    if (FROM_SKIP.test(raw.split(/[?#]/)[0])) return;
+    if (/[?&]from=/.test(raw)) return;
+    a.setAttribute("href", raw + (raw.indexOf("?") >= 0 ? "&" : "?") + "from=" + encodeURIComponent(st.route));
+  }, true);
+
   function reduceMotion() { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
   var undoTick = null, undoTimer = null, nxCounted = false;
   /* the exam card's number counts to its value once per visit, off under reduced motion */
@@ -3060,6 +3080,9 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
   if (qp.get("tab") === "final" || qp.get("tab") === "practical") st.tab = qp.get("tab");
   applyTheme(); applyLang();
   st.route = routeFromHash();
+  /* the first screen needs its own history entry, or the back arrow out of the
+     screen he walked into lands nowhere and the hub looks like it reloaded */
+  try { if (!location.hash) history.replaceState(history.state, "", "#/" + st.route); } catch (e) {}
   render();
   /* the schedule is built while the student is reading the home page, not when he
      taps into it */

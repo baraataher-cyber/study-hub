@@ -88,27 +88,70 @@
     }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
   }
   /* ---- the way back into the screen you came from ----
-     A study page opens in a new tab, so the browser's back arrow has nothing to go
-     back to: the tab was born on that page. The hub adds ?from=<route> when it opens
-     one, and every standalone page carries a back link - this points that link at
-     the exact screen instead of the hub's front page. */
+     A study page opens in a new tab, so the browser's own back arrow has nothing to
+     go back to: the tab was born on that page. The hub adds ?from=<route> when it
+     opens one. The back control then works in three steps: step back one if this tab
+     really has history behind it, else go to the screen named in ?from=, else to the
+     subject the page belongs to, and only then to the hub's front page. */
+  function subjectOf() {
+    var m = /\/files\/([a-z0-9_-]+)\//i.exec(location.pathname || "");
+    return m ? m[1] : "";
+  }
+  function backTarget() {
+    var from = "";
+    try { from = new URLSearchParams(location.search || "").get("from") || ""; } catch (e) {}
+    if (from && /^[a-z0-9\/_-]+$/i.test(from)) return "../../index.html#/" + from;
+    var sid = subjectOf();
+    if (sid) return "../../index.html#/subject/" + sid;
+    return "../../index.html";
+  }
+  var BACK_SEL = "a.back, a.hubback, a.hub, a.hubbar-back, a.brand[href*='index.html'], " +
+    ".top a[href*='index.html'], .hubtop a[href*='index.html'], header a[href*='index.html']";
+  function chip(href) {
+    if (document.getElementById("mnuBackChip")) return;
+    var st = document.createElement("style");
+    st.textContent = "#mnuBackChip{position:fixed;bottom:16px;inset-inline-start:16px;z-index:2147483000;" +
+      "display:grid;place-items:center;width:44px;height:44px;border-radius:50%;" +
+      "background:#3B5B4B;color:#fff;font:600 19px/1 \"Alexandria\",\"Segoe UI\",Tahoma,sans-serif;" +
+      "text-decoration:none;box-shadow:0 3px 12px rgba(0,0,0,.22)}" +
+      "#mnuBackChip:hover{background:#2F4A3D}" +
+      "[data-theme=dark] #mnuBackChip{background:#8FC0A0;color:#10201A}" +
+      "[data-theme=dark] #mnuBackChip:hover{background:#A6D2B4}";
+    document.head.appendChild(st);
+    var a = document.createElement("a");
+    a.id = "mnuBackChip";
+    a.href = href;
+    a.setAttribute("data-mnu-back", "1");
+    a.textContent = "\u2192";
+    a.setAttribute("aria-label", "\u0631\u062c\u0648\u0639");
+    a.setAttribute("title", "\u0631\u062c\u0648\u0639");
+    document.body.appendChild(a);
+  }
   function backToFrom() {
-    try {
-      var from = new URLSearchParams(location.search || "").get("from");
-      if (!from) return;
-      if (!/^[a-z0-9\/_-]+$/i.test(from)) return;
-      var href = "../../index.html#/" + from;
-      var links = document.querySelectorAll("a.back, a.hubback, a.hub, .top a[href*='index.html'], a[href*='index.html#']");
-      for (var i = 0; i < links.length; i++) {
-        var a = links[i];
-        if (a.getAttribute("data-mnu-back")) continue;
-        a.setAttribute("href", href);
-        a.setAttribute("data-mnu-back", "1");
-      }
-    } catch (e) {}
+    var href = backTarget(), links = document.querySelectorAll(BACK_SEL);
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      if (a.getAttribute("data-mnu-back")) continue;
+      a.setAttribute("href", href);
+      a.setAttribute("data-mnu-back", "1");
+    }
+    /* a page with no way back at all gets one: the student should never be stuck in
+       a tab that has no route to the hub */
+    if (!document.querySelector("a[data-mnu-back]")) chip(href);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", backToFrom);
   else backToFrom();
+  /* the browser's back arrow is the real history; the link is the fallback */
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[data-mnu-back]") : null;
+    if (!a) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+    var behind = false;
+    try { behind = history.length > 1; } catch (x) {}
+    if (!behind) return;
+    e.preventDefault();
+    history.back();
+  }, false);
 
   window.MNU_THEME = { flip: flip, flipLayer: flipLayer, watch: watch, origin: origin };
 })();
