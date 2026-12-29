@@ -149,6 +149,7 @@
 .ds-hover .qz-opt{border-color:var(--gline)}
 .ds-focus .btn,.ds-focus .icon-btn,.ds-focus .lang-tab{outline:2px solid var(--green);outline-offset:2px;border-radius:6px}
 .ds-active .nc-go{filter:brightness(.97)}
+.tw{overflow-x:auto;max-width:100%}
 </style>
 </head>
 <body class="ds-body">
@@ -411,7 +412,7 @@
     <div class="ds-spec">
       <div class="ds-spec-h"><b>الجدول الكامل</b><code>MNU_ICON(name, size)</code></div>
       <div style="overflow-x:auto">
-        <table class="ds-tbl">
+        <div class="tw"><table class="ds-tbl">
           <thead><tr><th>الاسم</th><th>المقاس</th><th>السُمك</th><th>الاستدعاء</th><th>فين بتتستخدم</th></tr></thead>
           <tbody>
 <tr><td class="mono">menu</td><td class="mono">17px</td><td class="mono">1.7</td><td class="mono">MNU_ICON("menu")</td><td>زر القائمة في هيدر الموبايل</td></tr>
@@ -446,7 +447,7 @@
 <tr><td class="mono">moon</td><td class="mono">15px</td><td class="mono">1.7</td><td class="mono">MNU_ICON("moon")</td><td>زر الوضع الليلي <b style="color:var(--tan)">· نفس الرسم مطبوع في 4 صفحات مذاكرة</b></td></tr>
 <tr><td class="mono">sun</td><td class="mono">15px</td><td class="mono">1.7</td><td class="mono">MNU_ICON("sun")</td><td>زر الوضع النهاري <b style="color:var(--tan)">· نفس الرسم مطبوع في 4 صفحات مذاكرة</b></td></tr>
           </tbody>
-        </table>
+        </table</div>
       </div>
     </div>
 
@@ -901,7 +902,7 @@
     <div class="ds-spec">
       <div class="ds-spec-h"><b>--fs-1 … --fs-11</b><code>app.css :root</code></div>
       <div style="overflow-x:auto">
-        <table class="ds-tbl">
+        <div class="tw"><table class="ds-tbl">
           <thead><tr><th>التوكن</th><th>المقاس / السطر</th><th>فين</th></tr></thead>
           <tbody>
             <tr><td class="mono">--fs-1</td><td class="mono">9 / 12</td><td>أصغر لابل في الجانب</td></tr>
@@ -916,7 +917,7 @@
             <tr><td class="mono">--fs-10</td><td class="mono">26 / 32</td><td>أرقام كبيرة (الهدف)</td></tr>
             <tr><td class="mono">--fs-11</td><td class="mono">30 / 40</td><td>عنوان الصفحة على الويب</td></tr>
           </tbody>
-        </table>
+        </table</div>
       </div>
       <dl class="ds-vals">
         <div><dt>ملاحظة</dt><dd>التوكنات موجودة، بس أغلب المكوّنات بتكتب px مباشرة</dd></div>
@@ -928,7 +929,7 @@
     <div class="ds-spec">
       <div class="ds-spec-h"><b>اللي بيتطبع فعلًا</b><code>h1.h · .xe-name · .sr-main b · .mark</code></div>
       <div style="overflow-x:auto">
-        <table class="ds-tbl">
+        <div class="tw"><table class="ds-tbl">
           <thead><tr><th>المكوّن</th><th>المقاس / السطر</th><th>الوزن</th></tr></thead>
           <tbody>
             <tr><td class="mono">h1.h</td><td class="mono">clamp(24px, 2.5vw, 32px) / 1.28</td><td>500 · -.015em</td></tr>
@@ -943,7 +944,7 @@
             <tr><td class="mono">.mark</td><td class="mono">11px → 14px</td><td>400</td></tr>
             <tr><td class="mono">.side-label</td><td class="mono">11px</td><td>.16em · uppercase (عربي: 0)</td></tr>
           </tbody>
-        </table>
+        </table</div>
       </div>
     </div>
 
@@ -959,7 +960,7 @@
     <div class="ds-spec">
       <div class="ds-spec-h"><b>البالِت</b><code>app.css :root · html[data-theme="dark"]</code></div>
       <div style="overflow-x:auto">
-        <table class="ds-tbl">
+        <div class="tw"><table class="ds-tbl">
           <thead><tr><th>التوكن</th><th>نهاري</th><th>ليلي</th><th>الوظيفة</th></tr></thead>
           <tbody>
             <tr><td class="mono">--paper</td><td class="mono"><i class="ds-swatch" style="background:#EFF2EB"></i> #EFF2EB</td><td class="mono"><i class="ds-swatch" style="background:#141812"></i> #141812</td><td>أرضية الصفحة</td></tr>
@@ -983,7 +984,7 @@
             <tr><td class="mono">--bad</td><td class="mono"><i class="ds-swatch" style="background:#A6382F"></i> #A6382F</td><td class="mono"><i class="ds-swatch" style="background:#E8A0A4"></i> #E8A0A4</td><td>إجابة غلط، خطأ في التشغيل</td></tr>
             <tr><td class="mono">--shadow</td><td class="mono">0 1px 2px rgba(24,32,26,.07)</td><td class="mono">0 1px 2px rgba(0,0,0,.3)</td><td>ظل الكروت وأزرار الهيدر</td></tr>
           </tbody>
-        </table>
+        </table</div>
       </div>
     </div>
     <div class="ds-note">
@@ -998,7 +999,7 @@
     <div class="ds-spec">
       <div class="ds-spec-h"><b>سلّم المسافات</b><code>--s1 … --s13</code></div>
       <div style="overflow-x:auto">
-        <table class="ds-tbl">
+        <div class="tw"><table class="ds-tbl">
           <thead><tr><th>التوكن</th><th>القيمة</th><th>الاستخدام الغالب</th></tr></thead>
           <tbody>
             <tr><td class="mono">--s1</td><td class="mono">4px</td><td>فجوة أيقونة/نص، نصف خطوة</td></tr>
@@ -1011,7 +1012,7 @@
             <tr><td class="mono">--s8</td><td class="mono">48px</td><td>حشو الصفحة أفقي على الديسكتوب</td></tr>
             <tr><td class="mono">--s9 … --s13</td><td class="mono">56 · 64 · 72 · 80 · 96px</td><td>هوامش نادرة (تحت المحتوى على الموبايل)</td></tr>
           </tbody>
-        </table>
+        </table</div>
       </div>
       <dl class="ds-vals">
         <div><dt>--s3 = --s4</dt><dd>16px مرتين — نفس القيمة</dd></div>
@@ -1021,7 +1022,7 @@
     <div class="ds-spec">
       <div class="ds-spec-h"><b>الحواف</b><code>--r · --rs · 999</code></div>
       <div style="overflow-x:auto">
-        <table class="ds-tbl">
+        <div class="tw"><table class="ds-tbl">
           <thead><tr><th>القيمة</th><th>فين</th></tr></thead>
           <tbody>
             <tr><td class="mono">12px (--r)</td><td>الكارت، لوحة القائمة، سطح القائمة، حقل الاقتراح</td></tr>
@@ -1032,7 +1033,7 @@
             <tr><td class="mono">14px</td><td>أزرار CTA الكبيرة (.xe-cta)</td></tr>
             <tr><td class="mono">10px / 9px / 11px / 7px</td><td>أزرار الهيدر على الموبايل / مربّع أيقونة المادة / سهم المستوى / رقم المستوى</td></tr>
           </tbody>
-        </table>
+        </table</div>
       </div>
     </div>
     <div class="ds-spec">
@@ -1077,7 +1078,7 @@
     <div class="ds-spec">
       <div class="ds-spec-h"><b>الفروق بند بند</b><code>course vs app.css</code></div>
       <div style="overflow-x:auto">
-        <table class="ds-tbl">
+        <div class="tw"><table class="ds-tbl">
           <thead><tr><th>البند</th><th>مرجع الكورس</th><th>الموقع حاليًا</th></tr></thead>
           <tbody>
             <tr><td>سلم المسافات</td><td class="mono">4 · 8 · 16 · 24 · 32 · 40 · 48 · 56 · 64 · 72 · 80 · 96</td><td class="mono">نفس السلم بالظبط (--s1…--s13) ✓</td></tr>
@@ -1090,7 +1091,7 @@
             <tr><td>الأيقونات</td><td class="mono">24×24 outline · filled للنشط</td><td class="mono">11–19px outline · مفيش filled</td></tr>
             <tr><td>مصدر الأيقونات</td><td class="mono">Iconify</td><td class="mono">مرسومة في icons.js · viewBox 24</td></tr>
           </tbody>
-        </table>
+        </table</div>
       </div>
     </div>
     <div class="ds-note">
@@ -1177,7 +1178,7 @@
   <section id="faces">
   <h2>شخصية دافور</h2>
   <p class="ds-lede">وش واحد لكل شاشة، وخمس حالات، وكل حالة مربوطة بحدث واحد. الملفات في mnu/faces/ (WebP مع PNG احتياطي)، والمكوّن في theme.js بيتحط في أي مكان بـ span data-mnu-face.</p>
-  <table class="ds-table">
+  <div class="tw"><table class="ds-table">
     <thead><tr><th>الحالة</th><th>الملف</th><th>بتظهر امتى</th></tr></thead>
     <tbody>
       <tr><td>neutral</td><td>wave</td><td>الهيدر والترحيب — الحالة الافتراضية</td></tr>
@@ -1186,7 +1187,7 @@
       <tr><td>encouraging</td><td>calm</td><td>الحالات الفاضية وأول زيارة</td></tr>
       <tr><td>celebrating</td><td>laugh</td><td>خلص ورقة أو مستوى</td></tr>
     </tbody>
-  </table>
+  </table</div>
   <ul>
     <li>المقاس: ٣٦×٣٦ في الهيدر، ٤٨×٤٨ كحد أقصى في البطاقات.</li>
     <li>وش واحد بس في الشاشة: لو فيه أكتر من data-mnu-face الباقي بيتخفي تلقائيًا.</li>
