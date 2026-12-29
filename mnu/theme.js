@@ -100,13 +100,23 @@
     var ALIAS = { network: "net", web: "prog2", database: "db" };
     return ALIAS[m[1].toLowerCase()] || m[1];
   }
+  /* the hub is found from the page's own address, not assumed to be two folders
+     up: a page at the site root sits one level away, and "../../index.html" there
+     lands outside the site entirely (a 404 with nothing to go back to) */
+  function hubRoot() {
+    var p = location.pathname || "";
+    var i = p.indexOf("/mnu/");
+    return i >= 0 ? p.slice(0, i) + "/mnu/index.html" : "";
+  }
   function backTarget() {
+    var hub = hubRoot();
     var from = "";
     try { from = new URLSearchParams(location.search || "").get("from") || ""; } catch (e) {}
-    if (from && /^[a-z0-9\/_-]+$/i.test(from)) return "../../index.html#/" + from;
+    if (from && /^[a-z0-9\/_-]+$/i.test(from)) return (hub || "../../index.html") + "#/" + from;
     var sid = subjectOf();
-    if (sid) return "../../index.html#/subject/" + sid;
-    return "../../index.html";
+    if (sid && hub) return hub + "#/subject/" + sid;
+    /* nothing better than the link the page already carries */
+    return "";
   }
   var BACK_SEL = "a.back, a.hubback, a.hub, a.hubbar-back, a.brand[href*='index.html'], " +
     ".top a[href*='index.html'], .hubtop a[href*='index.html'], header a[href*='index.html']";
@@ -136,15 +146,19 @@
   }
   function backToFrom() {
     var href = backTarget(), links = document.querySelectorAll(BACK_SEL);
-    for (var i = 0; i < links.length; i++) {
-      var a = links[i];
-      if (a.getAttribute("data-mnu-back")) continue;
-      a.setAttribute("href", href);
-      a.setAttribute("data-mnu-back", "1");
+    if (href) {
+      for (var i = 0; i < links.length; i++) {
+        var a = links[i];
+        if (a.getAttribute("data-mnu-back")) continue;
+        a.setAttribute("href", href);
+        a.setAttribute("data-mnu-back", "1");
+      }
+    } else {
+      for (var j = 0; j < links.length; j++) links[j].setAttribute("data-mnu-back", "1");
     }
     /* a page with no way back at all gets one: the student should never be stuck in
        a tab that has no route to the hub */
-    if (!document.querySelector("a[data-mnu-back]")) chip(href);
+    if (!document.querySelector("a[data-mnu-back]")) chip(href || hubRoot() || "../../index.html");
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", backToFrom);
   else backToFrom();
