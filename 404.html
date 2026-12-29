@@ -13,8 +13,10 @@
 <link rel="icon" href="/study-hub/icon-512.png" sizes="512x512" type="image/png">
 <link rel="stylesheet" href="/study-hub/styles.css?v=20261229a">
 <script>
-/* same keys the hub uses, applied before paint so there is no flash */
-(function(){var t=null;try{t=localStorage.getItem('studyhub.theme.v1')}catch(e){}
+/* the theme comes from the hub's own key, set before paint above. This script only
+   fills the gap when the page is opened cold with no hub key at all. */
+(function(){
+var t=document.documentElement.getAttribute('data-theme');
 if(t!=='light'&&t!=='dark'){try{t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){t='light'}}
 document.documentElement.setAttribute('data-theme',t);
 var l=null;try{l=localStorage.getItem('studyhub.lang.v1')}catch(e){}
