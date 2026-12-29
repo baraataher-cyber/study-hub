@@ -374,3 +374,15 @@ ul.chk li.chk-live:focus-visible{outline:2px solid var(--green);outline-offset:2
 .mnu-say{margin:0;font-size:15px;line-height:1.6;color:inherit;max-width:52ch}
 .mnu-say[hidden]{display:none}
 @media (max-width:520px){[data-mnu-face="reaction"],.mnu-face-lg{width:64px;height:64px}}
+
+/* Dark theme: the semantic washes above are light by design so the hub ink reads
+   on them in light mode. In dark the ink goes light, so the surfaces have to go
+   dark with them. Same !important, scoped to the theme so light is untouched. */
+html[data-theme="dark"] .story{background:#2B2418!important;border-color:var(--line)!important}
+html[data-theme="dark"] .warn{background:#2B2418!important;border-color:var(--line)!important}
+html[data-theme="dark"] .tip{background:#22302A!important;border-color:var(--line)!important}
+html[data-theme="dark"] .story b.t,html[data-theme="dark"] .warn b.t,html[data-theme="dark"] .tip b.t{color:#D9BE93!important}
+html[data-theme="dark"] .card.good{background:#22302A!important;border-color:#8FC0A0!important}
+html[data-theme="dark"] .card.bad{background:#2B2418!important;border-color:#E8A0A4!important}
+html[data-theme="dark"] .opt.good,html[data-theme="dark"] .opt.right{background:#22302A!important;border-color:#8FC0A0!important}
+html[data-theme="dark"] .opt.bad,html[data-theme="dark"] .opt.wrong{background:#2B2418!important;border-color:#E8A0A4!important}
