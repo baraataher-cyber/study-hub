@@ -349,12 +349,21 @@
      was the single most expensive interaction on the site, so it is done here instead:
      the button is swapped for its own new markup, the counter and the bar are written,
      and anything unexpected hands back to the full render. */
+  var onMark = null;
   function tickInPlace(sid, kind, n, btn) {
     try {
       if (!btn || !btn.parentNode) return false;
       var ar = L() === "ar";
       var fresh = markBtn(sid, kind, n, ar, btn.classList.contains("quiet"));
-      btn.outerHTML = fresh;
+      /* the swap builds a new node, and a new node has no handler: without this
+         the second press did nothing, so a tick could never be taken back */
+      var tmp = document.createElement("div");
+      tmp.innerHTML = fresh;
+      var nb2 = tmp.firstElementChild;
+      if (nb2) {
+        btn.parentNode.replaceChild(nb2, btn);
+        nb2.onclick = onMark;
+      }
       var s = subjById(sid);
       if (!s) return true;
       var c = contentOf(s);
@@ -504,7 +513,7 @@
       return '<button class="pm-btn' + (st.route === n[0] ? " on" : "") + '" data-go="' + n[0] + '">' + I[n[1]] + "<span>" + n[2] + "</span></button>";
     }).join("");
     el.innerHTML =
-      '<div class="pm-head"><span>' + (ar ? "\u0627\u0644\u0642\u0627\u0626\u0645\u0629" : "MENU") + '</span><button class="pm-x" id="pmClose" aria-label="' + (ar ? "\u0642\u0641\u0644" : "Close") + '">' + I.close + "</button></div>" +
+      '<div class="pm-head"><span>' + (ar ? "\u0627\u0644\u0642\u0627\u0626\u0645\u0629" : "MENU") + '</span><button class="pm-x" id="pmClose" aria-label="' + (ar ? "\u0625\u063a\u0644\u0627\u0642" : "Close") + '">' + I.close + "</button></div>" +
       '<div class="pm-body">' +
       '<div><div class="pm-lbl">' + (ar ? "\u0631\u0648\u062d \u0644\u064a\u0646" : "GO TO") + '</div><div class="pm-grid">' + nav +
         '<button class="pm-btn" data-go="subjects">' + I.book + "<span>" + (ar ? "\u0627\u0644\u0645\u0648\u0627\u062f" : "Subjects") + "</span></button>" +
@@ -2778,7 +2787,17 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
       b.onclick = function (e) { e.preventDefault(); var k = "doneOpen" + b.getAttribute("data-done-toggle"); st[k] = st[k] !== true; render(); };
     });
     document.querySelectorAll("[data-open-file]").forEach(function (b) {
-      b.onclick = function (e) { e.preventDefault(); var h = b.getAttribute("data-open-file"); if (h) window.open(h, "_blank", "noopener"); };
+      /* an anchor click, not window.open: the features string made some browsers
+         open an empty tab instead of the file */
+      b.onclick = function (e) {
+        e.preventDefault();
+        var h = b.getAttribute("data-open-file");
+        if (!h) return;
+        var a = document.createElement("a");
+        a.href = h; a.target = "_blank"; a.rel = "noopener noreferrer";
+        document.body.appendChild(a); a.click();
+        setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 0);
+      };
     });
     /* "I finished it" on the plan card: the card slides away, the tick lands,
        and the undo stays within reach for a few seconds */
@@ -2796,7 +2815,10 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
       a.addEventListener("click", function () { if (window.MNU_XP_OPEN) { try { window.MNU_XP_OPEN(a.getAttribute("data-lec")); } catch (e) {} } });
     });
     document.querySelectorAll("[data-mark]").forEach(function (b) {
-      b.onclick = function (e) {
+      b.onclick = onMark;
+    });
+    onMark = function (e) {
+        var b = this;
         e.preventDefault(); e.stopPropagation();
         var sid = b.getAttribute("data-mark-subj") || st.route.split("/")[1], key = markKey(sid, "", 0);
         var parts = b.getAttribute("data-mark").split(":");
@@ -2819,8 +2841,7 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
           nb.classList.add("just");
           setTimeout(function () { nb.classList.remove("just"); }, 1200);
         }
-      };
-    });
+    };
     document.querySelectorAll("[data-labtab]").forEach(function (b) {
       b.onclick = function () { st.labTab = b.getAttribute("data-labtab"); save(); render(); };
     });

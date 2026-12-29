@@ -36,7 +36,14 @@
   /* --- reveal a worked solution --- */
   document.addEventListener("click", function (e) {
     var b = e.target.closest ? e.target.closest("[data-rev]") : null;
-    if (b) { var ex = b.closest(".ex"); if (ex) ex.classList.add("open"); }
+    if (!b) return;
+    var ex = b.closest(".ex");
+    if (!ex) return;
+    var open = ex.classList.toggle("open");
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+    var ar = b.querySelector(".ar"), en = b.querySelector(".en");
+    if (ar) ar.textContent = open ? "اقفل الحل" : "اعرض الحل";
+    if (en) en.textContent = open ? "Hide solution" : "Show solution";
   });
 
   /* --- quiz --- */

@@ -105,7 +105,8 @@ code,.m{font-family:var(--mono);font-size:.92em;direction:ltr;unicode-bidi:isola
 .rev:active{transform:translateY(1px)}
 .sol{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:22px;color:var(--ink2)}
 .ex.open .sol{display:block}
-.ex.open .rev{display:none}
+/* the button stays: the same press has to close the solution again */
+.ex.open .rev{margin-top:8px}
 /* table */
 .tbl{width:100%;border-collapse:collapse;margin:12px 0;font-size:12.5px;background:var(--card);
   border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
