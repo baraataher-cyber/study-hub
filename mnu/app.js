@@ -1541,7 +1541,7 @@
     var filesTotal = 0;
     L2.forEach(function (l) { filesTotal += (l.pdf ? 1 : 0) + (l.sum ? 1 : 0); });
     S.forEach(function (x) { filesTotal += (x.pdf ? 1 : 0) + (x.sum ? 1 : 0); });
-    ["sections", "solutions", "other", "extra"].forEach(function (k) { filesTotal += (A[k] || []).length; });
+    ["exams", "sections", "solutions", "other", "extra"].forEach(function (k) { filesTotal += (A[k] || []).length; });
     var lectLabel = count(L2.length, "lec", ar) + " · " + count(filesTotal, "file", ar);
     function assetGroup(key, title) {
       var list = A[key] || [];
@@ -1564,7 +1564,8 @@
     /* the Database page is read the night before the practical: the one file that
        gathers everything goes first, above the lectures, not at the bottom */
     var pinnedBlock = s.id === "db" ? assetGroup("other", ar ? "ملخصات وصفحات وأدوات" : "SUMMARIES & PAGES") : "";
-    var extrasBlock = assetGroup("sections", ar ? "أسئلة السكاشن وملفاتها" : "SECTION QUESTIONS & FILES") +
+    var extrasBlock = assetGroup("exams", ar ? "امتحانات سابقة" : "PAST EXAMS") +
+      assetGroup("sections", ar ? "أسئلة السكاشن وملفاتها" : "SECTION QUESTIONS & FILES") +
       assetGroup("solutions", ar ? "الحلول والموديلات" : "SOLUTIONS & MODELS") +
       assetGroup("extra", ar ? "قراءة إضافية" : "EXTRA READING") +
       (s.id === "db" ? "" : assetGroup("other", ar ? "ملخصات وصفحات وأدوات" : "SUMMARIES & PAGES"));
