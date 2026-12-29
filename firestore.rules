@@ -1,221 +1,149 @@
 rules_version = '2';
-
-// دافور / MNU study hub — Firestore rules.
-//
-// The site is a static GitHub Pages front end on the Spark (free) plan: no Cloud
-// Functions, so the browser is the only place a score can be computed. These
-// rules do not pretend otherwise. What they do is:
-//   · keep every student's data readable by that student and the owner only,
-//     except the XP board, which is shared by design;
-//   · stop the board from doubling as a class roster for strangers: only an
-//     account the owner has let in can read it or write a score;
-//   · cap the score at a plausible number, because a number written by a browser
-//     can never be trusted;
-//   · close the anonymous visit-counter write path that could burn the free
-//     write quota and take progress saving down with it;
-//   · put field, type and size limits on the documents students write.
-//
-// Deployed from the Firebase console (Firestore → Rules). The file lives in the
-// repo so the deployed set and the repo can be compared from now on.
-
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    // ---------- helpers ----------
-
-    // The owner's uid is the gate on every admin read. It is a constant here, not
-    // a field anyone can write.
-    function ownerUid() {
-      return '4r9bIYNgf5b35FXXPMgkfAgJXMI2';
-    }
-    function signedIn() {
-      return request.auth != null;
-    }
+    // Owner is a fixed uid, never a field a student can set.
     function isOwner() {
-      return signedIn() && request.auth.uid == ownerUid();
+      return request.auth != null && request.auth.uid == '4r9bIYNgf5b35FXXPMgkfAgJXMI2';
     }
-    function me() {
-      return request.auth.uid;
+    function txt(v, n) { return v is string && v.size() <= n; }
+    function shape(d) {
+      return (!('name' in d) || txt(d.name, 60))
+          && (!('nameAr' in d) || txt(d.nameAr, 60))
+          && (!('nameEn' in d) || txt(d.nameEn, 60));
     }
-    function myProfile() {
+    // An account the owner has let in. A new signup creates its profile without the
+    // flag, so it can sign in and keep its own progress on its own device, but the
+    // shared board and the XP record stay shut until the owner approves it. The flag
+    // is only writable by the owner (see mnuUsers below), so no account can approve
+    // itself, and the owner's own account never needs it.
+    function profile() {
       return get(/databases/$(database)/documents/mnuUsers/$(request.auth.uid));
     }
-    // An account counts as let in once the owner has set ok on its profile. A new
-    // signup creates that document without the flag, so a fresh account can sign
-    // in and keep its own progress on the device, but it cannot see the board,
-    // appear on it, or post to it until the owner approves it.
     function approved() {
-      return signedIn() && myProfile() != null && myProfile().data.ok == true;
+      return request.auth != null && profile() != null && profile().data.ok == true;
     }
-    // Everything shared between students (the board, suggestions) is behind this.
     function inApp() {
       return isOwner() || approved();
     }
-    function changedOnly(keys) {
-      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
+    // Every field a student writes is typed and capped, so a document cannot be
+    // filled with something the page never sends.
+    function progressShape(d) {
+      return (!('marks' in d) || (d.marks is map && d.marks.size() <= 3000))
+          && (!('done' in d) || (d.done is map && d.done.size() <= 3000))
+          && (!('labCodes' in d) || (d.labCodes is map && d.labCodes.size() <= 400))
+          && (!('labLang' in d) || txt(d.labLang, 8))
+          && (!('lastSubject' in d) || txt(d.lastSubject, 40))
+          && (!('updatedAt' in d) || d.updatedAt is timestamp);
     }
-    function text(v, max) {
-      return v is string && v.size() <= max;
+    function progressKeys() {
+      return request.resource.data.keys().hasOnly(['marks', 'done', 'labCodes', 'labLang', 'lastSubject', 'updatedAt']);
     }
-    function num(v, min, max) {
-      return v is number && v >= min && v <= max;
+    function xpShape(d) {
+      return d.xp is number && d.xp >= 0 && d.xp <= 30000
+          && (!('t' in d) || (d.t is number && d.t >= 0 && d.t <= 30000))
+          && (!('b' in d) || (d.b is number && d.b >= 0 && d.b <= 10000))
+          && (!('lab' in d) || (d.lab is number && d.lab >= 0 && d.lab <= 40))
+          && (!('nameAr' in d) || txt(d.nameAr, 60))
+          && (!('nameEn' in d) || txt(d.nameEn, 60))
+          && (!('updatedAt' in d) || d.updatedAt is timestamp);
     }
 
-    // ---------- the student's own record ----------
-    match /mnuUsers/{uid} {
-      // A student reads their own profile; the owner lists everybody.
-      allow get: if isOwner() || (signedIn() && me() == uid);
+
+    // classmate site (/study-hub/)
+    match /users/{uid} {
+      allow get, write: if request.auth != null && request.auth.uid == uid;
       allow list: if isOwner();
+    }
+    match /progress/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    match /roster/{nameKey} {
+      allow read, write: if isOwner();
+    }
 
-      // Created by the student at signup. `ok` can only be written as false here:
-      // an account cannot approve itself.
-      allow create: if signedIn() && me() == uid
-        && request.resource.data.keys().hasOnly(['name', 'nameAr', 'nameEn', 'email', 'createdAt', 'lastSeen', 'ok'])
+
+    // mnu hub (/study-hub/mnu/)
+    match /mnuUsers/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list: if isOwner();
+      // A student creates their own profile. The approval flag may only be written
+      // as false here: an account cannot let itself in.
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'nameAr', 'nameEn', 'email', 'lastSeen', 'createdAt', 'ok'])
         && (!('ok' in request.resource.data) || request.resource.data.ok == false)
-        && (!('name' in request.resource.data) || text(request.resource.data.name, 60))
-        && (!('nameAr' in request.resource.data) || text(request.resource.data.nameAr, 60))
-        && (!('nameEn' in request.resource.data) || text(request.resource.data.nameEn, 60))
-        && (!('email' in request.resource.data) || text(request.resource.data.email, 254))
-        && (!('createdAt' in request.resource.data) || request.resource.data.createdAt is timestamp)
-        && (!('lastSeen' in request.resource.data) || request.resource.data.lastSeen is timestamp);
-
-      // The student may change their names and their last-seen stamp, nothing
-      // else. The owner may set the approval flag (and may correct a name).
+        && shape(request.resource.data);
+      // The student may change their names and their last-seen stamp. The owner may
+      // set the approval flag (and correct a name).
       allow update: if (
           isOwner()
-          && changedOnly(['ok', 'name', 'nameAr', 'nameEn', 'lastSeen'])
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ok', 'name', 'nameAr', 'nameEn', 'lastSeen'])
+          && shape(request.resource.data)
         ) || (
-          signedIn() && me() == uid
-          && changedOnly(['name', 'nameAr', 'nameEn', 'lastSeen'])
-          && (!('name' in request.resource.data) || text(request.resource.data.name, 60))
-          && (!('nameAr' in request.resource.data) || text(request.resource.data.nameAr, 60))
-          && (!('nameEn' in request.resource.data) || text(request.resource.data.nameEn, 60))
-          && (!('lastSeen' in request.resource.data) || request.resource.data.lastSeen is timestamp)
+          request.auth != null && request.auth.uid == uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'nameAr', 'nameEn', 'lastSeen'])
+          && shape(request.resource.data)
         );
-
       allow delete: if isOwner();
     }
-
-    // ---------- progress ----------
-    // Only the student and the owner ever read this. A new account may save its
-    // progress before it is approved: the work is not lost while it waits.
+    match /mnuSeats/{listId} {
+      allow read, write: if isOwner();
+    }
     match /mnuProgress/{uid} {
-      allow get, list: if isOwner() || (signedIn() && me() == uid);
-
-      allow create: if signedIn() && me() == uid
-        && request.resource.data.keys().hasOnly(['marks', 'done', 'labCodes', 'labLang', 'lastSubject', 'updatedAt'])
-        && (!('marks' in request.resource.data) || (request.resource.data.marks is map && request.resource.data.marks.size() <= 2000))
-        && (!('done' in request.resource.data) || (request.resource.data.done is map && request.resource.data.done.size() <= 2000))
-        && (!('labCodes' in request.resource.data) || (request.resource.data.labCodes is map && request.resource.data.labCodes.size() <= 400))
-        && (!('labLang' in request.resource.data) || text(request.resource.data.labLang, 8))
-        && (!('lastSubject' in request.resource.data) || text(request.resource.data.lastSubject, 40))
-        && (!('updatedAt' in request.resource.data) || request.resource.data.updatedAt is timestamp);
-
-      allow update: if signedIn() && me() == uid
-        && changedOnly(['marks', 'done', 'labCodes', 'labLang', 'lastSubject', 'updatedAt'])
-        && (!('marks' in request.resource.data) || (request.resource.data.marks is map && request.resource.data.marks.size() <= 2000))
-        && (!('done' in request.resource.data) || (request.resource.data.done is map && request.resource.data.done.size() <= 2000))
-        && (!('labCodes' in request.resource.data) || (request.resource.data.labCodes is map && request.resource.data.labCodes.size() <= 400))
-        && (!('labLang' in request.resource.data) || text(request.resource.data.labLang, 8))
-        && (!('lastSubject' in request.resource.data) || text(request.resource.data.lastSubject, 40))
-        && (!('updatedAt' in request.resource.data) || request.resource.data.updatedAt is timestamp);
-
+      allow read: if request.auth != null && (request.auth.uid == uid || isOwner());
+      allow create: if request.auth != null && request.auth.uid == uid
+        && progressKeys() && progressShape(request.resource.data);
+      allow update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['marks', 'done', 'labCodes', 'labLang', 'lastSubject', 'updatedAt'])
+        && progressShape(request.resource.data);
       allow delete: if isOwner();
     }
-
-    // ---------- the XP board ----------
-    // Shared on purpose: every approved student reads every row, that is what a
-    // leaderboard is. The number itself is computed in the browser, so the cap
-    // here is what keeps a console edit from being worth anything more than a
-    // plausible top score, and the note under the board says it is indicative.
     match /mnuXp/{uid} {
-      allow read: if inApp();
+    // Shared by design, but only between accounts the owner has let in: a stranger
+    // with a throwaway account can no longer list the class.
+    allow read: if inApp();
+    // The number is counted in the browser, so the cap is what keeps a console edit
+    // worth nothing more than a plausible top score.
+    allow write: if inApp() && request.auth.uid == uid
+      && request.resource.data.keys().hasOnly(['xp', 't', 'b', 'lab', 'nameAr', 'nameEn', 'updatedAt'])
+        && xpShape(request.resource.data);
+        allow delete: if request.auth != null && request.auth.uid == uid;
+      }
+      match /mnuIdeas/{id} {
+        allow create: if inApp() && request.resource.data.uid == request.auth.uid
+            && request.resource.data.keys().hasOnly(['uid', 'name', 'text', 'page', 'at', 'read'])
+                && request.resource.data.text is string && request.resource.data.text.size() > 0
+                    && request.resource.data.text.size() <= 600
+                        && request.resource.data.page is string && request.resource.data.page.size() <= 200
+                            && request.resource.data.name is string && request.resource.data.name.size() <= 60
+                                && request.resource.data.read == false;
+                                  allow read, update, delete: if isOwner();
+      }
 
-      allow create: if inApp() && me() == uid
-        && request.resource.data.keys().hasOnly(['xp', 't', 'b', 'lab', 'nameAr', 'nameEn', 'updatedAt'])
-        && num(request.resource.data.xp, 0, 30000)
-        && num(request.resource.data.t, 0, 30000)
-        && num(request.resource.data.b, 0, 10000)
-        && num(request.resource.data.lab, 0, 40)
-        && (!('nameAr' in request.resource.data) || text(request.resource.data.nameAr, 60))
-        && (!('nameEn' in request.resource.data) || text(request.resource.data.nameEn, 60))
-        && request.resource.data.updatedAt is timestamp;
 
-      allow update: if inApp() && me() == uid
-        && changedOnly(['xp', 't', 'b', 'lab', 'nameAr', 'nameEn', 'updatedAt'])
-        && num(request.resource.data.xp, 0, 30000)
-        && num(request.resource.data.t, 0, 30000)
-        && num(request.resource.data.b, 0, 10000)
-        && num(request.resource.data.lab, 0, 40)
-        && (!('nameAr' in request.resource.data) || text(request.resource.data.nameAr, 60))
-        && (!('nameEn' in request.resource.data) || text(request.resource.data.nameEn, 60))
-        && request.resource.data.updatedAt is timestamp;
-
-      allow delete: if isOwner();
-    }
-
-    // ---------- suggestions ----------
-    // A student writes, only the owner reads.
-    match /mnuIdeas/{ideaId} {
-      allow create: if inApp()
-        && request.resource.data.keys().hasOnly(['uid', 'name', 'text', 'page', 'at', 'read'])
-        && request.resource.data.uid == me()
-        && request.resource.data.text is string
-        && request.resource.data.text.size() >= 3
-        && request.resource.data.text.size() <= 600
-        && text(request.resource.data.name, 60)
-        && text(request.resource.data.page, 200)
-        && request.resource.data.at is timestamp
-        && request.resource.data.read == false;
-
-      allow read, update, delete: if isOwner();
-    }
-
-    // ---------- the visit counter ----------
-    // Signed-in only, and only from an approved account. This used to accept a
-    // create from anyone on the internet with the public web key, which is a
-    // quota-burning loop away from taking progress saving down with it.
+    // ---- visit counter (2026-12-28) ----
+    // A signed-in, approved student records a visit; only the owner may read them.
+    // Requiring the account is what stops an anonymous loop from burning the free
+    // write quota that progress saving also needs.
     match /mnuVisits/{visitId} {
       allow create: if inApp()
         && request.resource.data.keys().hasOnly(['ts', 'vid', 'path', 'ref'])
+        && request.resource.data.keys().hasAll(['ts', 'vid', 'path'])
         && request.resource.data.ts is timestamp
+        && request.resource.data.ts <= request.time + duration.value(2, 'm')
         && request.resource.data.ts >= request.time - duration.value(15, 'm')
-        && request.resource.data.ts <= request.time + duration.value(1, 'm')
-        && text(request.resource.data.vid, 40)
-        && text(request.resource.data.path, 200)
-        && text(request.resource.data.ref, 200);
-
-      allow read, update, delete: if isOwner();
+        && txt(request.resource.data.vid, 40)
+        && txt(request.resource.data.path, 120)
+        && (!('ref' in request.resource.data) || txt(request.resource.data.ref, 120));
+      allow read, delete: if isOwner();
     }
-
-    match /mnuVisitors/{visitorId} {
+    // One document per browser that has ever visited, so unique visitors are countable.
+    match /mnuVisitors/{vid} {
       allow create: if inApp()
         && request.resource.data.keys().hasOnly(['first'])
         && request.resource.data.first is timestamp
-        && request.resource.data.first >= request.time - duration.value(15, 'm')
-        && request.resource.data.first <= request.time + duration.value(1, 'm');
-
-      allow read, update, delete: if isOwner();
+        && request.resource.data.first <= request.time + duration.value(2, 'm')
+        && request.resource.data.first >= request.time - duration.value(15, 'm');
+      allow read, delete: if isOwner();
     }
-
-    // ---------- owner-only collections ----------
-    // Seating and roster data are not on the site any more; the collections are
-    // kept owner-only so nothing that is still there becomes readable.
-    match /mnuSeats/{seatId} {
-      allow read, write: if isOwner();
     }
-    match /roster/{entryId} {
-      allow read, write: if isOwner();
-    }
-
-    // ---------- the old hub pages ----------
-    // index.html redirects to /mnu/, but the legacy pages are still deployed and
-    // write here. Per-uid, as before: nobody reads or writes another student's.
-    match /users/{uid} {
-      allow read, write: if isOwner() || (signedIn() && me() == uid);
-    }
-    match /progress/{uid} {
-      allow read, write: if isOwner() || (signedIn() && me() == uid);
-    }
-  }
 }
