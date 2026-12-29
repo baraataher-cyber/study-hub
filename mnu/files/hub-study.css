@@ -187,6 +187,7 @@ table{display:block;overflow-x:auto!important}
    box and off the screen edge. Let those runs wrap, and let a long word break
    rather than overflow. */
 bdi,.bil-en,.bil-nw,.ltr{white-space:normal!important}
+bdi.bil-en,.bil-nw{padding:0 4px;margin-inline:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 [dir="rtl"],[dir="rtl"] p,[dir="rtl"] li,[dir="rtl"] div{overflow-wrap:break-word}
 
 /* CLASS FIX: pages that shipped their own dark palette keep literal dark

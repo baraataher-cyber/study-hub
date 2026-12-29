@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#FFFFFF;--card:#FFFFFF;--card2:#F7F9F4;--line:#DDE3D6;--ink:#1F2A24;--ink2:#41514A;--mut:#6C7A70;--green:#3B5B4B;--green2:#2F4A3D;--gsoft:#E4EBE0;--tan:#B98A5A;--ok:#2F7D4F;--okbg:#E6F1E8;--no:#A5402F;--nobg:#F7E8E4;--r:14px;--s1:6px;--s2:10px;--s3:14px;--s4:20px}
+:root{--bg:#FFFFFF;--card:#FFFFFF;--card2:var(--gsoft);--line:var(--gline);--ink:#1F2A24;--ink2:var(--ink);--mut:var(--muted);--green:#3B5B4B;--green2:var(--green2);--gsoft:var(--gline);--tan:var(--tan);--ok:var(--green2);--okbg:var(--gsoft);--no:var(--bad);--nobg:var(--inset);--r:14px;--s1:6px;--s2:10px;--s3:14px;--s4:20px}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Alexandria","DM Sans",system-ui,-apple-system,sans-serif;line-height:1.65;-webkit-text-size-adjust:100%}
 .wrap{max-width:860px;margin:0 auto;padding:22px 16px 64px}
@@ -36,9 +36,9 @@ h1{font-size:26px;line-height:1.35;margin:12px 0 6px;font-weight:600}
 .opt .k{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--gsoft);color:var(--green2);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:2px}
 .opt.pick{border-color:var(--green);background:var(--gsoft)}
 .opt.ok{border-color:var(--ok);background:var(--okbg)}
-.opt.ok .k{background:var(--ok);color:#fff}
+.opt.ok .k{background:var(--ok);color:var(--paper)}
 .opt.no{border-color:var(--no);background:var(--nobg)}
-.opt.no .k{background:var(--no);color:#fff}
+.opt.no .k{background:var(--no);color:var(--paper)}
 .opt:disabled{cursor:default}
 .exp{margin:12px 0 0;padding:12px 14px;background:var(--card2);border:1px solid var(--line);border-inline-start:3px solid var(--green);border-radius:10px}
 .exp .lab{display:block;font-size:11.5px;color:var(--mut);margin-bottom:4px}

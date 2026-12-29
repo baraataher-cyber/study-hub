@@ -10,9 +10,9 @@
 <title>Discrete Structures · Final Mock Exam</title>
 <style>
 :root{
-  --bg:#EEF3F8; --surface:#FFFFFF; --inset:#E4EBF3; --line:#CFDBE8; --line-soft:#DFE7F1;
-  --ink:#202B3A; --ink2:#586575; --ink3:#495868; --accent:#355F91; --on-accent:#FFFFFF;
-  --good:#1E7A4B; --good-bg:#E3F3EA; --bad:#A32B2B; --bad-bg:#FBE7E7; --warn:#8F6120;
+  --bg:var(--card2); --surface:#FFFFFF; --inset:var(--card2); --line:var(--inset); --line-soft:var(--inset);
+  --ink:var(--ink2); --ink2:var(--green); --ink3:var(--ink2); --accent:var(--ink2); --on-accent:#FFFFFF;
+  --good:var(--green2); --good-bg:var(--gsoft); --bad:var(--bad); --bad-bg:var(--inset); --warn:var(--warn);
   --shadow:0 1px 2px rgba(16,26,40,.06),0 8px 24px -12px rgba(16,26,40,.18);
   --r-card:14px; --r-input:12px; --r-btn:8px;
   --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
@@ -20,9 +20,9 @@
   --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
 }
 html[data-theme="dark"]{
-  --bg:#0D141B; --surface:#151E28; --inset:#1C2733; --line:#26323F; --line-soft:#1F2A36;
-  --ink:#E9EFF6; --ink2:#9DAEC0; --ink3:#AEBECC; --accent:#7FA9D8; --on-accent:#0D141B;
-  --good:#66C79A; --good-bg:#12291F; --bad:#F08A8A; --bad-bg:#2A1618; --warn:#E0B472;
+  --bg:var(--ink2); --surface:var(--ink2); --inset:var(--ink2); --line:var(--ink2); --line-soft:var(--ink2);
+  --ink:var(--card2); --ink2:var(--gline); --ink3:var(--gline); --accent:var(--gline); --on-accent:var(--ink2);
+  --good:var(--green); --good-bg:var(--green2); --bad:var(--tan-soft); --bad-bg:var(--bad); --warn:var(--tan-fill);
   --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -16px rgba(0,0,0,.7);
 }
 *{box-sizing:border-box}
@@ -138,9 +138,9 @@ p:last-child{margin-bottom:0}
 .opt[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
 .opt[aria-pressed="true"] .k{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .opt.correct{border-color:var(--good);background:var(--good-bg)}
-.opt.correct .k{background:var(--good);border-color:var(--good);color:#fff}
+.opt.correct .k{background:var(--good);border-color:var(--good);color:var(--paper)}
 .opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
-.opt.wrong .k{background:var(--inset);border-color:var(--bad);color:#fff}
+.opt.wrong .k{background:var(--inset);border-color:var(--bad);color:var(--paper)}
 .why{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px;font-size:13.5px;line-height:21px}
 .why .tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
   color:var(--ink2);margin-bottom:4px}
@@ -164,8 +164,8 @@ p:last-child{margin-bottom:0}
 .bub:active{transform:scale(.94)}
 .bub[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
 .brow.cur{background:color-mix(in srgb,var(--accent) 12%,transparent)}
-.brow.ok .bub[aria-pressed="true"]{background:var(--good);border-color:var(--good);color:#fff}
-.brow.no .bub[aria-pressed="true"]{background:var(--inset);border-color:var(--bad);color:#fff}
+.brow.ok .bub[aria-pressed="true"]{background:var(--good);border-color:var(--good);color:var(--paper)}
+.brow.no .bub[aria-pressed="true"]{background:var(--inset);border-color:var(--bad);color:var(--paper)}
 .sheet-f{padding:10px 14px;border-top:1px solid var(--line-soft);display:flex;align-items:center;justify-content:space-between;gap:8px}
 .pill{font-size:12px;font-weight:650;color:var(--ink2);background:var(--inset);border-radius:99px;padding:4px 10px;font-variant-numeric:tabular-nums}
 .sheetbtn{font-variant-numeric:tabular-nums}

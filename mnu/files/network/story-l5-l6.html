@@ -5,7 +5,7 @@
 <script>(function(){try{var K="mnu-hub-v1",h=JSON.parse(localStorage.getItem(K)||"{}"),t=h.theme;if(t!=="dark"&&t!=="light"){var l=localStorage.getItem("ds-sec-theme")||localStorage.getItem("dsq-theme")||localStorage.getItem("studyhub.theme.v1");if(l==="dark"||l==="light"){t=l;h.theme=l;localStorage.setItem(K,JSON.stringify(h));}try{localStorage.removeItem("ds-sec-theme");localStorage.removeItem("dsq-theme");localStorage.removeItem("studyhub.theme.v1");}catch(e){}}if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>Network Story · Lec 5 + Lec 6 · From "what is a network" to Subnetting</title>
 <style>
-:root{--bg:#0e1116;--card:#171c24;--card2:#1e2530;--tx:#e8edf3;--mut:#9aa7b6;--ac:#5eead4;--ac2:#fbbf24;--bad:#f87171;--ok:#4ade80;--line:#2a3340}
+:root{--bg:var(--ink2);--card:var(--ink2);--card2:var(--ink2);--tx:var(--card2);--mut:var(--gline);--ac:var(--green);--ac2:var(--tan);--bad:var(--tan-soft);--ok:var(--green);--line:var(--ink2)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,Segoe UI,Roboto,sans-serif}
 header{padding:28px 20px 10px;max-width:900px;margin:auto}
@@ -14,65 +14,65 @@ h1{margin:0 0 6px;font-size:26px}
 nav{position:sticky;top:0;z-index:5;background:#0e1116ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 nav div{max-width:900px;margin:auto;display:flex;gap:6px;overflow-x:auto;padding:8px 12px}
 nav button{flex:none;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:14px}
-nav button.on{background:var(--ac);color:#06201c;border-color:var(--ac);font-weight:700}
+nav button.on{background:var(--ac);color:var(--green2);border-color:var(--ac);font-weight:700}
 main{max-width:900px;margin:auto;padding:14px 16px 80px}
 section{display:none}section.on{display:block}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
-.story{border-left:4px solid var(--ac2);background:#241f12}
+.story{border-left:4px solid var(--ac2);background:var(--warn)}
 .story b.t{color:var(--ac2)}
 h2{font-size:21px;margin:8px 0}
 h3{font-size:17px;margin:14px 0 4px;color:var(--ac)}
 p{margin:8px 0}
 .ar{direction:rtl;text-align:right;background:var(--card2);border-radius:10px;padding:10px 14px;font-size:16.5px;line-height:1.9;border-right:3px solid var(--ac)}
 .en{direction:ltr;text-align:left}
-code,.bin{font-family:ui-monospace,Consolas,monospace;background:#0a0d12;border:1px solid var(--line);border-radius:6px;padding:1px 6px;direction:ltr;unicode-bidi:isolate}
-.eq{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:#0a0d12;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;overflow-x:auto;white-space:pre}
+code,.bin{font-family:ui-monospace,Consolas,monospace;background:var(--ink2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;direction:ltr;unicode-bidi:isolate}
+.eq{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:var(--ink2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;overflow-x:auto;white-space:pre}
 .tw{overflow-x:auto;direction:ltr}
 table{border-collapse:collapse;width:100%;margin:8px 0;font-family:ui-monospace,Consolas,monospace;font-size:14px}
 th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;white-space:nowrap}
 th{background:var(--card2);color:var(--ac)}
-.warn{border-left:4px solid var(--bad);background:#2a1618}
-.tip{border-left:4px solid var(--ok);background:#12241a}
+.warn{border-left:4px solid var(--bad);background:var(--bad)}
+.tip{border-left:4px solid var(--ok);background:var(--green2)}
 button.sol{background:var(--card2);color:var(--ac);border:1px solid var(--ac);border-radius:8px;padding:7px 14px;cursor:pointer;margin:6px 0}
 .hid{display:none}.hid.on{display:block}
 .opt{display:block;width:100%;text-align:left;background:var(--card2);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin:6px 0;cursor:pointer;font-size:15px;direction:ltr}
-.opt.good{border-color:var(--ok);background:#12301f}.opt.bad{border-color:var(--bad);background:#35181b}
+.opt.good{border-color:var(--ok);background:var(--green2)}.opt.bad{border-color:var(--bad);background:var(--bad)}
 .fb{margin-top:6px;font-size:15px}
 .score{position:fixed;bottom:12px;left:12px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;z-index:6}
-input,select{background:#0a0d12;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;direction:ltr}
+input,select{background:var(--ink2);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;direction:ltr}
 .calc .out{margin-top:10px;font-family:ui-monospace,monospace;white-space:pre-wrap;direction:ltr;text-align:left}
 .bits span{display:inline-block;width:16px;text-align:center}
 .keep{}
 .key{display:none}
 .n{color:var(--ac)} .h{color:var(--ac2)}
-@media print{#s5 .eq{font-size:10.5px;padding:6px 8px}#s5 p{margin:4px 0}#s5 .ar{padding:4px 10px;font-size:14px}h2{break-after:avoid}#quiz .card{break-inside:avoid}.key{display:block!important;border:1px solid #999;padding:4px 8px;margin-top:4px;font-size:13px}table{break-inside:avoid;font-size:11px}th,td{white-space:normal!important;padding:4px 5px}.tw{overflow:visible}h3,.n,.h{color:#064e46!important}h1,h2{color:#000}.sub{color:#333}header{padding:0 0 6px}section{page-break-before:avoid}#s0{page-break-before:avoid!important}.keep,.eq,.ar{break-inside:avoid}h3{break-after:avoid}.eq{white-space:pre-wrap!important}th{background:#ddd!important}nav,.score,button.sol,.calc{display:none}.hid{display:block!important}section{display:block!important;page-break-before:always}#s0{page-break-before:avoid}body{background:#fff;color:#000}.card,.ar,.eq,code{background:#fff!important;color:#000!important;border-color:#999!important}th{color:#000!important}.opt{border:1px solid #999;color:#000;background:#fff}}
+@media print{#s5 .eq{font-size:10.5px;padding:6px 8px}#s5 p{margin:4px 0}#s5 .ar{padding:4px 10px;font-size:14px}h2{break-after:avoid}#quiz .card{break-inside:avoid}.key{display:block!important;border:1px solid var(--muted);padding:4px 8px;margin-top:4px;font-size:13px}table{break-inside:avoid;font-size:11px}th,td{white-space:normal!important;padding:4px 5px}.tw{overflow:visible}h3,.n,.h{color:var(--green2)!important}h1,h2{color:var(--ink)}.sub{color:var(--ink)}header{padding:0 0 6px}section{page-break-before:avoid}#s0{page-break-before:avoid!important}.keep,.eq,.ar{break-inside:avoid}h3{break-after:avoid}.eq{white-space:pre-wrap!important}th{background:var(--inset)!important}nav,.score,button.sol,.calc{display:none}.hid{display:block!important}section{display:block!important;page-break-before:always}#s0{page-break-before:avoid}body{background:var(--paper);color:var(--ink)}.card,.ar,.eq,code{background:var(--paper)!important;color:var(--ink)!important;border-color:var(--muted)!important}th{color:var(--ink)!important}.opt{border:1px solid var(--muted);color:var(--ink);background:var(--paper)}}
 </style><style id="bil-style">
 /* ---- bilingual separation layer (EN / AR) ---- */
 [data-bil]{unicode-bidi:isolate}
-[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,#fbbf24);
-  background:color-mix(in srgb, var(--bil-ar,#fbbf24) 7%, transparent);
+[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,var(--tan));
+  background:color-mix(in srgb, var(--bil-ar,var(--tan)) 7%, transparent);
   padding:9px 12px 9px 10px;border-radius:12px;margin:10px 0}
-[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
-  background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
+[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,var(--gline));
+  background:color-mix(in srgb, var(--bil-en,var(--gline)) 7%, transparent);
   padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
 [data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
-  letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
+  letter-spacing:.08em;color:var(--bil-ar,var(--tan));opacity:.85;margin:0 0 4px;line-height:1;
   font-family:"Segoe UI",Tahoma,Arial,sans-serif}
 [data-bil="en"][data-bil-lab]::before{content:"EN";display:block;font-size:.62rem;font-weight:700;
-  letter-spacing:.12em;color:var(--bil-en,#4f8cff);opacity:.85;margin:0 0 4px;line-height:1;
+  letter-spacing:.12em;color:var(--bil-en,var(--gline));opacity:.85;margin:0 0 4px;line-height:1;
   font-family:"Segoe UI",system-ui,Arial,sans-serif}
-bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8cff) 16%, transparent);
+bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,var(--gline)) 16%, transparent);
   border-radius:4px;padding:0 3px;font-style:normal}
 bdi.bil-nw{white-space:nowrap}
 h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
-  font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
+  font-size:.92em;font-weight:500;color:var(--dim,var(--gline));margin-top:3px;letter-spacing:0}
 td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 @media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
 
 /* page-local: this is the one dark-themed deck in the hub; these two are its own
    surfaces - a filled active tab and a dark equation block. */
-nav button.on{background:#3B5B4B!important;color:#fff!important;border-color:#3B5B4B!important}
-.eq,.keep .eq{color:#E6EDF3!important;-webkit-text-fill-color:currentColor!important}
+nav button.on{background:#3B5B4B!important;color:var(--paper)!important;border-color:#3B5B4B!important}
+.eq,.keep .eq{color:var(--card2)!important;-webkit-text-fill-color:currentColor!important}
 </style></head><link rel="stylesheet" href="../hub-study.css?v=33">
 <body>
 <header>

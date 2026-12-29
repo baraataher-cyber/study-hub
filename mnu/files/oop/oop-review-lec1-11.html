@@ -9,18 +9,18 @@
 <title>مراجعة OOP في C++: من الـ Structs للـ Polymorphism</title>
 <style>
 :root{
-  --bg:#f6f1e7; --card:#fffdf8; --ink:#1f2328; --muted:#5d6570; --line:#e3d9c6;
-  --gold:#b8860b; --gold-bg:#fdf3d7; --blue:#1f5f8b; --blue-bg:#eaf3fa;
-  --green:#1f7a4d; --green-bg:#e9f7ef; --red:#a8322d; --red-bg:#fdecea;
-  --code-bg:#1d2129; --code-ink:#e6edf3; --out-bg:#f2f5f7; --out-ink:#243040;
-  --chip:#efe6d4;
+  --bg:var(--tan-soft); --card:var(--tan-soft); --ink:var(--ink2); --muted:var(--ink2); --line:var(--tan-fill);
+  --gold:var(--warn); --gold-bg:var(--tan-soft); --blue:var(--ink2); --blue-bg:var(--card2);
+  --green:var(--green2); --green-bg:var(--gsoft); --red:var(--bad); --red-bg:var(--inset);
+  --code-bg:var(--ink2); --code-ink:var(--card2); --out-bg:var(--card2); --out-ink:var(--ink2);
+  --chip:var(--tan-soft);
 }
 html[data-theme="dark"]{
-  --bg:#12151b; --card:#191d25; --ink:#e8ecf1; --muted:#9aa4b2; --line:#2b3240;
-  --gold:#e0b34a; --gold-bg:#2b2416; --blue:#7cc0ea; --blue-bg:#16222e;
-  --green:#7fd6a6; --green-bg:#14261c; --red:#f0a6a1; --red-bg:#2a1717;
-  --code-bg:#0e1116; --code-ink:#e6edf3; --out-bg:#11161d; --out-ink:#cfd8e3;
-  --chip:#232a35;
+  --bg:var(--ink2); --card:var(--ink2); --ink:var(--card2); --muted:var(--gline); --line:var(--ink2);
+  --gold:var(--tan); --gold-bg:var(--warn); --blue:var(--gline); --blue-bg:var(--ink2);
+  --green:var(--green); --green-bg:var(--green2); --red:var(--tan-soft); --red-bg:var(--bad);
+  --code-bg:var(--ink2); --code-ink:var(--card2); --out-bg:var(--ink2); --out-ink:var(--inset);
+  --chip:var(--ink2);
 }
 *{box-sizing:border-box}
 body{
@@ -97,7 +97,7 @@ details summary{cursor:pointer;font-weight:600}
   border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;
   padding:7px 14px;font-family:inherit;font-size:.9rem;cursor:pointer;margin:6px 4px 6px 0;
 }
-.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn.primary{background:var(--blue);color:var(--paper);border-color:var(--blue)}
 .score{font-weight:700;color:var(--blue)}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.92rem}
 .mono{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Menlo,Consolas,monospace}
@@ -122,23 +122,23 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:24px 12px 4
 <style id="bil-style">
 /* ---- bilingual separation layer (EN / AR) ---- */
 [data-bil]{unicode-bidi:isolate}
-[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,#fbbf24);
-  background:color-mix(in srgb, var(--bil-ar,#fbbf24) 7%, transparent);
+[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,var(--tan));
+  background:color-mix(in srgb, var(--bil-ar,var(--tan)) 7%, transparent);
   padding:9px 12px 9px 10px;border-radius:12px;margin:10px 0}
-[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
-  background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
+[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,var(--gline));
+  background:color-mix(in srgb, var(--bil-en,var(--gline)) 7%, transparent);
   padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
 [data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
-  letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
+  letter-spacing:.08em;color:var(--bil-ar,var(--tan));opacity:.85;margin:0 0 4px;line-height:1;
   font-family:"Segoe UI",Tahoma,Arial,sans-serif}
 [data-bil="en"][data-bil-lab]::before{content:"EN";display:block;font-size:.62rem;font-weight:700;
-  letter-spacing:.12em;color:var(--bil-en,#4f8cff);opacity:.85;margin:0 0 4px;line-height:1;
+  letter-spacing:.12em;color:var(--bil-en,var(--gline));opacity:.85;margin:0 0 4px;line-height:1;
   font-family:"Segoe UI",system-ui,Arial,sans-serif}
-bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8cff) 16%, transparent);
+bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,var(--gline)) 16%, transparent);
   border-radius:4px;padding:0 3px;font-style:normal}
 bdi.bil-nw{white-space:nowrap}
 h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
-  font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
+  font-size:.92em;font-weight:500;color:var(--dim,var(--gline));margin-top:3px;letter-spacing:0}
 td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 @media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
 </style><link rel="stylesheet" href="../hub-study.css?v=33">

@@ -40,7 +40,7 @@
 <style>
 textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;border-bottom:1px solid var(--line-soft);padding:11px 13px;
   font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:18px;color:var(--ink);direction:ltr;text-align:left;resize:vertical}
-.runbtn-live{height:32px;padding:0 13px;border-radius:9px;background:var(--olive);color:#14160F;border:0;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer}
+.runbtn-live{height:32px;padding:0 13px;border-radius:9px;background:var(--olive);color:var(--green2);border:0;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer}
 .out2{padding:9px 13px;font-size:11.5px;line-height:18px;background:var(--inset);direction:ltr;text-align:left;
   font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--ink);white-space:pre-wrap;min-height:38px}
 .ed-wrap{display:flex;background:var(--inset);border-bottom:1px solid var(--line-soft);direction:ltr}
@@ -51,13 +51,13 @@ textarea.ed-ta{position:relative;display:block;width:100%;min-height:130px;backg
 textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
 .ed-body.typing .ed-hl{visibility:hidden}
 .ed-body.typing textarea.ed-ta{color:var(--ink)}
-.ed-hl .k{color:#355F91}
-.ed-hl .s{color:#6B4E8E}
+.ed-hl .k{color:var(--ink2)}
+.ed-hl .s{color:var(--bad)}
 .ed-hl .c{color:var(--ink-2);font-style:italic}
 .ed-hl .n{color:#8A5E22}
-.ed-hl .p{color:#8E3B2E}
-.out2 .ok{color:#3C5B3B}
-.out2 .err{color:#8E3B2E}
+.ed-hl .p{color:var(--bad)}
+.out2 .ok{color:var(--green2)}
+.out2 .err{color:var(--bad)}
 </style>
 </head>
 <body class="subj-page">

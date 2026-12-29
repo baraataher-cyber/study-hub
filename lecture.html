@@ -43,11 +43,11 @@
 .wrap{max-width:1024px}
 textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;border-bottom:1px solid var(--line-soft);padding:11px 13px;
   font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:18px;color:var(--ink);direction:ltr;text-align:left;resize:vertical}
-.runbtn-live{height:32px;padding:0 13px;border-radius:9px;background:var(--olive);color:#14160F;border:0;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer}
+.runbtn-live{height:32px;padding:0 13px;border-radius:9px;background:var(--olive);color:var(--green2);border:0;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer}
 .out2{padding:9px 13px;font-size:11.5px;line-height:18px;background:var(--inset);direction:ltr;text-align:left;
   font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--ink);white-space:pre-wrap;min-height:38px}
-.out2 .ok{color:#3C5B3B}
-.out2 .err{color:#8E3B2E}
+.out2 .ok{color:var(--green2)}
+.out2 .err{color:var(--bad)}
 .excard{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;overflow:hidden}
 /* a file row says what it is before you open it: type, name, size and pages */
 #files.continue{display:block;padding:2px 16px}
@@ -67,7 +67,7 @@ textarea.editor{width:100%;min-height:130px;background:var(--inset);border:0;bor
 .lec-nav .t{display:block;font-size:13.5px;line-height:21px;margin-top:2px}
 .alllec{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
 .alllec a{font-size:12.5px;line-height:18px;padding:6px 10px;border:1px solid var(--line);border-radius:9px;text-decoration:none;color:var(--ink);background:var(--surface)}
-.alllec a[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:#F3F5EE;font-weight:600}
+.alllec a[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--gsoft);font-weight:600}
 @media (max-width:420px){.lec-nav{grid-template-columns:1fr}}
 .excard .q{padding:13px;border-bottom:1px solid var(--line-soft)}
 .excard code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;background:var(--inset);padding:1px 4px;border-radius:4px;direction:ltr;display:inline-block;unicode-bidi:isolate}
@@ -81,7 +81,7 @@ table.exd th{color:var(--ink-2);font-weight:600}
 .reqlist{list-style:none;margin:0;padding:0;font-size:12.5px;line-height:22px}
 .reqlist li{color:var(--ink-2)}
 .reqlist li.ok{color:var(--ink)}
-.reqlist li.no{color:#8E3B2E}
+.reqlist li.no{color:var(--bad)}
 .ed-wrap{display:flex;background:var(--inset);border-bottom:1px solid var(--line-soft);direction:ltr}
 .ed-gut{flex:0 0 auto;white-space:pre;padding:11px 6px 11px 10px;text-align:right;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:18px;color:var(--ink-2);opacity:.6;user-select:none;overflow:hidden;min-width:26px}
 .ed-body{position:relative;flex:1 1 auto;min-width:0}
@@ -90,11 +90,11 @@ textarea.ed-ta{position:relative;display:block;width:100%;min-height:130px;backg
 textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
 .ed-body.typing .ed-hl{visibility:hidden}
 .ed-body.typing textarea.ed-ta{color:var(--ink)}
-.ed-hl .k{color:#355F91}
-.ed-hl .s{color:#6B4E8E}
+.ed-hl .k{color:var(--ink2)}
+.ed-hl .s{color:var(--bad)}
 .ed-hl .c{color:var(--ink-2);font-style:italic}
 .ed-hl .n{color:#8A5E22}
-.ed-hl .p{color:#8E3B2E}
+.ed-hl .p{color:var(--bad)}
 .pre-out{margin:8px 0 0;font-size:11.5px;line-height:18px;background:var(--inset);padding:8px 10px;border-radius:8px;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--ink);white-space:pre-wrap}
 </style>
 </head>
@@ -187,7 +187,7 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
       </div>
       <div id="ex-web" hidden style="padding:0 13px 12px">
         <p style="margin:0 0 6px;font-size:12px;line-height:20px;color:var(--ink-2)"><span class="en">Your page, running here in a sandboxed frame: no server, no key.</span><span class="ar" lang="ar" dir="rtl">صفحتك شغّالة هنا في إطار معزول: من غير سيرفر ومن غير مفتاح.</span></p>
-        <iframe id="ex-frame" sandbox="allow-scripts" title="Your page" style="display:block;width:100%;height:250px;border:1px solid var(--line-soft);border-radius:10px;background:#fff"></iframe>
+        <iframe id="ex-frame" sandbox="allow-scripts" title="Your page" style="display:block;width:100%;height:250px;border:1px solid var(--line-soft);border-radius:10px;background:ffffff"></iframe>
       </div>
       <div id="ex-in-wrap" hidden style="padding:0 13px 10px">
         <label for="ex-in" style="display:block;font-size:12px;line-height:20px;color:var(--ink-2);margin:8px 0 4px"><span class="en">Input the program reads, one value per line</span><span class="ar" lang="ar" dir="rtl">الدخل اللي البرنامج بيقراه، قيمة في كل سطر</span></label>
@@ -830,7 +830,7 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
   var webFrame=null, webAfter=null, webJudge=false;
   function webDoc(src){
     var doc=/<html[\s>]/i.test(src) ? src
-      : '<!doctype html><html lang="en"><head><meta charset="utf-8"><style>body{font-family:system-ui,-apple-system,sans-serif;margin:14px;color:#1b1b1b;background:#fff;line-height:1.5}</style></head><body>'+src+
+      : '<!doctype html><html lang="en"><head><meta charset="utf-8"><style>body{font-family:system-ui,-apple-system,sans-serif;margin:14px;color:var(--ink);background:var(--paper);line-height:1.5}</style></head><body>'+src+
         /* the closing tag is escaped: a literal one would end this page's own script
            block and print the rest of the file as text on the page */
         '<script src="/study-hub/visit.js?v=2" defer><\/script><script src="mnu/theme.js?v=17"></script><script>(function(){try{if(window.MNU_THEME&&window.MNU_THEME.watch)window.MNU_THEME.watch();}catch(e){}})();</script>

@@ -3,40 +3,40 @@
 <link rel="icon" type="image/png" href="/study-hub/mnu/icon-32.png">
 <script>(function(){try{var K="mnu-hub-v1",h=JSON.parse(localStorage.getItem(K)||"{}"),t=h.theme;if(t!=="dark"&&t!=="light"){var l=localStorage.getItem("ds-sec-theme")||localStorage.getItem("dsq-theme")||localStorage.getItem("studyhub.theme.v1");if(l==="dark"||l==="light"){t=l;h.theme=l;localStorage.setItem(K,JSON.stringify(h));}try{localStorage.removeItem("ds-sec-theme");localStorage.removeItem("dsq-theme");localStorage.removeItem("studyhub.theme.v1");}catch(e){}}if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>OOP C++ - One Question per Lecture</title>
 <style>
-:root{--bg:#0f1220;--card:#181c30;--ac:#7c9cff;--tx:#e8ebf7;--mu:#9aa3c7;--ok:#4ade80;--wa:#fbbf24}
+:root{--bg:var(--ink2);--card:var(--ink2);--ac:var(--gline);--tx:var(--card2);--mu:var(--gline);--ok:var(--green);--wa:var(--tan)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,sans-serif;transition:.3s}
 .w{max-width:860px;margin:auto;padding:20px 14px 60px}h1{font-size:1.5rem;margin:.2em 0}.sub{color:var(--mu);margin-bottom:14px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tab{background:var(--card);color:var(--tx);border:1px solid #2a3050;border-radius:12px;padding:8px 14px;cursor:pointer;font:inherit;transition:.25s}
-.tab:hover{transform:translateY(-2px)}.tab.on{background:var(--ac);color:#0b1030;font-weight:700}.tab.done::after{content:" ✓"}
-.card{background:var(--card);border-radius:16px;padding:18px;border:1px solid #2a3050;animation:f .35s}@keyframes f{from{opacity:0;transform:translateY(8px)}}
-.q{font-size:1.08rem}.note{background:#3a2f10;color:var(--wa);border-radius:10px;padding:8px 12px;margin:10px 0;font-size:.92rem}
-.btn{background:var(--ac);color:#0b1030;border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;margin:6px 6px 6px 0;transition:.2s}.btn.g{background:#2a3050;color:var(--tx)}.btn:active{transform:scale(.96)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tab{background:var(--card);color:var(--tx);border:1px solid var(--ink2);border-radius:12px;padding:8px 14px;cursor:pointer;font:inherit;transition:.25s}
+.tab:hover{transform:translateY(-2px)}.tab.on{background:var(--ac);color:var(--ink2);font-weight:700}.tab.done::after{content:" ✓"}
+.card{background:var(--card);border-radius:16px;padding:18px;border:1px solid var(--ink2);animation:f .35s}@keyframes f{from{opacity:0;transform:translateY(8px)}}
+.q{font-size:1.08rem}.note{background:var(--warn);color:var(--wa);border-radius:10px;padding:8px 12px;margin:10px 0;font-size:.92rem}
+.btn{background:var(--ac);color:var(--ink2);border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;margin:6px 6px 6px 0;transition:.2s}.btn.g{background:var(--ink2);color:var(--tx)}.btn:active{transform:scale(.96)}
 .sol{display:none;margin-top:10px}.sol.on{display:block;animation:f .35s}
-.cb{position:relative}pre{direction:ltr;text-align:left;background:#0a0d1a;border-radius:12px;padding:14px;overflow:auto;font:14px/1.5 ui-monospace,Consolas,monospace;margin:8px 0}
-.cp{position:absolute;top:14px;right:8px;background:#2a3050;color:var(--tx);border:0;border-radius:8px;padding:4px 10px;cursor:pointer;font-size:.8rem}
+.cb{position:relative}pre{direction:ltr;text-align:left;background:var(--ink2);border-radius:12px;padding:14px;overflow:auto;font:14px/1.5 ui-monospace,Consolas,monospace;margin:8px 0}
+.cp{position:absolute;top:14px;right:8px;background:var(--ink2);color:var(--tx);border:0;border-radius:8px;padding:4px 10px;cursor:pointer;font-size:.8rem}
 .out{border-left:3px solid var(--ok)}.lab{color:var(--mu);font-size:.85rem;margin-top:10px}
-.ar{direction:rtl;text-align:right;background:#12172b;border-radius:12px;padding:12px 14px;margin-top:10px}
+.ar{direction:rtl;text-align:right;background:var(--ink2);border-radius:12px;padding:12px 14px;margin-top:10px}
 .pr{color:var(--mu);font-size:.9rem}
 </style><style id="bil-style">
 /* ---- bilingual separation layer (EN / AR) ---- */
 [data-bil]{unicode-bidi:isolate}
-[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,#fbbf24);
-  background:color-mix(in srgb, var(--bil-ar,#fbbf24) 7%, transparent);
+[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,var(--tan));
+  background:color-mix(in srgb, var(--bil-ar,var(--tan)) 7%, transparent);
   padding:9px 12px 9px 10px;border-radius:12px;margin:10px 0}
-[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
-  background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
+[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,var(--gline));
+  background:color-mix(in srgb, var(--bil-en,var(--gline)) 7%, transparent);
   padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
 [data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
-  letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
+  letter-spacing:.08em;color:var(--bil-ar,var(--tan));opacity:.85;margin:0 0 4px;line-height:1;
   font-family:"Segoe UI",Tahoma,Arial,sans-serif}
 [data-bil="en"][data-bil-lab]::before{content:"EN";display:block;font-size:.62rem;font-weight:700;
-  letter-spacing:.12em;color:var(--bil-en,#4f8cff);opacity:.85;margin:0 0 4px;line-height:1;
+  letter-spacing:.12em;color:var(--bil-en,var(--gline));opacity:.85;margin:0 0 4px;line-height:1;
   font-family:"Segoe UI",system-ui,Arial,sans-serif}
-bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8cff) 16%, transparent);
+bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,var(--gline)) 16%, transparent);
   border-radius:4px;padding:0 3px;font-style:normal}
 bdi.bil-nw{white-space:nowrap}
 h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
-  font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
+  font-size:.92em;font-weight:500;color:var(--dim,var(--gline));margin-top:3px;letter-spacing:0}
 td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 @media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
 </style><link rel="stylesheet" href="../hub-study.css?v=33">
