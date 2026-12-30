@@ -311,6 +311,7 @@
       '}',
       'html[data-mnu-chrome] a.back,html[data-mnu-chrome] a.hubback,html[data-mnu-chrome] .hubbar,',
       'html[data-mnu-chrome] .hubtop,html[data-mnu-chrome] .topbar,html[data-mnu-chrome] #mnuBackChip{display:none!important}',
+      'html[data-mnu-chrome] header.top .brand,html[data-mnu-chrome] header.top [data-lang]{display:none!important}',
       '[data-mnu-hide="1"]{display:none!important}',
       'html[data-mnu-chrome] #themeBtn,html[data-mnu-chrome] .icon-tg,html[data-mnu-chrome] #langBtn,',
       'html[data-mnu-chrome] [data-theme-toggle],html[data-mnu-chrome] [data-mnu-lang-toggle],',
@@ -358,7 +359,20 @@
       lb.setAttribute("aria-label", en ? "Switch language" : "\u062a\u063a\u064a\u064a\u0631 \u0627\u0644\u0644\u063a\u0629");
       var lbl = function () { var t = (pageLang.textContent || "").trim(); lb.textContent = t || (en ? "AR" : "EN"); };
       lbl();
-      lb.addEventListener("click", function () { try { pageLang.click(); } catch (e) {} setTimeout(lbl, 60); }, false);
+      lb.addEventListener("click", function () {
+        /* a page may offer a row of language buttons (both / en / ar); click the next
+           one that is not already pressed so the chrome's single control cycles too */
+        try {
+          var list = [].slice.call(document.querySelectorAll('#langBtn, [data-mnu-lang-toggle], button[data-lang]'));
+          var at = -1;
+          for (var i = 0; i < list.length; i++) {
+            if (list[i].getAttribute('aria-pressed') === 'true') at = i;
+          }
+          var next = list.length > 1 ? list[(at + 1) % list.length] : (list[0] || pageLang);
+          next.click();
+        } catch (e) {}
+        setTimeout(lbl, 60);
+      }, false);
       try { new MutationObserver(lbl).observe(pageLang, { childList: true, characterData: true, subtree: true, attributes: true }); } catch (e) {}
       var tools = h.querySelector(".mnu-chrome-tools");
       if (tools) tools.insertBefore(lb, tools.firstChild);
