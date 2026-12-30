@@ -25,6 +25,8 @@ button{font:inherit;color:inherit}
 .back{flex:0 0 auto;text-decoration:none;color:var(--txt);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 12px;height:40px;display:inline-flex;align-items:center;font-size:.85rem}
 .back:hover{border-color:var(--ink2)}
 .bar{position:sticky;top:0;z-index:25;background:rgba(10,15,30,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+
+}
 .bar-in{max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 12px}
 .stats{flex:1 1 100%;font-size:.79rem;color:var(--dim);order:1;line-height:1.3}
 .stats b{color:var(--txt);font-weight:600}
@@ -106,6 +108,25 @@ body{font-family:"Alexandria","DM Sans",system-ui,-apple-system,"Segoe UI",Tahom
 .ch3-link{color:var(--dim)}
 @media (max-width:599px){.hubwrap{height:52px;padding:0 12px}.hubback{height:32px;padding:0 8px;font-size:11.5px}.hublogo svg{height:20px}.bar{top:52px!important}}
 @media(max-width:700px){button.solve{min-height:44px;min-width:44px}button.seg{min-width:44px;min-height:44px}}
+/* the hub chrome band carries the way back, the language and the theme, so it is
+   the thing that must stay reachable while the questions scroll. It sticks, and the
+   counter row sticks directly under it instead of leaving a band of page behind.
+   On a phone both are compressed so the pair stays under a fifth of the screen. */
+header#mnuChrome{position:sticky;top:0;z-index:60}
+.bar{top:61px}
+@media (max-width:560px){
+  header#mnuChrome .mnu-chrome-in{padding:3px 12px}
+  header#mnuChrome .mnu-chrome-brand{min-height:34px}
+  header#mnuChrome .mnu-chrome-name{font-size:16px}
+  /* the counter row is two rows of 44px controls at this width: stacked under a
+     sticky chrome band the pair would eat 40% of a 390 screen, so on a phone the
+     band sticks and the counter scrolls with the questions */
+  .bar{position:static;top:auto}
+  .bar-in{flex-wrap:nowrap;padding:3px 10px;gap:6px}
+  .stats{flex:1 1 auto;order:0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .segs{flex:0 0 auto;flex-wrap:nowrap}
+  .bar-in>*{min-width:0}
+  .seg,.reset{padding:3px 8px;font-size:12px;min-height:30px}
 </style>
 </head>
 <body>
@@ -266,8 +287,8 @@ build();
 </script>
 <script src="../../notice.js?v=4" defer></script>
 <script src="/study-hub/visit.js?v=1" defer></script>
-<script src="../../theme.js?v=25"></script><script>(function(){try{if(window.MNU_THEME&&window.MNU_THEME.watch)window.MNU_THEME.watch();}catch(e){}})();</script>
-<script src="../../theme.js?v=25"></script>
+<script src="../../theme.js?v=26"></script><script>(function(){try{if(window.MNU_THEME&&window.MNU_THEME.watch)window.MNU_THEME.watch();}catch(e){}})();</script>
+<script src="../../theme.js?v=26"></script>
 <script>(function(){var b=document.getElementById("themeBtn");if(!b)return;b.onclick=function(){var r=document.documentElement,t=r.getAttribute("data-theme")==="dark"?"light":"dark";var c=function(){r.setAttribute("data-theme",t);try{var K="mnu-hub-v1",h=JSON.parse(localStorage.getItem(K)||"{}");h.theme=t;localStorage.setItem(K,JSON.stringify(h));}catch(e){}};if(window.MNU_THEME&&window.MNU_THEME.flip){window.MNU_THEME.flip(b,c);}else{c();}};})();</script>
 </body>
 </html>
