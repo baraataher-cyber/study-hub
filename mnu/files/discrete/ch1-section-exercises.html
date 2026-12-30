@@ -183,6 +183,16 @@ header.top .brand-logo{flex:0 0 auto}
 /* the mark must stay inside its own box: the svg paints its glyphs, nothing outside */
 header.top .brand-logo{overflow:hidden}
 header.top .brand-logo svg{overflow:hidden;width:auto;max-width:100%;display:block}
+
+/* phones only: the sheet is read on a phone at arm's length, so nothing sits
+   below 12px and anything read as prose is 13px with a proportional line height.
+   From 561px up nothing changes: the desktop sheet stays dense on purpose. */
+@media (max-width:560px){
+  .eyebrow,.fmt .box .k,.fmt .box .d,.q-h .t,.q-h .m,.sol-h,.topic-head .meta,.metaline,.dedupe,
+  .fbtn,.hubrow,.hubrow .hr-t,.gone,.q-num span,.it .l,.btn,.btn-sm,.si-h,.si .why b,table.tt th,
+  .foot,.foot .cr,.made-ar,.made-en,.back,.seg button,.si .why,table.tt{font-size:12px}
+  .lede,.ask,.si .ar,.si .en,.it .x.eq,.note,.sub{font-size:13px;line-height:1.65}
+}
 </style>
 </head>
 <body>
