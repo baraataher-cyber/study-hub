@@ -730,6 +730,11 @@ html[data-theme="dark"] .who-mine{color:#10201A;background:var(--green2,#A5CFB4)
   .topbar .signin-m{display:inline-flex;align-items:center;justify-content:center;width:44px;min-width:44px;height:44px;padding:0}
   .topbar .signin-m .si-t{display:none}
   .topbar .signin-m .si-ico{display:inline-flex}
+  /* at 320 and 340 the row cannot hold four controls beside the wordmark. The
+     mode switch is the one that also lives in the drawer, so it is the one that
+     goes; the language, the assistant and the sign-in have no other way in. */
+  .topbar .theme-m{display:none}
+  .sidebar .brand{margin-inline-end:var(--s2)}
   .topbar .lang-btn span{display:none}
   .topbar .lang-btn{padding:0 var(--s2)}
   .h,h1.h{font-size:22px}
