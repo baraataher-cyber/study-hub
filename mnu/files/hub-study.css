@@ -400,3 +400,8 @@ html[data-theme="dark"] .opt.bad,html[data-theme="dark"] .opt.wrong{background:#
 .code,pre,code,kbd,samp{unicode-bidi:isolate}
 .code{direction:ltr;text-align:left}
 pre code,pre{unicode-bidi:isolate}
+
+/* 44px touch targets (audit item). A student on a phone taps these, not a mouse.
+   Only the button and chip classes that measured under 44px are raised here; inline
+   links inside running text stay as they are, they are reading, not tapping. */
+.pv-btn,.opt,.cp,.fbtn,.tabbtn,.btn,.sum-mark,.ansbtn,.sum-subj,.chip{min-height:44px}
