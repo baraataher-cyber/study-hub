@@ -1077,8 +1077,8 @@
       var n = counts(s), d = doneOf(s), tot = n.l + n.sec, fin = contentDone(s), pct = pctOf(s);
       return '<button class="card subj-row" data-go="subject/' + s.id + '">' +
         '<span class="sr-mk" aria-hidden="true">' + (MARKS[s.id] || "?") + "</span>" +
-        '<span class="sr-main"><b>' + T(s.name) + "</b><i>" + count(n.l, "lec", ar) + " · " + (n.sec ? count(n.sec, "sec", ar) + " · " : "") +
-          (fin ? (ar ? "خلصت كلها" : "all done") : (ar ? "خلصت " + digits(d) + " من " + digits(tot) : digits(d) + " of " + digits(tot) + " done")) +
+        '<span class="sr-main"><b>' + T(s.name) + "</b><i>" + '<span class="nw">' + count(n.l, "lec", ar) + "</span>" + " · " + (n.sec ? '<span class="nw">' + count(n.sec, "sec", ar) + "</span> · " : "") +
+          '<span class="nw">' + (fin ? (ar ? "خلصت كلها" : "all done") : (ar ? "خلصت " + digits(d) + " من " + digits(tot) : digits(d) + " of " + digits(tot) + " done")) + "</span>" +
           (fin ? ' <span class="sr-tag sr-tag-rev" title="' + (ar ? "خلصت كل المحاضرات والسكاشن — المطلوب مراجعة" : "every lecture and section is done - what is left is revision") + '">' + (ar ? "مراجعة" : "review") + "</span>" : (soonIds[s.id] ? ' <span class="sr-tag sr-tag-near">' + (ar ? "امتحان قريب" : "exam soon") + "</span>" : "")) + "</i></span>" +
         '<span class="sr-pct' + (fin ? " done" : "") + '">' + (fin ? '<bdi dir="ltr">' + digits(pct) + "%</bdi>" : pctHTML(s)) + "</span>" +
         '<span class="chev">' + I.chev + "</span></button>";

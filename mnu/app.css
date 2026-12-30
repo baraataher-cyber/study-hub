@@ -2165,3 +2165,7 @@ html[data-theme="dark"] .CodeMirror .cm-keyword{color:#C9AEE4}
 html[data-theme="dark"] .CodeMirror .cm-variable-2{color:#A9C48B}
 
 .signin-m .si-ico{display:none}
+
+/* a count is one unit: at 320 the subject line used to break before the last
+   number and leave a lone digit on its own line under the card */
+.sr-main i .nw{white-space:nowrap}
