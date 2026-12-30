@@ -8,7 +8,7 @@
    device's own dark setting does, so a phone with the lights off never opens white */
 (function(){try{
   var s=JSON.parse(localStorage.getItem("mnu-hub-v1")||"{}");
-  var t=(s.theme==="dark"||s.theme==="light")?s.theme:((window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");
+  var t=(s.theme==="dark"||s.theme==="light")?s.theme:"light";
   document.documentElement.setAttribute("data-theme",t);
 }catch(e){}})();
 </script>

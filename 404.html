@@ -17,7 +17,7 @@
    fills the gap when the page is opened cold with no hub key at all. */
 (function(){
 var t=document.documentElement.getAttribute('data-theme');
-if(t!=='light'&&t!=='dark'){try{t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){t='light'}}
+if(t!=='light'&&t!=='dark'){try{t='light'}catch(e){t='light'}}
 document.documentElement.setAttribute('data-theme',t);
 var l=null;try{l=localStorage.getItem('studyhub.lang.v1')}catch(e){}
 if(l!=='ar'&&l!=='en'){l='ar'}

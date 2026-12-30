@@ -949,7 +949,7 @@ textarea.ed-ta::selection{background:rgba(53,95,145,.22)}
 </script>
 <script>
 (function(){var KEY='studyhub.theme.v1',root=document.documentElement,btn=document.getElementById('theme-toggle');
-function apply(t){if(t)root.setAttribute('data-theme',t);if(btn)btn.innerHTML=(window.SHI?window.SHI.svg((t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))?'sun':'moon'):'');}
+function apply(t){if(t)root.setAttribute('data-theme',t);if(btn)btn.innerHTML=(window.SHI?window.SHI.svg((t==='dark')?'sun':'moon'):'');}
 apply(localStorage.getItem(KEY));
 if(btn)btn.addEventListener('click',function(){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';localStorage.setItem(KEY,n);apply(n);});})();
 </script>

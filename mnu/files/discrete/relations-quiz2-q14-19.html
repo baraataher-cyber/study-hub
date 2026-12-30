@@ -218,11 +218,11 @@ window.DATA = {"papers": [{"id": "rel", "order": 1, "title_en": "Relations · Qu
   var KEY='studyhub.theme.v1', root=document.documentElement, btn=document.getElementById('themeBtn');
   function stored(){ try { var s=JSON.parse(localStorage.getItem('mnu-hub-v1')||'{}'); if(s && (s.theme==='dark'||s.theme==='light')) return s.theme; return localStorage.getItem(KEY); } catch(e){ return null; } }
   function apply(t){ if(t){ root.setAttribute('data-theme',t); } else { root.removeAttribute('data-theme'); }
-    if(btn) btn.textContent = (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) ? '☀' : '☾'; }
+    if(btn) btn.textContent = (t === 'dark') ? '☀' : '☾'; }
   apply(stored());
   if(btn) btn.addEventListener('click', function(){
     var now = root.getAttribute('data-theme');
-    var isDark = now ? now === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var isDark = now === 'dark';
     var next = isDark ? 'light' : 'dark';
     try { localStorage.setItem(KEY, next); } catch(e){}
     try { var st=JSON.parse(localStorage.getItem('mnu-hub-v1')||'{}'); st.theme=next; localStorage.setItem('mnu-hub-v1', JSON.stringify(st)); } catch(e){}

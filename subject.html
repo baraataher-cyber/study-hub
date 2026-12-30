@@ -245,12 +245,12 @@ console.log(next());</textarea>
   function stored(){ try { var sh=JSON.parse(localStorage.getItem('mnu-hub-v1')||'{}');
       if(sh.theme==='dark'||sh.theme==='light') return sh.theme; } catch(e){}
     try { return localStorage.getItem(KEY); } catch(e){ return null; } }
-  function apply(t){ root.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light'); }
-    if(btn) btn.innerHTML = (window.SHI?window.SHI.svg((t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) ? 'sun' : 'moon'):''); }
+  function apply(t){ root.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+    if(btn) btn.innerHTML = (window.SHI?window.SHI.svg((t === 'dark') ? 'sun' : 'moon'):''); }
   apply(stored());
   if(btn) btn.addEventListener('click', function(){
     var now=root.getAttribute('data-theme');
-    var isDark = now ? now==='dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var isDark = now==='dark';
     var next = isDark ? 'light':'dark';
     try{localStorage.setItem(KEY,next)}catch(e){}
     apply(next);

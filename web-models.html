@@ -367,7 +367,7 @@ Create a heading Our Services (h1) with class page-title, a div with class servi
   try {
     var _sh = {}; try { _sh = JSON.parse(localStorage.getItem('mnu-hub-v1') || '{}'); } catch (e) {}
     applyTheme((_sh.theme === 'dark' || _sh.theme === 'light') ? _sh.theme
-      : (localStorage.getItem(LS_THEME) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')));
+      : (localStorage.getItem(LS_THEME) || 'light'));
   } catch (e) {}
   document.addEventListener('DOMContentLoaded', function () {
     $$('.langbtn').forEach(function (b) {

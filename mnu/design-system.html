@@ -6,7 +6,7 @@
 /* the theme is set before first paint, the same way the hub does it */
 (function(){try{
   var s=JSON.parse(localStorage.getItem("mnu-ds-v1")||"{}");
-  var t=(s.theme==="dark"||s.theme==="light")?s.theme:((window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");
+  var t=(s.theme==="dark"||s.theme==="light")?s.theme:"light";
   document.documentElement.setAttribute("data-theme",t);
 }catch(e){}})();
 </script>
@@ -1285,6 +1285,6 @@
   })();
 })();
 </script>
-<script src="theme.js?v=25"></script><script>(function(){try{if(window.MNU_THEME&&window.MNU_THEME.watch)window.MNU_THEME.watch();}catch(e){}})();</script>
+<script src="theme.js?v=26"></script><script>(function(){try{if(window.MNU_THEME&&window.MNU_THEME.watch)window.MNU_THEME.watch();}catch(e){}})();</script>
 </body>
 </html>
