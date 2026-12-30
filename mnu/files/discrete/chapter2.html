@@ -13,6 +13,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../ds-sum.css?v=16">
+<style>
+/* phones only: nothing a student reads sits below 12px (design-unity pass) */
+@media (max-width:560px){ .meta span.ar,.meta span.en,.chip,.kick{font-size:12px} }
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -220,8 +224,8 @@
   <div class="sech"><span class="n">5</span><h2><span class="ar">المتتابعات والمجاميع</span><span class="en">Sequences and summations</span><span>SEQUENCES</span></h2></div>
   <div class="def">
     <div class="t"><span class="ar">المتتابعة</span><span class="en">Sequence</span></div>
-    <p><span class="ar">قائمة أعداد <b>بالترتيب</b>: <span class="m">{a_n} = {a₁, a₂, a₃, …}</span>، و<span class="m">a_n</span> هو الحد العام، والـ domain هو <span class="m">N</span> أو <span class="m">Z⁺</span>.</span>
-    <span class="en">An ordered list; <span class="m">a_n</span> is the general term.</span></p>
+    <p><span class="ar">قائمة أعداد <b>بالترتيب</b>: <span class="m">{a_n} = {a₁, a₂, a₃, …}</span>، و<span class="m">a_n</span> هو الحد العام، والـ domain هو <span class="m">N</span> أو <span class="m">Z⁺</span>. <b>وفي الصفحة دي الترقيم في الأمثلة والمجموع بيبدأ من <span class="m">n = 0</span></b>، يعني أول حد هو <span class="m">a₀</span>؛ فلو الصيغة مكتوبة على إنها تبدأ من <span class="m">n = 1</span> الحد الأول بيتغيّر.</span>
+    <span class="en">An ordered list; <span class="m">a_n</span> is the general term. <b>On this page the examples and the sums are indexed from <span class="m">n = 0</span></b>, so the first term is <span class="m">a₀</span>; a formula meant to start at <span class="m">n = 1</span> gives a different first term.</span></p>
   </div>
   <div class="scroll"><table class="tbl">
     <thead><tr><th><span class="ar">النوع</span><span class="en">Type</span></th><th><span class="ar">الصيغة</span><span class="en">Form</span></th><th><span class="ar">إزاي تعرفه</span><span class="en">How to spot it</span></th></tr></thead>
@@ -446,6 +450,6 @@ window.DS_QUIZ = [
 <script src="../next-lecture.js?v=1" defer></script>
 <script src="../summary-tools.js?v=1" defer></script>
 <script src="/study-hub/visit.js?v=1" defer></script>
-<script src="../../theme.js?v=25"></script><script>(function(){try{if(window.MNU_THEME&&window.MNU_THEME.watch)window.MNU_THEME.watch();}catch(e){}})();</script>
+<script src="../../theme.js?v=26"></script><script>(function(){try{if(window.MNU_THEME&&window.MNU_THEME.watch)window.MNU_THEME.watch();}catch(e){}})();</script>
 </body>
 </html>
