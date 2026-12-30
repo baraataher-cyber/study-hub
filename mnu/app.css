@@ -2169,3 +2169,12 @@ html[data-theme="dark"] .CodeMirror .cm-variable-2{color:#A9C48B}
 /* a count is one unit: at 320 the subject line used to break before the last
    number and leave a lone digit on its own line under the card */
 .sr-main i .nw{white-space:nowrap}
+
+/* ---------- the phone floor, home's week card ----------
+   the segment and the file button were the last two controls under 44, and the
+   exam word in a day cell was 10px: it is a word now, so it reads at 12. */
+@media (max-width:700px){
+  .wk-tab{min-height:44px}
+  .nc-go{min-height:44px}
+  .wk-day .wd-lbl{font-size:12px;line-height:15px}
+}
