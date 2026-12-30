@@ -222,7 +222,7 @@
     S.pending = false;
     S.uid = uid;
     S.appr = approved();
-    S.xp = 0; S.t = 0; S.b = 0; S.lab = 0; S.dirty = false; S.shown = null; S.board = null; S.boardAt = 0; S.waiting = false;
+    S.xp = 0; S.t = 0; S.b = 0; S.lab = 0; S.dirty = false; S.shown = null; S.board = null; S.boardAt = 0; S.waiting = false; S.hydrated = false;
     if (!uid) { hydrate(); repaint(); return; }
     if (!approved()) { S.waiting = true; hydrate(); repaint(); return; }
     if (!S.db) { S.pending = true; connect(); return; }
@@ -232,6 +232,7 @@
       S.t = Math.max(0, +v.t || 0);
       S.lab = Math.max(0, +v.lab || 0);
       S.b = Math.max(bonus(), +v.b || 0);
+      S.hydrated = true;
       var wasLvl = S.lvl || 0;
       S.lvl = levelOf(S.xp);
       /* the level-up card fires on a level that goes up while the student is here.
@@ -254,7 +255,7 @@
       var floor = floorGet(uid);
       var local = Math.max(S.t + S.b, floor);
       if (local > S.xp) { S.xp = local; S.dirty = true; flush(true); }
-    }).catch(function () { S.error = "read"; hydrate(); repaint(); });
+    }).catch(function () { S.error = "read"; S.hydrated = true; hydrate(); repaint(); });
   }
 
   function flush(force) {
@@ -400,6 +401,9 @@
 
   function cardHTML(opts) {
     if (!authKnown()) return waitCardHTML(opts);
+    /* a signed-in account whose document has not landed yet has no number to show:
+       a placeholder that says "reading" beats a 0 that reads as "you have nothing" */
+    if (S.uid && !S.hydrated) return waitCardHTML(opts);
     var xp = Math.max(S.xp, total(), floorGet(S.uid));
     var lv = levelOf(xp), pct = levelPct(xp), next = levelNext(xp), base = levelBase(xp);
     var left = Math.max(0, next - xp);
@@ -425,6 +429,7 @@
      a dead "level one, 0 XP" next to a sign-in button reads as unfinished. */
   window.MNU_XP_HEADER = function () {
     if (!authKnown() || !S.uid) return "";
+    if (!S.hydrated) return "";
     var xp = Math.max(S.xp, total(), floorGet(S.uid)), lv = levelOf(xp), pct = levelPct(xp);
     var left = Math.max(0, levelNext(xp) - xp);
     /* the chip carries the one number only the board had, and taps through to the
@@ -443,6 +448,7 @@
   window.MNU_XP_READY = false;
   window.MNU_XP_HOME = function () {
     if (!authKnown()) return waitRowHTML();
+    if (S.uid && !S.hydrated) return waitRowHTML();
     var xp = Math.max(S.xp, total(), floorGet(S.uid));
     var lv = levelOf(xp), pct = levelPct(xp), left = Math.max(0, levelNext(xp) - xp);
     var signed = !!S.uid;
