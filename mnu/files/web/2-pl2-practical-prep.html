@@ -107,6 +107,11 @@ h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;
   font-size:.92em;font-weight:500;color:var(--dim,var(--gline));margin-top:3px;letter-spacing:0}
 td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 @media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
+
+/* a long URL in a sentence used to push the whole document sideways at 390:
+   the word may break rather than drag the page with it. Code panels keep their
+   own scrolling, so nothing here touches pre or code. */
+.lec,.note,.qwrap,.qitem,.qsub,header,main{overflow-wrap:anywhere}
 </style></head>
 <link rel="stylesheet" href="../hub-study.css?v=43">
 <body>
