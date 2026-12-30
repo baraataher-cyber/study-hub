@@ -197,3 +197,16 @@ html[data-theme="dark"] .icon-tg .ic-sun{display:block}
 
 /* the page itself never slides sideways: a wide table scrolls inside its own .scroll box */
 html,body{overflow-x:clip}
+
+/* ---------- tables on a phone: fit 390 rather than scroll ----------
+   .scroll .tbl was pinned to min-width:460px, which forced a 102px horizontal
+   scroll at 390 and pushed the verdict column (the answer) off the left edge.
+   Under 560 the table may be 100% and wrap; the verdict column keeps its glyph
+   on one line and gives the rest of the width to the reason. */
+@media (max-width:560px){
+  .scroll .tbl{min-width:0;width:100%}
+  .tbl{font-size:12px}
+  .tbl th,.tbl td{padding:7px 7px;white-space:normal !important}
+  .tbl th:last-child,.tbl td:last-child{width:1%;white-space:nowrap}
+  .tbl td{line-height:18px}
+}
