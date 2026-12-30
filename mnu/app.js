@@ -1442,6 +1442,8 @@
         facts = '<div class="facts"><div class="fact" style="grid-column:1/-1"><div class="lbl">' + I.clock + " " + (ar ? "الوقت والقاعة" : "Time and room") + '</div><b>' + (ar ? "مفيش تفاصيل متسجلة للامتحان ده" : "No details recorded for this exam") + "</b></div>" +
           (showSeat ? '<div class="fact"><div class="lbl">' + I.seat + " " + (ar ? "المقعد" : "Seat") + "</div><b>" + showSeat + "</b></div>" : "") + "</div>";
       } else if (timeUnknown && roomUnknown) {
+        /* "not announced" with no next step sends a student to a group chat and they may
+           not come back: say where it will appear and when to look */
         facts = '<div class="facts"><div class="fact" style="grid-column:1/-1"><div class="lbl">' + I.clock + " " + (ar ? "الوقت والقاعة" : "Time and room") + '</div><b>' + (ar ? "لسه متعلنش" : "Not announced yet") + "</b></div>" +
           (showSeat ? '<div class="fact"><div class="lbl">' + I.seat + " " + (ar ? "المقعد" : "Seat") + "</div><b>" + showSeat + "</b></div>" : "") + "</div>";
       } else {
@@ -1454,7 +1456,7 @@
       /* the oral line belongs to the practical, not to every OS exam: on the January
          final it read as if the final were today and had an oral part */
       if (e.subjId === "os" && isPrac && !past) facts += '<div class="cm-line oral-line">' + oralLine(ar) + "</div>";
-      else if (timeUnknown && !past && !isToday) facts += '<div class="cm-line muted">' + (ar ? "أول ما الوقت والقاعة ينزلوا هيظهروا هنا على الكارت." : "Once the time and room are announced they show up here on this card.") + "</div>";
+      else if ((timeUnknown || roomUnknown) && !past && !isToday) facts += '<div class="cm-line muted">' + (ar ? "أول ما الوقت والقاعة ينزلوا هيظهروا هنا على الكارت." : "Once the time and room are announced they show up here on this card.") + "</div>";
       return '<div class="card exam' + (past ? " done" : next ? " next" : "") + '">' +
         '<div class="top"><span class="date">' + I.cal + " " + T(e.day) + '</span><span class="badge">' + badge + "</span></div>" +
         "<h3>" + nameHTML(T(e.name)) + "</h3>" +
