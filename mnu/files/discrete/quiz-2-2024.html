@@ -172,7 +172,7 @@ summary::-webkit-details-marker{display:none}
     <p class="qen" dir="ltr">b) 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, …</p>
     <details><summary>شوف الحل</summary><div class="sol">
       <p><b>a)</b> واحد، وبعده صفر، وبعدهم 2 واحد، 2 صفر، 3 واحد، 3 صفر… فالبعد كده: <span class="m">1, 1, 1</span> (وبعدهم أربع صفريات).</p>
-      <p><b>b)</b> كل عدد صحيح بيتكرر مرتين: <span class="m">1,2,2,3,3,…</span> فالبعد كده: <span class="m">8, 8, 9</span>. القاعدة: <span class="m">aₙ = ⌊n/2⌋ + 1</span>.</p>
+      <p><b>b)</b> كل عدد صحيح بيتكرر مرتين: <span class="m">1,2,2,3,3,…</span> والقاعدة <span class="m">aₙ = ⌊n/2⌋ + 1</span>. الليستة وقفت عند <span class="m">7, 7, 8, 8</span> — يعني 8 خلص مرتين — فالبعد كده: <b><span class="m">9, 9, 10</span></b>.</p>
     </div></details>
   </article>
 
@@ -202,7 +202,7 @@ summary::-webkit-details-marker{display:none}
     <details><summary>شوف الحل</summary><div class="sol">
       <p><b>a)</b> <span class="m">A ∨ B = [[1,1],[1,1]]</span> (OR عنصر بعنصر).</p>
       <p><b>b)</b> <span class="m">A ∧ B = [[0,1],[0,0]]</span> (AND عنصر بعنصر).</p>
-      <p><b>c)</b> <span class="m">A ⊙ B = [[0,1],[0,0]]</span> (الضرب المنطقي).</p>
+      <p><b>c)</b> <span class="m">A ⊙ B = [[1,1],[1,0]]</span> — الضرب المنطقي: كل خانة OR لكل خطوة AND.</p><p>بالتفصيل: الصف الأول من A هو (1,1). ضد العمود الأول من B (0,1): (1∧0)∨(1∧1) = 1. ضد العمود التاني (1,0): (1∧1)∨(1∧0) = 1. والصف التاني (0,1). ضد (0,1): (0∧0)∨(1∧1) = 1. ضد (1,0): (0∧1)∨(1∧0) = 0.</p><p>ملاحظة: <span class="m">[[0,1],[0,0]]</span> اللي كانت مكتوبة هنا هي إجابة البند (b) — AND عنصر بعنصر — مش الضرب المنطقي.</p>
     </div></details>
   </article>
 
