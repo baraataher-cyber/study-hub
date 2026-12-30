@@ -1084,7 +1084,7 @@ html[data-theme="dark"] .plan-card.nc{--nc-bg:#22302A;--nc-fg:var(--ink);box-sha
 .nc-go:active{filter:brightness(.97)}
 .nc-done{display:flex;align-items:center;justify-content:center;gap:8px;width:max-content;max-width:100%;min-height:48px;padding:0 24px;margin-top:8px;margin-inline-start:0;margin-inline-end:auto;border:1px solid currentColor;border-radius:14px;background:transparent;color:var(--nc-fg);opacity:.9;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:opacity .12s}
 .nc-done:hover,.nc-done:active{opacity:1}
-.nc-more{display:block;width:100%;margin-top:var(--s1);padding:var(--s2) 0 0;border:0;border-top:1px solid rgba(243,245,238,.18);border-radius:0;background:none;color:var(--nc-fg);opacity:.72;font-family:inherit;font-size:12px;text-align:center;cursor:pointer}
+.nc-more{display:block;width:100%;margin-top:var(--s1);padding:var(--s2) 0 0;border:0;border-top:1px solid rgba(243,245,238,.18);border-radius:0;background:none;color:var(--nc-fg);opacity:.85;font-family:inherit;font-size:12px;text-align:center;cursor:pointer}
 html[data-theme="dark"] .nc-more{border-top-color:rgba(237,234,222,.14)}
 .nc-more .chev{vertical-align:-2px;display:inline-flex}
 .plan-card.nc .plan-body{background:var(--card);color:var(--ink);border-radius:14px;padding:var(--s3);margin-top:var(--s2)}
