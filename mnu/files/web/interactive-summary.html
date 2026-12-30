@@ -129,6 +129,10 @@ td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 .top .bar .pbar>i{background:#3B5B4B!important;border-radius:99px!important}
 .top .bar #ptxt{background:var(--paper)!important;border-radius:99px!important;padding:2px 10px!important;color:#3B5B4B!important}
 .top .bar .btn{background:var(--paper)!important;color:#3B5B4B!important;border-color:var(--paper)!important;border-radius:99px!important}
+/* the band is dark in both themes now, so the bar's fixed dark-green words are only
+   right in light: in dark the words go light and the pills stay white with dark ink */
+html[data-theme="dark"] .top .bar *{color:#EDEADE!important;-webkit-text-fill-color:currentColor!important}
+html[data-theme="dark"] .top .bar #ptxt,html[data-theme="dark"] .top .bar .btn{background:#FFFFFF!important;color:#22302A!important;-webkit-text-fill-color:currentColor!important}
 </style>
 </head>
 <link rel="stylesheet" href="../hub-study.css?v=47">
