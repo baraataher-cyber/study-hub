@@ -43,6 +43,9 @@ details.schema>summary{cursor:pointer;font-weight:600;font-size:.95rem}
 .fk{margin:8px 0 0;font-size:.8rem;line-height:1.8;color:var(--ink2)}
 p.jump{margin:0 0 10px}
 p.jump button{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;font-size:.92rem;font-weight:600;color:var(--hub);cursor:pointer}
+/* --hub is a fixed deep green, which is dark ink on the dark card: the jump row
+   takes the theme's green in a dark session */
+html[data-theme="dark"] p.jump button{color:var(--green)}
 ol.diffs{margin:8px 0 0;padding-inline-start:20px;font-size:.95rem;line-height:1.9}
 ol.diffs li{margin:4px 0}
 table.map td:first-child{font-family:inherit;direction:rtl;text-align:right}
@@ -59,7 +62,7 @@ html[data-theme="dark"] .tabbtn.on{background:#8FC0A0!important;color:#141812!im
 @media (max-width:560px){ .lbl,.tap{font-size:12px} }
 @media (max-width:560px){ .lbl,.tap{font-size:12px !important} }
 </style>
-<link rel="stylesheet" href="../hub-study.css?v=46"/>
+<link rel="stylesheet" href="../hub-study.css?v=47"/>
 </head>
 <body>
 <a class="back" href="../../index.html#/subject/db"><span dir="ltr">→ دافور</span></a>

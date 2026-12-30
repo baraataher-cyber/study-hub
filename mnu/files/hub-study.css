@@ -203,7 +203,7 @@ bdi.bil-en,.bil-nw{padding:0 4px;margin-inline:2px;-webkit-box-decoration-break:
 .warn{background:#FBEDEA!important;border-color:var(--line)!important}
 .tip{background:#EAF4EE!important;border-color:var(--line)!important}
 .story,.story *,.warn,.warn *,.tip,.tip *{color:var(--ink)!important;-webkit-text-fill-color:currentColor!important}
-.story b.t,.warn b.t,.tip b.t{color:#8A6A12!important}
+.story b.t,.warn b.t,.tip b.t{color:#7E6010!important}   /* was #8A6A12: 4.40:1 on the cream note */
 
 /* CLASS FIX: the exercise code block is dark by design, but its text colour came
    from the page's own dark theme, so the hub ink made it dark on dark. A dark
