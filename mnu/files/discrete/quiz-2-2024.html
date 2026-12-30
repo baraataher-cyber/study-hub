@@ -96,7 +96,8 @@ summary::-webkit-details-marker{display:none}
     <div class="qhead"><span class="badge">2</span></div>
     <p class="qen">Determine whether these statements are true or false.</p>
     <ol class="list" dir="ltr"><li>∅ ∈ {∅}</li><li>∅ ∈ {∅, {∅}}</li><li>{∅} ∈ {∅}</li><li>{∅} ⊂ {∅, {∅}}</li><li>{{∅}} ⊂ {{∅}, {∅}}</li><li>{∅} ∈ {{∅}}</li><li>{{∅}} ⊂ {∅, {∅}}</li></ol>
-    <details><summary>شوف الحل</summary><div class="sol"><p>T · T · F · T · T · T · T.</p>
+    <details><summary>شوف الحل</summary><div class="sol"><p>T · T · F · T · F · T · T.</p>
+      <p>البند 5 غلط: <span class="m">{{∅}, {∅}}</span> عنصرين متطابقين، فالمجموعة بتنطبق لـ<span class="m">{{∅}}</span>، يعني الطرفين متساويين ومفيش «جزئية أصلية» (⊂).</p>
       <p>الفكرة كلها: ∅ عنصر، و{∅} مجموعة فيها عنصر واحد. البند 3 غلط لأن {∅} مش عنصر في {∅} — العنصر الوحيد فيها هو ∅.</p></div></details>
   </article>
 
@@ -218,13 +219,15 @@ summary::-webkit-details-marker{display:none}
     <div class="qhead"><span class="badge">15</span></div>
     <p class="qen">Let R be the relation on {1,2,3,4,5} containing (1,1),(1,2),(1,3),(2,3),(2,4),(3,1),(3,4),(3,5),(4,2),(4,5),(5,1),(5,2),(5,4). Find a) R² b) R³ c) R⁴ d) R⁵.</p>
     <details><summary>شوف الحل</summary><div class="sol">
-      <p>النتايج زي ما هي في الورقة (وكل واحدة محسوبة بالتركيب):</p>
-      <p><b>R²</b> = {(1,1),(1,2),(1,3),(2,1),(2,3),(2,4),(3,1),(3,4),(3,5),(4,2),(4,5),(5,1),(5,2),(5,4)}</p>
-      <p><b>R³</b> = {(1,1),(1,2),(1,3),(1,4),(1,5),(2,1),(2,3),(2,4),(3,1),(3,2),(3,4),(3,5),(4,1),(4,2),(4,5),(5,1),(5,2),(5,3),(5,4)}</p>
-      <p><b>R⁴</b> = {(1,1),(1,2),(1,3),(1,4),(1,5),(2,1),(2,3),(2,4),(3,1),(3,2),(3,4),(3,5),(4,1),(4,2),(4,5),(5,1),(5,2),(5,3),(5,4)}</p>
-      <p><b>R⁵</b> = {(1,1),(1,2),(1,3),(1,4),(1,5),(2,1),(2,3),(2,4),(3,1),(3,2),(3,4),(3,5),(4,1),(4,2),(4,5),(5,1),(5,2),(5,3),(5,4)}</p>
-      <p>لاحظ إن R³ = R⁴ = R⁵، يعني العلاقة استقرت.</p>
-    </div></details>
+      <p>جواب الورقة هنا غلط: الورقة كاتبة 14 زوج في <span class="m">R²</span> و19 في <span class="m">R³</span>. الصح تحت، وكل واحدة محسوبة بالتركيب خطوة خطوة.</p>
+      <p><b>R²</b> = {(1,1),(1,2),(1,3),(1,4),(1,5),(2,1),(2,2),(2,4),(2,5),(3,1),(3,2),(3,3),(3,4),(3,5),(4,1),(4,2),(4,3),(4,4),(5,1),(5,2),(5,3),(5,4),(5,5)} — <b>23 زوج</b>.</p>
+      <p>مثال تشوفه بنفسك: <span class="m">(1,4) ∈ R²</span> لأن <span class="m">(1,2) ∈ R</span> و<span class="m">(2,4) ∈ R</span>.</p>
+      <p><b>R³</b> = {(1,1),(1,2),(1,3),(1,4),(1,5),(2,1),(2,2),(2,3),(2,4),(2,5),(3,1),(3,2),(3,3),(3,4),(3,5),(4,1),(4,2),(4,3),(4,4),(4,5),(5,1),(5,2),(5,3),(5,4),(5,5)} — <b>كل الـ25 زوج</b> على <span class="m">{1,2,3,4,5}</span>.</p>
+      <p>مثال: <span class="m">(5,3) ∈ R³</span> لأن <span class="m">(5,1) ∈ R²</span> و<span class="m">(1,3) ∈ R</span>.</p>
+      <p><b>R⁴</b> = <b>R³</b> = كل الـ25 زوج. مثال: <span class="m">(2,3) ∈ R⁴</span> لأن <span class="m">(2,1) ∈ R³</span> و<span class="m">(1,3) ∈ R</span>.</p>
+      <p><b>R⁵</b> = <b>R⁴</b> = كل الـ25 زوج.</p>
+      <p>يعني العلاقة استقرت عند <span class="m">R³</span>، مش عند <span class="m">R⁴</span> زي ما الورقة كاتبة.</p>
+      </div></details>
   </article>
 
   <article class="card">
@@ -262,7 +265,7 @@ summary::-webkit-details-marker{display:none}
     </div></details>
   </article>
   
-<script src="../../theme.js?v=25"></script>
+<script src="../../theme.js?v=26"></script>
 <script>(function(){var b=document.getElementById("themeBtn");if(!b)return;b.onclick=function(){var r=document.documentElement,t=r.getAttribute("data-theme")==="dark"?"light":"dark";var c=function(){r.setAttribute("data-theme",t);try{var K="mnu-hub-v1",h=JSON.parse(localStorage.getItem(K)||"{}");h.theme=t;localStorage.setItem(K,JSON.stringify(h));}catch(e){}};if(window.MNU_THEME&&window.MNU_THEME.flip){window.MNU_THEME.flip(b,c);}else{c();}};})();</script>
 </body>
 </html>
