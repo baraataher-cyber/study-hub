@@ -19,10 +19,11 @@
 --shadow:0 1px 2px rgba(31,42,36,.05),0 8px 24px rgba(31,42,36,.06);
 }
 html[data-theme="dark"]{
---paper:var(--green2);--card:var(--green2);--card2:var(--green2);--inset:var(--green2);--line:var(--ink);--line2:var(--green2);
---ink:var(--tan-soft);--ink2:var(--line);--muted:var(--gline);--faint:var(--gline);
---green:var(--green);--green2:var(--green);--green-ink:var(--green2);--gsoft:var(--green2);--gline:var(--green2);
---tan:var(--tan);--tan-soft:var(--warn);--warn:var(--tan-fill);--bad:var(--tan-soft);--good:var(--green);
+--paper:#141812;--card:#1D2219;--card2:#232920;--inset:#232920;
+--line:#333B2F;--line2:#2A3126;
+--ink:#EDEADE;--ink2:#C3C7B8;--muted:#BCC1B2;--faint:#A9B5AA;
+--green:#8FC0A0;--green2:#22302A;--green-ink:#141812;--gsoft:#232920;--gline:#3A4A3E;
+--tan:#D9A96B;--tan-soft:#2B2418;--warn:#D9A96B;--bad:#E8A0A4;--good:#8FC0A0;
 --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
 }
 *{box-sizing:border-box}
@@ -212,7 +213,7 @@ window.DATA = {"papers": [{"id": "rel", "order": 1, "title_en": "Relations · Qu
 (function(){
   /* the hub's own theme switch, same key and same behaviour */
   var KEY='studyhub.theme.v1', root=document.documentElement, btn=document.getElementById('themeBtn');
-  function stored(){ try { return localStorage.getItem(KEY); } catch(e){ return null; } }
+  function stored(){ try { var s=JSON.parse(localStorage.getItem('mnu-hub-v1')||'{}'); if(s && (s.theme==='dark'||s.theme==='light')) return s.theme; return localStorage.getItem(KEY); } catch(e){ return null; } }
   function apply(t){ if(t){ root.setAttribute('data-theme',t); } else { root.removeAttribute('data-theme'); }
     if(btn) btn.textContent = (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) ? '☀' : '☾'; }
   apply(stored());
@@ -221,6 +222,7 @@ window.DATA = {"papers": [{"id": "rel", "order": 1, "title_en": "Relations · Qu
     var isDark = now ? now === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
     var next = isDark ? 'light' : 'dark';
     try { localStorage.setItem(KEY, next); } catch(e){}
+    try { var st=JSON.parse(localStorage.getItem('mnu-hub-v1')||'{}'); st.theme=next; localStorage.setItem('mnu-hub-v1', JSON.stringify(st)); } catch(e){}
     apply(next);
   });
 })();
