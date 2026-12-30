@@ -131,10 +131,15 @@ html[data-theme="dark"] header#mnuChrome,html[data-theme="dark"] .bar{background
   .reset{flex:0 0 auto;order:0;margin-inline-start:auto}
   .seg,.reset{min-height:44px;height:44px;padding:0 10px;font-size:12px;flex:0 0 auto}
   .segs{direction:rtl}
-  .bar-in{display:flex;flex-wrap:wrap;padding:4px 12px;gap:6px;align-items:center}
-  .stats{flex:1 1 100%;order:1;font-size:12px;font-variant-numeric:tabular-nums}
-  .segs{flex:0 1 auto;order:0;flex-wrap:nowrap}
-  .reset{flex:0 0 auto;order:0;margin-inline-start:auto}
+  /* a grid, not a wrapping flex row: the chips and the reset always share one line
+     with the reset at the inline end, and the count always takes the line under them.
+     A flex row wrapped differently in the two themes because the chips measure a
+     pixel wider in one of them, which showed as the reset dropping to its own line. */
+  .bar-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center;padding:4px 12px}
+  .segs{grid-column:1;grid-row:1;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+  .segs::-webkit-scrollbar{display:none}
+  .reset{grid-column:2;grid-row:1;justify-self:end}
+  .stats{grid-column:1/-1;grid-row:2;font-size:12px;font-variant-numeric:tabular-nums}
 }
 </style>
 </head>
