@@ -449,7 +449,10 @@
   window.MNU_XP_HOME = function () {
     if (!authKnown()) return waitRowHTML();
     if (S.uid && !S.hydrated) return waitRowHTML();
-    var xp = Math.max(S.xp, total(), floorGet(S.uid));
+    /* the ticks, the finished models and the opened files live on this device,
+       so they count on the very first paint even before any save has run: a
+       student who has worked signed out must never read zero */
+    var xp = Math.max(S.xp, total(), bonus(), floorGet(S.uid));
     var lv = levelOf(xp), pct = levelPct(xp), left = Math.max(0, levelNext(xp) - xp);
     var signed = !!S.uid;
     return '<div class="xp-row" data-xp data-xp-row>' +
@@ -598,6 +601,9 @@
   function paintLive() {
     fillWait();
     if (!authKnown()) return;
+    /* signed out, S.b is only ever set by a save(); without this a reload puts
+       the card back to 0 while the ticks are still in localStorage */
+    S.b = Math.max(S.b, bonus());
     window.MNU_XP_READY = true;
     var card = document.querySelector("[data-xp]");
     var xp = Math.max(S.xp, total(), floorGet(S.uid));
