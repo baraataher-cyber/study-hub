@@ -580,19 +580,19 @@ const SUBJ_CONTENT = [
   "lectures": [
    {
     "n": 1,
-    "title": "Chapter 1",
+    "title": "Chapter 1 \u2014 Logic and Proof",
     "pdf": "/study-hub/mnu/files/discrete/chapter1.pdf",
     "sum": "/study-hub/mnu/files/discrete/chapter1.html"
    },
    {
     "n": 2,
-    "title": "Chapter 2",
+    "title": "Chapter 2 \u2014 Basic Structures",
     "pdf": "/study-hub/mnu/files/discrete/chapter2.pdf",
     "sum": "/study-hub/mnu/files/discrete/chapter2.html"
    },
    {
     "n": 3,
-    "title": "Chapter 3",
+    "title": "Chapter 3 \u2014 Relations (Chapter 9 in the book)",
     "pdf": "/study-hub/mnu/files/discrete/DS--Ch%233.pdf",
     "sum": "/study-hub/mnu/files/discrete/ch3-summary.html"
    }
