@@ -46,6 +46,12 @@ h2{background:var(--accent-soft);color:var(--accent);padding:8px 10px;border-rad
 .note{background:var(--bad-bg);border:1px solid var(--bad);border-radius:8px;padding:7px 10px;font-size:12.5px;margin:8px 0;color:var(--ink)}
 .scorebar{display:flex;align-items:center;gap:8px;margin:10px 0 0}
 #score{font-size:13px;font-weight:700;background:var(--accent-soft);color:var(--accent);padding:6px 12px;border-radius:99px}
+/* two panels keep their light fill in a dark session - the mint heading strip and
+   the red note - so the text on them is fixed dark instead of the theme's light ink */
+[data-theme="dark"] h2{color:#14251B !important}
+[data-theme="dark"] #score{color:#14251B !important}
+[data-theme="dark"] .note{color:#2A1012 !important}
+[data-theme="dark"] .note b{color:#2A1012 !important}
 #reset{font-size:12.5px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 12px;cursor:pointer;min-height:36px}
 @media (max-width:599px){.hubwrap{height:52px;padding:0 12px}.hubback{height:32px;padding:0 8px;font-size:11.5px}.hublogo svg{height:20px}}
 </style>

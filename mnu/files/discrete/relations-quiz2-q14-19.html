@@ -58,6 +58,9 @@ html[data-theme="dark"] header{background:var(--paper)}
 .eyebrow{display:inline-flex;align-items:center;gap:var(--s2);font-size:13px;font-weight:600;color:#6E4822;
 background:var(--tan-soft);border:1px solid color-mix(in srgb,var(--tan) 25%,transparent);
 padding:4px 10px;border-radius:999px;margin-bottom:var(--s3)}
+/* the pill keeps its own tan panel in both themes, so the text cannot be one hex:
+   dark text on the light panel, and a light tan on the dark one */
+[data-theme="dark"] .eyebrow{color:#D9A96B !important}
 .hero h1{font-size:clamp(26px,5vw,38px);font-weight:700;margin-bottom:var(--s3)}
 .hero p{margin:0;color:var(--ink2);font-size:16px;max-width:52ch}
 .mascot{justify-self:center;width:min(210px,52vw);filter:drop-shadow(0 10px 24px rgba(31,42,36,.14))}
