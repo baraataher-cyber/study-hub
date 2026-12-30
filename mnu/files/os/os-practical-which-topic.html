@@ -89,6 +89,10 @@ table.cue td:last-child{order:-1;display:inline-block;align-self:flex-start;font
 table.cue td:last-child::before{content:"skeleton "}
 }
 @media print{.btn{display:none}}
+
+/* phones only: nothing a student reads sits below 12px (design-unity pass) */
+@media (max-width:560px){ td{font-size:12px} }
+@media (max-width:560px){ td{font-size:12px !important} }
 </style>
 </head>
 <body>

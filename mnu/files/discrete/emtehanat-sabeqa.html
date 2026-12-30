@@ -836,6 +836,10 @@ main.wrap,.wrap{max-width:896px!important;margin:0 auto!important;padding-left:1
    dark mode, which left cream behind dark cards. These win by coming last. */
 :root
 :root[data-theme="dark"] body{background:var(--green2);color:var(--tan-soft)}
+
+/* phones only: nothing a student reads sits below 12px (design-unity pass) */
+@media (max-width:560px){ .made-ar,.made-en,.cr-ar,.cr-en,button{font-size:12px} }
+@media (max-width:560px){ .made-ar,.made-en,.cr-ar,.cr-en,button{font-size:12px !important} }
 </style>
 <body>
 <header class="hubtop">

@@ -96,6 +96,9 @@ footer a.hub{background:#41544A;color:#EDE8DE}
 .pv-fw{border-radius:10px;overflow:hidden;background:var(--paper)}
 .pv-frame{display:block;width:100%;border:0;height:210px;background:var(--paper);overflow:auto}
 @media(max-width:560px){.pv-btn{min-height:38px}.pv-hint{font-size:.9rem}}
+
+/* phones only: nothing a student reads sits below 12px (design-unity pass) */
+@media (max-width:560px){ .skel-demo{font-size:12px} .skel-demo .hd,.skel-demo .nv,.skel-demo .sd,.skel-demo .mn,.skel-demo .ft{font-size:12px} }
 </style>
 <style id="bil-style">
 /* ---- bilingual separation layer (EN / AR) ---- */
@@ -123,7 +126,7 @@ h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;
 td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 @media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
 </style></head>
-<link rel="stylesheet" href="../hub-study.css?v=42">
+<link rel="stylesheet" href="../hub-study.css?v=43">
 <body>
 <div class="wrap">
 <a class="back" href="../../index.html#/subject/prog2">→ دافور</a>
@@ -425,6 +428,6 @@ footer { grid-area: footer; }
 <script src="../next-lecture.js?v=1" defer></script>
 <script src="../summary-tools.js?v=1" defer></script>
 <script src="/study-hub/visit.js?v=1" defer></script>
-<script src="../../theme.js?v=25"></script><script>(function(){try{if(window.MNU_THEME&&window.MNU_THEME.watch)window.MNU_THEME.watch();}catch(e){}})();</script>
+<script src="../../theme.js?v=26"></script><script>(function(){try{if(window.MNU_THEME&&window.MNU_THEME.watch)window.MNU_THEME.watch();}catch(e){}})();</script>
 </body>
 </html>

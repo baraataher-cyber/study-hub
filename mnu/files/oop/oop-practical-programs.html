@@ -135,6 +135,10 @@ button.cp{color:#1F2A24!important;background:var(--gsoft)!important;border:1px s
    title's alef-lam runs straight into the digit and reads as one word */
 .said ul.ln2 li>a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:baseline}
 .said ul.ln2 .lx{min-width:0}
+
+/* phones only: nothing a student reads sits below 12px (design-unity pass) */
+@media (max-width:560px){ .cp,.sec-tag,.ln,.cnt,.kick{font-size:12px} }
+@media (max-width:560px){ .cp,.sec-tag,.ln,.cnt,.kick{font-size:12px !important} }
 </style>
 </head>
 <body>
