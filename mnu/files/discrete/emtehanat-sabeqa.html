@@ -369,7 +369,7 @@ table.ttp{border-collapse:collapse;margin:4px 0;direction:ltr}
 table.ttp th,table.ttp td{border:1px solid var(--gline);padding:3px 12px;text-align:center;white-space:nowrap;font-family:var(--f-m)}
 table.ttp th{background:var(--green);color:var(--paper);font-weight:600}
 table.ttp td.hi{background:var(--inset);outline:2px solid var(--tan-soft);outline-offset:-2px}
-:root[data-theme="dark"] table.ttp td.hi{background:var(--bad)}
+:root[data-theme="dark"] table.ttp td.hi{background:var(--bad);color:var(--paper)}
 .cic{margin:0;padding-left:1.1em;direction:ltr;text-align:left}.cic b{color:var(--green);font-weight:600}
 .fig2{margin:8px 0;text-align:center;direction:ltr}.fig2 svg{width:100%;height:auto;display:inline-block}.fig2 figcaption{font-size:.78rem;color:var(--faint)}
 svg.arr .ov{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
@@ -14430,7 +14430,11 @@ const METHOD={
 "f20-1A-5": "نفرض:\n\np = I stay up late.\n\nq = I sleep until noon.\n\nكلمة necessary معناها شرط لازم، يعني لو p حصلت فلازم q تحصل.\n\nالجملة الأصلية:\np → q\n\nConverse:\nq → p\n\nContrapositive:\n¬q → ¬p",
 "f20-2A": "P(x) معناها إن الكلمة x تحتوي على الحرف a.\n\nنفحص كل كلمة:\n\norange فيها الحرف a، إذن T.\n\nlemon مفيهاش a، إذن F.\n\ntrue مفيهاش a، إذن F.\n\nfalse مفيهاش a، إذن F.",
 "f20-2B": "∃ معناها There Exists، أي يوجد طالب واحد على الأقل.\n\n∀ معناها For All، أي كل الطلاب.\n\nP(x) معناها الطالب بيقضي أكتر من خمس ساعات في الفصل كل يوم.\n\n¬P(x) معناها الطالب لا يقضي أكتر من خمس ساعات في الفصل كل يوم.\n\nنركّب معنى الرمز مع معنى P(x) لكل فرع.",
-"c2-po24-01": "علشان مجموعتين A و B يكونوا Equal، لازم يكون عندهم نفس العناصر بالضبط.\n\nيعني أي عنصر x ينتمي إلى A لازم ينتمي إلى B.\n\nوفي نفس الوقت أي عنصر x ينتمي إلى B لازم ينتمي إلى A.\n\nالرمز ↔ بيجمع الاتجاهين مع بعض.\n\nإذن الاختيار A."
+"c2-po24-01": "علشان مجموعتين A و B يكونوا Equal، لازم يكون عندهم نفس العناصر بالضبط.\n\nيعني أي عنصر x ينتمي إلى A لازم ينتمي إلى B.\n\nوفي نفس الوقت أي عنصر x ينتمي إلى B لازم ينتمي إلى A.\n\nالرمز ↔ بيجمع الاتجاهين مع بعض.\n\nإذن الاختيار A.",
+"c2-po24-10": "1. عندنا:\n\nS={a,{b,c}}\n\n2. المجموعة فيها عنصرين فقط:\n\na\n\n{b,c}\n\n3. نكتب كل الـ subsets الممكنة:\n\nالمجموعة الفاضية: \n\nالمجموعة اللي فيها العنصر الأول: \n{a}\n\nالمجموعة اللي فيها العنصر التاني: \n{{b,c}}\n\nالمجموعة الأصلية نفسها: \n{a,{b,c}}\n\n4. إذن:\n\nP(S)={∅,{a},{{b,c}},{a,{b,c}}}\n\n5. عدد عناصرها:\n\n2^{|S|}=2^2=4\n\nLaw/Definition: Power Set",
+"c2-po24-11": "1. تعريف الـ Union في المحاضرة:\n\nA∪B={x∣x∈A∨x∈B}\n\n2. معنى \n∨ هو OR، يعني العنصر يكون موجودًا في A أو B أو الاتنين مع بعض.\n\n3. نقارن بالتعريف مع الاختيارات:\n\nA تستخدم \n∨ وتحقق التعريف.\n\nB تستخدم \n∧، وده تعريف Intersection.\n\nC تستخدم \nx∈\nB، وده مش تعريف Union.\n\nD مش تعريف المجموعة.\n\nDefinition: Union",
+"c2-po24-15": "1. تعريف الـ Difference في المحاضرة:\n\nA−B={x∣x∈A∧x∈\nB}\n\n2. معنى التعريف:\n\nالعنصر لازم يكون موجودًا في A.\n\nالعنصر لازم يكون غير موجود في B.\n\n3. نطابق التعريف مع الاختيارات:\n\nA تستخدم OR، وده تعريف Union.\n\nB تستخدم AND مع عدم الانتماء إلى B، وده المطلوب.\n\nC تستخدم OR، فمش صحيحة.\n\nD مش تعريف Difference.\n\nDefinition: Difference",
+"c2-po24-19": "1. عندنا:\n\n2^S = {∅}\n\n2. من تعريف Power Set، هي مجموعة كل الـ subsets الخاصة بـ S.\n\n3. لو الـ Power Set فيها عنصر واحد فقط، يبقى S نفسها فيها صفر عناصر.\n\n4. لأن عدد عناصر الـ Power Set:\n\n∣P(S)∣=2\n∣S∣\n\n5. بالتعويض:\n\n1\n∣S∣\n=1\n\n6. إذن:\n\n0\n∣S∣=0\n\n7. المجموعة الوحيدة اللي عدد عناصرها صفر هي:\n\nS=∅\n\n8. لكن انتبه: السؤال بيقول إن الـ Power Set تساوي \n{∅}، وده فعلًا:\n\nP(∅)={∅}\n\nDefinition: Power Set\n\nإذن الاختيار الصحيح هو C) \n∅.\n\nوالفرق مهم جدًا:\n\n∅: مجموعة فاضية.\n\n{∅}: مجموعة فيها عنصر واحد، وهو المجموعة الفاضية."
 };
 function solHTML(q){
   const s = q.sol || {};
