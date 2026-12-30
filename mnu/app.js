@@ -1712,15 +1712,22 @@
           markBtn(s.id, "S", x.n, ar) + "</div>");
       }
     });
-    function doneBox(rows, kind, ar, total) {
+    function doneBox(rows, kind, ar, total, nounKind) {
       if (!rows.length) return "";
       /* the list starts open: a student should not have to open a row to find the
          lectures, and the row counts what is ticked instead of calling it done */
       var openD = st["doneOpen" + kind] !== false;
       var tot = total || rows.length, all = rows.length >= tot;
-      var noun = countWord(tot, kind === "L" ? "lec" : "sec", true);
+      /* the noun has to be the one the header above uses: on a subject whose rows
+         are handouts covering two lectures each, the header counts ملازم, so this
+         line counts ملازم too instead of calling four rows four lectures */
+      var nk = nounKind || (kind === "L" ? "lec" : "sec");
+      var noun = countWord(tot, nk, true);
       var ticked = ar ? ("خلصت " + digits(rows.length) + " من " + digits(tot) + " " + noun)
-        : (digits(rows.length) + " of " + digits(tot) + (kind === "L" ? (tot === 1 ? " lecture" : " lectures") : (tot === 1 ? " section" : " sections")) + " done");
+        : (digits(rows.length) + " of " + digits(tot) +
+           (nk === "lecbook" ? (tot === 1 ? " handout" : " handouts")
+             : kind === "L" ? (tot === 1 ? " lecture" : " lectures")
+               : (tot === 1 ? " section" : " sections")) + " done");
       /* the tick only rides along when every one of them is ticked: the row counts
          what is done, it never claims the whole thing is finished when it is not */
       return '<div class="lec-done-box">' +
@@ -1786,7 +1793,7 @@
       ? (secOpen.length ? '<div class="list-surface">' + secOpen.join("") + "</div>" : "") + (S.length ? doneBox(secDone, "S", ar, S.length) : "")
       : '<div class="card empty-note">' + I.info + "<p>" + (ar ? "مفيش ملفات سكشن للمادة دي على الموقع لحد دلوقتي." : "No section files for this subject on the hub yet.") + "</p></div>";
     var lecBlock = L2.length
-      ? (lecOpen.length ? '<div class="list-surface">' + lecOpen.join("") + "</div>" : "") + doneBox(lecDone, "L", ar, L2.length)
+      ? (lecOpen.length ? '<div class="list-surface">' + lecOpen.join("") + "</div>" : "") + doneBox(lecDone, "L", ar, L2.length, lectReal > lectRows ? "lecbook" : "lec")
       : '<div class="card empty-note">' + I.info + "<p>" + (ar ? "مفيش محاضرات مرفوعة للمادة دي." : "No lecture files for this subject yet.") + "</p></div>";
     return '<h1 class="h">' + T(s.name) + "</h1>" +
       '<p class="sub">' + lectLabel + (S.length ? " · " + count(S.length, "sec", ar) : "") + (examStatus(s) ? " · " + exTag(s, ar) : "") + "</p>" +
@@ -1807,8 +1814,9 @@
         "<b>" + (ar ? "مراجعة نظم التشغيل — شرح تفاعلي وبنك أسئلة لكل محاضرة" : "Operating Systems review — interactive explainers and a question bank per lecture") + "</b>" +
         '<span class="ds-go">' + (ar ? "افتح الموقع ↗" : "Open the site ↗") + "</span></a>" : "") +
       '<div class="card prog"><div class="prog-line"><b>' + (ar
-        ? "خلصت " + digits(L2.filter(function (l) { return isMarked(s.id, "L", l.n); }).length) + " من " + digits(L2.length) + " " + (L2.length === 1 ? "محاضرة" : "محاضرات")
-        : digits(L2.filter(function (l) { return isMarked(s.id, "L", l.n); }).length) + " of " + digits(L2.length) + (L2.length === 1 ? " lecture" : " lectures")) + '</b></div><div class="bar"><i style="width:' + pctOf(s) + '%"></i></div></div>' +
+        ? "خلصت " + digits(L2.filter(function (l) { return isMarked(s.id, "L", l.n); }).length) + " من " + digits(L2.length) + " " + countWord(L2.length, lectReal > lectRows ? "lecbook" : "lec", true)
+        : digits(L2.filter(function (l) { return isMarked(s.id, "L", l.n); }).length) + " of " + digits(L2.length) +
+          (lectReal > lectRows ? (L2.length === 1 ? " handout" : " handouts") : (L2.length === 1 ? " lecture" : " lectures"))) + '</b></div><div class="bar"><i style="width:' + pctOf(s) + '%"></i></div></div>' +
       (s.id === "discrete" ? mockCard(s, ar) : "") +
       subjTip(s, ar) +
       startHere(s, ar, L2, S, A) +
