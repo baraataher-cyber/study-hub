@@ -84,6 +84,17 @@ table.mt td:nth-child(3){color:var(--good);direction:ltr;text-align:left;font-fa
 .mc:hover{transform:translateY(-3px)}
 .mc b{display:block;margin-bottom:4px}
 .mc span{font-size:14px;opacity:.95}
+
+/* this page's own palette does not follow the hub tokens: in a dark session the
+   header gradient turned light mint under white text, and the lecture cards
+   kept the theme's dark ink on saturated fills. Both are pinned here. */
+html[data-theme="dark"] header.top{background:linear-gradient(135deg,#22302A,#41544A)}
+/* line 118 above forces --paper on every card child with !important, and in a
+   dark session --paper is near-black: the cards kept dark ink on their own
+   saturated fills. This is the same selector with the dark theme and one weight
+   higher. */
+html[data-theme="dark"] #main .cards>*{color:#FFFFFF!important}
+html[data-theme="dark"] #main .cards>* *{color:#FFFFFF!important}
 .foot{text-align:center;color:var(--mute);font-size:14px;margin-top:40px}
 .body li,.one,.ar,.note,.why,.hero h2,table.mt td:first-child,.lab span,details.topic summary span:nth-child(2),.score span{unicode-bidi:plaintext;text-align:start}
 .hero h2,.hero small{text-align:start}
