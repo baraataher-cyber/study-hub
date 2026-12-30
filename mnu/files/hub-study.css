@@ -337,7 +337,10 @@ footer .sum-mark,footer a.sum-subj{display:inline-flex;align-items:center;gap:4p
   text-decoration:none;cursor:pointer}
 footer .sum-mark{background:var(--green)!important;color:#fff!important;border:1px solid var(--green)!important}
 html[data-theme="dark"] footer a.next-lect,html[data-theme="dark"] footer a.next-lect *{color:#141812!important;-webkit-text-fill-color:#141812!important}
-html[data-theme="dark"] footer .sum-mark{color:#141812!important}
+/* the dark override is for the un-marked state only: it paints dark ink on the
+   light mint fill. Applied to the .on state it painted near-black on the dark
+   green panel and made the "done" mark unreadable on every summary page. */
+html[data-theme="dark"] footer .sum-mark:not(.on){color:#141812!important}
 footer .sum-mark.on{background:var(--gsoft)!important;color:var(--green)!important;border-color:var(--green)!important}
 footer a.sum-subj{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
 /* a lecture's own handout, on that lecture's summary page: one per lecture */
