@@ -265,8 +265,14 @@ dialog::backdrop{background:rgba(8,12,18,.55);backdrop-filter:blur(2px)}
    height while giving back the width they do not need. */
 @media(max-width:520px){
   html[data-lang="both"] .hub .en{display:none}
-  .hub{padding:0 10px;max-width:46vw;overflow:hidden;white-space:nowrap}
-  .seg button{min-width:0;padding:0 8px}
+  .hub{padding:0 10px;max-width:38vw;overflow:hidden;white-space:nowrap}
+  .seg button{min-width:44px;padding:0 6px}
+}
+/* under 380 there is no room left for the paper's title between the back link
+   and the language control, and a clipped "D S" reads as a bug: the title goes,
+   the page's own h1 is a scroll away. */
+@media(max-width:380px){
+  .brand{display:none}
 }
 </style>
 </head>
