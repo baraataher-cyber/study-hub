@@ -180,7 +180,7 @@ body[lang="ar"] .eyebrow,body[lang="ar"] .note .tag{letter-spacing:0}
 .shead{padding-block:8px 20px;border-bottom:1px solid var(--line-soft)}
 .shead h1{margin:0 0 6px;font-size:26px;line-height:32px;font-weight:600;letter-spacing:-.01em}
 .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:14px;line-height:22px;color:var(--ink-2);font-weight:500;letter-spacing:.04em}
-.meta .sep{color:#C4CBBC}
+.meta .sep{color:var(--muted)}   /* was #C4CBBC: 1.66:1 on white */
 .actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
 .btn{height:40px;min-height:44px;padding:0 14px;border-radius:8px;display:inline-flex;align-items:center;gap:8px;
   font-size:13px;font-weight:600;text-decoration:none;border:1px solid transparent}
