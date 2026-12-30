@@ -2143,3 +2143,14 @@ pre code,pre{unicode-bidi:isolate}
    "10 / 1". Pin the direction of the counter itself. */
 .pager .mid,.meta{unicode-bidi:isolate}
 .pager .mid{direction:ltr}
+
+/* the code lab is an editor, so it stays dark on purpose: these are CodeMirror's
+   default light-theme token colours (#0000ff for definitions, #555 for meta)
+   made legible against the dark editor rather than lifted to the hub palette */
+html[data-theme="dark"] .CodeMirror .cm-def{color:#8FC0A0}
+html[data-theme="dark"] .CodeMirror .cm-meta{color:#9DB4C2}
+html[data-theme="dark"] .CodeMirror .cm-comment{color:#8E9A88}
+html[data-theme="dark"] .CodeMirror .cm-string,html[data-theme="dark"] .CodeMirror .cm-string-2{color:#D9BE93}
+html[data-theme="dark"] .CodeMirror .cm-number{color:#D7A97A}
+html[data-theme="dark"] .CodeMirror .cm-keyword{color:#C9AEE4}
+html[data-theme="dark"] .CodeMirror .cm-variable-2{color:#A9C48B}
