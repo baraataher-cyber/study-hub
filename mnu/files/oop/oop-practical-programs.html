@@ -130,6 +130,11 @@ cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15
 /* the copy button was pale on pale in both themes */
 button.cp{color:#1F2A24!important;background:var(--gsoft)!important;border:1px solid #C9D2BE!important}
 [data-theme="dark"] button.cp{color:#EDEADE!important;background:#2A322B!important;border-color:#3A4A3E!important}
+
+/* the lecture list: number and title are two inline spans; without this the
+   title's alef-lam runs straight into the digit and reads as one word */
+.said ul.ln2 li>a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:baseline}
+.said ul.ln2 .lx{min-width:0}
 </style>
 </head>
 <body>
