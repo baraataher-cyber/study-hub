@@ -207,6 +207,5 @@ html,body{overflow-x:clip}
   .scroll .tbl{min-width:0;width:100%}
   .tbl{font-size:12px}
   .tbl th,.tbl td{padding:7px 7px;white-space:normal !important}
-  .tbl th:last-child,.tbl td:last-child{width:1%;white-space:nowrap}
   .tbl td{line-height:18px}
 }
