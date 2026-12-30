@@ -15,7 +15,9 @@
    colour = meaning: framed = from the question, yellow = key part, green underline = result, violet = rule, red = trap/wrong. */
 :root{/* the hub's own palette: cream paper, deep green, tan. Nothing outside these. */
   --bg:#FFFFFF;--vio:var(--warn);--vio-soft:var(--tan-soft);--org:#8A5C27;--org-soft:var(--tan-soft);--ar:#41544A;--mem-bg:#E7D6BC;--mem-ink:var(--warn);--saw:#E2EAD9;--saw-ink:#2E4A3C;--did:var(--tan-soft);--did-ink:var(--warn);--ok:var(--green2);--ok-soft:var(--gsoft);--warn-soft:var(--tan-soft);--paper-ink:#1F2A24;--paper-line:var(--tan-fill);--reason:#3B5B4B;--c1:#3B5B4B;--c1s:#E2EAD9;--c2:var(--green2);--c2s:var(--gsoft);--c3:#8A5C27;--c3s:#E7D6BC;--c4:var(--warn);--c4s:var(--tan-soft);--c5:#54655B;--c5s:#E9EDE3;--f-ar:"Alexandria","Segoe UI",Tahoma,sans-serif;--f-en:"DM Sans","Segoe UI",system-ui,sans-serif;--f-m:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--r:16px;--r-s:10px;--col:760px}
-:root[data-theme="dark"]{--vio:var(--tan);--vio-soft:var(--warn);--org:var(--tan);--org-soft:var(--warn);--ar:var(--line);--mem-bg:var(--warn);--mem-ink:var(--tan-fill);--saw:var(--green2);--saw-ink:var(--green);--did:var(--warn);--did-ink:var(--tan-fill);--ok:var(--green);--ok-soft:var(--green2);--warn-soft:var(--warn);--paper-ink:var(--tan-soft);--paper-line:var(--ink);--reason:var(--green);--c1:var(--green);--c1s:var(--green2);--c2:var(--green);--c2s:var(--green2);--c3:var(--tan);--c3s:var(--warn);--c4:var(--tan);--c4s:var(--warn);--c5:var(--gline);--c5s:var(--green2);color-scheme:dark}
+:root[data-theme="dark"]{--vio:var(--tan);--vio-soft:var(--tan-soft);--org:var(--tan);--org-soft:var(--tan-soft);--ar:var(--ink2);--mem-bg:var(--tan-soft);--mem-ink:var(--tan);--saw:var(--green2);--saw-ink:var(--green);--did:var(--tan-soft);--did-ink:var(--tan);--ok:var(--green);--ok-soft:var(--green2);--warn-soft:var(--tan-soft);--paper-ink:var(--ink);--paper-line:var(--ink);--reason:var(--green);--c1:var(--green);--c1s:var(--green2);--c2:var(--green);--c2s:var(--green2);--c3:var(--tan);--c3s:var(--tan-soft);--c4:var(--tan);--c4s:var(--tan-soft);--c5:var(--faint);--c5s:var(--green2);color-scheme:dark}
+/* the tan-soft fills need an ink that clears 4.5:1 on them; the hub warn (#8A5E22) lands at 3.98 on #E7D6BC. */
+:root:not([data-theme="dark"]){--warn:#6F4A1C;--c3:#6F4A1C}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
@@ -258,7 +260,7 @@ details.fold>.fi{padding:0 14px 12px}
 .rules{display:flex;flex-wrap:wrap;gap:12px;direction:ltr}
 .rule{border:1px solid var(--line);border-radius:12px;padding:8px 16px 10px;background:var(--bg);min-width:0;text-align:left}
 .rule-name{font-weight:700;font-size:.88rem;color:var(--bad);text-decoration:underline;font-family:var(--f-en)}
-:root[data-theme="dark"] .rule-name{color:var(--tan-soft)}
+:root[data-theme="dark"] .rule-name{color:var(--tan)}
 .rule-body{font-family:var(--f-m);font-size:1.15rem;display:inline-grid;grid-template-columns:auto auto;margin-top:4px}
 .rule-body .p{grid-column:2;padding:0 12px 0 4px;line-height:1.5}
 .rule-body .p.last{border-bottom:1.6px solid var(--ink);padding-bottom:2px}
