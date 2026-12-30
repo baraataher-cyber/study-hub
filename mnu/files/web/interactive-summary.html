@@ -89,12 +89,6 @@ table.mt td:nth-child(3){color:var(--good);direction:ltr;text-align:left;font-fa
    header gradient turned light mint under white text, and the lecture cards
    kept the theme's dark ink on saturated fills. Both are pinned here. */
 html[data-theme="dark"] header.top{background:linear-gradient(135deg,#22302A,#41544A)}
-/* line 118 above forces --paper on every card child with !important, and in a
-   dark session --paper is near-black: the cards kept dark ink on their own
-   saturated fills. This is the same selector with the dark theme and one weight
-   higher. */
-html[data-theme="dark"] #main .cards>*{color:#FFFFFF!important}
-html[data-theme="dark"] #main .cards>* *{color:#FFFFFF!important}
 .foot{text-align:center;color:var(--mute);font-size:14px;margin-top:40px}
 .body li,.one,.ar,.note,.why,.hero h2,table.mt td:first-child,.lab span,details.topic summary span:nth-child(2),.score span{unicode-bidi:plaintext;text-align:start}
 .hero h2,.hero small{text-align:start}
@@ -394,7 +388,23 @@ function show(id){
 function home(m){
   m.innerHTML='<div class="hero" style="background:linear-gradient(135deg,#2e4a3c,#41544a)"><small>START HERE</small><h2>7 محاضرات، رحلة واحدة</h2><div class="ar">من \"الويب بيشتغل إزاي\" لحد Flexbox. كل محاضرة: شرح مختصر، كود تشغله بنفسك، أخطاء شائعة، كويز، وقايمة اللاب.</div><div class="one">الطريقة المقترحة: افتح محاضرة، اقرا كل موضوع، اضغط ▶ Run عشان تشوف النتيجة، علّم "فهمتها"، وبعدين حل الكويز.</div></div><div class="cards" id="cs"></div>';
   const c=$("#cs",m);
-  LECTURES.forEach(l=>{const d=document.createElement("div");d.className="mc";d.style.background=l.color;d.innerHTML='<b>L'+l.id+' · '+esc(l.title)+'</b><span>'+esc(l.one)+'</span>';d.onclick=()=>show(l.id);c.appendChild(d)});
+  LECTURES.forEach(l=>{const d=document.createElement("div");d.className="mc";d.style.background=l.color;
+  d.innerHTML='<b>L'+l.id+' · '+esc(l.title)+'</b><span>'+esc(l.one)+'</span>';
+  d.onclick=()=>show(l.id);c.appendChild(d);
+  /* the ink belongs to the card's own fill, not to the theme, and the fill is a CSS
+     variable here, so it can only be read once the card is in the document. A light
+     fill takes dark ink, a saturated one takes white, in both themes. The page sets
+     colour on the card children with !important, so this has to be !important too. */
+  (function(card){
+    var m=getComputedStyle(card).backgroundColor.match(/\d+/g);
+    if(!m) return;
+    var f=function(v){v=v/255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);};
+    var L=0.2126*f(+m[0])+0.7152*f(+m[1])+0.0722*f(+m[2]);
+    var ink=L>0.42?'#141812':'#FFFFFF';
+    card.style.setProperty('color',ink,'important');
+    [].forEach.call(card.children,function(k){k.style.setProperty('color',ink,'important')});
+  })(d);
+});
   const r=document.createElement("section");r.className="sec";r.style.setProperty("--c","var(--ink2)");
   r.innerHTML='<h3>الصورة الكاملة في سطر</h3><div class="body" style="background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 18px"><ul><li><b>L1</b>: الويب = request/response، وHTML = هيكل (tags + attributes).</li><li><b>L2</b>: links وimages وlists (href / src / alt / ul / ol).</li><li><b>L3</b>: tables وforms (name هو اللي بيوصل الداتا).</li><li><b>L4</b>: CSS: selectors وcascade وspecificity.</li><li><b>L5</b>: box model وbox-sizing وdisplay.</li><li><b>L6</b>: float وposition وجداول CSS.</li><li><b>L7</b>: Flexbox.</li></ul></div>';
   m.appendChild(r);

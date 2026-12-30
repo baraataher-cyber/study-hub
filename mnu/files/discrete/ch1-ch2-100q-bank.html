@@ -115,18 +115,25 @@ body{font-family:"Alexandria","DM Sans",system-ui,-apple-system,"Segoe UI",Tahom
 header#mnuChrome{position:sticky;top:0;z-index:60}
 .bar{top:61px}
 @media (max-width:560px){
-  header#mnuChrome .mnu-chrome-in{padding:3px 12px}
-  header#mnuChrome .mnu-chrome-brand{min-height:34px}
+  header#mnuChrome .mnu-chrome-in{padding:2px 12px}
+  header#mnuChrome .mnu-chrome-brand{min-height:40px}
   header#mnuChrome .mnu-chrome-name{font-size:16px}
-  /* the counter row is two rows of 44px controls at this width: stacked under a
-     sticky chrome band the pair would eat 40% of a 390 screen, so on a phone the
-     band sticks and the counter scrolls with the questions */
-  .bar{position:static;top:auto}
-  .bar-in{flex-wrap:nowrap;padding:3px 10px;gap:6px}
-  .stats{flex:1 1 auto;order:0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .segs{flex:0 0 auto;flex-wrap:nowrap}
-  .bar-in>*{min-width:0}
-  .seg,.reset{padding:3px 8px;font-size:12px;min-height:30px}
+  /* both pin: the chrome band and one 44px counter row under it. The row is a single
+     line - the count and the reset stay put, the chapter chips scroll between them,
+     starting at the right edge because the document is RTL. */
+  .bar{top:51px}
+  .bar-in{flex-wrap:nowrap;padding:3px 10px;gap:6px;align-items:center}
+  .stats{flex:0 0 auto;order:0;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:74px}
+  .segs{flex:1 1 auto;order:1;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none}
+  .segs::-webkit-scrollbar{display:none}
+  .reset{flex:0 0 auto;order:2}
+  .seg,.reset{min-height:44px;height:44px;padding:0 10px;font-size:12px;flex:0 0 auto}
+  .segs{direction:rtl}
+  .bar-in{display:flex!important;flex-wrap:nowrap!important;min-height:48px;align-items:center}
+  .stats{flex:0 0 auto!important}
+  .segs{flex:1 1 auto!important;min-width:132px}
+  .reset{margin-inline-start:auto}
+}
 </style>
 </head>
 <body>
