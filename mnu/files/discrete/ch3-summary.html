@@ -38,14 +38,14 @@
 </div>
 
 <p class="mnu-say"><span class="ar">دي مراجعة العلاقات. خد فكرة عنها الأول، وبعدها شوف هتعرف تحل إيه.</span><span class="en">This is your review of relations. Get the main idea first, then see what you can solve.</span></p>
-<div class="map">
+<div class="map" id="map">
   <h2><span class="ar">خريطة الفصل — كل حاجة فيه</span><span class="en">Chapter map — everything in it</span></h2>
   <ol>
     <li><a href="#s1"><span class="ar">العلاقات وخصائصها</span><span class="en">Relations and their properties</span></a><span class="n"><span class="ar">45 شريحة</span><span class="en">45 slides</span></span></li>
     <li><a href="#s2"><span class="ar">تمثيل العلاقات: مصفوفات ورسومات</span><span class="en">Representing relations</span></a><span class="n"><span class="ar">18 شريحة</span><span class="en">18 slides</span></span></li>
     <li><a href="#s3"><span class="ar">إغلاقات العلاقات والمسارات</span><span class="en">Closures of relations</span></a><span class="n"><span class="ar">13 شريحة</span><span class="en">13 slides</span></span></li>
     <li><a href="#s4"><span class="ar">علاقات التكافؤ</span><span class="en">Equivalence relations</span></a><span class="n"><span class="ar">5 شرائح</span><span class="en">5 slides</span></span></li>
-    <li><a href="#quiz"><span class="ar">أسئلة الفصل + التصحيح</span><span class="en">Chapter questions with checking</span></a><span class="n"><span class="ar">20 شريحة</span><span class="en">20 slides</span></span></li>
+    <li><a href="#quiz"><span class="ar">أسئلة الفصل + التصحيح</span><span class="en">Chapter questions with checking</span></a><span class="n"><span class="ar">20 سؤال</span><span class="en">20 questions</span></span></li>
   </ol>
 </div>
 
@@ -119,7 +119,7 @@
 </section>
 
 <section class="sec" id="s1b">
-  <div class="sech"><span class="n">1</span><h2><span class="ar">فحص الخصائص — أمثلة الدكتور خطوة بخطوة</span><span class="en">Testing the properties — the doctor's examples</span><span>CHECKING PROPERTIES</span></h2></div>
+  <div class="sech"><span class="n">2</span><h2><span class="ar">فحص الخصائص — أمثلة الدكتور خطوة بخطوة</span><span class="en">Testing the properties — the doctor's examples</span><span>CHECKING PROPERTIES</span></h2></div>
 
   <div class="ex">
     <div class="q"><span class="lbl"><span class="ar">مثال (شريحة 21)</span><span class="en">Example (slide 21)</span></span>
@@ -164,7 +164,7 @@
 </section>
 
 <section class="sec" id="s1c">
-  <div class="sech"><span class="n">1</span><h2><span class="ar">دمج العلاقات، التركيب، والقوى</span><span class="en">Combining relations, composition, powers</span><span>COMBINING</span></h2></div>
+  <div class="sech"><span class="n">3</span><h2><span class="ar">دمج العلاقات، التركيب، والقوى</span><span class="en">Combining relations, composition, powers</span><span>COMBINING</span></h2></div>
 
   <p><span class="ar">بما إن العلاقة مجموعة، فكل عمليات المجموعات شغالة عليها عادي: <span class="m">∪</span> و <span class="m">∩</span> و <span class="m">−</span> و <span class="m">⊕</span> (الفرق المتماثل).</span>
   <span class="en">Because a relation is a set, ordinary set operations apply: union, intersection, difference, symmetric difference.</span></p>
@@ -217,7 +217,7 @@
 </section>
 
 <section class="sec" id="s2">
-  <div class="sech"><span class="n">2</span><h2><span class="ar">تمثيل العلاقات</span><span class="en">Representing relations</span><span>MATRICES &amp; DIGRAPHS</span></h2></div>
+  <div class="sech"><span class="n">4</span><h2><span class="ar">تمثيل العلاقات</span><span class="en">Representing relations</span><span>MATRICES &amp; DIGRAPHS</span></h2></div>
   <p><span class="ar">العلاقة على مجموعتين منتهيتين بتتحول لجدول أصفار وآحاد. الجدول ده أسرع في الفحص من قراءة الأزواج واحد واحد، وامتحان المصفوفات بييجي منه كتير.</span>
   <span class="en">A relation between finite sets becomes a zero-one table, which makes the property tests mechanical.</span></p>
 
@@ -297,7 +297,7 @@ M_R² = M_R ⊙ M_R ,  M_R³ = M_R² ⊙ M_R , …</div>
 </section>
 
 <section class="sec" id="s3">
-  <div class="sech"><span class="n">3</span><h2><span class="ar">إغلاقات العلاقات</span><span class="en">Closures of relations</span><span>CLOSURES</span></h2></div>
+  <div class="sech"><span class="n">5</span><h2><span class="ar">إغلاقات العلاقات</span><span class="en">Closures of relations</span><span>CLOSURES</span></h2></div>
   <p><span class="ar">لو العلاقة مش عندها خاصية معينة، الإغلاق هو <b>أصغر علاقة</b> فيها الخاصية دي وبتحتوي العلاقة الأصلية. يعني بنضيف أقل عدد ممكن من الأزواج.</span>
   <span class="en">A closure is the <b>smallest</b> relation that has property P and still contains R: add the fewest pairs possible.</span></p>
 
@@ -364,7 +364,7 @@ M_R² = M_R ⊙ M_R ,  M_R³ = M_R² ⊙ M_R , …</div>
 </section>
 
 <section class="sec" id="s4">
-  <div class="sech"><span class="n">4</span><h2><span class="ar">علاقات التكافؤ</span><span class="en">Equivalence relations</span><span>EQUIVALENCE</span></h2></div>
+  <div class="sech"><span class="n">6</span><h2><span class="ar">علاقات التكافؤ</span><span class="en">Equivalence relations</span><span>EQUIVALENCE</span></h2></div>
   <div class="def">
     <div class="t"><span class="ar">التعريف</span><span class="en">Definition</span></div>
     <p><span class="ar">العلاقة على <span class="m">A</span> اسمها علاقة تكافؤ لو كانت <b>انعكاسية + متماثلة + متعدية</b>. التلاتة مع بعض، مش اتنين.</span>
@@ -454,6 +454,7 @@ M_R² = M_R ⊙ M_R ,  M_R³ = M_R² ⊙ M_R , …</div>
   <a class="main" href="DS--Ch%233.pdf"><span class="ar">محاضرة PDF</span><span class="en">Lecture PDF</span></a>
   <a href="Revision.pdf"><span class="ar">ورقة المراجعة</span><span class="en">Revision sheet</span></a>
   <a href="../../index.html#/subject/discrete"><span class="ar">كل مواد الديسكريت</span><span class="en">All Discrete files</span></a>
+  <a href="#map"><span class="ar">خريطة الفصل</span><span class="en">Chapter map</span></a>
 </footer>
 <div class="credit"><span class="ar">مبني على شرائح د. رحاب عماد (85 شريحة) — كل تعريف ومثال في الشرائح موجود هنا أو في الأسئلة.</span><span class="en">Built from Dr. Rehab Emad's 85 slides; every definition and example appears here or in the questions.</span></div>
 </div>
@@ -528,6 +529,6 @@ window.DS_QUIZ = [
 <script src="../next-lecture.js?v=1" defer></script>
 <script src="../summary-tools.js?v=1" defer></script>
 <script src="/study-hub/visit.js?v=1" defer></script>
-<script src="../../theme.js?v=25"></script><script>(function(){try{if(window.MNU_THEME&&window.MNU_THEME.watch)window.MNU_THEME.watch();}catch(e){}})();</script>
+<script src="../../theme.js?v=26"></script><script>(function(){try{if(window.MNU_THEME&&window.MNU_THEME.watch)window.MNU_THEME.watch();}catch(e){}})();</script>
 </body>
 </html>
