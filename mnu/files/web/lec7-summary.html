@@ -55,6 +55,9 @@ code{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;color:var(--inset
 .cheat .ca{margin:3px 0 0;font-size:.9rem}
 .cheat .pick{margin:14px 0 0;padding:12px 14px;border:1px solid var(--gold);border-radius:14px;background:var(--goldbg)}
 .cheat .pick .cgt{color:var(--gold);margin-bottom:2px}
+/* the gold caption on the gold panel was the one pair that never cleared 4.5:
+   the same darker tan the eyebrow uses, and only where the theme is not dark */
+html:not([data-theme="dark"]) .cheat .pick .cgt{color:#6E4822}
 .cheat .pick p{margin:8px 0 0;font-size:.92rem}
 .cheat .pick .pl{color:var(--txt);font-weight:700}
 .cheat .pick code{font-family:ui-monospace,Consolas,monospace;font-size:.82rem;background:#41544A;color:#EDE8DE;border:1px solid var(--ink2);border-radius:6px;padding:1px 5px;color:var(--tan-fill)}
