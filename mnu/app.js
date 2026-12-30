@@ -2276,6 +2276,16 @@
         '<div><button type="button" class="btn btn-sm" data-retry>' + (ar ? "إعادة المحاولة" : "Try again") + "</button></div></div>";
     }
   }
+  /* the week strip is the narrowest place a subject name appears: these are the
+     shortest forms that still name the subject, not abbreviations of convenience */
+  var WK_SHORT = {
+    db: { ar: "DB", en: "DB" },
+    discrete: { ar: "DS", en: "DS" },
+    os: { ar: "OS", en: "OS" },
+    oop: { ar: "OOP", en: "OOP" },
+    net: { ar: "NET", en: "NET" },
+    prog2: { ar: "WEB", en: "WEB" }
+  };
   function weekStrip(ar) {
     var today = cairoToday();
     var d0 = new Date(today + "T00:00:00Z");
@@ -2299,15 +2309,19 @@
     var cells = days.map(function (dd) {
       var has = dd.ex.length > 0, lbl = "";
       if (has) {
-        /* the cell is a few dozen pixels wide: it says what happens that day,
-           not which subject. The subject name is in the exam card above. */
-        lbl = ar ? "امتحان" : "Exam";
+        /* the cell is a few dozen pixels wide, but "امتحان" four times tells a
+           student nothing: it carries the subject in its shortest form, and the
+           full name rides along in the title for anyone who taps and holds */
+        var sid0 = dd.ex[0].e.subjId, sh0 = WK_SHORT[sid0];
+        lbl = sh0 ? (ar ? sh0.ar : sh0.en)
+          : (subs[sid0] && subs[sid0].short ? (ar ? subs[sid0].short.ar : subs[sid0].short.en) : (ar ? "امتحان" : "Exam"));
+        if (dd.ex.length > 1) lbl += " +" + (dd.ex.length - 1);
       }
       var cls = "wk-day" + (dd.iso === today ? " today" : "") + (has ? " has" : "") + (st.wkDay === dd.iso && has ? " on" : "");
       var inner = '<span class="wd-dow">' + names[dd.i][ar ? "ar" : "en"] + '</span><span class="wd-num">' + dd.dt.getUTCDate() + "</span>" +
         (has ? '<span class="wd-lbl">' + esc(lbl) + "</span>" : '<span class="wd-dash">—</span>');
       return has
-        ? '<button type="button" class="' + cls + '" data-wkday="' + dd.iso + '" data-wkex="' + (dd.ex[0].kind === "final" ? "final" : "practical") + '">' + inner + "</button>"
+        ? '<button type="button" class="' + cls + '" data-wkday="' + dd.iso + '" data-wkex="' + (dd.ex[0].kind === "final" ? "final" : "practical") + '" title="' + esc(dd.ex.map(function (x) { var sb = subs[x.e.subjId]; return (sb ? (ar ? sb.name.ar : sb.name.en) : "") + " · " + (x.kind === "final" ? (ar ? "نهائي" : "final") : (ar ? "عملي" : "practical")); }).join(" | ")) + '">' + inner + "</button>"
         : '<div class="' + cls + '">' + inner + "</div>";
     }).join("");
     var sel = null;
