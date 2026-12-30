@@ -61,6 +61,11 @@ main small,.wrap small,small.lbl{color:var(--muted)!important}
 .crow div[style*="color:"]{color:var(--muted)!important}
 /* bands stay green so their light text always has a background to sit on */
 .top,header.hero,.wrap>.hero,.band,.hdr{background:var(--green)!important;border-color:var(--green)!important}
+/* a header band is a dark green field with white text on it (the rule above forces
+   the text white). In a dark session --green is the light mint, so the band turned
+   light under white text on every page that opens with one: the band keeps a dark
+   green of its own in dark. */
+html[data-theme="dark"] .top,html[data-theme="dark"] header.hero,html[data-theme="dark"] .wrap>.hero,html[data-theme="dark"] .band,html[data-theme="dark"] .hdr{background:#22302A!important;border-color:#22302A!important}
 /* os family: labels, buttons and inline code that were painted for a dark page */
 .bil-h-ar,.bil-en,.sub,.lead,b,strong{color:var(--ink)!important}
 .sub,.lead{color:var(--ink2)!important}
