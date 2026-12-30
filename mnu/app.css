@@ -725,7 +725,11 @@ html[data-theme="dark"] .who-mine{color:#10201A;background:var(--green2,#A5CFB4)
   .sidebar .brand{min-width:0}
   .sidebar .topbar{flex-wrap:nowrap;min-width:0}
   .topbar .mnu-acct-btn{display:none}
-  .topbar .signin-m{display:none}
+  /* the sign-in control stays in the bar, as an icon: hiding it left the only
+     way to sign in on a card far down the home page */
+  .topbar .signin-m{display:inline-flex;align-items:center;justify-content:center;width:44px;min-width:44px;height:44px;padding:0}
+  .topbar .signin-m .si-t{display:none}
+  .topbar .signin-m .si-ico{display:inline-flex}
   .topbar .lang-btn span{display:none}
   .topbar .lang-btn{padding:0 var(--s2)}
   .h,h1.h{font-size:22px}
@@ -1702,7 +1706,7 @@ button,a,.lv-chip,.mnu-acct-btn,.mark{-webkit-tap-highlight-color:transparent;to
 
 /* ---------- the way in, on a phone ----------
    a compact sign-in pill in the bar, so a signed-out visitor always sees one */
-.signin-m{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--gline);background:var(--gsoft);color:var(--green);font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.signin-m{height:32px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;border-radius:999px;border:1px solid var(--gline);background:var(--gsoft);color:var(--green);font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
 
 /* ---------- the sign-in nudge ----------
    one quiet line at the bottom, after he has actually used the site. It can be
@@ -2154,3 +2158,5 @@ html[data-theme="dark"] .CodeMirror .cm-string,html[data-theme="dark"] .CodeMirr
 html[data-theme="dark"] .CodeMirror .cm-number{color:#D7A97A}
 html[data-theme="dark"] .CodeMirror .cm-keyword{color:#C9AEE4}
 html[data-theme="dark"] .CodeMirror .cm-variable-2{color:#A9C48B}
+
+.signin-m .si-ico{display:none}

@@ -640,7 +640,10 @@
         '<div class="topbar-right">' +
         /* a signed-out visitor always has a way in, right in the bar, so nobody has
            to scroll to the level card or open the drawer to find the account */
-        (!signedIn() ? '<button class="signin-m" id="acctBtnM" type="button">' + (L() === "ar" ? "دخول" : "Sign in") + "</button>" : "") +
+        /* the sign-in control keeps a place in the bar at every width: below 360
+           the label goes and the person icon stays, so the only way to sign in is
+           never a card a thousand pixels down the page */
+        (!signedIn() ? '<button class="signin-m" id="acctBtnM" type="button" aria-label="' + (L() === "ar" ? "تسجيل الدخول" : "Sign in") + '"><span class="si-ico">' + I.user + '</span><span class="si-t">' + (L() === "ar" ? "دخول" : "Sign in") + "</span></button>" : "") +
         /* the mode switch sits beside the chat bubble so he never has to open the
            drawer for it; the drawer keeps its own control, both flip the same way */
         '<button class="icon-btn theme-m" id="themeBtnM" type="button" aria-label="' + (L() === "ar" ? "الوضع الليلي" : "Dark mode") + '">' + (st.theme === "dark" ? I.sun : I.moon) + "</button>" +
