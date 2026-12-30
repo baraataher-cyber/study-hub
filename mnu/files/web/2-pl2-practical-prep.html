@@ -112,6 +112,11 @@ td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
    the word may break rather than drag the page with it. Code panels keep their
    own scrolling, so nothing here touches pre or code. */
 .lec,.note,.qwrap,.qitem,.qsub,header,main{overflow-wrap:anywhere}
+
+/* phones only: nothing a student reads sits below 12px, same rule as the sheets */
+@media (max-width:560px){
+  .qtag{font-size:12px}
+}
 </style></head>
 <link rel="stylesheet" href="../hub-study.css?v=43">
 <body>
