@@ -977,10 +977,10 @@ const RULES = {
   simp: RULE("6- Simplification",["p ∧ q"],"p","من «الاتنين مع بعض» تاخد واحد لوحده.","(p ∧ q) → p"),
   conj: RULE("7- Conjunction",["p","q"],"p ∧ q","سطرين صح، تجمعهم بـ ∧.","((p) ∧ (q)) → (p ∧ q)"),
   res: RULE("8- Resolution",["p ∨ q","¬p ∨ r"],"q ∨ r","حرف موجود عادي في واحدة و negated في التانية: شيله واجمع الباقي.","((p ∨ q) ∧ (¬p ∨ r)) → (q ∨ r)"),
-  ui: RULE("Universal instantiation",["∀xP(x)"],"P(c)","اللي صح لكل حاجة، صح لأي element معيّن."),
-  ug: RULE("Universal generalization",["P(c) for an arbitrary c"],"∀xP(x)","لو صح لـ element عشوائي، يبقى صح للكل."),
-  ei: RULE("Existential instantiation",["∃xP(x)"],"P(c) for some element c","فيه واحد على الأقل، نسمّيه c."),
-  eg: RULE("Existential generalization",["P(c) for some element c"],"∃xP(x)","لقينا element، يبقى «يوجد».")
+  ui: RULE("Universal instantiation",["∀xP(x)"],"P(c)","اللي صح لكل حاجة، صح لأي عنصر معيّن."),
+  ug: RULE("Universal generalization",["P(c) for an arbitrary c"],"∀xP(x)","لو صح لعنصر عشوائي، يبقى صح للكل."),
+  ei: RULE("Existential instantiation",["∃xP(x)"],"P(c) for some element c","فيه عنصر واحد على الأقل، نسمّيه c."),
+  eg: RULE("Existential generalization",["P(c) for some element c"],"∃xP(x)","لو لقينا عنصر معيّن، يبقى فيه عنصر بالفعل.")
 };
 const rules = (...k) => `<div class="rules">${k.map(x=>RULES[x]).join("")}</div>`;
 function TT(vars, cols, opt={}){
@@ -6198,14 +6198,14 @@ RI("mp","Modus Ponens","الإثبات",["p → q","p"],"q","لو الشرط ا�
 RI("mt","Modus Tollens","النفي",["p → q","¬q"],"¬p","لو النتيجة اتنفت، الشرط يتنفي.");
 RI("hs","Hypothetical Syllogism","السلسلة",["p → q","q → r"],"p → r","آخر الأولى = أول التانية: وصّل الأول بالآخر.");
 RI("ds","Disjunctive Syllogism","الاستبعاد",["p ∨ q","¬p"],"q","واحد من الاتنين، والأول اتنفى، يبقى التاني.");
-RI("add","Addition","الإضافة",["p"],"p ∨ q","من p تقدر تكتب p ∨ أي حاجة.");
-RI("simp","Simplification","التبسيط",["p ∧ q"],"p","من «الاتنين» تاخد واحد.");
-RI("conj","Conjunction","الربط",["p","q"],"p ∧ q","سطرين صح تربطهم بـ ∧.");
-RI("res","Resolution","الحل",["p ∨ q","¬p ∨ r"],"q ∨ r","حرف عادي في واحدة و negated في التانية: شيله واجمع الباقي.");
-RI("ui","Universal instantiation","من الكل لواحد",["∀xP(x)"],"P(c)","اللي صح للكل صح لأي c.");
-RI("ug","Universal generalization","من أي واحد للكل",["P(c) for an arbitrary c"],"∀xP(x)","لو صح لـ element عشوائي يبقى صح للكل.");
-RI("ei","Existential instantiation","سمّيه c",["∃xP(x)"],"P(c) for some element c","فيه واحد على الأقل، نسمّيه c.");
-RI("eg","Existential generalization","يوجد",["P(c) for some element c"],"∃xP(x)","لقينا element، يبقى «يوجد».");
+RI("add","Addition","الإضافة",["p"],"p ∨ q","لو p صح، تقدر تضيف «أو أي حاجة»، فتبقى p ∨ q.");
+RI("simp","Simplification","التبسيط",["p ∧ q"],"p","لو الاتنين صح مع بعض، تاخد واحد منهم لوحده.");
+RI("conj","Conjunction","الربط",["p","q"],"p ∧ q","لو عندك سطرين صح، تربطهم بـ ∧ في سطر واحد.");
+RI("res","Resolution","الحل",["p ∨ q","¬p ∨ r"],"q ∨ r","حرف موجود عادي في واحدة، ومنفي في التانية: شيله وضمّ الباقي.");
+RI("ui","Universal instantiation","من الكل لواحد",["∀xP(x)"],"P(c)","اللي صح لكل الحالات، صح لأي عنصر معيّن زي c.");
+RI("ug","Universal generalization","من أي واحد للكل",["P(c) for an arbitrary c"],"∀xP(x)","لو صح لعنصر عشوائي، يبقى صح للكل.");
+RI("ei","Existential instantiation","سمّيه c",["∃xP(x)"],"P(c) for some element c","فيه عنصر واحد على الأقل، نسمّيه c.");
+RI("eg","Existential generalization","يوجد",["P(c) for some element c"],"∃xP(x)","لو لقينا عنصر معيّن، يبقى فيه عنصر بالفعل.");
 
 /* ---------- Ch1 · Quantifiers ---------- */
 RU({id:"dmq", ch:1, grp:"Quantifiers", name:"De Morgan's Laws for Quantifiers", nick:"نفي الـ ∀ والـ ∃", f:[["¬∀xP(x)","≡","∃x¬P(x)"],["¬∃xP(x)","≡","∀x¬P(x)"]], ar:"الـ negation يدخل جوه، والـ ∀ تتقلب ∃ والعكس."});
