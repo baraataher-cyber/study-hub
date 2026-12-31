@@ -23,6 +23,18 @@
   table th { font-size:12px !important; }
   .credit, .credit span, .credit .ar { font-size:12px !important; }
 }
+
+/* mnu-stack: both languages at once, English on top and Arabic underneath */
+html[data-lang="ar"] .en, html[data-lang="en"] .ar{display:block!important}
+html[data-lang="ar"] .ar, html[data-lang="en"] .en{display:block!important}
+.en{direction:ltr;text-align:left}
+.ar{direction:rtl;text-align:right}
+.mnu-stack .ar{color:var(--ink2)}
+/* the chrome keeps one language: a control, a back link and the credit stay Arabic */
+button .en,.tg .en,.back .en,.credit .en{display:none!important}
+button .ar,.tg .ar,.back .ar{display:inline!important}
+/* a chip is a chip: the two language chips sit in one row */
+.chip.ar,.chip.en{display:inline-block!important}
 </style>
 </head>
 <body>
@@ -473,67 +485,70 @@ M_R² = M_R ⊙ M_R ,  M_R³ = M_R² ⊙ M_R , …</div>
 <script>
 window.DS_CH = "ch3";
 window.DS_QUIZ = [
-{id:"q1",q:"A binary relation from A to B is:",o:["Any subset of A × B","A function from A to B","A subset of B × A","An element of A × B"],a:0,
+{id:"q1",q:"A binary relation from A to B is:",qar:"العلاقة الثنائية من A لـ B هي:",o:["Any subset of A × B","A function from A to B","A subset of B × A","An element of A × B"],a:0,
  whyAr:"العلاقة مجموعة أزواج مرتّبة، أول عنصر من A وتاني عنصر من B، يبقى هي جزئية من A × B. مش لازم تكون دالة ولا لازم تستخدم كل الأزواج.",
  whyEn:"A relation is any subset of A × B; it need not be a function or use every pair."},
-{id:"q2",q:"How many relations are there on a set with 4 elements?",o:["4² = 16","2⁴ = 16","2¹⁶ = 65536","4⁴ = 256"],a:2,
+{id:"q2",q:"How many relations are there on a set with 4 elements?",qar:"كام علاقة ممكن تكون على مجموعة فيها 4 عناصر؟",o:["4² = 16","2⁴ = 16","2¹⁶ = 65536","4⁴ = 256"],a:2,
  whyAr:"عدد الأزواج الممكنة = n² = 16، وكل علاقة اختيار حر لكل زوج (موجود أو لأ)، يبقى 2 مرفوعة لـ 16.",
  whyEn:"There are n² = 16 possible pairs and each may be in or out: 2¹⁶."},
-{id:"q3",q:"Which property says: (a,b) ∈ R implies (b,a) ∈ R?",o:["Symmetric","Antisymmetric","Transitive","Reflexive"],a:0,
+{id:"q3",q:"Which property says: (a,b) ∈ R implies (b,a) ∈ R?",qar:"أنهي خاصية بتقول إن (a,b) ∈ R معناها (b,a) ∈ R؟",o:["Symmetric","Antisymmetric","Transitive","Reflexive"],a:0,
  whyAr:"دي التماثلية بالحرف. ضد التماثل شرطها مختلف: لو الاتنين موجودين يبقى a = b.",
  whyEn:"That is symmetry verbatim; antisymmetry forces a = b when both directions hold."},
-{id:"q4",q:"Antisymmetric means:",o:["(a,b) ∈ R and (b,a) ∈ R together imply a = b","(a,b) ∈ R implies (b,a) ∉ R","R contains no (a,a)","(a,b) ∈ R implies (b,a) ∈ R"],a:0,
+{id:"q4",q:"Antisymmetric means:",qar:"معنى مضادة للتماثل (antisymmetric) إن:",o:["(a,b) ∈ R and (b,a) ∈ R together imply a = b","(a,b) ∈ R implies (b,a) ∉ R","R contains no (a,a)","(a,b) ∈ R implies (b,a) ∈ R"],a:0,
  whyAr:"ضد التماثل مش منع العكس تمامًا، لكن لو الاتجاهين موجودين بين عنصرين يبقى هما نفس العنصر.",
  whyEn:"Antisymmetry does not ban the reverse edge outright; it forces the two elements to be equal."},
-{id:"q5",q:"On {1,2,3,4}, R = {(a,b) | a divides b}. Which is true?",o:["Reflexive and transitive, not symmetric","Symmetric but not transitive","Reflexive and symmetric","Irreflexive"],a:0,
+{id:"q5",q:"On {1,2,3,4}, R = {(a,b) | a divides b}. Which is true?",qar:"على {1,2,3,4}، العلاقة R = {(a,b) | a بيقسم b}. أنهي عبارة صح؟",o:["Reflexive and transitive, not symmetric","Symmetric but not transitive","Reflexive and symmetric","Irreflexive"],a:0,
  whyAr:"كل عدد بيقسم نفسه (انعكاسية)، وa|b وb|c يبقى a|c (متعدية)، لكن 1|2 و2∤1 (مش متماثلة).",
  whyEn:"Reflexive (a|a) and transitive (a|b, b|c ⇒ a|c) but not symmetric (1|2, 2∤1)."},
-{id:"q6",q:"The divides relation on the positive integers is:",o:["Symmetric","Antisymmetric and transitive","An equivalence relation","Irreflexive"],a:1,
+{id:"q6",q:"The divides relation on the positive integers is:",qar:"علاقة القسمة على الأعداد الصحيحة الموجبة هي:",o:["Symmetric","Antisymmetric and transitive","An equivalence relation","Irreflexive"],a:1,
  whyAr:"a|b و b|a مع أعداد موجبة يبقى a = b (ضد التماثل)، والانتقالية متحققة. لكنها مش متماثلة، فمش علاقة تكافؤ.",
  whyEn:"Antisymmetric (a|b and b|a ⇒ a=b) and transitive; not symmetric, so not an equivalence relation."},
-{id:"q7",q:"Which relation is both symmetric and antisymmetric?",o:["The identity relation I_A","a < b","A × A when |A| > 1","The divides relation"],a:0,
+{id:"q7",q:"Which relation is both symmetric and antisymmetric?",qar:"أنهي علاقة تكون متماثلة ومضادة للتماثل في نفس الوقت؟",o:["The identity relation I_A","a < b","A × A when |A| > 1","The divides relation"],a:0,
  whyAr:"I_A فيها أزواج قطر بس: أي زوجين متعاكسين هما نفس الزوج، فشرط ضد التماثل متحقق، والتماثل كذلك. والعلاقة الفاضية كمان.",
  whyEn:"I_A has only diagonal pairs, so both conditions hold; the empty relation is another example."},
-{id:"q8",q:"The empty relation on a non-empty set A is:",o:["Reflexive only","Irreflexive, symmetric, antisymmetric and transitive","Reflexive, symmetric and transitive","Not a relation"],a:1,
+{id:"q8",q:"The empty relation on a non-empty set A is:",qar:"العلاقة الخالية على مجموعة A مش خالية تكون:",o:["Reflexive only","Irreflexive, symmetric, antisymmetric and transitive","Reflexive, symmetric and transitive","Not a relation"],a:1,
  whyAr:"مفيش أي زوج، فمفيش عنصر مرتبط بنفسه (irreflexive)، ومفيش زوج ينقض التماثل أو ضد التماثل أو التعدية. الـ reflexive بس هي اللي بتفشل لأن A مش فاضية.",
  whyEn:"No pairs at all, so it is irreflexive, symmetric, antisymmetric and transitive; only reflexivity fails."},
-{id:"q9",q:"In S ∘ R, the pair (a,c) exists when:",o:["(a,b) ∈ S and (b,c) ∈ R for some b","(a,b) ∈ R and (b,c) ∈ S for some b","(a,c) ∈ R and (c,a) ∈ S","a = c"],a:1,
+{id:"q9",q:"In S ∘ R, the pair (a,c) exists when:",qar:"في S ∘ R، الزوج (a,c) موجود لما:",o:["(a,b) ∈ S and (b,c) ∈ R for some b","(a,b) ∈ R and (b,c) ∈ S for some b","(a,c) ∈ R and (c,a) ∈ S","a = c"],a:1,
  whyAr:"بتمشي على R الأول بعدين S. الاختيار الأول هو عكس الترتيب وده أشهر غلط في الامتحان.",
  whyEn:"You travel R first, then S — the reverse order is the classic exam mistake."},
-{id:"q10",q:"R is transitive if and only if:",o:["R² = R","Rⁿ ⊆ R for every n ≥ 1","R ⊆ R²","R ∪ R² = R³"],a:1,
+{id:"q10",q:"R is transitive if and only if:",qar:"العلاقة R متعدية لو وفقط لو:",o:["R² = R","Rⁿ ⊆ R for every n ≥ 1","R ⊆ R²","R ∪ R² = R³"],a:1,
  whyAr:"دي نظرية 1: التعدية معناها إن أي طريق مهما طال لسه جوه R. مش لازم R² تساوي R بالظبط، يكفي تكون جزئية منها.",
  whyEn:"Theorem 1: every power of R sits inside R. Equality is not required, only containment."},
-{id:"q11",q:"A relation is reflexive if and only if its matrix has:",o:["All diagonal entries equal 1","All entries equal 1","A symmetric shape","No 1s on the diagonal"],a:0,
+{id:"q11",q:"A relation is reflexive if and only if its matrix has:",qar:"العلاقة انعكاسية لو وفقط لو مصفوفتها فيها:",o:["All diagonal entries equal 1","All entries equal 1","A symmetric shape","No 1s on the diagonal"],a:0,
  whyAr:"(a_i,a_i) ∈ R معناها m_ii = 1، فالقطر كله لازم يكون 1. باقي المصفوفة حر.",
  whyEn:"(a_i,a_i) ∈ R means m_ii = 1, so the whole diagonal must be 1; the rest is free."},
-{id:"q12",q:"A relation is symmetric if and only if:",o:["M_R = M_Rᵀ","The diagonal is all 1s","M_R ⊙ M_R = M_R","M_R has one 1 per row"],a:0,
+{id:"q12",q:"A relation is symmetric if and only if:",qar:"العلاقة متماثلة لو وفقط لو:",o:["M_R = M_Rᵀ","The diagonal is all 1s","M_R ⊙ M_R = M_R","M_R has one 1 per row"],a:0,
  whyAr:"التماثل معناه إن الصف i والعمود i متطابقين، يعني المصفوفة تساوي منقولها.",
  whyEn:"Symmetry is exactly M_R = M_Rᵀ."},
-{id:"q13",q:"In the matrix, antisymmetric means:",o:["No two mirrored 1s off the diagonal","The diagonal is all zeros","Every row has exactly one 1","M_R = M_Rᵀ"],a:0,
+{id:"q13",q:"In the matrix, antisymmetric means:",qar:"في المصفوفة، مضادة التماثل معناها:",o:["No two mirrored 1s off the diagonal","The diagonal is all zeros","Every row has exactly one 1","M_R = M_Rᵀ"],a:0,
  whyAr:"لو m_ij = 1 و m_ji = 1 مع i ≠ j يبقى عنصرين مختلفين مرتبطين بالاتجاهين، وده بينقض ضد التماثل.",
  whyEn:"A mirrored pair of 1s off the diagonal breaks antisymmetry."},
-{id:"q14",q:"The matrix of S ∘ R is found by:",o:["Elementwise OR","Elementwise AND","The Boolean product M_S ⊙ M_R","Adding the two matrices"],a:2,
+{id:"q14",q:"The matrix of S ∘ R is found by:",qar:"مصفوفة S ∘ R بتتحسب بـ:",o:["Elementwise OR","Elementwise AND","The Boolean product M_S ⊙ M_R","Adding the two matrices"],a:2,
  whyAr:"التركيب بيستخدم الضرب المنطقي: t_ij = 1 لو فيه k بحيث r_ik = 1 و s_kj = 1. الـ OR والـ AND للاتحاد والتقاطع.",
  whyEn:"Composition uses the Boolean product; OR and AND give union and intersection."},
-{id:"q15",q:"The reflexive closure of R is:",o:["R ∪ I_A","R ∪ R⁻¹","R ∪ R²","R − I_A"],a:0,
+{id:"q15",q:"The reflexive closure of R is:",qar:"الغلق الانعكاسي للعلاقة R هو:",o:["R ∪ I_A","R ∪ R⁻¹","R ∪ R²","R − I_A"],a:0,
  whyAr:"بنضيف أزواج القطر الناقصة بس: أصغر إضافة ممكنة. R ∪ R⁻¹ هي التماثلي، وR ∪ R² بداية المتعدي.",
  whyEn:"Add only the missing diagonal pairs: R ∪ I_A. R ∪ R⁻¹ is the symmetric closure."},
-{id:"q16",q:"The symmetric closure of R is:",o:["R ∪ R⁻¹","R ∪ I_A","R*","R ∩ R⁻¹"],a:0,
+{id:"q16",q:"The symmetric closure of R is:",qar:"الغلق المتماثل للعلاقة R هو:",o:["R ∪ R⁻¹","R ∪ I_A","R*","R ∩ R⁻¹"],a:0,
  whyAr:"بنضيف عكس كل زوج. مثلًا a > b على الموجبة يصبح a ≠ b.",
  whyEn:"Add the reverse of every pair: R ∪ R⁻¹."},
-{id:"q17",q:"For R on an n-element set, the matrix of the transitive closure is:",o:["M_R ∨ M_R^[2] ∨ … ∨ M_R^[n]","M_R only","M_R ⊙ M_R","M_R + M_Rᵀ"],a:0,
+{id:"q17",q:"For R on an n-element set, the matrix of the transitive closure is:",qar:"لو R على مجموعة فيها n عنصر، مصفوفة الغلق المتعدي تكون:",o:["M_R ∨ M_R^[2] ∨ … ∨ M_R^[n]","M_R only","M_R ⊙ M_R","M_R + M_Rᵀ"],a:0,
  whyAr:"بناخد اتحاد كل القوى لحد n، لأن أي مسار أطول من n فيه رأس متكرر وممكن يتقصّر.",
  whyEn:"Union of all Boolean powers up to n; longer paths repeat a vertex and can be shortened."},
-{id:"q18",q:"An equivalence relation must be:",o:["Reflexive and symmetric only","Reflexive, symmetric and transitive","Symmetric and transitive only","Reflexive and antisymmetric"],a:1,
+{id:"q18",q:"An equivalence relation must be:",qar:"علاقة التكافؤ لازم تكون:",o:["Reflexive and symmetric only","Reflexive, symmetric and transitive","Symmetric and transitive only","Reflexive and antisymmetric"],a:1,
  whyAr:"التلاتة مع بعض. أي واحدة ناقصة والفصل بينتهي عندها.",
  whyEn:"All three together; the first missing one ends the check."},
-{id:"q19",q:"R = {(a,b) | a − b is an integer} on the real numbers is:",o:["An equivalence relation","Not reflexive","Not symmetric","Not transitive"],a:0,
+{id:"q19",q:"R = {(a,b) | a − b is an integer} on the real numbers is:",qar:"العلاقة R = {(a,b) | a − b عدد صحيح} على الأعداد الحقيقية هي:",o:["An equivalence relation","Not reflexive","Not symmetric","Not transitive"],a:0,
  whyAr:"a − a = 0 صحيح، و b − a = −(a − b) صحيح، و (a − b) + (b − c) = a − c صحيح. التلاتة متحققين.",
  whyEn:"0 is an integer, b − a = −(a − b), and the two integers add to a − c."},
-{id:"q20",q:"Which one is NOT an equivalence relation?",o:["a = b on the integers","Congruence mod 5","The divides relation on the positive integers","a − b is an integer"],a:2,
+{id:"q20",q:"Which one is NOT an equivalence relation?",qar:"أنهي واحدة مش علاقة تكافؤ؟",o:["a = b on the integers","Congruence mod 5","The divides relation on the positive integers","a − b is an integer"],a:2,
  whyAr:"«يقسم» مش متماثلة (1|2 و2∤1)، فأول شرط ناقص هو التماثل.",
  whyEn:"Divides is not symmetric, so it fails the definition."}
 ];
+</script>
+<script>/* the pages stack both languages now: no stored English chrome to honour */
+try{var K="mnu-hub-v1",h=JSON.parse(localStorage.getItem(K)||"{}");if(h.lang&&h.lang!=="ar"){h.lang="ar";localStorage.setItem(K,JSON.stringify(h));}}catch(e){}
 </script>
 <script src="../ds-sum.js?v=6" defer></script>
 <script src="../../notice.js?v=4" defer></script>
@@ -541,5 +556,31 @@ window.DS_QUIZ = [
 <script src="../summary-tools.js?v=1" defer></script>
 <script src="/study-hub/visit.js?v=1" defer></script>
 <script src="../../theme.js?v=26"></script><script>(function(){try{if(window.MNU_THEME&&window.MNU_THEME.watch)window.MNU_THEME.watch();}catch(e){}})();</script>
+<script>
+/* mnu-stack: drop the language control, keep Arabic chrome, and put the English line
+   above its Arabic pair so the two read as one block */
+(function(){
+  function stack(){
+    document.documentElement.setAttribute("data-lang","ar");
+    document.documentElement.setAttribute("lang","ar");
+    document.documentElement.setAttribute("dir","rtl");
+    document.body.classList.add("mnu-stack");
+    var lb=document.getElementById("langBtn");
+    if(lb&&lb.parentNode) lb.parentNode.removeChild(lb);
+    var cl=document.querySelectorAll(".mnu-chrome-lang");
+    for(var c=0;c<cl.length;c++) if(cl[c].parentNode) cl[c].parentNode.removeChild(cl[c]);
+    var ars=document.querySelectorAll(".ar");
+    for(var i=0;i<ars.length;i++){
+      var a=ars[i], e=a.nextElementSibling;
+      if(!e||e.nodeType!==1||!e.classList.contains("en")) continue;
+      if(a.classList.contains("chip")||e.classList.contains("chip")) continue;
+      a.parentNode.insertBefore(e,a);
+    }
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",stack);
+  else stack();
+  setTimeout(stack,300); setTimeout(stack,900);
+})();
+</script>
 </body>
 </html>
