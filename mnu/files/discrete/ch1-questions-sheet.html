@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" data-theme="__THEME__" data-lang="both" data-mnu-chrome="replace">
+<html lang="ar" dir="rtl" data-theme="__THEME__" data-lang="both" data-mnu-chrome="replace">
 <head>
 <link rel="icon" type="image/png" href="/study-hub/mnu/icon-32.png">
 <meta charset="utf-8">
@@ -125,7 +125,7 @@ html[data-theme="dark"] .q-num b{color:#FFFFFF}
 .stem.ar{font-weight:500;margin-top:5px;color:var(--ink2)}
 .ask{font-size:13px;line-height:1.8;margin:6px 0 0}
 .items{margin-top:var(--s3);display:grid;gap:7px}
-.it{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px;font-size:13.5px;line-height:21px}
+.it{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px;font-size:13.5px;line-height:21px;direction:ltr}
 .it .l{font-family:var(--sans);font-size:12.5px;color:var(--green-text);font-weight:600;padding:3px 0 0 2px}
 .it .l{white-space:nowrap;overflow:visible;letter-spacing:normal}
 .it .x{min-width:0;overflow-wrap:anywhere}
@@ -253,7 +253,7 @@ function tableHtml(t){
     '</tr></thead><tbody>'+t.rows.map(r=>'<tr>'+r.map((c,i)=>'<td'+(i===r.length-1?' class="res"':'')+'>'+esc(c)+'</td>').join('')+'</tr>').join('')+
     '</tbody></table></div>';
 }
-function codeHtml(c){ if(!c) return ''; return '<pre class="code">'+esc(c)+'</pre>'; }
+function codeHtml(c){ if(!c) return ''; return '<pre class="code" dir="ltr">'+esc(c)+'</pre>'; }
 function itemHtml(it){
   const lab = it.l ? '<div class="si-h">'+esc(it.l)+') '+esc(it.text)+'</div>' : '';
   return '<div class="si">'+lab+
@@ -276,7 +276,7 @@ function cardHtml(q){
 function topicHtml(t){
   const cards = DATA.cards.filter(c=>c.topic===t.id);
   return '<section class="topic" id="t-'+t.id+'">'+
-    '<div class="topic-head"><h2>'+t.titleAr+' · '+t.titleEn+'</h2><span class="meta">'+t.meta+'</span></div>'+
+    '<div class="topic-head"><h2>'+t.titleAr+' · '+t.titleEn+'</h2><span class="meta">'+t.meta.replace(/([0-9]+[–-][0-9]+)/g,'<bdi dir="ltr">$1</bdi>')+'</span></div>'+
     '<div style="margin-top:14px">'+cards.map(cardHtml).join('')+'</div></section>';
 }
 function render(filter){
