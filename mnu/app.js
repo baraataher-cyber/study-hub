@@ -1363,7 +1363,10 @@
         '<span class="muted" style="font-size:12px">' + (ar ? "من الدكاترة" : "from the doctors") + "</span></div>" +
       '<ul style="list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:13.5px;line-height:24px">' +
       rows.map(function (r) {
-        return "<li><b>" + nameHTML(r[0]) + "</b> <span>· " + nameHTML(r[1]) + "</span></li>";
+        /* the subject name sits on its own line above the description: in one line a
+           Latin name next to a long Arabic sentence is thrown to the far end of the
+           row and the list reads backwards */
+        return '<li class="fmt"><b>' + nameHTML(r[0]) + "</b><span>" + nameHTML(r[1]) + "</span></li>";
       }).join("") + "</ul></div>";
   }
 

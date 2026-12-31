@@ -1451,3 +1451,9 @@ html[data-theme="dark"] .CodeMirror .cm-variable-2{color:#A9C48B}
   .nc-go{min-height:44px}
   .wk-day .wd-lbl{font-size:12px;line-height:15px}
 }
+
+/* a row in the practical-formats card: the subject on its own line, the description
+   under it, so every row is read in the same order whatever the sentence length */
+.fmts .fmt{display:flex;flex-direction:column;gap:2px}
+.fmts .fmt b{font-size:13.5px;line-height:20px;color:var(--ink)}
+.fmts .fmt span{font-size:12.5px;line-height:18px;color:var(--ink2)}
