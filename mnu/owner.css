@@ -41,7 +41,7 @@ html[data-theme="dark"] .ow-ghost{border-color:rgba(255,255,255,.24)}
 .ow-tab{flex:1;display:flex;align-items:center;justify-content:center;gap:var(--s1);min-height:48px;padding:0 var(--s1);font-family:inherit;font-size:13px;font-weight:500;color:var(--muted);background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer}
 .ow-tab:hover{color:var(--ink)}
 .ow-tab[aria-selected="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--green)}
-.ow-tab-n{font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums}
+.ow-tab-n{font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
 .ow-tab[aria-selected="true"] .ow-tab-n{color:var(--green)}
 
 /* ---------- controls ---------- */
@@ -78,12 +78,12 @@ html[data-theme="dark"] .ow-ghost{border-color:rgba(255,255,255,.24)}
 .ow-row-line{display:flex;align-items:center;gap:var(--s1);min-width:0}
 .ow-row-name{font-size:14px;font-weight:600;line-height:20px;overflow-wrap:anywhere}
 .ow-row-email{font-size:12px;color:var(--muted);line-height:16px;overflow-wrap:anywhere}
-.ow-badge{flex:none;font-size:10px;line-height:16px;padding:0 var(--s1);border-radius:5px;background:var(--card2);color:var(--muted);border:1px solid var(--line2);white-space:nowrap}
+.ow-badge{flex:none;font-size:12px;line-height:16px;padding:0 var(--s1);border-radius:5px;background:var(--card2);color:var(--muted);border:1px solid var(--line2);white-space:nowrap}
 .ow-badge.is-warn{background:var(--ow-warn-bg);border-color:var(--ow-warn-line);color:var(--ow-warn)}
 .ow-badge.is-new{background:var(--gsoft);border-color:var(--gline);color:var(--green)}
 .ow-num{display:flex;flex-direction:column;align-items:center;gap:0;min-width:48px}
 .ow-num b{font-size:14px;font-weight:600;line-height:20px;font-variant-numeric:tabular-nums}
-.ow-num span{font-size:9px;color:var(--faint);line-height:12px}
+.ow-num span{font-size:12px;color:var(--faint);line-height:12px}
 .ow-chevron{font-size:18px;line-height:16px;color:var(--faint)}
 .ow-empty,.ow-notice,.ow-error{margin:var(--s2) 0 0;padding:var(--s3);border-radius:var(--rs);font-size:13px;color:var(--muted)}
 .ow-notice{background:var(--card2);border:1px solid var(--line2);color:var(--ink2)}
@@ -95,9 +95,9 @@ html[data-theme="dark"] .ow-ghost{border-color:rgba(255,255,255,.24)}
 .ow-ideas>li:first-child .ow-idea{border-top:1px solid var(--line)}
 .ow-idea-top{display:flex;align-items:baseline;gap:var(--s2);margin-bottom:var(--s1)}
 .ow-idea-name{font-size:13px;font-weight:600;color:var(--ink)}
-.ow-idea-when{margin-inline-start:auto;font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums}
+.ow-idea-when{margin-inline-start:auto;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
 .ow-idea-text{margin:0;font-size:13px;line-height:24px;color:var(--ink2);white-space:pre-wrap;word-break:break-word}
-.ow-idea-meta{margin-top:var(--s1);font-size:11px;color:var(--faint)}
+.ow-idea-meta{margin-top:var(--s1);font-size:12px;color:var(--faint)}
 .ow-idea-acts{display:flex;gap:var(--s1);margin-top:var(--s2);flex-wrap:wrap}
 .ow-ideas .ow-btn{min-height:40px;height:40px;font-size:12px;padding:0 var(--s2)}
 .ow-idea.is-read{opacity:.62}
@@ -108,10 +108,10 @@ html[data-theme="dark"] .ow-ghost{border-color:rgba(255,255,255,.24)}
 .ow-seat-list{padding:var(--s3) var(--s1);border-top:1px solid var(--line2)}
 .ow-seat-summary>.ow-seat-list:first-child{border-top:1px solid var(--line)}
 .ow-seat-h{display:flex;align-items:baseline;gap:var(--s2);font-size:14px;font-weight:600;color:var(--ink)}
-.ow-seat-h .ow-seat-t{margin-inline-start:auto;font-size:11px;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
-.ow-seat-date{display:block;font-size:11px;color:var(--faint);margin-top:var(--s1)}
+.ow-seat-h .ow-seat-t{margin-inline-start:auto;font-size:12px;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
+.ow-seat-date{display:block;font-size:12px;color:var(--faint);margin-top:var(--s1)}
 .ow-seat-labs{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s2)}
-.ow-seat-lab{font-size:11px;padding:var(--s1) var(--s2);border-radius:999px;background:var(--card2);border:1px solid var(--line2);color:var(--ink2);font-variant-numeric:tabular-nums}
+.ow-seat-lab{font-size:12px;padding:var(--s1) var(--s2);border-radius:999px;background:var(--card2);border:1px solid var(--line2);color:var(--ink2);font-variant-numeric:tabular-nums}
 .ow-seat-res{display:flex;flex-direction:column;gap:var(--s1)}
 .ow-seat-res b{font-size:14px;font-weight:600;overflow-wrap:anywhere}
 .ow-seat-res span{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -164,7 +164,7 @@ html[data-theme="dark"] .ow-ghost{border-color:rgba(255,255,255,.24)}
 .ow-live-name{display:inline-flex;flex-direction:column;align-items:flex-start;gap:0;min-height:48px;justify-content:center;padding:4px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer;font:inherit;color:var(--ink);text-align:right}
 .ow-live-name:hover{border-color:var(--gline)}
 .ow-live-ar{font-size:12.5px;font-weight:600;line-height:1.25}
-.ow-live-en{font-size:10.5px;color:var(--ink2);line-height:1.2}
+.ow-live-en{font-size:12px;color:var(--ink2);line-height:1.2}
 .ow-live b{font-weight:600;color:var(--ink)}
 .ow-live-dot{width:8px;height:8px;border-radius:50%;background:#3B5B4B;box-shadow:0 0 0 3px rgba(59,91,75,.14)}
 
@@ -290,7 +290,7 @@ html[data-theme="dark"] .owner-page .ow-badge{background:rgba(255,255,255,.08)}
    the same gesture. */
 .owner-page .ow-health{flex-wrap:wrap;gap:6px}
 .owner-page .ow-health .ow-chip{display:inline-flex;align-items:center;gap:6px;padding-inline:12px 10px}
-.owner-page .ow-chip-n{font-size:11px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;background:rgba(255,255,255,.55);border-radius:999px;padding:1px 6px}
+.owner-page .ow-chip-n{font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;background:rgba(255,255,255,.55);border-radius:999px;padding:1px 6px}
 html[data-theme="dark"] .owner-page .ow-chip-n{background:rgba(255,255,255,.09)}
 .owner-page .ow-chip[aria-pressed="true"] .ow-chip-n{color:var(--green);background:rgba(255,255,255,.75)}
 html[data-theme="dark"] .owner-page .ow-chip[aria-pressed="true"] .ow-chip-n{color:var(--green);background:rgba(255,255,255,.12)}

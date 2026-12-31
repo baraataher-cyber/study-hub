@@ -71,9 +71,9 @@
 
   /* ---------------- styles (injected; app.css stays untouched) ---------------- */
   var STYLE = [
-    ".mnu-acct-btn{height:29px;padding:0 10px;border-radius:7px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink2);max-width:180px}",
+    ".mnu-acct-btn{height:32px;padding:0 10px;border-radius:7px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2);max-width:180px}",
     ".mnu-acct-btn:hover{color:var(--ink);background:var(--card3)}",
-    ".mnu-acct-btn .av{width:17px;height:17px;border-radius:50%;background:var(--gsoft);color:var(--green);display:grid;place-items:center;font-size:9px;font-weight:600;flex:0 0 17px;text-transform:uppercase}",
+    ".mnu-acct-btn .av{width:20px;height:20px;border-radius:50%;background:var(--gsoft);color:var(--green);display:grid;place-items:center;font-size:12px;font-weight:600;flex:0 0 20px;text-transform:uppercase}",
     ".mnu-acct-btn .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
     ".mnu-wrap{position:fixed;inset:0;background:rgba(16,18,22,.44);display:none;align-items:center;justify-content:center;padding:18px;z-index:120}",
     ".mnu-wrap.on{display:flex}",

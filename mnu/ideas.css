@@ -10,7 +10,7 @@
 .side-idea svg{flex:none;opacity:.85}
 
 .idea-form{margin:var(--s4) 0 0;max-width:560px}
-.idea-lbl{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:var(--s2)}
+.idea-lbl{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:var(--s2)}
 .idea-box{
   width:100%;box-sizing:border-box;resize:vertical;min-height:104px;padding:var(--s3) var(--s3);
   border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--ink);
@@ -18,7 +18,7 @@
 }
 .idea-box:focus{outline:none;border-color:var(--gline);box-shadow:0 0 0 3px var(--gsoft)}
 .idea-foot{display:flex;align-items:center;gap:var(--s3);margin-top:var(--s2)}
-.idea-count{font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums}
+.idea-count{font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
 .idea-send{
   margin-inline-start:auto;height:40px;padding:0 var(--s4);border-radius:8px;border:1px solid var(--green);
   background:var(--green);color:#fff;font:inherit;font-size:13px;cursor:pointer;
@@ -44,9 +44,9 @@ html[data-theme=dark] .idea-send{color:var(--paper)}
 .ow-idea.is-read{opacity:.66}
 .ow-idea-top{display:flex;align-items:baseline;gap:var(--s2);margin-bottom:var(--s1)}
 .ow-idea-name{font-size:13px;font-weight:600;color:var(--ink)}
-.ow-idea-when{margin-inline-start:auto;font-size:11px;color:var(--faint)}
+.ow-idea-when{margin-inline-start:auto;font-size:12px;color:var(--faint)}
 .ow-idea-text{margin:0;font-size:13px;line-height:24px;color:var(--ink2);white-space:pre-wrap;word-break:break-word}
-.ow-idea-meta{margin-top:var(--s1);font-size:11px;color:var(--faint)}
+.ow-idea-meta{margin-top:var(--s1);font-size:12px;color:var(--faint)}
 .ow-idea-acts{display:flex;gap:var(--s2);margin-top:var(--s2);flex-wrap:wrap}
 .ow-idea-acts .ow-btn{height:32px;font-size:12px;width:auto;flex:0 0 auto}
 .ow-idea-acts .ow-btn[data-armed="1"]{background:var(--bad);border-color:var(--bad);color:#FFFFFF}

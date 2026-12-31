@@ -7,14 +7,14 @@
 .qz-bar{display:flex;align-items:center;gap:var(--s2)}
 .qz-bar-l{flex:1;height:4px;border-radius:2px;background:var(--line2);overflow:hidden}
 .qz-bar-l i{display:block;height:100%;background:var(--green);border-radius:2px;transition:width .18s ease}
-.qz-bar span{font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums}
+.qz-bar span{font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
 
 .qz-q{font-size:20px;line-height:28px;font-weight:500;margin:var(--s4) 0 var(--s4);letter-spacing:-.01em}
 .qz-opts{display:flex;flex-direction:column;gap:var(--s2)}
 .qz-opt{display:flex;align-items:flex-start;gap:var(--s3);width:100%;text-align:start;padding:var(--s3) var(--s3);border:1px solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:var(--shadow);transition:border-color .12s ease,background .12s ease}
 .qz-opt:hover:not([disabled]){border-color:var(--gline)}
 .qz-opt[disabled]{cursor:default}
-.qz-opt .qz-l{flex:0 0 24px;width:24px;height:24px;border-radius:var(--rs);border:1px solid var(--line);display:grid;place-items:center;font-size:11px;color:var(--muted);margin-top:var(--s1)}
+.qz-opt .qz-l{flex:0 0 24px;width:24px;height:24px;border-radius:var(--rs);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;color:var(--muted);margin-top:var(--s1)}
 .qz-opt .qz-o{flex:1;font-size:14px;line-height:20px;color:var(--ink2)}
 .qz-opt .qz-ic{flex:0 0 auto;font-size:12px;color:var(--green);margin-top:var(--s1)}
 .qz-opt .qz-ic.x{color:var(--bad)}
@@ -48,9 +48,9 @@
 .qz-score-p{font-size:12px;color:var(--muted);margin-top:var(--s1)}
 .qz-score-t{font-size:13px;color:var(--ink2);margin:var(--s2) 0 var(--s3)}
 .qz-perfect{font-size:13px;color:var(--muted);padding:var(--s1) var(--s1)}
-.qz-review h3{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--s1)}
+.qz-review h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--s1)}
 .qz-row{display:flex;gap:var(--s3);padding:var(--s3) var(--s1);border-top:1px solid var(--line2)}
-.qz-row-n{flex:0 0 24px;font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums;padding-top:var(--s1)}
+.qz-row-n{flex:0 0 24px;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums;padding-top:var(--s1)}
 .qz-row b{display:block;font-size:13px;font-weight:500;line-height:20px;color:var(--ink)}
 .qz-row i{display:block;font-size:12px;font-style:normal;color:var(--green2);margin-top:var(--s1)}
 
