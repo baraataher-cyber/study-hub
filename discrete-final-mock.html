@@ -365,7 +365,7 @@ button .ar,.btn .ar{display:block!important}
           <span id="hudSub">2 questions · 24 marks · 30 minutes</span>
         </div>
         <div class="timer" id="timer"><small id="timerLbl">Left</small><span id="timerVal">30:00</span></div>
-        <button class="btn btn-sm sheetbtn" id="sheetOpen" type="button">Sheet <span id="sheetCount">0/40</span></button>
+        <button class="btn btn-sm sheetbtn" id="sheetOpen" type="button">ورقة الإجابة <span id="sheetCount">0/40</span></button>
       </div>
     </div>
 
@@ -389,13 +389,13 @@ button .ar,.btn .ar{display:block!important}
     <div id="part2" class="hide">
       <div class="qgrid">
         <div class="qcol" id="mcqList"></div>
-        <aside class="sheet" aria-label="Answer sheet">
-          <div class="sheet-h"><b>Answer sheet</b><span class="pill" id="sheetPill">0 / 40</span></div>
+        <aside class="sheet" aria-label="ورقة الإجابة">
+          <div class="sheet-h" dir="rtl"><b>ورقة الإجابة</b><span class="pill" id="sheetPill" dir="ltr">0 / 40</span></div>
           <div class="sheet-cols"><span></span><span>A</span><span>B</span><span>C</span><span>D</span></div>
           <div class="sheet-b" id="sheetBody"></div>
-          <div class="sheet-f">
-            <span class="pill" id="sheetMarks">0.0 / 36</span>
-            <button class="btn btn-sm btn-p" id="submitBtn" type="button">Submit</button>
+          <div class="sheet-f" dir="rtl">
+            <span class="pill" id="sheetMarks" dir="ltr">0.0 / 36</span>
+            <button class="btn btn-sm btn-p" id="submitBtn" type="button">سلّم الورقة</button>
           </div>
         </aside>
       </div>
@@ -452,16 +452,16 @@ button .ar,.btn .ar{display:block!important}
   </footer>
 </main>
 
-<dialog id="sheetDlg" aria-label="Answer sheet">
+<dialog id="sheetDlg" aria-label="ورقة الإجابة">
   <div class="dlg">
-    <div class="dlg-h"><b style="font-size:14px">Answer sheet</b><button class="iconbtn" id="sheetClose" type="button" aria-label="Close">&#10005;</button></div>
+    <div class="dlg-h" dir="rtl"><b style="font-size:14px">ورقة الإجابة</b><button class="iconbtn" id="sheetClose" type="button" aria-label="اقفل الورقة">&#10005;</button></div>
     <div class="dlg-b">
       <div class="sheet-cols"><span></span><span>A</span><span>B</span><span>C</span><span>D</span></div>
       <div id="sheetBody2"></div>
     </div>
-    <div class="sheet-f" style="border-top:1px solid var(--line-soft);margin-top:8px">
-      <span class="pill" id="sheetPill2">0 / 40</span>
-      <button class="btn btn-sm btn-p" id="submitBtn3" type="button">Submit</button>
+    <div class="sheet-f" dir="rtl" style="border-top:1px solid var(--line-soft);margin-top:8px">
+      <span class="pill" id="sheetPill2" dir="ltr">0 / 40</span>
+      <button class="btn btn-sm btn-p" id="submitBtn3" type="button">سلّم الورقة</button>
     </div>
   </div>
 </dialog>
