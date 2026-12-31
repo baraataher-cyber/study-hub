@@ -532,8 +532,10 @@
   }
   /* the ask panel opens from the header now, so nothing floats over the content */
   function openAsk() {
-    st.chatOpen = true; st.chatSeen = true; save(); renderChat();
-    var i0 = document.getElementById("chatInput");
+    /* the same control opens and closes: a button that only ever opens leaves the
+       student hunting for the way out */
+    st.chatOpen = !st.chatOpen; st.chatSeen = true; save(); renderChat();
+    var i0 = st.chatOpen ? document.getElementById("chatInput") : null;
     if (i0) i0.focus();
   }
   function openPhoneMenu() {
@@ -2703,7 +2705,7 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
     var list = document.getElementById("chatList");
     if (list) list.scrollTop = list.scrollHeight;
     var fab2 = root.querySelector('[data-chat="toggle"]');
-    if (fab2) fab2.onclick = function () { st.chatOpen = true; st.chatSeen = true; save(); renderChat(); var i0 = document.getElementById("chatInput"); if (i0) i0.focus(); };
+    if (fab2) fab2.onclick = function () { st.chatOpen = !st.chatOpen; st.chatSeen = true; save(); renderChat(); var i0 = st.chatOpen ? document.getElementById("chatInput") : null; if (i0) i0.focus(); };
     var cx2 = root.querySelector('[data-chat="close"]');
     if (cx2) cx2.onclick = function () { st.chatOpen = false; save(); renderChat(); };
     var f2 = root.querySelector("#chatForm");
@@ -3056,7 +3058,7 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
     document.querySelectorAll("[data-retry]").forEach(function (b) {
       b.onclick = function () { wkLast = null; render(); };
     });    var fab = document.querySelector('[data-chat="toggle"]');
-    if (fab) fab.onclick = function () { st.chatOpen = true; st.chatSeen = true; save(); renderChat(); wireChatActs(); var i0 = document.getElementById("chatInput"); if (i0) i0.focus(); };
+    if (fab) fab.onclick = function () { st.chatOpen = !st.chatOpen; st.chatSeen = true; save(); renderChat(); wireChatActs(); var i0 = st.chatOpen ? document.getElementById("chatInput") : null; if (i0) i0.focus(); };
     var cxl = document.querySelector('[data-chat="close"]');
     if (cxl) cxl.onclick = function () { st.chatOpen = false; save(); renderChat(); };
     var cf = document.getElementById("chatForm");
