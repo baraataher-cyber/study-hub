@@ -1461,11 +1461,11 @@
       } else {
         /* what is not out yet says «لسه» beside its own label: one word where the
            reader looks, instead of a sentence under the whole card */
-        var soonTag = '<i class="soon">' + (ar ? "لسه" : "soon") + "</i>";
+        var soonWord = ar ? "لسه مش معلن" : "not announced yet";
         var roomWord = isPrac ? (ar ? "المعمل" : "Room / lab") : (ar ? "المكان" : "Venue");
         facts = '<div class="facts">' +
-          '<div class="fact"><div class="lbl">' + I.clock + " " + (ar ? "الوقت" : "Time") + (timeUnknown ? soonTag : "") + "</div><b>" + (timeUnknown ? (ar ? "متعلنش" : "Not announced") : showTime) + "</b></div>" +
-          '<div class="fact"><div class="lbl">' + I.pin + " " + roomWord + (roomUnknown ? soonTag : "") + "</div><b>" + (roomUnknown ? (ar ? "متعلنش" : "Not announced") : showRoom) + "</b></div>" +
+          '<div class="fact"><div class="lbl">' + I.clock + " " + (ar ? "الوقت" : "Time") + "</div><b>" + (timeUnknown ? soonWord : showTime) + "</b></div>" +
+          '<div class="fact"><div class="lbl">' + I.pin + " " + roomWord + "</div><b>" + (roomUnknown ? soonWord : showRoom) + "</b></div>" +
           (showSeat ? '<div class="fact"><div class="lbl">' + I.seat + " " + (ar ? "المقعد" : "Seat") + "</div><b>" + showSeat + "</b></div>" : "") +
           "</div>";
       }
@@ -1473,11 +1473,15 @@
          final it read as if the final were today and had an oral part */
       if (e.subjId === "os" && isPrac && !past) facts += '<div class="cm-line oral-line">' + oralLine(ar) + "</div>";
 
+      /* the pacing line says the days and the work left in one go, so a card
+         carries one countdown, not two: the panel only shows when there is no
+         pacing line to say it */
+      var pace = past ? "" : pacingLine(e, ar);
       var html = '<div class="card exam' + (past ? " done" : next ? " next" : "") + '">' +
         '<div class="top"><span class="date">' + I.cal + " " + T(e.day) + '</span><span class="badge">' + badge + "</span></div>" +
         "<h3>" + nameHTML(T(e.name)) + "</h3>" +
-        (timeUnknown && !past ? '<div class="countdown">' + I.clock + (ar ? "فاضل " : "") + '<span class="v">' + leftFor(examDateTime(e, cm).getTime(), false, ar) + "</span>" + (next ? (ar ? " على امتحانك" : " to your exam") : (ar ? " على الامتحان" : " to the exam")) + "</div>" : "") +
-        (!timeUnknown && c ? (function () {
+        (timeUnknown && !past && !pace ? '<div class="countdown">' + I.clock + (ar ? "فاضل " : "") + '<span class="v">' + leftFor(examDateTime(e, cm).getTime(), false, ar) + "</span>" + (next ? (ar ? " على امتحانك" : " to your exam") : (ar ? " على الامتحان" : " to the exam")) + "</div>" : "") +
+        (!timeUnknown && c && !pace ? (function () {
           var showH = !!(cm || timeKnown(e));
           var bits = [];
           function unit(n, kind) {
@@ -1501,7 +1505,7 @@
           /* one sentence, not a label on one side and a number on the other */
           return '<div class="countdown">' + I.clock + (ar ? "فاضل " : "") + '<span class="v">' + bits.join(ar ? '<em class="cnt-and">و</em>' : "") + "</span>" + (next ? (ar ? " على امتحانك" : " to your exam") : (ar ? " على الامتحان" : " to the exam")) + "</div>";
         })() : "") +
-        facts + (past ? "" : pacingLine(e, ar)) + "</div>";
+        facts + pace + "</div>";
       if (next) { nextCard = html; return ""; }
       return html;
     }).join("");
