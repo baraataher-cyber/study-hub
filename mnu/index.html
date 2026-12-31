@@ -57,11 +57,25 @@
 (function(){
   var el=document.getElementById("splash"); if(!el) return;
   var root=document.documentElement;
-  function drop(){ if(el.parentNode) el.parentNode.removeChild(el); root.classList.remove("splash-anim","splash-hold"); }
+  /* the flag is written when the splash is over or skipped, never when it starts: leaving
+     mid-splash must not count as having seen it, and a crash mid-splash must not hide it
+     for the rest of the visit */
+  function mark(){ try{ sessionStorage.setItem("mnu-splash","1"); }catch(e){} }
+  function drop(){ mark(); if(el.parentNode) el.parentNode.removeChild(el); root.classList.remove("splash-anim","splash-hold"); }
   var reduce=false; try{ reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
   var seen=false; try{ seen=sessionStorage.getItem("mnu-splash")==="1"; }catch(e){}
-  if(seen){ drop(); return; }
-  try{ sessionStorage.setItem("mnu-splash","1"); }catch(e){}
+  /* a file opens in its own tab (rel="noopener"), and a new tab starts with empty
+     sessionStorage, so the flag alone replays the splash on every return from a file.
+     A referrer from inside the hub means he is moving around the site, not opening it:
+     that is a navigation, not a first open. The old root page redirects from
+     /study-hub/ and carries no /mnu/ in its referrer, so a first open from the link
+     still counts as a first open. */
+  var inside=false;
+  try{
+    var ref=document.referrer||"";
+    inside = ref.indexOf(location.origin+"/")===0 && ref.indexOf("/mnu/")>-1;
+  }catch(e){}
+  if(seen || inside){ drop(); return; }
   /* the wordmark and the character are in the markup and visible by default:
      nothing here can leave the splash half drawn. Only when the animation is
      really going to run does the page take the start state (html.splash-anim). */
