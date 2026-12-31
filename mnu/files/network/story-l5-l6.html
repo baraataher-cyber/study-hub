@@ -28,6 +28,11 @@ p{margin:8px 0}
 code,.bin{font-family:ui-monospace,Consolas,monospace;background:#41544A;color:#EDE8DE;border:1px solid var(--line);border-radius:6px;padding:1px 6px;direction:ltr;unicode-bidi:isolate}
 .eq{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:#41544A;color:#EDE8DE;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;overflow-x:auto;white-space:pre}
 .tw{overflow-x:auto;direction:ltr}
+/* the class table and the tab strip are wider than a phone and scroll sideways;
+   the hub's global table rule makes the table its own scroller, so give that box
+   back to .tw, where the hub's own edge fade already sits on the scrolling box. */
+.tw>table{display:table!important;width:max-content;min-width:100%}
+
 @media (max-width:560px){sup{font-size:12px}}
 table{border-collapse:collapse;width:100%;margin:8px 0;font-family:ui-monospace,Consolas,monospace;font-size:14px}
 th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;white-space:nowrap}
