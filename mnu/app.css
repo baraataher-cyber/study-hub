@@ -2260,3 +2260,8 @@ body.is-home .home-xp{display:none}
 .card.signin-row{border:0;background:transparent;padding:var(--s3) 0}
 .card.mock-mini{border:0;background:transparent;padding:var(--s3) 0;border-top:1px solid var(--line2);border-radius:0}
 html[data-theme="dark"] .card.mock-mini{border-top-color:var(--line2)}
+
+/* the language button wears the letter of the language it goes to */
+.lang-mark{font-family:"Alexandria","Segoe UI",Tahoma,Arial,sans-serif;font-weight:700;font-size:16px;line-height:1;
+  letter-spacing:0;display:inline-block;min-width:1.2em;text-align:center;text-transform:none}
+.icon-btn .lang-mark{font-size:17px}

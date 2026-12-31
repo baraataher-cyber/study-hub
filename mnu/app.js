@@ -41,7 +41,7 @@
 
   /* ---------- icons ---------- */
   var I = {
-    menu: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+    menu: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
     user: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4S18.3 16.4 19.5 20"/></svg>',
     close: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     home: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></svg>',
@@ -51,8 +51,13 @@
     layers: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>',
     board: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="6" cy="7" r="2.1"/><circle cx="6" cy="17" r="2.1"/><path d="M11 7h9M11 17h9"/></svg>',
     flask: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 8.5A2 2 0 0 0 6.7 21h10.6a2 2 0 0 0 1.7-3.5L14 9V3"/><path d="M7.5 15h9"/></svg>',
-    moon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',
-    sun: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>',
+    /* the language switch says the letter of the language it goes to: a globe at
+       19px reads as a ball, a letter reads at a glance */
+    langMark: function (to) {
+      return '<span class="lang-mark" aria-hidden="true">' + (to === "en" ? "EN" : "\u0639") + "</span>";
+    },
+    moon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>',
+    sun: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M2.6 12H5M19 12h2.4M5.4 5.4l1.7 1.7M16.9 16.9l1.7 1.7M18.6 5.4l-1.7 1.7M7.1 16.9l-1.7 1.7"/></svg>',
     globe: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg>',
     chev: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>',
     chevL: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 6 9 12 15 18"/></svg>',
@@ -648,8 +653,10 @@
         (!signedIn() ? '<button class="signin-m" id="acctBtnM" type="button" aria-label="' + (L() === "ar" ? "تسجيل الدخول" : "Sign in") + '"><span class="si-ico">' + I.user + '</span><span class="si-t">' + (L() === "ar" ? "دخول" : "Sign in") + "</span></button>" : "") +
         /* the mode switch sits beside the chat bubble so he never has to open the
            drawer for it; the drawer keeps its own control, both flip the same way */
-        '<button class="icon-btn theme-m" id="themeBtnM" type="button" aria-label="' + (L() === "ar" ? "الوضع الليلي" : "Dark mode") + '">' + (st.theme === "dark" ? I.sun : I.moon) + "</button>" +
-        '<button class="icon-btn lang-m" id="langBtnM" type="button" aria-label="' + (L() === "ar" ? "English" : "العربية") + '" title="' + (L() === "ar" ? "English" : "العربية") + '">' + I.globe + "</button>" +
+        /* the moon and the sun say which mode you are in, and the language button
+           wears the letter of the language it switches to */
+        '<button class="icon-btn theme-m" id="themeBtnM" type="button" aria-label="' + (st.theme === "dark" ? (L() === "ar" ? "الوضع الليلي" : "Dark mode") : (L() === "ar" ? "الوضع النهاري" : "Light mode")) + '">' + (st.theme === "dark" ? I.moon : I.sun) + "</button>" +
+        '<button class="icon-btn lang-m" id="langBtnM" type="button" aria-label="' + (L() === "ar" ? "English" : "العربية") + '" title="' + (L() === "ar" ? "English" : "العربية") + '">' + I.langMark(L() === "ar" ? "en" : "ar") + "</button>" +
         '<button class="ask-btn" id="askBtn" type="button" aria-label="' + (L() === "ar" ? "اسألني" : "Ask me") + '">' + I.chat + "</button></div>";
       /* the level is not in this bar: the card under it carries it, whole */
       var lvSlot = document.getElementById("lvSlot");
@@ -676,8 +683,10 @@
       /* the shelf and the owner area already sit in the sidebar: the bar keeps the
          identity, the language, the mode and the account, and nothing else */
 
-      '<button class="icon-btn" id="themeBtn" aria-label="theme">' + (st.theme === "dark" ? I.sun : I.moon) + "</button>" +
-      '<button class="lang-btn" id="langBtn">' + I.globe + "<span>" + (L() === "ar" ? "English" : "العربية") + "</span></button>" +
+      '<button class="icon-btn" id="themeBtn" aria-label="' + (st.theme === "dark" ? (L() === "ar" ? "الوضع الليلي" : "Dark mode") : (L() === "ar" ? "الوضع النهاري" : "Light mode")) + '">' + (st.theme === "dark" ? I.moon : I.sun) + "</button>" +
+      /* on the wide bar the language is already spelled out, so it keeps the word
+         and no letter mark: the mark is for the square where there is no room */
+      '<button class="lang-btn" id="langBtn" aria-label="' + (L() === "ar" ? "English" : "العربية") + '"><span>' + (L() === "ar" ? "English" : "العربية") + "</span></button>" +
       (window.MNU_XP_HEADER ? window.MNU_XP_HEADER() : "") +
       '<button class="mnu-acct-btn" id="acctBtn" type="button"></button>' +
       "</div>";
