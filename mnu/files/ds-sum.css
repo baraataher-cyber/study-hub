@@ -46,11 +46,11 @@ ul,ol{padding:0;list-style:none}
 .hero{display:flex;gap:14px;align-items:center;margin:18px 0 0}
 .hero .fig{flex:0 0 76px;width:76px;height:76px}
 .hero .fig img{width:76px;height:76px;display:block}
-.kick{font-size:10.5px;letter-spacing:.14em;color:var(--muted);font-weight:600;line-height:16px}
+.kick{font-size:12px;letter-spacing:.14em;color:var(--muted);font-weight:600;line-height:16px}
 h1{font-size:25px;line-height:32px;font-weight:600;margin-top:2px;letter-spacing:-.01em}
 h1 small{display:block;font-size:13px;line-height:20px;color:var(--ink2);font-weight:400;margin-top:4px;letter-spacing:0}
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.chip{font-size:11px;line-height:16px;color:var(--ink2);background:var(--card);border:1px solid var(--line);
+.chip{font-size:12px;line-height:16px;color:var(--ink2);background:var(--card);border:1px solid var(--line);
   border-radius:999px;padding:4px 10px}
 /* ---------- map ---------- */
 .mnu-say{margin:16px 0 0;font-size:13px;line-height:20px;color:var(--muted);max-width:56ch}
@@ -60,7 +60,7 @@ h1 small{display:block;font-size:13px;line-height:20px;color:var(--ink2);font-we
 .map li{counter-increment:m;padding:7px 0;border-top:1px solid var(--line2);display:flex;gap:8px;align-items:baseline}
 .map li:first-child{border-top:0}
 .map li::before{content:counter(m);flex:0 0 20px;height:20px;border-radius:6px;background:var(--gsoft);
-  color:var(--green);font-size:11px;font-weight:600;display:grid;place-items:center;margin-top:2px}
+  color:var(--green);font-size:12px;font-weight:600;display:grid;place-items:center;margin-top:2px}
 .map a{font-size:13px;line-height:20px;color:var(--ink);position:relative}
 .map a::after{content:"";position:absolute;inset:-12px 0;border-radius:6px}
 /* the self-check rows are buttons too: same rule, hit area to 44 */
@@ -73,14 +73,14 @@ footer a::after{content:"";position:absolute;inset:-2px 0;border-radius:inherit}
 .sum-mark::after{content:"";position:absolute;inset:-3px 0;border-radius:inherit}
 /* the badge is the row number; this is the section's slide count, so it carries its
    unit and stays quiet, at the far end of the row rather than in the badge's column */
-.map .n{font-size:11px;line-height:20px;color:var(--muted);margin-inline-start:auto;white-space:nowrap}
+.map .n{font-size:12px;line-height:20px;color:var(--muted);margin-inline-start:auto;white-space:nowrap}
 /* ---------- sections ---------- */
 .sec{margin-top:34px;scroll-margin-top:56px}
 .sech{display:flex;gap:10px;align-items:flex-start;border-bottom:2px solid var(--line);padding-bottom:8px}
 .sech .n{flex:0 0 26px;height:26px;border-radius:8px;background:var(--green);color:var(--paper);
   font-size:13px;font-weight:600;display:grid;place-items:center}
 .sech h2{font-size:19px;line-height:26px;font-weight:600}
-.sech h2 span{display:block;font-size:11px;line-height:16px;color:var(--muted);font-weight:500;letter-spacing:.06em;margin-top:2px}
+.sech h2 span{display:block;font-size:12px;line-height:16px;color:var(--muted);font-weight:500;letter-spacing:.06em;margin-top:2px}
 h3{font-size:14.5px;line-height:22px;font-weight:600;color:var(--tan);margin:22px 0 8px}
 p{margin:8px 0}
 .sec p{font-size:13.5px;line-height:22px;color:var(--ink2)}
@@ -89,20 +89,20 @@ code,.m{font-family:var(--mono);font-size:.92em;direction:ltr;unicode-bidi:isola
   border-radius:4px;padding:1px 4px;color:var(--ink)}
 .def{background:var(--gsoft);border:1px solid var(--gline);border-inline-start:3px solid var(--green);
   border-radius:var(--r);padding:12px 14px;margin:12px 0}
-.def .t{font-size:11px;letter-spacing:.1em;color:var(--green);font-weight:600;margin-bottom:4px}
+.def .t{font-size:12px;letter-spacing:.1em;color:var(--green);font-weight:600;margin-bottom:4px}
 .def p{color:var(--ink);margin:4px 0;font-size:13.5px}
 .law{font-family:var(--mono);direction:ltr;text-align:left;background:var(--tansoft);border:1px solid var(--tanline);
   border-radius:var(--rs);padding:10px 12px;margin:10px 0;font-size:13px;line-height:22px;overflow-x:auto;color:var(--ink)}
 .note{background:var(--tansoft);border:1px solid var(--tanline);border-radius:var(--r);padding:12px 14px;margin:14px 0}
-.note .t{font-size:11px;letter-spacing:.1em;color:var(--tan);font-weight:600;margin-bottom:4px}
+.note .t{font-size:12px;letter-spacing:.1em;color:var(--tan);font-weight:600;margin-bottom:4px}
 .note p{color:var(--ink);font-size:13px;margin:4px 0}
 .mis{background:var(--badsoft);border:1px solid var(--badline);border-radius:var(--r);padding:12px 14px;margin:14px 0}
-.mis .t{font-size:11px;letter-spacing:.1em;color:var(--bad);font-weight:600;margin-bottom:4px}
+.mis .t{font-size:12px;letter-spacing:.1em;color:var(--bad);font-weight:600;margin-bottom:4px}
 .mis p{color:var(--ink);font-size:13px;margin:4px 0}
 /* example with reveal */
 .ex{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin:12px 0;box-shadow:var(--shadow)}
 .ex .q{font-size:13.5px;line-height:22px;color:var(--ink);font-weight:500}
-.ex .q .lbl{font-size:10.5px;letter-spacing:.1em;color:var(--tan);font-weight:600;display:block;margin-bottom:2px}
+.ex .q .lbl{font-size:12px;letter-spacing:.1em;color:var(--tan);font-weight:600;display:block;margin-bottom:2px}
 .rev{margin-top:10px;min-height:44px;padding:0 16px;border:1px solid var(--gline);border-radius:var(--rs);
   background:var(--gsoft);color:var(--green);font:600 12.5px/1 var(--sans);cursor:pointer}
 .rev:active{transform:translateY(1px)}
@@ -124,7 +124,7 @@ code,.m{font-family:var(--mono);font-size:.92em;direction:ltr;unicode-bidi:isola
   border-radius:var(--r);background:var(--card2)}
 .tip img{width:44px;height:44px;flex:0 0 44px}
 .tip p{font-size:12.5px;line-height:20px;color:var(--ink2);margin:0}
-.tip b{display:block;font-size:11px;letter-spacing:.08em;color:var(--tan);margin-bottom:2px}
+.tip b{display:block;font-size:12px;letter-spacing:.08em;color:var(--tan);margin-bottom:2px}
 /* checklist */
 .chk li{padding:8px 0 8px 24px;position:relative;border-bottom:1px solid var(--line2);font-size:13px;color:var(--ink2)}
 .chk li::before{content:"☐";position:absolute;inset-inline-start:0;color:var(--green)}
@@ -144,7 +144,7 @@ code,.m{font-family:var(--mono);font-size:.92em;direction:ltr;unicode-bidi:isola
 .qi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin:10px 0;box-shadow:var(--shadow)}
 .qi .qh{display:flex;gap:8px;align-items:baseline}
 .qi .qn{flex:0 0 22px;height:22px;border-radius:6px;background:var(--inset);color:var(--ink2);
-  font-size:11px;font-weight:600;display:grid;place-items:center;margin-top:2px}
+  font-size:12px;font-weight:600;display:grid;place-items:center;margin-top:2px}
 .qi .qar{display:block;direction:rtl;text-align:right;margin-top:4px;font-size:13px;line-height:22px;
   color:var(--ink2);font-family:"Alexandria","DM Sans",system-ui,sans-serif;unicode-bidi:isolate}
 .qi .qt{font-size:13.5px;line-height:22px;color:var(--ink);font-weight:500;unicode-bidi:plaintext;text-align:start}
@@ -152,7 +152,7 @@ code,.m{font-family:var(--mono);font-size:.92em;direction:ltr;unicode-bidi:isola
   border:1px solid var(--line);border-radius:var(--rs);background:var(--card);color:var(--ink2);
   font:400 12.5px/20px var(--sans);cursor:pointer}
 .opt .lt{flex:0 0 18px;height:18px;border-radius:5px;background:var(--inset);color:var(--ink2);
-  font-size:10.5px;font-weight:600;display:grid;place-items:center;margin-top:1px}
+  font-size:12px;font-weight:600;display:grid;place-items:center;margin-top:1px}
 .opt.sel{border-color:var(--green);background:var(--gsoft)}
 .opt.ok{border-color:var(--ok);background:var(--oksoft)}
 .opt.ok .lt{background:var(--ok);color:var(--paper)}
@@ -168,7 +168,7 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;display
 footer a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:var(--rs);
   border:1px solid var(--line);background:var(--card);font-size:12.5px;color:var(--ink2)}
 footer a.main{background:var(--green);border-color:var(--green);color:var(--paper)}
-.credit{font-size:11px;color:var(--muted);margin-top:14px;line-height:18px}
+.credit{font-size:12px;color:var(--muted);margin-top:14px;line-height:18px}
 /* language */
 html[data-lang="ar"] .en{display:none!important}
 html[data-lang="en"] .ar{display:none!important}
