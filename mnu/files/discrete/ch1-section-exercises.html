@@ -193,6 +193,13 @@ header.top .brand-logo svg{overflow:hidden;width:auto;max-width:100%;display:blo
   .foot,.foot .cr,.made-ar,.made-en,.back,.seg button,table.tt{font-size:12px}
   .lede,.ask,.si .ar,.si .en,.it .x.eq,.note,.sub,.dedupe,.si .why,.si .why .ar,.si .why .en,.gone,.gone .en,.gone .ar,.hr-n,.hr-n .en,.hr-n .ar,.hr-t{font-size:13px;line-height:1.65}
 }
+
+/* mnu-stack: the page keeps both languages at once. English first, Arabic under it. */
+html[data-lang="en"] .ar, html[data-lang="ar"] .en{display:block!important}
+html[data-lang="both"] .ar, html[data-lang="both"] .en{display:block!important}
+/* the chrome keeps one language: a control says it once, in Arabic */
+button .en,.btn .en{display:none!important}
+button .ar,.btn .ar{display:block!important}
 </style>
 </head>
 <body>
@@ -309,5 +316,31 @@ $$('.fbtn').forEach(b=>b.addEventListener('click',()=>{
 render('all');
 </script>
 <script src="../../theme.js?v=26"></script>
+<script>
+/* mnu-stack: both languages at once, English above its Arabic, and the language control
+   goes — there is nothing left for it to switch to */
+(function(){
+  function stack(){
+    document.documentElement.dataset.lang="both";
+    document.body.classList.add("mnu-stack");
+    var seg=document.querySelector(".seg[role='group']");
+    if(seg&&seg.parentNode) seg.parentNode.removeChild(seg);
+    var cl=document.querySelectorAll(".mnu-chrome-lang");
+    for(var c=0;c<cl.length;c++) if(cl[c].parentNode) cl[c].parentNode.removeChild(cl[c]);
+    var be=document.querySelectorAll(".hub .en, .back .en");
+    for(var b=0;b<be.length;b++) be[b].style.setProperty("display","none","important");
+    var ars=document.querySelectorAll(".ar");
+    for(var i=0;i<ars.length;i++){
+      var a=ars[i], e=a.nextElementSibling;
+      if(!e||e.nodeType!==1||!e.classList.contains("en")) continue;
+      if(a.closest("button")||e.closest("button")) continue;
+      a.parentNode.insertBefore(e,a);
+    }
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",stack);
+  else stack();
+  setTimeout(stack,300); setTimeout(stack,900);
+})();
+</script>
 </body>
 </html>

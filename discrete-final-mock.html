@@ -281,6 +281,9 @@ html[data-lang="both"] .ar, html[data-lang="both"] .en{display:block!important}
 /* the chrome keeps one language: a control says it once, in Arabic */
 button .en,.btn .en{display:none!important}
 button .ar,.btn .ar{display:block!important}
+/* the reveal control says one thing, in Arabic: it needs the Arabic direction to sit
+   right in a page whose html element is still lang="en" */
+[data-sol]{direction:rtl}
 /* the way back is chrome: it says the subject once, in Arabic */
 .hub .en{display:none!important}
 .hub .ar{display:inline!important}
@@ -519,7 +522,7 @@ function renderEssays() {
           <div class="en" style="font-size:14px;line-height:22px">${esc(p.q.en)}</div>
           <div class="ar">${esc(p.q.ar)}</div>
           <div class="btn-row" style="margin-top:10px">
-            <button class="btn btn-sm" type="button" data-sol="${i}-${p.label}">Show model answer</button>
+            <button class="btn btn-sm" type="button" data-sol="${i}-${p.label}">الإجابة النموذجية</button>
           </div>
           <div class="sol" id="sol-${i}-${p.label}">
             <div class="sol-h">Model answer · ${esc(p.label)}</div>
@@ -534,7 +537,7 @@ function renderEssays() {
   $$('[data-sol]').forEach(b => b.addEventListener('click', () => {
     const box = document.getElementById('sol-' + b.dataset.sol);
     const open = box.classList.toggle('open');
-    b.textContent = open ? 'Hide model answer' : 'Show model answer';
+    b.textContent = open ? 'اقفل الإجابة النموذجية' : 'الإجابة النموذجية';
   }));
 }
 
