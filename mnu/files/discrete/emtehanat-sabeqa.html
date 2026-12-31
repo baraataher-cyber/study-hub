@@ -6208,8 +6208,8 @@ RI("ei","Existential instantiation","سمّيه c",["∃xP(x)"],"P(c) for some e
 RI("eg","Existential generalization","يوجد",["P(c) for some element c"],"∃xP(x)","لو لقينا عنصر معيّن، يبقى فيه عنصر بالفعل.");
 
 /* ---------- Ch1 · Quantifiers ---------- */
-RU({id:"dmq", ch:1, grp:"Quantifiers", name:"De Morgan's Laws for Quantifiers", nick:"نفي الـ ∀ والـ ∃", f:[["¬∀xP(x)","≡","∃x¬P(x)"],["¬∃xP(x)","≡","∀x¬P(x)"]], ar:"الـ negation يدخل جوه، والـ ∀ تتقلب ∃ والعكس."});
-RU({id:"q-and-imp", ch:1, grp:"Quantifiers", name:"∀ goes with →, ∃ goes with ∧", nick:"ترجمة every / some", f:[["Every S is J","","∀x (S(x) → J(x))"],["Some S is J","","∃x (S(x) ∧ J(x))"]], ar:"من سلايد Java. ∀ مع ∧ أو ∃ مع → غلط."});
+RU({id:"dmq", ch:1, grp:"Quantifiers", name:"De Morgan's Laws for Quantifiers", nick:"نفي الـ ∀ والـ ∃", f:[["¬∀xP(x)","≡","∃x¬P(x)"],["¬∃xP(x)","≡","∀x¬P(x)"]], ar:"النفي بيدخل جوّه. و ∀ بتقلب ∃، و ∃ بتقلب ∀."});
+RU({id:"q-and-imp", ch:1, grp:"Quantifiers", name:"∀ goes with →, ∃ goes with ∧", nick:"ترجمة every / some", f:[["Every S is J","","∀x (S(x) → J(x))"],["Some S is J","","∃x (S(x) ∧ J(x))"]], ar:"ده من سلايد الـ Java. ∀ مع ∧ غلط، و ∃ مع → غلط."});
 
 /* ---------- Ch2 · Set identities (slides 33–34; proofs slides 35–44) ---------- */
 /* Set-law pictures. SVN(n, fn, cap): U with n circles (1–3); every region whose membership (a, b, c) makes fn true is shaded
@@ -6306,44 +6306,44 @@ RU({id:"s-proofs", ch:2, grp:"Set Identities", name:"Proving a set identity", ni
  Trap: بين جملتين بتكتب ${FX("∧")} و ${FX("∨")}، مش ${FX("∩")} و ${FX("∪")}: ${FX("x ∈ A ∧ x ∈ B")} صح، و ${FX("x ∈ A ∩ x ∈ B")} غلط (السلايدز 41–42 فيها الغلطة دي).`});
 
 /* ---------- Ch2 · Sets: counting ---------- */
-RU({id:"power", ch:2, grp:"Sets", name:"Power Set", nick:"كل الـ subsets", f:[["|P(S)|","=","2^|S|"]], ar:"ابنيها بالحجم: ∅، وبعدين كل element لوحده، وبعدين كل زوج، … لحد S كلها. الـ element اللي هو set بيفضل حتة واحدة.", ex:"P({a, b}) = {∅, {a}, {b}, {a, b}} → 4 = 2²"});
-RU({id:"subset", ch:2, grp:"Sets", name:"Subset · Proper subset", nick:"⊆ و ⊂", f:[["A ⊆ B","↔","∀x(x ∈ A → x ∈ B)"],["A ⊂ B","↔","A ⊆ B ∧ A ≠ B"]], ar:"⊂ = subset وكمان B فيها element زيادة. ∅ ⊆ أي set، وأي set ⊆ نفسها، لكن مش ⊂ نفسها."});
-RU({id:"elem-vs-sub", ch:2, grp:"Sets", name:"∈ vs ⊆", nick:"عنصر ولا subset؟", f:[["x ∈ A","","x one of A's top-level elements"],["A ⊆ B","","every element of A is in B"]], ar:"∈ بتسأل عن حاجة واحدة كاملة على أول مستوى. ⊆ بتفتح A وتختبر كل element.", ex:"∅ ∈ {∅} ✓ · ∅ ⊆ {∅} ✓ · {∅} ∈ {∅} ✗"});
-RU({id:"card", ch:2, grp:"Sets", name:"Cardinality", nick:"عدد العناصر", f:[["|S|","=","number of distinct elements"]], ar:"عدّ أول مستوى بس، والمكرر مرة واحدة.", ex:"|{a, {b, c}, a}| = 2"});
-RU({id:"cart", ch:2, grp:"Sets", name:"Cartesian Product", nick:"الأزواج المرتبة", f:[["A × B","=","{(a, b) | a ∈ A ∧ b ∈ B}"],["|A × B|","=","|A| · |B|"]], ar:"أول element من A وتاني element من B، والترتيب بيفرق: A × B ≠ B × A."});
-RU({id:"incl-excl", ch:2, grp:"Sets", name:"Inclusion–exclusion (two sets)", nick:"عدد الاتحاد", f:[["|A ∪ B|","=","|A| + |B| − |A ∩ B|"]], ar:"الـ intersection اتعد مرتين، فنطرحه مرة."});
-RU({id:"setops", ch:2, grp:"Sets", name:"Set operations", nick:"∪ ∩ − والمكمّلة", f:[["A ∪ B","=","{x | x ∈ A ∨ x ∈ B}"],["A ∩ B","=","{x | x ∈ A ∧ x ∈ B}"],["A − B","=","{x | x ∈ A ∧ x ∉ B}"],[OV("A"),"=","{x ∈ U | x ∉ A}"]], ar:"∪ = في واحدة على الأقل · ∩ = في الاتنين · A − B = في A ومش في B · الـ complement = كل اللي في U ومش في A."});
+RU({id:"power", ch:2, grp:"Sets", name:"Power Set", nick:"كل الـ subsets", f:[["|P(S)|","=","2^|S|"]], ar:"ابنيها بالحجم: ∅ الأول، وبعدين كل عنصر لوحده، وبعدين كل زوج، ولحد S كلها. والعنصر اللي هو نفسه مجموعة بيفضل حتة واحدة.", ex:"P({a, b}) = {∅, {a}, {b}, {a, b}} → 4 = 2²"});
+RU({id:"subset", ch:2, grp:"Sets", name:"Subset · Proper subset", nick:"⊆ و ⊂", f:[["A ⊆ B","↔","∀x(x ∈ A → x ∈ B)"],["A ⊂ B","↔","A ⊆ B ∧ A ≠ B"]], ar:"⊂ معناها مجموعة جزئية (subset) وكمان B فيها عناصر زيادة. ∅ ⊆ أي مجموعة، وأي مجموعة ⊆ نفسها، لكن مش ⊂ نفسها."});
+RU({id:"elem-vs-sub", ch:2, grp:"Sets", name:"∈ vs ⊆", nick:"عنصر ولا subset؟", f:[["x ∈ A","","x one of A's top-level elements"],["A ⊆ B","","every element of A is in B"]], ar:"∈ بتسأل عن عنصر واحد على أول مستوى. ⊆ بتنزل جوّه A وتختبر كل عنصر.", ex:"∅ ∈ {∅} ✓ · ∅ ⊆ {∅} ✓ · {∅} ∈ {∅} ✗"});
+RU({id:"card", ch:2, grp:"Sets", name:"Cardinality", nick:"عدد العناصر", f:[["|S|","=","number of distinct elements"]], ar:"عدّ أول مستوى بس، والمكرر بيتحسب مرة واحدة.", ex:"|{a, {b, c}, a}| = 2"});
+RU({id:"cart", ch:2, grp:"Sets", name:"Cartesian Product", nick:"الأزواج المرتبة", f:[["A × B","=","{(a, b) | a ∈ A ∧ b ∈ B}"],["|A × B|","=","|A| · |B|"]], ar:"العنصر الأول من A والتاني من B، والترتيب بيفرق: A × B ≠ B × A."});
+RU({id:"incl-excl", ch:2, grp:"Sets", name:"Inclusion–exclusion (two sets)", nick:"عدد الاتحاد", f:[["|A ∪ B|","=","|A| + |B| − |A ∩ B|"]], ar:"التقاطع (intersection) اتعد مرتين، فنطرحه مرة."});
+RU({id:"setops", ch:2, grp:"Sets", name:"Set operations", nick:"∪ ∩ − والمكمّلة", f:[["A ∪ B","=","{x | x ∈ A ∨ x ∈ B}"],["A ∩ B","=","{x | x ∈ A ∧ x ∈ B}"],["A − B","=","{x | x ∈ A ∧ x ∉ B}"],[OV("A"),"=","{x ∈ U | x ∉ A}"]], ar:"∪ يعني في واحدة على الأقل · ∩ يعني في الاتنين · A − B يعني في A ومش في B · والمكمّل (complement) يعني كل اللي في U ومش في A."});
 
 /* ---------- Ch2 · Functions ---------- */
-RU({id:"fun-def", ch:2, grp:"Functions", name:"Function · domain · codomain · range", nick:"تعريف الدالة", f:[["f : A → B","","each a ∈ A ↦ exactly one b ∈ B"],["range","=","{f(a) | a ∈ A} ⊆ codomain"]], ar:"كل element في الـ domain طالع منه سهم واحد بالظبط. الـ range = اللي وصله سهم فعلاً."});
-RU({id:"fun-arith", ch:2, grp:"Functions", name:"Sum and product of functions", nick:"جمع وضرب الدوال", f:[["(f₁ + f₂)(x)","=","f₁(x) + f₂(x)"],["(f₁f₂)(x)","=","f₁(x) · f₂(x)"]], ar:"عوّض x في كل function لوحدها، وبعدين اجمع أو اضرب النواتج. ده غير الـ composition."});
-RU({id:"fun-image", ch:2, grp:"Functions", name:"Image of a subset", nick:"صورة set", f:[["f(S)","=","{ f(s) | s ∈ S }"]], ar:"طلّع الـ image لكل element في S، وحطهم في set من غير تكرار."});
-RU({id:"one-one", ch:2, grp:"Functions", name:"One-to-one (injective)", nick:"مفيش اتنين لنفس الصورة", f:[["f(a) = f(b)","→","a = b"]], ar:"عشان تعمل disproof ليها: هات a ≠ b ليهم نفس f. مثال: x² على ℝ: f(2) = f(−2)."});
-RU({id:"onto", ch:2, grp:"Functions", name:"Onto (surjective)", nick:"كل الـ codomain اتغطى", f:[["∀b ∈ B ∃a ∈ A","","f(a) = b"]], ar:"range = codomain. عشان تعمل disproof ليها: هات b مفيش حد بيروحله."});
-RU({id:"bij", ch:2, grp:"Functions", name:"Bijection (one-to-one correspondence)", nick:"الاتنين مع بعض", f:[["bijection","=","one-to-one ∧ onto"]], ar:"بس الـ bijection ليها inverse."});
-RU({id:"comp", ch:2, grp:"Functions", name:"Composition", nick:"دالة جوه دالة", f:[["(f ∘ g)(x)","=","f(g(x))"]], ar:"ابدأ من جوه: احسب g الأول، والناتج تدخله في f. f ∘ g غالباً ≠ g ∘ f."});
-RU({id:"inv", ch:2, grp:"Functions", name:"Inverse function", nick:"الدالة العكسية", f:[["f⁻¹(b) = a","↔","f(a) = b"]], ar:"موجودة بس لو f bijection. الطريقة: y = f(x)، حل لـ x، وبدّل."});
-RU({id:"floor", ch:2, grp:"Functions", name:"Floor & ceiling", nick:"لتحت ولفوق", f:[["⌊x⌋ = n","↔","n ≤ x < n + 1"],["⌈x⌉ = n","↔","n − 1 < x ≤ n"],["⌊−x⌋","=","−⌈x⌉"]], ar:"floor = أكبر integer ≤ x (لتحت) · ceiling = أصغر integer ≥ x (لفوق). خلي بالك من السالب: ⌊−1.5⌋ = −2.", ex:"⌊2.7⌋ = 2 · ⌈2.1⌉ = 3 · ⌊−2.7⌋ = −3"});
+RU({id:"fun-def", ch:2, grp:"Functions", name:"Function · domain · codomain · range", nick:"تعريف الدالة", f:[["f : A → B","","each a ∈ A ↦ exactly one b ∈ B"],["range","=","{f(a) | a ∈ A} ⊆ codomain"]], ar:"كل عنصر في المجال (domain) طالع منه سهم واحد بالظبط. والمدى (range) هو اللي وصله سهم فعلاً."});
+RU({id:"fun-arith", ch:2, grp:"Functions", name:"Sum and product of functions", nick:"جمع وضرب الدوال", f:[["(f₁ + f₂)(x)","=","f₁(x) + f₂(x)"],["(f₁f₂)(x)","=","f₁(x) · f₂(x)"]], ar:"عوّض x في كل دالة لوحدها، وبعدين اجمع أو اضرب النواتج. ده غير التركيب (composition)."});
+RU({id:"fun-image", ch:2, grp:"Functions", name:"Image of a subset", nick:"صورة set", f:[["f(S)","=","{ f(s) | s ∈ S }"]], ar:"طلّع الصورة (image) لكل عنصر في S، وحطهم في مجموعة من غير تكرار."});
+RU({id:"one-one", ch:2, grp:"Functions", name:"One-to-one (injective)", nick:"مفيش اتنين لنفس الصورة", f:[["f(a) = f(b)","→","a = b"]], ar:"لو عايز تنفيها (disproof): هات a ≠ b ليهم نفس f. مثال: x² على ℝ، عندك f(2) = f(−2)."});
+RU({id:"onto", ch:2, grp:"Functions", name:"Onto (surjective)", nick:"كل الـ codomain اتغطى", f:[["∀b ∈ B ∃a ∈ A","","f(a) = b"]], ar:"المدى = المجال المقابل (codomain). ولو عايز تنفيها: هات b مفيش حاجة بتروح له."});
+RU({id:"bij", ch:2, grp:"Functions", name:"Bijection (one-to-one correspondence)", nick:"الاتنين مع بعض", f:[["bijection","=","one-to-one ∧ onto"]], ar:"الدالة التقابلية (bijection) هي الوحيدة اللي ليها دالة عكسية (inverse)."});
+RU({id:"comp", ch:2, grp:"Functions", name:"Composition", nick:"دالة جوه دالة", f:[["(f ∘ g)(x)","=","f(g(x))"]], ar:"ابدأ من جوّه: احسب g الأول، وبعدين دخّل الناتج في f. و f ∘ g غالباً ≠ g ∘ f."});
+RU({id:"inv", ch:2, grp:"Functions", name:"Inverse function", nick:"الدالة العكسية", f:[["f⁻¹(b) = a","↔","f(a) = b"]], ar:"موجودة بس لو f تقابلية. الطريقة: خلي y = f(x)، وحل لـ x، وبعدين بدّل."});
+RU({id:"floor", ch:2, grp:"Functions", name:"Floor & ceiling", nick:"لتحت ولفوق", f:[["⌊x⌋ = n","↔","n ≤ x < n + 1"],["⌈x⌉ = n","↔","n − 1 < x ≤ n"],["⌊−x⌋","=","−⌈x⌉"]], ar:"floor هو أكبر عدد صحيح ≤ x (لتحت) · ceiling هو أصغر عدد صحيح ≥ x (لفوق). وخلي بالك من السالب: ⌊−1.5⌋ = −2.", ex:"⌊2.7⌋ = 2 · ⌈2.1⌉ = 3 · ⌊−2.7⌋ = −3"});
 
 /* ---------- Ch2 · Sequences & sums ---------- */
-RU({id:"arith", ch:2, grp:"Sequences & Sums", name:"Arithmetic progression", nick:"متتالية حسابية", f:[["a, a + d, a + 2d, …","",""],["aₙ","=","a + nd"]], ar:"بتزيد نفس الرقم d كل مرة. الصيغة aₙ = a + nd لما n تبدأ من 0."});
-RU({id:"geom", ch:2, grp:"Sequences & Sums", name:"Geometric progression", nick:"متتالية هندسية", f:[["a, ar, ar², …","",""],["aₙ","=","a·rⁿ"]], ar:"بتضرب في نفس الرقم r كل مرة. الصيغة لما n تبدأ من 0."});
+RU({id:"arith", ch:2, grp:"Sequences & Sums", name:"Arithmetic progression", nick:"متتالية حسابية", f:[["a, a + d, a + 2d, …","",""],["aₙ","=","a + nd"]], ar:"بتزيد بنفس الرقم d كل مرة. والصيغة aₙ = a + nd لما n تبدأ من 0."});
+RU({id:"geom", ch:2, grp:"Sequences & Sums", name:"Geometric progression", nick:"متتالية هندسية", f:[["a, ar, ar², …","",""],["aₙ","=","a·rⁿ"]], ar:"بتتضرب في نفس الرقم r كل مرة. والصيغة لما n تبدأ من 0."});
 RU({id:"sum-k", ch:2, grp:"Sequences & Sums", name:"Sum of the first n integers", nick:"Σ k", f:[["Σ k (k = 1 … n)","=","n(n + 1)/2"]], ar:"اختبرها بـ n = 1: لازم يطلع 1."});
 RU({id:"sum-k2", ch:2, grp:"Sequences & Sums", name:"Sum of squares", nick:"Σ k²", f:[["Σ k² (k = 1 … n)","=","n(n + 1)(2n + 1)/6"]], ar:"n = 1 → 1·2·3/6 = 1 ✓"});
 RU({id:"sum-k3", ch:2, grp:"Sequences & Sums", name:"Sum of cubes", nick:"Σ k³", f:[["Σ k³ (k = 1 … n)","=","n²(n + 1)²/4"]], ar:"= (Σ k)²"});
-RU({id:"sum-geo", ch:2, grp:"Sequences & Sums", name:"Geometric series", nick:"Σ a·rʲ", f:[["Σ a·rʲ (j = 0 … n)","=","(a·rⁿ⁺¹ − a)/(r − 1), r ≠ 1"]], ar:"عدد الـ terms n + 1 لأن j بتبدأ من 0. لو r = 1 الجواب (n + 1)a."});
-RU({id:"recurrence", ch:2, grp:"Sequences & Sums", name:"Recurrence relation", nick:"كل حد من اللي قبله", f:[["aₙ","=","rule in aₙ₋₁, aₙ₋₂, …"],["Fibonacci: fₙ","=","fₙ₋₁ + fₙ₋₂ , f₀ = 0, f₁ = 1"]], ar:"ابدأ من الـ initial conditions واحسب term ورا term بالترتيب، ماتنطش."});
-RU({id:"sigma", ch:2, grp:"Sequences & Sums", name:"Summation notation", nick:"قراءة الـ Σ", f:[["Σ (j = m … n) aⱼ","=","aₘ + aₘ₊₁ + … + aₙ"],["number of terms","=","n − m + 1"],["Σᵢ Σⱼ","","inner sum first, then outer"]], ar:"عوّض الـ index من أول قيمة لآخر قيمة واجمع. في الـ double sum احسب اللي جوه الأول لكل قيمة من اللي بره."});
-RU({id:"seq-rule", ch:2, grp:"Sequences & Sums", name:"Finding a rule from terms", nick:"استنتج القاعدة", f:[["differences constant","→","arithmetic"],["ratios constant","→","geometric"],["else","→","try n², n³, 2ⁿ, n!, or each term from the previous ones"]], ar:"اطرح الـ terms المتجاورة، ولو مش ثابتة اقسم، ولو لسه قارن بالمشهورين."});
+RU({id:"sum-geo", ch:2, grp:"Sequences & Sums", name:"Geometric series", nick:"Σ a·rʲ", f:[["Σ a·rʲ (j = 0 … n)","=","(a·rⁿ⁺¹ − a)/(r − 1), r ≠ 1"]], ar:"عدد الحدود n + 1 لأن j بتبدأ من 0. ولو r = 1 يبقى الجواب (n + 1)a."});
+RU({id:"recurrence", ch:2, grp:"Sequences & Sums", name:"Recurrence relation", nick:"كل حد من اللي قبله", f:[["aₙ","=","rule in aₙ₋₁, aₙ₋₂, …"],["Fibonacci: fₙ","=","fₙ₋₁ + fₙ₋₂ , f₀ = 0, f₁ = 1"]], ar:"ابدأ من الشروط الابتدائية (initial conditions) واحسب حد ورا حد بالترتيب، ماتنطش."});
+RU({id:"sigma", ch:2, grp:"Sequences & Sums", name:"Summation notation", nick:"قراءة الـ Σ", f:[["Σ (j = m … n) aⱼ","=","aₘ + aₘ₊₁ + … + aₙ"],["number of terms","=","n − m + 1"],["Σᵢ Σⱼ","","inner sum first, then outer"]], ar:"عوّض بالدليل (index) من أول قيمة لآخر قيمة واجمع. وفي المجموع المزدوج (double sum) احسب اللي جوّه الأول لكل قيمة من اللي برّه."});
+RU({id:"seq-rule", ch:2, grp:"Sequences & Sums", name:"Finding a rule from terms", nick:"استنتج القاعدة", f:[["differences constant","→","arithmetic"],["ratios constant","→","geometric"],["else","→","try n², n³, 2ⁿ, n!, or each term from the previous ones"]], ar:"اطرح الحدود المتجاورة. ولو الفرق مش ثابت، اقسم. ولو لسه، قارن بالمتتابعات المشهورة."});
 RU({id:"sum-shift", ch:2, grp:"Sequences & Sums", name:"Sum from m to n", nick:"جمع مش من 1", f:[["Σ (k = m … n)","=","Σ (k = 1 … n) − Σ (k = 1 … m − 1)"]], ar:"اطرح لحد m − 1 مش لحد m."});
 
 /* ---------- Ch2 · Matrices ---------- */
 RU({id:"mat-size", ch:2, grp:"Matrices", name:"Size of a matrix", nick:"المقاس", f:[["m × n","","m rows, n columns"],["square","","m = n"]], ar:"الصفوف الأول وبعدين الأعمدة. aᵢⱼ = صف i عمود j."});
 RU({id:"mat-sum", ch:2, grp:"Matrices", name:"Matrix addition", nick:"جمع المصفوفات", f:[["A + B","=","[aᵢⱼ + bᵢⱼ]"]], ar:"لازم نفس المقاس، وتجمع كل خانة مع نظيرتها."});
-RU({id:"mat-prod", ch:2, grp:"Matrices", name:"Matrix product", nick:"ضرب المصفوفات", f:[["(m × k)(k × n)","→","m × n"],["cᵢⱼ","=","Σ aᵢₜ bₜⱼ (t = 1 … k)"]], ar:"الداخليين لازم يتساووا. الخانة (i, j) = صف i من A في عمود j من B. AB غالباً ≠ BA."});
+RU({id:"mat-prod", ch:2, grp:"Matrices", name:"Matrix product", nick:"ضرب المصفوفات", f:[["(m × k)(k × n)","→","m × n"],["cᵢⱼ","=","Σ aᵢₜ bₜⱼ (t = 1 … k)"]], ar:"العددين الداخليين لازم يتساووا. والخانة (i, j) = صف i من A في عمود j من B. و AB غالباً ≠ BA."});
 RU({id:"mat-id", ch:2, grp:"Matrices", name:"Identity matrix", nick:"I", f:[["A Iₙ","=","Iₘ A = A"]], ar:"1 على القطر و 0 في الباقي."});
-RU({id:"mat-t", ch:2, grp:"Matrices", name:"Transpose · symmetric", nick:"المدوّر", f:[["(Aᵗ)ᵢⱼ","=","aⱼᵢ"],["symmetric","↔","A = Aᵗ"]], ar:"الصفوف تبقى أعمدة. symmetric لازم تكون مربعة ومتماثلة حوالين القطر."});
-RU({id:"mat-bool", ch:2, grp:"Matrices", name:"Zero–one matrices: join · meet · Boolean product", nick:"∨ ∧ ⊙", f:[["A ∨ B","=","[aᵢⱼ ∨ bᵢⱼ]"],["A ∧ B","=","[aᵢⱼ ∧ bᵢⱼ]"],["(A ⊙ B)ᵢⱼ","=","(aᵢ₁ ∧ b₁ⱼ) ∨ … ∨ (aᵢₖ ∧ bₖⱼ)"]], ar:"زي الضرب العادي بس الضرب ∧ والجمع ∨ (يعني لو فيه زوج واحد 1 و 1 الخانة = 1)."});
+RU({id:"mat-t", ch:2, grp:"Matrices", name:"Transpose · symmetric", nick:"المدوّر", f:[["(Aᵗ)ᵢⱼ","=","aⱼᵢ"],["symmetric","↔","A = Aᵗ"]], ar:"الصفوف تبقى أعمدة. والمصفوفة المتماثلة (symmetric) لازم تكون مربعة ومتماثلة حوالين القطر."});
+RU({id:"mat-bool", ch:2, grp:"Matrices", name:"Zero–one matrices: join · meet · Boolean product", nick:"∨ ∧ ⊙", f:[["A ∨ B","=","[aᵢⱼ ∨ bᵢⱼ]"],["A ∧ B","=","[aᵢⱼ ∧ bᵢⱼ]"],["(A ⊙ B)ᵢⱼ","=","(aᵢ₁ ∧ b₁ⱼ) ∨ … ∨ (aᵢₖ ∧ bₖⱼ)"]], ar:"زي الضرب العادي، بس الضرب ∧ والجمع ∨. يعني لو فيه زوج واحد 1 و 1، الخانة تبقى 1."});
 
 /* ---- 61_rules_memo.js ---- */
 /* ===== "ازاي تحفظها" for every rule card in 60_rules.js.
