@@ -418,3 +418,11 @@ pre code,pre{unicode-bidi:isolate}
    Only the button and chip classes that measured under 44px are raised here; inline
    links inside running text stay as they are, they are reading, not tapping. */
 .pv-btn,.opt,.cp,.fbtn,.tabbtn,.btn,.sum-mark,.ansbtn,.sum-subj,.chip{min-height:44px!important}
+
+/* A summary page opens with one title, not two halves at opposite edges. The Arabic
+   is the title at 26px/500 at the reading edge; the English line is the small label
+   under it, same width, same alignment. The content below is untouched: English
+   first and Arabic under it, as Baraa set it. */
+.sum-h{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start!important;margin:4px 0 0!important;width:100%}
+.sum-h .sum-en{display:block;width:100%;font-size:.8rem;line-height:1.4;font-weight:500;letter-spacing:.01em;color:var(--muted);text-align:start!important}
+.sum-h .sum-ar{display:block;width:100%;font-size:26px;line-height:1.35;font-weight:500;color:var(--ink);text-align:start!important}
