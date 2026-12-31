@@ -6168,16 +6168,16 @@ const RU = o => RULESDB.push(o);
 
 /* ---------- Ch1 · Logical equivalences ---------- */
 [
- ["identity","Identity laws","قوانين المحايد",[["p ∧ T","≡","p"],["p ∨ F","≡","p"]],"T مع ∧ بتختفي، و F مع ∨ بتختفي."],
- ["domination","Domination laws","قوانين السيطرة",[["p ∨ T","≡","T"],["p ∧ F","≡","F"]],"T مع ∨ بتكسب، و F مع ∧ بتكسب."],
- ["idempotent","Idempotent laws","التكرار",[["p ∨ p","≡","p"],["p ∧ p","≡","p"]],"نفس الحرف مرتين = مرة واحدة."],
- ["dneg","Double negation law","النفي المزدوج",[["¬(¬p)","≡","p"]],"2 negations يلغوا بعض."],
- ["commutative","Commutative laws","التبديل",[["p ∨ q","≡","q ∨ p"],["p ∧ q","≡","q ∧ p"]],"الترتيب مش فارق مع ∧ و ∨."],
- ["associative","Associative laws","التجميع",[["(p ∨ q) ∨ r","≡","p ∨ (q ∨ r)"],["(p ∧ q) ∧ r","≡","p ∧ (q ∧ r)"]],"نفس العملية مرتين: الأقواس مش فارقة."],
- ["distributive","Distributive laws","التوزيع",[["p ∨ (q ∧ r)","≡","(p ∨ q) ∧ (p ∨ r)"],["p ∧ (q ∨ r)","≡","(p ∧ q) ∨ (p ∧ r)"]],"اللي بره يدخل على كل واحد جوه، والعلامة اللي جوه تبقى بين القوسين."],
- ["demorgan","De Morgan's laws","دي مورجان",[["¬(p ∧ q)","≡","¬p ∨ ¬q"],["¬(p ∨ q)","≡","¬p ∧ ¬q"]],"الـ negation يدخل على كل حرف، و ∧ تتقلب ∨ والعكس."],
- ["absorption","Absorption laws","الامتصاص",[["p ∨ (p ∧ q)","≡","p"],["p ∧ (p ∨ q)","≡","p"]],"p بره ومعاها p جوه بعلامة مختلفة: الباقي يتشال ويفضل p."],
- ["negation","Negation laws","النفي (complement)",[["p ∨ ¬p","≡","T"],["p ∧ ¬p","≡","F"]],"الحرف والـ negation بتاعه: مع ∨ = T، مع ∧ = F. في Example 3 الدكتورة سمّتها complement laws."]
+ ["identity","Identity laws","قوانين المحايد",[["p ∧ T","≡","p"],["p ∨ F","≡","p"]],"T مع ∧ بتختفي. و F مع ∨ بتختفي."],
+ ["domination","Domination laws","قوانين السيطرة",[["p ∨ T","≡","T"],["p ∧ F","≡","F"]],"T مع ∨ بتكسب. و F مع ∧ بتكسب."],
+ ["idempotent","Idempotent laws","التكرار",[["p ∨ p","≡","p"],["p ∧ p","≡","p"]],"الحرف لو اتكرر مرتين بنفس العلامة، يبقى مرة واحدة."],
+ ["dneg","Double negation law","النفي المزدوج",[["¬(¬p)","≡","p"]],"نفيين ورا بعض بيلغوا بعض، والحرف يرجع زي ما كان."],
+ ["commutative","Commutative laws","التبديل",[["p ∨ q","≡","q ∨ p"],["p ∧ q","≡","q ∧ p"]],"الترتيب مش فارق، لا مع ∧ ولا مع ∨."],
+ ["associative","Associative laws","التجميع",[["(p ∨ q) ∨ r","≡","p ∨ (q ∨ r)"],["(p ∧ q) ∧ r","≡","p ∧ (q ∧ r)"]],"نفس العملية مرتين: الأقواس مش فارقة، حطها فين ما تحب."],
+ ["distributive","Distributive laws","التوزيع",[["p ∨ (q ∧ r)","≡","(p ∨ q) ∧ (p ∨ r)"],["p ∧ (q ∨ r)","≡","(p ∧ q) ∨ (p ∧ r)"]],"اللي برّه القوس بيدخل على كل حاجة جوّه. والعلامة اللي جوّه هي اللي تفضل بين القوسين."],
+ ["demorgan","De Morgan's laws","دي مورجان",[["¬(p ∧ q)","≡","¬p ∨ ¬q"],["¬(p ∨ q)","≡","¬p ∧ ¬q"]],"النفي بيدخل على كل حرف. و ∧ بتقلب ∨، و ∨ بتقلب ∧."],
+ ["absorption","Absorption laws","الامتصاص",[["p ∨ (p ∧ q)","≡","p"],["p ∧ (p ∨ q)","≡","p"]],"لو p برّه ومعاها p جوّه بعلامة مختلفة، اللي جوّه بيتشال ويفضل p."],
+ ["negation","Negation laws","النفي (complement)",[["p ∨ ¬p","≡","T"],["p ∧ ¬p","≡","F"]],"الحرف مع نفيه: مع ∨ الناتج T، ومع ∧ الناتج F. الدكتورة سمّتها في Example 3 قوانين المكمّل (complement laws)."]
 ].forEach(([id,name,nick,f,ar])=>RU({id, ch:1, grp:"Logical Equivalences", name, nick, f, ar}));
 
 /* ---------- Ch1 · Conditional / biconditional ---------- */
