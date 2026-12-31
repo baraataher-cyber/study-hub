@@ -823,7 +823,14 @@
       }
       return "";
     }
-    var exHref = pageHref(examHref());
+    var exUrl = examHref();
+    /* a paper that already has its own card is not repeated as a second entry
+       for the same file: the step keeps its words and drops the link, so the
+       reader reaches the bank once, from the list where it belongs */
+    var exDup = [].concat(A.exams || [], A.sections || [], A.other || [], A.extra || []).filter(function (it) {
+      return it && it.u === exUrl;
+    }).length > 0;
+    var exHref = exDup ? "" : pageHref(exUrl);
     var steps = [
       { n: "1", t: ar ? "المحاضرة" : "The lecture", d: ar ? "اقرأ محاضرة المادة الأول، وحدة واحدة كفاية." : "Read the subject's lecture first — one is enough.", h: pageHref(firstFile(L2)) },
       { n: "2", t: ar ? "تدريبات السكاشن" : "Section practice", d: ar ? "بعدها حل تدريبات السكاشن عشان تتأكد إنك فهمت." : "Then do the section practice to check you followed.", h: pageHref(firstFile(S) || ((A.sections || [])[0] || {}).u) },
