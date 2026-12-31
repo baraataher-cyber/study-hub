@@ -270,7 +270,7 @@ function cardHtml(q){
     '<p class="stem en">'+esc(q.stemEn)+'</p>'+
     '<p class="ask ar">'+q.stemAr+'</p>'+
     '<div class="items">'+q.items.map(it=>'<div class="it"><span class="l">'+esc(it.label)+')</span><span class="x eq">'+esc(it.text)+'</span></div>').join('')+'</div>'+
-    '<div class="btn-row"><button class="btn btn-sm" type="button" data-sol="'+q.id+'">شوف الحل · Show solution</button></div>'+
+    '<div class="btn-row"><button class="btn btn-sm" type="button" data-sol="'+q.id+'">شوف الحل</button></div>'+
     '<div class="sol" id="sol-'+q.id+'"><div class="sol-h">الحل · Solution</div>'+q.items.map(itemHtml).join('')+'</div>'+
   '</article>';
 }
@@ -304,7 +304,7 @@ function render(filter){
   $$('[data-sol]').forEach(b=>b.addEventListener('click',()=>{
     const box=document.getElementById('sol-'+b.dataset.sol);
     const open=box.classList.toggle('open');
-    b.textContent = open ? 'اقفل الحل · Hide solution' : 'شوف الحل · Show solution';
+    b.textContent = open ? 'اقفل الحل' : 'شوف الحل';
   }));
 }
 $('#filters').innerHTML = [{id:'all',ar:'الكل',en:'All'}].concat(DATA.topics.map(t=>({id:t.id,ar:t.shortAr,en:t.shortEn})))
