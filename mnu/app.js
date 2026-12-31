@@ -3284,6 +3284,10 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
      to be its own screen), and a hash nobody knows must never quietly fall back
      to the home page: it lands on the screen it was always meant to open. */
   var ROUTE_ALIAS = { code: "lab", try: "lab", playground: "lab", progress: "board", xp: "board", shelf: "subjects", materials: "subjects" };
+  /* A subject's old address still gets a student where they were going. «web» is the
+     manifest id of Programming 2, not a subject of its own, so links and bookmarks that
+     used it landed on the front page instead of the subject. */
+  var SUBJECT_ALIAS = { web: "prog2" };
   function routeFromHash() {
     /* a tab opened with no hash (the icon, a bookmark, the back arrow out of a file)
        lands on the screen the student was last on, not on the front page */
@@ -3291,6 +3295,16 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
     var h = (location.hash || "#/home").replace(/^#\/?/, "") || "home";
     var base = h.split("/")[0];
     if (ROUTE_ALIAS[base]) h = ROUTE_ALIAS[base] + h.slice(base.length);
+    var sm = /^subject\/(.+)$/.exec(h);
+    if (sm) {
+      var known = (D && D.subjects) ? D.subjects.some(function (x) { return x.id === sm[1]; }) : true;
+      if (!known && SUBJECT_ALIAS[sm[1]]) {
+        h = "subject/" + SUBJECT_ALIAS[sm[1]];
+        /* the address bar says where the student actually is, and the back button
+           does not bounce them through the dead one again */
+        try { history.replaceState(null, "", "#/" + h); } catch (e) {}
+      }
+    }
     return h;
   }
   try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
