@@ -312,6 +312,13 @@ button .ar,.btn .ar{display:block!important}
 /* the sum stays a Latin run inside the Arabic box, or × and = go neutral and
    print it backwards as 24 = 12 × 2 */
 .fmt .box .v{direction:ltr;text-align:right}
+/* the two note headings were one pair of lines that the page's stacking script
+   split: it saw the Arabic heading followed by the English paragraph and moved
+   it below the paragraph. Wrapped together, the pair stays together and the
+   Arabic heading sits under the English one. */
+.note-h{margin-bottom:4px}
+.legend .lbl{display:flex;flex-direction:column}
+.legend .ar{display:block;font-size:11.5px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -364,11 +371,11 @@ button .ar,.btn .ar{display:block!important}
         </div>
       </div>
       <div class="bar" aria-hidden="true"><i class="m"></i><i class="e"></i></div>
-      <div class="legend"><span><i style="background:var(--accent)"></i>MCQ 60%</span><span><i style="background:var(--warn)"></i>Essay 40%</span><span>Total 100%</span></div>
+      <div class="legend"><span><i style="background:var(--accent)"></i><span class="lbl"><span class="en">MCQ 60%</span><span class="ar" style="font-family:var(--font-ar)">اختيار <bdi dir="ltr">60%</bdi></span></span></span><span><i style="background:var(--warn)"></i><span class="lbl"><span class="en">Essay 40%</span><span class="ar" style="font-family:var(--font-ar)">مقالي <bdi dir="ltr">40%</bdi></span></span></span><span><span class="lbl"><span class="en">Total 100%</span><span class="ar" style="font-family:var(--font-ar)">الإجمالي <bdi dir="ltr">100%</bdi></span></span></span></div>
       <div class="note" style="margin-top:16px">
         <span aria-hidden="true">&#9432;</span>
         <div>
-          <b class="en">Before you start.</b><b class="ar" style="font-family:var(--font-ar)">قبل ما تبدأ.</b>
+          <div class="note-h"><b class="en">Before you start.</b><b class="ar" style="font-family:var(--font-ar)">قبل ما تبدأ.</b></div>
           <div class="en">Sit with a pencil and paper, no notes, no phone. The timers run on their own once a part starts and the MCQ part marks itself when you submit or when its time ends. Your answers are saved on this device, so a refresh will not lose them.</div>
           <div class="ar" style="font-family:var(--font-ar)">اقعد بورقة و قلم، من غير مذكرات و لا موبايل. المؤقت بيبدأ لوحده أول ما الجزء يبدأ، و جزء الاختيار بيتصحح لوحده لما تسلّم أو لما الوقت يخلص. إجاباتك محفوظة على الجهاز، ف لو الصفحة عملت ريفريش مش هتضيع.</div>
         </div>
@@ -399,7 +406,7 @@ button .ar,.btn .ar{display:block!important}
       <div class="note" style="margin-top:8px">
         <span aria-hidden="true">&#9998;</span>
         <div>
-          <b class="en">Answer on paper first.</b><b class="ar" style="font-family:var(--font-ar)">حل على الورق الأول.</b>
+          <div class="note-h"><b class="en">Answer on paper first.</b><b class="ar" style="font-family:var(--font-ar)">حل على الورق الأول.</b></div>
           <div class="en">Write the full answer with the law or definition named at each step, then open the model answer and compare line by line. Marks are shown per part.</div>
           <div class="ar" style="font-family:var(--font-ar)">اكتب الإجابة كاملة و اسم القانون أو التعريف عند كل خطوة، و بعدين افتح الإجابة النموذجية و قارن سطر بسطر. الدرجات مكتوبة على كل بند.</div>
         </div>
