@@ -129,6 +129,9 @@
     db: "\u0642\u0648\u0627\u0639\u062f \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a" };
   function chip(href) {
     if (document.getElementById("mnuBackChip")) return;
+    /* the hub app draws its own bar and its own tab bar: a back chip dropped into
+       that header lands on top of the wordmark, and the app never wanted one */
+    if (document.getElementById("topbar") || document.querySelector(".tabbar")) return;
     var sid = subjectOf();
     var a = document.createElement("a");
     a.id = "mnuBackChip";
