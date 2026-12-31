@@ -397,7 +397,7 @@ button .ar,.btn .ar{display:block!important}
           <span id="hudSub">سؤالين · 24 درجة · 30 دقيقة</span>
         </div>
         <div class="timer" id="timer"><small id="timerLbl">فاضل</small><span id="timerVal">30:00</span></div>
-        <button class="btn btn-sm sheetbtn" id="sheetOpen" type="button">ورقة الإجابة <span id="sheetCount">0/40</span></button>
+        <button class="btn btn-sm sheetbtn" id="sheetOpen" type="button" aria-expanded="false" aria-controls="sheetDlg">ورقة الإجابة <span id="sheetCount">0/40</span></button>
       </div>
     </div>
 
@@ -812,7 +812,15 @@ function mark() {
 }
 
 /* ---------- sheet dialog ---------- */
-$('#sheetOpen').addEventListener('click', () => { renderSheets(); $('#sheetDlg').showModal(); });
+/* the same control opens and closes the sheet: a student who pressed it to get in
+   presses the same place to get out, instead of hunting for a way back */
+$('#sheetOpen').addEventListener('click', () => {
+  const d = $('#sheetDlg');
+  if (d.open) { d.close(); return; }
+  renderSheets(); d.showModal();
+});
+$('#sheetDlg').addEventListener('close', () => { const b = $('#sheetOpen'); if (b) b.setAttribute('aria-expanded', 'false'); });
+$('#sheetDlg').addEventListener('toggle', (e) => { const b = $('#sheetOpen'); if (b) b.setAttribute('aria-expanded', e.newState === 'open' ? 'true' : 'false'); });
 $('#sheetClose').addEventListener('click', () => $('#sheetDlg').close());
 
 /* ---------- boot ---------- */
