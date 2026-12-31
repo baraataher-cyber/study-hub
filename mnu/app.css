@@ -2210,3 +2210,11 @@ pre code,pre{unicode-bidi:isolate}
 /* the download word belongs to the card, not to the file's facts: same place and same
    size on every card that can be downloaded, and never inside the meta line */
 .extra-card .ex-dl{font-style:normal;font-size:12px;line-height:16px;color:var(--tan);margin-top:2px;display:inline-block}
+
+/* every tap target is at least 44x44 on a phone: the two link chips under a done
+   subject card, the share-row links, and the week strip's day cells */
+@media (max-width:700px){
+  .card.os-done .od-links a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px}
+  .sh-a{min-height:44px}
+  .wk-day{min-width:44px}
+}
