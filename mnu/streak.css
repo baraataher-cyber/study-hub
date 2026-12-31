@@ -31,3 +31,31 @@
   .sk-best{font-size:var(--fs-3);line-height:var(--lh-3)}
   .sk-where{font-size:var(--fs-2);line-height:var(--lh-2)}
 }
+
+/* ---------- the moment a streak starts, or passes the best ----------
+   One card at the bottom of the screen. It sits above the page but never over it:
+   no backdrop, no scroll lock, and the whole page stays usable while it is up. */
+.sk-pop{
+  position:fixed;z-index:60;
+  inset-inline:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  margin-inline:auto;max-width:440px;
+  display:flex;align-items:center;gap:var(--s3);
+  padding:var(--s3);border:1px solid var(--gline);border-radius:var(--r);
+  background:var(--card);box-shadow:0 6px 24px rgba(20,24,18,.14);
+  text-align:start;
+}
+.sk-pop-fire{display:inline-flex;flex:0 0 auto}
+.sk-pop-face{width:56px;height:56px;object-fit:contain;flex:0 0 auto;border-radius:50%;background:var(--gsoft)}
+.sk-pop-body{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
+.sk-pop-t{font-size:var(--fs-6);line-height:var(--lh-6);font-weight:600;color:var(--ink)}
+.sk-pop-s{font-size:var(--fs-4);line-height:var(--lh-4);color:var(--ink2)}
+.sk-pop-x{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  width:28px;height:28px;border-radius:50%;color:var(--muted);
+  border:1px solid var(--line);background:var(--card);
+}
+.sk-pop-x:hover{color:var(--ink);border-color:var(--gline)}
+@media (max-width:420px){
+  .sk-pop{gap:var(--s2);padding:12px}
+  .sk-pop-face{width:44px;height:44px}
+}

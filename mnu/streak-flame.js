@@ -22,9 +22,9 @@
   "use strict";
 
   /* the three bodies, outermost first. Every path is on the same 24 grid. */
-  var OUTER = "M12 1.9c2.9 3.9 6.9 6.7 6.9 11.3A6.9 6.9 0 0 1 12 20.1a6.9 6.9 0 0 1-6.9-6.9C5.1 8.6 9.1 5.8 12 1.9Z";
-  var INNER = "M12 6.1c1.9 2.6 4.3 4.4 4.3 7.2A4.3 4.3 0 0 1 12 17.6a4.3 4.3 0 0 1-4.3-4.3c0-2.8 2.4-4.6 4.3-7.2Z";
-  var CORE = "M12 10.6c1.2 1.6 2.6 2.8 2.6 4.5a2.6 2.6 0 0 1-5.2 0c0-1.7 1.4-2.9 2.6-4.5Z";
+  var OUTER = "M14.9 1.1c-1.3 4.1 2.6 6.2 4.1 10.1 1.2 3.2-.4 7.1-3.9 8.7-3.9 1.7-8.5-.9-9-4.9-.4-3.5 2.1-5.7 4.3-7.9 2.2-2.2 3.9-3.6 4.5-6Z";
+  var INNER = "M13.7 6.3c-.7 2.6 1.9 3.9 2.8 6.6.7 2.1-.4 4.5-2.7 5.5-2.5 1-5.4-.6-5.7-3.2-.3-2.2 1.3-3.7 2.8-5.2 1.5-1.5 2.4-2.3 2.8-3.7Z";
+  var CORE = "M12.7 12.2c-.4 1.2 1.4 2 1.6 3.6.2 1.6-1 2.6-2.3 2.4-1.3-.2-2-1.4-1.7-2.6.3-1.2 1.8-2 2.4-3.4Z";
 
   var CSS_ID = "sk-flame-css";
   /* the tones belong to the fire, so they live with it: deep body, a step lighter inside,
@@ -32,7 +32,7 @@
      colour for a flame. */
   var CSS =
     ".sk-fire{--fl-1:#2E4A3C;--fl-2:#4F7A63;--fl-core:#E9C77E;--fl-edge:#BFC9B4}" +
-    "html[data-theme=\"dark\"] .sk-fire{--fl-1:#4E7C63;--fl-2:#6FA184;--fl-core:#F1DA9E;--fl-edge:#3E4A3D}" +
+    "html[data-theme=\"dark\"] .sk-fire{--fl-1:#4E7C63;--fl-2:#6FA184;--fl-core:#F1DA9E;--fl-edge:#7E8F79}" +
     ".sk-fire-svg{display:block}" +
     ".sk-fire-svg .sk-fl-a{fill:var(--fl-1)}" +
     ".sk-fire-svg .sk-fl-b{fill:var(--fl-2)}" +

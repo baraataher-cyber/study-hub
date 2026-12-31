@@ -29,7 +29,7 @@
   var LATE_HOUR = 20;              /* from 8pm local the day is running out */
   var FUTURE = 1;                  /* days ahead of today that are still believed */
 
-  var S = { tz: "", days: {}, today: "", cur: 0, best: 0, ready: false, error: "" };
+  var S = { tz: "", days: {}, today: "", cur: 0, best: 0, ready: false, error: "", fromAccount: false };
 
   /* ---------- text ---------- */
   function ar() {
@@ -177,7 +177,9 @@
     var best = S.best > 0
       ? t("Best " + phrase(S.best), "أطول سلسلة " + phrase(S.best))
       : t("No best yet", "لسه مفيش أطول سلسلة");
-    var where = signedIn()
+    /* the line says where the days really are. Signed in is not enough: until the
+       account has actually handed over days, this device is still the only copy. */
+    var where = (signedIn() && S.fromAccount)
       ? t("Saved to your account", "محفوظ على حسابك")
       : t("Saved on this device", "محفوظ على الجهاز ده");
     return '<div class="sk-line" data-sk data-sk-state="' + st + '">' +
@@ -202,18 +204,75 @@
     } catch (e) {}
   }
 
+  /* ---------- the moment ----------
+     One small card at the bottom, never a full screen and never a backdrop: it fires
+     when a streak starts or when it passes the best ever, it closes itself, and the
+     page behind it stays usable the whole time. No motion in this build: the fire's
+     own motion comes from the flame file, and this card only holds it. */
+  var POP_KEY = "mnu.streak.popup.v1";
+  function popSeen(day) {
+    try { return localStorage.getItem(POP_KEY) === day; } catch (e) { return false; }
+  }
+  function popMark(day) {
+    try { localStorage.setItem(POP_KEY, day); } catch (e) {}
+  }
+  function face(kind) {
+    /* the mascot's own faces, named once here so a better set is a one-line change */
+    return kind === "best" ? "proud" : "wave";
+  }
+  function showPop(kind, n) {
+    var old = document.getElementById("skPop");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var d = document.createElement("div");
+    d.id = "skPop";
+    d.className = "sk-pop";
+    d.setAttribute("role", "status");
+    d.setAttribute("aria-live", "polite");
+    var title = kind === "best"
+      ? t("A new best streak", "أطول سلسلة جديدة")
+      : t("Your streak started", "السلسلة بدأت");
+    var line = kind === "best"
+      ? t("You are on " + phrase(n) + " now, more than ever before.", "إنت دلوقتي على " + phrase(n) + "، أكتر من أي وقت فات.")
+      : t("One day in. Come back tomorrow and it keeps going.", "أول يوم خلص. ارجع بكرة تكمّل.");
+    var flame = (window.MNU_STREAK_FLAME && window.MNU_STREAK_FLAME.render)
+      ? window.MNU_STREAK_FLAME.render("on", { size: 34 }) : "";
+    d.innerHTML = '<span class="sk-pop-fire">' + flame + "</span>" +
+      '<img class="sk-pop-face" src="faces/' + face(kind) + '.png?v=2" alt="" width="64" height="64" decoding="async">' +
+      '<span class="sk-pop-body"><b class="sk-pop-t">' + esc(title) + "</b>" +
+      '<span class="sk-pop-s">' + esc(line) + "</span></span>" +
+      '<button type="button" class="sk-pop-x" aria-label="' + esc(t("Close", "إغلاق")) + '">' +
+      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+    document.body.appendChild(d);
+    var t1 = setTimeout(close, 5200), t2 = setTimeout(close, 9000);
+    function close() {
+      clearTimeout(t1); clearTimeout(t2);
+      document.removeEventListener("keydown", onKey);
+      if (d.parentNode) d.parentNode.removeChild(d);
+    }
+    function onKey(e) { if (e.key === "Escape") close(); }
+    d.addEventListener("click", close);
+    document.addEventListener("keydown", onKey);
+  }
+
   /* ---------- a day is earned ---------- */
   /* kind is only ever a note for whoever reads this later: every one of them is work */
   function hit(kind) {
     if (!S.ready) load();
     derive();
     if (S.days[S.today]) return false;   /* already counted today: nothing to add */
+    var wasCur = S.cur, wasBest = S.best;
     S.days[S.today] = true;
     prune();
     save();
     derive();
     refresh();
     push();
+    /* the moment is worth one card: the first day, or a run that passed the best ever.
+       It is remembered per day, so a reload or a second tab cannot repeat it. */
+    if (!popSeen(S.today)) {
+      if (S.cur === 1 && wasCur === 0) { popMark(S.today); showPop("start", S.cur); }
+      else if (S.cur > wasBest) { popMark(S.today); showPop("best", S.cur); }
+    }
     return true;
   }
 
@@ -237,6 +296,7 @@
       if (!S.days[k]) { S.days[k] = true; added++; }
     });
     if (v.tz) S.tz = String(v.tz);
+    if (Object.keys(d).filter(function (k) { return valid(k) && d[k]; }).length) S.fromAccount = true;
     if (added) { prune(); save(); }
     derive();
     refresh();
