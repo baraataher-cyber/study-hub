@@ -2252,3 +2252,21 @@ body.is-home .home-xp{display:none}
   .btn,.btn-primary,.btn-sm{width:auto}
   .hero-exam .xe-cta,.ec-cta .btn,.continue .right .btn{flex:0 0 auto;width:auto;max-width:320px}
 }
+
+/* ---------- one box language on the home page ----------
+   a border means "this is its own thing". The sign-in line and the mock-exam
+   prompt are rows in the page, not surfaces, so they lose the frame and keep the
+   weight through their type instead. */
+.card.signin-row{border:0;background:transparent;padding:var(--s3) 0}
+.card.mock-mini{border:0;background:transparent;padding:var(--s3) 0;border-top:1px solid var(--line2);border-radius:0}
+html[data-theme="dark"] .card.mock-mini{border-top-color:var(--line2)}
+
+/* the phone bar's four controls are one square: same size, same radius, same gaps */
+@media (max-width:700px){
+  .topbar .signin-m,.topbar .icon-btn,.topbar .ask-btn{width:44px;min-width:44px;height:44px;min-height:44px;border-radius:12px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+  .topbar .signin-m .si-t{display:none}
+  /* the square keeps the person inside it: a label-less button still has to show
+     what it does, and its aria-label carries the words */
+  .topbar .signin-m .si-ico{display:inline-flex;align-items:center;justify-content:center}
+  .topbar .topbar-right{gap:8px}
+}

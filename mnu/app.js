@@ -1093,11 +1093,13 @@
         '<span class="chev">' + I.chev + "</span></button>";
     }).join("");
     var exams = '<button class="card subj-row exam-row" data-go="exams"><span class="sr-ico">' + I.cal + '</span><span class="sr-main"><b>' + (ar ? "جدول الامتحانات" : "Exam schedule") + "</b><i>" + (ar ? "العملي والنهائي" : "Practicals and finals") + '</i></span><span class="chev">' + I.chev + "</span></button>";
-    var subsBlock = block(ar ? "المواد" : "SUBJECTS", ar ? "كل مادة وملفاتها" : "Every subject and its files", subs, "calm");
+    /* the subjects and the schedule are one list, not two boxes: a row is a row,
+       and the page keeps its borders for the few things that are really separate */
+    var subsBlock = block(ar ? "المواد" : "SUBJECTS", ar ? "كل مادة وملفاتها" : "Every subject and its files", subs + exams, "calm");
     /* on its own page the title already says the word, so the block header would
        only repeat it: the rows go straight under the page title */
-    if (only === "subjects") return '<div class="list-surface home-sec">' + subs + "</div>";
-    return subsBlock + block(ar ? "الامتحانات" : "EXAMS", ar ? "الجدول" : "The schedule", exams, "determined");
+    if (only === "subjects") return '<div class="list-surface home-sec">' + subs + exams + "</div>";
+    return subsBlock;
   }
 
   /* The bottom bar's «المواد» used to point at the old landing page, which only
