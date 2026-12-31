@@ -236,6 +236,26 @@ html[data-theme="dark"] .btn-primary{color:#12201A}
 .fact b{font-size:12px;font-weight:500}
 /* web practical */
 .model-card{padding:var(--s4);display:flex;flex-direction:column;gap:var(--s2);text-align:start}
+/* the card is a container now: the model opens from its own button, and the done
+   control is a second button beside it rather than a click on the whole card */
+.model-card{padding:0;gap:0;overflow:hidden}
+.model-card .mc-open{display:flex;flex-direction:column;gap:var(--s2);width:100%;padding:var(--s4);text-align:start}
+.model-card .mc-done{
+  margin:0 var(--s4) var(--s4);padding:6px 10px;border:1px solid var(--line);border-radius:999px;
+  font-size:11.5px;line-height:16px;color:var(--ink2);background:var(--card);align-self:flex-start;
+}
+.model-card .mc-done:hover{border-color:var(--green);color:var(--ink)}
+.model-card .mc-done.on{background:var(--gsoft);border-color:var(--green);color:var(--green)}
+.model-card.is-done{border-color:var(--green)}
+
+/* progress as a line, the same shape the level uses, instead of a ring */
+.hero-prog{margin-inline-start:auto;min-width:180px;display:flex;flex-direction:column;gap:6px}
+.hero-prog .hp-row{display:flex;align-items:baseline;gap:6px}
+.hero-prog .hp-row b{font-size:20px;line-height:24px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.hero-prog .hp-row span{font-size:12px;line-height:16px;color:var(--ink2)}
+.hero-prog .hp-bar{display:block;height:6px;border-radius:999px;background:var(--card2);overflow:hidden}
+.hero-prog .hp-bar i{display:block;height:100%;border-radius:999px;background:var(--green)}
+.hero-prog .hp-cap{font-size:11px;line-height:14px;color:var(--faint)}
 .model-card .n{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
 .model-card h3{font-size:16px;font-weight:500}
 .model-card .m{font-size:11px;color:var(--muted)}

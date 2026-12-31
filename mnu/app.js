@@ -1230,20 +1230,30 @@
     var ar = L() === "ar", done = modelsDone();
     var cards = ["m8", "m9"].map(function (k, i) {
       var m = D.models[k];
-      return '<button class="card model-card" data-go="models" data-model="' + k + '">' +
+      var fin = st.done[k] && st.done[k].every(Boolean);
+      return '<div class="card model-card' + (fin ? " is-done" : "") + '">' +
+        '<button type="button" class="mc-open" data-go="models" data-model="' + k + '">' +
         '<div class="mc-top"><span class="n">' + pad(i + 1) + '</span><span class="chip">' + m.tool + "</span></div>" +
         "<h3>" + T(m.name) + "</h3>" +
         '<p class="m">' + T(m.desc) + "</p>" +
-        '<div class="mc-foot"><span class="tag-n">MODEL ' + m.n + '</span><span class="go">' + (ar ? "افتح الموديل" : "Open model") + " " + I.chev + "</span></div></button>";
+        '<div class="mc-foot"><span class="tag-n">' + (ar ? "موديل " : "MODEL ") + m.n + '</span><span class="go">' + (ar ? "افتح الموديل" : "Open model") + " " + I.chev + "</span></div></button>" +
+        /* the hub marks a lecture and a file done; a model had no such control, so a
+           student could finish one and leave the page saying he had not */
+        '<button type="button" class="mc-done' + (fin ? " on" : "") + '" data-done-model="' + k + '">' +
+          (fin ? (ar ? "خلصت ✓" : "Done ✓") : (ar ? "علّم خلصت" : "Mark done")) + "</button></div>";
     }).join("");
     return '<h1 class="h">' + (ar ? "خطوة هادية كل مرة." : "One calm step at a time.") + "</h1>" +
       '<p class="sub">' + (ar ? "مراجعة عملي برمجة الويب · جامعة المنيا الوطنية" : "Web Programming practical review · Minya National University") + "</p>" +
-      '<div class="card hero" style="margin-top:var(--s5)"><div style="flex:1"><div class="hero-top"><span class="hero-eyebrow">' + (ar ? "موديلات د. أسماء" : "Dr. Asmaa's exam models") + '</span><span class="hero-idx">WEB / 01</span></div>' +
+      '<div class="card hero" style="margin-top:var(--s5)"><div style="flex:1"><div class="hero-top"><span class="hero-eyebrow">' + (ar ? "موديلات د. أسماء" : "Dr. Asmaa's exam models") + '</span><span class="hero-idx">' + (ar ? "ويب · 01" : "WEB / 01") + '</span></div>' +
       '<h2>' + (ar ? "افهم الفكرة.<br>اكتب الكود." : "Understand the idea.<br>Write the code.") + "</h2>" +
       '<p>' + (ar ? "محلول خطوة بخطوة، ومعاك مساحة تجرب فيها بنفسك." : "Solved step by step, with room to try it yourself.") + "</p>" +
       '<div><button class="btn btn-primary" data-go="models">' + (ar ? "كمّل الدراسة" : "Continue studying") + " " + I.arrow + "</button></div>" +
       '<div class="hero-note">' + (ar ? "كمّل من حيث وقفت · موديلات الامتحان" : "Pick up where you left off · Exam models") + "</div></div>" +
-      '<div class="hero-ring"><div class="ring" style="--p:' + done / 2 * 100 + '"><div>' + done + "/2</div></div><div class=\"ring-cap\">" + (ar ? "موديلات مكتملة" : "models completed") + '</div><div class=\"ring-cap2\">' + (ar ? "تقدّمك" : "Your progress") + "</div></div></div>" +
+      /* the rest of the hub shows progress as a line with a number, not a ring: the
+         same shape here means the same thing everywhere */
+      '<div class="hero-prog"><div class="hp-row"><b>' + done + "/2</b><span>" + (ar ? "موديلات مكتملة" : "models completed") + '</span></div>' +
+      '<span class="hp-bar"><i style="width:' + (done / 2 * 100) + '%"></i></span>' +
+      '<span class="hp-cap">' + (ar ? "تقدّمك" : "Your progress") + "</span></div></div>" +
       '<div class="section-head"><h2>01 — ' + (ar ? "خطة دراستك" : "YOUR STUDY PLAN") + '</h2></div>' +
       '<div class="row" style="margin-bottom:var(--s3)"><b style="font-size:13px;font-weight:500">' + (ar ? "موديلات د. أسماء" : "Dr. Asmaa's exam models") + '</b><span class="right linkish">' + (ar ? "كل الموديلات" : "All models") + " " + I.chev + "</span></div>" +
       '<div class="grid-2">' + cards + "</div>" +
@@ -3166,6 +3176,18 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
   }
 
   /* ---------- accounts: progress that follows the student ---------- */
+  /* one click marks a whole model done, and a second click takes it back */
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest("[data-done-model]") : null;
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var k = b.getAttribute("data-done-model");
+    if (!st.done[k]) return;
+    var fin = st.done[k].every(Boolean);
+    st.done[k] = fin ? [false, false, false] : [true, true, true];
+    save(); render();
+    if (!fin && window.MNU_STREAK_HIT) { try { window.MNU_STREAK_HIT("model"); } catch (e2) {} }
+  }, true);
   window.MNU_RENDER_TOPBAR = renderTopbar;
   window.MNU_PROGRESS_SNAPSHOT = function () { return progressSnapshot(); };
   /* the account took these values: they are no longer this device's to push */
