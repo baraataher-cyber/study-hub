@@ -505,7 +505,11 @@
     var rows = signed && !S.waiting && !(S.loading && !S.board) ? boardRows() : "";
     var body = !signed
       ? '<div class="card xp-empty">' + esc(t("Sign in to see the board and start collecting XP.", "\u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644\u0643 \u0639\u0634\u0627\u0646 \u062a\u0634\u0648\u0641 \u0627\u0644\u0644\u0648\u062d\u0629 \u0648\u062a\u0628\u062f\u0623 \u062a\u062c\u0645\u0639 \u0646\u0642\u0627\u0637.")) +
-          '<button type="button" class="btn btn-primary btn-sm xp-signin" onclick="if(window.MNUAUTH)window.MNUAUTH.open()">' + esc(t("Sign in", "\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644")) + "</button></div>"
+          '<button type="button" class="btn btn-primary btn-sm xp-signin" onclick="if(window.MNUAUTH)window.MNUAUTH.open()">' + esc(t("Sign in", "\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644")) + "</button>" +
+          /* a guest sees a heading and a button and then nothing: one line says what is
+             behind the button, so the empty page is a promise instead of a dead end */
+          '<p class="xp-empty-say">' + esc(t("Behind it: your level and XP, the class board, and your study streak, kept with your account and following you to any device.",
+            "\u062c\u0648\u0651\u0647: \u0627\u0644\u0645\u0633\u062a\u0648\u0649 \u0648\u0627\u0644\u0646\u0642\u0627\u0637\u060c \u0648\u0644\u0648\u062d\u0629 \u0627\u0644\u062f\u0641\u0639\u0629\u060c \u0648\u0633\u0644\u0633\u0644\u0629 \u0645\u0630\u0627\u0643\u0631\u062a\u0643 \u2014 \u0645\u062d\u0641\u0648\u0638\u064a\u0646 \u0639\u0644\u0649 \u062d\u0633\u0627\u0628\u0643 \u0648\u0628\u064a\u0645\u0634\u0648\u0627 \u0645\u0639\u0627\u0643 \u0639\u0644\u0649 \u0623\u064a \u062c\u0647\u0627\u0632.")) + "</p></div>"
       : (S.waiting
         ? '<div class="card xp-empty xp-pending">' + esc(t("Your account is waiting for approval. What you study on this device is kept, and it moves to your account as soon as it is approved.", "\u062d\u0633\u0627\u0628\u0643 \u0645\u0633\u062a\u0646\u064a \u0645\u0648\u0627\u0641\u0642\u0629. \u0627\u0644\u0644\u064a \u0628\u062a\u0630\u0627\u0643\u0631\u0647 \u0639\u0644\u0649 \u0627\u0644\u062c\u0647\u0627\u0632 \u062f\u0647 \u0645\u062d\u0641\u0648\u0638\u060c \u0648\u0647\u064a\u062a\u0631\u0641\u0639 \u0639\u0644\u0649 \u062d\u0633\u0627\u0628\u0643 \u0623\u0648\u0644 \u0645\u0627 \u064a\u062a\u0648\u0627\u0641\u0642 \u0639\u0644\u064a\u0647.")) + "</div>"
         : S.loading && !S.board
