@@ -33,7 +33,7 @@
   if (!st.marksDirty || typeof st.marksDirty !== "object") st.marksDirty = {};
   if (!Array.isArray(st.chat)) st.chat = [];
   function save() { try { localStorage.setItem(LS, JSON.stringify({ theme: st.theme, lang: st.lang, concept: st.concept, model: st.model, step: st.step, tab: st.tab, tabChosen: st.tabChosen, done: st.done, lab: st.lab, marks: st.marks, marksDirty: st.marksDirty, lastMark: st.lastMark, chatOpen: st.chatOpen, chat: st.chat, labLang: st.labLang, labPick: st.labPick, labCodes: st.labCodes, lastSubject: st.lastSubject, chatSeen: st.chatSeen, planOpen: st.planOpen, route: st.route, wk: st.wk, wkDay: st.wkDay, welcomeSeen: st.welcomeSeen })); } catch (e) {}  if (window.MNUAUTH && window.MNUAUTH.queueSave) { try { window.MNUAUTH.queueSave(progressSnapshot()); } catch (e2) {} }  if (window.MNU_XP_TOUCH) { try { window.MNU_XP_TOUCH(); } catch (e3) {} } }
-  function progressSnapshot() { return { marks: st.marks || {}, marksDirty: st.marksDirty || {}, done: st.done || {}, labCodes: st.labCodes || {}, labLang: st.labLang || "", lastSubject: st.lastSubject || "" }; }
+  function progressSnapshot() { return { streak: (window.MNU_STREAK_DAYS ? (window.MNU_STREAK_DAYS() || null) : null), marks: st.marks || {}, marksDirty: st.marksDirty || {}, done: st.done || {}, labCodes: st.labCodes || {}, labLang: st.labLang || "", lastSubject: st.lastSubject || "" }; }
 
   var L = function () { return st.lang; };
   var T = function (p) { return p && (p[st.lang] != null ? p[st.lang] : p.en); };
@@ -345,7 +345,7 @@
   }
   /* a removed mark is stored as false, never as a missing key, so a merge write can
      only ever set one key and can never empty the map */
-  function setMark(key, on) { st.marks[key] = !!on; st.marksDirty[key] = true; }
+  function setMark(key, on) { st.marks[key] = !!on; st.marksDirty[key] = true; if (on && window.MNU_STREAK_HIT) { try { window.MNU_STREAK_HIT("tick"); } catch (e) {} } }
   function totalOf(s) { var n = counts(s); return n.l + n.sec; }
   function doneOf(s) {
     var c = contentOf(s), d = 0;
@@ -1200,6 +1200,7 @@
        into a subject. Everything else waits below it. */
     return '<h1 class="h">' + waveOnce() + esc(T(g)) + "</h1>" +
       '<p class="home-lede">' + (ar ? "جاهز تكمّل مذاكرتك؟" : "Ready to keep going?") + "</p>" +
+      safe(function () { return window.MNU_STREAK_HOME ? window.MNU_STREAK_HOME() : ""; }, "") +
       (function () {
         var m = visitMoment();
         if (m) setHubLine(m, "days");
@@ -3119,6 +3120,7 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
     var next = document.getElementById("nextStep");
     if (next) next.onclick = function () {
       st.done[st.model][st.step] = true;
+      if (window.MNU_STREAK_HIT) { try { window.MNU_STREAK_HIT("step"); } catch (e) {} }
       if (st.step < D.models[st.model].steps.length - 1) st.step++;
       save(); render(); renderSidebar();
     };
@@ -3168,6 +3170,8 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
   };
   window.MNU_APPLY_PROGRESS = function (p, replace) {
     if (!p) return;
+    /* the streak days the account holds: added to this device's, never taken away */
+    if (window.MNU_STREAK_APPLY) { try { window.MNU_STREAK_APPLY(p.streak); } catch (e) {} }
     if (replace) {
       st.marks = {}; st.marksDirty = {};
       st.labCodes = {};

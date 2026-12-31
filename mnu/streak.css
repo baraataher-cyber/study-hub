@@ -1,0 +1,33 @@
+/* دافور — the study streak. Its own file so the shared stylesheets are not touched.
+   Everything here takes its colours from the tokens, so both themes are covered by
+   construction: nothing in this file names a fixed colour. */
+.sk-block{margin:var(--s3) 0 0}
+
+.sk-line{
+  display:flex;align-items:center;gap:var(--s3);
+  padding:var(--s2) var(--s3);min-height:56px;
+  border:1px solid var(--line);border-radius:var(--r);background:var(--card);
+  box-shadow:var(--shadow);
+}
+.sk-fire{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.sk-fire-svg{display:block}
+
+.sk-count{display:inline-flex;align-items:baseline;gap:6px;flex:0 0 auto;min-width:0}
+.sk-n{font-size:var(--fs-10);line-height:var(--lh-10);font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.sk-u{font-size:var(--fs-5);line-height:var(--lh-5);font-weight:500;color:var(--ink2)}
+
+.sk-meta{display:flex;flex-direction:column;gap:2px;margin-inline-start:auto;text-align:end;min-width:0}
+.sk-best{font-size:var(--fs-4);line-height:var(--lh-4);color:var(--ink2)}
+.sk-where{font-size:var(--fs-3);line-height:var(--lh-3);color:var(--faint)}
+
+.sk-hint{margin:var(--s2) 2px 0;font-size:var(--fs-5);line-height:var(--lh-5);color:var(--tan)}
+
+/* the zero state is a line that says nothing has started yet, not a broken counter */
+.sk-line[data-sk-state="off"] .sk-n,
+.sk-line[data-sk-state="off"] .sk-u{color:var(--muted)}
+
+@media (max-width:560px){
+  .sk-line{gap:var(--s2);padding:var(--s2) 12px;min-height:52px}
+  .sk-best{font-size:var(--fs-3);line-height:var(--lh-3)}
+  .sk-where{font-size:var(--fs-2);line-height:var(--lh-2)}
+}

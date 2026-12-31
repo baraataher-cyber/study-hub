@@ -131,6 +131,7 @@
         var s = state(), it = ITEMS[s.i];
         if (s.ans[it.id] !== undefined) return;
         s.ans[it.id] = +btn.getAttribute("data-opt");
+        if (window.MNU_STREAK_HIT) { try { window.MNU_STREAK_HIT("quiz"); } catch (e) {} }
         save(s);
         rerender();
       };
