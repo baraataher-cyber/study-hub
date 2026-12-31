@@ -287,6 +287,31 @@ button .ar,.btn .ar{display:block!important}
 /* the way back is chrome: it says the subject once, in Arabic */
 .hub .en{display:none!important}
 .hub .ar{display:inline!important}
+
+/* at 390 the HUD was three things fighting over one row: the title wrapped to
+   two lines and «ورقة الإجابة» to three. The title takes its own line, the
+   timer and the answer-sheet control share the next, and the timer stays the
+   biggest thing in the row. */
+@media(max-width:560px){
+  .hud-in{flex-wrap:wrap;row-gap:8px;padding:8px 10px}
+  .hud .who{flex:1 1 100%}
+  .hud .timer{margin-inline-end:auto}
+  .sheetbtn{white-space:nowrap}
+}
+/* the topic label is English and nowrap inside a right-to-left row. When the
+   Arabic question line carries a long formula it cannot give way, so the label
+   was pushed off the phone: the row wraps instead and the label keeps its own
+   line and its own full text. */
+.qh,.rev-h{flex-wrap:wrap}
+.qmeta{flex:0 0 auto;margin-inline-start:auto;max-width:100%}
+/* the two format boxes now say it in Arabic, so they take the Arabic
+   direction: the parts of the line read right to left, and the Arabic label
+   loses the Latin letter-spacing that pulled its letters apart. */
+.fmt .box{direction:rtl;text-align:start}
+.fmt .box .k{letter-spacing:0;text-transform:none}
+/* the sum stays a Latin run inside the Arabic box, or × and = go neutral and
+   print it backwards as 24 = 12 × 2 */
+.fmt .box .v{direction:ltr;text-align:right}
 </style>
 </head>
 <body>
@@ -330,12 +355,12 @@ button .ar,.btn .ar{display:block!important}
         <div class="box">
           <div class="k">الجزء الأول · مقالي</div>
           <div class="v">2 &times; 12 = 24</div>
-          <div class="d">40% of the exam · 30 minutes · answers written with her definitions and laws</div>
+          <div class="d">40% من الامتحان · 30 دقيقة · الإجابات بتتكتب بتعريفاتها وقوانينها</div>
         </div>
         <div class="box">
           <div class="k">الجزء التاني · اختيار من متعدد</div>
           <div class="v">40 &times; 0.9 = 36</div>
-          <div class="d">60% of the exam · 90 minutes · bubble sheet · instant marking</div>
+          <div class="d">60% من الامتحان · 90 دقيقة · ورقة بابل · تصحيح فوري</div>
         </div>
       </div>
       <div class="bar" aria-hidden="true"><i class="m"></i><i class="e"></i></div>
@@ -362,7 +387,7 @@ button .ar,.btn .ar{display:block!important}
       <div class="hud-in">
         <div class="who">
           <b id="hudTitle">الجزء الأول · مقالي</b>
-          <span id="hudSub">2 questions · 24 marks · 30 minutes</span>
+          <span id="hudSub">سؤالين · 24 درجة · 30 دقيقة</span>
         </div>
         <div class="timer" id="timer"><small id="timerLbl">فاضل</small><span id="timerVal">30:00</span></div>
         <button class="btn btn-sm sheetbtn" id="sheetOpen" type="button">ورقة الإجابة <span id="sheetCount">0/40</span></button>
@@ -656,7 +681,7 @@ function startTimer(endMs) {
     if (left <= 0) {
       clearInterval(tick);
       if (S.stage === 'p2') submit(true);
-      else { $('#timerLbl').textContent = 'خلص'; $('#hudSub').textContent = 'Essay time is over. Compare with the model answers, then start Part 2.'; }
+      else { $('#timerLbl').textContent = 'خلص'; $('#hudSub').textContent = 'وقت المقالي خلص. قارن بإجابات النموذج وبعدين ابدأ الجزء التاني.'; }
     }
   };
   paint(); tick = setInterval(paint, 500);
@@ -673,14 +698,14 @@ function showStage(st) {
   if (st === 'p1') {
     if (!S.p1End) { S.p1End = Date.now() + P1 * 1000; save(); }
     $('#hudTitle').textContent = 'الجزء الأول · مقالي';
-    $('#hudSub').textContent = '2 questions · 24 marks · 30 minutes';
+    $('#hudSub').textContent = 'سؤالين · 24 درجة · 30 دقيقة';
     $('#timerLbl').textContent = 'فاضل';
     startTimer(S.p1End);
   }
   if (st === 'p2') {
     if (!S.p2End) { S.p2End = Date.now() + P2 * 1000; save(); }
     $('#hudTitle').textContent = 'الجزء التاني · اختيار من متعدد';
-    $('#hudSub').textContent = '40 questions · 0.9 each · 36 marks · 90 minutes';
+    $('#hudSub').textContent = '40 سؤال · 0.9 لكل سؤال · 36 درجة · 90 دقيقة';
     $('#timerLbl').textContent = 'فاضل';
     startTimer(S.p2End);
   }
