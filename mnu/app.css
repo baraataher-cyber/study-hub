@@ -753,10 +753,10 @@ html[data-theme="dark"] .who-mine{color:#10201A;background:var(--green2,#A5CFB4)
   .topbar .signin-m{display:inline-flex;align-items:center;justify-content:center;width:44px;min-width:44px;height:44px;padding:0}
   .topbar .signin-m .si-t{display:none}
   .topbar .signin-m .si-ico{display:inline-flex}
-  /* at 320 and 340 the row cannot hold four controls beside the wordmark. The
-     mode switch is the one that also lives in the drawer, so it is the one that
-     goes; the language, the assistant and the sign-in have no other way in. */
-  .topbar .theme-m{display:none}
+  /* the mode switch stays in the bar at every width: it is the only one-tap way
+     to change the theme. The row makes room instead — tighter gaps and a smaller
+     wordmark, so nothing wraps and nothing lands on the logo. */
+  .topbar .topbar-right{gap:4px}
   .sidebar .brand{margin-inline-end:var(--s2)}
   .topbar .lang-btn span{display:none}
   .topbar .lang-btn{padding:0 var(--s2)}
@@ -2265,3 +2265,9 @@ html[data-theme="dark"] .card.mock-mini{border-top-color:var(--line2)}
 .lang-mark{font-family:"Alexandria","Segoe UI",Tahoma,Arial,sans-serif;font-weight:700;font-size:16px;line-height:1;
   letter-spacing:0;display:inline-block;min-width:1.2em;text-align:center;text-transform:none}
 .icon-btn .lang-mark{font-size:17px}
+
+/* only the narrowest phones have to give the wordmark some of its width back:
+   below 330 the four controls and the full mark do not fit on one row */
+@media (max-width:329px){
+  .topbar .brand-wm,.sidebar .brand-wm{max-width:48px;min-width:30px;flex:0 0 auto;height:auto}
+}
