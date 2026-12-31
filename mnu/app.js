@@ -1474,7 +1474,9 @@
           var bits = [];
           function unit(n, kind) {
             var w = countWord(n, kind, ar);
-            if (ar && n === 1) return "<span>" + w + "</span>";
+            /* one day and two days are words in Arabic, not numbers in front of a word:
+               «2 يومين» is not how a count is said */
+            if (ar && (n === 1 || n === 2)) return "<span>" + w + "</span>";
             /* the next exam's first number counts up once, so the reader sees it change */
             var id = (next && !bits.length && !nxCounted) ? ' id="nxCount"' : "";
             return "<b" + id + ">" + digits(n) + "</b><span>" + w + "</span>";
