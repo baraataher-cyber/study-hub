@@ -328,12 +328,12 @@ button .ar,.btn .ar{display:block!important}
     <div class="card" style="margin-top:24px">
       <div class="fmt">
         <div class="box">
-          <div class="k">Part 1 · Essay</div>
+          <div class="k">الجزء الأول · مقالي</div>
           <div class="v">2 &times; 12 = 24</div>
           <div class="d">40% of the exam · 30 minutes · answers written with her definitions and laws</div>
         </div>
         <div class="box">
-          <div class="k">Part 2 · MCQ</div>
+          <div class="k">الجزء التاني · اختيار من متعدد</div>
           <div class="v">40 &times; 0.9 = 36</div>
           <div class="d">60% of the exam · 90 minutes · bubble sheet · instant marking</div>
         </div>
@@ -361,10 +361,10 @@ button .ar,.btn .ar{display:block!important}
     <div class="hud">
       <div class="hud-in">
         <div class="who">
-          <b id="hudTitle">Part 1 · Essay</b>
+          <b id="hudTitle">الجزء الأول · مقالي</b>
           <span id="hudSub">2 questions · 24 marks · 30 minutes</span>
         </div>
-        <div class="timer" id="timer"><small id="timerLbl">Left</small><span id="timerVal">30:00</span></div>
+        <div class="timer" id="timer"><small id="timerLbl">فاضل</small><span id="timerVal">30:00</span></div>
         <button class="btn btn-sm sheetbtn" id="sheetOpen" type="button">ورقة الإجابة <span id="sheetCount">0/40</span></button>
       </div>
     </div>
@@ -639,7 +639,7 @@ function startTimer(endMs) {
     if (left <= 0) {
       clearInterval(tick);
       if (S.stage === 'p2') submit(true);
-      else { $('#timerLbl').textContent = 'Time'; $('#hudSub').textContent = 'Essay time is over. Compare with the model answers, then start Part 2.'; }
+      else { $('#timerLbl').textContent = 'خلص'; $('#hudSub').textContent = 'Essay time is over. Compare with the model answers, then start Part 2.'; }
     }
   };
   paint(); tick = setInterval(paint, 500);
@@ -655,16 +655,16 @@ function showStage(st) {
   $('#results').classList.toggle('hide', st !== 'done');
   if (st === 'p1') {
     if (!S.p1End) { S.p1End = Date.now() + P1 * 1000; save(); }
-    $('#hudTitle').textContent = 'Part 1 · Essay';
+    $('#hudTitle').textContent = 'الجزء الأول · مقالي';
     $('#hudSub').textContent = '2 questions · 24 marks · 30 minutes';
-    $('#timerLbl').textContent = 'Left';
+    $('#timerLbl').textContent = 'فاضل';
     startTimer(S.p1End);
   }
   if (st === 'p2') {
     if (!S.p2End) { S.p2End = Date.now() + P2 * 1000; save(); }
-    $('#hudTitle').textContent = 'Part 2 · MCQ';
+    $('#hudTitle').textContent = 'الجزء التاني · اختيار من متعدد';
     $('#hudSub').textContent = '40 questions · 0.9 each · 36 marks · 90 minutes';
-    $('#timerLbl').textContent = 'Left';
+    $('#timerLbl').textContent = 'فاضل';
     startTimer(S.p2End);
   }
   if (st === 'brief' || st === 'done') { clearInterval(tick); }
