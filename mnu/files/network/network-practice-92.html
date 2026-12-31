@@ -54,17 +54,19 @@ h1 .enx{display:block;direction:ltr;text-align:left;font-size:15px;font-weight:4
 .fb.on{display:block}
 .fb.ok{background:var(--okbg);border:1px solid var(--green2)}
 .fb.no{background:var(--warnbg);border:1px solid var(--bad)}
-.fb b{display:block;margin-bottom:4px}
+.fb b{display:block;margin-bottom:4px;color:#E9EDE3!important}
 .fb .why{color:var(--card2);font-size:13.5px}
 .fb .why .arx{display:block;direction:rtl;text-align:right}
 .fb .why .enx{display:block;direction:ltr;text-align:left;margin-top:6px}
-.fb .why .lbl{color:var(--card2);font-size:12px}
+.fb .why .lbl{color:#E9EDE3!important;font-size:12px}
+.fb .al{font-size:13px;margin-bottom:6px;color:#E9EDE3}
+.fb .al strong{color:#E9EDE3!important}
 /* dark theme: --green2 is a pale green, so a filled card would be a light slab.
    Keep the feedback dark and give it the light ink, like the light theme. */
 html[data-theme="dark"] .fb.ok{background:#22362C;border-color:#3A5245}
 html[data-theme="dark"] .fb.no{background:#31231F;border-color:#5C3A34}
 html[data-theme="dark"] .fb .why{color:#E9EDE3}
-html[data-theme="dark"] .fb .why .lbl{color:#C9D6C6}
+html[data-theme="dark"] .fb .why .lbl{color:#C9D6C6!important}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
 .btn{font:inherit;font-size:14px;border-radius:11px;padding:10px 16px;border:1px solid var(--ink2);background:#41544A;color:#EDE8DE;cursor:pointer}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--ink2);font-weight:700}
@@ -75,9 +77,9 @@ html[data-theme="dark"] .fb .why .lbl{color:#C9D6C6}
 .result .big span{font-size:15px;color:var(--dim);font-weight:500}
 .wronglist{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
 .wronglist li{background:#41544A;color:#EDE8DE;border:1px solid var(--ink2);border-radius:10px;padding:10px 12px;font-size:13.5px}
-.wronglist .qt{direction:ltr;text-align:left;color:var(--card2)}
-.wronglist .ans{color:var(--ok);font-size:12.5px;margin-top:4px;direction:ltr;text-align:left}
-.wronglist .rs{color:var(--dim);font-size:12.5px;margin-top:4px}
+.wronglist .qt{direction:ltr;text-align:left;color:#E9EDE3}
+.wronglist .ans{color:#D6EBDC;font-size:12.5px;margin-top:4px;direction:ltr;text-align:left}
+.wronglist .rs{color:#E9EDE3;font-size:12.5px;margin-top:4px}
 .wronglist .rs .arx{display:block;direction:rtl;text-align:right}
 .wronglist .rs .enx{display:block;direction:ltr;text-align:left;margin-top:3px}
 .hide{display:none!important}
@@ -243,7 +245,7 @@ function drawQ() {
     const ok = chosen === q.a;
     const rightText = s.part === 'tf' ? q.opts[q.a] : 'ABCD'[q.a] + ') ' + q.opts[q.a];
     h += '<div class="fb on ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? '✓ ' + esc(t('correct')) : '✗ ' + esc(t('wrong'))) + '</b>' +
-      (ok ? '' : '<div style="font-size:13px;margin-bottom:6px">' + esc(t('right')) + ': <strong>' + esc(rightText) + '</strong></div>') +
+      (ok ? '' : '<div class="al">' + esc(t('right')) + ': <strong>' + esc(rightText) + '</strong></div>') +
       '<div class="why"><span class="lbl">' + esc(t('why')) + '</span>' +
       '<span class="arx">' + esc(q.ar) + '</span><span class="enx">' + esc(q.en) + '</span></div></div>';
   }
