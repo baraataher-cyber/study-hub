@@ -1243,11 +1243,11 @@ html[data-theme="dark"] .card.prog,html[data-theme="dark"] .card.subj-tip{backgr
 html[dir="ltr"] .out .out-note{direction:ltr;text-align:left}
 
 /* lecture and section rows: one line of text, quiet file links, the tick at the end */
-.list-surface > .lec-row{display:flex;align-items:center;gap:var(--s2);padding:10px var(--s4);flex-wrap:nowrap;text-align:start;width:100%}
+.list-surface > .lec-row{display:flex;align-items:center;gap:var(--s2);padding:10px var(--s4);flex-wrap:wrap;text-align:start;width:100%}
 .lec-row .lr-k{font-size:11px;color:var(--muted);flex:0 0 auto}
 .lec-row .lr-t{flex:1 1 140px;min-width:0;font-size:14px;font-weight:500;line-height:1.5}
 .lec-row .lr-links{display:flex;align-items:center;gap:var(--s3);flex:0 0 auto}
-.lec-row .lr-none{font-size:11px;color:var(--faint);white-space:nowrap}
+.lec-row .lr-none{font-size:11px;color:var(--faint)}
 @media (max-width:520px){.list-surface > .lec-row{padding:10px var(--s3)}}
 
 /* the subject header actions read as links, not as buttons wearing a card */
