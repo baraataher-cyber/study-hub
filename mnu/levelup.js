@@ -180,6 +180,10 @@
     return close;
   }
 
+  /* the card is the real level-up moment. app.js also defines MNU_LEVELUP (it writes the
+     line in the hub header); it loads after this file, so the export here is overwritten.
+     app.js calls this name, so the card reaches the screen and the line keeps working. */
   window.MNU_LEVELUP = show;
+  window.MNU_LEVELUP_CARD = show;
   window.MNU_LEVELUP_CLOSE = function () { if (cleanup) cleanup(); };
 })();

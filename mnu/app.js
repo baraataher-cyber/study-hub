@@ -1158,7 +1158,11 @@
       if (tries > 6) clearInterval(keep);
     }, 400);
   }
-  window.MNU_LEVELUP = function (lvl) {
+  /* the hub header line. levelup.js draws the card, and it loads before this file, so its own
+     window.MNU_LEVELUP is replaced by this one. The card is called by name here, so a level-up
+     shows the card and still leaves the line in the header. */
+  window.MNU_LEVELUP = function (lvl, opts) {
+    if (window.MNU_LEVELUP_CARD) { try { window.MNU_LEVELUP_CARD(lvl, opts); } catch (e) {} }
     setHubLine(L() === "ar"
       ? "\u0648\u0635\u0644\u062a \u0644\u0644\u0645\u0633\u062a\u0648\u0649 " + lvl + ". \u0627\u0644\u0645\u0633\u062a\u0648\u0649 \u0627\u0644\u062c\u0627\u064a \u0645\u062d\u062a\u0627\u062c \u0646\u0642\u0627\u0637 \u0623\u0643\u062a\u0631."
       : "You reached level " + lvl + ". The next one takes more points.", "level");
