@@ -37,6 +37,13 @@
     ".sk-fire-svg .sk-fl-a{fill:var(--fl-1)}" +
     ".sk-fire-svg .sk-fl-b{fill:var(--fl-2)}" +
     ".sk-fire-svg .sk-fl-core{fill:var(--fl-core)}" +
+    /* a hundred days is gold, taken from the site's own tan: the fire keeps its shape
+       and its motion and changes only its three tones */
+    ".sk-fire{--fl-g1:#8A5C27;--fl-g2:#B98A5A;--fl-gc:#F0D79B}" +
+    "html[data-theme=\"dark\"] .sk-fire{--fl-g1:#B98A5A;--fl-g2:#D9A96B;--fl-gc:#FBF0C9}" +
+    ".sk-fire-svg[data-sk-tier=\"100\"] .sk-fl-a{fill:var(--fl-g1)}" +
+    ".sk-fire-svg[data-sk-tier=\"100\"] .sk-fl-b{fill:var(--fl-g2)}" +
+    ".sk-fire-svg[data-sk-tier=\"100\"] .sk-fl-core{fill:var(--fl-gc)}" +
     ".sk-fire-svg[data-sk-state=\"risk\"] .sk-fl-a,.sk-fire-svg[data-sk-state=\"risk\"] .sk-fl-b{opacity:.5}" +
     ".sk-fire-svg[data-sk-state=\"risk\"] .sk-fl-core{opacity:.55}" +
     ".sk-fire-svg[data-sk-state=\"off\"] .sk-fl-out{fill:none;stroke:var(--fl-edge);stroke-width:1.5;stroke-linejoin:round}" +
@@ -79,7 +86,7 @@
   }
 
   window.MNU_STREAK_FLAME = {
-    version: 3,
+    version: 4,
     states: ["on", "risk", "off"],
 
     /* render(state, opts) -> inline SVG markup.
@@ -105,7 +112,9 @@
           "</g></g>";
       }
       var ignite = opts.ignite ? ' data-sk-ignite="1"' : "";
-      return '<svg class="' + cls + '" data-sk-state="' + s + '"' + ignite + ' width="' + size + '" height="' + size +
+      /* a hundred days and up wears the gold; nothing else about the fire changes */
+      var tier = (+opts.tier >= 100) ? ' data-sk-tier="100"' : "";
+      return '<svg class="' + cls + '" data-sk-state="' + s + '"' + ignite + tier + ' width="' + size + '" height="' + size +
         '" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">' + inner + "</svg>";
     }
     ,
