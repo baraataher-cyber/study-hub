@@ -97,7 +97,8 @@ h1.h{font-size:clamp(1.3rem,1vw + 1rem,1.7rem);margin:4px 0 0;line-height:1.35}
 .btn{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 16px;min-height:48px;font-weight:700}
 .btn:hover{border-color:var(--accent)}
 .btn.pri{background:var(--accent);border-color:var(--accent);color:var(--paper)}
-.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--warn)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--paper)}/* a filled button takes the on-fill ink, not the body ink: --warn on --gold read 2.4:1 in light.
+   --paper is white in light and #141812 in dark, which is the right ink on each fill. */
 .btn.okb{background:var(--ok);border-color:var(--ok);color:var(--paper)}.btn.badb{background:var(--inset);border-color:var(--bad);color:var(--paper)}
 :root[data-theme="dark"] .btn.pri{color:var(--green2)}
 .btn:disabled{opacity:.45;cursor:default}
