@@ -6285,13 +6285,13 @@ RU({id:"s-demorgan", ch:2, grp:"Set Identities", name:"De Morgan's laws", nick:"
  ex:SVS([SVN(2,(a,b)=>!(a&&b),OV("A ∩ B")),"=",SVN(2,(a)=>!a,OA_),"∪",SVN(2,(a,b)=>!b,OB_)], `بره الحتة المشتركة = بره A <b>أو</b> بره B.`)});
 
 RU({id:"s-absorption", ch:2, grp:"Set Identities", name:"Absorption laws", nick:"الامتصاص", f:[["A ∪ (A ∩ B)","=","A"],["A ∩ (A ∪ B)","=","A"]],
- ar:`نفس الـ set بره القوس وجوه القوس، والعلامتين مختلفين: القوس كله يتمسح ويفضل A. ليه؟ ${FX("A ∩ B")} حتة من A أصلاً، فضمّها لـ A مش بيزوّد حاجة. و ${FX("A ∪ B")} فيها A كلها، فالـ intersection بتاعها مع A = A.`
+ ar:`نفس المجموعة بره القوس وجوه القوس، والعلامتين مختلفين: القوس كله يتمسح ويفضل A. ليه؟ ${FX("A ∩ B")} حتة من A أصلاً، فضمّها لـ A مش بيزوّد حاجة. و ${FX("A ∪ B")} فيها A كلها، فالتقاطع (intersection) بتاعها مع A = A.`
   + TWIN("Absorption laws", "p ∨ (p ∧ q) ≡ p · p ∧ (p ∨ q) ≡ p"),
  ex:SVS([SVN(2,(a)=>a,"A"),"∪",SVN(2,(a,b)=>a&&b,"A ∩ B"),"=",SVN(2,(a)=>a,"A")]) + SVS([SVN(2,(a)=>a,"A"),"∩",SVN(2,(a,b)=>a||b,"A ∪ B"),"=",SVN(2,(a)=>a,"A")], `في الحالتين الناتج هو دايرة A بس.`)});
 
-RU({id:"s-complement", ch:2, grp:"Set Identities", name:"Complement laws", nick:"الـ set والـ complement بتاعها", f:[["A ∪ "+OA_,"=","U"],["A ∩ "+OA_,"=","∅"]],
- ar:`A جنب الـ complement بتاعها (<b>شرطة واحدة</b>) بـ ${FX("∪")} أو ${FX("∩")}. أي element يا جوه A يا بره A، فالـ union = U. ومستحيل element يبقى جوه وبره في نفس الوقت، فالـ intersection = ${FX("∅")}.<br>
- <b>الفرق عن Complementation law:</b> هنا set ومعاها complement بتاعها بعلامة، والناتج U أو ${FX("∅")}. في Complementation law فيه A واحدة عليها شرطتين، والناتج A. الاسمين قريبين من بعض، فده سؤال MCQ سهل يوقّعك.`
+RU({id:"s-complement", ch:2, grp:"Set Identities", name:"Complement laws", nick:"المجموعة والـ complement بتاعها", f:[["A ∪ "+OA_,"=","U"],["A ∩ "+OA_,"=","∅"]],
+ ar:`A جنب الـ complement بتاعها (<b>شرطة واحدة</b>) بـ ${FX("∪")} أو ${FX("∩")}. أي عنصر يا جوه A يا بره A، فالاتحاد (union) = U. ومستحيل عنصر يبقى جوه وبره في نفس الوقت، فالتقاطع (intersection) = ${FX("∅")}.<br>
+ <b>الفرق عن Complementation law:</b> هنا مجموعة ومعاها complement بتاعها بعلامة، والناتج U أو ${FX("∅")}. في Complementation law فيه A واحدة عليها شرطتين، والناتج A. الاسمين قريبين من بعض، فده سؤال MCQ سهل يوقّعك.`
   + TWIN("Negation laws", "p ∨ ¬p ≡ T · p ∧ ¬p ≡ F", `الدكتورة سمّتها complement laws في Example 3 بتاع Ch1`),
  ex:SVS([SVN(1,in1,"A"),"∪",SVN(1,out1,OA_),"=",SVN(1,all1,"U")]) + SVS([SVN(1,in1,"A"),"∩",SVN(1,out1,OA_),"=",SVN(1,none1,"∅")], `جوه A + بره A = U كلها، ومفيش حتة مشتركة بينهم.`)});
 
@@ -6306,7 +6306,7 @@ RU({id:"s-proofs", ch:2, grp:"Set Identities", name:"Proving a set identity", ni
  Trap: بين جملتين بتكتب ${FX("∧")} و ${FX("∨")}، مش ${FX("∩")} و ${FX("∪")}: ${FX("x ∈ A ∧ x ∈ B")} صح، و ${FX("x ∈ A ∩ x ∈ B")} غلط (السلايدز 41–42 فيها الغلطة دي).`});
 
 /* ---------- Ch2 · Sets: counting ---------- */
-RU({id:"power", ch:2, grp:"Sets", name:"Power Set", nick:"كل الـ subsets", f:[["|P(S)|","=","2^|S|"]], ar:"ابنيها بالحجم: ∅ الأول، وبعدين كل عنصر لوحده، وبعدين كل زوج، ولحد S كلها. والعنصر اللي هو نفسه مجموعة بيفضل حتة واحدة.", ex:"P({a, b}) = {∅, {a}, {b}, {a, b}} → 4 = 2²"});
+RU({id:"power", ch:2, grp:"Sets", name:"Power Set", nick:"كل المجموعات الجزئية", f:[["|P(S)|","=","2^|S|"]], ar:"ابنيها بالحجم: ∅ الأول، وبعدين كل عنصر لوحده، وبعدين كل زوج، ولحد S كلها. والعنصر اللي هو نفسه مجموعة بيفضل حتة واحدة.", ex:"P({a, b}) = {∅, {a}, {b}, {a, b}} → 4 = 2²"});
 RU({id:"subset", ch:2, grp:"Sets", name:"Subset · Proper subset", nick:"⊆ و ⊂", f:[["A ⊆ B","↔","∀x(x ∈ A → x ∈ B)"],["A ⊂ B","↔","A ⊆ B ∧ A ≠ B"]], ar:"⊂ معناها مجموعة جزئية (subset) وكمان B فيها عناصر زيادة. ∅ ⊆ أي مجموعة، وأي مجموعة ⊆ نفسها، لكن مش ⊂ نفسها."});
 RU({id:"elem-vs-sub", ch:2, grp:"Sets", name:"∈ vs ⊆", nick:"عنصر ولا subset؟", f:[["x ∈ A","","x one of A's top-level elements"],["A ⊆ B","","every element of A is in B"]], ar:"∈ بتسأل عن عنصر واحد على أول مستوى. ⊆ بتنزل جوّه A وتختبر كل عنصر.", ex:"∅ ∈ {∅} ✓ · ∅ ⊆ {∅} ✓ · {∅} ∈ {∅} ✗"});
 RU({id:"card", ch:2, grp:"Sets", name:"Cardinality", nick:"عدد العناصر", f:[["|S|","=","number of distinct elements"]], ar:"عدّ أول مستوى بس، والمكرر بيتحسب مرة واحدة.", ex:"|{a, {b, c}, a}| = 2"});
