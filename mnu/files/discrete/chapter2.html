@@ -23,6 +23,18 @@
   table th { font-size:12px !important; }
   .credit, .credit span, .credit .ar { font-size:12px !important; }
 }
+
+/* mnu-stack: both languages at once, English on top and Arabic underneath */
+html[data-lang="ar"] .en, html[data-lang="en"] .ar{display:block!important}
+html[data-lang="ar"] .ar, html[data-lang="en"] .en{display:block!important}
+.en{direction:ltr;text-align:left}
+.ar{direction:rtl;text-align:right}
+.mnu-stack .ar{color:var(--ink2)}
+/* the chrome keeps one language: a control, a back link and the credit stay Arabic */
+button .en,.tg .en,.back .en,.credit .en{display:none!important}
+button .ar,.tg .ar,.back .ar{display:inline!important}
+/* a chip is a chip: the two language chips sit in one row */
+.chip.ar,.chip.en{display:inline-block!important}
 </style>
 </head>
 <body>
@@ -384,73 +396,76 @@
 <script>
 window.DS_CH = "ch2";
 window.DS_QUIZ = [
-{id:"q1",q:"Which pair of sets is equal?",o:["{1,3,5} and {3,5,1}","{1,3} and {1,3,5}","{1} and {{1}}","∅ and {∅}"],a:0,
+{id:"q1",q:"Which pair of sets is equal?",qar:"أنهي زوج من المجموعات متساوي؟",o:["{1,3,5} and {3,5,1}","{1,3} and {1,3,5}","{1} and {{1}}","∅ and {∅}"],a:0,
  whyAr:"ترتيب العناصر مش مهم في المجموعة. {1} مجموعة فيها عنصر، و{{1}} مجموعة فيها مجموعة.",
  whyEn:"Order is irrelevant; {1} holds an element while {{1}} holds a set."},
-{id:"q2",q:"If |S| = 4, how many elements does P(S) have?",o:["4","8","16","2"],a:2,
+{id:"q2",q:"If |S| = 4, how many elements does P(S) have?",qar:"لو |S| = 4، مجموعة القوى P(S) فيها كام عنصر؟",o:["4","8","16","2"],a:2,
  whyAr:"عدد المجموعات الجزئية = 2^|S| = 2⁴ = 16.",
  whyEn:"The power set has 2^|S| = 16 subsets."},
-{id:"q3",q:"|A × B| when |A| = 3 and |B| = 5 is:",o:["8","15","2^15","3"],a:1,
+{id:"q3",q:"|A × B| when |A| = 3 and |B| = 5 is:",qar:"|A × B| لما |A| = 3 و |B| = 5 بيساوي:",o:["8","15","2^15","3"],a:1,
  whyAr:"الضرب الديكارتي فيه |A| × |B| زوج مرتب = 15.",
  whyEn:"The product has |A|·|B| ordered pairs."},
-{id:"q4",q:"A ⊆ B means:",o:["Every element of A is in B","Every element of B is in A","A and B are disjoint","A has fewer elements than B"],a:0,
+{id:"q4",q:"A ⊆ B means:",qar:"A ⊆ B معناها:",o:["Every element of A is in B","Every element of B is in A","A and B are disjoint","A has fewer elements than B"],a:0,
  whyAr:"الجزئية: كل عنصر في A موجود في B. أما B ⊆ A فاتجاه تاني.",
  whyEn:"Containment in one direction only."},
-{id:"q5",q:"To prove A = B you must show:",o:["A ⊆ B and B ⊆ A","A ⊆ B only","|A| = |B|","A ∩ B = ∅"],a:0,
+{id:"q5",q:"To prove A = B you must show:",qar:"عشان تثبت إن A = B لازم توضّح:",o:["A ⊆ B and B ⊆ A","A ⊆ B only","|A| = |B|","A ∩ B = ∅"],a:0,
  whyAr:"التساوي محتاج الاتجاهين. حجمين متساويين مش دليل على التساوي.",
  whyEn:"Both inclusions; equal sizes prove nothing."},
-{id:"q6",q:"∅ ⊆ S is true because:",o:["The hypothesis x ∈ ∅ is always false","∅ has no subsets","S is finite","∅ = S"],a:0,
+{id:"q6",q:"∅ ⊆ S is true because:",qar:"∅ ⊆ S صح لأن:",o:["The hypothesis x ∈ ∅ is always false","∅ has no subsets","S is finite","∅ = S"],a:0,
  whyAr:"الشرط بمقدمة غلط يبقى صح دايمًا (vacuous proof).",
  whyEn:"A false hypothesis makes the implication vacuously true."},
-{id:"q7",q:"{1,3,5} − {1,2,3} equals:",o:["{5}","{2}","{1,3}","{1,2,3,5}"],a:0,
+{id:"q7",q:"{1,3,5} − {1,2,3} equals:",qar:"{1,3,5} − {1,2,3} بيساوي:",o:["{5}","{2}","{1,3}","{1,2,3,5}"],a:0,
  whyAr:"الفرق بياخد اللي في الأولى ومش في التانية: 5 بس.",
  whyEn:"Keep elements of the first set that are not in the second."},
-{id:"q8",q:"Two sets are disjoint when:",o:["A ∩ B = ∅","A ∪ B = ∅","A − B = ∅","A ⊆ B"],a:0,
+{id:"q8",q:"Two sets are disjoint when:",qar:"المجموعتين بيكونوا منفصلين إمتى؟",o:["A ∩ B = ∅","A ∪ B = ∅","A − B = ∅","A ⊆ B"],a:0,
  whyAr:"منفصلتين يعني مفيش عنصر مشترك.",
  whyEn:"No shared element."},
-{id:"q9",q:"(A ∪ B)̄ equals:",o:["Ā ∩ B̄","Ā ∪ B̄","A ∩ B","A ∪ B"],a:0,
+{id:"q9",q:"(A ∪ B)̄ equals:",qar:"متممة (A ∪ B) بتساوي:",o:["Ā ∩ B̄","Ā ∪ B̄","A ∩ B","A ∪ B"],a:0,
  whyAr:"دي مورجان: متمم الاتحاد = تقاطع المتممات.",
  whyEn:"De Morgan: the complement of a union is the intersection of complements."},
-{id:"q10",q:"Which law gives A ∪ (A ∩ B) = A?",o:["Absorption","Distributive","Domination","Complement"],a:0,
+{id:"q10",q:"Which law gives A ∪ (A ∩ B) = A?",qar:"أنهي قانون بيقول A ∪ (A ∩ B) = A؟",o:["Absorption","Distributive","Domination","Complement"],a:0,
  whyAr:"قانون الامتصاص. والتوزيع بيوزّع، والسيطرة بتطلع U أو ∅.",
  whyEn:"That is absorption."},
-{id:"q11",q:"A membership table proves a set identity by:",o:["Giving 1/0 for each element's membership in each set","Listing all elements","Drawing a Venn diagram only","Using cardinalities"],a:0,
+{id:"q11",q:"A membership table proves a set identity by:",qar:"جدول العضوية بيثبت تساوي المجموعات بـ:",o:["Giving 1/0 for each element's membership in each set","Listing all elements","Drawing a Venn diagram only","Using cardinalities"],a:0,
  whyAr:"جدول العضوية زي جدول الحقيقة: 1 لو العنصر في المجموعة و0 لو مش فيها، وتقارن الأعمدة.",
  whyEn:"It mirrors a truth table, one column per set."},
-{id:"q12",q:"A function f: A → B assigns to each element of A:",o:["Exactly one element of B","At least one element of B","Any subset of B","Zero or more elements of B"],a:0,
+{id:"q12",q:"A function f: A → B assigns to each element of A:",qar:"الدالة f من A لـ B بتخصّص لكل عنصر في A:",o:["Exactly one element of B","At least one element of B","Any subset of B","Zero or more elements of B"],a:0,
  whyAr:"ده تعريف الدالة: عنصر واحد بالظبط لكل عنصر في الـ domain.",
  whyEn:"Exactly one image per input."},
-{id:"q13",q:"f(x) = x² from Z to Z is:",o:["One-to-one but not onto","Onto but not one-to-one","Both","Neither"],a:3,
+{id:"q13",q:"f(x) = x² from Z to Z is:",qar:"الدالة f(x) = x² من Z لـ Z تكون:",o:["One-to-one but not onto","Onto but not one-to-one","Both","Neither"],a:3,
  whyAr:"مش واحد لواحد (2 و −2 ليهم نفس الصورة) ومش شاملة (مفيش أصل لـ 3).",
  whyEn:"f(2)=f(−2) kills injectivity; 3 has no preimage, so not onto."},
-{id:"q14",q:"A function has an inverse only when it is:",o:["A bijection","Injective only","Surjective only","Increasing"],a:0,
+{id:"q14",q:"A function has an inverse only when it is:",qar:"الدالة ليها دالة عكسية بس لما تكون:",o:["A bijection","Injective only","Surjective only","Increasing"],a:0,
  whyAr:"العكسية محتاجة كل b له أصل واحد بالظبط، يعني واحد لواحد وشاملة مع بعض.",
  whyEn:"Only a bijection gives every b a unique preimage."},
-{id:"q15",q:"The image f(S) of S = {b,c,d} under f(b)=1, f(c)=4, f(d)=1 is:",o:["{1,4}","{1,4,1}","{1}","{4}"],a:0,
+{id:"q15",q:"The image f(S) of S = {b,c,d} under f(b)=1, f(c)=4, f(d)=1 is:",qar:"صورة المجموعة S = {b,c,d} تحت f(b)=1 و f(c)=4 و f(d)=1 هي:",o:["{1,4}","{1,4,1}","{1}","{4}"],a:0,
  whyAr:"مجموعة الصور بتشيل التكرار لأنها مجموعة: {1,4}.",
  whyEn:"A set drops the duplicate 1."},
-{id:"q16",q:"(f ∘ g)(a) means:",o:["f(g(a))","g(f(a))","f(a) · g(a)","f(a) + g(a)"],a:0,
+{id:"q16",q:"(f ∘ g)(a) means:",qar:"(f ∘ g)(a) معناها:",o:["f(g(a))","g(f(a))","f(a) · g(a)","f(a) + g(a)"],a:0,
  whyAr:"التركيب بيمشي من الداخل للخارج: g الأول بعدين f.",
  whyEn:"The inner function runs first."},
-{id:"q17",q:"The sequence 3, 12, 48, … is:",o:["Geometric with r = 4","Arithmetic with d = 9","Geometric with r = 3","Fibonacci"],a:0,
+{id:"q17",q:"The sequence 3, 12, 48, … is:",qar:"المتتابعة 3، 12، 48، … تكون:",o:["Geometric with r = 4","Arithmetic with d = 9","Geometric with r = 3","Fibonacci"],a:0,
  whyAr:"كل حد = اللي قبله × 4، والحد العام 3·4ⁿ.",
  whyEn:"Each term is 4× the previous: 3·4ⁿ."},
-{id:"q18",q:"a_n = 7 − 3n has first term and common difference:",o:["7 and −3","−3 and 7","7 and 3","−3 and −7"],a:0,
+{id:"q18",q:"a_n = 7 − 3n has first term and common difference:",qar:"المتتابعة a_n = 7 − 3n أول حد فيها والفرق المشترك بينهم:",o:["7 and −3","−3 and 7","7 and 3","−3 and −7"],a:0,
  whyAr:"عند n = 0 الحد 7، والفرق −3، فالحدود 7, 4, 1, −2.",
  whyEn:"Start 7, step −3."},
-{id:"q19",q:"Σ_{k=1}^{100} k equals:",o:["5050","1000","10100","550"],a:0,
+{id:"q19",q:"Σ_{k=1}^{100} k equals:",qar:"مجموع Σ من k=1 لـ 100 للـ k بيساوي:",o:["5050","1000","10100","550"],a:0,
  whyAr:"n(n+1)/2 = 100·101/2 = 5050.",
  whyEn:"n(n+1)/2."},
-{id:"q20",q:"For the product AB to exist:",o:["Columns of A must equal rows of B","Both must be square","Rows of A must equal rows of B","A must equal B"],a:0,
+{id:"q20",q:"For the product AB to exist:",qar:"عشان حاصل الضرب AB يكون معرّف:",o:["Columns of A must equal rows of B","Both must be square","Rows of A must equal rows of B","A must equal B"],a:0,
  whyAr:"شرط الضرب إن أعمدة الأولى = صفوف التانية، والناتج صفوف A × أعمدة B.",
  whyEn:"Inner dimensions must match."},
-{id:"q21",q:"A square matrix is symmetric when:",o:["A = Aᵗ","A = A²","All entries are 1","It is invertible"],a:0,
+{id:"q21",q:"A square matrix is symmetric when:",qar:"المصفوفة المربعة بتكون متماثلة إمتى؟",o:["A = Aᵗ","A = A²","All entries are 1","It is invertible"],a:0,
  whyAr:"التماثل معناه إن المصفوفة تساوي منقولها، يعني العناصر متماثلة حوالين القطر.",
  whyEn:"A equals its transpose."},
-{id:"q22",q:"For matrices A = [[1,1],[2,1]] and B = [[2,1],[1,1]], AB is:",o:["[[3,2],[5,3]]","[[4,3],[3,2]]","[[2,1],[2,1]]","Not defined"],a:0,
+{id:"q22",q:"For matrices A = [[1,1],[2,1]] and B = [[2,1],[1,1]], AB is:",qar:"لو A = [[1,1],[2,1]] و B = [[2,1],[1,1]]، يبقى AB بيساوي:",o:["[[3,2],[5,3]]","[[4,3],[3,2]]","[[2,1],[2,1]]","Not defined"],a:0,
  whyAr:"c₁₁ = 1·2 + 1·1 = 3 وهكذا. وBA مختلف، لأن الضرب مش تبديلي.",
  whyEn:"Row-by-column gives [[3,2],[5,3]]; BA differs."}
 ];
+</script>
+<script>/* the pages stack both languages now: no stored English chrome to honour */
+try{var K="mnu-hub-v1",h=JSON.parse(localStorage.getItem(K)||"{}");if(h.lang&&h.lang!=="ar"){h.lang="ar";localStorage.setItem(K,JSON.stringify(h));}}catch(e){}
 </script>
 <script src="../ds-sum.js?v=6" defer></script>
 <script src="../../notice.js?v=4" defer></script>
@@ -458,5 +473,34 @@ window.DS_QUIZ = [
 <script src="../summary-tools.js?v=1" defer></script>
 <script src="/study-hub/visit.js?v=1" defer></script>
 <script src="../../theme.js?v=26"></script><script>(function(){try{if(window.MNU_THEME&&window.MNU_THEME.watch)window.MNU_THEME.watch();}catch(e){}})();</script>
+<script>
+/* mnu-stack: drop the language control, keep Arabic chrome, and put the English line
+   above its Arabic pair so the two read as one block */
+(function(){
+  function stack(){
+    document.documentElement.setAttribute("data-lang","ar");
+    document.documentElement.setAttribute("lang","ar");
+    document.documentElement.setAttribute("dir","rtl");
+    document.body.classList.add("mnu-stack");
+    var lb=document.getElementById("langBtn");
+    if(lb&&lb.parentNode) lb.parentNode.removeChild(lb);
+    /* the page chrome copies the page's language control into the top bar: it goes too */
+    var cl=document.querySelectorAll(".mnu-chrome-lang");
+    for(var c=0;c<cl.length;c++) if(cl[c].parentNode) cl[c].parentNode.removeChild(cl[c]);
+    var ars=document.querySelectorAll(".ar");
+    for(var i=0;i<ars.length;i++){
+      var a=ars[i], e=a.nextElementSibling;
+      if(!e||e.nodeType!==1||!e.classList.contains("en")) continue;
+      /* a chip is metadata, not a sentence: the two chips stay side by side, Arabic
+         first, instead of one being pushed above the other */
+      if(a.classList.contains("chip")||e.classList.contains("chip")) continue;
+      a.parentNode.insertBefore(e,a);
+    }
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",stack);
+  else stack();
+  setTimeout(stack,300); setTimeout(stack,900);
+})();
+</script>
 </body>
 </html>
