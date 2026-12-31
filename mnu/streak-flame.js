@@ -39,7 +39,30 @@
     ".sk-fire-svg .sk-fl-core{fill:var(--fl-core)}" +
     ".sk-fire-svg[data-sk-state=\"risk\"] .sk-fl-a,.sk-fire-svg[data-sk-state=\"risk\"] .sk-fl-b{opacity:.5}" +
     ".sk-fire-svg[data-sk-state=\"risk\"] .sk-fl-core{opacity:.55}" +
-    ".sk-fire-svg[data-sk-state=\"off\"] .sk-fl-out{fill:none;stroke:var(--fl-edge);stroke-width:1.5;stroke-linejoin:round}";
+    ".sk-fire-svg[data-sk-state=\"off\"] .sk-fl-out{fill:none;stroke:var(--fl-edge);stroke-width:1.5;stroke-linejoin:round}" +
+    /* ---------- motion ----------
+       Only transform and opacity are ever written, and only inside these keyframes, so a
+       running flame costs nothing on the main thread. The flame scales from its own base,
+       which is what makes it look like it is growing out of the wick rather than pulsing. */
+    ".sk-fire-svg .sk-fl-base{transform-box:fill-box;transform-origin:50% 100%}" +
+    ".sk-fire-svg .sk-fl{transform-box:fill-box;transform-origin:50% 100%}" +
+    "@keyframes sk-flicker{0%,100%{transform:scale(1) translateX(0)}22%{transform:scale(1.03,.975) translateX(.25px)}46%{transform:scale(.985,1.02) translateX(-.2px)}70%{transform:scale(1.02,.99) translateX(.15px)}86%{transform:scale(.995,1.008) translateX(-.1px)}}" +
+    /* the at-risk flame burns faster and weaker, and gutters once every few seconds */
+    "@keyframes sk-flicker-fast{0%,100%{transform:scale(1)}20%{transform:scale(1.02,.98)}44%{transform:scale(.99,1.012)}68%{transform:scale(1.014,.992)}}" +
+    "@keyframes sk-gutter{0%,88%,100%{transform:scale(1)}91%{transform:scale(.93,.87) translateY(1px)}94%{transform:scale(1.02,1)}}" +
+    /* the ignition: a short spring pop, then the fire rises from the base and settles */
+    "@keyframes sk-pop{0%{transform:scale(.86);opacity:.4}60%{transform:scale(1.04);opacity:1}100%{transform:scale(1);opacity:1}}" +
+    "@keyframes sk-ignite{0%{transform:scale(.9,.12);opacity:.25}70%{transform:scale(1.02,1.04);opacity:1}100%{transform:scale(1);opacity:1}}" +
+    "@keyframes sk-flash{0%{opacity:0}30%{opacity:.5}100%{opacity:0}}" +
+    ".sk-fire-svg[data-sk-state=\"on\"] .sk-fl{animation:sk-flicker 2.6s ease-in-out infinite}" +
+    ".sk-fire-svg[data-sk-state=\"risk\"] .sk-fl{animation:sk-flicker-fast 1.5s ease-in-out infinite,sk-gutter 4.6s linear infinite}" +
+    ".sk-fire-svg[data-sk-state=\"risk\"] .sk-fl-base{transform:scale(.82)}" +
+    ".sk-fire-svg .sk-fl-flash{opacity:0;fill:var(--fl-core)}" +
+    ".sk-fire-svg[data-sk-ignite=\"1\"]{animation:sk-pop 520ms cubic-bezier(.34,1.56,.64,1) both}" +
+    ".sk-fire-svg[data-sk-ignite=\"1\"] .sk-fl{animation:sk-ignite 640ms cubic-bezier(.2,.9,.3,1) both}" +
+    ".sk-fire-svg[data-sk-ignite=\"1\"] .sk-fl-flash{animation:sk-flash 640ms ease-out both}" +
+    /* the states still read with every motion switched off: size, colour and opacity carry them */
+    "@media (prefers-reduced-motion:reduce){.sk-fire-svg,.sk-fire-svg *{animation:none!important}.sk-fire-svg[data-sk-state=\"risk\"] .sk-fl-base{transform:scale(.82)}}";
 
   function inject() {
     if (document.getElementById(CSS_ID)) return;
@@ -56,7 +79,7 @@
   }
 
   window.MNU_STREAK_FLAME = {
-    version: 2,
+    version: 3,
     states: ["on", "risk", "off"],
 
     /* render(state, opts) -> inline SVG markup.
@@ -74,12 +97,27 @@
         inner = '<path class="sk-fl-out" d="' + OUTER + '"/>' +
           '<path class="sk-fl-out" d="' + CORE + '" stroke-width="1.1"/>';
       } else {
-        inner = '<path class="sk-fl-a" d="' + OUTER + '"/>' +
+        inner = '<g class="sk-fl-base"><g class="sk-fl">' +
+          '<path class="sk-fl-a" d="' + OUTER + '"/>' +
           '<path class="sk-fl-b" d="' + INNER + '"/>' +
-          '<path class="sk-fl-core" d="' + CORE + '"/>';
+          '<path class="sk-fl-core" d="' + CORE + '"/>' +
+          '<path class="sk-fl-flash" d="' + OUTER + '"/>' +
+          "</g></g>";
       }
-      return '<svg class="' + cls + '" data-sk-state="' + s + '" width="' + size + '" height="' + size +
+      var ignite = opts.ignite ? ' data-sk-ignite="1"' : "";
+      return '<svg class="' + cls + '" data-sk-state="' + s + '"' + ignite + ' width="' + size + '" height="' + size +
         '" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">' + inner + "</svg>";
+    }
+    ,
+
+    /* ignite(el): play the one-shot ignition on a flame already on the page, then take
+       the flag off so a later repaint is still. It never loops: the fire settles. */
+    ignite: function (el) {
+      if (!el || !el.setAttribute) return;
+      el.setAttribute("data-sk-ignite", "1");
+      setTimeout(function () {
+        if (el.removeAttribute) el.removeAttribute("data-sk-ignite");
+      }, 1200);
     }
   };
 })();

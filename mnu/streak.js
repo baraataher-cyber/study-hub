@@ -235,7 +235,7 @@
       ? t("You are on " + phrase(n) + " now, more than ever before.", "إنت دلوقتي على " + phrase(n) + "، أكتر من أي وقت فات.")
       : t("One day in. Come back tomorrow and it keeps going.", "أول يوم خلص. ارجع بكرة تكمّل.");
     var flame = (window.MNU_STREAK_FLAME && window.MNU_STREAK_FLAME.render)
-      ? window.MNU_STREAK_FLAME.render("on", { size: 34 }) : "";
+      ? window.MNU_STREAK_FLAME.render("on", { size: 34, ignite: true }) : "";
     d.innerHTML = '<span class="sk-pop-fire">' + flame + "</span>" +
       '<img class="sk-pop-face" src="faces/' + face(kind) + '.png?v=2" alt="" width="64" height="64" decoding="async">' +
       '<span class="sk-pop-body"><b class="sk-pop-t">' + esc(title) + "</b>" +
