@@ -80,7 +80,7 @@
     ".mnu-card{width:100%;max-width:396px;max-height:92vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 44px rgba(10,12,16,.26);padding:20px 20px 16px;position:relative;text-align:start}",
     ".mnu-card h3{font-size:15px;font-weight:600;margin:0 0 4px}",
     ".mnu-sub{font-size:11.5px;color:var(--muted);margin:0 0 14px;line-height:1.5}",
-    ".mnu-x{position:absolute;top:10px;inset-inline-end:10px;width:26px;height:26px;border-radius:7px;color:var(--muted);font-size:16px;line-height:1}",
+    ".mnu-x{position:absolute;top:8px;inset-inline-end:8px;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:20px;line-height:1;display:grid;place-items:center}",
     ".mnu-x:hover{background:var(--card3);color:var(--ink)}",
     ".mnu-tabs{display:flex;gap:6px;margin:0 0 14px;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:3px}",
     ".mnu-tabs button{flex:1;height:28px;border-radius:7px;font-size:11.5px;color:var(--muted)}",
@@ -140,7 +140,7 @@
     w.className = "mnu-wrap";
     w.innerHTML =
       '<div class="mnu-card" role="dialog" aria-modal="true" aria-labelledby="mnuTitle">' +
-        '<button class="mnu-x" id="mnuClose" aria-label="close">&times;</button>' +
+        '<button class="mnu-x" id="mnuClose" aria-label="إغلاق">&times;</button>' +
         '<h3 id="mnuTitle"></h3>' +
         '<p class="mnu-sub" id="mnuSub"></p>' +
         '<div class="mnu-tabs"><button type="button" id="mnuTabIn"></button><button type="button" id="mnuTabUp"></button></div>' +
@@ -450,7 +450,7 @@
     w.className = "mnu-wrap";
     w.innerHTML =
       '<div class="mnu-card" role="dialog" aria-modal="true" aria-labelledby="mnuStepTitle">' +
-        '<button class="mnu-x" id="mnuStepClose" aria-label="close">&times;</button>' +
+        '<button class="mnu-x" id="mnuStepClose" aria-label="إغلاق">&times;</button>' +
         '<h3 id="mnuStepTitle"></h3>' +
         '<p class="mnu-sub" id="mnuStepSub"></p>' +
         '<div class="mnu-f">' +
