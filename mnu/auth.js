@@ -620,7 +620,6 @@
         S.loaded = true;
         var d = res.data || {};
         S.base = {
-          streak: d.streak || null,
           done: d.done || {},
           labCodes: d.labCodes || {},
           labLang: d.labLang || "",
@@ -713,7 +712,10 @@
     var body = { updatedAt: db.serverTimestamp() };
     var base = S.base || {};
     var fields = [];
-    if (snap.streak && !same(snap.streak, base.streak)) { body.streak = snap.streak; fields.push("streak"); }
+    /* The streak days are NOT written here. On the live site a signed-in session showed
+       the save-failure bar once this field went up, which says the account's rules refuse
+       it and, with it, the rest of the progress write. Until the rules allow the field the
+       streak stays on the device, and the line on the card says so. */
     if (!same(snap.done, base.done)) { body.done = snap.done || {}; fields.push("done"); }
     if (!same(snap.labCodes, base.labCodes)) { body.labCodes = snap.labCodes || {}; fields.push("labCodes"); }
     if ((snap.labLang || "") !== (base.labLang || "")) { body.labLang = snap.labLang || ""; fields.push("labLang"); }
