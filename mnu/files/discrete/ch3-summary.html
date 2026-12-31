@@ -36,6 +36,12 @@ button .ar,.tg .ar,.back .ar{display:inline!important}
 /* a chip is a chip: the two language chips sit in one row */
 .chip.ar,.chip.en{display:inline-block!important}
 </style>
+<style>
+/* the shared sheet paints every .ar with the body ink, which lands dark on the
+   green footer button; the labels also run together with no gap between them */
+footer a .ar{color:inherit!important}
+footer a .ar + .en{margin-inline-start:6px}
+</style>
 </head>
 <body>
 <div class="wrap">
