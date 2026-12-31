@@ -63,6 +63,15 @@
     });
   }
 
+  /* Arabic with formulas inside it: escape, then isolate every non-Arabic span so a
+     run like (xy = 1) keeps its own order inside a right-to-left line */
+  function bi(x) {
+    return esc(x).replace(/[^\u0600-\u06FF]+/g, function (r) {
+      if (!/[0-9A-Za-z\u0370-\u03FF\u2200-\u22FF]/.test(r)) return r;
+      var m = r.match(/^(\s*)([\s\S]*?)(\s*)$/);
+      return m[1] + '<bdi dir="ltr">' + m[2] + "</bdi>" + m[3];
+    });
+  }
   function build() {
     box.innerHTML = "";
     Q.forEach(function (item, i) {
@@ -74,6 +83,7 @@
       }).join("");
       el.innerHTML =
         '<div class="qh"><span class="qn">' + (i + 1) + '</span><span class="qt">' + esc(item.q) + '</span><span class="verdict"></span></div>' +
+        (item.qar ? '<div class="qar">' + bi(item.qar) + '</div>' : '') +
         opts +
         '<div class="why"><b>' + (lang === "ar" ? "ليه؟ " : "Why: ") + "</b>" + esc(lang === "ar" ? item.whyAr : item.whyEn || item.whyAr) + "</div>";
       box.appendChild(el);

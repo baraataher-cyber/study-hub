@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../ds-sum.css?v=17">
+<link rel="stylesheet" href="../ds-sum.css?v=18">
 <style>
 /* phones only: nothing a student reads sits below 12px (design-unity pass) */
 @media (max-width:560px){ .meta span.ar,.meta span.en,.chip,.kick{font-size:12px} }
@@ -23,6 +23,18 @@
   table th { font-size:12px !important; }
   .credit, .credit span, .credit .ar { font-size:12px !important; }
 }
+
+/* mnu-stack: both languages at once, English on top and Arabic underneath */
+html[data-lang="ar"] .en, html[data-lang="en"] .ar{display:block!important}
+html[data-lang="ar"] .ar, html[data-lang="en"] .en{display:block!important}
+.en{direction:ltr;text-align:left}
+.ar{direction:rtl;text-align:right}
+.mnu-stack .ar{color:var(--ink2)}
+/* the chrome keeps one language: a control, a back link and the credit stay Arabic */
+button .en,.tg .en,.back .en,.credit .en{display:none!important}
+button .ar,.tg .ar,.back .ar{display:inline!important}
+/* a chip is a chip: the two language chips sit in one row */
+.chip.ar,.chip.en{display:inline-block!important}
 </style>
 </head>
 <body>
@@ -635,85 +647,117 @@
 <script>
 window.DS_CH = "ch1";
 window.DS_QUIZ = [
-{id:"q1",q:"Which of these is a proposition?",o:["x + 3 = 7","What time is it?","2 + 3 = 5","Read this carefully"],a:2,
+{id:"q1",q:"Which of these is a proposition?",qar:"أنهي واحدة من دول قضية؟",o:["x + 3 = 7","What time is it?","2 + 3 = 5","Read this carefully"],a:2,
  whyAr:"«2 + 3 = 5» جملة خبريّة ليها قيمة صدق واحدة (T). السؤال والأمر والمتغير من غير قيمة مش قضايا.",
  whyEn:"A declarative sentence with a single truth value; questions, commands and open statements are not."},
-{id:"q2",q:"p → q is false in exactly one case. Which?",o:["p true, q false","p false, q true","both false","both true"],a:0,
+{id:"q2",q:"p → q is false in exactly one case. Which?",qar:"الشرط p → q بيكذب في حالة واحدة بس. أنهي حالة؟",o:["p true, q false","p false, q true","both false","both true"],a:0,
  whyAr:"الشرط بيكذب بس لما الافتراض يتحقق والنتيجة لأ. لو p غلط يبقى الشرط صح مهما كانت q.",
  whyEn:"The only false row is p true with q false; a false hypothesis makes the implication true."},
-{id:"q3",q:"¬(p → q) is equivalent to:",o:["p ∧ ¬q","¬p ∧ q","¬p ∨ q","p → ¬q"],a:0,
+{id:"q3",q:"¬(p → q) is equivalent to:",qar:"¬(p → q) بتساوي:",o:["p ∧ ¬q","¬p ∧ q","¬p ∨ q","p → ¬q"],a:0,
  whyAr:"¬(¬p ∨ q) ≡ ¬(¬p) ∧ ¬q ≡ p ∧ ¬q — قانون الشرط بعدين دي مورجان بعدين النفي المزدوج.",
  whyEn:"Implication law, then De Morgan, then double negation."},
-{id:"q4",q:"The contrapositive of p → q is:",o:["q → p","¬p → ¬q","¬q → ¬p","p ∧ ¬q"],a:2,
+{id:"q4",q:"The contrapositive of p → q is:",qar:"عكس النقيض بتاع p → q هو:",o:["q → p","¬p → ¬q","¬q → ¬p","p ∧ ¬q"],a:2,
  whyAr:"عكس النقيض بيقلب الاتجاه وينفي الطرفين: ¬q → ¬p، وهو الوحيد المساوي للأصل.",
  whyEn:"Swap and negate: ¬q → ¬p; the only form equivalent to the original."},
-{id:"q5",q:"p → q is equivalent to:",o:["¬p ∨ q","p ∨ ¬q","¬p ∧ q","q → p"],a:0,
+{id:"q5",q:"p → q is equivalent to:",qar:"p → q مكافئة لـ:",o:["¬p ∨ q","p ∨ ¬q","¬p ∧ q","q → p"],a:0,
  whyAr:"قانون الشرط: p → q ≡ ¬p ∨ q. ودي أهم سطر في الفصل كله.",
  whyEn:"The implication law: ¬p ∨ q."},
-{id:"q6",q:"How many rows does a truth table for three variables need?",o:["3","6","8","9"],a:2,
+{id:"q6",q:"How many rows does a truth table for three variables need?",qar:"جدول الحقيقة بتاع تلات متغيرات محتاج كام سطر؟",o:["3","6","8","9"],a:2,
  whyAr:"2 مرفوعة لعدد المتغيرات: 2³ = 8 صفوف.",
  whyEn:"2³ = 8."},
-{id:"q7",q:"p ⊕ q is true when:",o:["Both are true","Exactly one is true","At least one is true","Both are false"],a:1,
+{id:"q7",q:"p ⊕ q is true when:",qar:"p ⊕ q بتكون صح إمتى؟",o:["Both are true","Exactly one is true","At least one is true","Both are false"],a:1,
  whyAr:"الفصل الحصري صح لما واحدة بالظبط صح — «أو… بس مش الاتنين».",
  whyEn:"Exclusive or is true for exactly one; the inclusive or allows both."},
-{id:"q8",q:"¬(p ∧ q) is equivalent to:",o:["¬p ∧ ¬q","¬p ∨ ¬q","p ∨ q","p → q"],a:1,
+{id:"q8",q:"¬(p ∧ q) is equivalent to:",qar:"¬(p ∧ q) بتساوي:",o:["¬p ∧ ¬q","¬p ∨ ¬q","p ∨ q","p → q"],a:1,
  whyAr:"دي مورجان: نفي العطف = فصل النفيين. الخلط بينها وبين ¬p ∧ ¬q هو أشهر غلط.",
  whyEn:"De Morgan: the negation of an and is the or of the negations."},
-{id:"q9",q:"¬∀x P(x) is equivalent to:",o:["∀x ¬P(x)","∃x ¬P(x)","∃x P(x)","¬∃x P(x)"],a:1,
+{id:"q9",q:"¬∀x P(x) is equivalent to:",qar:"¬∀x P(x) بتساوي:",o:["∀x ¬P(x)","∃x ¬P(x)","∃x P(x)","¬∃x P(x)"],a:1,
  whyAr:"نفي «لكل» = «فيه واحد على الأقل مش» — والمكمم بيتقلب مع دخول النفي.",
  whyEn:"Negating “for all” gives “there exists one that fails”."},
-{id:"q10",q:"Domain is all people. “Every student in this class has taken Java” is:",o:["∀x (S(x) ∧ J(x))","∀x (S(x) → J(x))","∃x (S(x) → J(x))","∃x (S(x) ∧ J(x))"],a:1,
+{id:"q10",q:"Domain is all people. “Every student in this class has taken Java” is:",qar:"مجال الحديث كل الناس. «كل طالب في الفصل خد جافا» بتتكتب:",o:["∀x (S(x) ∧ J(x))","∀x (S(x) → J(x))","∃x (S(x) → J(x))","∃x (S(x) ∧ J(x))"],a:1,
  whyAr:"مع ∀ بنستخدم →، عشان منقولش إن كل الناس طلبة. الصيغة بالـ ∧ بتقوي الجملة غلط.",
  whyEn:"Use → with ∀; the ∧ version wrongly says everyone is a student."},
-{id:"q11",q:"Domain is all people. “Some student has taken Java” is:",o:["∃x (S(x) ∧ J(x))","∃x (S(x) → J(x))","∀x (S(x) → J(x))","∀x (S(x) ∧ J(x))"],a:0,
+{id:"q11",q:"Domain is all people. “Some student has taken Java” is:",qar:"مجال الحديث كل الناس. «في طالب خد جافا» بتتكتب:",o:["∃x (S(x) ∧ J(x))","∃x (S(x) → J(x))","∀x (S(x) → J(x))","∀x (S(x) ∧ J(x))"],a:0,
  whyAr:"مع ∃ بنستخدم ∧: فيه عنصر عنده الشرطين. الصيغة بالـ → بتبقى صح لأي شخص مش طالب أصلًا.",
  whyEn:"Use ∧ with ∃; the → version is trivially true for anyone who is not a student."},
-{id:"q12",q:"Over the real numbers, which pair is correct?",o:["∀x∃y(x+y=0) is true and ∃y∀x(x+y=0) is false","Both are true","Both are false","The first is false and the second is true"],a:0,
+{id:"q12",q:"Over the real numbers, which pair is correct?",qar:"على الأعداد الحقيقية، أنهي زوج صح؟",o:["∀x∃y(x+y=0) is true and ∃y∀x(x+y=0) is false","Both are true","Both are false","The first is false and the second is true"],a:0,
  whyAr:"كل عدد ليه معكوس جمعي (الأولى صح)، لكن مفيش عدد واحد يصلح لكل x (التانية غلط). الترتيب بيفرق.",
  whyEn:"Every x has its own −x, but no single y works for all x: order matters."},
-{id:"q13",q:"The negation of ∀x ∃y (xy = 1) is:",o:["∃x ∀y (xy ≠ 1)","∀x ∃y (xy ≠ 1)","∃x ∃y (xy ≠ 1)","∀x ∀y (xy = 1)"],a:0,
+{id:"q13",q:"The negation of ∀x ∃y (xy = 1) is:",qar:"نفي ∀x ∃y (xy = 1) هو:",o:["∃x ∀y (xy ≠ 1)","∀x ∃y (xy ≠ 1)","∃x ∃y (xy ≠ 1)","∀x ∀y (xy = 1)"],a:0,
  whyAr:"النفي بيدخل ويقلب كل مكمم: ∀ تصبح ∃، و ∃ تصبح ∀، وبعدين ننفي العلاقة نفسها.",
  whyEn:"Push the negation in, flipping both quantifiers and negating the inner relation."},
-{id:"q14",q:"From p → q and p, what follows?",o:["q (modus ponens)","¬p (modus tollens)","¬q","p ∧ ¬q"],a:0,
+{id:"q14",q:"From p → q and p, what follows?",qar:"من p → q و p، إيه اللي ينتج؟",o:["q (modus ponens)","¬p (modus tollens)","¬q","p ∧ ¬q"],a:0,
  whyAr:"modus ponens: لو الشرط متحقق ومقدمه صح، النتيجة لازمة.",
  whyEn:"Modus ponens."},
-{id:"q15",q:"From p → q and ¬q, what follows?",o:["q","p","¬p (modus tollens)","¬q ∧ p"],a:2,
+{id:"q15",q:"From p → q and ¬q, what follows?",qar:"من p → q و ¬q، إيه اللي ينتج؟",o:["q","p","¬p (modus tollens)","¬q ∧ p"],a:2,
  whyAr:"modus tollens: بطلان النتيجة بيلزم منه بطلان المقدم.",
  whyEn:"Modus tollens: a false conclusion forces a false hypothesis."},
-{id:"q16",q:"From p → q and q, may you conclude p?",o:["Yes, by modus ponens","No, that is affirming the consequent","Yes, by contraposition","Only if p is true"],a:1,
+{id:"q16",q:"From p → q and q, may you conclude p?",qar:"من p → q و q، ينفع تستنتج p؟",o:["Yes, by modus ponens","No, that is affirming the consequent","Yes, by contraposition","Only if p is true"],a:1,
  whyAr:"لأ. ده تأكيد التالي، وهو مغالطة: q ممكن تكون صح لسبب تاني. نفس الكلام في استنتاج ¬q من ¬p.",
  whyEn:"No: affirming the consequent is a fallacy, as is denying the antecedent."},
-{id:"q17",q:"(p ∧ q) → p is:",o:["A tautology","A contradiction","A contingency","Not a proposition"],a:0,
+{id:"q17",q:"(p ∧ q) → p is:",qar:"(p ∧ q) → p تكون:",o:["A tautology","A contradiction","A contingency","Not a proposition"],a:0,
  whyAr:"مستحيل يكون p ∧ q صح و p غلط، فالشرط صح في كل الحالات.",
  whyEn:"The hypothesis can never be true while the conclusion is false."},
-{id:"q18",q:"p ∧ ¬p is:",o:["A tautology","A contradiction","A contingency","Equivalent to p"],a:1,
+{id:"q18",q:"p ∧ ¬p is:",qar:"p ∧ ¬p تكون:",o:["A tautology","A contradiction","A contingency","Equivalent to p"],a:1,
  whyAr:"مستحيل تكون الجملة وضدها صح مع بعض، فالقيمة F في كل الحالات.",
  whyEn:"A statement and its negation cannot both hold: always false."},
-{id:"q19",q:"A direct proof of p → q starts by assuming:",o:["p and deriving q","¬q and deriving ¬p","¬p and deriving a contradiction","q and deriving p"],a:0,
+{id:"q19",q:"A direct proof of p → q starts by assuming:",qar:"الإثبات المباشر لـ p → q بيبدأ بافتراض:",o:["p and deriving q","¬q and deriving ¬p","¬p and deriving a contradiction","q and deriving p"],a:0,
  whyAr:"المباشر: افترض المقدم واشتغل لحد ما توصل للنتيجة. التاني عكس النقيض، والتالت التناقض.",
  whyEn:"Assume the hypothesis, derive the conclusion."},
-{id:"q20",q:"A proof by contradiction of p assumes:",o:["p","¬p and derives a contradiction","¬q","p ∧ q"],a:1,
+{id:"q20",q:"A proof by contradiction of p assumes:",qar:"الإثبات بالتناقض لـ p بيبدأ بافتراض:",o:["p","¬p and derives a contradiction","¬q","p ∧ q"],a:1,
  whyAr:"بتفترض عكس المطلوب وتوصل لتناقض، فالافتراض يبقى باطل والمطلوب صح.",
  whyEn:"Assume the negation and derive a contradiction."},
-{id:"q21",q:"A proof by contraposition of p → q assumes:",o:["p","¬p","¬q and derives ¬p","q"],a:2,
+{id:"q21",q:"A proof by contraposition of p → q assumes:",qar:"الإثبات بعكس النقيض لـ p → q بيبدأ بافتراض:",o:["p","¬p","¬q and derives ¬p","q"],a:2,
  whyAr:"بما إن p → q ≡ ¬q → ¬p، بنفترض ¬q ونوصل لـ ¬p.",
  whyEn:"Since p→q ≡ ¬q→¬p, assume ¬q and derive ¬p."},
-{id:"q22",q:"Bitwise AND of 0110110110 and 1100011101 is:",o:["0100010100","1110111111","1010101011","1100011101"],a:0,
+{id:"q22",q:"Bitwise AND of 0110110110 and 1100011101 is:",qar:"AND على البتات بين 0110110110 و 1100011101 بيدي:",o:["0100010100","1110111111","1010101011","1100011101"],a:0,
  whyAr:"AND بيطلع 1 لما البتتين 1. والـ OR هو 1110111111، والـ XOR هو 1010101011.",
  whyEn:"AND keeps 1 only where both bits are 1; the other two options are the OR and XOR."},
-{id:"q23",q:"In ¬p ∧ q ∨ r, which operator binds tightest?",o:["¬","∧","∨","They are equal"],a:0,
+{id:"q23",q:"In ¬p ∧ q ∨ r, which operator binds tightest?",qar:"في ¬p ∧ q ∨ r، أنهي عملية أقوى في الترتيب؟",o:["¬","∧","∨","They are equal"],a:0,
  whyAr:"الترتيب: ¬ ثم ∧ ثم ∨ ثم → ثم ↔. فالتعبير معناه ((¬p) ∧ q) ∨ r.",
  whyEn:"Precedence runs ¬, ∧, ∨, →, ↔."},
-{id:"q24",q:"A set of system specifications is consistent when:",o:["Each one is true on its own","Some assignment makes all of them true together","None of them contradict common sense","They are all implications"],a:1,
+{id:"q24",q:"A set of system specifications is consistent when:",qar:"مجموعة مواصفات النظام بتكون متسقة إمتى؟",o:["Each one is true on its own","Some assignment makes all of them true together","None of them contradict common sense","They are all implications"],a:1,
  whyAr:"الاتساق معناه وجود تعيين واحد يخلي كل المتطلبات صح مع بعض؛ لو مفيش، يبقى مفيش نظام يحققها.",
  whyEn:"Consistency needs one assignment satisfying every requirement at once."}
 ];
 </script>
-<script src="../ds-sum.js?v=5" defer></script>
+<script>/* the pages stack both languages now: no stored English chrome to honour */
+try{var K="mnu-hub-v1",h=JSON.parse(localStorage.getItem(K)||"{}");if(h.lang&&h.lang!=="ar"){h.lang="ar";localStorage.setItem(K,JSON.stringify(h));}}catch(e){}
+</script>
+<script src="../ds-sum.js?v=6" defer></script>
 <script src="../../notice.js?v=4" defer></script>
 <script src="../next-lecture.js?v=1" defer></script>
 <script src="../summary-tools.js?v=1" defer></script>
 <script src="/study-hub/visit.js?v=1" defer></script>
 <script src="../../theme.js?v=26"></script><script>(function(){try{if(window.MNU_THEME&&window.MNU_THEME.watch)window.MNU_THEME.watch();}catch(e){}})();</script>
+<script>
+/* mnu-stack: drop the language control, keep Arabic chrome, and put the English line
+   above its Arabic pair so the two read as one block */
+(function(){
+  function stack(){
+    document.documentElement.setAttribute("data-lang","ar");
+    document.documentElement.setAttribute("lang","ar");
+    document.documentElement.setAttribute("dir","rtl");
+    document.body.classList.add("mnu-stack");
+    var lb=document.getElementById("langBtn");
+    if(lb&&lb.parentNode) lb.parentNode.removeChild(lb);
+    /* the page chrome copies the page's language control into the top bar: it goes too */
+    var cl=document.querySelectorAll(".mnu-chrome-lang");
+    for(var c=0;c<cl.length;c++) if(cl[c].parentNode) cl[c].parentNode.removeChild(cl[c]);
+    var ars=document.querySelectorAll(".ar");
+    for(var i=0;i<ars.length;i++){
+      var a=ars[i], e=a.nextElementSibling;
+      if(!e||e.nodeType!==1||!e.classList.contains("en")) continue;
+      /* a chip is metadata, not a sentence: the two chips stay side by side, Arabic
+         first, instead of one being pushed above the other */
+      if(a.classList.contains("chip")||e.classList.contains("chip")) continue;
+      a.parentNode.insertBefore(e,a);
+    }
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",stack);
+  else stack();
+  setTimeout(stack,300); setTimeout(stack,900);
+})();
+</script>
 </body>
 </html>
