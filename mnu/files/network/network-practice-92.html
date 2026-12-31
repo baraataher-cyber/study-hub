@@ -55,6 +55,13 @@ h1 .enx{display:block;direction:ltr;text-align:left;font-size:15px;font-weight:4
 .fb .why{color:var(--card2);font-size:13.5px}
 .fb .why .arx{display:block;direction:rtl;text-align:right}
 .fb .why .enx{display:block;direction:ltr;text-align:left;margin-top:6px}
+.fb .why .lbl{color:var(--card2);font-size:12px}
+/* dark theme: --green2 is a pale green, so a filled card would be a light slab.
+   Keep the feedback dark and give it the light ink, like the light theme. */
+html[data-theme="dark"] .fb.ok{background:#22362C;border-color:#3A5245}
+html[data-theme="dark"] .fb.no{background:#31231F;border-color:#5C3A34}
+html[data-theme="dark"] .fb .why{color:#E9EDE3}
+html[data-theme="dark"] .fb .why .lbl{color:#C9D6C6}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
 .btn{font:inherit;font-size:14px;border-radius:11px;padding:10px 16px;border:1px solid var(--ink2);background:#41544A;color:#EDE8DE;cursor:pointer}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--ink2);font-weight:700}
@@ -119,7 +126,7 @@ const T = {
     review: 'راجع اللي غلطت فيه', redo: 'أعد المجموعة', nextSet: 'المجموعة اللي بعدها',
     backHome: 'كل المجموعات', reset: 'مسح التقدم', resetDone: 'اتمسح',
     tip: 'السؤال والاختيارات بالإنجليزي زي الامتحان، والسبب بيتكتب بالعربي وبعده بالإنجليزي. الاختيار بيتقفل بعد أول إجابة.',
-    allSets: 'المجموعات', done: 'خلصت', empty: 'لسه ما بدأتش',
+    allSets: 'المجموعات', setsN: 'مجموعات', done: 'خلصت', empty: 'لسه ما بدأتش',
     langBtn: 'English', nothingWrong: 'مفيش ولا غلطة، تمام كده.',
     progress: 'خلصت', rightSoFar: 'صح'
   },
@@ -134,7 +141,7 @@ const T = {
     review: 'What you missed', redo: 'Redo this set', nextSet: 'Next set',
     backHome: 'All sets', reset: 'Reset progress', resetDone: 'Cleared',
     tip: 'Questions and options stay in English like the exam; the reason follows the language you pick. An answer locks after the first tap.',
-    allSets: 'Sets', done: 'done', empty: 'not started',
+    allSets: 'Sets', setsN: 'sets', done: 'done', empty: 'not started',
     langBtn: 'عربي', nothingWrong: 'Nothing wrong in this set.',
     progress: 'Answered', rightSoFar: 'Correct'
   }
@@ -180,7 +187,7 @@ function renderHome() {
   [['tf', t('part1')], ['mcq', t('part2')]].forEach(([p, label]) => {
     const list = SETS.filter(s => s.part === p);
     h += '<div class="part"><h2>' + esc(label) + ' <span style="color:var(--dim);font-weight:400">(' + num(DATA[p].length) + ')</span></h2>' +
-      '<p class="meta">' + num(list.length) + ' ' + esc(t('allSets')) + '</p><div class="sets">';
+      '<p class="meta">' + num(list.length) + ' ' + esc(t('setsN')) + '</p><div class="sets">';
     list.forEach(s => {
       const sc = scoreOf(s);
       const done = sc.done === sc.total;
@@ -230,7 +237,7 @@ function drawQ() {
     const rightText = s.part === 'tf' ? q.opts[q.a] : 'ABCD'[q.a] + ') ' + q.opts[q.a];
     h += '<div class="fb on ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? '✓ ' + esc(t('correct')) : '✗ ' + esc(t('wrong'))) + '</b>' +
       (ok ? '' : '<div style="font-size:13px;margin-bottom:6px">' + esc(t('right')) + ': <strong>' + esc(rightText) + '</strong></div>') +
-      '<div class="why"><span style="color:var(--dim);font-size:12px">' + esc(t('why')) + '</span>' +
+      '<div class="why"><span class="lbl">' + esc(t('why')) + '</span>' +
       '<span class="arx">' + esc(q.ar) + '</span><span class="enx">' + esc(q.en) + '</span></div></div>';
   }
   h += '<div class="actions">';
