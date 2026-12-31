@@ -243,6 +243,17 @@
       '<button type="button" class="sk-pop-x" aria-label="' + esc(t("Close", "إغلاق")) + '">' +
       '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
     document.body.appendChild(d);
+    /* the bottom tab bar belongs to the page, not to us: sit above it rather than on
+       top of it, and fall back to 16px on a page that has none */
+    try {
+      var tb = document.querySelector(".tabbar");
+      var gap = 16;
+      if (tb) {
+        var r = tb.getBoundingClientRect();
+        if (r.height > 0 && Math.abs(r.bottom - window.innerHeight) < 6) gap = Math.round(r.height) + 16;
+      }
+      d.style.bottom = "calc(" + gap + "px + env(safe-area-inset-bottom,0px))";
+    } catch (e) {}
     var t1 = setTimeout(close, 5200), t2 = setTimeout(close, 9000);
     function close() {
       clearTimeout(t1); clearTimeout(t2);
