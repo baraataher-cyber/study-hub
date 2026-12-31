@@ -1212,16 +1212,17 @@
       /* the way back into the work is the first thing on the page, not the fourth */
       safe(function () { return pickUpCard(ar); },
         '<div class="card continue"><div class="cont-main"><h3>' + (ar ? "كمّل من هنا" : "Pick up here") + '</h3><div class="s">' + (ar ? "افتح أي مادة وكمّل عادي." : "Open any subject and carry on.") + "</div></div></div>") +
-      safe(function () { return window.MNU_STREAK_HOME ? window.MNU_STREAK_HOME() : ""; }, "") +
       (function () {
         var m = visitMoment();
         if (m) setHubLine(m, "days");
         return hubLine.text ? '<p class="mnu-say mnu-say-hub">' + esc(hubLine.text) + "</p>" : "";
       })() +
+      '<div class="home-duo">' +
+      safe(function () { return window.MNU_STREAK_HOME ? window.MNU_STREAK_HOME() : ""; }, "") +
       '<div class="home-top"><div class="ht-main">' +
         safe(function () { return nextExamCard(ar); },
           '<div class="card hero-exam"><div class="wk-msg">' + (ar ? "تعذر تحميل الامتحان الجاي" : "Could not load the next exam") + "</div>" + retryBtn + "</div>") +
-      '</div></div>' +
+      '</div></div></div>' +
       safe(function () { return homeSections(ar); }, "") +
       safe(function () { return signInRow(ar); }, "") +
       safe(function () { return planCard(ar); }, "") +

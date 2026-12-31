@@ -2235,3 +2235,20 @@ body.is-home .home-xp{display:none}
 /* the countdown is one sentence: no label on one side and a number on the other */
 .countdown{display:flex;align-items:baseline;gap:6px;font-size:13px;letter-spacing:0;text-transform:none;color:var(--ink2)}
 .countdown .v{margin-inline-start:0;display:inline-flex;align-items:baseline;gap:4px}
+
+/* ---------- desktop: the page uses its width instead of one long column ---------- */
+@media (min-width:1024px){
+  /* the exam card and the streak stand next to each other, the exam card capped so
+     its lines stay readable */
+  .home-duo{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:var(--s4);align-items:start}
+  .home-duo .home-top{margin:0}
+  .home-duo .hero-exam{max-width:560px}
+  /* the subject list is a two-column grid, each row its own card again */
+  .home-sec{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);padding:var(--s2)}
+  .home-sec > * + *{border-top:0}
+  .home-sec > *{border:1px solid var(--line2);border-radius:var(--rs);background:var(--card)}
+  .home-sec > *:hover{border-color:var(--gline)}
+  /* a button on a desktop is as wide as its words, not as wide as the card */
+  .btn,.btn-primary,.btn-sm{width:auto}
+  .hero-exam .xe-cta,.ec-cta .btn,.continue .right .btn{flex:0 0 auto;width:auto;max-width:320px}
+}
