@@ -472,6 +472,23 @@ const DATA = {"essays": [{"id": 1, "topic": "Relations", "marks": 12, "stem": {"
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+/* Arabic that carries a formula: escape, then isolate each non-Arabic run in one bdi with
+   its surrounding spaces outside, so a set or an equation cannot be reordered across a line
+   break by the bidi algorithm. */
+const bi = (s) => {
+  const t = esc(s);
+  const AR = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/;
+  let out = '', i = 0;
+  while (i < t.length) {
+    if (AR.test(t[i]) || t[i] === '\n') { out += t[i]; i++; continue; }
+    let j = i;
+    while (j < t.length && !AR.test(t[j]) && t[j] !== '\n') j++;
+    const run = t.slice(i, j), m2 = run.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    out += (m2 && m2[2]) ? m2[1] + '<bdi dir="ltr" style="white-space:nowrap">' + m2[2] + '</bdi>' + m2[3] : run;
+    i = j;
+  }
+  return out;
+};
 const LET = ['A', 'B', 'C', 'D'];
 const calm = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 const KEY = 'ds-final-mock-v1';
@@ -515,12 +532,12 @@ function renderEssays() {
         <div class="m">${e.marks} marks</div>
       </div>
       <div class="en" style="font-size:14.5px;line-height:23px">${esc(e.stem.en)}</div>
-      <div class="ar" style="margin-top:6px">${esc(e.stem.ar)}</div>
+      <div class="ar" style="margin-top:6px">${bi(e.stem.ar)}</div>
       ${e.parts.map(p => `
         <div class="part">
           <div class="part-h"><span class="l">${esc(p.label)}</span><span class="mk">${p.marks} ${p.marks === 1 ? 'mark' : 'marks'}</span></div>
           <div class="en" style="font-size:14px;line-height:22px">${esc(p.q.en)}</div>
-          <div class="ar">${esc(p.q.ar)}</div>
+          <div class="ar">${bi(p.q.ar)}</div>
           <div class="btn-row" style="margin-top:10px">
             <button class="btn btn-sm" type="button" data-sol="${i}-${p.label}">الإجابة النموذجية</button>
           </div>
@@ -529,7 +546,7 @@ function renderEssays() {
             ${p.model.map((m, k) => `
               <div class="step"><span class="sn">${k + 1}</span><div class="sc">
                 <div class="en" style="white-space:pre-wrap">${esc(m.en)}</div>
-                <div class="ar" style="white-space:pre-wrap">${esc(m.ar)}</div>
+                <div class="ar" style="white-space:pre-wrap">${bi(m.ar)}</div>
               </div></div>`).join('')}
           </div>
         </div>`).join('')}
@@ -548,13 +565,13 @@ function renderMcq() {
     <article class="q" id="q-${i + 1}">
       <div class="qh">
         <span class="qn">${String(i + 1).padStart(2, '0')}</span>
-        <span class="qt"><span class="en">${esc(q.q.en)}</span>${q.q.ar ? `<span class="ar">${esc(q.q.ar)}</span>` : ''}</span>
+        <span class="qt"><span class="en">${esc(q.q.en)}</span>${q.q.ar ? `<span class="ar">${bi(q.q.ar)}</span>` : ''}</span>
         <span class="qmeta">${esc(q.topic)}</span>
       </div>
       ${q.opts.map((o, k) => `
         <button class="opt" type="button" data-q="${i}" data-k="${k}" aria-pressed="${S.answers[i] === k}">
           <span class="k">${LET[k]}</span>
-          <span><span class="en">${esc(o.en)}</span>${o.ar ? `<span class="ar">${esc(o.ar)}</span>` : ''}</span>
+          <span><span class="en">${esc(o.en)}</span>${o.ar ? `<span class="ar">${bi(o.ar)}</span>` : ''}</span>
         </button>`).join('')}
       <div class="why hide" id="why-${i}"></div>
     </article>`).join('');
@@ -724,7 +741,7 @@ function mark() {
       why.classList.remove('hide');
       why.innerHTML = `<div class="tag">Why · ${esc(q.topic)}</div>
         <div class="en">${esc(q.why.en)}</div>
-        ${q.why.ar ? `<div class="ar">${esc(q.why.ar)}</div>` : ''}`;
+        ${q.why.ar ? `<div class="ar">${bi(q.why.ar)}</div>` : ''}`;
     }
   });
   const marks = (right * MARK);
@@ -748,14 +765,14 @@ function mark() {
     return `<div class="rev-q">
       <div class="rev-h"><span class="qn">${String(i + 1).padStart(2, '0')}</span><span class="chip ${st}">${label}</span><span class="qmeta">${esc(q.topic)}</span></div>
       <div class="en" style="font-size:14px;line-height:22px">${esc(q.q.en)}</div>
-      ${q.q.ar ? `<div class="ar">${esc(q.q.ar)}</div>` : ''}
+      ${q.q.ar ? `<div class="ar">${bi(q.q.ar)}</div>` : ''}
       <div style="margin-top:8px;font-size:13.5px">
         <div><b>Answer:</b> ${LET[q.ans]} · <span class="en">${esc(q.opts[q.ans].en)}</span></div>
         ${a !== null && a !== q.ans ? `<div style="color:var(--bad)"><b>You picked:</b> ${LET[a]} · ${esc(q.opts[a].en)}</div>` : ''}
       </div>
       <div class="why" style="border-top:1px dashed var(--line);margin-top:8px">
         <div class="en">${esc(q.why.en)}</div>
-        ${q.why.ar ? `<div class="ar">${esc(q.why.ar)}</div>` : ''}
+        ${q.why.ar ? `<div class="ar">${bi(q.why.ar)}</div>` : ''}
       </div>
     </div>`;
   }).join('');
