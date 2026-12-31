@@ -2222,3 +2222,16 @@ pre code,pre{unicode-bidi:isolate}
 /* the home page's first screen is the greeting, the way back into the work and the
    next exam: the XP strip is not one of them, so it stays off home */
 body.is-home .home-xp{display:none}
+
+/* the next exam is the page's first card, not one row of the grid */
+.exam-hero{margin:var(--s4) 0 0}
+.exam-hero .card.exam{border-color:var(--gline);box-shadow:0 2px 16px rgba(24,32,26,.07)}
+.exam-hero .card.exam h3{font-size:22px;line-height:30px}
+
+/* one word beside a label that has nothing behind it yet */
+.fact .lbl .soon{font-style:normal;font-size:12px;line-height:16px;letter-spacing:0;text-transform:none;
+  color:var(--tan);border:1px solid var(--line2);border-radius:999px;padding:0 6px}
+
+/* the countdown is one sentence: no label on one side and a number on the other */
+.countdown{display:flex;align-items:baseline;gap:6px;font-size:13px;letter-spacing:0;text-transform:none;color:var(--ink2)}
+.countdown .v{margin-inline-start:0;display:inline-flex;align-items:baseline;gap:4px}

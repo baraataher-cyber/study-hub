@@ -1419,14 +1419,6 @@
     if (!st.tabChosen) { try { st.tab = tabFromCalendar(); } catch (e) {} }
     var ar = L() === "ar", list = D.exams[st.tab] || D.exams.practical;
     var nowMs = Date.now();
-    /* the next exam sits above the tabs, whichever tab is open: a visitor should
-       never have to guess which tab holds the exam that is actually coming */
-    var nxAny = null;
-    D.exams.practical.concat(D.exams.final).forEach(function (e) {
-      var cm = committeeFor(e), t = examDateTime(e, cm).getTime();
-      if (examEndMs(e, cm) <= nowMs) return;
-      if (!nxAny || t < nxAny.t) nxAny = { e: e, cm: cm, t: t, k: D.exams.practical.indexOf(e) > -1 ? "practical" : "final" };
-    });
     function endOf(x) { return examEndMs(x, committeeFor(x)); }
     list = list.slice().sort(function (x, y) {
       var ex = endOf(x), ey = endOf(y), px = ex <= nowMs, py = ey <= nowMs;
@@ -1436,18 +1428,13 @@
     /* one exam is "the next one" across the whole site, not once per tab: the
        home card names it, and only that card here wears the same badge */
     var gNext = nextExam(ar), gWhen = gNext ? gNext.date : null;
-    /* the strip only earns its place when the next exam is on the other tab: when its
-       own card is right here, that card already says it and the strip repeats it */
-    var nextOnScreen = !!gWhen && list.some(function (e) { return e.date === gWhen; });
-    var strip = (nxAny && !nextOnScreen) ? '<button type="button" class="card next-strip" data-tab="' + nxAny.k + '">' +
-      '<span class="ns-k">' + (ar ? "امتحانك الجاي" : "YOUR NEXT EXAM") + "</span>" +
-      '<span class="ns-main"><b>' + esc(T(nxAny.e.name)) + "</b><span>" + esc(T(nxAny.e.day)) + "</span></span>" +
-      '<span class="ns-when">' + leftFor(nxAny.t, !!(nxAny.cm || timeKnown(nxAny.e)), ar) + "</span></button>" : "";
+    /* the next exam leaves the grid: it is the page's first card, above the tabs and
+       the promo, and the rest of the list carries on underneath it */
+    var nextCard = "";
     var cards = list.map(function (e, idx) {
       var cm = committeeFor(e);
       var c = cdExam(e, cm), past = endOf(e) <= nowMs, next = !!gWhen && e.date === gWhen;
       var badge = past ? (ar ? "مكتمل" : "Done") : next ? (ar ? "الجاي" : "Next up") : (ar ? "قادم" : "Upcoming");
-      var label = next ? (ar ? "الوقت للامتحان" : "Time to exam") : (ar ? "لحد تاريخ الامتحان" : "Until exam date");
       var showTime = cm ? ("<bdi class=\"xe-time\">" + rangeText(cm.start, cm.end) + "</bdi>") : "<bdi class=\"xe-time\">" + T(e.time) + "</bdi>";
       var showRoom = cm ? ((ar ? "معمل " : "Lab ") + cm.lab) : T(e.room);
       var showSeat = cm ? String(cm.n) : (signedIn() ? e.seat : null);
@@ -1472,20 +1459,24 @@
         facts = '<div class="facts"><div class="fact" style="grid-column:1/-1"><div class="lbl">' + I.clock + " " + (ar ? "الوقت والقاعة" : "Time and room") + '</div><b>' + (ar ? "لسه متعلنش" : "Not announced yet") + "</b></div>" +
           (showSeat ? '<div class="fact"><div class="lbl">' + I.seat + " " + (ar ? "المقعد" : "Seat") + "</div><b>" + showSeat + "</b></div>" : "") + "</div>";
       } else {
+        /* what is not out yet says «لسه» beside its own label: one word where the
+           reader looks, instead of a sentence under the whole card */
+        var soonTag = '<i class="soon">' + (ar ? "لسه" : "soon") + "</i>";
+        var roomWord = isPrac ? (ar ? "المعمل" : "Room / lab") : (ar ? "المكان" : "Venue");
         facts = '<div class="facts">' +
-          '<div class="fact"><div class="lbl">' + I.clock + " " + (ar ? "الوقت" : "Time") + "</div><b>" + showTime + "</b></div>" +
-          '<div class="fact"><div class="lbl">' + I.pin + " " + (isPrac ? (ar ? "المعمل" : "Room / lab") : (ar ? "المكان" : "Venue")) + "</div><b>" + showRoom + "</b></div>" +
+          '<div class="fact"><div class="lbl">' + I.clock + " " + (ar ? "الوقت" : "Time") + (timeUnknown ? soonTag : "") + "</div><b>" + (timeUnknown ? (ar ? "متعلنش" : "Not announced") : showTime) + "</b></div>" +
+          '<div class="fact"><div class="lbl">' + I.pin + " " + roomWord + (roomUnknown ? soonTag : "") + "</div><b>" + (roomUnknown ? (ar ? "متعلنش" : "Not announced") : showRoom) + "</b></div>" +
           (showSeat ? '<div class="fact"><div class="lbl">' + I.seat + " " + (ar ? "المقعد" : "Seat") + "</div><b>" + showSeat + "</b></div>" : "") +
           "</div>";
       }
       /* the oral line belongs to the practical, not to every OS exam: on the January
          final it read as if the final were today and had an oral part */
       if (e.subjId === "os" && isPrac && !past) facts += '<div class="cm-line oral-line">' + oralLine(ar) + "</div>";
-      else if ((timeUnknown || roomUnknown) && !past && !isToday) facts += '<div class="cm-line muted">' + (ar ? "أول ما الوقت والقاعة ينزلوا هيظهروا هنا على الكارت." : "Once the time and room are announced they show up here on this card.") + "</div>";
-      return '<div class="card exam' + (past ? " done" : next ? " next" : "") + '">' +
+
+      var html = '<div class="card exam' + (past ? " done" : next ? " next" : "") + '">' +
         '<div class="top"><span class="date">' + I.cal + " " + T(e.day) + '</span><span class="badge">' + badge + "</span></div>" +
         "<h3>" + nameHTML(T(e.name)) + "</h3>" +
-        (timeUnknown && !past ? '<div class="countdown">' + I.clock + " " + (ar ? "الامتحان" : "Exam") + '<span class="v">' + leftFor(examDateTime(e, cm).getTime(), false, ar) + "</span></div>" : "") +
+        (timeUnknown && !past ? '<div class="countdown">' + I.clock + (ar ? "فاضل " : "") + '<span class="v">' + leftFor(examDateTime(e, cm).getTime(), false, ar) + "</span>" + (next ? (ar ? " على امتحانك" : " to your exam") : (ar ? " على الامتحان" : " to the exam")) + "</div>" : "") +
         (!timeUnknown && c ? (function () {
           var showH = !!(cm || timeKnown(e));
           var bits = [];
@@ -1507,14 +1498,17 @@
               if (c.m > 0) bits.push(unit(c.m, "min"));
             } else bits.push(unit(Math.max(1, c.mi), "min"));
           }
-          return '<div class="countdown">' + I.clock + " " + label + '<span class="v">' + bits.join(ar ? '<em class="cnt-and">و</em>' : "") + "</span></div>";
+          /* one sentence, not a label on one side and a number on the other */
+          return '<div class="countdown">' + I.clock + (ar ? "فاضل " : "") + '<span class="v">' + bits.join(ar ? '<em class="cnt-and">و</em>' : "") + "</span>" + (next ? (ar ? " على امتحانك" : " to your exam") : (ar ? " على الامتحان" : " to the exam")) + "</div>";
         })() : "") +
         facts + (past ? "" : pacingLine(e, ar)) + "</div>";
+      if (next) { nextCard = html; return ""; }
+      return html;
     }).join("");
     return '<h1 class="h">' + (ar ? "جدول الامتحانات" : "Exam schedule") + "</h1>" +
       '<p class="sub">' + (ar ? "مواعيد العملي والنهائي، مع عدّاد مباشر بتوقيت القاهرة." : "Practical and final dates, with a live countdown in Cairo time.") + "</p>" +
-      strip + '<div class="tabs"><button class="tab' + (st.tab === "practical" ? " on" : "") + '" data-tab="practical">' + (ar ? "العملي" : "Practicals") + '<span class="pill">' + D.exams.practical.length + '</span></button><button class="tab' + (st.tab === "final" ? " on" : "") + '" data-tab="final">' + (ar ? "النهائي" : "Finals") + '<span class="pill">' + D.exams.final.length + "</span></button></div>" +
-      mockExamRow(ar) +
+      (nextCard ? '<div class="exam-hero">' + nextCard + "</div>" : "") +
+      mockExamRow(ar) + '<div class="tabs"><button class="tab' + (st.tab === "practical" ? " on" : "") + '" data-tab="practical">' + (ar ? "العملي" : "Practicals") + '<span class="pill">' + D.exams.practical.length + '</span></button><button class="tab' + (st.tab === "final" ? " on" : "") + '" data-tab="final">' + (ar ? "النهائي" : "Finals") + '<span class="pill">' + D.exams.final.length + "</span></button></div>" +
       '<div class="list-surface exam-grid">' + cards + "</div>" + schedulePdfCard(ar) + formatsCard(ar);
   }
 
