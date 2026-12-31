@@ -319,7 +319,7 @@
       value: OPTS.code || "",
       mode: modeFor(),
       lineNumbers: true,
-      lineWrapping: false,
+      lineWrapping: true,
       indentUnit: 2,
       tabSize: 2,
       viewportMargin: 12,
