@@ -1663,6 +1663,11 @@ button,a,.lv-chip,.mnu-acct-btn,.mark{-webkit-tap-highlight-color:transparent;to
 
 /* the tab underline slides in instead of appearing */
 .tab.on::after{animation:ixTabBar var(--ix-move) var(--ix-ease) both;transform-origin:100% 50%}
+/* The green marker of a selected tab is a 2px underline on that tab's own bottom edge.
+   The growing ::after above is a hit area, not the marker: it was painting green across
+   the tab box and landing above the row, so the underline sat under the wrong thing. */
+.tabs .tab.on::after{background:transparent!important;animation:none!important}
+.tabs .tab.on::before{content:"";position:absolute;inset-inline:8px;bottom:-2px;height:2px;border-radius:2px;background:var(--green)}
 [dir="ltr"] .tab.on::after{transform-origin:0 50%}
 @keyframes ixTabBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
