@@ -2477,7 +2477,9 @@
       if (ar && String(title).indexOf("<") < 0) {
         title = String(title).replace(/([A-Za-z][A-Za-z0-9 &+\-.,'\u2019]*[A-Za-z0-9]|[A-Za-z])/g, '<bdi dir="ltr">$1</bdi>');
       }
-      sub = (note ? note + " · " : "") + (done > 0 ? done + " / " + tot + " " + (ar ? "مكتمل في " + T(s.short) : "done in " + T(s.short)) : (ar ? count(tot, "lec", true) + " في " + T(s.short) : count(tot, "lec", ar) + " in " + T(s.short)));
+      /* the line above the title already names the subject and its count, so a
+         subject with nothing ticked says nothing twice: the sub line stays empty */
+      sub = (note ? note + " · " : "") + (done > 0 ? done + " / " + tot + " " + (ar ? "مكتمل في " + T(s.short) : "done in " + T(s.short)) : "");
       cta = href
         ? '<a class="btn btn-primary btn-sm" href="' + href + '" target="_blank" rel="noopener">' + (ar ? "افتح الملف" : "Open the file") + " " + I.arrow + "</a>"
         : '<button class="btn btn-primary btn-sm" data-go="subject/' + s.id + '">' + (ar ? "افتح المادة" : "Open subject") + " " + I.arrow + "</button>";
@@ -2490,7 +2492,7 @@
     return '<div class="section-head"><h2>' + (ar ? (started ? "كمّل من حيث وقفت" : "ابدأ من هنا") : (started ? "CONTINUE WHERE YOU LEFT OFF" : "START HERE")) + "</h2></div>" +
       '<div class="card continue"><div class="cont-main"><div class="k">' + T(s.name) + " · " + count(n.l, "lec", ar) + " · " + (n.sec ? count(n.sec, "sec", ar) : "") + "</div>" +
       "<h3>" + title + "</h3>" +
-      '<div class="s">' + sub + "</div></div>" +
+      (sub ? '<div class="s">' + sub + "</div>" : "") + "</div>" +
       '<div class="right">' + cta +
         (target && href ? '<button class="btn btn-sm" data-go="subject/' + s.id + '">' + (ar ? "المادة" : "Subject") + "</button>" : "") +
       "</div></div>";
