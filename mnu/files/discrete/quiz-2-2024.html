@@ -87,6 +87,7 @@ summary::-webkit-details-marker{display:none}
   <article class="card">
     <div class="qhead"><span class="badge">1</span></div>
     <p class="qen">Determine whether each of these statements is true or false.</p>
+    <p class="qar">حدّد كل عبارة من دول صح ولا غلط.</p>
     <ol class="list" dir="ltr"><li>∅ ∈ ∅</li><li>{∅} ⊂ ∅</li><li>{∅} ∈ {∅}</li><li>{∅} ⊆ {∅}</li><li>∅ ∈ {∅}</li><li>∅ ⊂ {∅}</li></ol>
     <details><summary>شوف الحل</summary><div class="sol"><p>F · F · F · T · T · T.</p>
       <p>∅ مفيهاش عناصر، فمستحيل يكون فيها حاجة (1 و2 و3 غلط). و{∅} جزئية من نفسها (4 صح). و∅ عنصر في {∅} (5 صح)، وهي كمان جزئية حقيقية منها (6 صح).</p></div></details>
@@ -95,6 +96,7 @@ summary::-webkit-details-marker{display:none}
   <article class="card">
     <div class="qhead"><span class="badge">2</span></div>
     <p class="qen">Determine whether these statements are true or false.</p>
+    <p class="qar">حدّد العبارات دي صح ولا غلط.</p>
     <ol class="list" dir="ltr"><li>∅ ∈ {∅}</li><li>∅ ∈ {∅, {∅}}</li><li>{∅} ∈ {∅}</li><li>{∅} ⊂ {∅, {∅}}</li><li>{{∅}} ⊂ {{∅}, {∅}}</li><li>{∅} ∈ {{∅}}</li><li>{{∅}} ⊂ {∅, {∅}}</li></ol>
     <details><summary>شوف الحل</summary><div class="sol"><p>T · T · F · T · F · T · T.</p>
       <p>البند 5 غلط: <span class="m">{{∅}, {∅}}</span> عنصرين متطابقين، فالمجموعة بتنطبق لـ<span class="m">{{∅}}</span>، يعني الطرفين متساويين ومفيش «جزئية أصلية» (⊂).</p>
@@ -104,6 +106,7 @@ summary::-webkit-details-marker{display:none}
   <article class="card">
     <div class="qhead"><span class="badge">3</span></div>
     <p class="qen">Determine whether each of these statements is true or false.</p>
+    <p class="qar">حدّد كل عبارة من دول صح ولا غلط.</p>
     <ol class="list" dir="ltr"><li>x ∈ {x}</li><li>{x} ⊆ {x}</li><li>{x} ∈ {{x}}</li><li>∅ ⊆ {x}</li><li>{x} ∈ {x}</li><li>∅ ∈ {x}</li></ol>
     <details><summary>شوف الحل</summary><div class="sol"><p>T · T · T · T · F · F.</p>
       <p>∅ جزئية من أي مجموعة (4 صح) لكنها مش عنصر في {x} (6 غلط). و{x} مش عنصر في {x} — العنصر هو x.</p></div></details>
@@ -112,6 +115,7 @@ summary::-webkit-details-marker{display:none}
   <article class="card">
     <div class="qhead"><span class="badge">4</span></div>
     <p class="qen">What is the cardinality of each of these sets?</p>
+    <p class="qar">إيه عدد عناصر كل مجموعة من المجموعات دي؟</p>
     <ol class="list" dir="ltr"><li>∅</li><li>{∅}</li><li>{∅, {∅}}</li><li>{∅, {∅}, {∅, {∅}}}</li></ol>
     <details><summary>شوف الحل</summary><div class="sol"><p>0 · 1 · 2 · 3. كل بند بيضيف عنصر واحد جديد على اللي قبله.</p></div></details>
   </article>
@@ -119,6 +123,7 @@ summary::-webkit-details-marker{display:none}
   <article class="card">
     <div class="qhead"><span class="badge">5</span></div>
     <p class="qen">Let A = {a,b,c}, B = {x,y}, and C = {0,1}. Find A × B × C, C × B × A, C × A × B, B × B × B.</p>
+    <p class="qar">لو <bdi dir="ltr">A = {a,b,c}</bdi> و <bdi dir="ltr">B = {x,y}</bdi> و <bdi dir="ltr">C = {0,1}</bdi>، اوجد <bdi dir="ltr">A × B × C</bdi> و <bdi dir="ltr">C × B × A</bdi> و <bdi dir="ltr">C × A × B</bdi> و <bdi dir="ltr">B × B × B</bdi>.</p>
     <details><summary>شوف الحل</summary><div class="sol">
       <p><b>A × B × C</b> = {(a,x,0),(a,x,1),(a,y,0),(a,y,1),(b,x,0),(b,x,1),(b,y,0),(b,y,1),(c,x,0),(c,x,1),(c,y,0),(c,y,1)} — 12 عنصر.</p>
       <p><b>C × B × A</b> = {(0,x,a),(0,x,b),(0,x,c),(0,y,a),(0,y,b),(0,y,c),(1,x,a),(1,x,b),(1,x,c),(1,y,a),(1,y,b),(1,y,c)}.</p>
@@ -131,6 +136,7 @@ summary::-webkit-details-marker{display:none}
   <article class="card">
     <div class="qhead"><span class="badge">6</span></div>
     <p class="qen">Determine whether each of these functions is a bijection from R to R. a) f(x) = −3x + 4 &nbsp; b) f(x) = −3x² + 7</p>
+    <p class="qar">حدّد إذا كانت كل دالة من دول تقابل من <bdi dir="ltr">R</bdi> لـ <bdi dir="ltr">R</bdi>. a) <bdi dir="ltr">f(x) = −3x + 4</bdi>   b) <bdi dir="ltr">f(x) = −3x² + 7</bdi></p>
     <details><summary>شوف الحل</summary><div class="sol">
       <p><b>a) تقابل.</b> متباينة: <span class="m">−3x₁ + 4 = −3x₂ + 4 ⇒ x₁ = x₂</span>. وشاملة: <span class="m">x = (4 − y)/3</span> موجود لكل y.</p>
       <p><b>b) مش تقابل.</b> مش متباينة لأن <span class="m">f(2) = f(−2)</span>، ومش شاملة لأن <span class="m">−3x² + 7 ≤ 7</span> فمفيش x بيطلع أكبر من 7.</p>
@@ -140,6 +146,7 @@ summary::-webkit-details-marker{display:none}
   <article class="card">
     <div class="qhead"><span class="badge">7</span></div>
     <p class="qen">Let f(x) = ⌊x²/3⌋. Find f(S) if S = {−2, −1, 0, 1, 2, 3}.</p>
+    <p class="qar">لو <bdi dir="ltr">f(x) = ⌊x²/3⌋</bdi>، اوجد <bdi dir="ltr">f(S)</bdi> لو <bdi dir="ltr">S = {−2, −1, 0, 1, 2, 3}</bdi>.</p>
     <details><summary>شوف الحل</summary><div class="sol">
       <p><span class="m">f(−2) = ⌊4/3⌋ = 1</span>، <span class="m">f(−1) = 0</span>، <span class="m">f(0) = 0</span>، <span class="m">f(1) = 0</span>، <span class="m">f(2) = 1</span>، <span class="m">f(3) = 3</span>.</p>
       <p>يبقى <span class="m">f(S) = {0, 1, 3}</span>.</p>
@@ -149,6 +156,7 @@ summary::-webkit-details-marker{display:none}
   <article class="card">
     <div class="qhead"><span class="badge">8</span></div>
     <p class="qen">Find f∘g and g∘f, where f(x) = x² + 1 and g(x) = x + 2, are functions from R to R.</p>
+    <p class="qar">اوجد <bdi dir="ltr">f∘g</bdi> و <bdi dir="ltr">g∘f</bdi>، حيث <bdi dir="ltr">f(x) = x² + 1</bdi> و <bdi dir="ltr">g(x) = x + 2</bdi>، دالتين من <bdi dir="ltr">R</bdi> لـ <bdi dir="ltr">R</bdi>.</p>
     <details><summary>شوف الحل</summary><div class="sol">
       <p><span class="m">f∘g(x) = f(x+2) = (x+2)² + 1 = x² + 4x + 5</span>.</p>
       <p><span class="m">g∘f(x) = g(x²+1) = x² + 3</span>.</p>
@@ -159,6 +167,7 @@ summary::-webkit-details-marker{display:none}
   <article class="card">
     <div class="qhead"><span class="badge">9</span></div>
     <p class="qen">Find the first six terms of the sequence defined by the recurrence relation aₙ = −2aₙ₋₁, a₀ = −1.</p>
+    <p class="qar">اوجد أول ستة حدود للمتتابعة المعرّفة بعلاقة التراجع <bdi dir="ltr">aₙ = −2aₙ₋₁</bdi>، مع <bdi dir="ltr">a₀ = −1</bdi>.</p>
     <details><summary>شوف الحل</summary><div class="sol">
       <p><span class="m">−1, 2, −4, 8, −16, 32</span>.</p>
       <p>كل حد بيضرب في −2، والحد العام <span class="m">aₙ = (−1)ⁿ⁺¹ · 2ⁿ</span>.</p>
@@ -168,8 +177,11 @@ summary::-webkit-details-marker{display:none}
   <article class="card">
     <div class="qhead"><span class="badge">10</span></div>
     <p class="qen">For each of these lists of integers, provide a simple formula or rule and determine the next three terms.</p>
+    <p class="qar">لكل قائمة من الأعداد الصحيحة دي، هات صيغة أو قاعدة بسيطة وحدّد الثلاث حدود اللي بعدها.</p>
     <p class="qen" dir="ltr">a) 1, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 1, …</p>
+    <p class="qar">هات القاعدة والثلاث حدود اللي بعد كده.</p>
     <p class="qen" dir="ltr">b) 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, …</p>
+    <p class="qar">هات القاعدة والثلاث حدود اللي بعد كده.</p>
     <details><summary>شوف الحل</summary><div class="sol">
       <p><b>a)</b> واحد، وبعده صفر، وبعدهم 2 واحد، 2 صفر، 3 واحد، 3 صفر… فالبعد كده: <span class="m">1, 1, 1</span> (وبعدهم أربع صفريات).</p>
       <p><b>b)</b> كل عدد صحيح بيتكرر مرتين: <span class="m">1,2,2,3,3,…</span> والقاعدة <span class="m">aₙ = ⌊n/2⌋ + 1</span>. الليستة وقفت عند <span class="m">7, 7, 8, 8</span> — يعني 8 خلص مرتين — فالبعد كده: <b><span class="m">9, 9, 10</span></b>.</p>
@@ -179,8 +191,11 @@ summary::-webkit-details-marker{display:none}
   <article class="card">
     <div class="qhead"><span class="badge">11</span></div>
     <p class="qen">Same, for these lists.</p>
+    <p class="qar">نفس المطلوب، للقوائم دي.</p>
     <p class="qen" dir="ltr">a) 3, 6, 11, 18, 27, 38, 51, 66, 83, 102, …</p>
+    <p class="qar">هات القاعدة والثلاث حدود اللي بعد كده.</p>
     <p class="qen" dir="ltr">b) 7, 11, 15, 19, 23, 27, 31, 35, 39, 43, …</p>
+    <p class="qar">هات القاعدة والثلاث حدود اللي بعد كده.</p>
     <details><summary>شوف الحل</summary><div class="sol">
       <p><b>a)</b> الفروق 3، 5، 7، 9، 11، … يعني <span class="m">aₙ = n² + 2</span> (n من 1). البعد كده: <span class="m">123, 146, 171</span>.</p>
       <p><b>b)</b> متتابعة حسابية فرقها 4: <span class="m">aₙ = 4n + 3</span>. البعد كده: <span class="m">47, 51, 55</span>.</p>
@@ -190,6 +205,7 @@ summary::-webkit-details-marker{display:none}
   <article class="card">
     <div class="qhead"><span class="badge">12</span></div>
     <p class="qen">Compute the double sum: Σ (i = 0 to 3) Σ (j = 0 to 2) (3i + 2j)</p>
+    <p class="qar">احسب المجموع المزدوج ده:</p>
     <details><summary>شوف الحل</summary><div class="sol">
       <p>الداخلية: <span class="m">Σⱼ (3i + 2j) = 3(3i) + 2(0+1+2) = 9i + 6</span>.</p>
       <p>الخارجية: <span class="m">Σᵢ (9i + 6) = 9(0+1+2+3) + 6(4) = 54 + 24 = 78</span>.</p>
@@ -199,6 +215,7 @@ summary::-webkit-details-marker{display:none}
   <article class="card">
     <div class="qhead"><span class="badge">13</span></div>
     <p class="qen">Let A = [[1,1],[0,1]] and B = [[0,1],[1,0]]. Find a) A ∨ B &nbsp; b) A ∧ B &nbsp; c) A ⊙ B.</p>
+    <p class="qar">لو <bdi dir="ltr">A = [[1,1],[0,1]]</bdi> و <bdi dir="ltr">B = [[0,1],[1,0]]</bdi>، اوجد a) <bdi dir="ltr">A ∨ B</bdi>   b) <bdi dir="ltr">A ∧ B</bdi>   c) <bdi dir="ltr">A ⊙ B</bdi>.</p>
     <details><summary>شوف الحل</summary><div class="sol">
       <p><b>a)</b> <span class="m">A ∨ B = [[1,1],[1,1]]</span> (OR عنصر بعنصر).</p>
       <p><b>b)</b> <span class="m">A ∧ B = [[0,1],[0,0]]</span> (AND عنصر بعنصر).</p>
@@ -209,6 +226,7 @@ summary::-webkit-details-marker{display:none}
   <article class="card">
     <div class="qhead"><span class="badge">14</span></div>
     <p class="qen">Let R be the relation {(1,2), (1,3), (2,3), (2,4), (3,1)}, and let S be the relation {(2,1), (3,1), (3,2), (4,2)}. Find S∘R.</p>
+    <p class="qar">لو <bdi dir="ltr">R</bdi> علاقة = <bdi dir="ltr">{(1,2), (1,3), (2,3), (2,4), (3,1)}</bdi>، و <bdi dir="ltr">S</bdi> علاقة = <bdi dir="ltr">{(2,1), (3,1), (3,2), (4,2)}</bdi>، اوجد <bdi dir="ltr">S∘R</bdi>.</p>
     <details><summary>شوف الحل</summary><div class="sol">
       <p><span class="m">S∘R = {(1,1), (1,2), (2,1), (2,2)}</span>.</p>
       <p>الطريق: (1,2)∈R و(2,1)∈S → (1,1). (1,3)∈R و(3,2)∈S → (1,2). (2,3)∈R و(3,1)∈S → (2,1). (2,4)∈R و(4,2)∈S → (2,2).</p>
@@ -229,6 +247,7 @@ summary::-webkit-details-marker{display:none}
 -->
 <div class="qhead"><span class="badge">15</span></div>
     <p class="qen">Let R be the relation on {1,2,3,4,5} containing (1,1),(1,2),(1,3),(2,3),(2,4),(3,1),(3,4),(3,5),(4,2),(4,5),(5,1),(5,2),(5,4). Find a) R² b) R³ c) R⁴ d) R⁵.</p>
+    <p class="qar">لو <bdi dir="ltr">R</bdi> علاقة على <bdi dir="ltr">{1,2,3,4,5}</bdi> فيها الأزواج اللي فوق، اوجد a) <bdi dir="ltr">R²</bdi> b) <bdi dir="ltr">R³</bdi> c) <bdi dir="ltr">R⁴</bdi> d) <bdi dir="ltr">R⁵</bdi>.</p>
     <details><summary>شوف الحل</summary><div class="sol">
       <p>جواب الورقة هنا غلط: الورقة كاتبة 14 زوج في <span class="m">R²</span> و19 في <span class="m">R³</span>. الصح تحت، وكل واحدة محسوبة بالتركيب خطوة خطوة.</p>
       <p><b>R²</b> = {(1,1),(1,2),(1,3),(1,4),(1,5),(2,1),(2,2),(2,4),(2,5),(3,1),(3,2),(3,3),(3,4),(3,5),(4,1),(4,2),(4,3),(4,4),(5,1),(5,2),(5,3),(5,4),(5,5)} — <b>23 زوج</b>.</p>
@@ -244,6 +263,7 @@ summary::-webkit-details-marker{display:none}
   <article class="card">
     <div class="qhead"><span class="badge">16</span></div>
     <p class="qen">List the ordered pairs in the relation on {1,2,3} corresponding to this matrix (rows and columns in increasing order): [[1,1,1],[1,0,1],[1,1,1]]</p>
+    <p class="qar">اكتب الأزواج المرتبة في العلاقة على <bdi dir="ltr">{1,2,3}</bdi> اللي بتمثلها المصفوفة دي (الصفوف والأعمدة بترتيب تصاعدي):</p>
     <details><summary>شوف الحل</summary><div class="sol">
       <p><span class="m">{(1,1),(1,2),(1,3),(2,1),(2,3),(3,1),(3,2),(3,3)}</span> — كل 1 في المصفوفة بيبقى زوج (صف، عمود)، و(2,2) ناقص لأن الخانة صفر.</p>
     </div></details>
@@ -252,6 +272,7 @@ summary::-webkit-details-marker{display:none}
   <article class="card">
     <div class="qhead"><span class="badge">17</span></div>
     <p class="qen">Let R be the relation represented by M_R = [[0,1,0],[0,0,1],[1,1,0]]. Find the matrices that represent a) R² b) R³ c) R⁴.</p>
+    <p class="qar">لو <bdi dir="ltr">R</bdi> العلاقة الممثّلة بـ <bdi dir="ltr">M_R = [[0,1,0],[0,0,1],[1,1,0]]</bdi>، اوجد المصفوفات اللي بتمثل a) <bdi dir="ltr">R²</bdi> b) <bdi dir="ltr">R³</bdi> c) <bdi dir="ltr">R⁴</bdi>.</p>
     <details><summary>شوف الحل</summary><div class="sol">
       <p><b>R²</b> = [[0,0,1],[1,1,0],[0,1,1]]</p>
       <p><b>R³</b> = [[1,1,0],[0,1,1],[1,1,1]]</p>
@@ -263,12 +284,14 @@ summary::-webkit-details-marker{display:none}
   <article class="card">
     <div class="qhead"><span class="badge">18</span></div>
     <p class="qen">List the ordered pairs in the relations represented by the directed graphs.</p>
+    <p class="qar">اكتب الأزواج المرتبة في العلاقات اللي بتمثلها الرسوم الموجّهة.</p>
     <details><summary>شوف الحل</summary><div class="sol"><p>صورة الرسم البياني في الورقة مش واضحة عندي (الأسهم والحلقات متداخلة)، ومش هخمّن. لو بعتلي صورة أوضح أو رسمتها بالكلام (مين بيشاور على مين) أكمّلها هنا على طول.</p></div></details>
   </article>
 
   <article class="card">
     <div class="qhead"><span class="badge">19</span></div>
     <p class="qen">Find the smallest relation containing {(1,2), (1,4), (3,3), (4,1)} that is a) reflexive and transitive. b) symmetric and transitive. c) reflexive, symmetric and transitive.</p>
+    <p class="qar">اوجد أصغر علاقة تحتوي على <bdi dir="ltr">{(1,2), (1,4), (3,3), (4,1)}</bdi> وتكون a) انعكاسية ومتعدية. b) متماثلة ومتعدية. c) انعكاسية ومتماثلة ومتعدية.</p>
     <details><summary>شوف الحل</summary><div class="sol">
       <p><b>a)</b> نضيف القطر (1,1),(2,2),(4,4)، وبالتعدية (4,1) و(1,2) يعطوا (4,2):<br><span class="m">{(1,2),(1,4),(3,3),(4,1),(1,1),(2,2),(4,4),(4,2)}</span></p>
       <p><b>b)</b> نضيف العكس (2,1),(4,1),(1,4),(1,2) وبعدين التعدية (1,1),(2,2),(4,4):<br><span class="m">{(1,2),(1,4),(3,3),(4,1),(2,1),(1,1),(2,2),(4,4),(4,2),(2,4)}</span></p>
