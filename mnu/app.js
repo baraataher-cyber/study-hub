@@ -1782,12 +1782,15 @@
           var bits = [ar ? k[0] : k[1]];
           if (x.s) bits.push(bytes(x.s, ar));
           if (x.p) bits.push(count(x.p, "page", ar));
-          if (k[2]) bits.push(ar ? "ينزّل" : "downloads");
+          /* the action is not a fact about the file: it leaves the meta line and sits
+             in its own place at the end of the card, so every card's meta reads the
+             same way — kind, size, pages — whatever kind of file it is */
           /* a file can carry its own name: the timed mock is a page whose filename
              says nothing, so it reads as what it is and keeps the filename on hover */
           var label = x.t ? (ar ? x.t.ar : x.t.en) : x.n;
           return '<a class="card extra-card" href="' + href + '" target="_blank" rel="noopener"' + (k[2] && !isTxt ? " download" : "") + ' title="' + esc(x.n) + '">' +
-            "<span><b><bdi>" + esc(label) + "</bdi></b><i>" + bits.map(function (t) { return "<bdi>" + esc(t) + "</bdi>"; }).join(" · ") + "</i></span></a>";
+            "<span><b><bdi>" + esc(label) + "</bdi></b><i>" + bits.map(function (t) { return "<bdi>" + esc(t) + "</bdi>"; }).join(" · ") + "</i>" +
+            (k[2] ? '<em class="ex-dl">' + (ar ? "ينزّل" : "download") + "</em>" : "") + "</span></a>";
         }).join("") + "</div>";
     }
     /* the Database page is read the night before the practical: the one file that
