@@ -1087,9 +1087,9 @@
       return '<button class="card subj-row" data-go="subject/' + s.id + '">' +
         '<span class="sr-mk" aria-hidden="true">' + (MARKS[s.id] || "?") + "</span>" +
         '<span class="sr-main"><b>' + T(s.name) + "</b><i>" + '<span class="nw">' + count(n.l, "lec", ar) + (n.sec ? " · " : "") + "</span>" + (n.sec ? '<span class="nw">' + count(n.sec, "sec", ar) + " · </span>" : "") +
-          '<span class="nw">' + (fin ? (ar ? "خلصت كلها" : "all done") : (ar ? "خلصت " + digits(d) + " من " + digits(tot) : digits(d) + " of " + digits(tot) + " done")) + "</span>" +
+          (d > 0 || fin ? '<span class="nw">' + (fin ? (ar ? "خلصت كلها" : "all done") : (ar ? "خلصت " + digits(d) + " من " + digits(tot) : digits(d) + " of " + digits(tot) + " done")) + "</span>" : "") +
           (fin ? ' <span class="sr-tag sr-tag-rev" title="' + (ar ? "خلصت كل المحاضرات والسكاشن — المطلوب مراجعة" : "every lecture and section is done - what is left is revision") + '">' + (ar ? "مراجعة" : "review") + "</span>" : (soonIds[s.id] ? ' <span class="sr-tag sr-tag-near">' + (ar ? "امتحان قريب" : "exam soon") + "</span>" : "")) + "</i></span>" +
-        '<span class="sr-pct' + (fin ? " done" : "") + '">' + (fin ? '<bdi dir="ltr">' + digits(pct) + "%</bdi>" : pctHTML(s)) + "</span>" +
+        (d > 0 || fin ? '<span class="sr-pct' + (fin ? " done" : "") + '">' + (fin ? '<bdi dir="ltr">' + digits(pct) + "%</bdi>" : pctHTML(s)) + "</span>" : "") +
         '<span class="chev">' + I.chev + "</span></button>";
     }).join("");
     var exams = '<button class="card subj-row exam-row" data-go="exams"><span class="sr-ico">' + I.cal + '</span><span class="sr-main"><b>' + (ar ? "جدول الامتحانات" : "Exam schedule") + "</b><i>" + (ar ? "العملي والنهائي" : "Practicals and finals") + '</i></span><span class="chev">' + I.chev + "</span></button>";
@@ -1209,6 +1209,9 @@
        into a subject. Everything else waits below it. */
     return '<h1 class="h">' + waveOnce() + esc(T(g)) + "</h1>" +
       '<p class="home-lede">' + (ar ? "جاهز تكمّل مذاكرتك؟" : "Ready to keep going?") + "</p>" +
+      /* the way back into the work is the first thing on the page, not the fourth */
+      safe(function () { return pickUpCard(ar); },
+        '<div class="card continue"><div class="cont-main"><h3>' + (ar ? "كمّل من هنا" : "Pick up here") + '</h3><div class="s">' + (ar ? "افتح أي مادة وكمّل عادي." : "Open any subject and carry on.") + "</div></div></div>") +
       safe(function () { return window.MNU_STREAK_HOME ? window.MNU_STREAK_HOME() : ""; }, "") +
       (function () {
         var m = visitMoment();
@@ -1223,11 +1226,6 @@
       safe(function () { return signInRow(ar); }, "") +
       safe(function () { return planCard(ar); }, "") +
       safe(function () { return mockMini(ar); }, "") +
-      safe(function () { return pickUpCard(ar); },
-        '<div class="section-head"><h2>' + (ar ? "كمّل من حيث وقفت" : "CONTINUE WHERE YOU LEFT OFF") + "</h2></div>" +
-        '<div class="card continue"><div class="cont-main"><h3>' + (ar ? "تعذر استرجاع آخر نشاط" : "Could not read your last activity") + "</h3>" +
-        '<div class="s">' + (ar ? "جرّب تاني، أو افتح أي مادة وكمّل عادي." : "Try again, or open any subject and carry on.") + "</div></div>" +
-        '<div class="right">' + retryBtn + "</div></div>") +
       '<div class="section-head"><h2>' + (ar ? "الأسبوع" : "THE WEEK") + '</h2><span class="meta">' + (ar ? "امتحانات الأسبوع من الجدول" : "This week’s exam days, from the schedule") + "</span></div>" +
       weekBlock(ar) +
       /* the announcement sits at the very bottom: a student should reach the
@@ -2479,7 +2477,7 @@
       if (ar && String(title).indexOf("<") < 0) {
         title = String(title).replace(/([A-Za-z][A-Za-z0-9 &+\-.,'\u2019]*[A-Za-z0-9]|[A-Za-z])/g, '<bdi dir="ltr">$1</bdi>');
       }
-      sub = (note ? note + " · " : "") + done + " / " + tot + " " + (ar ? "مكتمل في " + T(s.short) : "done in " + T(s.short));
+      sub = (note ? note + " · " : "") + (done > 0 ? done + " / " + tot + " " + (ar ? "مكتمل في " + T(s.short) : "done in " + T(s.short)) : (ar ? count(tot, "lec", true) + " في " + T(s.short) : count(tot, "lec", ar) + " in " + T(s.short)));
       cta = href
         ? '<a class="btn btn-primary btn-sm" href="' + href + '" target="_blank" rel="noopener">' + (ar ? "افتح الملف" : "Open the file") + " " + I.arrow + "</a>"
         : '<button class="btn btn-primary btn-sm" data-go="subject/' + s.id + '">' + (ar ? "افتح المادة" : "Open subject") + " " + I.arrow + "</button>";
@@ -2894,6 +2892,9 @@ return T(x.name) + " — " + k.l + T2({ en: " lectures, ", ar: " " + countWord(k
     var base = st.route.split("/")[0];
     /* the quiz is read in one sitting; the standing notice stays on the ordinary pages */
     document.body.classList.toggle("is-quiz", base === "quiz");
+    /* the home page opens on the work itself: the level strip waits for the
+       progress page, where a level is something to look at on purpose */
+    document.body.classList.toggle("is-home", base === "home");
     renderSidebar(); layoutChrome(); renderTopbar(); renderPhoneMenu(); renderTabbar(); bindSlimBar();
     var v = document.getElementById("view");
     /* a page he just opened arrives with one short move, and only a real page

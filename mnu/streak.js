@@ -192,6 +192,9 @@
       "</div>";
   }
   function blockHTML() {
+    /* nothing started and nothing ever reached: a zero on the first screen says
+       nothing a student can act on, so the block stays away until there is a day */
+    if (!S.cur && !S.best) return "";
     try { return '<div class="sk-block" data-sk-block>' + lineHTML() + hintHTML() + "</div>"; }
     catch (e) { return ""; }
   }

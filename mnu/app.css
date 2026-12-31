@@ -2218,3 +2218,7 @@ pre code,pre{unicode-bidi:isolate}
   .sh-a{min-height:44px}
   .wk-day{min-width:44px}
 }
+
+/* the home page's first screen is the greeting, the way back into the work and the
+   next exam: the XP strip is not one of them, so it stays off home */
+body.is-home .home-xp{display:none}
