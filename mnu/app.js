@@ -2298,7 +2298,7 @@
     var monday = new Date(d0.getTime() - off * 864e5);
     var which = st.wk === 1 ? 1 : 0;
     var start = new Date(monday.getTime() + which * 7 * 864e5);
-    var names = [{ en: "Mon", ar: "الاتنين" }, { en: "Tue", ar: "الثلاثاء" }, { en: "Wed", ar: "الأربع" }, { en: "Thu", ar: "الخميس" }, { en: "Fri", ar: "الجمعة" }, { en: "Sat", ar: "السبت" }, { en: "Sun", ar: "الحد" }];
+    var names = [{ en: "Mon", ar: "الاتنين" }, { en: "Tue", ar: "الثلاثاء" }, { en: "Wed", ar: "الأربعاء" }, { en: "Thu", ar: "الخميس" }, { en: "Fri", ar: "الجمعة" }, { en: "Sat", ar: "السبت" }, { en: "Sun", ar: "الأحد" }];
     var all = allExams();
     var subs = {};
     D.subjects.forEach(function (x) { subs[x.id] = x; });
