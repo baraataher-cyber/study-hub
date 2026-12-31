@@ -274,6 +274,16 @@ dialog::backdrop{background:rgba(8,12,18,.55);backdrop-filter:blur(2px)}
 @media(max-width:380px){
   .brand{display:none}
 }
+
+/* mnu-stack: the page keeps both languages at once. English first, Arabic under it. */
+html[data-lang="en"] .ar, html[data-lang="ar"] .en{display:block!important}
+html[data-lang="both"] .ar, html[data-lang="both"] .en{display:block!important}
+/* the chrome keeps one language: a control says it once, in Arabic */
+button .en,.btn .en{display:none!important}
+button .ar,.btn .ar{display:block!important}
+/* the way back is chrome: it says the subject once, in Arabic */
+.hub .en{display:none!important}
+.hub .ar{display:inline!important}
 </style>
 </head>
 <body>
@@ -763,5 +773,31 @@ if (S.submitted) { mark(); showStage('done'); }
 <script src="/study-hub/visit.js?v=2" defer></script>
 <script src="mnu/popupkeys.js?v=1"></script>
 <script src="mnu/theme.js?v=19"></script><script>(function(){try{if(window.MNU_THEME&&window.MNU_THEME.watch)window.MNU_THEME.watch();}catch(e){}})();</script>
+<script>
+/* mnu-stack: the paper reads both languages at once, English above its Arabic, and the
+   language switch goes: there is nothing left for it to switch to */
+(function(){
+  function stack(){
+    document.documentElement.dataset.lang="both";
+    document.body.classList.add("mnu-stack");
+    var seg=document.querySelector(".seg[role='group']");
+    if(seg&&seg.parentNode) seg.parentNode.removeChild(seg);
+    /* the way back is chrome: one line, Arabic. Inline !important because the page's
+       own "both" rule shows it twice and outranks a class rule. */
+    var be=document.querySelectorAll(".hub .en");
+    for(var b=0;b<be.length;b++) be[b].style.setProperty("display","none","important");
+    var ars=document.querySelectorAll(".ar");
+    for(var i=0;i<ars.length;i++){
+      var a=ars[i], e=a.nextElementSibling;
+      if(!e||e.nodeType!==1||!e.classList.contains("en")) continue;
+      if(a.closest("button")||e.closest("button")) continue;
+      a.parentNode.insertBefore(e,a);
+    }
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",stack);
+  else stack();
+  setTimeout(stack,300); setTimeout(stack,900);
+})();
+</script>
 </body>
 </html>
