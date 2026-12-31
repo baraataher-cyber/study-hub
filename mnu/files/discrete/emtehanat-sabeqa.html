@@ -18,6 +18,10 @@
 :root[data-theme="dark"]{--vio:var(--tan);--vio-soft:var(--tan-soft);--org:var(--tan);--org-soft:var(--tan-soft);--ar:var(--ink2);--mem-bg:var(--tan-soft);--mem-ink:var(--tan);--saw:var(--green2);--saw-ink:var(--green);--did:var(--tan-soft);--did-ink:var(--tan);--ok:var(--green);--ok-soft:var(--green2);--warn-soft:var(--tan-soft);--paper-ink:var(--ink);--paper-line:var(--ink);--reason:var(--green);--c1:var(--green);--c1s:var(--green2);--c2:var(--green);--c2s:var(--green2);--c3:var(--tan);--c3s:var(--tan-soft);--c4:var(--tan);--c4s:var(--tan-soft);--c5:var(--faint);--c5s:var(--green2);color-scheme:dark}
 /* the tan-soft fills need an ink that clears 4.5:1 on them; the hub warn (#8A5E22) lands at 3.98 on #E7D6BC. */
 :root:not([data-theme="dark"]){--warn:#6F4A1C;--c3:#6F4A1C}
+/* the row verdict chip in a truth table inks itself from --org, which stayed #8A5C27 and
+   landed at 4.05 on the tan fill. Same ink the other tan fills already use, scoped to the
+   chip so a gold elsewhere on the page keeps its colour. */
+:root:not([data-theme="dark"]) .rf .R,:root:not([data-theme="dark"]) .lr .rhs{color:#6F4A1C}
 /* the set/step chips inside a solution ink themselves from --teal and --gold; on the tan and
    green fills those land at 4.36 and 4.05 in light. Darken them inside the solution tables only,
    so a gold fill elsewhere on the page keeps its colour. */
