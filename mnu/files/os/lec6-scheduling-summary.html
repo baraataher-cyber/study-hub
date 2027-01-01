@@ -43,6 +43,7 @@ footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
 footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
 footer a.pdf{background:#3B5B4B;border-color:#3B5B4B;color:#FFFFFF}
 footer a.hub{background:#41544A;color:#EDE8DE}
+.ex p.exar{direction:rtl;text-align:right;color:var(--dim);margin:6px 0 0;font-size:.95rem;line-height:1.9;background:none}
 </style>
 <style id="bil-style">
 /* ---- bilingual separation layer (EN / AR) ---- */
@@ -90,12 +91,12 @@ td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 <li><b>MLQ and MLFQ</b><p class="en" data-bil="en" data-bil-lab="1">MLQ: separate fixed queues (foreground RR, background FCFS). MLFQ: processes move between queues by behaviour: new process starts at the top, and one that uses its whole quantum is demoted.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">MLQ </bdi>طوابير ثابتة، و<bdi class="bil-en bil-nw" dir="ltr"> MLFQ </bdi>العملية بتتنقل بين الطوابير حسب سلوكها: تبدأ فوق، واللي بياخد الـ<bdi class="bil-en bil-nw" dir="ltr"> quantum </bdi>كامل بينزل تحت.</p></li>
 </ol>
 <h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
-<div class="ex"><p class="q">FCFS: P1 (AT 0, BT 5), P2 (AT 1, BT 3)</p><p class="a">Gantt:  | P1 0-5 | P2 5-8 |
+<div class="ex"><p class="q">FCFS: P1 (AT 0, BT 5), P2 (AT 1, BT 3)</p><p class="exar" dir="rtl" lang="ar">مسألة <bdi dir="ltr">FCFS: P1 (AT 0, BT 5), P2 (AT 1, BT 3)</bdi></p><p class="a">Gantt:  | P1 0-5 | P2 5-8 |
 
 P1: CT=5, TAT=5-0=5, WT=5-5=0
 P2: CT=8, TAT=8-1=7, WT=7-3=4
 
-Average WT = (0+4)/2 = 2 ms</p></div>
+Average WT = (0+4)/2 = 2 ms</p><p class="exar" dir="rtl" lang="ar"><bdi dir="ltr">Gantt: | P1 0-5 | P2 5-8 |</bdi><br><bdi dir="ltr">P1: CT=5, TAT=5-0=5, WT=5-5=0</bdi><br><bdi dir="ltr">P2: CT=8, TAT=8-1=7, WT=7-3=4</bdi><br>متوسط الـ <bdi dir="ltr">WT</bdi> = <bdi dir="ltr">(0+4)/2 = 2 ms</bdi></p></div>
 <h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
 <ul class="chk">
 <li data-bil="ar" dir="rtl" lang="ar">أحسب<bdi class="bil-en bil-nw" dir="ltr"> TAT </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> WT </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> RT </bdi>لأي عملية من<bdi class="bil-en" dir="ltr"> Gantt chart</bdi></li>

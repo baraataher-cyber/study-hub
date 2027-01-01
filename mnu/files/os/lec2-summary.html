@@ -43,6 +43,7 @@ footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
 footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
 footer a.pdf{background:#3B5B4B;border-color:#3B5B4B;color:#FFFFFF}
 footer a.hub{background:#41544A;color:#EDE8DE}
+.ex p.exar{direction:rtl;text-align:right;color:var(--dim);margin:6px 0 0;font-size:.95rem;line-height:1.9;background:none}
 </style>
 <style id="bil-style">
 /* ---- bilingual separation layer (EN / AR) ---- */
@@ -88,11 +89,11 @@ td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 <li><b>OS structures</b><p class="en" data-bil="en" data-bil-lab="1">Monolithic (everything in one kernel: fast, hard to maintain), layered (easy to debug, slower), microkernel (only essentials in the kernel, drivers in user space: reliable, slower messages), loadable modules, hybrid (Windows NT, macOS).</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">monolithic </bdi>سريع بس أي<bdi class="bil-en bil-nw" dir="ltr"> bug </bdi>بيسقط النظام،<bdi class="bil-en bil-nw" dir="ltr"> microkernel </bdi>أأمن بس أبطأ بسبب الرسايل، والحديث<bdi class="bil-en bil-nw" dir="ltr"> hybrid </bdi>زي<bdi class="bil-en bil-nw" dir="ltr"> Windows </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> macOS.</bdi></p></li>
 </ol>
 <h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
-<div class="ex"><p class="q">What happens on a system call?</p><p class="a">user program (mode bit = 1, user mode)
+<div class="ex"><p class="q">What happens on a system call?</p><p class="exar" dir="rtl" lang="ar">بيحصل إيه في الـ <bdi dir="ltr">system call</bdi>؟</p><p class="a">user program (mode bit = 1, user mode)
    -&gt; system call / trap
 kernel runs the service (mode bit = 0, kernel mode)
    -&gt; returns the result
-user program continues in user mode</p></div>
+user program continues in user mode</p><p class="exar" dir="rtl" lang="ar">برنامج المستخدم (<bdi dir="ltr">mode bit = 1, user mode</bdi>)<br>→ <bdi dir="ltr">system call / trap</bdi><br>الـ <bdi dir="ltr">kernel</bdi> بينفّذ الخدمة (<bdi dir="ltr">mode bit = 0, kernel mode</bdi>)<br>→ بيرجّع النتيجة<br>وبرنامج المستخدم بيكمّل في <bdi dir="ltr">user mode</bdi>.</p></div>
 <h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
 <ul class="chk">
 <li data-bil="ar" dir="rtl" lang="ar">أفرّق<bdi class="bil-en bil-nw" dir="ltr"> batch </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> multiprogrammed </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> time-sharing </bdi>في سطر لكل واحد</li>

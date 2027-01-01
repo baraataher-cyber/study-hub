@@ -43,6 +43,7 @@ footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
 footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
 footer a.pdf{background:#3B5B4B;border-color:#3B5B4B;color:#FFFFFF}
 footer a.hub{background:#41544A;color:#EDE8DE}
+.ex p.exar{direction:rtl;text-align:right;color:var(--dim);margin:6px 0 0;font-size:.95rem;line-height:1.9;background:none}
 </style>
 <style id="bil-style">
 /* ---- bilingual separation layer (EN / AR) ---- */
@@ -89,13 +90,13 @@ td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 <li><b>Boot process</b><p class="en" data-bil="en" data-bil-lab="1">Power on → bootstrap program in ROM runs → it initialises CPU registers, device controllers and memory → loads the kernel → the kernel starts the first process (init) → init waits for an event.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الـ<bdi class="bil-en bil-nw" dir="ltr"> bootstrap </bdi>في<bdi class="bil-en" dir="ltr"> ROM (</bdi>مش الرام، عشان الرام بتفضى) هو اللي بيصحّي الجهاز ويحمّل الـ<bdi class="bil-en bil-nw" dir="ltr"> kernel</bdi>، والـ<bdi class="bil-en bil-nw" dir="ltr"> kernel </bdi>بيبدأ أول عملية<bdi class="bil-en bil-nw" dir="ltr"> init.</bdi></p></li>
 </ol>
 <h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
-<div class="ex"><p class="q">The five steps of interrupt handling</p><p class="a">1. CPU is interrupted
+<div class="ex"><p class="q">The five steps of interrupt handling</p><p class="exar" dir="rtl" lang="ar">الخمس خطوات لمعالجة الـ <bdi dir="ltr">interrupt</bdi></p><p class="a">1. CPU is interrupted
 2. CPU stops the current process
 3. CPU transfers control to a fixed location
 4. CPU executes the interrupt service routine
 5. CPU resumes the interrupted process
 
-(state of the old process is saved first, so it resumes exactly where it stopped)</p></div>
+(state of the old process is saved first, so it resumes exactly where it stopped)</p><p class="exar" dir="rtl" lang="ar">١. الـ <bdi dir="ltr">CPU</bdi> بيتقاطع (<bdi dir="ltr">interrupt</bdi>).<br>٢. الـ <bdi dir="ltr">CPU</bdi> بيوقف العملية اللي شغالة.<br>٣. الـ <bdi dir="ltr">CPU</bdi> بيحوّل التحكم لمكان ثابت.<br>٤. الـ <bdi dir="ltr">CPU</bdi> بينفّذ روتين خدمة الـ <bdi dir="ltr">interrupt</bdi> (<bdi dir="ltr">ISR</bdi>).<br>٥. الـ <bdi dir="ltr">CPU</bdi> بيرجع يكمّل العملية اللي اتقاطعت.<br>(حالة العملية القديمة بتتحفظ الأول، فبترجع تكمّل من نفس النقطة بالظبط.)</p></div>
 <h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
 <ul class="chk">
 <li data-bil="ar" dir="rtl" lang="ar">أفرّق<bdi class="bil-en" dir="ltr"> hardware interrupt </bdi>من<bdi class="bil-en bil-nw" dir="ltr"> trap </bdi>بمثال لكل واحد</li>
