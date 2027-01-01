@@ -43,6 +43,7 @@ footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
 footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
 footer a.pdf{background:#3B5B4B;border-color:#3B5B4B;color:#FFFFFF}
 footer a.hub{background:#41544A;color:#EDE8DE}
+.ex p.exar{direction:rtl;text-align:right;color:var(--dim);margin:6px 0 0;font-size:.95rem;line-height:1.9;background:none}
 </style>
 <style id="bil-style">
 /* ---- bilingual separation layer (EN / AR) ---- */
@@ -89,12 +90,12 @@ td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 <li><b>Multi-valued and N-ary</b><p class="en" data-bil="en" data-bil-lab="1">Never put several values in one column: a multi-valued attribute gets its own table (FK + the value). An N-ary relationship (three or more entities) also gets its own table with every participating key as an FK.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">ممنوع أكتر من قيمة في عمود واحد: جدول خاص للـ<bdi class="bil-en bil-nw" dir="ltr"> multi-valued. </bdi>والعلاقة التلاتية<bdi class="bil-en bil-nw" dir="ltr"> (N-ary) </bdi>برضه جدول خاص بكل المفاتيح.</p></li>
 </ol>
 <h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
-<div class="ex"><p class="q">Map STUDENT M:N COURSE with a grade</p><p class="a">STUDENT(StudentID PK, Name)
+<div class="ex"><p class="q">Map STUDENT M:N COURSE with a grade</p><p class="exar" dir="rtl" lang="ar">حوّل علاقة <bdi dir="ltr">M:N</bdi> بين <bdi dir="ltr">STUDENT</bdi> و <bdi dir="ltr">COURSE</bdi> وفيها <bdi dir="ltr">grade</bdi></p><p class="a">STUDENT(StudentID PK, Name)
 COURSE(CourseID PK, CName)
 ENROLLMENT(StudentID FK, CourseID FK, Grade)
            PK = (StudentID, CourseID)
 
-The relationship attribute Grade goes into the bridge table.</p></div>
+The relationship attribute Grade goes into the bridge table.</p><p class="exar" dir="rtl" lang="ar">الجدولين <bdi dir="ltr">STUDENT(StudentID PK, Name)</bdi> و <bdi dir="ltr">COURSE(CourseID PK, CName)</bdi>، وبينهم جدول وصل <bdi dir="ltr">ENROLLMENT(StudentID FK, CourseID FK, Grade)</bdi> والـ <bdi dir="ltr">PK</bdi> بتاعه <bdi dir="ltr">(StudentID, CourseID)</bdi>.<br>ووصفة العلاقة <bdi dir="ltr">Grade</bdi> بتتنقل لجدول الوصل.</p></div>
 <h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
 <ul class="chk">
 <li data-bil="ar" dir="rtl" lang="ar">أحوّل<bdi class="bil-en bil-nw" dir="ltr"> 1:N </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> M:N </bdi>لجداول بالـ<bdi class="bil-en bil-nw" dir="ltr"> FK </bdi>في المكان الصح</li>

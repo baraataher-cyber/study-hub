@@ -43,6 +43,7 @@ footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
 footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
 footer a.pdf{background:#3B5B4B;border-color:#3B5B4B;color:#FFFFFF}
 footer a.hub{background:#41544A;color:#EDE8DE}
+.ex p.exar{direction:rtl;text-align:right;color:var(--dim);margin:6px 0 0;font-size:.95rem;line-height:1.9;background:none}
 </style>
 <style id="bil-style">
 /* ---- bilingual separation layer (EN / AR) ---- */
@@ -89,14 +90,14 @@ td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 <li><b>Constraints</b><p class="en" data-bil="en" data-bil-lab="1">NOT NULL (a value is required), UNIQUE (no duplicates), PRIMARY KEY (unique and not null, one per table), FOREIGN KEY (must exist in the other table), CHECK (limits the allowed values).</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">NOT NULL </bdi>إجباري،<bdi class="bil-en bil-nw" dir="ltr"> UNIQUE </bdi>مفيش تكرار،<bdi class="bil-en bil-nw" dir="ltr"> PK </bdi>فريد وغير فارغ وواحد بس،<bdi class="bil-en bil-nw" dir="ltr"> FK </bdi>لازم موجود في الجدول التاني،<bdi class="bil-en bil-nw" dir="ltr"> CHECK </bdi>بيحدد القيم المسموحة.</p></li>
 </ol>
 <h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
-<div class="ex"><p class="q">A correct small table</p><p class="a">CREATE TABLE Persons (
+<div class="ex"><p class="q">A correct small table</p><p class="exar" dir="rtl" lang="ar">جدول صغير مظبوط</p><p class="a">CREATE TABLE Persons (
   PersonID  int NOT NULL PRIMARY KEY,
   LastName  nvarchar(255) NOT NULL,
   Email     nvarchar(255) UNIQUE,
   Age       int CHECK (Age &gt;= 18)
 );
 
-ALTER TABLE Persons ADD City nvarchar(255);</p></div>
+ALTER TABLE Persons ADD City nvarchar(255);</p><p class="exar" dir="rtl" lang="ar"><bdi dir="ltr">PersonID</bdi> مفتاح أساسي و <bdi dir="ltr">NOT NULL</bdi>، و <bdi dir="ltr">LastName</bdi> عليه <bdi dir="ltr">NOT NULL</bdi>، و <bdi dir="ltr">Email</bdi> عليه <bdi dir="ltr">UNIQUE</bdi>، و <bdi dir="ltr">Age</bdi> عليه <bdi dir="ltr">CHECK (Age &gt;= 18)</bdi>.<br>وبعد كده <bdi dir="ltr">ALTER TABLE Persons ADD City</bdi> بيضيف عمود <bdi dir="ltr">City</bdi> للجدول.</p></div>
 <h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
 <ul class="chk">
 <li data-bil="ar" dir="rtl" lang="ar">أكتب<bdi class="bil-en" dir="ltr"> CREATE TABLE </bdi>بالأنواع والـ<bdi class="bil-en bil-nw" dir="ltr"> constraints </bdi>صح</li>

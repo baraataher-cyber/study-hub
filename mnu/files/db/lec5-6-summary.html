@@ -43,6 +43,7 @@ footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
 footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
 footer a.pdf{background:#3B5B4B;border-color:#3B5B4B;color:#FFFFFF}
 footer a.hub{background:#41544A;color:#EDE8DE}
+.ex p.exar{direction:rtl;text-align:right;color:var(--dim);margin:6px 0 0;font-size:.95rem;line-height:1.9;background:none}
 </style>
 <style id="bil-style">
 /* ---- bilingual separation layer (EN / AR) ---- */
@@ -89,13 +90,13 @@ td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 <li><b>Aggregates and patterns</b><p class="en" data-bil="en" data-bil-lab="1">COUNT, SUM, AVG, MIN, MAX summarise a column. LIKE uses % for any number of characters and _ for exactly one: WHERE Name LIKE 'a%'. TOP n / LIMIT n / ROWNUM &lt;= n cap the number of rows.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الدوال<bdi class="bil-en" dir="ltr">: COUNT </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> SUM </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> AVG </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> MIN </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> MAX. </bdi>والـ<bdi class="bil-en bil-nw" dir="ltr"> LIKE </bdi>فيها % لأي عدد حروف و _ لحرف واحد. و<bdi class="bil-en bil-nw" dir="ltr"> TOP/LIMIT </bdi>بيحددوا عدد الصفوف.</p></li>
 </ol>
 <h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
-<div class="ex"><p class="q">Change one row, safely</p><p class="a">-- correct: one row
+<div class="ex"><p class="q">Change one row, safely</p><p class="exar" dir="rtl" lang="ar">غيّر صف واحد بأمان</p><p class="a">-- correct: one row
 UPDATE Customers
 SET ContactName = 'Alfred Schmidt', City = 'Frankfurt'
 WHERE CustomerID = 1;
 
 -- no WHERE: EVERY row gets the same name
-UPDATE Customers SET ContactName = 'Juan';</p></div>
+UPDATE Customers SET ContactName = 'Juan';</p><p class="exar" dir="rtl" lang="ar">الصح: <bdi dir="ltr">UPDATE</bdi> على <bdi dir="ltr">Customers</bdi> مع <bdi dir="ltr">WHERE CustomerID = 1</bdi>، فبيتغير صف واحد بس.<br>من غير <bdi dir="ltr">WHERE</bdi> كل الصفوف بتاخد نفس الاسم، وده اللي بيدمّر الجدول.</p></div>
 <h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
 <ul class="chk">
 <li data-bil="ar" dir="rtl" lang="ar">أكتب<bdi class="bil-en bil-nw" dir="ltr"> SELECT </bdi>بفلترة وترتيب وتجميع</li>
