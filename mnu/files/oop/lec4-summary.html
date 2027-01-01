@@ -51,6 +51,7 @@ footer a.hub{background:#41544A;color:#EDE8DE}
 .hubbar-back{font-size:.85rem;color:var(--dim);text-decoration:none}
 .hubbar-back:hover{color:var(--txt)}
 footer .credit{flex-basis:100%;font-size:.78rem;color:var(--dim);margin-top:4px}
+.ex p.exar{direction:rtl;text-align:right;white-space:normal;color:var(--dim);margin:8px 0 0;font-size:.9rem;line-height:1.95;background:none;font-family:inherit}
 </style>
 <style id="bil-style">
 /* ---- bilingual separation layer (EN / AR) ---- */
@@ -100,7 +101,7 @@ td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 <li><b>Examples to be able to write</b><p class="en" data-bil="en" data-bil-lab="1">triangle area with a constructor, maximum of three values, factorial, seconds to h:m:s, circle area and circumference — all with the values passed at creation.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">مثلث، وأكبر قيمة من تلاتة، ومضروب، وتحويل ثواني، ودايرة — كلهم بقيم بتتبعت وقت الإنشاء.</p></li>
 </ol>
 <h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
-<div class="ex"><p class="q">Before and after</p><p class="a">// lecture 3 style
+<div class="ex"><p class="q">Before and after</p><p class="exar" dir="rtl" lang="ar">قبل وبعد</p><p class="a">// lecture 3 style
 smallobj ob;
 ob.set_data(5, 10);
 
@@ -112,7 +113,7 @@ public:
   void show_data() { cout &lt;&lt; "a= " &lt;&lt; a &lt;&lt; "\tb= " &lt;&lt; b &lt;&lt; endl; }
 };
 myclass ob1(5, 7);   // constructor runs here
-ob1.show_data();</p></div>
+ob1.show_data();</p><p class="exar" dir="rtl" lang="ar">نفس الشغل بطريقتين: في المحاضرة 3 كنا بنبعت القيم بعدين بدالة <bdi dir="ltr">set_data</bdi>، وفي المحاضرة 4 الـ <bdi dir="ltr">constructor</bdi> بياخد القيم أول ما الكائن يتعمل، فالكائن بيتولد جاهز من غير خطوة زيادة.</p></div>
 <h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
 <ul class="chk">
 <li data-bil="ar" dir="rtl" lang="ar">أكتب<bdi class="bil-en bil-nw" dir="ltr"> constructor </bdi>صح: نفس الاسم، بدون<bdi class="bil-en" dir="ltr"> return type</bdi></li>

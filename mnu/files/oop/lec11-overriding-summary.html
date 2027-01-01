@@ -51,6 +51,7 @@ footer a.hub{background:#41544A;color:#EDE8DE}
 .hubbar-back{font-size:.85rem;color:var(--dim);text-decoration:none}
 .hubbar-back:hover{color:var(--txt)}
 footer .credit{flex-basis:100%;font-size:.78rem;color:var(--dim);margin-top:4px}
+.ex p.exar{direction:rtl;text-align:right;white-space:normal;color:var(--dim);margin:8px 0 0;font-size:.9rem;line-height:1.95;background:none;font-family:inherit}
 </style>
 <style id="bil-style">
 /* ---- bilingual separation layer (EN / AR) ---- */
@@ -100,7 +101,7 @@ td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 <li><b>Calling the Base Class Function</b><p class="en" data-bil="en" data-bil-lab="1">Inside stack2, stack::push(a) and stack::pop() explicitly call the original functions from the base class. This allows the derived class to add safety checks while reusing the base class implementation instead of rewriting the actual stack operations.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">طب إزاي <bdi class="bil-en" dir="ltr">stack2</bdi> يستخدم الدالة الأصلية بعد ما عملها <bdi class="bil-en" dir="ltr">override</bdi>؟ باستخدام <bdi class="bil-en" dir="ltr">stack::push(a)</bdi> أو <bdi class="bil-en" dir="ltr">stack::pop()</bdi>. الجزء <bdi class="bil-en" dir="ltr">stack::</bdi> بيحدد إنك عايز تنادي نسخة الدالة الموجودة في الكلاس الأساسي، وده بيسمحلك تضيف الفحوصات من غير ما تعيد كتابة عملية الإضافة والسحب.</p></li>
 </ol>
 <h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
-<div class="ex"><p class="q">Example 1: Overriding notice()</p><p class="a">#include &lt;iostream&gt;
+<div class="ex"><p class="q">Example 1: Overriding notice()</p><p class="exar" dir="rtl" lang="ar">مثال 1: <bdi dir="ltr">override</bdi> لدالة <bdi dir="ltr">notice()</bdi></p><p class="a">#include &lt;iostream&gt;
 using namespace std;
 
 class base {
@@ -128,8 +129,8 @@ return 0;
 }
 
 // Output:
-// This is my Derived Class</p></div>
-<div class="ex"><p class="q">Example 2: Safe Stack with Overriding</p><p class="a">#include &lt;iostream&gt;
+// This is my Derived Class</p><p class="exar" dir="rtl" lang="ar">دالة <bdi dir="ltr">notice</bdi> موجودة في <bdi dir="ltr">base</bdi> و <bdi dir="ltr">derived</bdi> بنفس الاسم. لما كائن <bdi dir="ltr">derived</bdi> يناديها، النسخة اللي بتشتغل هي بتاعة <bdi dir="ltr">derived</bdi>، فالناتج <bdi dir="ltr">This is my Derived Class</bdi>.</p></div>
+<div class="ex"><p class="q">Example 2: Safe Stack with Overriding</p><p class="exar" dir="rtl" lang="ar">مثال 2: <bdi dir="ltr">stack</bdi> آمنة بالـ <bdi dir="ltr">overriding</bdi></p><p class="a">#include &lt;iostream&gt;
 #define max 100
 using namespace std;
 
@@ -188,7 +189,7 @@ return 0;
 // Output:
 // 33
 // 22
-// 11</p></div>
+// 11</p><p class="exar" dir="rtl" lang="ar">الكلاس <bdi dir="ltr">stack2</bdi> بيورث من <bdi dir="ltr">stack</bdi> ويعيد تعريف <bdi dir="ltr">push</bdi> و <bdi dir="ltr">pop</bdi> بحماية زيادة. الناتج: <bdi dir="ltr">33</bdi> ثم <bdi dir="ltr">22</bdi> ثم <bdi dir="ltr">11</bdi>، يعني بترتيب آخر واحد داخل أول واحد خارج.</p></div>
 <h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
 <ul class="chk">
 <li data-bil="ar" dir="rtl" lang="ar">أشرح يعني إيه <bdi class="bil-en bil-nw" dir="ltr">function overriding</bdi> وليه بنستخدمه.</li>

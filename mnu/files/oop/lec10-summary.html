@@ -51,6 +51,7 @@ footer a.hub{background:#41544A;color:#EDE8DE}
 .hubbar-back{font-size:.85rem;color:var(--dim);text-decoration:none}
 .hubbar-back:hover{color:var(--txt)}
 footer .credit{flex-basis:100%;font-size:.78rem;color:var(--dim);margin-top:4px}
+.ex p.exar{direction:rtl;text-align:right;white-space:normal;color:var(--dim);margin:8px 0 0;font-size:.9rem;line-height:1.95;background:none;font-family:inherit}
 </style>
 <style id="bil-style">
 /* ---- bilingual separation layer (EN / AR) ---- */
@@ -101,7 +102,7 @@ td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 <li><b>Hierarchical Inheritance</b><p class="en" data-bil="en" data-bil-lab="1">Hierarchical inheritance means that multiple derived classes inherit from the same base class. For example, Dog, Cat and Cow all inherit from Animal, so they share its common features while providing their own behavior. In the Vehicle example, both Car and Bus inherit from Vehicle, and creating each object calls the Vehicle constructor before the derived constructor.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">النوع ده بيكون عندك أب واحد وأكتر من ابن. زي <bdi class="bil-en" dir="ltr">Animal</bdi> اللي منه ورثوا <bdi class="bil-en" dir="ltr">Dog</bdi> و<bdi class="bil-en" dir="ltr">Cat</bdi> و<bdi class="bil-en" dir="ltr">Cow</bdi>، كلهم بيشتركوا في خصائص الأب لكن كل واحد ممكن يكون له سلوك مختلف. وفي مثال <bdi class="bil-en" dir="ltr">Vehicle</bdi>، كل من <bdi class="bil-en" dir="ltr">Car</bdi> و<bdi class="bil-en" dir="ltr">Bus</bdi> بيرثوا من نفس الأب.</p></li>
 </ol>
 <h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
-<div class="ex"><p class="q">Multiple inheritance and constructor execution order</p><p class="a">#include &lt;iostream&gt;
+<div class="ex"><p class="q">Multiple inheritance and constructor execution order</p><p class="exar" dir="rtl" lang="ar">وراثة متعددة وترتيب تنفيذ الـ <bdi dir="ltr">constructors</bdi></p><p class="a">#include &lt;iostream&gt;
 using namespace std;
 
 class Father {
@@ -133,8 +134,8 @@ return 0;
 // Output:
 // Father's constructor called
 // Mother's constructor called
-// Child's constructor called</p></div>
-<div class="ex"><p class="q">Hybrid inheritance</p><p class="a">#include &lt;iostream&gt;
+// Child's constructor called</p><p class="exar" dir="rtl" lang="ar">الكلاس <bdi dir="ltr">Child</bdi> بيورث من <bdi dir="ltr">Father</bdi> و <bdi dir="ltr">Mother</bdi>. الـ <bdi dir="ltr">constructors</bdi> بتتنفذ بترتيب الوراثة: <bdi dir="ltr">Father</bdi> ثم <bdi dir="ltr">Mother</bdi> ثم <bdi dir="ltr">Child</bdi>، والـ <bdi dir="ltr">destructors</bdi> بتبقى بالعكس.</p></div>
+<div class="ex"><p class="q">Hybrid inheritance</p><p class="exar" dir="rtl" lang="ar">وراثة هجينة</p><p class="a">#include &lt;iostream&gt;
 using namespace std;
 
 class Vehicle {
@@ -174,7 +175,7 @@ return 0;
 // This is a Vehicle
 // This is a Car
 // This is a Sports category
-// This is a SportsCar</p></div>
+// This is a SportsCar</p><p class="exar" dir="rtl" lang="ar">الكلاس <bdi dir="ltr">Vehicle</bdi> هو الأساس، و <bdi dir="ltr">Car</bdi> و <bdi dir="ltr">Sports</bdi> بيورثوا منه، و <bdi dir="ltr">Racing</bdi> بيورث من الاتنين مع بعض. الناتج: <bdi dir="ltr">This is a Vehicle</bdi> ثم <bdi dir="ltr">This is a Car</bdi> ثم <bdi dir="ltr">This is a Sports category</bdi>.</p></div>
 <h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
 <ul class="chk">
 <li data-bil="ar" dir="rtl" lang="ar">أكتب <bdi class="bil-en" dir="ltr">class</bdi> بيرث من أبوين باستخدام <bdi class="bil-en" dir="ltr">Multiple Inheritance</bdi></li>

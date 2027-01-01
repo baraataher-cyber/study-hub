@@ -51,6 +51,7 @@ footer a.hub{background:#41544A;color:#EDE8DE}
 .hubbar-back{font-size:.85rem;color:var(--dim);text-decoration:none}
 .hubbar-back:hover{color:var(--txt)}
 footer .credit{flex-basis:100%;font-size:.78rem;color:var(--dim);margin-top:4px}
+.ex p.exar{direction:rtl;text-align:right;white-space:normal;color:var(--dim);margin:8px 0 0;font-size:.9rem;line-height:1.95;background:none;font-family:inherit}
 </style>
 <style id="bil-style">
 /* ---- bilingual separation layer (EN / AR) ---- */
@@ -100,7 +101,7 @@ td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 <li><b>Why OOP</b><p class="en" data-bil="en" data-bil-lab="1">Reuse of existing classes, easier maintenance, data hiding that keeps data safe, and code that maps onto real-world objects.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">إعادة استخدام، صيانة أسهل، حماية للبيانات، وكود بيشبه الواقع.</p></li>
 </ol>
 <h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
-<div class="ex"><p class="q">The smallest complete class</p><p class="a">class smallobj {
+<div class="ex"><p class="q">The smallest complete class</p><p class="exar" dir="rtl" lang="ar">أصغر <bdi dir="ltr">class</bdi> كاملة</p><p class="a">class smallobj {
 private:
   int somedata;            // data member
 public:
@@ -110,7 +111,7 @@ public:
 
 smallobj s1, s2;
 s1.setdata(1106);  s2.setdata(1425);
-s1.showdata();     s2.showdata();</p></div>
+s1.showdata();     s2.showdata();</p><p class="exar" dir="rtl" lang="ar">كلاس فيها عضو بيانات واحد <bdi dir="ltr">somedata</bdi> ودالتين: <bdi dir="ltr">setdata</bdi> بتخزن الرقم، و <bdi dir="ltr">showdata</bdi> بتطبعه. بنعمل كائنين <bdi dir="ltr">s1</bdi> و <bdi dir="ltr">s2</bdi> وبنطبع: <bdi dir="ltr">Data is : 1106</bdi> وبعدها <bdi dir="ltr">Data is : 1425</bdi>.</p></div>
 <h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
 <ul class="chk">
 <li data-bil="ar" dir="rtl" lang="ar">أشرح<bdi class="bil-en bil-nw" dir="ltr"> encapsulation </bdi>و<bdi class="bil-en" dir="ltr"> data hiding </bdi>بفرق واضح</li>

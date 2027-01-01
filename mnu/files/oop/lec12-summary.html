@@ -51,6 +51,7 @@ footer a.hub{background:#41544A;color:#EDE8DE}
 .hubbar-back{font-size:.85rem;color:var(--dim);text-decoration:none}
 .hubbar-back:hover{color:var(--txt)}
 footer .credit{flex-basis:100%;font-size:.78rem;color:var(--dim);margin-top:4px}
+.ex p.exar{direction:rtl;text-align:right;white-space:normal;color:var(--dim);margin:8px 0 0;font-size:.9rem;line-height:1.95;background:none;font-family:inherit}
 </style>
 <style id="bil-style">
 /* ---- bilingual separation layer (EN / AR) ---- */
@@ -100,7 +101,7 @@ td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 <li><b>Surface Function in Point and Circle</b><p class="en" data-bil="en" data-bil-lab="1">Example 3 defines surface() in the point class to return 0, then defines another surface() in the derived circle class to calculate the circle's area. The circle version uses pi multiplied by radius multiplied by radius. The two objects call their own class implementations when surface() is called.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">في المثال التالت، الكلاس <bdi class="bil-en bil-nw" dir="ltr">point</bdi> عنده دالة <bdi class="bil-en bil-nw" dir="ltr">surface()</bdi> بترجع <bdi class="bil-en bil-nw" dir="ltr">0</bdi>. لكن الكلاس <bdi class="bil-en bil-nw" dir="ltr">circle</bdi> بيقدم تنفيذ تاني بيحسب مساحة الدائرة باستخدام <bdi class="bil-en" dir="ltr">pi * radius * radius</bdi>. لما تستدعي الدالة من كل object، كل واحد بيستخدم تنفيذ الكلاس بتاعه.</p></li>
 </ol>
 <h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
-<div class="ex"><p class="q">Overriding with Animal and Dog</p><p class="a">#include &lt;iostream&gt;
+<div class="ex"><p class="q">Overriding with Animal and Dog</p><p class="exar" dir="rtl" lang="ar"><bdi dir="ltr">override</bdi> بـ <bdi dir="ltr">Animal</bdi> و <bdi dir="ltr">Dog</bdi></p><p class="a">#include &lt;iostream&gt;
 using namespace std;
 
 class Animal {
@@ -129,8 +130,8 @@ return 0;
 
 // Output:
 // Dog barks
-// Animal makes a sound</p></div>
-<div class="ex"><p class="q">Overloading with add()</p><p class="a">class Geeks {
+// Animal makes a sound</p><p class="exar" dir="rtl" lang="ar">الكلاس <bdi dir="ltr">Dog</bdi> بيورث من <bdi dir="ltr">Animal</bdi> ويعيد تعريف دالة <bdi dir="ltr">sound</bdi>. الناتج: <bdi dir="ltr">Dog barks</bdi> من كائن <bdi dir="ltr">Dog</bdi>، و <bdi dir="ltr">Animal makes a sound</bdi> من كائن <bdi dir="ltr">Animal</bdi>.</p></div>
+<div class="ex"><p class="q">Overloading with add()</p><p class="exar" dir="rtl" lang="ar"><bdi dir="ltr">overloading</bdi> بدالة <bdi dir="ltr">add()</bdi></p><p class="a">class Geeks {
 public:
 void add(int a, int b) {
 cout &lt;&lt; "Integer Sum = " &lt;&lt; a + b
@@ -154,8 +155,8 @@ return 0;
 
 // Output:
 // Integer Sum = 12
-// Float Sum = 11.5</p></div>
-<div class="ex"><p class="q">Surface of Point and Circle</p><p class="a">#define pi 3.14
+// Float Sum = 11.5</p><p class="exar" dir="rtl" lang="ar">نفس الاسم <bdi dir="ltr">add</bdi> متكرر مرتين، مرة باراميترات <bdi dir="ltr">int</bdi> ومرة <bdi dir="ltr">double</bdi>. الناتج: <bdi dir="ltr">Integer Sum = 12</bdi> و <bdi dir="ltr">Float Sum = 11.5</bdi>.</p></div>
+<div class="ex"><p class="q">Surface of Point and Circle</p><p class="exar" dir="rtl" lang="ar">مساحة الـ <bdi dir="ltr">Point</bdi> والـ <bdi dir="ltr">Circle</bdi></p><p class="a">#define pi 3.14
 
 class point {
 public:
@@ -181,7 +182,7 @@ return pi * radius * radius;
 // circle circle1;
 // point point1;
 // circle1.surface() returns pi * radius * radius
-// point1.surface() returns 0</p></div>
+// point1.surface() returns 0</p><p class="exar" dir="rtl" lang="ar">الكلاس <bdi dir="ltr">point</bdi> بترجّع <bdi dir="ltr">0</bdi> من <bdi dir="ltr">surface</bdi>، والكلاس <bdi dir="ltr">circle</bdi> بتحسب <bdi dir="ltr">pi * r * r</bdi>. فالناتج من الكائن <bdi dir="ltr">point1</bdi> صفر، ومن الكائن <bdi dir="ltr">circle1</bdi> مساحة الدائرة.</p></div>
 <h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
 <ul class="chk">
 <li data-bil="ar" dir="rtl" lang="ar">أشرح معنى <bdi class="bil-en bil-nw" dir="ltr">Polymorphism</bdi> وليه بنستخدم نفس اسم الدالة لأكتر من سلوك.</li>

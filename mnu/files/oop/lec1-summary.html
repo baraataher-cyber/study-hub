@@ -51,6 +51,7 @@ footer a.hub{background:#41544A;color:#EDE8DE}
 .hubbar-back{font-size:.85rem;color:var(--dim);text-decoration:none}
 .hubbar-back:hover{color:var(--txt)}
 footer .credit{flex-basis:100%;font-size:.78rem;color:var(--dim);margin-top:4px}
+.ex p.exar{direction:rtl;text-align:right;white-space:normal;color:var(--dim);margin:8px 0 0;font-size:.9rem;line-height:1.95;background:none;font-family:inherit}
 </style>
 <style id="bil-style">
 /* ---- bilingual separation layer (EN / AR) ---- */
@@ -100,13 +101,13 @@ td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 <li><b>The classic programs</b><p class="en" data-bil="en" data-bil-lab="1">Seconds to hours:minutes:seconds, and centimetres to feet and inches, are both a struct plus two while loops that subtract and count.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">برنامج الثواني وبرنامج السنتيمترات الاتنين بنفس الفكرة<bdi class="bil-en" dir="ltr">: struct + while </bdi>بيطرح ويعد.</p></li>
 </ol>
 <h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
-<div class="ex"><p class="q">Seconds to h:m:s</p><p class="a">struct time { int h, m, s; } time1;
+<div class="ex"><p class="q">Seconds to h:m:s</p><p class="exar" dir="rtl" lang="ar">تحويل الثواني لساعات ودقايق وثواني</p><p class="a">struct time { int h, m, s; } time1;
 
 cin &gt;&gt; time1.s;  time1.m = time1.h = 0;
 while (time1.s &gt;= 60) { time1.m++; time1.s -= 60; }
 while (time1.m &gt;= 60) { time1.h++; time1.m -= 60; }
 
-input 3735 -&gt; 1:2:15</p></div>
+input 3735 -&gt; 1:2:15</p><p class="exar" dir="rtl" lang="ar">برنامج بياخد عدد الثواني ويحوّله بالطرح المتكرر: كل 60 ثانية تبقى دقيقة، وكل 60 دقيقة تبقى ساعة. المدخل <bdi dir="ltr">3735</bdi> بيطلع <bdi dir="ltr">1:2:15</bdi>، يعني ساعة ودقيقتين و15 ثانية.</p></div>
 <h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
 <ul class="chk">
 <li data-bil="ar" dir="rtl" lang="ar">أكتب<bdi class="bil-en bil-nw" dir="ltr"> struct </bdi>كامل من الذاكرة بالفاصلة المنقوطة</li>

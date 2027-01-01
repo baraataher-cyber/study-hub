@@ -51,6 +51,7 @@ footer a.hub{background:#41544A;color:#EDE8DE}
 .hubbar-back{font-size:.85rem;color:var(--dim);text-decoration:none}
 .hubbar-back:hover{color:var(--txt)}
 footer .credit{flex-basis:100%;font-size:.78rem;color:var(--dim);margin-top:4px}
+.ex p.exar{direction:rtl;text-align:right;white-space:normal;color:var(--dim);margin:8px 0 0;font-size:.9rem;line-height:1.95;background:none;font-family:inherit}
 </style>
 <style id="bil-style">
 /* ---- bilingual separation layer (EN / AR) ---- */
@@ -101,7 +102,7 @@ td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 <li><b>Inheritance Examples and Calculations</b><p class="en" data-bil="en" data-bil-lab="1">The lecture uses inheritance to share calculation data and methods. A circle class stores the radius as protected and calculates the area, while circle1 inherits from it and calculates the circumference using the same radius. The triangle example calculates the area and semi-perimeter in the base class, then the derived class calculates the perimeter. The factorial example similarly reuses fact() to calculate p = n!/(n-m)!</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الأمثلة هنا بتوريك الوراثة في مسائل فعلية. في مثال الدائرة، الأب بيحسب المساحة وبيخزن نصف القطر كـ <bdi class="bil-en" dir="ltr">protected</bdi>، والابن بيستخدم نفس نصف القطر لحساب المحيط. وفي المثلث، الأب بيحسب المساحة ونص المحيط، والابن بيحسب المحيط. وفي مثال الـ <bdi class="bil-en" dir="ltr">factorial</bdi>، الابن بيعيد استخدام الدالة <bdi class="bil-en" dir="ltr">fact()</bdi> لحساب قيمة <bdi class="bil-en" dir="ltr">p</bdi>.</p></li>
 </ol>
 <h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
-<div class="ex"><p class="q">Single inheritance with protected members</p><p class="a">#include &lt;iostream&gt;
+<div class="ex"><p class="q">Single inheritance with protected members</p><p class="exar" dir="rtl" lang="ar">وراثة بسيطة مع أعضاء <bdi dir="ltr">protected</bdi></p><p class="a">#include &lt;iostream&gt;
 using namespace std;
 
 class base {
@@ -140,8 +141,8 @@ return 0;
 
 // Output:
 // 5 10
-// k=50</p></div>
-<div class="ex"><p class="q">Circle area and circumference using inheritance</p><p class="a">#include &lt;iostream&gt;
+// k=50</p><p class="exar" dir="rtl" lang="ar">الكلاس <bdi dir="ltr">base</bdi> فيها <bdi dir="ltr">i</bdi> و <bdi dir="ltr">j</bdi> من نوع <bdi dir="ltr">protected</bdi>، والكلاس <bdi dir="ltr">derived</bdi> بيورثها ويستخدمهم جوه دالة <bdi dir="ltr">mult</bdi>. الناتج: <bdi dir="ltr">5 10</bdi> وبعدها <bdi dir="ltr">k=50</bdi>.</p></div>
+<div class="ex"><p class="q">Circle area and circumference using inheritance</p><p class="exar" dir="rtl" lang="ar">مساحة ومحيط الدائرة بالوراثة</p><p class="a">#include &lt;iostream&gt;
 using namespace std;
 
 class circle {
@@ -173,7 +174,7 @@ return 0;
 
 // Output:
 // area=78.5
-// circum=31.4</p></div>
+// circum=31.4</p><p class="exar" dir="rtl" lang="ar">الكلاس <bdi dir="ltr">circle</bdi> بتحسب المساحة، والكلاس <bdi dir="ltr">cylinder</bdi> بيورثها ويكمّل حساب المحيط. الناتج: <bdi dir="ltr">area=78.5</bdi> و <bdi dir="ltr">circum=31.4</bdi>.</p></div>
 <h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
 <ul class="chk">
 <li data-bil="ar" dir="rtl" lang="ar">أشرح الفرق بين <bdi class="bil-en" dir="ltr">base class</bdi> و<bdi class="bil-en" dir="ltr">derived class</bdi> بمثال <bdi class="bil-en" dir="ltr">Vehicle</bdi> و<bdi class="bil-en" dir="ltr">Car</bdi></li>

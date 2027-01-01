@@ -51,6 +51,7 @@ footer a.hub{background:#41544A;color:#EDE8DE}
 .hubbar-back{font-size:.85rem;color:var(--dim);text-decoration:none}
 .hubbar-back:hover{color:var(--txt)}
 footer .credit{flex-basis:100%;font-size:.78rem;color:var(--dim);margin-top:4px}
+.ex p.exar{direction:rtl;text-align:right;white-space:normal;color:var(--dim);margin:8px 0 0;font-size:.9rem;line-height:1.95;background:none;font-family:inherit}
 </style>
 <style id="bil-style">
 /* ---- bilingual separation layer (EN / AR) ---- */
@@ -100,7 +101,7 @@ td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 <li><b>Overloading by type</b><p class="en" data-bil="en" data-bil-lab="1">counter(int), counter(double) and counter(char) are three different constructors, chosen by the type of the value you pass.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">نفس الاسم بأنواع مختلفة<bdi class="bil-en" dir="ltr">: int </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> double </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> char. </bdi>النوع هو اللي بيحدد أي واحد يشتغل.</p></li>
 </ol>
 <h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
-<div class="ex"><p class="q">Default arguments in action</p><p class="a">class myclass {
+<div class="ex"><p class="q">Default arguments in action</p><p class="exar" dir="rtl" lang="ar">القيم الافتراضية شغالة إزاي</p><p class="a">class myclass {
   int a, b;
 public:
   myclass(int i = 5, int j = 7) { a = i; b = j; }
@@ -108,7 +109,7 @@ public:
 };
 
 myclass ob1(15, 70);  // a= 15  b= 70
-myclass ob2;          // a= 5   b= 7</p></div>
+myclass ob2;          // a= 5   b= 7</p><p class="exar" dir="rtl" lang="ar">باراميترات الـ <bdi dir="ltr">constructor</bdi> ليها قيم افتراضية <bdi dir="ltr">5</bdi> و <bdi dir="ltr">7</bdi>. الكائن <bdi dir="ltr">ob1(15, 70)</bdi> بيطبع <bdi dir="ltr">a= 15  b= 70</bdi>، والكائن <bdi dir="ltr">ob2</bdi> من غير أقواس بياخد الافتراضي فيطبع <bdi dir="ltr">a= 5   b= 7</bdi>.</p></div>
 <h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
 <ul class="chk">
 <li data-bil="ar" dir="rtl" lang="ar">أكتب<bdi class="bil-en bil-nw" dir="ltr"> constructor </bdi>بقيم افتراضية وأشرح إمتى تنفع تنشئ<bdi class="bil-en bil-nw" dir="ltr"> object </bdi>من غير وسائط</li>

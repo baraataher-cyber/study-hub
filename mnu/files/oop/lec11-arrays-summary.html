@@ -51,6 +51,7 @@ footer a.hub{background:#41544A;color:#EDE8DE}
 .hubbar-back{font-size:.85rem;color:var(--dim);text-decoration:none}
 .hubbar-back:hover{color:var(--txt)}
 footer .credit{flex-basis:100%;font-size:.78rem;color:var(--dim);margin-top:4px}
+.ex p.exar{direction:rtl;text-align:right;white-space:normal;color:var(--dim);margin:8px 0 0;font-size:.9rem;line-height:1.95;background:none;font-family:inherit}
 </style>
 <style id="bil-style">
 /* ---- bilingual separation layer (EN / AR) ---- */
@@ -100,7 +101,7 @@ td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 <li><b>Using Loops and Arrays with Stack</b><p class="en" data-bil="en" data-bil-lab="1">You can fill a stack by reading k values in a loop and calling push(n) for each value. Another example first stores five inputs in an array t[5], then pushes them into the stack. In both cases, popping k or five times prints the values in reverse insertion order.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">تقدر تدخل عدد <bdi class="bil-en" dir="ltr">k</bdi> من القيم باستخدام <bdi class="bil-en" dir="ltr">loop</bdi>، وكل قيمة تدخلها تعملها <bdi class="bil-en" dir="ltr">push()</bdi>. أو تخزن خمس قيم الأول في <bdi class="bil-en" dir="ltr">array t[5]</bdi> وبعدين تدخلهم الـ <bdi class="bil-en bil-nw" dir="ltr">stack</bdi>. في الحالتين لما تعمل <bdi class="bil-en" dir="ltr">pop()</bdi> هتلاقي الخروج بالعكس.</p></li>
 </ol>
 <h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
-<div class="ex"><p class="q">Student class with an array of marks</p><p class="a">const int size=5;
+<div class="ex"><p class="q">Student class with an array of marks</p><p class="exar" dir="rtl" lang="ar">كلاس طالب فيها <bdi dir="ltr">array</bdi> للدرجات</p><p class="a">const int size=5;
 class student {
 int roll_no;
 int marks[size];
@@ -118,8 +119,8 @@ cout&lt;&lt;"\n\nTotal marks "&lt;&lt;total;
 }
 
 // Example: marks = 10, 20, 30, 40, 50
-// Output: Total marks 150</p></div>
-<div class="ex"><p class="q">Stack push and pop</p><p class="a">#define max 100
+// Output: Total marks 150</p><p class="exar" dir="rtl" lang="ar">الدرجات متخزنة في <bdi dir="ltr">array</bdi> جوه الكلاس، ودالة <bdi dir="ltr">tot_marks</bdi> بتجمعهم. لو الدرجات <bdi dir="ltr">10, 20, 30, 40, 50</bdi> يبقى الناتج <bdi dir="ltr">Total marks 150</bdi>.</p></div>
+<div class="ex"><p class="q">Stack push and pop</p><p class="exar" dir="rtl" lang="ar">الـ <bdi dir="ltr">stack</bdi>: <bdi dir="ltr">push</bdi> و <bdi dir="ltr">pop</bdi></p><p class="a">#define max 100
 class stack {
 private:
 int st[max];
@@ -141,7 +142,7 @@ cout&lt;&lt;"2:"&lt;&lt;s1.pop()&lt;&lt;endl;
 
 // Output:
 // 1:22
-// 2:11</p></div>
+// 2:11</p><p class="exar" dir="rtl" lang="ar">الـ <bdi dir="ltr">stack</bdi> بتخزن في <bdi dir="ltr">array</bdi> و <bdi dir="ltr">top</bdi> بيشاور على آخر عنصر. بعد <bdi dir="ltr">push(11)</bdi> و <bdi dir="ltr">push(22)</bdi>، أول <bdi dir="ltr">pop</bdi> بترجّع <bdi dir="ltr">22</bdi> وبعدها <bdi dir="ltr">11</bdi>، يعني آخر واحد داخل أول واحد خارج.</p></div>
 <h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
 <ul class="chk">
 <li data-bil="ar" dir="rtl" lang="ar">أكتب <bdi class="bil-en" dir="ltr">class</bdi> فيها <bdi class="bil-en" dir="ltr">array</bdi> كـ <bdi class="bil-en" dir="ltr">member data</bdi> وأحدد حجمها باستخدام <bdi class="bil-en" dir="ltr">const</bdi>.</li>

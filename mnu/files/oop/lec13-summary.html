@@ -51,6 +51,7 @@ footer a.hub{background:#41544A;color:#EDE8DE}
 .hubbar-back{font-size:.85rem;color:var(--dim);text-decoration:none}
 .hubbar-back:hover{color:var(--txt)}
 footer .credit{flex-basis:100%;font-size:.78rem;color:var(--dim);margin-top:4px}
+.ex p.exar{direction:rtl;text-align:right;white-space:normal;color:var(--dim);margin:8px 0 0;font-size:.9rem;line-height:1.95;background:none;font-family:inherit}
 </style>
 <style id="bil-style">
 /* ---- bilingual separation layer (EN / AR) ---- */
@@ -100,7 +101,7 @@ td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 <li><b>Multiple Inheritance Output</b><p class="en" data-bil="en" data-bil-lab="1">In the base1 and base2 example, derived inherits from base1 first and base2 second. Therefore, the constructors run base1, base2, derived. Destruction reverses that order: derived, base2, base1.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">في مثال <bdi class="bil-en" dir="ltr">base1</bdi> و<bdi class="bil-en" dir="ltr">base2</bdi>، الكلاس <bdi class="bil-en" dir="ltr">derived</bdi> بيرث من <bdi class="bil-en" dir="ltr">base1</bdi> الأول وبعده <bdi class="bil-en" dir="ltr">base2</bdi>. عشان كده الـ <bdi class="bil-en" dir="ltr">constructors</bdi> بتشتغل بالترتيب ده، لكن الـ <bdi class="bil-en" dir="ltr">destructors</bdi> بالعكس: <bdi class="bil-en" dir="ltr">derived</bdi> ثم <bdi class="bil-en" dir="ltr">base2</bdi> ثم <bdi class="bil-en" dir="ltr">base1</bdi>.</p></li>
 </ol>
 <h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
-<div class="ex"><p class="q">Multiple inheritance constructor and destructor order</p><p class="a">#include &lt;iostream&gt;
+<div class="ex"><p class="q">Multiple inheritance constructor and destructor order</p><p class="exar" dir="rtl" lang="ar">ترتيب الـ <bdi dir="ltr">constructor</bdi> والـ <bdi dir="ltr">destructor</bdi> في الوراثة المتعددة</p><p class="a">#include &lt;iostream&gt;
 using namespace std;
 
 class A {
@@ -131,8 +132,8 @@ Constructor A
 Class C
 Destructor C
 Destructor A
-Destructor B</p></div>
-<div class="ex"><p class="q">Single inheritance: parent and child</p><p class="a">class parent {
+Destructor B</p><p class="exar" dir="rtl" lang="ar">الـ <bdi dir="ltr">constructors</bdi> بتتنفذ بترتيب الوراثة، والـ <bdi dir="ltr">destructors</bdi> بالعكس: <bdi dir="ltr">Constructor A</bdi> ثم <bdi dir="ltr">Constructor B</bdi> ثم <bdi dir="ltr">Constructor C</bdi>، وبعدين <bdi dir="ltr">Destructor C</bdi> ثم <bdi dir="ltr">Destructor B</bdi> ثم <bdi dir="ltr">Destructor A</bdi>.</p></div>
+<div class="ex"><p class="q">Single inheritance: parent and child</p><p class="exar" dir="rtl" lang="ar">وراثة بسيطة: الأب والابن</p><p class="a">class parent {
 public:
 parent() {
 cout &lt;&lt; "Parent class Constructor\n";
@@ -161,7 +162,7 @@ Output:
 Parent class Constructor
 Child class Constructor
 Child class Destructor
-Parent class Destructor</p></div>
+Parent class Destructor</p><p class="exar" dir="rtl" lang="ar">الـ <bdi dir="ltr">constructor</bdi> بتاع الأب بيتنفذ الأول وبعده الابن، والـ <bdi dir="ltr">destructor</bdi> بالعكس: الابن الأول وبعده الأب.</p></div>
 <h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
 <ul class="chk">
 <li data-bil="ar" dir="rtl" lang="ar">أحدد ترتيب تنفيذ الـ <bdi class="bil-en" dir="ltr">constructors</bdi> لما كلاس يرث من أب واحد أو أكتر.</li>

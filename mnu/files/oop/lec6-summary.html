@@ -51,6 +51,7 @@ footer a.hub{background:#41544A;color:#EDE8DE}
 .hubbar-back{font-size:.85rem;color:var(--dim);text-decoration:none}
 .hubbar-back:hover{color:var(--txt)}
 footer .credit{flex-basis:100%;font-size:.78rem;color:var(--dim);margin-top:4px}
+.ex p.exar{direction:rtl;text-align:right;white-space:normal;color:var(--dim);margin:8px 0 0;font-size:.9rem;line-height:1.95;background:none;font-family:inherit}
 </style>
 <style id="bil-style">
 /* ---- bilingual separation layer (EN / AR) ---- */
@@ -101,7 +102,7 @@ td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 <li><b>Destructor Defined Outside the Class</b><p class="en" data-bil="en" data-bil-lab="1">Just like constructors, destructors can be declared inside the class and defined outside it using the scope resolution operator. Write the class name followed by :: and the destructor name, including the tilde. This lets you keep the declaration and implementation separate.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">زي ما عملنا مع الـ <bdi class="bil-en" dir="ltr">constructor</bdi>، تقدر تعلن عن الـ <bdi class="bil-en" dir="ltr">destructor</bdi> جوه الـ <bdi class="bil-en" dir="ltr">class</bdi> وتنفذه بره. بتكتب اسم الـ <bdi class="bil-en" dir="ltr">class</bdi> وبعده <bdi class="bil-en" dir="ltr">::</bdi> واسم الـ <bdi class="bil-en" dir="ltr">destructor</bdi> بالعلامة <bdi class="bil-en" dir="ltr">~</bdi>.</p></li>
 </ol>
 <h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
-<div class="ex"><p class="q">Constructor defined outside the class</p><p class="a">#include &lt;iostream&gt;
+<div class="ex"><p class="q">Constructor defined outside the class</p><p class="exar" dir="rtl" lang="ar">الـ <bdi dir="ltr">constructor</bdi> معرّف بره الـ <bdi dir="ltr">class</bdi></p><p class="a">#include &lt;iostream&gt;
 using namespace std;
 
 class my_class {
@@ -128,8 +129,8 @@ return 0;
 
 // Output:
 // Constructor called
-// 2 3</p></div>
-<div class="ex"><p class="q">Destructor with dynamic memory cleanup</p><p class="a">#include &lt;iostream&gt;
+// 2 3</p><p class="exar" dir="rtl" lang="ar">الـ <bdi dir="ltr">constructor</bdi> معلن جوه الكلاس وتنفيذه بره بـ <bdi dir="ltr">my_class::my_class</bdi>. الكائن بيتعمل بـ <bdi dir="ltr">2</bdi> و <bdi dir="ltr">3</bdi> فبيطبع <bdi dir="ltr">Constructor called</bdi> وبعدها <bdi dir="ltr">2 3</bdi>.</p></div>
+<div class="ex"><p class="q">Destructor with dynamic memory cleanup</p><p class="exar" dir="rtl" lang="ar">الـ <bdi dir="ltr">destructor</bdi> وتنضيف الذاكرة الديناميكية</p><p class="a">#include &lt;iostream&gt;
 using namespace std;
 
 class DynamicArray {
@@ -157,7 +158,7 @@ return 0;
 
 // Output:
 // Array of size 5 created.
-// Array of size 5 destroyed.</p></div>
+// Array of size 5 destroyed.</p><p class="exar" dir="rtl" lang="ar">الـ <bdi dir="ltr">constructor</bdi> بيحجز <bdi dir="ltr">array</bdi> بـ <bdi dir="ltr">new</bdi>، والـ <bdi dir="ltr">destructor</bdi> بيمسحها بـ <bdi dir="ltr">delete[]</bdi>. الناتج: <bdi dir="ltr">Array of size 5 created.</bdi> وبعدها <bdi dir="ltr">Array of size 5 destroyed.</bdi>، فمفيش تسريب ذاكرة.</p></div>
 <h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
 <ul class="chk">
 <li data-bil="ar" dir="rtl" lang="ar">أكتب إعلان <bdi class="bil-en bil-nw" dir="ltr">constructor</bdi> جوه الـ <bdi class="bil-en" dir="ltr">class</bdi> وتنفيذه بره باستخدام <bdi class="bil-en bil-nw" dir="ltr">::</bdi></li>
