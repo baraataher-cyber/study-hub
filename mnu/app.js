@@ -716,7 +716,7 @@
   function applyLang() {
     document.documentElement.setAttribute("lang", st.lang);
     document.documentElement.setAttribute("dir", st.lang === "ar" ? "rtl" : "ltr");
-    document.getElementById("footL").textContent = st.lang === "ar" ? "صنعه براء طاهر \u{1F5A4}" : "Made by Baraa Taher \u{1F5A4}";
+    document.getElementById("footL").textContent = st.lang === "ar" ? "صنعه براء طاهر \u2665" : "Made by Baraa Taher \u2665";
     document.getElementById("footR").textContent = "";
   }
 
