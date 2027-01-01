@@ -42,6 +42,15 @@ button .ar,.tg .ar,.back .ar{display:inline!important}
 footer a .ar{color:inherit!important}
 footer a .ar + .en{margin-inline-start:6px}
 </style>
+<style>
+/* Baraa's rule, 1 Jan: English first, its Arabic translation directly underneath,
+   one language per line. Symbols, formulas, law names and code stay identical in
+   both, because they are the content and not the prose. */
+.q,.sol{display:flex;flex-direction:column}
+.q .lbl{order:0}
+.q .en,.sol .en{order:1}
+.q .ar,.sol .ar{order:2}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -134,7 +143,7 @@ footer a .ar + .en{margin-inline-start:6px}
     <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
     <div class="sol"><span class="ar"><span class="m">P(S) = {∅, {a}, {b}, {a,b}}</span> — أربع مجموعات، و<span class="m">2^2 = 4</span> ✓<br>
       <span class="m">S × {1,2} = {(a,1),(a,2),(b,1),(b,2)}</span> — <span class="m">2 × 2 = 4</span> أزواج.</span>
-      <span class="en">Four subsets including ∅ and S itself; the product has 2×2 pairs.</span></div>
+      <span class="en">S has two elements, so it has 2² = 4 subsets: P(S) = {∅, {a}, {b}, {a,b}}, four sets counting ∅ and S itself.<br>The product S × {1,2} pairs every element of S with every element of {1,2}: {(a,1),(a,2),(b,1),(b,2)}, which is 2 × 2 = 4 pairs.</span></div>
   </div>
 </section>
 
@@ -160,7 +169,7 @@ footer a .ar + .en{margin-inline-start:6px}
       <span class="m">{1,2,3} − {1,3,5} = {2}</span><br>
       <span class="m">{1,3,5} ∩ {1,2,3} = {1,3}</span><br>
       الفرق مش تبديلي: عكس الترتيب بيغيّر الناتج.</span>
-      <span class="en">{5}, {2}, {1,3} — difference is not commutative.</span></div>
+      <span class="en">{1,3,5} − {1,2,3} = {5}, keeping only what is in the first set.<br>{1,2,3} − {1,3,5} = {2}, so swapping the order changes the answer, and the difference is not commutative.<br>{1,3,5} ∩ {1,2,3} = {1,3}, the elements that are in both.</span></div>
   </div>
 </section>
 
@@ -192,7 +201,7 @@ footer a .ar + .en{margin-inline-start:6px}
       <bdi dir="ltr">3)</bdi> يبقى <span class="m">(x ∈ A ∧ x ∈ B)</span> أو <span class="m">(x ∈ A ∧ x ∈ C)</span> (التوزيع في المنطق)<br>
       <bdi dir="ltr">4)</bdi> <span class="m">x ∈ (A ∩ B)</span> أو <span class="m">x ∈ (A ∩ C)</span><br>
       <bdi dir="ltr">5)</bdi> <span class="m">x ∈ (A ∩ B) ∪ (A ∩ C)</span> — ونفس الخطوات بالعكس للاتجاه التاني.</span>
-      <span class="en">Unfold both definitions, apply the logical distributive law, fold them back; then repeat in reverse for the other inclusion.</span></div>
+      <span class="en">Take x ∈ A ∩ (B ∪ C) and unfold it one step at a time.<br>1) x ∈ A and x ∈ (B ∪ C) by the definition of intersection.<br>2) x ∈ B or x ∈ C by the definition of union.<br>3) So (x ∈ A ∧ x ∈ B) or (x ∈ A ∧ x ∈ C), which is the distributive law of logic.<br>4) That is x ∈ (A ∩ B) or x ∈ (A ∩ C).<br>5) So x ∈ (A ∩ B) ∪ (A ∩ C), and the same steps in reverse give the other inclusion.</span></div>
   </div>
 </section>
 <section class="sec" id="s4">
@@ -214,7 +223,7 @@ footer a .ar + .en{margin-inline-start:6px}
       <span class="en">Find the image of <span class="m">S = {b,c,d}</span>.</span></div>
     <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
     <div class="sol"><span class="ar"><span class="m">f(S) = {f(b), f(c), f(d)} = {1, 4, 1} = {1,4}</span> — التكرار بيتشال لأنها مجموعة.</span>
-      <span class="en"><span class="m">{1,4}</span>; duplicates collapse because it is a set.</span></div>
+      <span class="en">Apply f to each element of S: f(S) = {f(b), f(c), f(d)} = {1, 4, 1} = {1,4}. The repeat collapses because the answer is a set.</span></div>
   </div>
 
   <h3><span class="ar">واحد لواحد، وشاملة، وتناظر</span><span class="en">One-to-one, onto, bijection</span></h3>
@@ -235,7 +244,7 @@ footer a .ar + .en{margin-inline-start:6px}
       شاملة: أيوه. أي عدد صحيح <bdi dir="ltr">b</bdi> عنده أصل <span class="m">a = b − 1</span> وهو صحيح.<br>
       يبقى تقابل، وليها دالة عكسية <span class="m">f⁻¹(x) = x − 1</span>.<br>
       أما <span class="m">f(x) = x²</span> من <bdi dir="ltr">Z</bdi> لـ <bdi dir="ltr">Z:</bdi> مش واحد لواحد (<span class="m">2</span> و <span class="m">−2</span>) ومش شاملة (مفيش أصل لـ <bdi dir="ltr">3).</bdi></span>
-      <span class="en">Both, so it is a bijection with inverse <span class="m">x−1</span>; <span class="m">x²</span> is neither.</span></div>
+      <span class="en">Injective: if a + 1 = b + 1 then a = b.<br>Onto: every integer b has the preimage a = b − 1, which is again an integer. So the map is a bijection, and its inverse is f⁻¹(x) = x − 1.<br>For f(x) = x² from Z to Z it fails both ways: 2 and −2 share the image 4, and no integer squares to 3.</span></div>
   </div>
 
   <h3><span class="ar">العكسية والتركيب</span><span class="en">Inverse and composition</span></h3>
@@ -267,7 +276,7 @@ footer a .ar + .en{margin-inline-start:6px}
     <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
     <div class="sol"><span class="ar"><span class="m">a_n</span>: حسابية، الحد الأول <span class="m">−1</span>، الفرق <span class="m">4</span>، الحدود <span class="m">−1, 3, 7, 11, …</span><br>
       <span class="m">t_n</span>: حسابية، الحد الأول <span class="m">7</span>، الفرق <span class="m">−3</span>، الحدود <span class="m">7, 4, 1, −2, …</span></span>
-      <span class="en">Both arithmetic: −1 with d = 4, and 7 with d = −3.</span></div>
+      <span class="en">a_n: first term −1 and common difference 4, so the terms are −1, 3, 7, 11, … .<br>t_n: first term 7 and common difference −3, so the terms are 7, 4, 1, −2, … .<br>Both are arithmetic, because the difference between consecutive terms is the same all the way along.</span></div>
   </div>
   <div class="ex">
     <div class="q"><span class="lbl"><span class="ar">مثال (شرائح 94–98)</span><span class="en">Example (slides 94–98)</span></span>
@@ -278,7 +287,7 @@ footer a .ar + .en{margin-inline-start:6px}
       التانية: <span class="m">a = 2</span>، <span class="m">r = 5</span> ← <span class="m">{2 · 5^n}</span><br>
       التالتة: <span class="m">a = 3</span>، <span class="m">r = 4</span> ← <span class="m">{3 · 4^n}</span><br>
       والـ <bdi dir="ltr">r</bdi> بتتحسب بقسمة أي حد على اللي قبله.</span>
-      <span class="en"><span class="m">(−1)ⁿ</span>, <span class="m">2·5ⁿ</span>, <span class="m">3·4ⁿ</span>; the ratio comes from dividing a term by the previous one.</span></div>
+      <span class="en">First: a = 1 and r = −1, so the sequence is {(−1)ⁿ}.<br>Second: a = 2 and r = 5, so the sequence is {2 · 5ⁿ}.<br>Third: a = 3 and r = 4, so the sequence is {3 · 4ⁿ}.<br>In each one the ratio r comes from dividing any term by the term before it.</span></div>
   </div>
 
   <h3><span class="ar">المجاميع</span><span class="en">Summations</span></h3>
@@ -294,7 +303,7 @@ footer a .ar + .en{margin-inline-start:6px}
     <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
     <div class="sol"><span class="ar">الأولى: <span class="m">100 · 101 / 2 = 5050</span>.<br>
       التانية: <span class="m">2 + 6 + 18 + 54 = 80</span>، وبالقانون <span class="m">2(3⁴ − 1)/(3 − 1) = 2 · 80/2 = 80</span> ✓</span>
-      <span class="en">5050, and 2+6+18+54 = 80 (the geometric formula agrees).</span></div>
+      <span class="en">1 + 2 + … + 100 = 100 · 101 / 2 = 5050.<br>For the geometric sum, 2 + 6 + 18 + 54 = 80, and the formula gives 2(3⁴ − 1)/(3 − 1) = 2 · 80/2 = 80, which agrees.</span></div>
   </div>
 </section>
 
@@ -321,7 +330,7 @@ footer a .ar + .en{margin-inline-start:6px}
     <div class="sol"><span class="ar"><span class="m">AB = [[1·2+1·1, 1·1+1·1],[2·2+1·1, 2·1+1·1]] = [[3,2],[5,3]]</span><br>
       <span class="m">BA = [[2·1+1·2, 2·1+1·1],[1·1+1·2, 1·1+1·1]] = [[4,3],[3,2]]</span><br>
       الناتجين مختلفين: <b>ضرب المصفوفات مش تبديلي</b>.</span>
-      <span class="en"><span class="m">AB = [[3,2],[5,3]]</span>, <span class="m">BA = [[4,3],[3,2]]</span> — matrix product is not commutative.</span></div>
+      <span class="en">AB multiplies row by column: [[1·2 + 1·1, 1·1 + 1·1], [2·2 + 1·1, 2·1 + 1·1]] = [[3,2],[5,3]].<br>BA does the same work the other way round: [[2·1 + 1·2, 2·1 + 1·1], [1·1 + 1·2, 1·1 + 1·1]] = [[4,3],[3,2]].<br>The two products differ, so matrix multiplication is not commutative.</span></div>
   </div>
   <div class="mis">
     <div class="t"><span class="ar">شرط الضرب</span><span class="en">The product condition</span></div>
@@ -370,7 +379,7 @@ footer a .ar + .en{margin-inline-start:6px}
     <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
     <div class="sol"><span class="ar"><span class="m">A ∪ B = {1,2,3}</span>، <span class="m">A ∩ B = {2}</span>، <span class="m">A − B = {1}</span>،<br>
       <span class="m">A × B = {(1,2),(1,3),(2,2),(2,3)}</span>، <span class="m">P(A) = {∅,{1},{2},{1,2}}</span>.</span>
-      <span class="en">{1,2,3}, {2}, {1}, four pairs, four subsets.</span></div>
+      <span class="en">A ∪ B = {1,2,3}, everything that is in either set.<br>A ∩ B = {2}, the elements that are in both.<br>A − B = {1}, what is in A and not in B.<br>A × B = {(1,2),(1,3),(2,2),(2,3)}, four ordered pairs.<br>P(A) = {∅, {1}, {2}, {1,2}}, four subsets.</span></div>
   </div>
   <div class="ex">
     <div class="q"><span class="ar"><bdi dir="ltr">2)</bdi> <span class="m">f(x) = 2x + 1</span> من <bdi dir="ltr">Z</bdi> لـ <bdi dir="ltr">Z:</bdi> واحد لواحد؟ شاملة؟ ولو لأ، غيّر الـ <bdi dir="ltr">codomain</bdi> عشان تبقى شاملة.</span>
@@ -379,7 +388,7 @@ footer a .ar + .en{margin-inline-start:6px}
     <div class="sol"><span class="ar">واحد لواحد: أيوه (<span class="m">2a+1 = 2b+1 → a = b</span>).<br>
       شاملة على <bdi dir="ltr">Z:</bdi> لأ، لأن الناتج دايمًا فردي، فالأعداد الزوجية ملهاش أصل.<br>
       الحل: الـ <bdi dir="ltr">codomain</bdi> يبقى مجموعة الأعداد الفردية، وبكده تبقى تقابل.</span>
-      <span class="en">Injective, not onto Z (only odd values); restrict the codomain to the odd integers.</span></div>
+      <span class="en">Injective: 2a + 1 = 2b + 1 gives a = b.<br>Not onto Z: every value is odd, so the even integers have no preimage.<br>The fix is to take the codomain to be the set of odd integers; with that codomain the map is a bijection.</span></div>
   </div>
   <div class="ex">
     <div class="q"><span class="ar"><bdi dir="ltr">3)</bdi> متتابعة: <span class="m">5, 8, 11, 14, …</span> — اكتب الحد العام، واحسب مجموع أول <bdi dir="ltr">20</bdi> حد.</span>
@@ -387,7 +396,7 @@ footer a .ar + .en{margin-inline-start:6px}
     <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
     <div class="sol"><span class="ar">حسابية بـ <span class="m">a = 5</span> و <span class="m">d = 3</span>: <span class="m">a_n = 5 + 3(n−1)</span>.<br>
       الحد العشرين <span class="m">= 5 + 57 = 62</span>، والمجموع <span class="m">= 20(5 + 62)/2 = 670</span>.</span>
-      <span class="en"><span class="m">a_n = 5+3(n−1)</span>; the twentieth term is 62 and the sum is 670.</span></div>
+      <span class="en">Arithmetic with a = 5 and d = 3, so a_n = 5 + 3(n − 1).<br>The twentieth term is 5 + 3 · 19 = 62, and the sum of the first twenty is 20(5 + 62)/2 = 670.</span></div>
   </div>
 </section>
 
@@ -400,6 +409,7 @@ footer a .ar + .en{margin-inline-start:6px}
 </div>
 
 <script>
+window.DS_BILINGUAL = true;
 window.DS_CH = "ch2";
 window.DS_QUIZ = [
 {id:"q1",q:"Which pair of sets is equal?",qar:"أنهي زوج من المجموعات متساوي؟",o:["{1,3,5} and {3,5,1}","{1,3} and {1,3,5}","{1} and {{1}}","∅ and {∅}"],a:0,

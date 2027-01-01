@@ -42,6 +42,15 @@ button .ar,.tg .ar,.back .ar{display:inline!important}
 footer a .ar{color:inherit!important}
 footer a .ar + .en{margin-inline-start:6px}
 </style>
+<style>
+/* Baraa's rule, 1 Jan: English first, its Arabic translation directly underneath,
+   one language per line. Symbols, formulas, law names and code stay identical in
+   both, because they are the content and not the prose. */
+.q,.sol{display:flex;flex-direction:column}
+.q .lbl{order:0}
+.q .en,.sol .en{order:1}
+.q .ar,.sol .ar{order:2}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -178,7 +187,7 @@ footer a .ar + .en{margin-inline-start:6px}
       العكس <span class="m">q → p</span>: لو <bdi dir="ltr">Sara</bdi> هتغني يبقى <bdi dir="ltr">Jack</bdi> بيعزف.<br>
       المعكوس <span class="m">¬p → ¬q</span>: لو <bdi dir="ltr">Jack</bdi> مش بيعزف يبقى <bdi dir="ltr">Sara</bdi> مش هتغني.<br>
       عكس النقيض <span class="m">¬q → ¬p</span>: لو <bdi dir="ltr">Sara</bdi> مش هتغني يبقى <bdi dir="ltr">Jack</bdi> مش بيعزف.</span>
-      <span class="en">Converse <span class="m">q→p</span>; inverse <span class="m">¬p→¬q</span>; contrapositive <span class="m">¬q→¬p</span>.</span></div>
+      <span class="en">Let p: Jack plays guitar, and q: Sara sings. The original statement is p → q.<br>Converse: swap the two parts, q → p, so if Sara sings then Jack plays.<br>Inverse: negate both parts, ¬p → ¬q, so if Jack does not play then Sara does not sing.<br>Contrapositive: negate and swap, ¬q → ¬p, so if Sara does not sing then Jack does not play.</span></div>
   </div>
 
   <div class="ex">
@@ -190,7 +199,7 @@ footer a .ar + .en{margin-inline-start:6px}
       العكس <span class="m">q → p</span>: لو كسب يبقى كانت بتمطر.<br>
       المعكوس <span class="m">¬p → ¬q</span>: لو مش بتمطر مش هيكسب.<br>
       عكس النقيض <span class="m">¬q → ¬p</span>: لو مخسبش يبقى ماكانتش بتمطر.</span>
-      <span class="en">“Whenever” makes rain the hypothesis: <span class="m">p → q</span>, then <span class="m">q→p</span>, <span class="m">¬p→¬q</span>, <span class="m">¬q→¬p</span>.</span></div>
+      <span class="en">“Whenever” puts the rain in the hypothesis: p: it rains, q: the team wins, so the statement is p → q.<br>Converse q → p: if they win, then it was raining.<br>Inverse ¬p → ¬q: if it is not raining, they do not win.<br>Contrapositive ¬q → ¬p: if they did not win, then it was not raining.</span></div>
   </div>
 
   <div class="ex">
@@ -202,7 +211,7 @@ footer a .ar + .en{margin-inline-start:6px}
       <span class="m">¬(q ∧ p)</span>: مش صح إن العناكب بتكره الجبر والرياضيين كرماء.<br>
       <span class="m">¬p → q</span>: لو الرياضيين مش كرماء يبقى العناكب بتكره الجبر.<br>
       <span class="m">¬p ↔ ¬q</span>: الرياضيين مش كرماء لو وفقط لو العناكب مش بتكره الجبر.</span>
-      <span class="en">Or / not-both / if-then / if-and-only-if, in that order.</span></div>
+      <span class="en">p ∨ ¬q: the mathematicians are generous, or the spiders do not hate algebra (or both).<br>¬(q ∧ p): it is not true that spiders hate algebra and mathematicians are generous.<br>¬p → q: if the mathematicians are not generous then the spiders hate algebra.<br>¬p ↔ ¬q: the mathematicians are not generous if and only if the spiders do not hate algebra.</span></div>
   </div>
 </section>
 <section class="sec" id="s3">
@@ -216,7 +225,7 @@ footer a .ar + .en{margin-inline-start:6px}
       <span class="en">Build the truth table of <span class="m">(p ∧ q) → (p ∨ q)</span>.</span></div>
     <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
     <div class="sol"><span class="ar">أربع صفوف. <span class="m">p ∧ q</span> صح في صف واحد بس، و<span class="m">p ∨ q</span> صح في تلاتة. والشرط بيبقى غلط بس لو الجزء الأول صح والتاني غلط — وده مش بيحصل هنا، فالنتيجة <span class="m">T</span> في الأربع صفوف <bdi dir="ltr">(tautology).</bdi></span>
-      <span class="en">Four rows; <span class="m">p∧q</span> is true in one row, <span class="m">p∨q</span> in three, and the implication is never false — a tautology.</span></div>
+      <span class="en">Build the four rows, one for each assignment to p and q. p ∧ q is true in one row only, the row where both are true. p ∨ q is true in three rows. An implication is false only when its left side is true and its right side false, and that cannot happen here: if p ∧ q is true then both are true, so p ∨ q is true as well. The column therefore reads T in all four rows, which is what makes the formula a tautology.</span></div>
   </div>
   <div class="scroll"><table class="tbl">
     <thead><tr><th>p</th><th>q</th><th>p ∧ q</th><th>p ∨ q</th><th>(p ∧ q) → (p ∨ q)</th></tr></thead>
@@ -247,7 +256,7 @@ footer a .ar + .en{margin-inline-start:6px}
       <span class="m">AND = 01 0001 0100</span><br>
       <span class="m">XOR = 10 1010 1011</span><br>
       الـ <bdi dir="ltr">XOR</bdi> بيطلع <bdi dir="ltr">1</bdi> لما البتتين مختلفين، وده اللي بيفرقها عن الـ <bdi dir="ltr">OR.</bdi></span>
-      <span class="en"><span class="m">OR = 1110111111</span>, <span class="m">AND = 0100010100</span>, <span class="m">XOR = 1010101011</span>. XOR is 1 only where the bits differ.</span></div>
+      <span class="en">Line the two strings up, ten bits each, and work bit by bit.<br>OR = 11 1011 1111: a 1 wherever either string has a 1.<br>AND = 01 0001 0100: a 1 only where both strings have a 1.<br>XOR = 10 1010 1011: a 1 only where the two bits differ, which is exactly what separates it from OR.</span></div>
   </div>
 </section>
 
@@ -270,7 +279,7 @@ footer a .ar + .en{margin-inline-start:6px}
     <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
     <div class="sol"><span class="ar">نرمز: <span class="m">p</span> = محفوظة، <span class="m">q</span> = بيعاد إرسالها. المواصفات <span class="m">p ∨ q</span> و <span class="m">¬p</span> و <span class="m">p → q</span>.<br>
       من <span class="m">¬p</span> يبقى <bdi dir="ltr">p</bdi> غلط. وعشان <span class="m">p ∨ q</span> تبقى صح لازم <bdi dir="ltr">q</bdi> صح. و<span class="m">p → q</span> بتبقى صح لما <bdi dir="ltr">p</bdi> غلط و <bdi dir="ltr">q</bdi> صح. يبقى التلاتة صح مع بعض عند <span class="m">p = F, q = T</span> — المواصفات <b>متسقة</b>.</span>
-      <span class="en">With <span class="m">p</span> false and <span class="m">q</span> true all three hold, so the specifications are consistent.</span></div>
+      <span class="en">Let p: the message is kept in the buffer, and q: it is resent. The three specifications become p ∨ q, ¬p and p → q.<br>From ¬p we get that p is false. For p ∨ q to hold, q must then be true. And p → q holds when p is false and q is true.<br>So all three are true together at p = F, q = T, and the specifications are consistent.</span></div>
   </div>
 
   <h3><span class="ar">3) البحث المنطقي وألغاز المنطق</span><span class="en">Boolean search and logic puzzles</span></h3>
@@ -286,7 +295,7 @@ footer a .ar + .en{margin-inline-start:6px}
       <span class="en">p and q feed an AND, q first passes through a NOT, and the result is negated: write the expression.</span></div>
     <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
     <div class="sol"><span class="ar">خطوة بخطوة: <span class="m">¬q</span> ثم <span class="m">p ∧ ¬q</span> ثم <span class="m">¬(p ∧ ¬q)</span>. ولو بسّطتها بـ <bdi dir="ltr">De Morgan:</bdi> <span class="m">¬p ∨ q</span>، وهي نفسها <span class="m">p → q</span>.</span>
-      <span class="en"><span class="m">¬(p ∧ ¬q)</span>, which by De Morgan is <span class="m">¬p ∨ q</span> — the same as <span class="m">p → q</span>.</span></div>
+      <span class="en">Take ¬(p → q) apart step by step: first ¬q, then p ∧ ¬q, then ¬(p ∧ ¬q).<br>Simplifying that with De Morgan gives ¬p ∨ q, which is the same formula as p → q.</span></div>
   </div>
 </section>
 <section class="sec" id="s5">
@@ -328,7 +337,7 @@ footer a .ar + .en{margin-inline-start:6px}
     <div class="sol"><span class="ar"><span class="m">¬(p → q) ≡ ¬(¬p ∨ q)</span> (قانون الشرط)<br>
       <span class="m">≡ ¬(¬p) ∧ ¬q</span> (دي مورجان)<br>
       <span class="m">≡ p ∧ ¬q</span> (النفي المزدوج)</span>
-      <span class="en">Rewrite the implication, apply De Morgan, then double negation.</span></div>
+      <span class="en">¬(p → q) ≡ ¬(¬p ∨ q) by the implication law<br>≡ ¬(¬p) ∧ ¬q by De Morgan<br>≡ p ∧ ¬q by double negation.</span></div>
   </div>
 
   <div class="ex">
@@ -340,7 +349,7 @@ footer a .ar + .en{margin-inline-start:6px}
       <span class="m">≡ ¬p ∧ (q ∨ ¬q)</span> (التوزيع)<br>
       <span class="m">≡ ¬p ∧ T</span> (قانون النقيض)<br>
       <span class="m">≡ ¬p</span> (التطابق)</span>
-      <span class="en">De Morgan, factor ¬p, q ∨ ¬q is T, then identity.</span></div>
+      <span class="en">≡ (¬p ∧ q) ∨ (¬p ∧ ¬q) by De Morgan<br>≡ ¬p ∧ (q ∨ ¬q) by factoring ¬p out<br>≡ ¬p ∧ T by the negation law<br>≡ ¬p by identity.</span></div>
   </div>
 
   <div class="ex">
@@ -352,7 +361,7 @@ footer a .ar + .en{margin-inline-start:6px}
       <span class="m">≡ (¬p ∨ ¬q) ∨ (p ∨ q)</span> (دي مورجان)<br>
       <span class="m">≡ (¬p ∨ p) ∨ (¬q ∨ q)</span> (تبديل وتجميع)<br>
       <span class="m">≡ T ∨ T ≡ T</span></span>
-      <span class="en">Implication law, De Morgan, regroup, then two negation laws give T.</span></div>
+      <span class="en">≡ ¬(p ∧ q) ∨ (p ∨ q) by the implication law<br>≡ (¬p ∨ ¬q) ∨ (p ∨ q) by De Morgan<br>≡ (¬p ∨ p) ∨ (¬q ∨ q) by regrouping<br>≡ T ∨ T ≡ T, so the formula is a tautology.</span></div>
   </div>
 
   <div class="note">
@@ -377,7 +386,7 @@ footer a .ar + .en{margin-inline-start:6px}
     <div class="sol"><span class="ar"><span class="m">P(4)</span><bdi dir="ltr">: 4 &gt; 3 → T.</bdi> <span class="m">P(2)</span><bdi dir="ltr">: 2 &gt; 3 → F.</bdi><br>
       <span class="m">Q(1,2)</span><bdi dir="ltr">: 1 = 2 + 3 → F.</bdi> <span class="m">Q(3,0)</span><bdi dir="ltr">: 3 = 0 + 3 → T.</bdi><br>
       والروابط بتشتغل عادي: <span class="m">P(3) ∨ P(−1) = T</span>، <span class="m">P(3) ∧ P(−1) = F</span>، <span class="m">P(3) → P(−1) = F</span>، <span class="m">P(3) → ¬P(−1) = T</span>.</span>
-      <span class="en">T, F, F, T; and the connectives carry over to propositions built from predicates.</span></div>
+      <span class="en">P(4): 4 &gt; 3, which is true. P(2): 2 &gt; 3, which is false.<br>Q(1,2): 1 = 2 + 3, which is false. Q(3,0): 3 = 0 + 3, which is true.<br>The connectives then carry over as usual: P(3) ∨ P(−1) = T, P(3) ∧ P(−1) = F, P(3) → P(−1) = F, and P(3) → ¬P(−1) = T.</span></div>
   </div>
 
   <div class="scroll"><table class="tbl">
@@ -406,7 +415,7 @@ footer a .ar + .en{margin-inline-start:6px}
     <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
     <div class="sol"><span class="ar"><span class="m">¬∀x ∃y (xy = 1) ≡ ∃x ¬∃y (xy = 1) ≡ ∃x ∀y ¬(xy = 1) ≡ ∃x ∀y (xy ≠ 1)</span><br>
       يعني: فيه عدد حقيقي <bdi dir="ltr">x</bdi> بحيث لكل <bdi dir="ltr">y</bdi>، حاصل الضرب مش <bdi dir="ltr">1</bdi> — وده صحيح فعلًا عند <span class="m">x = 0</span>.</span>
-      <span class="en"><span class="m">∃x ∀y (xy ≠ 1)</span> — true, for example at <span class="m">x = 0</span>.</span></div>
+      <span class="en">Push the negation inwards one quantifier at a time:<br>¬∀x ∃y (xy = 1) ≡ ∃x ¬∃y (xy = 1) ≡ ∃x ∀y ¬(xy = 1) ≡ ∃x ∀y (xy ≠ 1).<br>In words: there is a real number x such that for every y the product is not 1, and x = 0 is exactly such a number.</span></div>
   </div>
 
   <h3><span class="ar">الترجمة من الإنجليزي للمنطق</span><span class="en">Translating English into logic</span></h3>
@@ -433,7 +442,7 @@ footer a .ar + .en{margin-inline-start:6px}
     <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
     <div class="sol"><span class="ar">لو الـ <bdi dir="ltr">domain</bdi> كل الأعداد الصحيحة: <span class="m">∀x ∀y ((x &gt; 0) ∧ (y &gt; 0) → (x + y &gt; 0))</span>.<br>
       ولو الـ <bdi dir="ltr">domain</bdi> الأعداد الموجبة بس، تكفي: <span class="m">∀x ∀y (x + y &gt; 0)</span>.</span>
-      <span class="en">Over all integers: <span class="m">∀x∀y((x&gt;0)∧(y&gt;0) → (x+y&gt;0))</span>; over the positives: <span class="m">∀x∀y(x+y&gt;0)</span>.</span></div>
+      <span class="en">Over all the integers the hypothesis has to be written into the formula: ∀x ∀y ((x &gt; 0) ∧ (y &gt; 0) → (x + y &gt; 0)).<br>If the domain is the positive integers only, the hypothesis is free, and ∀x ∀y (x + y &gt; 0) says the same thing.</span></div>
   </div>
   <div class="ex">
     <div class="q"><span class="lbl"><span class="ar">مثال 7 (شريحة 122)</span><span class="en">Example 7 (slide 122)</span></span>
@@ -441,7 +450,7 @@ footer a .ar + .en{margin-inline-start:6px}
       <span class="en">Translate: “every real number except zero has a multiplicative inverse”.</span></div>
     <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
     <div class="sol"><span class="ar"><span class="m">∀x ((x ≠ 0) → ∃y (xy = 1))</span> — الشرط بيحمي حالة الصفر بدل ما نستثنيها من الـ <bdi dir="ltr">domain.</bdi></span>
-      <span class="en"><span class="m">∀x((x ≠ 0) → ∃y(xy = 1))</span>.</span></div>
+      <span class="en">∀x ((x ≠ 0) → ∃y (xy = 1)). The guard keeps the zero case out of the statement instead of removing zero from the domain.</span></div>
   </div>
   <div class="ex">
     <div class="q"><span class="lbl"><span class="ar">مثال (شريحة 123)</span><span class="en">Example (slide 123)</span></span>
@@ -450,7 +459,7 @@ footer a .ar + .en{margin-inline-start:6px}
     <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
     <div class="sol"><span class="ar">«كل طالب عنده كمبيوتر، أو عنده صديق عنده كمبيوتر».<br>
       الغلط الشائع: تقراها «لكل طالب فيه صديق عنده كمبيوتر» — دي بتغيّر مكان الـ ∃ وتقلب المعنى.</span>
-      <span class="en">“Every student either has a computer or has a friend who has one.” Moving the ∃ out changes the meaning.</span></div>
+      <span class="en">∀x (S(x) → (C(x) ∨ ∃y (F(y,x) ∧ C(y)))): every student either has a computer or has a friend who has one.<br>The common mistake is to read it as “for every student there is a friend who has a computer”, which moves the ∃ out and changes the meaning.</span></div>
   </div>
   <div class="note">
     <div class="t"><span class="ar">إمتى تبادل بين المكممين؟ (شريحة 128)</span><span class="en">When may you swap them? (slide 128)</span></div>
@@ -470,7 +479,7 @@ footer a .ar + .en{margin-inline-start:6px}
       <span class="en">“If you have a current password, you can log on.” + “You have a current password.” ⇒ “You can log on.”</span></div>
     <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
     <div class="sol"><span class="ar">دي <b><bdi dir="ltr">modus ponens</bdi></b>: من <span class="m">p → q</span> و <span class="m">p</span> نستنتج <span class="m">q</span>. الحجة صحيحة بالشكل ده مهما كانت الجملة نفسها.</span>
-      <span class="en">That is modus ponens: from <span class="m">p→q</span> and <span class="m">p</span>, conclude <span class="m">q</span>.</span></div>
+      <span class="en">This is modus ponens: from p → q and p, conclude q. The argument is valid in that form whatever the sentences themselves happen to say.</span></div>
   </div>
 
   <div class="scroll"><table class="tbl">
@@ -514,7 +523,7 @@ footer a .ar + .en{margin-inline-start:6px}
       <bdi dir="ltr">3)</bdi> خد عنصر عشوائي <bdi dir="ltr">c</bdi> عنده <span class="m">C(c)</span>، بالتخصيص الكلي: <span class="m">C(c) → B(c)</span> و <span class="m">B(c) → P(c)</span>.<br>
       <bdi dir="ltr">4)</bdi> بالقياس الشرطي: <span class="m">C(c) → P(c)</span>.<br>
       <bdi dir="ltr">5)</bdi> بالتعميم الكلي: <span class="m">∀x (C(x) → P(x))</span> — وده المطلوب.</span>
-      <span class="en">Instantiate to an arbitrary c, chain the two implications with hypothetical syllogism, then generalise.</span></div>
+      <span class="en">1) ∀x (C(x) → B(x)) is a premise.<br>2) ∀x (B(x) → P(x)) is a premise.<br>3) Take an arbitrary element c with C(c); universal instantiation gives C(c) → B(c) and B(c) → P(c).<br>4) Hypothetical syllogism gives C(c) → P(c).<br>5) Universal generalisation gives ∀x (C(x) → P(x)), which is what we had to prove.</span></div>
   </div>
 </section>
 
@@ -539,7 +548,7 @@ footer a .ar + .en{margin-inline-start:6px}
     <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
     <div class="sol"><span class="ar">من التعريف فيه أعداد صحيحة <bdi dir="ltr">s</bdi> و <bdi dir="ltr">t</bdi> بحيث <span class="m">m = s²</span> و <span class="m">n = t²</span>.<br>
       بالتعويض: <span class="m">mn = s²t² = (st)(st) = (st)²</span>، و<span class="m">st</span> عدد صحيح، يبقى <span class="m">mn</span> مربع كامل.</span>
-      <span class="en">Write <span class="m">m = s², n = t²</span>; then <span class="m">mn = (st)²</span>.</span></div>
+      <span class="en">By the definition there are integers s and t with m = s² and n = t².<br>Substituting: mn = s²t² = (st)(st) = (st)², and st is an integer, so mn is a perfect square.</span></div>
   </div>
 
   <div class="ex">
@@ -549,7 +558,7 @@ footer a .ar + .en{margin-inline-start:6px}
     <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
     <div class="sol"><span class="ar">لو <span class="m">r = p/q</span> و <span class="m">s = t/u</span> بحيث <bdi dir="ltr">q</bdi> و <bdi dir="ltr">u</bdi> مش صفر، يبقى<br>
       <span class="m">r + s = (pu + tq) / (qu)</span>، والبسط والمقام أعداد صحيحة والمقام مش صفر، يبقى المجموع نسبي.</span>
-      <span class="en">Write both as fractions and put them over a common denominator; the result is a fraction of integers.</span></div>
+      <span class="en">Write r = p/q and s = t/u with q and u nonzero.<br>Then r + s = (pu + tq) / (qu). The numerator and the denominator are integers and the denominator is not zero, so the sum is rational.</span></div>
   </div>
 
   <div class="ex">
@@ -559,7 +568,7 @@ footer a .ar + .en{margin-inline-start:6px}
     <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
     <div class="sol"><span class="ar">بنثبت عكس النقيض: لو <bdi dir="ltr">n</bdi> زوجي يبقى <span class="m">n²</span> زوجي.<br>
       <bdi dir="ltr">n</bdi> زوجي يعني <span class="m">n = 2k</span>، يبقى <span class="m">n² = 4k² = 2(2k²)</span> — زوجي. وبما إن عكس النقيض صحيح، الأصل صحيح.</span>
-      <span class="en">Prove the contrapositive: n even ⇒ <span class="m">n = 2k</span> ⇒ <span class="m">n² = 2(2k²)</span> even.</span></div>
+      <span class="en">Prove the contrapositive: if n is even then n² is even.<br>n even means n = 2k, so n² = 4k² = 2(2k²), which is even. The contrapositive is true, so the original statement is true.</span></div>
   </div>
 
   <div class="ex">
@@ -571,7 +580,7 @@ footer a .ar + .en{margin-inline-start:6px}
       يبقى <span class="m">p² = 2q²</span>، فـ <span class="m">p²</span> زوجي وبالتالي <bdi dir="ltr">p</bdi> زوجي: <span class="m">p = 2k</span>.<br>
       بالتعويض: <span class="m">4k² = 2q²</span> يبقى <span class="m">q² = 2k²</span>، فـ <bdi dir="ltr">q</bdi> كمان زوجي.<br>
       يبقى <bdi dir="ltr">p</bdi> و <bdi dir="ltr">q</bdi> الاتنين زوجيين — عكس افتراض إن الكسر في أبسط صورة. تناقض، إذن <span class="m">√2</span> غير نسبي.</span>
-      <span class="en">Assume <span class="m">√2 = p/q</span> in lowest terms; the algebra forces both p and q even — a contradiction.</span></div>
+      <span class="en">Assume the opposite: √2 = p/q in lowest terms, so p and q share no common factor.<br>Squaring gives p² = 2q², so p² is even, and therefore p is even: p = 2k.<br>Substituting, 4k² = 2q², so q² = 2k², which makes q even as well.<br>So p and q are both even, which contradicts the fraction being in lowest terms. The assumption fails, so √2 is irrational.</span></div>
   </div>
 
   <div class="tip"><img src="../../faces/determined.png" alt="" width="44" height="44">
@@ -620,7 +629,7 @@ footer a .ar + .en{margin-inline-start:6px}
       <span class="m">≡ (¬p ∨ p) ∨ q</span> (تجميع)<br>
       <span class="m">≡ T ∨ q</span> (النقيض)<br>
       <span class="m">≡ T</span> (السيطرة) — <bdi dir="ltr">tautology.</bdi></span>
-      <span class="en">Implication law, regroup, negation law, domination.</span></div>
+      <span class="en">p → (p ∨ q) ≡ ¬p ∨ (p ∨ q) by the implication law<br>≡ (¬p ∨ p) ∨ q by regrouping<br>≡ T ∨ q by the negation law<br>≡ T by domination, so it is a tautology.</span></div>
   </div>
   <div class="ex">
     <div class="q"><span class="ar"><bdi dir="ltr">2)</bdi> انفي: «كل طالب في الفصل حل كل الأسئلة».</span>
@@ -629,7 +638,7 @@ footer a .ar + .en{margin-inline-start:6px}
     <div class="sol"><span class="ar">الصيغة <span class="m">∀x (S(x) → ∀y Q(x,y))</span>. النفي:<br>
       <span class="m">∃x (S(x) ∧ ∃y ¬Q(x,y))</span> — «فيه طالب في الفصل فيه سؤال واحد على الأقل محلّهوش».<br>
       لاحظ إن الـ <bdi dir="ltr">→</bdi> اتحولت ∧ عند النفي، وده اللي بيوقّع الناس.</span>
-      <span class="en">The negation flips ∀ to ∃, → to ∧, and the inner ∀ to ∃: “some student left at least one question unsolved”.</span></div>
+      <span class="en">The formula is ∀x (S(x) → ∀y Q(x,y)). Its negation is<br>∃x (S(x) ∧ ∃y ¬Q(x,y)), that is: “there is a student in the class who left at least one question unsolved”.<br>Notice that the → turns into ∧ under the negation, which is where people slip.</span></div>
   </div>
   <div class="ex">
     <div class="q"><span class="ar"><bdi dir="ltr">3)</bdi> عندك <span class="m">p → q</span> و <span class="m">q → r</span> و <span class="m">¬r</span>. ايه اللي تقدر تستنتجه بالخطوات؟</span>
@@ -638,7 +647,7 @@ footer a .ar + .en{margin-inline-start:6px}
     <div class="sol"><span class="ar"><bdi dir="ltr">1)</bdi> <span class="m">p → q</span> و <span class="m">q → r</span> ← قياس شرطي: <span class="m">p → r</span>.<br>
       <bdi dir="ltr">2)</bdi> <span class="m">p → r</span> و <span class="m">¬r</span> <bdi dir="ltr">← modus tollens:</bdi> <span class="m">¬p</span>.<br>
       يبقى النتيجة <span class="m">¬p</span>.</span>
-      <span class="en">Hypothetical syllogism gives <span class="m">p→r</span>, then modus tollens gives <span class="m">¬p</span>.</span></div>
+      <span class="en">1) p → q and q → r give p → r by hypothetical syllogism.<br>2) p → r and ¬r give ¬p by modus tollens.<br>So the conclusion is ¬p.</span></div>
   </div>
 </section>
 
@@ -651,6 +660,7 @@ footer a .ar + .en{margin-inline-start:6px}
 </div>
 
 <script>
+window.DS_BILINGUAL = true;
 window.DS_CH = "ch1";
 window.DS_QUIZ = [
 {id:"q1",q:"Which of these is a proposition?",qar:"أنهي واحدة من دول قضية؟",o:["x + 3 = 7","What time is it?","2 + 3 = 5","Read this carefully"],a:2,
