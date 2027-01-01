@@ -104,12 +104,12 @@ footer a .ar + .en{margin-inline-start:6px}
   <div class="ex">
     <div class="q">
     <span class="lbl"><span class="ar">مثال (شريحة 5)</span><span class="en">Example (slide 5)</span></span>
-    <span class="ar">لو <span class="m">A = {0,1,2}</span> و <span class="m">B = {a,b}</span>، هل <span class="m">{(0,a),(0,b),(1,a),(2,b)}</span> علاقة من A لـ B؟</span>
+    <span class="ar">لو <span class="m">A = {0,1,2}</span> و <span class="m">B = {a,b}</span>، هل <span class="m">{(0,a),(0,b),(1,a),(2,b)}</span> علاقة من <bdi dir="ltr">A</bdi> لـ <bdi dir="ltr">B</bdi>؟</span>
     <span class="en">With <span class="m">A = {0,1,2}</span> and <span class="m">B = {a,b}</span>, is <span class="m">{(0,a),(0,b),(1,a),(2,b)}</span> a relation from A to B?</span>
   </div>
     <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
     <div class="sol">
-    <span class="ar">أيوه. كل زوج أوله من <span class="m">A</span> وتانيه من <span class="m">B</span>، والمجموعة جزئية من <span class="m">A × B</span> اللي فيه 6 أزواج. لاحظ إن العلاقة مش لازم تستخدم كل الأزواج — دي مجرد اختيار.</span>
+    <span class="ar">أيوه. كل زوج أوله من <span class="m">A</span> وتانيه من <span class="m">B</span>، والمجموعة جزئية من <span class="m">A × B</span> اللي فيه <bdi dir="ltr">6</bdi> أزواج. لاحظ إن العلاقة مش لازم تستخدم كل الأزواج — دي مجرد اختيار.</span>
     <span class="en">Yes. Every pair in the set starts in A = {0,1,2} and ends in B = {a,b}, so the set is a subset of A × B, which has 3 × 2 = 6 pairs. A relation does not have to use every possible pair: this one uses 4 of the 6, and the two it leaves out, (1,b) and (2,a), are simply not chosen.</span>
   </div>
   </div>
@@ -137,7 +137,7 @@ footer a .ar + .en{margin-inline-start:6px}
   </div>
     <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
     <div class="sol">
-    <span class="ar"><span class="m">R = {(1,1),(1,2),(1,3),(1,4),(2,2),(2,4),(3,3),(4,4)}</span>. الـ 1 بيقسم كل حاجة، وكل رقم بيقسم نفسه، و2 بيقسم 4. مفيش (2,3) لأن 2 مش بيقسم 3.</span>
+    <span class="ar"><span class="m">R = {(1,1),(1,2),(1,3),(1,4),(2,2),(2,4),(3,3),(4,4)}</span>. الـ <bdi dir="ltr">1</bdi> بيقسم كل حاجة، وكل رقم بيقسم نفسه، و<bdi dir="ltr">2</bdi> بيقسم <bdi dir="ltr">4.</bdi> مفيش <bdi dir="ltr">(2,3)</bdi> لأن <bdi dir="ltr">2</bdi> مش بيقسم <bdi dir="ltr">3.</bdi></span>
     <span class="en">Test every ordered pair (a,b) on A = {1,2,3,4} with a | b. 1 divides 1, 2, 3 and 4, so (1,1), (1,2), (1,3), (1,4). 2 divides 2 and 4, so (2,2), (2,4). 3 divides 3, so (3,3). 4 divides 4, so (4,4). Nothing else: (2,3) is out because 3 ÷ 2 is not an integer. So R = {(1,1),(1,2),(1,3),(1,4),(2,2),(2,4),(3,3),(4,4)}.</span>
   </div>
   </div>
@@ -175,7 +175,7 @@ footer a .ar + .en{margin-inline-start:6px}
   </div>
     <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
     <div class="sol">
-    <span class="ar">على الموجبة: أيوه، لأن <span class="m">a | a</span> لأي <span class="m">a > 0</span>. على كل الأعداد الصحيحة: لأ، لأن <span class="m">0</span> مش بيقسم <span class="m">0</span> (القسمة على صفر ممنوعة)، فالزوج <span class="m">(0,0)</span> ناقص. <b>الـ domain بيغيّر الإجابة</b>.</span>
+    <span class="ar">على الموجبة: أيوه، لأن <span class="m">a | a</span> لأي <span class="m">a > 0</span>. على كل الأعداد الصحيحة: لأ، لأن <span class="m">0</span> مش بيقسم <span class="m">0</span> (القسمة على صفر ممنوعة)، فالزوج <span class="m">(0,0)</span> ناقص. <b>الـ <bdi dir="ltr">domain</bdi> بيغيّر الإجابة</b>.</span>
     <span class="en">Reflexive means (a,a) ∈ R for every a in the set. On the positive integers a | a, because a = a × 1 and 1 is an integer, so the answer is yes. On all integers, take a = 0: 0 | 0 would need an integer k with 0 = 0 × k, but division by zero is undefined, so (0,0) is missing and reflexivity fails. The domain changes the answer.</span>
     <span class="m">a &gt; 0</span>
     <span class="m">(0,0)</span>
@@ -316,7 +316,7 @@ footer a .ar + .en{margin-inline-start:6px}
   </div>
     <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
     <div class="sol">
-    <span class="ar">الأزواج: <span class="m">R = {(2,1),(3,1),(3,2)}</span>، يبقى المصفوفة (3×2):<br>
+    <span class="ar">الأزواج: <span class="m">R = {(2,1),(3,1),(3,2)}</span>، يبقى المصفوفة <bdi dir="ltr">(3×2):</bdi><br>
       <span class="m">[0 0]<br>[1 0]<br>[1 1]</span><br>الصف الأول (للعنصر 1) كله أصفار لأن 1 مش أكبر من أي حاجة في B.</span>
     <span class="en">Rows are the elements of A = {1,2,3}, columns the elements of B = {1,2}, and a 1 sits where a &gt; b. 2 &gt; 1 gives (2,1); 3 &gt; 1 gives (3,1); 3 &gt; 2 gives (3,2). Row 1 is all zeros, because 1 is not greater than any element of B. So M_R = [[0,0],[1,0],[1,1]].</span>
     <span class="m">M_R = [[0,0],[1,0],[1,1]]</span>
@@ -326,7 +326,7 @@ footer a .ar + .en{margin-inline-start:6px}
   <div class="ex">
     <div class="q">
     <span class="lbl"><span class="ar">مثال (شريحة 49) — بالعكس</span><span class="en">Example (slide 49) — reading back</span></span>
-    <span class="ar">مصفوفة من 3 صفوف و5 أعمدة على <span class="m">B = {a,b,c,d,e}</span>. اقرأ منها الأزواج.</span>
+    <span class="ar">مصفوفة من <bdi dir="ltr">3</bdi> صفوف و<bdi dir="ltr">5</bdi> أعمدة على <span class="m">B = {a,b,c,d,e}</span>. اقرأ منها الأزواج.</span>
     <span class="en">Read the ordered pairs back out of the matrix.</span>
   </div>
     <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
@@ -353,12 +353,12 @@ footer a .ar + .en{margin-inline-start:6px}
   <div class="ex">
     <div class="q">
     <span class="lbl"><span class="ar">مثال (شريحة 52)</span><span class="en">Example (slide 52)</span></span>
-    <span class="ar">مصفوفة علاقة على مجموعة، كل عناصر قطرها 1 وهي متماثلة حوالين القطر. هل هي reflexive / symmetric / antisymmetric؟</span>
+    <span class="ar">مصفوفة علاقة على مجموعة، كل عناصر قطرها <bdi dir="ltr">1</bdi> وهي متماثلة حوالين القطر. هل هي <bdi dir="ltr">reflexive / symmetric / antisymmetric</bdi>؟</span>
     <span class="en">A matrix has 1s all along the diagonal and is symmetric about it. Which properties hold?</span>
   </div>
     <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
     <div class="sol">
-    <span class="ar">reflexive: أيوه (القطر كله 1). symmetric: أيوه (<span class="m">M = Mᵀ</span>). antisymmetric: لأ — لأن فيه <span class="m">1</span>ين متقابلين بره القطر، وده معناه عنصرين مختلفين مرتبطين بالاتجاهين.</span>
+    <span class="ar"><bdi dir="ltr">reflexive:</bdi> أيوه (القطر كله <bdi dir="ltr">1). symmetric:</bdi> أيوه (<span class="m">M = Mᵀ</span><bdi dir="ltr">). antisymmetric:</bdi> لأ — لأن فيه <span class="m">1</span>ين متقابلين بره القطر، وده معناه عنصرين مختلفين مرتبطين بالاتجاهين.</span>
     <span class="en">All 1s on the diagonal mean (a,a) ∈ R for every a, so the relation is reflexive. The matrix equals its transpose, so every 1 off the diagonal has its mirror, which means (a,b) ∈ R forces (b,a) ∈ R: symmetric. Antisymmetric fails: a 1 off the diagonal together with its mirror says two distinct elements are related both ways, which antisymmetry forbids. A diagonal matrix would be antisymmetric as well.</span>
   </div>
   </div>
@@ -389,7 +389,7 @@ M_R² = M_R ⊙ M_R ,  M_R³ = M_R² ⊙ M_R , …</div>
   </div>
     <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
     <div class="sol">
-    <span class="ar">أربع رؤوس. من <span class="m">a</span> سهمين لـ <span class="m">b</span> و <span class="m">d</span>. عند <span class="m">b</span> loop (لأن <span class="m">(b,b)</span> موجود) وسهم لـ <span class="m">d</span>. من <span class="m">c</span> سهمين لـ <span class="m">a</span> و <span class="m">b</span>. من <span class="m">d</span> سهم لـ <span class="m">b</span>. مفيش loops عند a أو c أو d، يبقى العلاقة مش reflexive.</span>
+    <span class="ar">أربع رؤوس. من <span class="m">a</span> سهمين لـ <span class="m">b</span> و <span class="m">d</span>. عند <span class="m">b</span> <bdi dir="ltr">loop (</bdi>لأن <span class="m">(b,b)</span> موجود) وسهم لـ <span class="m">d</span>. من <span class="m">c</span> سهمين لـ <span class="m">a</span> و <span class="m">b</span>. من <span class="m">d</span> سهم لـ <span class="m">b</span>. مفيش <bdi dir="ltr">loops</bdi> عند <bdi dir="ltr">a</bdi> أو <bdi dir="ltr">c</bdi> أو <bdi dir="ltr">d</bdi>، يبقى العلاقة مش <bdi dir="ltr">reflexive.</bdi></span>
     <span class="en">Draw four vertices a, b, c and d. From a: an arrow to b and an arrow to d. At b: a loop, because (b,b) is in R, and an arrow to d. From c: arrows to a and to b. From d: an arrow to b. Loops appear only at b, so (a,a), (c,c) and (d,d) are missing and the relation is not reflexive.</span>
   </div>
   </div>
@@ -501,7 +501,7 @@ M_R² = M_R ⊙ M_R ,  M_R³ = M_R² ⊙ M_R , …</div>
   </div>
     <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
     <div class="sol">
-    <span class="ar"><b>انعكاسية:</b> <span class="m">a − a = 0</span> و0 عدد صحيح، يبقى <span class="m">(a,a) ∈ R</span>.<br>
+    <span class="ar"><b>انعكاسية:</b> <span class="m">a − a = 0</span> و<bdi dir="ltr">0</bdi> عدد صحيح، يبقى <span class="m">(a,a) ∈ R</span>.<br>
       <b>تماثلية:</b> لو <span class="m">(a,b) ∈ R</span> يبقى <span class="m">a − b</span> صحيح، و<span class="m">b − a = −(a − b)</span> صحيح كمان، يبقى <span class="m">(b,a) ∈ R</span>.<br>
       <b>تعدية:</b> لو <span class="m">a − b</span> و <span class="m">b − c</span> صحيحين، يبقى مجموعهما <span class="m">a − c</span> صحيح، يبقى <span class="m">(a,c) ∈ R</span>.</span>
     <span class="en">Reflexive: a − a = 0 and 0 is an integer, so (a,a) ∈ R. Symmetric: if a − b is an integer then b − a = −(a − b) is an integer too, so (b,a) ∈ R. Transitive: if a − b and b − c are integers then their sum (a − b) + (b − c) = a − c is an integer, so (a,c) ∈ R. All three hold, so R is an equivalence relation; its classes group the reals by fractional part.</span>
@@ -557,29 +557,29 @@ M_R² = M_R ⊙ M_R ,  M_R³ = M_R² ⊙ M_R , …</div>
   <div class="sech"><span class="n">✎</span><h2><span class="ar">أسئلة مقالية — حل وجاوب بنفسك</span><span class="en">Written questions — solve then reveal</span><span>WRITTEN</span></h2></div>
   <div class="ex">
     <div class="q">
-    <span class="ar">1) على <span class="m">A = {1,2,3,4}</span>، العلاقة <span class="m">R = {(1,1),(2,2),(3,3),(4,4),(1,2),(2,1)}</span>: اختبر الخمس خصائص.</span>
+    <span class="ar"><bdi dir="ltr">1)</bdi> على <span class="m">A = {1,2,3,4}</span>، العلاقة <span class="m">R = {(1,1),(2,2),(3,3),(4,4),(1,2),(2,1)}</span>: اختبر الخمس خصائص.</span>
     <span class="en">1) Test all five properties of that relation on <span class="m">{1,2,3,4}</span>.</span>
   </div>
     <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
     <div class="sol">
-    <span class="ar">reflexive: أيوه (القطر كامل). irreflexive: لأ. symmetric: أيوه (<span class="m">(1,2)</span> و<span class="m">(2,1)</span> الاتنين موجودين، والباقي أزواج قطر). antisymmetric: لأ، لأن <span class="m">(1,2)</span> و<span class="m">(2,1)</span> موجودين و<span class="m">1 ≠ 2</span>. transitive: أيوه — كل السلسلات بتقفل على نفسها (مثلًا <span class="m">(1,2),(2,1) → (1,1)</span> موجود).</span>
+    <span class="ar"><bdi dir="ltr">reflexive:</bdi> أيوه (القطر كامل<bdi dir="ltr">). irreflexive:</bdi> لأ<bdi dir="ltr">. symmetric:</bdi> أيوه (<span class="m">(1,2)</span> و<span class="m">(2,1)</span> الاتنين موجودين، والباقي أزواج قطر<bdi dir="ltr">). antisymmetric:</bdi> لأ، لأن <span class="m">(1,2)</span> و<span class="m">(2,1)</span> موجودين و<span class="m">1 ≠ 2</span><bdi dir="ltr">. transitive:</bdi> أيوه — كل السلسلات بتقفل على نفسها (مثلًا <span class="m">(1,2),(2,1) → (1,1)</span> موجود).</span>
     <span class="en">Reflexive: yes, the diagonal is complete, (1,1), (2,2), (3,3) and (4,4) are all in R. Irreflexive: no, those same pairs exist. Symmetric: yes, (1,2) and (2,1) both appear and every other pair is on the diagonal, which is its own reverse. Antisymmetric: no, because (1,2) and (2,1) are both in R while 1 ≠ 2. Transitive: yes, every two-step path closes: (1,2) then (2,1) needs (1,1) ✓, (2,1) then (1,2) needs (2,2) ✓, and diagonal pairs only repeat themselves.</span>
   </div>
   </div>
   <div class="ex">
     <div class="q">
-    <span class="ar">2) علاقة <span class="m">R</span> على <span class="m">{1,2,3}</span> مصفوفتها كلها أصفار. اذكر كل خاصية عندها ومع السبب.</span>
+    <span class="ar"><bdi dir="ltr">2)</bdi> علاقة <span class="m">R</span> على <span class="m">{1,2,3}</span> مصفوفتها كلها أصفار. اذكر كل خاصية عندها ومع السبب.</span>
     <span class="en">2) A relation on <span class="m">{1,2,3}</span> has an all-zero matrix. Which properties does it have, and why?</span>
   </div>
     <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
     <div class="sol">
-    <span class="ar">المصفوفة الصفرية = العلاقة الفاضية <span class="m">R = ∅</span>: irreflexive (مفيش قطر)، symmetric (مفيش زوج ينقض)، antisymmetric (مفيش زوجين متعاكسين)، transitive (مفيش سلسلة تحتاج اختصار). لكنها <b>مش reflexive</b> لأن المجموعة مش فاضية.</span>
+    <span class="ar">المصفوفة الصفرية = العلاقة الفاضية <span class="m">R = ∅</span><bdi dir="ltr">: irreflexive (</bdi>مفيش قطر)، <bdi dir="ltr">symmetric (</bdi>مفيش زوج ينقض)، <bdi dir="ltr">antisymmetric (</bdi>مفيش زوجين متعاكسين)، <bdi dir="ltr">transitive (</bdi>مفيش سلسلة تحتاج اختصار). لكنها <b>مش <bdi dir="ltr">reflexive</bdi></b> لأن المجموعة مش فاضية.</span>
     <span class="en">An all-zero matrix means R = ∅. Irreflexive: no (a,a) exists ✓. Symmetric: there is no pair to violate it ✓. Antisymmetric: there is no two-way pair ✓. Transitive: there is no chain of two pairs to close ✓. Reflexive: fails, because A = {1,2,3} is not empty and no (a,a) is present.</span>
   </div>
   </div>
   <div class="ex">
     <div class="q">
-    <span class="ar">3) <span class="m">R = {(1,2),(2,3),(3,1)}</span> على <span class="m">{1,2,3}</span>. احسب <span class="m">R²</span> و <span class="m">R*</span>.</span>
+    <span class="ar"><bdi dir="ltr">3)</bdi> <span class="m">R = {(1,2),(2,3),(3,1)}</span> على <span class="m">{1,2,3}</span>. احسب <span class="m">R²</span> و <span class="m">R*</span>.</span>
     <span class="en">3) For <span class="m">R = {(1,2),(2,3),(3,1)}</span> on <span class="m">{1,2,3}</span>, compute <span class="m">R²</span> and <span class="m">R*</span>.</span>
   </div>
     <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
