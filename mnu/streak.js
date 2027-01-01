@@ -172,7 +172,7 @@
   function lineHTML() {
     var p = parts(S.cur), st = state();
     var flame = (window.MNU_STREAK_FLAME && window.MNU_STREAK_FLAME.render)
-      ? window.MNU_STREAK_FLAME.render(st, { size: 28, tier: S.cur })
+      ? window.MNU_STREAK_FLAME.render(st, { size: 22, tier: S.cur })
       : "";
     var best = S.best > 0
       ? t("Best " + phrase(S.best), "أطول سلسلة " + phrase(S.best))

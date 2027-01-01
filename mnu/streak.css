@@ -59,3 +59,27 @@
   .sk-pop{gap:var(--s2);padding:12px}
   .sk-pop-face{width:44px;height:44px}
 }
+
+/* ---------- the badge ----------
+   He asked for it small and to the side, so the streak stops taking a card row of
+   its own and the exam card keeps the width. What is left is the flame and the
+   number: the best-ever line and the where-it-is-saved line stay in the popup, not
+   in the home view. Only padding, shape and visibility change here, so the flame
+   keeps its own motion at the smaller size. */
+.sk-block{margin:var(--s2) 0 0;display:flex;justify-content:flex-start}
+.sk-line{
+  min-height:0;padding:6px 10px;gap:6px;
+  border-radius:999px;width:max-content;max-width:100%;
+  box-shadow:none;
+}
+.sk-meta{display:none}
+.sk-n{font-size:1.0625rem;line-height:1.2}
+.sk-hint{margin-top:6px;text-align:start}
+
+/* from the width where the row splits in two, the badge is a narrow column of its
+   own beside the exam card instead of a row above it */
+@media (min-width:1024px){
+  .home-duo{grid-template-columns:auto minmax(0,1fr)}
+  .home-duo .sk-block{margin:0;justify-content:flex-start}
+  .home-duo .sk-hint{max-width:220px}
+}
