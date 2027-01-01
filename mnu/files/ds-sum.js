@@ -47,6 +47,9 @@
   });
 
   /* --- quiz --- */
+  /* Baraa's rule, 1 Jan: English first, the Arabic translation directly under it,
+     and never the two on one line. A page opts in until the roll-out reaches it. */
+  var BI = !!window.DS_BILINGUAL;
   var Q = window.DS_QUIZ || [];
   var KEY = "ds-quiz-" + (window.DS_CH || "x");
   var box = document.getElementById("quizlist");
@@ -85,7 +88,10 @@
         '<div class="qh"><span class="qn">' + (i + 1) + '</span><span class="qt">' + esc(item.q) + '</span><span class="verdict"></span></div>' +
         (item.qar ? '<div class="qar">' + bi(item.qar) + '</div>' : '') +
         opts +
-        '<div class="why"><b>' + (lang === "ar" ? "ليه؟ " : "Why: ") + "</b>" + esc(lang === "ar" ? item.whyAr : item.whyEn || item.whyAr) + "</div>";
+        (BI
+          ? '<div class="why"><b>Why: </b>' + esc(item.whyEn || item.whyAr) + '</div>' +
+            '<div class="why why-ar"><b>ليه؟ </b>' + bi(item.whyAr) + "</div>"
+          : '<div class="why"><b>' + (lang === "ar" ? "ليه؟ " : "Why: ") + "</b>" + esc(lang === "ar" ? item.whyAr : item.whyEn || item.whyAr) + "</div>");
       box.appendChild(el);
       if (typeof ans[item.id] === "number") lock(el, item, ans[item.id], false);
     });

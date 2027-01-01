@@ -42,6 +42,15 @@ button .ar,.tg .ar,.back .ar{display:inline!important}
 footer a .ar{color:inherit!important}
 footer a .ar + .en{margin-inline-start:6px}
 </style>
+<style>
+/* Baraa's rule, 1 Jan: English first, its Arabic translation directly underneath,
+   one language per line. Symbols, formulas, law names and code stay identical in
+   both, because they are the content and not the prose. */
+.q,.sol{display:flex;flex-direction:column}
+.q .lbl{order:0}
+.q .en,.sol .en{order:1}
+.q .ar,.sol .ar{order:2}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -651,6 +660,7 @@ footer a .ar + .en{margin-inline-start:6px}
 </div>
 
 <script>
+window.DS_BILINGUAL = true;
 window.DS_CH = "ch1";
 window.DS_QUIZ = [
 {id:"q1",q:"Which of these is a proposition?",qar:"أنهي واحدة من دول قضية؟",o:["x + 3 = 7","What time is it?","2 + 3 = 5","Read this carefully"],a:2,
