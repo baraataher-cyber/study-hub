@@ -2249,3 +2249,54 @@ html[data-theme="dark"] .card.mock-mini{border-top-color:var(--line2)}
 @media (max-width:329px){
   .topbar .brand-wm,.sidebar .brand-wm{max-width:48px;min-width:30px;flex:0 0 auto;height:auto}
 }
+
+/* ---------- install: one glass card, hung under the control that opened it ----------
+   Baraa's shape: press the download control, a glassy popup comes down with the
+   download button inside it. The glass is the card only — never the page behind
+   it — so a phone does not pay for a full-screen blur. */
+.side-install{color:var(--green)}
+.side-install svg{color:var(--green)}
+.inst-pop{position:fixed;z-index:120;width:min(340px,calc(100vw - 16px));padding:var(--s3);
+  border-radius:16px;color:var(--ink);
+  background:rgba(255,255,255,.84);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+  border:1px solid rgba(255,255,255,.6);
+  box-shadow:0 18px 50px rgba(10,12,16,.20),inset 0 1px 0 rgba(255,255,255,.75);
+  animation:instIn .16s ease-out}
+html[data-theme="dark"] .inst-pop{background:rgba(26,32,27,.82);border-color:rgba(255,255,255,.12);
+  box-shadow:0 18px 50px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.07)}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+  .inst-pop{background:var(--card);border-color:var(--line)}
+}
+@keyframes instIn{from{opacity:0;transform:translateY(-4px) scale(.985)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.inst-pop{animation:none}}
+.inst-top{display:flex;align-items:flex-start;gap:var(--s2)}
+.inst-badge{flex:0 0 auto;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
+  background:var(--gsoft);color:var(--green);border:1px solid var(--gline)}
+html[data-theme="dark"] .inst-badge{background:rgba(165,207,180,.14);border-color:rgba(165,207,180,.24)}
+.inst-top b{display:block;font-size:15px;font-weight:600;line-height:20px}
+.inst-line{display:block;margin-top:2px;font-size:12px;line-height:18px;color:var(--ink2)}
+.inst-main{display:flex;align-items:center;justify-content:center;gap:var(--s2);width:100%;min-height:48px;margin-top:var(--s3);
+  border-radius:11px;background:var(--green);color:var(--green-ink);font-size:14px;font-weight:500}
+.inst-main svg{width:16px;height:16px}
+.inst-main:hover{filter:brightness(.97)}
+.inst-steps{list-style:none;margin:var(--s3) 0 0;padding:0;display:flex;flex-direction:column;gap:var(--s2)}
+.inst-steps li{display:flex;align-items:flex-start;gap:var(--s2);font-size:13px;line-height:19px;color:var(--ink)}
+.inst-n{flex:0 0 auto;width:22px;height:22px;border-radius:999px;background:var(--gsoft);border:1px solid var(--gline);
+  color:var(--green);display:grid;place-items:center;font-size:12px;font-weight:600}
+.inst-share{display:inline-block;width:18px;height:18px;vertical-align:-4px;margin-inline-start:4px;color:var(--green)}
+.inst-note{margin:var(--s2) 0 0;font-size:12px;line-height:18px;color:var(--muted)}
+/* the install control takes the fifth place in the bar only where the row can hold
+   it: the sign-in control loses its word (it keeps its icon and its place) up to
+   430, and below 380 five controls plus the wordmark do not fit at all, so the
+   install entry stays in the menu there instead of crowding the logo */
+@media (max-width:430px){
+  .topbar .signin-m .si-t{display:none}
+  .topbar .signin-m{width:44px;min-width:44px;height:44px;padding:0;justify-content:center}
+  .topbar .brand-wm{max-width:44px;height:auto}
+  /* signed out there are five controls and the wordmark, and the row cannot hold
+     all of them: the install entry steps into the menu instead of crowding it */
+  .topbar.is-out .inst-btn{display:none}
+  .topbar .topbar-right>*{flex:0 0 auto}
+}
+@media (max-width:359px){.topbar .inst-btn{display:none}}

@@ -41,6 +41,7 @@
     seat: [11, 2, "", '<path d="M4 9h16M6 9v9h12V9M8 9V6h8v3"/>'],
     bulb: [14, 1.7, "", '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V15h7v-1.1A6 6 0 0 0 12 3z"/>'],
     moon: [15, 1.7, "", '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'],
+    install: [15, 1.7, "", '<path d="M12 3v10"/><polyline points="8 9 12 13 16 9"/><path d="M5 16v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/>'],
     sun: [15, 1.7, "", '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/>'],
   };
   function icon(name, size) {

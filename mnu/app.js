@@ -44,6 +44,7 @@
     menu: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
     user: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4S18.3 16.4 19.5 20"/></svg>',
     close: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    install: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10"/><polyline points="8 9 12 13 16 9"/><path d="M5 16v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg>',
     home: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></svg>',
     code: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 7 4 12 9 17"/><polyline points="15 7 20 12 15 17"/></svg>',
     book: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 18.5V5.5"/></svg>',
@@ -500,6 +501,7 @@
       '<div class="side-label plan-label">' + (L2 === "ar" ? "خطة دراستك" : "Your study plan") + "</div>" +
       '<div class="plan"><button class="plan-item" data-go="home"><span class="plan-num">' + I.check + '</span><span><span class="plan-t">' + (L2 === "ar" ? "خطة المذاكرة" : "Study plan") + '</span><br><span class="plan-s">' + (L2 === "ar" ? "اللي فاضل قبل الامتحان الجاي" : "What is left before your next exam") + "</span></span></button></div>" +
       '<button class="side-idea' + (st.route === "ideas" ? " active" : "") + '" data-go="ideas">' + I.idea + "<span>" + (L2 === "ar" ? "اقتراحات" : "Suggestions") + "</span></button>" +
+      (installMode() ? '<button class="side-idea side-install" type="button" data-install="1">' + I.install + "<span>" + (L2 === "ar" ? "ثبّت التطبيق" : "Install app") + "</span></button>" : "") +
       '<div class="night-card"><span class="moon">' + I.moon + "</span><p>" + (L2 === "ar" ? "شوية تقدّم كل يوم بيوصلوا بعيد." : "A little progress goes a long way.") + '</p><span class="tiny">' + (L2 === "ar" ? "إنت قدها" : "You've got this") + "</span></div>" +
       '<div class="side-fig">' + brandLock() + '</div>';
   }
@@ -553,6 +555,130 @@
     if (el) el.classList.remove("open");
     if (sc) sc.classList.remove("open");
   }
+  /* ---------- install: the hub as an app ----------
+     Chrome on Android and on a desktop fires beforeinstallprompt only when the page
+     really can be installed, so that event — and nothing else — decides whether the
+     row exists. iOS has no prompt at all: the same row opens the three steps Safari
+     needs, and the sheet says plainly that they are Safari's, not ours. Inside an
+     installed app there is nothing to install, so the row is not drawn. */
+  var deferredInstall = null;
+  function isStandalone() {
+    try { if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return true; } catch (e) {}
+    try { if (window.matchMedia && window.matchMedia("(display-mode: fullscreen)").matches) return true; } catch (e) {}
+    return !!(window.navigator && window.navigator.standalone === true);
+  }
+  function isIOS() {
+    var ua = navigator.userAgent || "";
+    if (/iPad|iPhone|iPod/.test(ua)) return true;
+    return /Macintosh/.test(ua) && (navigator.maxTouchPoints || 0) > 1;
+  }
+  function installMode() {
+    if (isStandalone()) return "";
+    if (deferredInstall) return "prompt";
+    if (isIOS()) return "ios";
+    return "";
+  }
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferredInstall = e;
+    /* a full render, not three pieces: the sidebar owns the phone's bar, so
+       rebuilding the sidebar alone would leave renderTopbar with no element */
+    try { render(); } catch (err) {}
+  });
+  window.addEventListener("appinstalled", function () {
+    deferredInstall = null;
+    closeInstallPop();
+    try { render(); } catch (err) {}
+  });
+  function installShareIcon() {
+    return '<svg class="inst-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M8 8H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-2"/>' +
+      '<path d="M12 15V3"/><polyline points="8 7 12 3 16 7"/></svg>';
+  }
+  /* the popover: a glass card that hangs under the control that opened it. The
+     install action lives inside it, with one line about what it does; on iOS the
+     same card carries Safari's three steps, because there is nothing to call. */
+  function installPopHTML(ar) {
+    var prompt = !!deferredInstall, ios = isIOS();
+    var steps = ios
+      ? '<ol class="inst-steps">' +
+          '<li><span class="inst-n">1</span><span>' + (ar ? "دوس على زرار المشاركة" : "Tap the Share button") + installShareIcon() + "</span></li>" +
+          '<li><span class="inst-n">2</span><span>' + (ar ? "اختار «إضافة إلى الشاشة الرئيسية»." : "Choose “Add to Home Screen”.") + "</span></li>" +
+          '<li><span class="inst-n">3</span><span>' + (ar ? "دوس «إضافة»." : "Tap “Add”.") + "</span></li>" +
+        "</ol>"
+      : "";
+    return '<div class="inst-pop" id="instPop" role="dialog" aria-labelledby="instTitle">' +
+      '<div class="inst-top">' +
+        '<span class="inst-badge" aria-hidden="true">' + I.install + "</span>" +
+        "<div>" +
+          '<b id="instTitle">' + (ar ? "ثبّت دافور" : "Install Dafoor") + "</b>" +
+          '<span class="inst-line">' + (ar ? "هيفتح زي أي تطبيق، من غير شريط المتصفح." : "Opens like an app, without the browser bar.") + "</span>" +
+        "</div>" +
+      "</div>" +
+      (prompt ? '<button class="inst-main" type="button" data-install-go="1">' + I.install + "<span>" + (ar ? "ثبّت التطبيق" : "Install app") + "</span></button>" : "") +
+      steps +
+      (prompt ? '<p class="inst-note">' + (ar ? "هتلاقي أيقونة دافور على شاشتك زي أي تطبيق." : "The Dafoor icon lands on your screen like any app.") + "</p>" : "") +
+      "</div>";
+  }
+  function placeInstallPop() {
+    var pop = document.getElementById("instPop"), trg = installTrigger;
+    if (!pop || !trg) return;
+    var r = trg.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight;
+    var w = pop.offsetWidth, h = pop.offsetHeight, gap = 8, edge = 8;
+    /* a phone has no room to hang the card off one control: it sits centred under
+       the bar, which is where the eye already is */
+    var left = vw <= 700 ? Math.round((vw - w) / 2) : r.left;
+    if (left < edge) left = edge;
+    if (left + w > vw - edge) left = vw - w - edge;
+    var top = r.bottom + gap;
+    if (top + h > vh - edge) top = Math.max(edge, r.top - h - gap);
+    pop.style.left = Math.round(left) + "px";
+    pop.style.top = Math.round(top) + "px";
+  }
+  var installTrigger = null;
+  function closeInstallPop() {
+    var pop = document.getElementById("instPop");
+    if (pop && pop.parentNode) pop.parentNode.removeChild(pop);
+    if (installTrigger) { installTrigger.setAttribute("aria-expanded", "false"); installTrigger = null; }
+  }
+  function toggleInstallPop(trg) {
+    if (installTrigger === trg && document.getElementById("instPop")) { closeInstallPop(); return; }
+    closeInstallPop();
+    installTrigger = trg;
+    if (trg && trg.setAttribute) trg.setAttribute("aria-expanded", "true");
+    var ar = L() === "ar";
+    var wrap = document.createElement("div");
+    wrap.innerHTML = installPopHTML(ar);
+    document.body.appendChild(wrap.firstChild);
+    placeInstallPop();
+    var go = document.querySelector("#instPop [data-install-go]");
+    if (go) go.onclick = function () { startInstall(); };
+  }
+  function startInstall() {
+    if (!deferredInstall) return;
+    var ev = deferredInstall;
+    deferredInstall = null;
+    try { ev.prompt(); } catch (e) {}
+    if (ev.userChoice && ev.userChoice.then) {
+      ev.userChoice.then(function () { closeInstallPop(); try { render(); } catch (e) {} });
+    }
+  }
+  window.addEventListener("resize", function () { if (document.getElementById("instPop")) placeInstallPop(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeInstallPop(); });
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target.closest("[data-install]") : null;
+    if (t) { e.preventDefault(); toggleInstallPop(t); return; }
+    /* a click anywhere else closes it, except inside the card itself */
+    if (document.getElementById("instPop") && !(e.target.closest && e.target.closest("#instPop"))) closeInstallPop();
+  });
+  /* the smallest service worker that makes the hub installable and does nothing
+     else: no cache, so a file that changes is never served from an old copy */
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      try { navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function () {}); } catch (e) {}
+    });
+  }
+
   function renderPhoneMenu() {
     var el = phoneMenuEl(), ar = L() === "ar";
     var subj = D.subjects.map(function (s) {
@@ -581,6 +707,7 @@
       '<div><div class="pm-lbl">' + (ar ? "\u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a" : "SETTINGS") + '</div><div class="pm-grid">' +
       '<button class="pm-btn" id="pmTheme">' + (st.theme === "dark" ? I.sun : I.moon) + "<span>" + (ar ? "\u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0644\u064a\u0644\u064a" : "Dark mode") + "</span></button>" +
       '<button class="pm-btn" id="pmLang">' + I.globe + "<span>" + (ar ? "English" : "\u0627\u0644\u0639\u0631\u0628\u064a\u0629") + "</span></button>" +
+      (installMode() ? '<button class="pm-btn" type="button" data-install="1">' + I.install + "<span>" + (ar ? "ثبّت التطبيق" : "Install app") + "</span></button>" : "") +
       '<button class="pm-btn" id="pmAcct">' + I.user + "<span>" + (signedIn() ? (ar ? "\u062d\u0633\u0627\u0628\u064a" : "My account") : (ar ? "\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644" : "Sign in")) + "</span></button>" +
       (isOwnerNow() ? '<a class="pm-btn" href="owner.html">' + (ar ? "\u0635\u0641\u062d\u0629 \u0627\u0644\u0645\u0627\u0644\u0643" : "Owner area") + "</a>" : "") +
       "</div></div>" +
@@ -622,6 +749,11 @@
   }, { passive: true });
   function renderTopbar() {
     var base = st.route.split("/")[0] === "subject" ? "home" : st.route;
+    /* the bar's own state, so the stylesheet can decide which controls fit: a
+       signed-out visitor keeps the sign-in control, and the install entry waits
+       in the menu until there is room for both */
+    var tbEl = document.getElementById("topbar");
+    if (tbEl) { if (signedIn()) tbEl.classList.remove("is-out"); else tbEl.classList.add("is-out"); }
     var items = (CRUMBS[base] || CRUMBS.home).slice();
     /* the sidebar carries the wordmark right beside this bar, so the trail
        starts at the page itself and never repeats the site name */
@@ -655,6 +787,7 @@
            drawer for it; the drawer keeps its own control, both flip the same way */
         /* the moon and the sun say which mode you are in, and the language button
            wears the letter of the language it switches to */
+        (installMode() ? '<button class="icon-btn inst-btn" id="instBtnM" type="button" data-install="1" aria-expanded="false" aria-label="' + (L() === "ar" ? "ثبّت التطبيق" : "Install app") + '">' + I.install + "</button>" : "") +
         '<button class="icon-btn theme-m" id="themeBtnM" type="button" aria-label="' + (st.theme === "dark" ? (L() === "ar" ? "الوضع الليلي" : "Dark mode") : (L() === "ar" ? "الوضع النهاري" : "Light mode")) + '">' + (st.theme === "dark" ? I.moon : I.sun) + "</button>" +
         '<button class="icon-btn lang-m" id="langBtnM" type="button" aria-label="' + (L() === "ar" ? "English" : "العربية") + '" title="' + (L() === "ar" ? "English" : "العربية") + '">' + I.langMark(L() === "ar" ? "en" : "ar") + "</button>" +
         '<button class="ask-btn" id="askBtn" type="button" aria-label="' + (L() === "ar" ? "اسألني" : "Ask me") + '">' + I.chat + "</button></div>";
@@ -683,6 +816,7 @@
       /* the shelf and the owner area already sit in the sidebar: the bar keeps the
          identity, the language, the mode and the account, and nothing else */
 
+      (installMode() ? '<button class="icon-btn inst-btn" id="instBtn" type="button" data-install="1" aria-expanded="false" aria-label="' + (L() === "ar" ? "ثبّت التطبيق" : "Install app") + '">' + I.install + "</button>" : "") +
       '<button class="icon-btn" id="themeBtn" aria-label="' + (st.theme === "dark" ? (L() === "ar" ? "الوضع الليلي" : "Dark mode") : (L() === "ar" ? "الوضع النهاري" : "Light mode")) + '">' + (st.theme === "dark" ? I.moon : I.sun) + "</button>" +
       /* on the wide bar the language is already spelled out, so it keeps the word
          and no letter mark: the mark is for the square where there is no room */
