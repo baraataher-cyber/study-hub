@@ -1122,24 +1122,6 @@
   }
 
 
-  /* ---------- the announcement ----------
-     His friend's training announcement, hosted on the home page and nowhere else.
-     It says whose it is in plain words, links straight to the form in a new tab,
-     and claims nothing the form itself does not say: no price, no date, no place. */
-  function announceCard(ar) {
-    var url = "https://docs.google.com/forms/d/e/1FAIpQLSfI_hXh44JFpPWdUFz75MOe11_b_FEzo-LDRKTyd7beKDftyQ/viewform";
-    return '<section class="card ann-card" id="announce" aria-label="' + (ar ? "إعلان الدورة التدريبية" : "Training announcement") + '">' +
-      '<div class="ann-band"><span class="ann-brand">دافور</span></div>' +
-      '<div class="ann-body">' +
-        '<p class="ann-kicker">' + (ar ? "التسجيل مفتوح" : "Registration is open") + "</p>" +
-        '<h3 class="ann-title">' + (ar ? "الدورة التدريبية" : "The training course") + "</h3>" +
-        '<p class="ann-from">' + (ar ? 'إعلان من <bdi dir="ltr">zeroerrors Agency</bdi>' : 'Announced by <bdi dir="ltr">zeroerrors Agency</bdi>') + "</p>" +
-        '<p class="ann-line">' + (ar ? "سجل اهتمامك" : "Register your interest") + "</p>" +
-        '<a class="ann-cta" href="' + url + '" target="_blank" rel="noopener">' + (ar ? "افتح النموذج" : "Open the form") + "</a>" +
-        '<p class="ann-foot">' + (ar ? "بياخد رقمك وواتساب ومجالك وجامعتك وكليتك" : "It asks for your phone, WhatsApp, field, university and faculty") + "</p>" +
-      "</div></section>";
-  }
-
   /* ---------- the character speaks, twice, on the hub ----------
      Both lines are text only: the greeting already carries the face, and one face
      per screen is the rule. Each moment fires once, then the state moves on. */
@@ -1239,10 +1221,7 @@
       safe(function () { return planCard(ar); }, "") +
       safe(function () { return mockMini(ar); }, "") +
       '<div class="section-head"><h2>' + (ar ? "الأسبوع" : "THE WEEK") + '</h2><span class="meta">' + (ar ? "امتحانات الأسبوع من الجدول" : "This week’s exam days, from the schedule") + "</span></div>" +
-      weekBlock(ar) +
-      /* the announcement sits at the very bottom: a student should reach the
-         studying before anything that asks for a phone number */
-      safe(function () { return announceCard(ar); }, "");
+      weekBlock(ar);
   }
 
   function viewWeb() {
