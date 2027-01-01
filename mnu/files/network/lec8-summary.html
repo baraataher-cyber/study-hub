@@ -44,6 +44,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;b
 footer a.pdf{background:#3B5B4B;border-color:#3B5B4B;color:#FFFFFF}
 footer a.hub{background:#41544A;color:#EDE8DE}
 .pv-btn{background:#41544A;color:#EDE8DE}
+.ex p.exar{direction:rtl;text-align:right;color:var(--dim);margin:6px 0 0;font-size:.95rem;line-height:1.9;background:none}
 </style>
 <style id="bil-style">
 /* ---- bilingual separation layer (EN / AR) ---- */
@@ -89,10 +90,10 @@ td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 <li><b>APIPA and VPN</b><p class="en" data-bil="en" data-bil-lab="1">If a device cannot reach a DHCP server it gives itself an address in 169.254.0.1-169.254.255.254 (APIPA). A VPN builds an encrypted tunnel over an unsecured network, hides your IP from the sites you visit and bypasses your ISP's view.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">لو مفيش<bdi class="bil-en bil-nw" dir="ltr"> DHCP </bdi>الجهاز بيدي نفسه<bdi class="bil-en" dir="ltr"> 169.254.x.x (APIPA). </bdi>والـ<bdi class="bil-en bil-nw" dir="ltr"> VPN </bdi>نفق مشفر بيخفي الـ<bdi class="bil-en bil-nw" dir="ltr"> IP </bdi>بتاعك عن المواقع.</p></li>
 </ol>
 <h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
-<div class="ex"><p class="q">DORA in one line each</p><p class="a">Client -&gt; broadcast  DISCOVER  (is there a DHCP server?)
+<div class="ex"><p class="q">DORA in one line each</p><p class="exar" dir="rtl" lang="ar"><bdi dir="ltr">DORA</bdi> كل خطوة في سطر</p><p class="a">Client -&gt; broadcast  DISCOVER  (is there a DHCP server?)
 Server -&gt; unicast    OFFER     (here is an address)
 Client -&gt; unicast    REQUEST   (I accept that one)
-Server -&gt; unicast    ACK       (confirmed: address, lease, mask, gateway, DNS)</p></div>
+Server -&gt; unicast    ACK       (confirmed: address, lease, mask, gateway, DNS)</p><p class="exar" dir="rtl" lang="ar"><bdi dir="ltr">Client -&gt; broadcast  DISCOVER</bdi> (فيه <bdi dir="ltr">DHCP server</bdi>؟)<br><bdi dir="ltr">Server -&gt; unicast    OFFER</bdi> (خد العنوان ده)<br><bdi dir="ltr">Client -&gt; unicast    REQUEST</bdi> (موافق على ده)<br><bdi dir="ltr">Server -&gt; unicast    ACK</bdi> (مؤكد: العنوان، المدة، الـ <bdi dir="ltr">mask</bdi>، الـ <bdi dir="ltr">gateway</bdi>، الـ <bdi dir="ltr">DNS</bdi>)</p></div>
 <h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
 <ul class="chk">
 <li data-bil="ar" dir="rtl" lang="ar">أشرح<bdi class="bil-en bil-nw" dir="ltr"> DORA </bdi>بالترتيب وأقول مين<bdi class="bil-en bil-nw" dir="ltr"> broadcast </bdi>ومين<bdi class="bil-en bil-nw" dir="ltr"> unicast</bdi></li>

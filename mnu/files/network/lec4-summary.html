@@ -44,6 +44,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;b
 footer a.pdf{background:#3B5B4B;border-color:#3B5B4B;color:#FFFFFF}
 footer a.hub{background:#41544A;color:#EDE8DE}
 .pv-btn{background:#41544A;color:#EDE8DE}
+.ex p.exar{direction:rtl;text-align:right;color:var(--dim);margin:6px 0 0;font-size:.95rem;line-height:1.9;background:none}
 </style>
 <style id="bil-style">
 /* ---- bilingual separation layer (EN / AR) ---- */
@@ -88,13 +89,13 @@ td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 <li><b>OSI vs. TCP/IP</b><p class="en" data-bil="en" data-bil-lab="1">TCP/IP is what the Internet actually runs; OSI is the teaching and reference model. The TCP/IP application layer covers OSI's top three layers, and its lowest layer covers OSI's data link and physical.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">TCP/IP </bdi>هو اللي شغال فعلاً على الإنترنت، و<bdi class="bil-en bil-nw" dir="ltr"> OSI </bdi>موديل مرجعي للتعليم. طبقة التطبيقات في<bdi class="bil-en bil-nw" dir="ltr"> TCP/IP </bdi>بتغطي تلات طبقات في<bdi class="bil-en bil-nw" dir="ltr"> OSI.</bdi></p></li>
 </ol>
 <h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
-<div class="ex"><p class="q">Sending one message down the stack</p><p class="a">Application  -&gt; data
+<div class="ex"><p class="q">Sending one message down the stack</p><p class="exar" dir="rtl" lang="ar">إرسال رسالة واحدة نازل في الـ <bdi dir="ltr">stack</bdi></p><p class="a">Application  -&gt; data
 Transport    -&gt; + header = SEGMENT
 Network      -&gt; + header = PACKET
 Data Link    -&gt; + header = FRAME
 Physical     -&gt; bits on the wire
 
-Receiver: Physical -&gt; Data Link -&gt; Network -&gt; Transport -&gt; Application</p></div>
+Receiver: Physical -&gt; Data Link -&gt; Network -&gt; Transport -&gt; Application</p><p class="exar" dir="rtl" lang="ar"><bdi dir="ltr">Application -&gt; data</bdi><br><bdi dir="ltr">Transport -&gt; + header = SEGMENT</bdi><br><bdi dir="ltr">Network -&gt; + header = PACKET</bdi><br><bdi dir="ltr">Data Link -&gt; + header = FRAME</bdi><br><bdi dir="ltr">Physical -&gt; bits on the wire</bdi><br>والمستقبِل: <bdi dir="ltr">Physical -&gt; Data Link -&gt; Network -&gt; Transport -&gt; Application</bdi></p></div>
 <h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
 <ul class="chk">
 <li data-bil="ar" dir="rtl" lang="ar">أكتب السبع طبقات بالترتيب من غير ما أبص</li>

@@ -44,6 +44,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;b
 footer a.pdf{background:#3B5B4B;border-color:#3B5B4B;color:#FFFFFF}
 footer a.hub{background:#41544A;color:#EDE8DE}
 .pv-btn{background:#41544A;color:#EDE8DE}
+.ex p.exar{direction:rtl;text-align:right;color:var(--dim);margin:6px 0 0;font-size:.95rem;line-height:1.9;background:none}
 </style>
 <style id="bil-style">
 /* ---- bilingual separation layer (EN / AR) ---- */
@@ -89,13 +90,13 @@ td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 <li><b>Watch the edge</b><p class="en" data-bil="en" data-bil-lab="1">The last subnet's broadcast is .255 and the next block would start at .256, which does not exist: that is how you check your count is right.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">آخر<bdi class="bil-en" dir="ltr"> broadcast .255</bdi>، والبلوك اللي بعده .256 وده مش موجود. لو الحساب طلع 256 يبقى فيه غلط.</p></li>
 </ol>
 <h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
-<div class="ex"><p class="q">Divide 192.168.1.0/24 into 4 subnets</p><p class="a">need 4 -&gt; 2^2 = 4 -&gt; borrow 2 bits -&gt; /26 = 255.255.255.192
+<div class="ex"><p class="q">Divide 192.168.1.0/24 into 4 subnets</p><p class="exar" dir="rtl" lang="ar">قسّم <bdi dir="ltr">192.168.1.0/24</bdi> لأربع <bdi dir="ltr">subnets</bdi></p><p class="a">need 4 -&gt; 2^2 = 4 -&gt; borrow 2 bits -&gt; /26 = 255.255.255.192
 hop = 256 - 192 = 64
 
 subnet 1: 192.168.1.0   - 192.168.1.63   hosts .1 - .62
 subnet 2: 192.168.1.64  - 192.168.1.127  hosts .65 - .126
 subnet 3: 192.168.1.128 - 192.168.1.191  hosts .129 - .190
-subnet 4: 192.168.1.192 - 192.168.1.255  hosts .193 - .254</p></div>
+subnet 4: 192.168.1.192 - 192.168.1.255  hosts .193 - .254</p><p class="exar" dir="rtl" lang="ar">محتاجين <bdi dir="ltr">4 -&gt; 2^2 = 4 -&gt; borrow 2 bits -&gt; /26 = 255.255.255.192</bdi><br>الخطوة <bdi dir="ltr">hop = 256 - 192 = 64</bdi><br><bdi dir="ltr">subnet 1: 192.168.1.0   - 192.168.1.63   hosts .1 - .62</bdi><br><bdi dir="ltr">subnet 2: 192.168.1.64  - 192.168.1.127  hosts .65 - .126</bdi><br><bdi dir="ltr">subnet 3: 192.168.1.128 - 192.168.1.191  hosts .129 - .190</bdi><br><bdi dir="ltr">subnet 4: 192.168.1.192 - 192.168.1.255  hosts .193 - .254</bdi></p></div>
 <h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
 <ul class="chk">
 <li data-bil="ar" dir="rtl" lang="ar">أحوّل<bdi class="bil-en bil-nw" dir="ltr"> mask </bdi>لـ<bdi class="bil-en bil-nw" dir="ltr"> CIDR </bdi>والعكس بسرعة</li>

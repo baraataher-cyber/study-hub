@@ -44,6 +44,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;b
 footer a.pdf{background:#3B5B4B;border-color:#3B5B4B;color:#FFFFFF}
 footer a.hub{background:#41544A;color:#EDE8DE}
 .pv-btn{background:#41544A;color:#EDE8DE}
+.ex p.exar{direction:rtl;text-align:right;color:var(--dim);margin:6px 0 0;font-size:.95rem;line-height:1.9;background:none}
 </style>
 <style id="bil-style">
 /* ---- bilingual separation layer (EN / AR) ---- */
@@ -88,11 +89,11 @@ td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 <li><b>Firewall</b><p class="en" data-bil="en" data-bil-lab="1">A security device with rules that decide which traffic is allowed and which is denied. It can sit outside the router or inside the network; what matters is that it protects the hosts behind it.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الـ<bdi class="bil-en bil-nw" dir="ltr"> firewall </bdi>شغله القواعد: يسمح أو يمنع. ممكن يتحط بره الراوتر أو جواه، والمهم إنه بيحمي الأجهزة اللي وراه.</p></li>
 </ol>
 <h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
-<div class="ex"><p class="q">Which device does what?</p><p class="a">PC1 -&gt; switch -&gt; router -&gt; internet
+<div class="ex"><p class="q">Which device does what?</p><p class="exar" dir="rtl" lang="ar">كل جهاز بيعمل إيه؟</p><p class="a">PC1 -&gt; switch -&gt; router -&gt; internet
 
 switch:  many ports, one LAN, forwards inside it
 router:  joins two different networks
-firewall: rules on what may pass in or out</p></div>
+firewall: rules on what may pass in or out</p><p class="exar" dir="rtl" lang="ar"><bdi dir="ltr">PC1 -&gt; switch -&gt; router -&gt; internet</bdi><br><bdi dir="ltr">switch</bdi>: بورتات كتير، شبكة محلية واحدة، وبيوزّع جواها.<br><bdi dir="ltr">router</bdi>: بيوصّل شبكتين مختلفتين ببعض.<br><bdi dir="ltr">firewall</bdi>: قواعد بتحدد إيه اللي يعدّي داخل أو خارج.</p></div>
 <h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
 <ul class="chk">
 <li data-bil="ar" dir="rtl" lang="ar">أقول وظيفة<bdi class="bil-en bil-nw" dir="ltr"> switch </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> router </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> firewall </bdi>في سطر لكل واحد</li>

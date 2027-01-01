@@ -44,6 +44,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;b
 footer a.pdf{background:#3B5B4B;border-color:#3B5B4B;color:#FFFFFF}
 footer a.hub{background:#41544A;color:#EDE8DE}
 .pv-btn{background:#41544A;color:#EDE8DE}
+.ex p.exar{direction:rtl;text-align:right;color:var(--dim);margin:6px 0 0;font-size:.95rem;line-height:1.9;background:none}
 </style>
 <style id="bil-style">
 /* ---- bilingual separation layer (EN / AR) ---- */
@@ -89,10 +90,10 @@ td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 <li><b>Auto-MDIX</b><p class="en" data-bil="en" data-bil-lab="1">Modern devices detect the cable type and fix the pin configuration themselves, so either cable works. Older devices may not support it, so you still need to know the difference.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الأجهزة الحديثة بتظبط نفسها تلقائيًا، بس لازم تعرف الفرق للامتحان وللأجهزة القديمة.</p></li>
 </ol>
 <h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
-<div class="ex"><p class="q">Straight or crossover?</p><p class="a">PC  -&gt; switch      straight-through  (different layers)
+<div class="ex"><p class="q">Straight or crossover?</p><p class="exar" dir="rtl" lang="ar"><bdi dir="ltr">straight</bdi> ولا <bdi dir="ltr">crossover</bdi>؟</p><p class="a">PC  -&gt; switch      straight-through  (different layers)
 switch -&gt; router    straight-through
 PC  -&gt; PC           crossover         (same layer)
-switch -&gt; switch    crossover</p></div>
+switch -&gt; switch    crossover</p><p class="exar" dir="rtl" lang="ar"><bdi dir="ltr">PC -&gt; switch</bdi> : <bdi dir="ltr">straight-through</bdi> (طبقات مختلفة)<br><bdi dir="ltr">switch -&gt; router</bdi> : <bdi dir="ltr">straight-through</bdi><br><bdi dir="ltr">PC -&gt; PC</bdi> : <bdi dir="ltr">crossover</bdi> (نفس الطبقة)<br><bdi dir="ltr">switch -&gt; switch</bdi> : <bdi dir="ltr">crossover</bdi></p></div>
 <h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
 <ul class="chk">
 <li data-bil="ar" dir="rtl" lang="ar">أقارن<bdi class="bil-en" dir="ltr"> twisted pair </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> coaxial </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> fiber </bdi>في ميزة لكل واحد</li>
