@@ -42,15 +42,6 @@ button .ar,.tg .ar,.back .ar{display:inline!important}
 footer a .ar{color:inherit!important}
 footer a .ar + .en{margin-inline-start:6px}
 </style>
-<style>
-/* Baraa's rule, 1 Jan: English first, its Arabic translation directly underneath,
-   one language per line. Symbols, formulas, law names and code stay identical in
-   both, because they are the content and not the prose. */
-.q,.sol{display:flex;flex-direction:column}
-.q .lbl{order:0}
-.q .en,.sol .en{order:1}
-.q .ar,.sol .ar{order:2}
-</style>
 </head>
 <body>
 <div class="wrap">
@@ -196,11 +187,11 @@ footer a .ar + .en{margin-inline-start:6px}
       <span class="en">Prove the distributive law by element membership.</span></div>
     <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
     <div class="sol"><span class="ar">خد <span class="m">x ∈ A ∩ (B ∪ C)</span>:<br>
-      1) <span class="m">x ∈ A</span> و <span class="m">x ∈ (B ∪ C)</span> (تعريف التقاطع)<br>
-      2) <span class="m">x ∈ B</span> أو <span class="m">x ∈ C</span> (تعريف الاتحاد)<br>
-      3) يبقى <span class="m">(x ∈ A ∧ x ∈ B)</span> أو <span class="m">(x ∈ A ∧ x ∈ C)</span> (التوزيع في المنطق)<br>
-      4) <span class="m">x ∈ (A ∩ B)</span> أو <span class="m">x ∈ (A ∩ C)</span><br>
-      5) <span class="m">x ∈ (A ∩ B) ∪ (A ∩ C)</span> — ونفس الخطوات بالعكس للاتجاه التاني.</span>
+      <bdi dir="ltr">1)</bdi> <span class="m">x ∈ A</span> و <span class="m">x ∈ (B ∪ C)</span> (تعريف التقاطع)<br>
+      <bdi dir="ltr">2)</bdi> <span class="m">x ∈ B</span> أو <span class="m">x ∈ C</span> (تعريف الاتحاد)<br>
+      <bdi dir="ltr">3)</bdi> يبقى <span class="m">(x ∈ A ∧ x ∈ B)</span> أو <span class="m">(x ∈ A ∧ x ∈ C)</span> (التوزيع في المنطق)<br>
+      <bdi dir="ltr">4)</bdi> <span class="m">x ∈ (A ∩ B)</span> أو <span class="m">x ∈ (A ∩ C)</span><br>
+      <bdi dir="ltr">5)</bdi> <span class="m">x ∈ (A ∩ B) ∪ (A ∩ C)</span> — ونفس الخطوات بالعكس للاتجاه التاني.</span>
       <span class="en">Unfold both definitions, apply the logical distributive law, fold them back; then repeat in reverse for the other inclusion.</span></div>
   </div>
 </section>
@@ -237,13 +228,13 @@ footer a .ar + .en{margin-inline-start:6px}
   </table></div>
   <div class="ex">
     <div class="q"><span class="lbl"><span class="ar">مثال (شريحة 73)</span><span class="en">Example (slide 73)</span></span>
-      <span class="ar"><span class="m">f(x) = x + 1</span> من Z لـ Z: واحد لواحد؟ شاملة؟</span>
+      <span class="ar"><span class="m">f(x) = x + 1</span> من <bdi dir="ltr">Z</bdi> لـ <bdi dir="ltr">Z:</bdi> واحد لواحد؟ شاملة؟</span>
       <span class="en">Is <span class="m">f(x) = x + 1</span> from Z to Z injective? Onto?</span></div>
     <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
     <div class="sol"><span class="ar">واحد لواحد: أيوه. لو <span class="m">a + 1 = b + 1</span> يبقى <span class="m">a = b</span>.<br>
-      شاملة: أيوه. أي عدد صحيح b عنده أصل <span class="m">a = b − 1</span> وهو صحيح.<br>
+      شاملة: أيوه. أي عدد صحيح <bdi dir="ltr">b</bdi> عنده أصل <span class="m">a = b − 1</span> وهو صحيح.<br>
       يبقى تقابل، وليها دالة عكسية <span class="m">f⁻¹(x) = x − 1</span>.<br>
-      أما <span class="m">f(x) = x²</span> من Z لـ Z: مش واحد لواحد (<span class="m">2</span> و <span class="m">−2</span>) ومش شاملة (مفيش أصل لـ 3).</span>
+      أما <span class="m">f(x) = x²</span> من <bdi dir="ltr">Z</bdi> لـ <bdi dir="ltr">Z:</bdi> مش واحد لواحد (<span class="m">2</span> و <span class="m">−2</span>) ومش شاملة (مفيش أصل لـ <bdi dir="ltr">3).</bdi></span>
       <span class="en">Both, so it is a bijection with inverse <span class="m">x−1</span>; <span class="m">x²</span> is neither.</span></div>
   </div>
 
@@ -286,7 +277,7 @@ footer a .ar + .en{margin-inline-start:6px}
     <div class="sol"><span class="ar">الأولى: <span class="m">a = 1</span>، <span class="m">r = −1</span> ← <span class="m">{(-1)^n}</span><br>
       التانية: <span class="m">a = 2</span>، <span class="m">r = 5</span> ← <span class="m">{2 · 5^n}</span><br>
       التالتة: <span class="m">a = 3</span>، <span class="m">r = 4</span> ← <span class="m">{3 · 4^n}</span><br>
-      والـ r بتتحسب بقسمة أي حد على اللي قبله.</span>
+      والـ <bdi dir="ltr">r</bdi> بتتحسب بقسمة أي حد على اللي قبله.</span>
       <span class="en"><span class="m">(−1)ⁿ</span>, <span class="m">2·5ⁿ</span>, <span class="m">3·4ⁿ</span>; the ratio comes from dividing a term by the previous one.</span></div>
   </div>
 
@@ -374,7 +365,7 @@ footer a .ar + .en{margin-inline-start:6px}
 <section class="sec" id="written">
   <div class="sech"><span class="n">✎</span><h2><span class="ar">أسئلة مقالية</span><span class="en">Written questions</span><span>WRITTEN</span></h2></div>
   <div class="ex">
-    <div class="q"><span class="ar">1) لو <span class="m">A = {1,2}</span> و <span class="m">B = {2,3}</span>: اكتب <span class="m">A ∪ B</span> و <span class="m">A ∩ B</span> و <span class="m">A − B</span> و <span class="m">A × B</span> و <span class="m">P(A)</span>.</span>
+    <div class="q"><span class="ar"><bdi dir="ltr">1)</bdi> لو <span class="m">A = {1,2}</span> و <span class="m">B = {2,3}</span>: اكتب <span class="m">A ∪ B</span> و <span class="m">A ∩ B</span> و <span class="m">A − B</span> و <span class="m">A × B</span> و <span class="m">P(A)</span>.</span>
     <span class="en">1) List the union, intersection, difference, product and power set.</span></div>
     <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
     <div class="sol"><span class="ar"><span class="m">A ∪ B = {1,2,3}</span>، <span class="m">A ∩ B = {2}</span>، <span class="m">A − B = {1}</span>،<br>
@@ -382,16 +373,16 @@ footer a .ar + .en{margin-inline-start:6px}
       <span class="en">{1,2,3}, {2}, {1}, four pairs, four subsets.</span></div>
   </div>
   <div class="ex">
-    <div class="q"><span class="ar">2) <span class="m">f(x) = 2x + 1</span> من Z لـ Z: واحد لواحد؟ شاملة؟ ولو لأ، غيّر الـ codomain عشان تبقى شاملة.</span>
+    <div class="q"><span class="ar"><bdi dir="ltr">2)</bdi> <span class="m">f(x) = 2x + 1</span> من <bdi dir="ltr">Z</bdi> لـ <bdi dir="ltr">Z:</bdi> واحد لواحد؟ شاملة؟ ولو لأ، غيّر الـ <bdi dir="ltr">codomain</bdi> عشان تبقى شاملة.</span>
     <span class="en">2) Is <span class="m">2x+1</span> injective/onto from Z to Z? Fix the codomain to make it onto.</span></div>
     <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
     <div class="sol"><span class="ar">واحد لواحد: أيوه (<span class="m">2a+1 = 2b+1 → a = b</span>).<br>
-      شاملة على Z: لأ، لأن الناتج دايمًا فردي، فالأعداد الزوجية ملهاش أصل.<br>
-      الحل: الـ codomain يبقى مجموعة الأعداد الفردية، وبكده تبقى تقابل.</span>
+      شاملة على <bdi dir="ltr">Z:</bdi> لأ، لأن الناتج دايمًا فردي، فالأعداد الزوجية ملهاش أصل.<br>
+      الحل: الـ <bdi dir="ltr">codomain</bdi> يبقى مجموعة الأعداد الفردية، وبكده تبقى تقابل.</span>
       <span class="en">Injective, not onto Z (only odd values); restrict the codomain to the odd integers.</span></div>
   </div>
   <div class="ex">
-    <div class="q"><span class="ar">3) متتابعة: <span class="m">5, 8, 11, 14, …</span> — اكتب الحد العام، واحسب مجموع أول 20 حد.</span>
+    <div class="q"><span class="ar"><bdi dir="ltr">3)</bdi> متتابعة: <span class="m">5, 8, 11, 14, …</span> — اكتب الحد العام، واحسب مجموع أول <bdi dir="ltr">20</bdi> حد.</span>
     <span class="en">3) Write the general term and the sum of the first 20 terms.</span></div>
     <button class="rev" data-rev="1" type="button"><span class="ar">اعرض الحل</span><span class="en">Show solution</span></button>
     <div class="sol"><span class="ar">حسابية بـ <span class="m">a = 5</span> و <span class="m">d = 3</span>: <span class="m">a_n = 5 + 3(n−1)</span>.<br>
@@ -409,7 +400,6 @@ footer a .ar + .en{margin-inline-start:6px}
 </div>
 
 <script>
-window.DS_BILINGUAL = true;
 window.DS_CH = "ch2";
 window.DS_QUIZ = [
 {id:"q1",q:"Which pair of sets is equal?",qar:"أنهي زوج من المجموعات متساوي؟",o:["{1,3,5} and {3,5,1}","{1,3} and {1,3,5}","{1} and {{1}}","∅ and {∅}"],a:0,
